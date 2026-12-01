@@ -1,0 +1,740 @@
+[
+ {
+  "stage": "39.1",
+  "lane": "abstract_ring_39_1",
+  "seed": 3,
+  "question": "Finite ring task. Compute the product a·b in the stated ring. Inputs: Z_13, a=2, b=5.",
+  "guess": "10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_product(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ((2 : ZMod 13) * 5).val = 10 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (((2 : ZMod 13) * 5).val = v1) → v1 = 10 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((2 : ZMod 13) * 5).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "39.1",
+  "lane": "abstract_ring_39_1_edge",
+  "seed": 14,
+  "question": "Compute exactly. Compute the product a·b in the stated ring. Values: Z_15, a=8, b=3.",
+  "guess": "9",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_product(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ((8 : ZMod 15) * 3).val = 9 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (((8 : ZMod 15) * 3).val = v1) → v1 = 9 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((8 : ZMod 15) * 3).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9"
+  ]
+ },
+ {
+  "stage": "39.15",
+  "lane": "abstract_ring_39_15",
+  "seed": 2,
+  "question": "Ring Kernel and Image. Enumerate ker(f) and im(f) for the stated ring map. Given f:Z_6→Z_3, f(x)=x mod 3.",
+  "guess": "kernel={0,3};image={0,1,2}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_map_kernel_image(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = {0, 3} ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = {0, 1, 2} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ) (v2 : Finset ℕ), ((Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) → v1 = {0, 3} ∧ v2 = {0, 1, 2} := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) = ((Finset ℕ) → (Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 3}",
+   "{0, 1, 2}"
+  ]
+ },
+ {
+  "stage": "39.15",
+  "lane": "abstract_ring_39_15_edge",
+  "seed": 1,
+  "question": "Compute exactly. Enumerate ker(f) and im(f) for the stated ring map. Values: f:Z_6→Z_3, f(x)=x mod 3.",
+  "guess": "kernel={0,3};image={0,1,2}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_map_kernel_image(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = {0, 3} ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = {0, 1, 2} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ) (v2 : Finset ℕ), ((Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) → v1 = {0, 3} ∧ v2 = {0, 1, 2} := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) = ((Finset ℕ) → (Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 3}",
+   "{0, 1, 2}"
+  ]
+ },
+ {
+  "stage": "39.16",
+  "lane": "abstract_ring_39_16",
+  "seed": 2,
+  "question": "Ring Assembly. Assemble the ideal and quotient-order leaves to give |R/I|. Given Z_12, I={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_ring_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ I) = 2 := by\n  have h2 := Submodule.card_eq_card_quotient_mul_card I\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : Ideal (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, smul_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "39.16",
+  "lane": "abstract_ring_39_16_edge",
+  "seed": 1,
+  "question": "Compute exactly. Assemble the ideal and quotient-order leaves to give |R/I|. Values: Z_12, I={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_ring_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ I) = 2 := by\n  have h2 := Submodule.card_eq_card_quotient_mul_card I\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : Ideal (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, smul_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "39.3",
+  "lane": "abstract_ring_39_3",
+  "seed": 3,
+  "question": "Finite ring task. Compute the sum and the product of a and b. Inputs: Z_14, a=3, b=6.",
+  "guess": "sum=9;product=4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_sum_product(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ((3 : ZMod 14) + 6).val = 9 ∧ ((3 : ZMod 14) * 6).val = 4 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (((3 : ZMod 14) + 6).val = v1 ∧ ((3 : ZMod 14) * 6).val = v2) → v1 = 9 ∧ v2 = 4 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => ((3 : ZMod 14) + 6).val = v1 ∧ ((3 : ZMod 14) * 6).val = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9",
+   "4"
+  ]
+ },
+ {
+  "stage": "39.3",
+  "lane": "abstract_ring_39_3_edge",
+  "seed": 14,
+  "question": "Compute exactly. Compute the sum and the product of a and b. Values: Z_14, a=4, b=5.",
+  "guess": "sum=9;product=6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_sum_product(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ((4 : ZMod 14) + 5).val = 9 ∧ ((4 : ZMod 14) * 5).val = 6 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (((4 : ZMod 14) + 5).val = v1 ∧ ((4 : ZMod 14) * 5).val = v2) → v1 = 9 ∧ v2 = 6 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => ((4 : ZMod 14) + 5).val = v1 ∧ ((4 : ZMod 14) * 5).val = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9",
+   "6"
+  ]
+ },
+ {
+  "stage": "39.4",
+  "lane": "abstract_ring_39_4",
+  "seed": 2,
+  "question": "Units. List the units of the stated ring. Given Z_6.",
+  "guess": "{1,5}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_units(n1)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 6).filter (fun k : ℕ => IsUnit (k : ZMod 6)) = {1, 5} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 6).filter (fun k : ℕ => IsUnit (k : ZMod 6)) = v1) → v1 = {1, 5} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.range 6).filter (fun k : ℕ => IsUnit (k : ZMod 6)) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 5}"
+  ]
+ },
+ {
+  "stage": "39.4",
+  "lane": "abstract_ring_39_4_edge",
+  "seed": 1,
+  "question": "Compute exactly. List the units of the stated ring. Values: Z_7.",
+  "guess": "{1,2,3,4,5,6}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_units(n1)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 7).filter (fun k : ℕ => IsUnit (k : ZMod 7)) = {1, 2, 3, 4, 5, 6} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 7).filter (fun k : ℕ => IsUnit (k : ZMod 7)) = v1) → v1 = {1, 2, 3, 4, 5, 6} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.range 7).filter (fun k : ℕ => IsUnit (k : ZMod 7)) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 2, 3, 4, 5, 6}"
+  ]
+ },
+ {
+  "stage": "39.9",
+  "lane": "abstract_ring_39_9",
+  "seed": 2,
+  "question": "Quotient Ring Order. Find the order of the quotient ring R/I. Given Z_12, I={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_ring_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ I) = 2 := by\n  have h2 := Submodule.card_eq_card_quotient_mul_card I\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : Ideal (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, smul_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "39.9",
+  "lane": "abstract_ring_39_9_edge",
+  "seed": 1,
+  "question": "Compute exactly. Find the order of the quotient ring R/I. Values: Z_12, I={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_ring_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ I) = 2 := by\n  have h2 := Submodule.card_eq_card_quotient_mul_card I\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : Ideal (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, smul_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "40.10",
+  "lane": "abstract_algebra_assembly_40_10",
+  "seed": 3,
+  "question": "Finite-model task. Solve the simultaneous congruence system for the unique residue in the stated range. Inputs: x≡0 (mod 3), x≡5 (mod 8), 0≤x<24.",
+  "guess": "21",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "crt_in_range(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℕ, x % 3 = 0 ∧ x % 8 = 5 ↔ x % 24 = 21) ∧ 21 < 24 := by\n  constructor <;> omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((∀ x : ℕ, x % 3 = 0 ∧ x % 8 = 5 ↔ x % 24 = v1) ∧ v1 < 24) → v1 = 21 := by\n  intro v1 h\n  have h3 := (h.1 v1).2 (Nat.mod_eq_of_lt h.2)\n  have h4 := (t.1 v1).1 h3\n  omega\ntheorem ht : type_of% (fun v1 => (∀ x : ℕ, x % 3 = 0 ∧ x % 8 = 5 ↔ x % 24 = v1) ∧ v1 < 24) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "21"
+  ]
+ },
+ {
+  "stage": "40.10",
+  "lane": "abstract_algebra_assembly_40_10_edge",
+  "seed": 1,
+  "question": "Finite-model task. Solve the simultaneous congruence system for the unique residue in the stated range. Inputs: x≡1 (mod 2), x≡0 (mod 5), 0≤x<10.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "crt_in_range(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℕ, x % 2 = 1 ∧ x % 5 = 0 ↔ x % 10 = 5) ∧ 5 < 10 := by\n  constructor <;> omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((∀ x : ℕ, x % 2 = 1 ∧ x % 5 = 0 ↔ x % 10 = v1) ∧ v1 < 10) → v1 = 5 := by\n  intro v1 h\n  have h3 := (h.1 v1).2 (Nat.mod_eq_of_lt h.2)\n  have h4 := (t.1 v1).1 h3\n  omega\ntheorem ht : type_of% (fun v1 => (∀ x : ℕ, x % 2 = 1 ∧ x % 5 = 0 ↔ x % 10 = v1) ∧ v1 < 10) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "40.12",
+  "lane": "abstract_algebra_assembly_40_12",
+  "seed": 2,
+  "question": "Mixed Algebra Assembly. For the stated ring map f, assemble that its kernel is both a subgroup and an ideal, and give ker(f). Given Z_12, f(x)=x mod 2.",
+  "guess": "kernel={0,2,4,6,8,10}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_map_kernel(n1, n2)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 12).filter (fun x : ℕ => x % 2 = 0) = {0, 2, 4, 6, 8, 10} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 12).filter (fun x : ℕ => x % 2 = 0) = v1) → v1 = {0, 2, 4, 6, 8, 10} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.range 12).filter (fun x : ℕ => x % 2 = 0) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 2, 4, 6, 8, 10}"
+  ]
+ },
+ {
+  "stage": "40.12",
+  "lane": "abstract_algebra_assembly_40_12_edge",
+  "seed": 1,
+  "question": "Compute exactly. For the stated ring map f, assemble that its kernel is both a subgroup and an ideal, and give ker(f). Values: Z_12, f(x)=x mod 2.",
+  "guess": "kernel={0,2,4,6,8,10}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_map_kernel(n1, n2)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 12).filter (fun x : ℕ => x % 2 = 0) = {0, 2, 4, 6, 8, 10} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 12).filter (fun x : ℕ => x % 2 = 0) = v1) → v1 = {0, 2, 4, 6, 8, 10} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.range 12).filter (fun x : ℕ => x % 2 = 0) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 2, 4, 6, 8, 10}"
+  ]
+ },
+ {
+  "stage": "40.2",
+  "lane": "abstract_algebra_assembly_40_2",
+  "seed": 2,
+  "question": "Compute exactly. Compute the order of the stated element. Values: Z_6, element=2.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_add_order(n1, n2)",
+  "body": "import Mathlib\ntheorem t : addOrderOf (2 : ZMod 6) = 3 := by\n  exact (addOrderOf_eq_iff (by norm_num)).2 ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (addOrderOf (2 : ZMod 6) = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => addOrderOf (2 : ZMod 6) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "40.2",
+  "lane": "abstract_algebra_assembly_40_2_edge",
+  "seed": 1,
+  "question": "Finite-model task. Compute the order of the stated element. Inputs: Z_6, element=4.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zmod_add_order(n1, n2)",
+  "body": "import Mathlib\ntheorem t : addOrderOf (4 : ZMod 6) = 3 := by\n  exact (addOrderOf_eq_iff (by norm_num)).2 ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (addOrderOf (4 : ZMod 6) = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => addOrderOf (4 : ZMod 6) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "40.3",
+  "lane": "abstract_algebra_assembly_40_3",
+  "seed": 2,
+  "question": "Kernel and Image. Enumerate ker(f) and im(f) for the stated map. Given f:Z_6→Z_3, f(x)=x mod 3.",
+  "guess": "kernel={0,3};image={0,1,2}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_map_kernel_image(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = {0, 3} ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = {0, 1, 2} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ) (v2 : Finset ℕ), ((Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) → v1 = {0, 3} ∧ v2 = {0, 1, 2} := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) = ((Finset ℕ) → (Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 3}",
+   "{0, 1, 2}"
+  ]
+ },
+ {
+  "stage": "40.3",
+  "lane": "abstract_algebra_assembly_40_3_edge",
+  "seed": 1,
+  "question": "Compute exactly. Enumerate ker(f) and im(f) for the stated map. Values: f:Z_6→Z_3, f(x)=x mod 3.",
+  "guess": "kernel={0,3};image={0,1,2}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_map_kernel_image(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = {0, 3} ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = {0, 1, 2} := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ) (v2 : Finset ℕ), ((Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) → v1 = {0, 3} ∧ v2 = {0, 1, 2} := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => (Finset.range 6).filter (fun x : ℕ => x % 3 = 0) = v1 ∧ (Finset.range 6).image (fun x : ℕ => x % 3) = v2) = ((Finset ℕ) → (Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 3}",
+   "{0, 1, 2}"
+  ]
+ },
+ {
+  "stage": "40.5",
+  "lane": "abstract_algebra_assembly_40_5",
+  "seed": 2,
+  "question": "Quotient Construction. Find the order of the quotient G/H. Given Z_12, H={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_group_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (H : AddSubgroup (ZMod 12)) (h1 : (H : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ H) = 2 := by\n  have h2 := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup H\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (H : AddSubgroup (ZMod 12)) (h1 : (H : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ H) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : AddSubgroup (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, neg_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (H : AddSubgroup (ZMod 12)) (h1 : (H : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ H) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "40.5",
+  "lane": "abstract_algebra_assembly_40_5_edge",
+  "seed": 1,
+  "question": "Compute exactly. Find the order of the quotient G/H. Values: Z_12, H={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_group_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (H : AddSubgroup (ZMod 12)) (h1 : (H : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ H) = 2 := by\n  have h2 := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup H\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (H : AddSubgroup (ZMod 12)) (h1 : (H : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ H) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : AddSubgroup (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, neg_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (H : AddSubgroup (ZMod 12)) (h1 : (H : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ H) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "40.9",
+  "lane": "abstract_algebra_assembly_40_9",
+  "seed": 2,
+  "question": "Quotient Ring. Find the order of the quotient ring R/I. Given Z_12, I={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_ring_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ I) = 2 := by\n  have h2 := Submodule.card_eq_card_quotient_mul_card I\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : Ideal (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, smul_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "40.9",
+  "lane": "abstract_algebra_assembly_40_9_edge",
+  "seed": 1,
+  "question": "Compute exactly. Find the order of the quotient ring R/I. Values: Z_12, I={0,2,4,6,8,10}.",
+  "guess": "order=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quotient_ring_order(n1, d1)",
+  "body": "import Mathlib\ntheorem t (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}) : Nat.card (ZMod 12 ⧸ I) = 2 := by\n  have h2 := Submodule.card_eq_card_quotient_mul_card I\n  rw [Nat.card_zmod, ← SetLike.coe_sort_coe, h1, Nat.card_eq_card_toFinset] at h2\n  rw [show ({0, 2, 4, 6, 8, 10} : Set (ZMod 12)).toFinset.card = 6 by decide +kernel] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) → v1 = 2 := by\n  intro v1 h\n  let J : Ideal (ZMod 12) := { carrier := {0, 2, 4, 6, 8, 10}, add_mem' := by decide +kernel, zero_mem' := by decide +kernel, smul_mem' := by decide +kernel }\n  exact (h J rfl).symm.trans (t J rfl)\ntheorem ht : type_of% (fun v1 => ∀ (I : Ideal (ZMod 12)) (h1 : (I : Set (ZMod 12)) = {0, 2, 4, 6, 8, 10}), Nat.card (ZMod 12 ⧸ I) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "39.6",
+  "lane": "abstract_ring_39_6",
+  "seed": 2,
+  "question": "Task (field Test): Is the stated ring a field? Data: Z_4.",
+  "guess": "not_field",
+  "kind": "verdict",
+  "outcome": "not_field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : ¬ IsField (ZMod 4) := by\n  intro h1\n  obtain ⟨b, h2⟩ := h1.mul_inv_cancel (show (2 : ZMod 4) ≠ 0 by decide +kernel)\n  revert b\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "39.6",
+  "lane": "abstract_ring_39_6",
+  "seed": 4,
+  "question": "Finite ring task. Is the stated ring a field? Inputs: Z_17.",
+  "guess": "field",
+  "kind": "verdict",
+  "outcome": "field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : IsField (ZMod 17) := by\n  have h1 : Fact (Nat.Prime 17) := ⟨by norm_num⟩\n  exact Field.toIsField (ZMod 17)",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "39.6",
+  "lane": "abstract_ring_39_6_edge",
+  "seed": 1,
+  "question": "Field Test. Is the stated ring a field? Given Z_35.",
+  "guess": "not_field",
+  "kind": "verdict",
+  "outcome": "not_field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : ¬ IsField (ZMod 35) := by\n  intro h1\n  obtain ⟨b, h2⟩ := h1.mul_inv_cancel (show (5 : ZMod 35) ≠ 0 by decide +kernel)\n  revert b\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "39.6",
+  "lane": "abstract_ring_39_6_edge",
+  "seed": 28,
+  "question": "Is the stated ring a field? Here Z_5.",
+  "guess": "field",
+  "kind": "verdict",
+  "outcome": "field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : IsField (ZMod 5) := by\n  have h1 : Fact (Nat.Prime 5) := ⟨by norm_num⟩\n  exact Field.toIsField (ZMod 5)",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "39.7",
+  "lane": "abstract_ring_39_7",
+  "seed": 2,
+  "question": "Integral Domain Test. Is the stated ring an integral domain? Given Z_4.",
+  "guess": "not_domain",
+  "kind": "verdict",
+  "outcome": "not_domain",
+  "op_line": "zmod_domain_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : ¬ IsDomain (ZMod 4) := by\n  intro h1\n  have h2 := (mul_eq_zero (M₀ := ZMod 4) (a := 2) (b := 2)).1 (by decide +kernel)\n  revert h2\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "39.7",
+  "lane": "abstract_ring_39_7",
+  "seed": 4,
+  "question": "Finite ring task. Is the stated ring an integral domain? Inputs: Z_7.",
+  "guess": "domain",
+  "kind": "verdict",
+  "outcome": "domain",
+  "op_line": "zmod_domain_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : IsDomain (ZMod 7) := by\n  have h1 : Fact (Nat.Prime 7) := ⟨by norm_num⟩\n  infer_instance",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "39.7",
+  "lane": "abstract_ring_39_7_edge",
+  "seed": 1,
+  "question": "Integral Domain Test. Is the stated ring an integral domain? Given Z_15.",
+  "guess": "not_domain",
+  "kind": "verdict",
+  "outcome": "not_domain",
+  "op_line": "zmod_domain_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : ¬ IsDomain (ZMod 15) := by\n  intro h1\n  have h2 := (mul_eq_zero (M₀ := ZMod 15) (a := 3) (b := 5)).1 (by decide +kernel)\n  revert h2\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "39.7",
+  "lane": "abstract_ring_39_7_edge",
+  "seed": 28,
+  "question": "Work the finite case. Is the stated ring an integral domain? Setup: Z_11.",
+  "guess": "domain",
+  "kind": "verdict",
+  "outcome": "domain",
+  "op_line": "zmod_domain_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : IsDomain (ZMod 11) := by\n  have h1 : Fact (Nat.Prime 11) := ⟨by norm_num⟩\n  infer_instance",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "40.11",
+  "lane": "abstract_algebra_assembly_40_11",
+  "seed": 2,
+  "question": "Execute the theorem. Refute or certify the claim that the stated ring is a field. Setup: Z_13, claim=field.",
+  "guess": "field",
+  "kind": "verdict",
+  "outcome": "field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : IsField (ZMod 13) := by\n  have h1 : Fact (Nat.Prime 13) := ⟨by norm_num⟩\n  exact Field.toIsField (ZMod 13)",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "40.11",
+  "lane": "abstract_algebra_assembly_40_11",
+  "seed": 3,
+  "question": "Finite-model task. Refute or certify the claim that the stated ring is a field. Inputs: Z_21, claim=field.",
+  "guess": "not_field",
+  "kind": "verdict",
+  "outcome": "not_field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : ¬ IsField (ZMod 21) := by\n  intro h1\n  obtain ⟨b, h2⟩ := h1.mul_inv_cancel (show (3 : ZMod 21) ≠ 0 by decide +kernel)\n  revert b\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "40.11",
+  "lane": "abstract_algebra_assembly_40_11_edge",
+  "seed": 1,
+  "question": "Finite-model task. Refute or certify the claim that the stated ring is a field. Inputs: Z_19, claim=field.",
+  "guess": "field",
+  "kind": "verdict",
+  "outcome": "field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : IsField (ZMod 19) := by\n  have h1 : Fact (Nat.Prime 19) := ⟨by norm_num⟩\n  exact Field.toIsField (ZMod 19)",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "40.11",
+  "lane": "abstract_algebra_assembly_40_11_edge",
+  "seed": 14,
+  "question": "Refute or certify the claim that the stated ring is a field. Here Z_55, claim=field.",
+  "guess": "not_field",
+  "kind": "verdict",
+  "outcome": "not_field",
+  "op_line": "zmod_field_verdict(n1)",
+  "body": "import Mathlib\ntheorem t : ¬ IsField (ZMod 55) := by\n  intro h1\n  obtain ⟨b, h2⟩ := h1.mul_inv_cancel (show (5 : ZMod 55) ≠ 0 by decide +kernel)\n  revert b\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ }
+]

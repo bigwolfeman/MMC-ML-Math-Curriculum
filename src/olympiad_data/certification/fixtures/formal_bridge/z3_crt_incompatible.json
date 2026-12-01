@@ -1,0 +1,16 @@
+{
+  "expected_status": "refuted",
+  "kind": "crt_compatibility",
+  "payload": {
+    "congruences": [
+      [
+        0,
+        4
+      ],
+      [
+        1,
+        2
+      ]
+    ]
+  }
+}

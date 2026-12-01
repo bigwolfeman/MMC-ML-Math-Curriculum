@@ -1,0 +1,130 @@
+name: "stage3_full"
+description: "Complete Stage 3 fractions curriculum: simplification through negative fractions"
+
+# Default completion criteria
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+# Default checkpoint strategy
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+# Default difficulty
+default_difficulty: 1
+
+# Training mode
+mode: "mixed"
+
+# Global lookback exclusions (formatting stage is noise for fractions)
+exclude_from_lookback: ["1"]
+
+# Training parameter overrides
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+# Complete Stage 3 sequence (3.1.1 through 3.15.4)
+stages:
+  # Phase 1: Simplification (3.1.x)
+  - stage_id: "3.1.1"
+    description: "Simplification: 2-digit numerators/denominators"
+
+  - stage_id: "3.1.2"
+    description: "Simplification: 3-digit numerators/denominators"
+
+  - stage_id: "3.1.3"
+    description: "Simplification: 4-digit numerators/denominators"
+
+  # Phase 2: Foundation operations (denom 2-10)
+  - stage_id: "3.2"
+    description: "Same denominator addition/subtraction"
+
+  - stage_id: "3.3"
+    description: "Different denominator addition/subtraction (LCD)"
+
+  - stage_id: "3.4"
+    description: "Fraction multiplication"
+
+  - stage_id: "3.5"
+    description: "Fraction division (flip and multiply)"
+
+  # Phase 3: Mixed numbers (denom 2-10)
+  - stage_id: "3.6"
+    description: "Mixed number addition/subtraction"
+
+  - stage_id: "3.7.1"
+    description: "Mixed number multiplication/division"
+
+  # Phase 4: Scaled denominators
+  - stage_id: "3.7.2"
+    description: "Transition: small 2-digit denominators (10-20)"
+
+  - stage_id: "3.8"
+    description: "2-digit denominator addition/subtraction (10-99)"
+
+  - stage_id: "3.9"
+    description: "2-digit denominator multiplication/division (10-99)"
+
+  - stage_id: "3.10.1"
+    description: "3-digit denom add/sub, 1-digit numerators (#/###)"
+
+  - stage_id: "3.10.2"
+    description: "3-digit denom add/sub, 2-digit numerators (##/###)"
+
+  - stage_id: "3.10.3"
+    description: "3-digit denom add/sub, 3-digit numerators (###/###)"
+
+  - stage_id: "3.11.1"
+    description: "Mixed denom mul/div bridge (one 2-digit × one 3-digit denom)"
+
+  - stage_id: "3.11.2"
+    description: "3-digit denom mul/div, 1-digit numerators"
+
+  - stage_id: "3.11.3"
+    description: "3-digit denom mul/div, 2-digit numerators"
+
+  - stage_id: "3.11.4"
+    description: "3-digit denom mul/div, 3-digit numerators"
+
+  # Phase 5: Advanced operations
+  - stage_id: "3.12"
+    description: "Fraction comparison (cross-multiplication)"
+
+  - stage_id: "3.13.1"
+    description: "Multi-step fractions: 2-op add/sub only"
+
+  - stage_id: "3.13.2"
+    description: "Multi-step fractions: 2-op mixed (PEMDAS introduced)"
+
+  - stage_id: "3.13.3"
+    description: "Multi-step fractions: 3-op all operations"
+
+  - stage_id: "3.13.4"
+    description: "Multi-step fractions: 3-4 ops with parentheses"
+
+  - stage_id: "3.14"
+    description: "Fraction to decimal conversion"
+
+  # Phase 6: Negative fractions
+  - stage_id: "3.15.1"
+    description: "Negative fraction addition/subtraction"
+
+  - stage_id: "3.15.2"
+    description: "Negative fraction multiplication/division (sign rules)"
+
+  - stage_id: "3.15.3.1"
+    description: "Negative fraction mixed ops (2-op, small denoms)"
+
+  - stage_id: "3.15.3.2"
+    description: "Negative fraction mixed ops (2-op, larger denoms)"
+
+  - stage_id: "3.15.3.3"
+    description: "Negative fraction mixed ops (3-op)"
+
+  - stage_id: "3.15.4"
+    description: "Negative fraction comparison"

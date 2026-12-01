@@ -1,0 +1,41 @@
+# @package _global_
+
+defaults:
+  - /model: morph_seed_d512_4pre_full_vocab
+  - /trainer: seed_bf16
+  - /data: stage1_joint_mix
+  - /curriculum: stage1_joint_then_full
+  - /eval: nlp_math_transition_v2
+  - _self_
+
+run:
+  name: morph-seed-d512-4pre-euclid-fresh-shards-v2
+  description: Four-prelude MORPH curriculum with explicit Euclidean fraction traces and deterministic fresh shard epochs
+  mode: sequential
+  seed: 20260710
+  resume_from_stage: null
+  exclude_from_lookback: [bundle.stage1_joint_prior_v1]
+  checkpoint_dir: checkpoints/morph_seed_d512_4pre_euclid_fresh_shards_v2
+  default_completion:
+    mode: aime_accuracy
+    consecutive_perfect_evals: 3
+    timeout_steps: null
+  # MORPH uses one graduation contract across the full Olympiad schedule.
+  # Fragment-local historical values (typically 6) must not override it.
+  enforce_default_aime_completion: true
+  default_checkpoint:
+    mode: interval
+    interval_steps: ${trainer.save_every}
+    save_optimizer: true
+    save_curriculum: true
+
+wandb:
+  enabled: true
+  project: MORPH-Math
+  entity: null
+  tags: [morph-seed, stage1-joint, full-vocab, ternary-qat, d512, topology-4-0-0, explicit-euclid, fresh-shard-epochs]
+  log_full_resolved_config: true
+
+runtime:
+  output_dir: ${hydra:runtime.output_dir}
+  frozen_config_filename: resolved_config.yaml

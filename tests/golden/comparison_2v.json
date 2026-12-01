@@ -1,0 +1,3293 @@
+{
+  "generator_name": "comparison_2v",
+  "generated_at": "2026-12-01T02:09:04.726817+00:00",
+  "python_version": "3.11.14",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $623 \\geq 5,242$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$623$ vs $5,242$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$623 < 5,242$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[623 \u2265 5,242] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $220 \\gt 9,117$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$220$ vs $9,117$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$220 < 9,117$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[220 > 9,117] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $6,048 < 6,049$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$6,048$ vs $6,049$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6,048 < 6,049$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[6,048 < 6,049] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $718 > 8,766$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$718$ vs $8,766$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$718 < 8,766$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[718 > 8,766] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,476 \\gt 3,539$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$2,476$ vs $3,539$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,476 < 3,539$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,476 > 3,539] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,628 = 8,628$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$8,628$ vs $8,628$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,628 = 8,628$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,628 = 8,628] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $1,007 == 1,603$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$1,007$ vs $1,603$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 < 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1,007 < 1,603$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[1,007 = 1,603] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,186 \\leq 940$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$2,186$ vs $940$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,186 > 940$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,186 \u2264 940] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $821 > 4,164$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$821$ vs $4,164$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$821 < 4,164$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[821 > 4,164] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,049 \\geq 987$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$4,049$ vs $987$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,049 > 987$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,049 \u2265 987] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,376 == 4,376$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$4,376$ vs $4,376$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,376 = 4,376$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,376 = 4,376] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,111 >= 9,320$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$4,111$ vs $9,320$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,111 < 9,320$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,111 \u2265 9,320] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $7,252 \\geq 7,250$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$7,252$ vs $7,250$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7,252 > 7,250$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[7,252 \u2265 7,250] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $782 <= 780$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$782$ vs $780$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$782 > 780$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[782 \u2264 780] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $5,190 < 852$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$5,190$ vs $852$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5,190 > 852$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[5,190 < 852] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $343 > 344$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$343$ vs $344$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$343 < 344$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[343 > 344] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,319 <= 4,713$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$8,319$ vs $4,713$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,319 > 4,713$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,319 \u2264 4,713] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $5,745 == 5,744$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$5,745$ vs $5,744$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5,745 > 5,744$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[5,745 = 5,744] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,923 \\gt 4,921$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$4,923$ vs $4,921$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,923 > 4,921$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,923 > 4,921] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $502 \\neq 503$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$502$ vs $503$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$502 < 503$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[502 \u2260 503] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $790 != 2,663$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$790$ vs $2,663$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$790 < 2,663$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[790 \u2260 2,663] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,849 \\gt 4,539$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$8,849$ vs $4,539$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,849 > 4,539$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,849 > 4,539] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,975 > 2,977$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$2,975$ vs $2,977$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,975 < 2,977$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,975 > 2,977] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $414 <= 706$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$414$ vs $706$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$414 < 706$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[414 \u2264 706] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $298 != 271$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$298$ vs $271$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$298 > 271$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[298 \u2260 271] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $992 \u2265 412$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$992$ vs $412$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$992 > 412$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[992 \u2265 412] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $9,913 \\neq 715$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$9,913$ vs $715$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9,913 > 715$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[9,913 \u2260 715] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,211 != 4,217$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$2,211$ vs $4,217$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,211 < 4,217$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,211 \u2260 4,217] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $753 \\lt 235$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$753$ vs $235$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$753 > 235$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[753 < 235] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $9,361 == 9,361$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$9,361$ vs $9,361$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9,361 = 9,361$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[9,361 = 9,361] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $149 = 363$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$149$ vs $363$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$149 < 363$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[149 = 363] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $1,708 < 242$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$1,708$ vs $242$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1,708 > 242$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[1,708 < 242] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,896 < 815$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$4,896$ vs $815$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,896 > 815$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,896 < 815] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $590 = 590$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$590$ vs $590$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$590 = 590$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[590 = 590] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $130 == 130$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$130$ vs $130$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$130 = 130$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[130 = 130] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $985 == 985$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$985$ vs $985$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$985 = 985$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[985 = 985] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $996 <= 996$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$996$ vs $996$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$996 = 996$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[996 \u2264 996] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $548 != 9,651$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$548$ vs $9,651$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$548 < 9,651$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[548 \u2260 9,651] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $814 \u2260 475$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$814$ vs $475$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$814 > 475$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[814 \u2260 475] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $325 > 505$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$325$ vs $505$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$325 < 505$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[325 > 505] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $389 >= 780$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$389$ vs $780$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$389 < 780$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[389 \u2265 780] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $691 \\geq 693$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$691$ vs $693$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$691 < 693$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[691 \u2265 693] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,657 != 4,655$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$4,657$ vs $4,655$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,657 > 4,655$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,657 \u2260 4,655] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,577 \\lt 478$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$2,577$ vs $478$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,577 > 478$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,577 < 478] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $330 \u2265 488$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$330$ vs $488$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$330 < 488$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[330 \u2265 488] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $446 \\leq 5,967$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$446$ vs $5,967$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$446 < 5,967$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[446 \u2264 5,967] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $697 < 650$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$697$ vs $650$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$697 > 650$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[697 < 650] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $5,217 \\leq 5,217$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$5,217$ vs $5,217$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5,217 = 5,217$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[5,217 \u2264 5,217] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,141 = 8,141$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$8,141$ vs $8,141$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,141 = 8,141$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,141 = 8,141] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $870 < 9,376$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$870$ vs $9,376$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$870 < 9,376$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[870 < 9,376] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,752 \u2265 885$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$8,752$ vs $885$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,752 > 885$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,752 \u2265 885] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $940 \\gt 336$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$940$ vs $336$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$940 > 336$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[940 > 336] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $7,665 \u2264 7,665$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$7,665$ vs $7,665$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7,665 = 7,665$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[7,665 \u2264 7,665] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $614 == 8,908$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$614$ vs $8,908$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$614 < 8,908$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[614 = 8,908] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $7,232 \\gt 8,987$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$7,232$ vs $8,987$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7,232 < 8,987$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[7,232 > 8,987] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $857 < 409$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$857$ vs $409$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$857 > 409$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[857 < 409] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,783 = 4,783$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$4,783$ vs $4,783$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,783 = 4,783$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,783 = 4,783] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $626 \\lt 428$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$626$ vs $428$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$626 > 428$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[626 < 428] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $297 == 297$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$297$ vs $297$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$297 = 297$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[297 = 297] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $3,231 > 3,232$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$3,231$ vs $3,232$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 < 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3,231 < 3,232$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[3,231 > 3,232] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $337 \\leq 335$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$337$ vs $335$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$337 > 335$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[337 \u2264 335] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $400 \u2265 401$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$400$ vs $401$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 < 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$400 < 401$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[400 \u2265 401] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $417 == 417$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$417$ vs $417$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$417 = 417$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[417 = 417] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,426 \u2265 7,335$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$2,426$ vs $7,335$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,426 < 7,335$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,426 \u2265 7,335] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,334 >= 4,334$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$4,334$ vs $4,334$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,334 = 4,334$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,334 \u2265 4,334] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $569 \\geq 571$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$569$ vs $571$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$569 < 571$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[569 \u2265 571] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $401 < 5,195$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$401$ vs $5,195$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$401 < 5,195$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[401 < 5,195] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $7,804 \\lt 7,805$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$7,804$ vs $7,805$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7,804 < 7,805$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[7,804 < 7,805] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $580 != 542$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$580$ vs $542$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$580 > 542$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[580 \u2260 542] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $720 != 719$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$720$ vs $719$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$720 > 719$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[720 \u2260 719] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $3,234 < 6,278$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$3,234$ vs $6,278$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3,234 < 6,278$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[3,234 < 6,278] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,264 \u2264 258$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$4,264$ vs $258$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,264 > 258$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,264 \u2264 258] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $815 \\lt 9,912$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$815$ vs $9,912$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$815 < 9,912$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[815 < 9,912] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,552 \u2264 8,552$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$8,552$ vs $8,552$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,552 = 8,552$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,552 \u2264 8,552] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $224 = 223$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$224$ vs $223$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$224 > 223$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[224 = 223] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $9,422 \\geq 789$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$9,422$ vs $789$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9,422 > 789$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[9,422 \u2265 789] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $154 \u2264 5,865$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$154$ vs $5,865$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$154 < 5,865$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[154 \u2264 5,865] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $940 <= 942$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$940$ vs $942$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 < 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$940 < 942$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[940 \u2264 942] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $1,559 \\gt 1,558$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$1,559$ vs $1,558$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 > 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1,559 > 1,558$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[1,559 > 1,558] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $351 > 841$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$351$ vs $841$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$351 < 841$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[351 > 841] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $9,729 \u2264 6,982$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$9,729$ vs $6,982$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9,729 > 6,982$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[9,729 \u2264 6,982] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $1,284 == 8,846$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$1,284$ vs $8,846$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1,284 < 8,846$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[1,284 = 8,846] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $796 > 3,735$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$796$ vs $3,735$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$796 < 3,735$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[796 > 3,735] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $487 >= 3,098$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$487$ vs $3,098$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$487 < 3,098$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[487 \u2265 3,098] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $104 \\neq 9,547$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$104$ vs $9,547$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$104 < 9,547$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[104 \u2260 9,547] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $4,645 \\gt 296$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$4,645$ vs $296$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4,645 > 296$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[4,645 > 296] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,141 \\lt 824$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$2,141$ vs $824$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,141 > 824$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,141 < 824] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $872 \\gt 6,495$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$872$ vs $6,495$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$872 < 6,495$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[872 > 6,495] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $1,236 \u2265 639$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$1,236$ vs $639$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1,236 > 639$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[1,236 \u2265 639] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $972 \\lt 6,640$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$972$ vs $6,640$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$972 < 6,640$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[972 < 6,640] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $6,813 \\gt 8,393$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$6,813$ vs $8,393$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6,813 < 8,393$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[6,813 > 8,393] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,210 \\lt 569$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$8,210$ vs $569$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,210 > 569$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,210 < 569] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $582 \u2265 9,563$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$582$ vs $9,563$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$582 < 9,563$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[582 \u2265 9,563] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $463 \\geq 2,504$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$463$ vs $2,504$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$463 < 2,504$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[463 \u2265 2,504] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $8,056 == 8,056$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$8,056$ vs $8,056$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8,056 = 8,056$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[8,056 = 8,056] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $129 = 128$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$129$ vs $128$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 > 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$129 > 128$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[129 = 128] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $2,572 <= 2,574$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 7,
+        "steps": [
+          {
+            "content": "$2,572$ vs $2,574$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2,572 < 2,574$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[2,572 \u2264 2,574] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $1,360 > 671$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$1,360$ vs $671$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 > 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1,360 > 671$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[1,360 > 671] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $528 \\leq 1,962$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$528$ vs $1,962$",
+            "operation": "align"
+          },
+          {
+            "content": "$0 < 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$528 < 1,962$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[528 \u2264 1,962] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $354 \\geq 236$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$354$ vs $236$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$354 > 236$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[354 \u2265 236] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    }
+  ]
+}

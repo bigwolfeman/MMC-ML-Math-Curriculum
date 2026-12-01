@@ -1,0 +1,110 @@
+name: "stage41_57_rounded_closure_bundled"
+description: "Stages 41-56 rounded math coverage closure bundled by topic lane (stage 57 retired/folded into the 24-27 proof band; name kept for existing curriculum-yaml references)"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "bundle.41.combinatorial_modeling"
+    description: "Bijections, encodings, involutions, Catalan models, and lattice path atoms"
+    sample_stages: ["41.1", "41.2", "41.3", "41.4", "41.5", "41.6"]
+    eval_stages: ["41.1", "41.2", "41.3", "41.4", "41.5", "41.6"]
+
+  - stage_id: "bundle.42.combinatorial_counting_proofs"
+    description: "Double counting, graph extremal bounds, pigeonhole variants, coloring, and expectation witnesses"
+    sample_stages: ["42.1", "42.2", "42.3", "42.4", "42.5", "42.6"]
+    eval_stages: ["42.1", "42.2", "42.3", "42.4", "42.5", "42.6"]
+
+  - stage_id: "bundle.43.generating_functions_orbits"
+    description: "Generating functions, recurrences, Catalan extraction, Burnside tables, and partition products"
+    sample_stages: ["43.1", "43.2", "43.3", "43.4", "43.5", "43.6"]
+    eval_stages: ["43.1", "43.2", "43.3", "43.4", "43.5", "43.6"]
+
+  - stage_id: "bundle.44.inequality_method_selection"
+    description: "Normalization choices, theorem legality, sign gates, and SOS residual checks"
+    sample_stages: ["44.1", "44.2", "44.3", "44.4", "44.5", "44.6"]
+    eval_stages: ["44.1", "44.2", "44.3", "44.4", "44.5", "44.6"]
+
+  - stage_id: "bundle.45.inequality_equality_smoothing"
+    description: "Equality ledgers, uvw/pqr reductions, smoothing, boundary audits, and proof assembly"
+    sample_stages: ["45.1", "45.2", "45.3", "45.4", "45.5", "45.6"]
+    eval_stages: ["45.1", "45.2", "45.3", "45.4", "45.5", "45.6"]
+
+  - stage_id: "bundle.46.functional_equation_dependency_graphs"
+    description: "Substitution nodes, fixed points, injective/surjective bootstraps, and FE dependency assembly"
+    sample_stages: ["46.1", "46.2", "46.3", "46.4", "46.5", "46.6"]
+    eval_stages: ["46.1", "46.2", "46.3", "46.4", "46.5", "46.6"]
+
+  - stage_id: "bundle.47.functional_equation_classification"
+    description: "Finite additive/multiplicative classification, periodicity, contradiction paths, and table rejection"
+    sample_stages: ["47.1", "47.2", "47.3", "47.4", "47.5", "47.6"]
+    eval_stages: ["47.1", "47.2", "47.3", "47.4", "47.5", "47.6"]
+
+  - stage_id: "bundle.48.geometry_auxiliary_construction"
+    description: "Cyclic, tangent, parallel, angle chase, midpoint, and synthetic assembly repairs"
+    sample_stages: ["48.1", "48.2", "48.3", "48.4", "48.5", "48.6"]
+    eval_stages: ["48.1", "48.2", "48.3", "48.4", "48.5", "48.6"]
+
+  - stage_id: "bundle.49.geometry_transform_synthesis"
+    description: "Complex rotations, inversion, barycentric/mass, roots of unity, and transform assembly"
+    sample_stages: ["49.1", "49.2", "49.3", "49.4", "49.5", "49.6"]
+    eval_stages: ["49.1", "49.2", "49.3", "49.4", "49.5", "49.6"]
+
+  - stage_id: "bundle.50.number_theory_selection"
+    description: "Valuations, orders, theorem gates, modulus selection, residues, and divisor ledgers"
+    sample_stages: ["50.1", "50.2", "50.2.1", "50.2.2", "50.2.3", "50.2.4", "50.3", "50.3.1", "50.3.2", "50.3.3", "50.3.4", "50.4", "50.5", "50.6"]
+    eval_stages: ["50.1", "50.2", "50.2.1", "50.2.2", "50.2.3", "50.2.4", "50.3", "50.3.1", "50.3.2", "50.3.3", "50.3.4", "50.4", "50.5", "50.6"]
+
+  - stage_id: "bundle.51.number_theory_proof_assembly"
+    description: "Non-coprime CRT, descent, Vieta jumping, multiplicative functions, Pell recurrences, and NT assembly"
+    sample_stages: ["51.1", "51.2", "51.2.1", "51.2.2", "51.2.3", "51.2.4", "51.3", "51.3.1", "51.3.2", "51.3.3", "51.3.4", "51.4", "51.5", "51.5.1", "51.5.2", "51.5.3", "51.5.4", "51.6"]
+    eval_stages: ["51.1", "51.2", "51.2.1", "51.2.2", "51.2.3", "51.2.4", "51.3", "51.3.1", "51.3.2", "51.3.3", "51.3.4", "51.4", "51.5", "51.5.1", "51.5.2", "51.5.3", "51.5.4", "51.6"]
+
+  - stage_id: "bundle.52.real_analysis_proof_calculus"
+    description: "Sequence witnesses, monotone convergence, epsilon-delta atoms, continuity, sup/inf, and series tests"
+    sample_stages: ["52.1", "52.2", "52.3", "52.4", "52.5", "52.6", "52.6.1", "52.6.2", "52.6.3", "52.6.4"]
+    eval_stages: ["52.1", "52.2", "52.3", "52.4", "52.5", "52.6", "52.6.1", "52.6.2", "52.6.3", "52.6.4"]
+
+  - stage_id: "bundle.53.probability_statistics_ii"
+    description: "Bayes odds, independence/disjointness, variance/covariance, support boundaries, intervals, and CLT atoms"
+    sample_stages: ["53.1", "53.2", "53.3", "53.4", "53.5", "53.6"]
+    eval_stages: ["53.1", "53.2", "53.3", "53.4", "53.5", "53.6"]
+
+  - stage_id: "bundle.54.linear_algebra_proofs"
+    description: "Rank-nullity, diagonalization gates, projections, definiteness, change of basis, and factorizations"
+    sample_stages: ["54.1", "54.2", "54.2.1", "54.2.2", "54.2.3", "54.2.4", "54.2.5", "54.3", "54.4", "54.5", "54.6"]
+    eval_stages: ["54.1", "54.2", "54.2.1", "54.2.2", "54.2.3", "54.2.4", "54.2.5", "54.3", "54.4", "54.5", "54.6"]
+
+  - stage_id: "bundle.55.discrete_algorithms_invariants"
+    description: "Recurrence induction, graph traversal invariants, topological order, shortest paths, DP, and automata"
+    sample_stages: ["55.1", "55.2", "55.3", "55.4", "55.5", "55.5.1", "55.5.2", "55.5.3", "55.5.4", "55.6"]
+    eval_stages: ["55.1", "55.2", "55.3", "55.4", "55.5", "55.5.1", "55.5.2", "55.5.3", "55.5.4", "55.6"]
+
+  - stage_id: "bundle.56.abstract_algebra_ii"
+    description: "Orbit-stabilizer, Sylow-lite, products/quotients, ideals, field extensions, and irreducibility"
+    sample_stages: ["56.1", "56.2", "56.3", "56.4", "56.5", "56.6"]
+    eval_stages: ["56.1", "56.2", "56.3", "56.4", "56.5", "56.6"]
+
+  # Stage 57 (Formal Proof Atom Bootcamp) RETIRED from the curriculum sequence
+  # per the maintainer's 2026-07-19 ruling: its seven families fold 1:1 into the 24-27
+  # ATOMS/REFUTE/DESCENT/GEO proof-machinery band (see TRACES.md §2.3 fold map,
+  # now trained by configs/runs/stage17_24_proof_bundled.yaml). The 57.x
+  # generators and rounded_closure oracle ops are intentionally RETAINED as
+  # donor code for the ported recompute logic and are simply no longer
+  # scheduled here. Do not re-add bundle.57 without re-opening that ruling.

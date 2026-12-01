@@ -1,0 +1,54 @@
+name: "stage2_debug"
+description: "Quick debug configuration for testing run system (short stages, fast completion)"
+
+# Debug mode: complete after just a few steps
+default_completion:
+  mode: "steps"
+  max_steps: 100
+  timeout_steps: 200
+
+# Debug checkpointing: save on completion only
+default_checkpoint:
+  mode: "on_complete"
+  save_optimizer: false  # Smaller checkpoints for debugging
+  save_curriculum: true
+
+# Default difficulty
+default_difficulty: 0.5
+
+# Training mode: sequential for easier debugging
+mode: "sequential"
+
+# Global lookback exclusions
+exclude_from_lookback: ["1"]
+
+# Training parameter overrides (small for fast iteration)
+batch_size: 8
+learning_rate: 1.0e-4
+eval_every: 50
+
+# Just first 3 stages for quick testing
+stages:
+  - stage_id: "2.1"
+    description: "Debug: Addition"
+    difficulty: 0.3
+    completion:
+      mode: "steps"
+      max_steps: 50
+      timeout_steps: 100
+
+  - stage_id: "2.2"
+    description: "Debug: Subtraction"
+    difficulty: 0.3
+    completion:
+      mode: "steps"
+      max_steps: 50
+      timeout_steps: 100
+
+  - stage_id: "2.3"
+    description: "Debug: Multiplication"
+    difficulty: 0.4
+    completion:
+      mode: "steps"
+      max_steps: 50
+      timeout_steps: 100

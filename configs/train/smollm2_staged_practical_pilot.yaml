@@ -1,0 +1,79 @@
+# @package _global_
+#
+# SmolLM2-135M on the PRACTICAL phased curriculum (Phase B only), a short
+# pilot of the tool channel end to end (Spec 03 T-213): the base model, the
+# Spec 03 §3.1 pool of bands 2-6, held-out tool eval at every eval window.
+#
+#   CUDA_VISIBLE_DEVICES=0 WANDB_MODE=offline ./.venv/bin/python src/train_olympiad.py --hydra \
+#       --config-name train/smollm2_staged_practical_pilot
+#
+# Differences from a production SmolLM2 run, each a pilot choice:
+# - curriculum.tool_pool.dir: the bands 2-6 pool (admission at b59c8c6,
+#   Python, seeds 1-400), not the full data/tool_pool/spec03_b2-84 pool (T-609).
+# - model.identity_gate_report: the G-01 report of this start point written
+#   by scripts/smollm2_identity_gate.py for the pilot.
+# - trainer: 300 steps, eval every 100, batch 16 (the workstation UPS),
+#   learning rate 1e-4 with 30 warmup steps. Tool eval: 8 held-out rows per
+#   eval member (Spec 02 §8.1 says 128) and a 256-token cap (the trainer
+#   refuses a cap below the longest held-out gold record, so no correct
+#   answer is cut). The canvas recomputes the whole prefix each step; a
+#   window over the ~50 band-2 members at 128 rows and 512 tokens would take
+#   longer than the pilot's training.
+
+defaults:
+  - /model: smollm2_135m
+  - /trainer: seed_bf16
+  - /data: smollm2_think_boxed
+  - /curriculum: smollm2_staged_practical
+  - /eval: nlp_math_transition_v2
+  - _self_
+
+model:
+  identity_gate_report: ignored/spec03/s3-tr/gate_base/identity_gate_report.json
+
+curriculum:
+  tool_pool:
+    dir: data/tool_pool/spec03_b2-6
+
+trainer:
+  max_steps: 300
+  batch_size: 16
+  learning_rate: 1.0e-4
+  warmup_steps: 30
+  eval_every: 100
+  save_every: 100
+  checkpoint_keep_last: 3
+  tool_eval_rows_per_stage: 8
+  tool_eval_max_new_tokens: 256
+
+run:
+  name: smollm2-135m-practical-pilot-b2-6
+  description: Spec 03 T-213 pilot, SmolLM2-135M base on Phase B of the practical phased curriculum, tool pool bands 2-6
+  mode: sequential
+  seed: 20260930
+  resume_from_stage: null
+  exclude_from_lookback: []
+  checkpoint_dir: ignored/spec03/s3-tr/ckpt_pilot
+  default_completion:
+    mode: loss
+    loss_threshold: 0.001
+    loss_window: 3
+    timeout_steps: 20000
+    on_timeout: advance
+  enforce_default_aime_completion: false
+  default_checkpoint:
+    mode: interval
+    interval_steps: ${trainer.save_every}
+    save_optimizer: false
+    save_curriculum: true
+
+wandb:
+  enabled: true
+  project: olympiad-smollm2-pilot
+  entity: null
+  tags: [smollm2-135m, phased-practical, tool-channel, spec03-t213, bands-2-6]
+  log_full_resolved_config: true
+
+runtime:
+  output_dir: ${hydra:runtime.output_dir}
+  frozen_config_filename: resolved_config.yaml

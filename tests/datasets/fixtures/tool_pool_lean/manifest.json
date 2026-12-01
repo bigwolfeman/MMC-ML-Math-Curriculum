@@ -1,0 +1,6 @@
+{
+ "note": "S3-LN fixture: real rows of the LN-5 Lean admission (bands 14 and 24-27, seeds 1-400, 2026-10-01; ignored/spec03/s3-ln/admit)",
+ "admitted": 24,
+ "bands": "14,24-27",
+ "tools": "lean"
+}

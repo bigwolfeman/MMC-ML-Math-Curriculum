@@ -1,0 +1,175 @@
+# Specification data only. This is not accepted by a current training runner.
+specification:
+  id: olympiad.atomic_math_v2.1
+  status: specified_not_implemented
+  date: '2026-09-05'
+  canonical_target_per_visible_setup: true
+  method_selection_consumer: rl
+  initial_checkpoint_policy: existing_learned_model
+  primary_format: checkpoint_compatible_symbolic
+  proof_format: explicitly_requested_restricted_lean
+  required_launch_bindings:
+    - source_checkpoint_path_and_sha256
+    - source_resolved_config_and_model_tensor_manifest
+    - tokenizer_identity_and_token_id_map
+    - implementation_commit
+    - dataset_and_split_manifests
+    - lean_mathlib_interface_lock_and_environment_digest
+    - pilot_selected_learning_rate
+    - hardware_qualified_batch_and_power_profile
+
+training:
+  forcing: teacher
+  precision: bf16
+  gradient_dtype: fp32
+  gradient_accumulation: 1
+  gradient_checkpointing: false
+  reference_physical_batch_size: 48
+  seed_context_tokens: 512
+  optimizer:
+    name: adamw
+    beta1: 0.9
+    beta2: 0.999
+    eps: 1.0e-8
+    weight_decay: 0.01
+    max_grad_norm: 1.0
+  scheduler:
+    name: cosine_by_target_tokens
+    warmup_fraction: 0.02
+    full_warmup_target_tokens_cap: 1000000
+    min_lr_ratio: 0.1
+  full_max_target_tokens: 12000000000
+  current_focus_fraction: 0.70
+  retention_fraction: 0.30
+  preview_fraction: 0.0
+  retention_all_learned_domains: true
+  minimum_changed_lesson_target_tokens: 1000000
+  minimum_unchanged_lesson_target_tokens: 0
+  development_every_lesson_target_tokens: 250000
+  checkpoint_every_target_tokens: 5000000
+  keep_latest_periodic_checkpoints: 5
+  loss_weights:
+    mathematical_trace: 1.0
+    numeric_answer: 5.0
+    proof_tokens: 1.0
+    proof_completion_marker: 1.0
+    structural_delimiters: 1.0
+  online_wandb_required: true
+  full_resolved_config_required: true
+
+pilot:
+  source_initialization: same_checkpoint_for_every_candidate
+  learning_rates: [0.00003, 0.0001, 0.0003]
+  target_tokens_per_candidate: 2000000
+  selection_seed: 20260905
+  confirmation_seeds: [20260906, 20260907]
+  restart_full_run_from_source: true
+  lesson_ids:
+    - pilot.arithmetic.add
+    - pilot.fractions.euclid
+    - pilot.algebra.substitution
+    - pilot.algebra.cancellation_conditions
+    - pilot.algebra.inequality_sign
+    - pilot.number_theory.modular_inverse
+    - pilot.linear_algebra.least_squares
+    - pilot.probability.total_expectation
+    - pilot.proof.residue_cases
+    - pilot.proof.minimal_counterexample
+    - pilot.proof.induction
+    - pilot.proof.nested_scope
+    - pilot.proof.existential_witness
+    - pilot.repair.first_invalid_rewrite
+    - pilot.composition.shared_intermediate
+    - pilot.composition.geometry_determinant
+  changed_primary_lesson_ids:
+    - pilot.algebra.cancellation_conditions
+    - pilot.algebra.inequality_sign
+    - pilot.proof.minimal_counterexample
+    - pilot.proof.induction
+    - pilot.proof.nested_scope
+    - pilot.proof.existential_witness
+    - pilot.repair.first_invalid_rewrite
+    - pilot.composition.shared_intermediate
+
+evaluation:
+  replay_setups_per_lesson: 128
+  nuisance_seeds_per_setup: 8
+  fresh_processes_minimum: 2
+  pilot_development_examples_per_lesson: 512
+  retention_examples_per_domain_minimum: 512
+  graduation_examples_per_evaluation: 128
+  consecutive_perfect_evaluations: 3
+  acquisition_gain_percentage_points: 5.0
+  acquisition_baseline_ceiling: 0.95
+  acquisition_ceiling_post_accuracy: 0.98
+  pilot_valid_canonical_completion_minimum: 0.95
+  structural_target_top1_minimum: 0.99
+  retained_overall_delta_minimum_pp: -2.0
+  retained_domain_delta_minimum_pp: -5.0
+  retained_overall_ci_lower_minimum_pp: -3.0
+  locked_examples_per_domain_minimum: 512
+  locked_composition_examples_minimum: 1024
+  locked_composition_macro_minimum: 0.90
+  locked_domain_minimum: 0.80
+  paired_bootstrap_resamples: 10000
+  paired_bootstrap_seed: 20260908
+  confidence_level: 0.95
+
+rl:
+  action_result_mode: predict_result
+  planning_allowed: true
+  initial_policy_credit: action_tokens_only
+  training_sampling: independent_trajectories
+  training_group_key: exact_task_and_behavior_policy
+  trajectories_per_task: 8
+  temperature: 0.8
+  top_p: 1.0
+  optimizer: adamw
+  learning_rate: 0.00001
+  clip_epsilon: 0.2
+  max_grad_norm: 1.0
+  advantage_epsilon: 1.0e-8
+  optimizer_passes_per_group: 1
+  initial_rl_max_action_tokens: 5000000
+  retention_evaluation_every_action_tokens: 500000
+  entropy_bonus: 0.0
+  kl_coefficient: 0.0
+  per_call_input_tokens_max: 384
+  per_call_completion_tokens_max: 128
+  per_call_planning_tokens_max: 32
+  group_infrastructure_retry_limit: 2
+  proof_artifact_bytes_max: 1048576
+  worker_memory_bytes_max: 4294967296
+  terminal_success_reward: 1.0
+  terminal_failure_reward: 0.0
+  infrastructure_failure_trainable: false
+  intermediate_validity_reward: 0.0
+  partial_numeric_reward: false
+  search:
+    initial: bounded_best_first
+    baseline: single_trajectory_sampling
+    max_expanded_states: 256
+    children_per_expansion: 4
+    score: cumulative_action_log_probability_minus_depth_cost
+    depth_cost: 0.01
+  max_actions_per_path: 64
+  max_action_bytes: 4096
+  max_episode_policy_tokens: 32768
+  max_action_seconds: 5
+  max_episode_seconds: 120
+  max_action_heartbeats: 200000
+  max_live_snapshots: 256
+  max_open_goals: 64
+  independent_attempt_counts: [1, 8, 32]
+  allowed_axioms: [propext, Classical.choice, Quot.sound]
+  native_decide_allowed: false
+  generic_automation_allowed_by_default: false
+
+hardware:
+  profile: workstation_5090_proposed
+  training_models_per_gpu: 1
+  proposed_gpu_power_limit_watts: 450
+  data_workers: 1
+  lean_workers: 2
+  prefetch_count: 4
+  measured_preflight_required: true

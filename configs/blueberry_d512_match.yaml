@@ -1,0 +1,83 @@
+# Blueberry (vanilla dense transformer) A/B control, SIZE-MATCHED to morph_seed_512:
+# same d_model=512 and n_layers=8 (4 prelude + 4 coda in morph terms) and d_ff=1376.
+# Purpose: isolate architecture from curriculum/LR — does a plain transformer learn
+# the stage-2 carry vector cleanly where the morph seed goes confident-wrong?
+# Uses the SAME v2 compact vocab so it's apples-to-apples. LR comes from the --run
+# config (morph_math = 3.0e-4 now). Run with:
+#   ./.venv/bin/python src/train_olympiad.py --run morph_math \
+#     --config configs/blueberry_d512_match.yaml --model blueberry
+#
+# NOTE: param count won't match exactly (~23M vs morph's ~42.7M) — morph's HC /
+# retention / CSA-HCA machinery adds params. This matches WIDTH and DEPTH, which is
+# the architectural control the maintainer asked for ("same layer and dim count").
+
+model:
+  vocab_size: 49169
+  d_model: 512
+  n_heads: 8                 # head_dim 64 (standard)
+  n_layers: 8
+  d_ff: 1376                 # match morph_seed (not the usual 4x)
+
+  max_seq_len: 512
+  window_size: 256
+  causal: true
+  rope_base: 10000.0
+
+  dropout: 0.0
+  attention_dropout: 0.0
+  tie_weights: true
+
+teacher_forcing:
+  enabled: false
+
+training:
+  batch_size: 32
+  seq_len: 512
+  learning_rate: 3.0e-4      # matches morph_seed design; --run morph_math overrides to same
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+  max_steps: 1000000
+  warmup_steps: 1000
+  use_amp: true
+  gradient_checkpointing: false
+
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  window_size: 1000
+  eval_window: 6
+  eval_aime_threshold: 1.0
+  eval_loss_threshold: 0.1
+  grok_threshold: 0.003
+  grok_window: 600
+
+checkpointing:
+  checkpoint_dir: "checkpoints/blueberry_d512_match"
+  save_every: 100000
+  keep_last: 2
+
+logging:
+  log_every: 10
+  eval_every: 100
+
+wandb:
+  project: "MORPH-Math-Test"
+  tags:
+    - "blueberry"
+    - "d512-match"
+    - "ab-control"
+
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v2
+
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

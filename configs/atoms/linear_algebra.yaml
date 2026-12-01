@@ -1,0 +1,1336 @@
+domain: linear_algebra
+version: 1
+maintainer_notes: >
+  Scope: vectors (span/independence/basis/coordinates), matrix algebra, solving
+  systems, determinants, eigen-theory, inner product spaces, structured
+  matrices, decompositions/numerics, and applications/bridges. Coverage was
+  measured from source, not stage titles, per the project rule (36.4
+  "Product and Chain Rule" precedent). Bands checked: 32 (Linear Algebra I,
+  13 stages, `generators/linear_algebra.py`), 33 (Linear Algebra II, 16
+  stages, same file), 54 (Linear Algebra Proofs, 12 stages,
+  `generators/rounded_closure_bandc.py` via `_bandc.build` dispatch — NOTE the
+  fallback path in `generators/rounded_closure.py::_build_linear_algebra_data`
+  is DEAD CODE for every stage 54.x because `_bandc.build` always returns
+  non-None for those ids; do not cite the fallback as evidence), 69.3/69.4
+  (`generators/optimization/numerical_sequential.py`), 76.4/76.6
+  (`generators/verified_goal_breadth_c2.py` + renderer
+  `generators/verified_goal_steps_c2.py`), 37.5-37.8
+  (`generators/ml_math_bridge.py`), 11.19 (`generators/geometry/
+  vector_matrix_bridge.py`), 11.6 (`generators/geometry/synthesis_strategy.py`).
+
+  Two linear-algebra atoms were found living under GEOMETRY band 64
+  (projective/affine/Möbius bridge, `generators/geometry/
+  projective_affine_bridge.py`): determinant multiplicativity (64.6,
+  `det(FG)=det(F)·det(G)` as a genuine check) and determinant-as-area-scaling
+  (64.4 `area_scale`, `area'=|det(A)|·area`). Neither appears under band 32/33
+  or would be found by scanning those bands alone.
+
+  Systemic duplication found, not itself a defect: single-column (1-predictor)
+  least-squares/normal-equations is implemented independently THREE times
+  (33.9, 37.8, 69.4) with near-identical trace shape. All three are cited
+  under `la.decomp.least_squares_normal_equations`; none of the three, nor
+  anything else in the corpus, extends to a genuine multi-column design
+  matrix (`la.decomp.least_squares_multi_feature` is a gap) — every existing
+  instance solves a single scalar `x̂`, never a vector via a real (AᵀA)⁻¹.
+
+  TITLE_ONLY finding (the class the SCHEMA calls out as most valuable):
+  stage 37.6 is titled "Correlation and Standardization" (curriculum table
+  AND the generator's own `_Spec` string at ml_math_bridge.py:685) but its
+  builder `_b_standardization` (line 355, own inline comment "# 37.6
+  mean-centering") implements neither a correlation coefficient nor true
+  z-score standardization — only mean-centering. See
+  `la.app.correlation_coefficient` (title_only) and
+  `la.app.zscore_standardization` (partial).
+
+  Biggest single-stage finding: band 54 is NOT a duplicate of 32/33 despite
+  overlapping titles — it teaches real, distinct atoms not found elsewhere:
+  algebraic-vs-geometric multiplicity (54.2.2/54.2.4), Jordan-block
+  nondiagonalizability + power (54.2.5), PDP⁻¹ reconstruction (54.2.3), and a
+  4-way definiteness classifier (54.4: positive/negative/indefinite/
+  semidefinite, vs 33.11's yes/no positive-definite-only Sylvester test).
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Vectors
+  # ---------------------------------------------------------------------
+  - id: la.vec.linear_combination
+    name: Linear combination of vectors
+    statement: "v + c·w, componentwise, for vectors v,w and scalar c"
+    tier: core
+    why: >
+      Base operation every other vector atom (span, independence, basis) is
+      built from.
+    prereqs: []
+    status: covered
+    covered_by: ["32.1"]
+    evidence: >
+      linear_algebra.py:159 `_b_vector_ops` — draws v,w∈Z³, c∈[-5,6], emits
+      componentwise `v[i]+c·w[i]=res[i]` per entry (route "vector_affine").
+
+  - id: la.vec.span
+    name: Span membership
+    statement: "target ∈ span(c1,c2) iff ∃ scalars s,u with s·c1+u·c2=target"
+    tier: core
+    why: >
+      Foundational to basis/dimension, null-space description, and every
+      "does this system have a solution" question later in the RL action
+      space.
+    prereqs: [la.vec.linear_combination]
+    status: covered
+    covered_by: ["32.11"]
+    evidence: >
+      linear_algebra.py:638 `_b_span_membership` — verdict lane balanced ~50/50
+      by construction; answer carries the certifying coefficient pair (s,u) or
+      the determinant witness for "no", not a bare yes/no (avoids the 1-bit
+      guessability the docstring at line 669 explicitly calls out as the prior
+      defect).
+
+  - id: la.vec.linear_independence
+    name: Linear independence (2 vectors in R²)
+    statement: "c1,c2 independent iff det[c1|c2]≠0"
+    tier: core
+    why: Gate for basis, invertibility, diagonalizability eigenvector counts.
+    prereqs: [la.vec.linear_combination, la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["33.1"]
+    evidence: >
+      linear_algebra.py:741 `_b_independence` — outcome constructed ~50/50 (not
+      sampled-and-observed), witness for "no" is the multiplier k (widened to
+      -9..9 to fight guessability per the comment at line 750), check
+      recomputes det[c2|c1]=-det[c1|c2] as an independent verification.
+    notes: Only the 2-vectors-in-R² case; n-vector / R^n independence not covered.
+
+  - id: la.vec.basis
+    name: Basis of R²
+    statement: "c1,c2 form a basis of R² iff independent iff det[c1|c2]≠0"
+    tier: core
+    why: Direct prerequisite for change-of-basis and coordinate atoms.
+    prereqs: [la.vec.linear_independence]
+    status: covered
+    covered_by: ["33.2"]
+    evidence: >
+      linear_algebra.py:787 `_b_basis_dimension` — rank derived from det via a
+      gate (not asserted), check recomputes det[c2|c1].
+
+  - id: la.vec.dimension
+    name: Dimension of a span / rank as dimension
+    statement: "dim(span(v1,...,vk)) = rank of the matrix with those columns"
+    tier: core
+    why: Links the vector-space notion of dimension to the computable rank.
+    prereqs: [la.vec.basis, la.sys.rank]
+    status: covered
+    covered_by: ["33.2", "32.9"]
+    evidence: >
+      linear_algebra.py:796 `_b_basis_dimension` `ans = f"{'basis' if rank==2
+      else 'not_basis'},dim={rank}"`; linear_algebra.py:538 `_b_rank_nullity`
+      computes rank of a 2x3 via 2x2 minors.
+
+  - id: la.vec.coordinates_in_basis
+    name: Coordinates of a vector in a given basis
+    statement: "solve Bc=x for c, the coordinate vector of x in basis B"
+    tier: core
+    why: Prerequisite for eigenbasis / diagonalization change-of-basis reasoning.
+    prereqs: [la.sys.cramers_rule]
+    status: covered
+    covered_by: ["33.3"]
+    evidence: >
+      linear_algebra.py:819 `_b_change_basis` — solves Bc=x via split Cramer's
+      rule (numerator then division, each its own line), check recomputes
+      Bc entrywise.
+
+  - id: la.vec.change_of_basis
+    name: Change of basis (both directions)
+    statement: >
+      given coordinates c in basis B, the standard-basis vector is x=Bc;
+      given x, the coordinates are c=B⁻¹x
+    tier: core
+    why: Needed for eigenbasis reasoning and for reading matrices in a
+      non-standard basis, both load-bearing for diagonalization.
+    prereqs: [la.vec.coordinates_in_basis]
+    status: covered
+    covered_by: ["33.3", "54.5"]
+    evidence: >
+      linear_algebra.py:819 (33.3, x→c direction via Cramer's rule);
+      rounded_closure_bandc.py:3633 `_b_54_5` (c→x direction, forward matrix-
+      vector multiply, `_b_54_6` region).
+
+  # ---------------------------------------------------------------------
+  # Matrix algebra
+  # ---------------------------------------------------------------------
+  - id: la.mat.addition_scalar_multiplication
+    name: Matrix addition and scalar multiplication
+    statement: "(A+cB)[i][j] = A[i][j] + c·B[i][j]"
+    tier: core
+    why: Base linear-structure operation on matrices.
+    prereqs: []
+    status: covered
+    covered_by: ["32.3"]
+    evidence: "linear_algebra.py:203 `_b_matrix_affine` — entrywise, row by row."
+
+  - id: la.mat.product
+    name: Matrix multiplication (with dimension-compatibility gate)
+    statement: "(AB)[i][j] = Σ_k A[i][k]·B[k][j]; requires cols(A)=rows(B)"
+    tier: core
+    why: Core operation underlying composition of linear maps, diagonalization
+      verification (AP=PD), and every decomposition atom.
+    prereqs: [la.vec.linear_combination]
+    status: covered
+    covered_by: ["32.4"]
+    evidence: >
+      linear_algebra.py:221 `_b_matrix_multiply` — one output entry per trace
+      line (each a 2-term dot product); edge lane at line 222 rejects
+      incompatible dimensions (`cols(A)≠rows(B)`) rather than only exercising
+      the compatible case.
+
+  - id: la.mat.transpose
+    name: Matrix transpose
+    statement: "(Aᵀ)[i][j] = A[j][i]"
+    tier: core
+    why: >
+      Used implicitly EVERYWHERE (AᵀA, Aᵀb in every least-squares stage) but
+      never taught as its own operation. A general assistant is expected to
+      compute a transpose directly, and RL cannot recombine an action that
+      was never emitted.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Searched linear_algebra.py, ml_math_bridge.py, rounded_closure_bandc.py
+      for `transpose`/`Aᵀ=` as a standalone derivation target: no hits. AᵀA
+      and Aᵀb appear as named quantities in 33.9/37.8/69.4/37.5/37.7 but the
+      transpose operation itself (flip rows/columns, show the entries moving)
+      is never the thing being computed or checked.
+
+  - id: la.mat.trace
+    name: Trace of a 2x2 matrix
+    statement: "tr(A) = A[0][0] + A[1][1]"
+    tier: core
+    why: Used as an intermediate in every char-poly/eigenvalue derivation;
+      also the invariant behind similarity and the stability-sign atom.
+    prereqs: []
+    status: covered
+    covered_by: ["33.4", "33.14", "54.2.1"]
+    evidence: >
+      linear_algebra.py:903 `.eval(f"tr={d(a[0][0])}{_sgn(a[1][1])}={d(tr)}")`;
+      rounded_closure_bandc.py:3330 same pattern in `_b_54_2_1`.
+    notes: >
+      Never the SOLE goal of a stage — always subordinate to an eigenvalue
+      derivation. A stand-alone "compute tr(A)" question does not exist, but
+      the atom itself is repeatedly and correctly emitted as a route step.
+
+  - id: la.mat.inverse_2x2
+    name: 2x2 matrix inverse via adjugate
+    statement: "A⁻¹ = (1/det A)·adj(A), adj(A)=[[d,-b],[-c,a]] for A=[[a,b],[c,d]]"
+    tier: core
+    why: Direct prerequisite for solving Ax=b, for computing (AᵀA)⁻¹ in
+      multi-column least squares (currently a gap), and for verifying
+      diagonalization.
+    prereqs: [la.det.cofactor_expansion_2x2, la.det.adjugate]
+    status: covered
+    covered_by: ["32.8"]
+    evidence: >
+      linear_algebra.py:471 `_b_inverse` — adjugate rendered as its own
+      rewrite step (swap + both sign flips visible) before the per-entry
+      division; edge lane (singular) rejects with an independent row-
+      dependency witness, not a restated det=0.
+
+  - id: la.mat.block_operations
+    name: Block matrix partition / block multiplication
+    statement: "partition A,B into blocks; (AB) computed blockwise"
+    tier: competition
+    why: >
+      Block determinant/block matrix identities are a recurring Putnam
+      device (e.g. det of a block-triangular matrix = product of diagonal
+      block determinants).
+    prereqs: [la.mat.product]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for block-matrix partitioning anywhere in
+      src/olympiad_data/generators/ (checked linear_algebra.py,
+      rounded_closure_bandc.py, ml_math_bridge.py).
+
+  - id: la.mat.commutator
+    name: Matrix commutator [A,B]=AB-BA
+    statement: "[A,B] = AB − BA"
+    tier: advanced
+    why: >
+      Appears in Lie-algebra-flavoured olympiad problems and is the natural
+      generalization once matrix product is known; near-zero marginal cost
+      given `la.mat.product` is covered.
+    prereqs: [la.mat.product]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for "commutator" in any linear-algebra generator file
+      (present only in abstract_algebra/groups.py in the group-theory sense,
+      not as a matrix operation).
+
+  - id: la.mat.elementary_matrices
+    name: Elementary matrices as row-operation multipliers
+    statement: "a row operation R_i ← R_i + k·R_j corresponds to left-
+      multiplication by an elementary matrix E"
+    tier: competition
+    why: >
+      Bridges the procedural row-reduction the model already does (32.6) to
+      the LU-decomposition and matrix-factorization view of elimination.
+    prereqs: [la.sys.gaussian_elimination_rref, la.mat.product]
+    status: gap
+    covered_by: []
+    evidence: >
+      linear_algebra.py:366 `_b_row_reduction` performs row operations as raw
+      arithmetic on row vectors (`R2←R2−k·R1=[...]`) and never frames the
+      operation as multiplication by an elementary matrix E. No generator
+      constructs an E matrix.
+
+  # ---------------------------------------------------------------------
+  # Solving systems
+  # ---------------------------------------------------------------------
+  - id: la.sys.gaussian_elimination_rref
+    name: Row reduction to RREF
+    statement: "reduce A to reduced row echelon form via elementary row
+      operations, tracking pivots"
+    tier: core
+    why: The mechanical procedure underlying rank, nullity, and solving
+      systems generally.
+    prereqs: []
+    status: covered
+    covered_by: ["32.6"]
+    evidence: >
+      linear_algebra.py:366 `_b_row_reduction` — full elimination shown (k
+      computed, row op applied, pivot normalized), branches on full-rank
+      (rref=I) vs rank-1, det used as an independent cross-check.
+
+  - id: la.sys.rank
+    name: Rank of a matrix
+    statement: "rank(A) = number of independent rows/columns = number of
+      nonzero rows in rref(A)"
+    tier: core
+    why: Central invariant feeding rank-nullity, basis/dimension, invertibility.
+    prereqs: [la.sys.gaussian_elimination_rref]
+    status: covered
+    covered_by: ["32.9", "54.1"]
+    evidence: >
+      linear_algebra.py:538 `_b_rank_nullity` (2x3, rank∈{0,1,2} via 2x2
+      minors); rounded_closure_bandc.py:3154 `_b_54_1` (3x3, all four rank
+      classes 0-3 reweighted so rank=0 is ~6% not 25%, via minors/cofactor/
+      Sarrus cross-check).
+
+  - id: la.sys.nullity
+    name: Nullity of a matrix
+    statement: "nullity(A) = (number of columns) − rank(A)"
+    tier: core
+    why: Completes rank-nullity; needed for describing solution-set dimension.
+    prereqs: [la.sys.rank]
+    status: covered
+    covered_by: ["32.9", "54.1"]
+    evidence: >
+      linear_algebra.py:594 `.rw("nullity=3−2=1")` with an EXHIBITED null
+      vector n=[m₁₂,−m₀₂,m₀₁] verified by A·n=0, not merely asserted from the
+      rank; rounded_closure_bandc.py:3197 same pattern at 3x3.
+
+  - id: la.sys.rank_nullity_theorem
+    name: Rank-nullity theorem
+    statement: "rank(A) + nullity(A) = number of columns of A"
+    tier: core
+    why: Named scope item; ties rank and nullity together as one invariant
+      rather than two independently-computed numbers.
+    prereqs: [la.sys.rank, la.sys.nullity]
+    status: covered
+    covered_by: ["32.9", "54.1"]
+    evidence: >
+      linear_algebra.py:594/609/616 (`nullity=3−rank` derived as a
+      consequence of the rank gate, not asserted independently);
+      rounded_closure_bandc.py:3154 `_b_54_1` same identity at 3x3 with an
+      explicit witness per rank class.
+
+  - id: la.sys.consistency_criteria
+    name: Consistency of a linear system (unique / infinite / no solution)
+    statement: "for a 2x2 system: det≠0 → unique; det=0 → check if rows are
+      proportional AND constants match (infinite) or not (inconsistent)"
+    tier: core
+    why: >
+      Direct prerequisite for the general Rouché-Capelli criterion and for
+      correctly routing "solve this system" instead of assuming a unique
+      answer always exists.
+    prereqs: [la.sys.cramers_rule]
+    status: covered
+    covered_by: ["32.5"]
+    evidence: >
+      linear_algebra.py:310-363 `_b_linear_system` edge lane: det=0 branch
+      splits into `rejected:nonunique_system` (consistent, dependent rows)
+      vs `rejected:inconsistent_system` (residual r≠0), both with a computed
+      multiplier k and residual, not an asserted verdict.
+    notes: Only the 2-equation/2-unknown square case; underdetermined
+      (more unknowns than equations) is not exercised here.
+
+  - id: la.sys.homogeneous_particular_solution
+    name: General solution as particular + homogeneous
+    statement: "for Ax=b consistent but underdetermined, general solution =
+      one particular solution + any vector in null(A)"
+    tier: core
+    why: >
+      The standard way to describe an infinite solution set; currently the
+      corpus only ever produces a UNIQUE solution (32.5, square systems) or a
+      bare null-vector witness (32.9) — the two are never combined into a
+      genuine "x = x_p + t·x_h" answer.
+    prereqs: [la.sys.consistency_criteria, la.sys.nullity]
+    status: gap
+    covered_by: []
+    evidence: >
+      linear_algebra.py:259 `_b_linear_system` always solves a square 2x2
+      system to a unique point or rejects it; linear_algebra.py:538
+      `_b_rank_nullity` exhibits a null vector but never combines it with a
+      particular solution to describe a parametrized solution set for an
+      inhomogeneous, underdetermined system.
+
+  - id: la.sys.cramers_rule
+    name: Cramer's rule
+    statement: "for Ax=b with det(A)≠0, x_i = det(A_i)/det(A) where A_i
+      replaces column i of A with b"
+    tier: core
+    why: Named scope item; also the mechanism behind 33.3's coordinate solve.
+    prereqs: [la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["32.5"]
+    evidence: >
+      linear_algebra.py:288 `steps()` inside `_b_linear_system` — Dx and Dy
+      numerators each their own eval line, then each divided by det on its
+      own line (split apart per the comment at line 279-291 fixing a prior
+      fused-Cramer defect).
+
+  # ---------------------------------------------------------------------
+  # Determinants
+  # ---------------------------------------------------------------------
+  - id: la.det.cofactor_expansion_2x2
+    name: 2x2 determinant
+    statement: "det([[a,b],[c,d]]) = ad − bc"
+    tier: core
+    why: Base case for every determinant-dependent atom (inverse, Cramer,
+      independence, eigenvalues).
+    prereqs: []
+    status: covered
+    covered_by: ["32.7"]
+    evidence: "linear_algebra.py:422 `_b_determinant` (2x2 branch)."
+
+  - id: la.det.cofactor_expansion_3x3
+    name: 3x3 determinant by cofactor expansion
+    statement: "det(A) = a11·M11 − a12·M12 + a13·M13, expanding along row 1"
+    tier: core
+    why: Generalizes 2x2 determinant; needed for 3x3 rank/eigenvalue work.
+    prereqs: [la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["32.7", "54.1"]
+    evidence: >
+      linear_algebra.py:435 `_b_determinant` (3x3 branch, each minor and each
+      signed term its own line after the fused-magic-jump fix noted at lines
+      444-448); rounded_closure_bandc.py:3229 `_b_54_1` rank=3 branch cross-
+      checks the cofactor result against an independent Sarrus expansion.
+
+  - id: la.det.row_operation_effects
+    name: Effect of row/column operations on the determinant
+    statement: "swapping two rows/columns negates det; scaling a row by k
+      scales det by k; adding a multiple of one row to another leaves det
+      unchanged"
+    tier: competition
+    why: >
+      Underlies why row-reduction can be used to compute determinants
+      efficiently, and is a common olympiad lemma on its own.
+    prereqs: [la.det.cofactor_expansion_2x2]
+    status: partial
+    covered_by: ["32.11", "33.1", "33.2"]
+    evidence: >
+      linear_algebra.py:95 `_det_recheck` — swapping the two columns and
+      recomputing det[c2|c1]=−det[c1|c2] is used repeatedly as an
+      INDEPENDENT CHECK in 32.11/33.1/33.2, so the antisymmetry-under-swap
+      fact is genuinely exercised. But it is always a verification device,
+      never the taught lesson itself, and the other two operations (row
+      scaling scales det by k; row addition leaves det unchanged) are never
+      stated or exercised anywhere.
+
+  - id: la.det.multiplicativity
+    name: Determinant is multiplicative
+    statement: "det(AB) = det(A)·det(B)"
+    tier: competition
+    why: >
+      Load-bearing lemma for similarity invariants (det(A)=det(PDP⁻¹)=det(D))
+      and for composition-of-transformations reasoning generally.
+    prereqs: [la.mat.product, la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["64.6"]
+    evidence: >
+      generators/geometry/projective_affine_bridge.py:1522-1532 (stage 64.6,
+      `matrix_composition` problem type) — genuinely derives det(F), det(G)
+      and det(FG) as three independent computations and checks
+      det(FG)=det(F)·det(G) as its own verified line (docstring at line 18
+      explicitly names this as the intended identity check).
+    notes: >
+      Lives under GEOMETRY band 64 (Möbius/projective bridge), not under
+      band 32/33/54 where a linear-algebra-only scan would look for it.
+
+  - id: la.det.vandermonde
+    name: Vandermonde determinant
+    statement: "det[[1,x1,x1²],[1,x2,x2²],[1,x3,x3²]] = Π_{i<j}(xj−xi)"
+    tier: competition
+    why: >
+      Classic olympiad determinant identity, prerequisite for polynomial-
+      interpolation and symmetric-function arguments.
+    prereqs: [la.det.cofactor_expansion_3x3]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'vandermonde' anywhere under src/."
+
+  - id: la.det.block_determinant
+    name: Determinant of a block-triangular matrix
+    statement: "det([[A,B],[0,D]]) = det(A)·det(D) for square blocks A,D"
+    tier: advanced
+    why: Frontier-reach determinant identity, cheap once block operations exist.
+    prereqs: [la.mat.block_operations, la.det.multiplicativity]
+    status: gap
+    covered_by: []
+    evidence: "No block-matrix constructs found anywhere in the generators."
+
+  - id: la.det.as_volume_area
+    name: Determinant as a (signed) area/volume scaling factor
+    statement: "a linear map with matrix A scales area by |det(A)|; sign of
+      det(A) gives orientation"
+    tier: core
+    why: >
+      Geometric meaning of the determinant; the "second consumer" (ML-
+      adjacent assistant) benefits from this as the intuition behind Jacobian
+      determinants in change-of-variables.
+    prereqs: [la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["64.4", "11.19"]
+    evidence: >
+      generators/geometry/projective_affine_bridge.py:1053 `area_scale`
+      (stage 64.4) — `area'=|det(A)|·area` derived via a real det computation,
+      not asserted; generators/geometry/vector_matrix_bridge.py:213
+      `determinant_orientation` (11.19) covers only the SIGN
+      (orientation = sgn(det)), not the magnitude-as-area statement.
+    notes: The magnitude/area statement is 64.4-only; 11.19 only tests sign.
+
+  - id: la.det.adjugate
+    name: Adjugate (classical adjoint) matrix
+    statement: "adj(A) for A=[[a,b],[c,d]] is [[d,-b],[-c,a]]; A⁻¹=adj(A)/det(A)"
+    tier: competition
+    why: Generalizes to the n x n cofactor-matrix construction of the inverse.
+    prereqs: [la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["32.8"]
+    evidence: >
+      linear_algebra.py:525 `.rw(f"adj(A)=[[...],[...]]")` — the swap and
+      both sign flips rendered as their own transformation, per the fix
+      described at lines 510-520 (old trace fused the whole inverse into one
+      opaque line).
+
+  # ---------------------------------------------------------------------
+  # Eigen-theory
+  # ---------------------------------------------------------------------
+  - id: la.eig.characteristic_polynomial
+    name: Characteristic polynomial and the quadratic formula for eigenvalues
+    statement: "λ²−tr(A)λ+det(A)=0; λ=(tr±√(tr²−4det))/2"
+    tier: core
+    why: The mechanical route to eigenvalues for 2x2 (and, expanded, larger)
+      matrices; gate for diagonalization and stability atoms.
+    prereqs: [la.mat.trace, la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["33.4", "33.14", "54.2.1"]
+    evidence: >
+      linear_algebra.py:880 `_b_eigenvalues` — tr, det, Δ, √Δ, and both roots
+      each their own eval line (fixing the prior "handed over both roots
+      with no discriminant anywhere" defect noted at lines 891-895);
+      rounded_closure_bandc.py:3297 `_b_54_2_1` same shape, widened range.
+
+  - id: la.eig.eigenvalues_2x2
+    name: Eigenvalues of a general 2x2 integer matrix
+    statement: "solve the characteristic polynomial for both roots"
+    tier: core
+    why: Base instance of eigenvalue computation.
+    prereqs: [la.eig.characteristic_polynomial]
+    status: covered
+    covered_by: ["33.4"]
+    evidence: >
+      linear_algebra.py:857 `_int_eig_matrix` samples a 2x2 with distinct
+      integer eigenvalues (off-diagonal nonzero, perfect-square discriminant
+      enforced), consumed by `_b_eigenvalues` at line 880.
+
+  - id: la.eig.eigenvalues_triangular_nxn
+    name: Eigenvalues of an n×n triangular matrix (n=3,4)
+    statement: "eigenvalues of a triangular matrix are its diagonal entries"
+    tier: competition
+    why: Generalizes past 2x2; needed for the geometric-multiplicity atom at
+      higher dimension.
+    prereqs: [la.eig.eigenvalues_2x2]
+    status: covered
+    covered_by: ["54.2", "54.2.2", "54.2.4"]
+    evidence: >
+      rounded_closure_bandc.py:3259 `_b_54_2` (2x2 triangular);
+      rounded_closure_bandc.py:3344 `_b_54_2_2` (n∈{3,4} triangular,
+      generalized 2026-07-25 per the comment at lines 3350-3354).
+
+  - id: la.eig.eigenvectors
+    name: Eigenvector verification (Av=λv?)
+    statement: "v is an eigenvector of A for λ iff Av=λv and v≠0"
+    tier: core
+    why: Prerequisite for eigenspaces, diagonalization, and normalized
+      eigenvectors.
+    prereqs: [la.mat.product]
+    status: covered
+    covered_by: ["33.5"]
+    evidence: >
+      linear_algebra.py:915 `_b_eigenvector` — Av computed entry-by-entry,
+      residual Av−λv exhibited as the counterexample witness for "no"
+      (docstring at 944-946 explains the prior version printed the residual
+      without ever subtracting).
+
+  - id: la.eig.eigenspaces_geometric_multiplicity
+    name: Eigenspace dimension (geometric multiplicity)
+    statement: "geometric multiplicity of λ = dim ker(A−λI) = nullity(A−λI)"
+    tier: competition
+    why: Distinguishes diagonalizable from defective matrices at repeated
+      eigenvalues; the concept scope explicitly calls out.
+    prereqs: [la.eig.eigenvectors, la.sys.nullity]
+    status: covered
+    covered_by: ["54.2.2"]
+    evidence: >
+      rounded_closure_bandc.py:3344 `_b_54_2_2` — total eigenbasis size
+      derived from rank(A−λI) on a bidiagonal shifted matrix, with an
+      explicit kernel-basis witness (line 3400-3402), not asserted.
+
+  - id: la.eig.algebraic_vs_geometric_multiplicity
+    name: Algebraic vs geometric multiplicity (diagonalizability gate)
+    statement: "A is diagonalizable at a repeated eigenvalue λ iff geometric
+      multiplicity = algebraic multiplicity"
+    tier: competition
+    why: >
+      The precise criterion that separates diagonalizable from defective
+      matrices; a genuinely distinct atom from plain "is A diagonalizable"
+      (33.6), which only checks a CLAIMED P,D pair rather than deriving
+      diagonalizability from the eigenvalue structure itself.
+    prereqs: [la.eig.eigenspaces_geometric_multiplicity]
+    status: covered
+    covered_by: ["54.2.4"]
+    evidence: >
+      rounded_closure_bandc.py:3428 `_b_54_2_4` — 3x3 triangular with
+      repeated eigenvalue on the outer diagonal; verdict decided by a genuine
+      2x2 minor of A−λI (not legible from any single matrix entry, per the
+      rebuild rationale at lines 3429-3439), witnessed by applying A−λI to a
+      candidate eigenvector.
+
+  - id: la.eig.diagonalization
+    name: Diagonalization (verify or construct A=PDP⁻¹)
+    statement: "A=PDP⁻¹ iff AP=PD for the given P,D"
+    tier: core
+    why: Central eigen-theory atom; gate for matrix-power and stability
+      reasoning.
+    prereqs: [la.eig.eigenvectors, la.mat.inverse_2x2]
+    status: covered
+    covered_by: ["33.6", "54.2", "54.2.3"]
+    evidence: >
+      linear_algebra.py:959 `_b_diagonalization` — verifies a CLAIMED (A,P,D)
+      triple via AP vs PD computed column by column, both matrices freshly
+      multiplied out (fixing an 85%-magic-jump defect per lines 991-996);
+      rounded_closure_bandc.py:3408 `_b_54_2_3` CONSTRUCTS A=P·D·P⁻¹ from
+      scratch rather than verifying a claim.
+
+  - id: la.eig.similarity_invariants
+    name: Similar matrices share trace, determinant, and eigenvalues
+    statement: "if A=PBP⁻¹ then tr(A)=tr(B), det(A)=det(B), and A,B have the
+      same eigenvalues"
+    tier: competition
+    why: >
+      The conceptual justification for why diagonalization/PDP⁻¹
+      reconstruction preserves the spectrum; also underlies
+      matrix-power-via-diagonalization reasoning.
+    prereqs: [la.eig.diagonalization, la.det.multiplicativity]
+    status: partial
+    covered_by: ["33.4", "33.14"]
+    evidence: >
+      linear_algebra.py:910 the Vieta check `λ1+λ2=tr, λ1·λ2=det` uses the
+      fact implicitly (eigenvalues of A are recovered FROM tr/det, which only
+      works because they are similarity invariants of the char. polynomial),
+      but no stage states "similar matrices share these invariants" as its
+      own claim, and det(A)=det(D) is never checked directly against a P,D
+      pair the way AP=PD is in 33.6.
+
+  - id: la.eig.cayley_hamilton
+    name: Cayley-Hamilton theorem
+    statement: "A satisfies its own characteristic polynomial: A²−tr(A)A+det(A)I=0"
+    tier: advanced
+    why: >
+      Classic frontier-reach identity, useful for matrix-power recurrences
+      and minimal-polynomial reasoning; cheap given char. poly is covered.
+    prereqs: [la.eig.characteristic_polynomial]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'cayley' or 'hamilton' anywhere under src/."
+
+  - id: la.eig.trace_det_symmetric_functions
+    name: Trace and determinant as symmetric functions of eigenvalues (Vieta)
+    statement: "λ1+λ2=tr(A), λ1·λ2=det(A)"
+    tier: core
+    why: Independent verification device for computed eigenvalues; named
+      scope item.
+    prereqs: [la.eig.eigenvalues_2x2]
+    status: covered
+    covered_by: ["33.4", "33.14", "54.2.1"]
+    evidence: >
+      linear_algebra.py:910 `.check(f"{d(l1)}{_sgn(l2)}={d(tr)} ✓,
+      {d(l1)}·{_par(l2)}={d(det)} ✓")`; rounded_closure_bandc.py:3338 same
+      pattern.
+
+  - id: la.eig.matrix_powers_via_diagonalization
+    name: Matrix power via diagonalization for large exponents
+    statement: "if A=PDP⁻¹ then A^n = P D^n P⁻¹, computed WITHOUT n
+      multiplications"
+    tier: competition
+    why: >
+      The actual AIME/Putnam device behind linear-recurrence-to-the-nth-term
+      problems (e.g. closed-form Fibonacci mod something); distinct from and
+      more valuable than brute-force iteration for large n.
+    prereqs: [la.eig.diagonalization]
+    status: gap
+    covered_by: []
+    evidence: >
+      generators/verified_goal_breadth_c2.py:883 `_b_76_6` (Matrix
+      Recurrences) only ever iterates the recurrence directly, t capped at
+      2-5 specifically because the renderer replays one multiply-add per
+      step (comment at lines 884-891) — it never expresses A^t via P D^t P⁻¹,
+      so it cannot reach large exponents. rounded_closure_bandc.py:3480
+      `_b_54_2_5` computes A^k in closed form but only for a NON-diagonal-
+      izable 2x2 Jordan block via an induction formula, not for a
+      diagonalizable matrix via PD^kP⁻¹.
+
+  - id: la.eig.jordan_form_lite
+    name: Jordan block structure and powers (2x2, non-diagonalizable)
+    statement: "for a Jordan block [[L,b],[0,L]], A^k=[[L^k, k·b·L^(k-1)],
+      [0,L^k]]"
+    tier: advanced
+    why: Handles the defective (non-diagonalizable) case the diagonalization
+      atom cannot; named scope item ("Jordan form lite").
+    prereqs: [la.eig.algebraic_vs_geometric_multiplicity]
+    status: covered
+    covered_by: ["54.2.5"]
+    evidence: >
+      rounded_closure_bandc.py:3480 `_b_54_2_5` — A² multiplied out
+      explicitly, then the closed form used with induction, both L^k and the
+      super-diagonal term computed as their own steps.
+
+  - id: la.eig.rational_eigenvalues
+    name: Rational (non-integer) eigenvalues of a 2x2 matrix
+    statement: "eigenvalues need not be integers; same char.-poly/quadratic-
+      formula route, exact rational arithmetic"
+    tier: competition
+    why: Broadens the eigenvalue atom beyond the integer-only case; recently
+      added per vlt thread eigen-rational-stages-33.
+    prereqs: [la.eig.characteristic_polynomial]
+    status: covered
+    covered_by: ["33.14"]
+    evidence: >
+      linear_algebra.py:1057 `_RATIONAL_EIG_POOL` +
+      linear_algebra.py:1064 `_b_rational_eigenvalues` — eigenvalues drawn
+      from {0,1/4,1/3,1/2,2/3,3/4,1}, conjugated by a unimodular P so A stays
+      integer while its eigenvalues are exact rationals; discriminant/root
+      taken through `xl.rational_sqrt`.
+
+  - id: la.eig.symmetric_matrix_eigenvalues
+    name: Eigenvalues of a symmetric ("correlation form") 2x2 matrix
+    statement: "for A=[[1,r],[r,1]], eigenvalues are 1−r and 1+r"
+    tier: competition
+    why: Special structured case relevant to covariance/correlation-matrix
+      reasoning (the ML-adjacent second consumer).
+    prereqs: [la.eig.characteristic_polynomial]
+    status: covered
+    covered_by: ["33.13"]
+    evidence: >
+      linear_algebra.py:1019 `_b_symmetric_eigenvalues` — denominators
+      widened to fight guessability (comment lines 1020-1022), roots derived
+      via 1−s=±r rather than asserted by factorization.
+    notes: >
+      Does not extend to the general symmetric-matrix / spectral-theorem
+      case; see `la.struct.spectral_theorem` (partial).
+
+  # ---------------------------------------------------------------------
+  # Inner product spaces
+  # ---------------------------------------------------------------------
+  - id: la.ip.dot_product
+    name: Dot product of two vectors
+    statement: "u·v = Σ u_i v_i"
+    tier: core
+    why: Base operation for norms, orthogonality, projection, Gram-Schmidt.
+    prereqs: []
+    status: covered
+    covered_by: ["32.2"]
+    evidence: "linear_algebra.py:175 `_b_dot_norm`."
+
+  - id: la.ip.norm
+    name: Vector norm (squared and Euclidean)
+    statement: "‖v‖² = v·v; ‖v‖ = √(v·v)"
+    tier: core
+    why: Prerequisite for projection, Gram-Schmidt, unit-vector normalization.
+    prereqs: [la.ip.dot_product]
+    status: covered
+    covered_by: ["32.2", "33.15", "11.19"]
+    evidence: >
+      linear_algebra.py:196 (squared norm only); linear_algebra.py:1149-1155
+      `_b_normalized_eigenvector` takes the actual square root (‖v‖=√n=m
+      when a perfect square, else left as √n); geometry/vector_matrix_bridge.py:157
+      `norm_compute` (11.19) computes the true Euclidean length via isqrt.
+
+  - id: la.ip.orthogonality_test
+    name: Orthogonality test (u·v=0?)
+    statement: "u,v are orthogonal iff u·v=0"
+    tier: core
+    why: Direct prerequisite for Gram-Schmidt and orthogonal-matrix reasoning.
+    prereqs: [la.ip.dot_product]
+    status: covered
+    covered_by: ["11.19"]
+    evidence: >
+      generators/geometry/vector_matrix_bridge.py:123 `dot_perpendicular` —
+      constructs v perpendicular to u via v=(scale·uy,−scale·ux) and verifies
+      u·v=0.
+
+  - id: la.ip.gram_schmidt
+    name: Gram-Schmidt orthogonalization (one step)
+    statement: "u2 = v2 − proj_u1(v2) is orthogonal to u1"
+    tier: core
+    why: Named scope item; base of orthogonal-basis construction and QR.
+    prereqs: [la.ip.projection_onto_vector]
+    status: partial
+    covered_by: ["33.8"]
+    evidence: >
+      linear_algebra.py:1198 `_b_gram_schmidt` — orthogonalizes exactly ONE
+      vector v2 against ONE existing vector u1; the full multi-vector
+      process (3+ input vectors, producing a full orthogonal/orthonormal
+      basis) is never exercised.
+
+  - id: la.ip.orthogonal_complement
+    name: Orthogonal complement of a subspace
+    statement: "W⊥ = {v : v·w=0 for all w∈W}"
+    tier: competition
+    why: Companion concept to projection-onto-subspace and rank-nullity
+      (row space and null space are orthogonal complements).
+    prereqs: [la.ip.orthogonality_test]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'orthogonal complement' anywhere under src/."
+
+  - id: la.ip.projection_onto_vector
+    name: Orthogonal projection of v onto u (1-dimensional subspace)
+    statement: "proj_u(v) = ((u·v)/(u·u))·u"
+    tier: core
+    why: Base case of least squares, Gram-Schmidt, and the projection-matrix
+      concept generally.
+    prereqs: [la.ip.dot_product]
+    status: covered
+    covered_by: ["33.7", "54.3", "11.19"]
+    evidence: >
+      linear_algebra.py:1166 `_b_projection` — orthogonality of (v−proj) to u
+      checked by full expansion, not asserted; rounded_closure_bandc.py:3512
+      `_b_54_3` same atom, general u (not axis-restricted);
+      geometry/vector_matrix_bridge.py:166/193 `projection_exact` +
+      `projection_zero_reject` (zero-vector denominator gate).
+
+  - id: la.ip.projection_onto_subspace
+    name: Orthogonal projection onto a multi-dimensional subspace
+    statement: "for a subspace spanned by u1,...,uk, proj_W(v) = Σ proj_ui(v)
+      for an ORTHOGONAL basis {ui}"
+    tier: competition
+    why: >
+      Named scope item, distinct from and a strict generalization of
+      projection onto a single vector; needed for genuine multi-column least
+      squares.
+    prereqs: [la.ip.projection_onto_vector, la.ip.gram_schmidt]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every projection instance found (33.7, 54.3, 11.19 `projection_exact`)
+      projects onto a SINGLE vector u; no generator projects onto a
+      subspace spanned by 2+ vectors.
+
+  - id: la.ip.orthogonal_unitary_matrices
+    name: Orthogonal matrix test/construction
+    statement: "Q is orthogonal iff QᵀQ=I iff Q's columns are orthonormal"
+    tier: competition
+    why: >
+      Needed for the spectral theorem (orthogonal diagonalization) and QR
+      decomposition; a natural pairing with rotation matrices (11.19/11.6),
+      which ARE orthogonal but are never identified as such.
+    prereqs: [la.ip.norm, la.ip.orthogonality_test]
+    status: gap
+    covered_by: []
+    evidence: >
+      No generator tests QᵀQ=I or constructs a matrix explicitly as
+      "orthogonal"; the rotation matrices in 11.19/11.6 satisfy the property
+      but the property itself is never stated or verified.
+
+  - id: la.ip.cauchy_schwarz
+    name: Cauchy-Schwarz inequality (inner-product form)
+    statement: "(u·v)² ≤ (u·u)(v·v), with equality iff u,v are parallel"
+    tier: core
+    why: Named scope item; classic olympiad inequality with a genuine linear-
+      algebra proof.
+    prereqs: [la.ip.dot_product]
+    status: covered
+    covered_by: ["11.19"]
+    evidence: >
+      generators/geometry/vector_matrix_bridge.py:319 `cauchy_schwarz_check`
+      (verifies the inequality by computing both sides) and
+      geometry/vector_matrix_bridge.py:345 `cauchy_schwarz_equality`
+      (equality case: u=k·v).
+
+  # ---------------------------------------------------------------------
+  # Structured matrices
+  # ---------------------------------------------------------------------
+  - id: la.struct.symmetric_matrix
+    name: Symmetric matrix (A=Aᵀ)
+    statement: "A is symmetric iff A[i][j]=A[j][i] for all i,j"
+    tier: core
+    why: Precondition for the spectral theorem, quadratic forms, and every
+      positive-definiteness test.
+    prereqs: [la.mat.transpose]
+    status: covered
+    covered_by: ["33.10", "33.11", "33.13", "54.4"]
+    evidence: >
+      All four builders construct A with A[0][1]=A[1][0] by construction
+      (e.g. linear_algebra.py:1262 `a=[[a00,off],[off,a11]]`), so symmetry is
+      structurally guaranteed and exploited throughout, though the PROPERTY
+      "A=Aᵀ" itself is never independently stated (gap on `la.mat.transpose`
+      compounds here — the symmetry is used, not named).
+
+  - id: la.struct.skew_symmetric
+    name: Skew-symmetric matrix (A=-Aᵀ)
+    statement: "A is skew-symmetric iff A[i][j]=-A[j][i]; diagonal entries are 0"
+    tier: advanced
+    why: Underlies cross-product-as-matrix and rotation-generator reasoning;
+      cheap addition given symmetric matrices are already covered.
+    prereqs: [la.mat.transpose]
+    status: gap
+    covered_by: []
+    evidence: >
+      Only hits for "skew"/"antisymmetric" in the codebase are in
+      discrete_structures.py (relation antisymmetry, a different math
+      concept) — no matrix-level skew-symmetry anywhere.
+
+  - id: la.struct.positive_definite_tests
+    name: Positive-definiteness via Sylvester's criterion
+    statement: "symmetric 2x2 A is positive definite iff both leading
+      principal minors are positive (a11>0 and det(A)>0)"
+    tier: core
+    why: Central quadratic-form/optimization-geometry atom (Hessian
+      positive-definiteness = local minimum test, feeding 69.3 conditioning).
+    prereqs: [la.struct.quadratic_forms, la.det.cofactor_expansion_2x2]
+    status: covered
+    covered_by: ["33.11"]
+    evidence: >
+      linear_algebra.py:1281 `_b_positive_definite` — outcome constructed
+      ~50/50 (uniform sampling was ~88% "no" per the comment at lines
+      1282-1286), both Sylvester minors computed, check recomputes m2 via a
+      different rearrangement.
+    notes: Binary (PD yes/no) only; see la.struct.definiteness_classification
+      for the full 4-way classifier.
+
+  - id: la.struct.definiteness_classification
+    name: Full definiteness classification (PD/ND/indefinite/semidefinite)
+    statement: "classify a symmetric 2x2 by sign(det) and sign(a11): det<0 →
+      indefinite; det=0 → semidefinite; det>0 & a11>0 → positive definite;
+      det>0 & a11<0 → negative definite"
+    tier: core
+    why: >
+      Strictly more informative than the binary PD test (33.11); needed for
+      genuine Hessian/critical-point classification in the ML-adjacent
+      second consumer.
+    prereqs: [la.struct.positive_definite_tests]
+    status: covered
+    covered_by: ["54.4"]
+    evidence: >
+      rounded_closure_bandc.py:3563 `_b_54_4` — all four classes constructed
+      outcome-first (weights 3,3,3,1) rather than sampled-and-observed
+      (uniform sampling collapses to ~77% indefinite per the comment at
+      3564-3567); witness is a single quadratic-form evaluation
+      q(−b,a)=a·det that certifies EVERY class at once.
+
+  - id: la.struct.quadratic_forms
+    name: Quadratic form xᵀAx
+    statement: "xᵀAx for symmetric A, computed as x·(Ax)"
+    tier: core
+    why: Bridge between matrices and multivariable quadratic expressions;
+      prerequisite for definiteness classification.
+    prereqs: [la.mat.product, la.ip.dot_product]
+    status: covered
+    covered_by: ["33.10", "54.4"]
+    evidence: >
+      linear_algebra.py:1258 `_b_quadratic_form` — Ax computed entrywise then
+      dotted with x; rounded_closure_bandc.py:3624 `_b_54_4` evaluates
+      q(1,0)=a and the witness q(−b,a)=a·det as concrete quadratic-form
+      evaluations.
+
+  - id: la.struct.spectral_theorem
+    name: Spectral theorem (real symmetric ⇒ orthogonally diagonalizable)
+    statement: "a real symmetric matrix has real eigenvalues and an
+      orthonormal eigenbasis; A = QΛQᵀ for orthogonal Q"
+    tier: competition
+    why: >
+      The theorem that PROMISES real eigenvalues for the symmetric matrices
+      already used throughout 33.10/33.11/33.13/54.4; currently those
+      eigenvalues are computed but the theorem that guarantees they exist and
+      are real (and that the eigenbasis can be made orthonormal) is never
+      stated or built.
+    prereqs: [la.eig.symmetric_matrix_eigenvalues, la.ip.orthogonal_unitary_matrices]
+    status: partial
+    covered_by: ["33.13"]
+    evidence: >
+      linear_algebra.py:1019 `_b_symmetric_eigenvalues` computes real
+      eigenvalues of A=[[1,r],[r,1]] (always real since the discriminant
+      4r²≥0), which is a special-case instance of the theorem's conclusion,
+      but no stage constructs the orthonormal eigenvectors or assembles
+      A=QΛQᵀ.
+
+  - id: la.struct.similarity_congruence
+    name: Matrix similarity vs congruence
+    statement: "A~B (similar) if A=PBP⁻¹ for invertible P; A≅B (congruent) if
+      A=PᵀBP — different equivalences preserving different invariants"
+    tier: advanced
+    why: >
+      Conceptual vocabulary distinguishing the eigenvalue-preserving
+      relation (similarity, used throughout 33.6/54.2.3) from the
+      definiteness-preserving relation (congruence, relevant to quadratic
+      forms); currently conflated since only similarity is ever exercised.
+    prereqs: [la.eig.diagonalization, la.struct.quadratic_forms]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'congruent'/'congruence' in a matrix sense anywhere under src/."
+
+  # ---------------------------------------------------------------------
+  # Decompositions & numerics
+  # ---------------------------------------------------------------------
+  - id: la.decomp.lu_triangular_solve
+    name: LU forward substitution
+    statement: "given lower-triangular L and b, solve Ly=b by forward
+      substitution: y0=b0, y1=b1−L10·y0, ..."
+    tier: core
+    why: Half of the LU-solve pipeline (Ax=b via LUx=b, Ly=c then Ux=y);
+      directly useful once a factorization exists.
+    prereqs: []
+    status: covered
+    covered_by: ["54.6"]
+    evidence: >
+      rounded_closure_bandc.py:3655 `_b_54_6` — y0,y1 each their own eval
+      line, check multiplies back through L.
+
+  - id: la.decomp.lu_factorization
+    name: LU factorization (construct L,U from A)
+    statement: "A = LU for lower-unitriangular L, upper-triangular U,
+      obtained by tracking the elimination multipliers"
+    tier: core
+    why: >
+      The missing other half of the LU pipeline: 54.6 is handed L already
+      and only solves Ly=b; no stage constructs L and U FROM a general A via
+      elimination, even though 32.6 already computes the elimination
+      multipliers needed to build L.
+    prereqs: [la.sys.gaussian_elimination_rref, la.mat.elementary_matrices]
+    status: gap
+    covered_by: []
+    evidence: >
+      rounded_closure_bandc.py:3655 `_b_54_6` takes L as GIVEN in the
+      question surface (`f"L={_m2(1,0,l10,1)}, b=..."`); linear_algebra.py:366
+      `_b_row_reduction` computes the multiplier k=a[1][0]/a[0][0] (which IS
+      L's off-diagonal entry) but never assembles it into an L matrix or
+      states A=LU.
+
+  - id: la.decomp.qr_decomposition
+    name: QR decomposition
+    statement: "A = QR for orthogonal Q, upper-triangular R, via Gram-Schmidt"
+    tier: advanced
+    why: Standard numerical decomposition; natural extension once full
+      Gram-Schmidt and orthogonal matrices exist (both currently gaps/partial).
+    prereqs: [la.ip.gram_schmidt, la.ip.orthogonal_unitary_matrices]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'QR' decomposition anywhere under src/."
+
+  - id: la.decomp.svd_lite
+    name: Singular value decomposition (2x2, lite)
+    statement: "A = UΣVᵀ for orthogonal U,V and diagonal Σ of singular values"
+    tier: advanced
+    why: >
+      Named scope item ("SVD lite"); the natural numerically-flavoured
+      capstone once eigen-theory of AᵀA is available.
+    prereqs: [la.eig.symmetric_matrix_eigenvalues, la.ip.orthogonal_unitary_matrices]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'SVD'/'singular value' anywhere under src/."
+
+  - id: la.decomp.least_squares_normal_equations
+    name: Least squares via normal equations (single predictor)
+    statement: "x̂ = (Aᵀb)/(AᵀA) minimizes ‖Ax−b‖² for a single-column A"
+    tier: core
+    why: >
+      Core numerically-flavoured atom for the ML-adjacent second consumer;
+      also the AIME-relevant "best linear fit" pattern.
+    prereqs: [la.mat.transpose, la.mat.product]
+    status: covered
+    covered_by: ["33.9", "37.8", "69.4"]
+    evidence: >
+      linear_algebra.py:1232 `_b_least_squares`; ml_math_bridge.py:485
+      `_b_least_squares_matrix`; optimization/numerical_sequential.py:550
+      `_build_least_squares` — three independent implementations of the SAME
+      single-column normal-equation solve (AᵀA, Aᵀb, x̂=Aᵀb/AᵀA), each with
+      its own trace shape but identical underlying atom.
+    notes: >
+      Genuine duplication across 3 stages; none of the three, nor anything
+      else, extends to a real multi-column A (see
+      la.decomp.least_squares_multi_feature, a gap).
+
+  - id: la.decomp.least_squares_multi_feature
+    name: Multi-feature least squares (genuine matrix normal equations)
+    statement: "x̂ = (AᵀA)⁻¹Aᵀb for A with 2+ columns, requiring an actual
+      matrix inverse of AᵀA"
+    tier: competition
+    why: >
+      The real numerical-linear-algebra atom the three single-column stages
+      only approximate; needed for any genuine multi-variable regression
+      reasoning in the ML-adjacent consumer.
+    prereqs: [la.decomp.least_squares_normal_equations, la.mat.inverse_2x2]
+    status: gap
+    covered_by: []
+    evidence: >
+      All three least-squares builders (linear_algebra.py:1232,
+      ml_math_bridge.py:485, optimization/numerical_sequential.py:550)
+      restrict A to a SINGLE column, so AᵀA is always a 1x1 scalar and no
+      stage ever inverts a genuine 2x2 (or larger) AᵀA.
+
+  - id: la.decomp.pseudoinverse
+    name: Moore-Penrose pseudoinverse
+    statement: "A⁺ = (AᵀA)⁻¹Aᵀ for full-column-rank A, satisfying A⁺A=I"
+    tier: advanced
+    why: Named scope item; generalizes least squares to a single reusable
+      matrix object.
+    prereqs: [la.decomp.least_squares_multi_feature]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'pseudoinverse' anywhere under src/."
+
+  - id: la.decomp.condition_number
+    name: Condition number of a symmetric matrix
+    statement: "κ(H) = λ_max/λ_min for symmetric positive-semidefinite H"
+    tier: core
+    why: >
+      Named scope item, core to the ML-adjacent consumer (conditioning of a
+      Hessian directly governs gradient-descent step-size choice, eta<2/λmax).
+    prereqs: [la.eig.symmetric_matrix_eigenvalues]
+    status: covered
+    covered_by: ["69.3"]
+    evidence: >
+      optimization/numerical_sequential.py:424 `_build_conditioning` — λmin,
+      λmax derived via char. poly (not asserted), κ=λmax/λmin verified by
+      multiplying back (κ·λmin=λmax), plus the gradient-descent step-size
+      bound η<2/λmax as a direct corollary.
+
+  # ---------------------------------------------------------------------
+  # Applications / bridges
+  # ---------------------------------------------------------------------
+  - id: la.app.linear_recurrence_matrix_powers
+    name: Linear recurrence via iterated matrix powers
+    statement: "x_(k+1) = M·x_k, iterated t times from x_0"
+    tier: competition
+    why: >
+      Named scope item ("an AIME/Putnam pattern"); the standard way to
+      express a linear recurrence (e.g. Fibonacci-like sequences) as a
+      matrix-power problem.
+    prereqs: [la.mat.product]
+    status: covered
+    covered_by: ["76.6"]
+    evidence: >
+      generators/verified_goal_breadth_c2.py:883 `_b_76_6`; renderer at
+      generators/verified_goal_steps_c2.py:617 `_matrix_power_2x2` — iterates
+      x_(k+1)=M·x_k one multiply-add per line.
+    notes: >
+      t is capped at 2-5 for token-budget reasons (comment at
+      verified_goal_breadth_c2.py:884-891); the large-exponent closed-form
+      version via diagonalization is the separate gap
+      `la.eig.matrix_powers_via_diagonalization`.
+
+  - id: la.app.markov_chains_stochastic_matrices
+    name: Markov chains / stochastic matrices
+    statement: "a stochastic matrix P (nonnegative, columns/rows summing to
+      1) evolves a probability vector; steady state is the eigenvector for
+      eigenvalue 1"
+    tier: competition
+    why: >
+      Explicit scope item; also directly ML-relevant (HMM transition
+      matrices) and a recurring competition-probability device.
+    prereqs: [la.eig.eigenvectors, la.app.linear_recurrence_matrix_powers]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'markov'/'stochastic matrix'/'steady state'/'transition matrix' anywhere under src/olympiad_data/."
+
+  - id: la.app.linear_map_kernel_image
+    name: Linear maps as functions (image and kernel)
+    statement: "for T(x)=Ax, image(T)=range of A (column space); ker(T)=null(A)"
+    tier: core
+    why: >
+      Named scope item; ties the mechanical matrix-vector product to the
+      function-theoretic view (domain/codomain, kernel/image) needed for
+      later abstract-linear-algebra reasoning.
+    prereqs: [la.mat.product, la.sys.nullity]
+    status: covered
+    covered_by: ["32.10", "32.9", "54.1"]
+    evidence: >
+      linear_algebra.py:622 `_b_linear_image` computes Ax (the image of a
+      single vector); linear_algebra.py:565/595 and
+      rounded_closure_bandc.py:3165 exhibit concrete null vectors for
+      A (the kernel).
+    notes: >
+      The functional vocabulary itself (T:V→W, "kernel", "image" as named
+      concepts) is never used — only the underlying computations (Ax, and a
+      vector satisfying Av=0) appear. A model can compute both operations but
+      has not been shown the "linear map" framing that unifies them.
+
+  - id: la.app.matrix_exponential_lite
+    name: Matrix exponential (2x2, lite)
+    statement: "e^(At) = Σ (At)^n/n!, closed form for diagonalizable 2x2 via
+      Pe^(Dt)P⁻¹"
+    tier: advanced
+    why: Named scope item; natural capstone connecting eigen-theory to
+      continuous linear ODEs (bridges to band 76's ODE stages).
+    prereqs: [la.eig.matrix_powers_via_diagonalization]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'matrix exponential'/'expm' anywhere under src/."
+
+  - id: la.app.rotation_matrices
+    name: Rotation matrices (geometry via matrices)
+    statement: "R_θ=[[cosθ,-sinθ],[sinθ,cosθ]] rotates a vector by θ about the
+      origin"
+    tier: core
+    why: Named scope item; bridges linear algebra to synthetic/coordinate
+      geometry.
+    prereqs: [la.mat.product]
+    status: partial
+    covered_by: ["11.19", "11.6"]
+    evidence: >
+      geometry/vector_matrix_bridge.py:256 `rotation_matrix_quadrant` applies
+      the explicit matrix R=(0,-1;1,0) for θ=π/2 only;
+      geometry/synthesis_strategy.py:862 `ReflectionRotationGenerator`
+      (11.6) covers rotations by 0°/90°/180°/270° as coordinate rules
+      (never rendering the 2x2 matrix itself except at 11.19).
+    notes: >
+      Only the four axis-aligned quadrant rotations are covered; a general
+      angle θ (with cos θ, sin θ as free parameters) is never exercised as a
+      matrix-vector product.
+
+  - id: la.app.reflection_matrices
+    name: Reflection matrices (geometry via matrices)
+    statement: "reflection across the x-axis: [[1,0],[0,-1]]; across y=x:
+      [[0,1],[1,0]]"
+    tier: core
+    why: Named scope item; companion to rotation matrices.
+    prereqs: [la.mat.product]
+    status: covered
+    covered_by: ["11.6", "32.4"]
+    evidence: >
+      geometry/synthesis_strategy.py:862 `ReflectionRotationGenerator` —
+      reflect_x/reflect_y/reflect_y_eq_x as coordinate rules;
+      linear_algebra.py:221 `_b_matrix_multiply` draws arbitrary 2x2 matrices
+      that can realize a reflection but never LABELS one as such.
+    notes: Coordinate-rule framing (11.6), not always rendered as an explicit
+      matrix multiplication the way rotation_matrix_quadrant (11.19) is.
+
+  - id: la.app.stability_via_eigenvalues
+    name: Asymptotic stability via eigenvalue signs
+    statement: "a linear system x'=Ax is asymptotically stable iff every
+      eigenvalue of A has negative real part"
+    tier: competition
+    why: >
+      Bridge from eigen-theory to dynamical systems; named scope item
+      (stability signs/eigenvalues, band 76.4).
+    prereqs: [la.eig.eigenvalues_2x2]
+    status: covered
+    covered_by: ["76.4"]
+    evidence: >
+      generators/verified_goal_breadth_c2.py:838 (stage builder) + renderer
+      generators/verified_goal_steps_c2.py:591 `_eigen_stability_gate` —
+      each eigenvalue's real part compared to 0, verdict is the conjunction
+      (⋀) of all signs, including a genuine complex-eigenvalue lane (real +
+      imaginary parts, line 598-601).
+
+  - id: la.app.covariance_matrix
+    name: Covariance matrix of 2-feature data
+    statement: "Cov[i][j] = (1/n)Σ(x_i−x̄_i)(x_j−x̄_j), computed via the
+      integer identity n²Cov[i][j]=nΣx_ix_j−Σx_iΣx_j"
+    tier: core
+    why: >
+      Core ML-adjacent bridge atom; PSD-ness of the result is itself a
+      linear-algebra fact (positive semidefiniteness of any Gram/covariance
+      matrix).
+    prereqs: [la.ip.dot_product, la.struct.positive_definite_tests]
+    status: covered
+    covered_by: ["37.5"]
+    evidence: >
+      ml_math_bridge.py:277 `_b_covariance_matrix` — all three distinct
+      entries (Cov[0][0], Cov[0][1], Cov[1][1]) each derived (fixing the
+      prior defect where Cov[1][1] was never computed, per lines 280-284);
+      check verifies PSD-ness via n01²≤n00·n11.
+
+  - id: la.app.correlation_coefficient
+    name: Pearson correlation coefficient
+    statement: "r = Cov(x,y) / (σ_x·σ_y)"
+    tier: core
+    why: >
+      TITLE_ONLY FINDING. Stage 37.6 is named "Correlation and
+      Standardization" in both the curriculum stage table and the
+      generator's own `_Spec` title string, but its builder computes NEITHER
+      a correlation coefficient NOR true standardization — see evidence.
+      This is the exact 36.4 "Product and Chain Rule" pattern: the title
+      names two concepts, the code implements a strict subset of one.
+    prereqs: [la.app.covariance_matrix, la.ip.norm]
+    status: title_only
+    covered_by: []
+    evidence: >
+      ml_math_bridge.py:685 `_Spec("37.6", ..., "Correlation and
+      Standardization", ...)` dispatches to `_b_standardization` at line 355,
+      whose own inline comment reads `# 37.6 mean-centering` and whose trace
+      goal is literally `"center values"` (line 363/378). No correlation
+      coefficient (r=Cov/√(Cov_xx·Cov_yy)) is computed anywhere in this
+      builder or in 37.5 (the covariance-matrix stage, which stops at Cov and
+      never normalizes by the two standard deviations). Searched the whole
+      generators/ tree for "pearson"/"correlation coefficient": no hits.
+
+  - id: la.app.zscore_standardization
+    name: Z-score standardization (mean-center AND scale by std dev)
+    statement: "z_i = (x_i − x̄) / σ, where σ=√(Σ(x_i−x̄)²/n)"
+    tier: core
+    why: >
+      Companion half of the same title_only finding above: "standardization"
+      properly means centering AND scaling by the standard deviation (so the
+      result has unit variance); the implemented atom only centers.
+    prereqs: [la.ip.norm]
+    status: partial
+    covered_by: ["37.6"]
+    evidence: >
+      ml_math_bridge.py:355 `_b_standardization` computes `mean` and
+      `centered = [x−mean for x in v]` only; no variance/standard deviation
+      is computed and no division by σ occurs anywhere in the function body
+      (lines 355-383 read in full).
+
+  - id: la.app.linear_regression_normal_equations
+    name: Simple linear regression (y=mx+c) via normal equations
+    statement: "slope m and intercept c solved by Cramer's rule on the normal
+      equations, both as integer-numerator ratios over the same denominator"
+    tier: core
+    why: >
+      The 1-variable regression special case of least squares, phrased as
+      an ML-familiar "fit a line" problem rather than an abstract normal-
+      equation solve; distinct enough in surface form from 33.9/37.8/69.4 to
+      count as its own bridge atom.
+    prereqs: [la.decomp.least_squares_normal_equations, la.sys.cramers_rule]
+    status: covered
+    covered_by: ["37.7"]
+    evidence: >
+      ml_math_bridge.py:386 `_b_linear_regression` — num, cnum, den each
+      their own integer-arithmetic line before the two final fraction
+      divisions (fixing a live-run stall traced to a fused 5-operation line,
+      documented at lines 420-434); check clears denominators to verify both
+      m and c simultaneously via the normal equation Σy=mΣx+nc.

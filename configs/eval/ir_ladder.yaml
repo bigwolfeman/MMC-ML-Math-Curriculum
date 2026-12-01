@@ -1,0 +1,51 @@
+# PINNED TO gsm8k_v2, WHICH IS SUPERSEDED (D-20, 2026-08-11). 21.0% of v2's base
+# records carry a derivation that does not follow from the question, so a number
+# measured here is a v2 number. Left pointing at v2 on purpose: every label in
+# this file says v2 (wandb name, group, tags), and repointing the data while
+# keeping the labels would produce runs that claim to measure v2 and do not.
+# A v3 ladder gets its own config with v3 labels; it is not a one-line edit here.
+checkpoint: ${oc.env:MORPH_ROOT,../MORPH}/checkpoints/morph/transition-phase-a-d512-v1/step_61000.pt
+model_config: ${oc.env:OLYMPIAD_REPO,.}/scripts/eval_configs/d512_math_seed.py
+morph_root: ${oc.env:MORPH_ROOT,../MORPH}
+
+data:
+  train_ir: ${oc.env:OLYMPIAD_REPO,.}/data/ir/gsm8k_v2/gsm8k_ir.train.jsonl
+  eval_ir: ${oc.env:OLYMPIAD_REPO,.}/data/ir/gsm8k_v2/gsm8k_ir.dev.jsonl
+  limit: null
+
+eval:
+  lanes:
+    - natural_question
+    - natural_facts
+    - natural_facts_relations
+    - natural_first_step
+    - formal_program
+  device: cuda
+  precision: fp32
+  max_new_tokens: 320
+  exact_length_batch_size: 16
+  seed: 20260710
+
+tokenizer:
+  name: bigcode/starcoder2-15b
+  format_mode: structured
+
+output_json: ${hydra:runtime.output_dir}/metrics.json
+
+wandb:
+  project: MORPH-Math
+  name: ir-ladder-step61000-v2-fp32
+  group: gsm8k-ir-v2-diagnostic
+  mode: online
+  tags:
+    - morph-seed
+    - evaluation
+    - ir-ladder
+    - gsm8k-v2
+    - fp32
+
+hydra:
+  run:
+    dir: outputs/ir_ladder/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

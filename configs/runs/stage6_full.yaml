@@ -1,0 +1,305 @@
+name: "stage6_full"
+description: "Stage 6: Algebra (Full) — polynomial ops through Algebra 2 bridge topics"
+
+# Default completion criteria
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+# Default checkpoint strategy
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+# Default difficulty
+default_difficulty: 1
+
+# Training mode
+mode: "mixed"
+
+# Global lookback exclusions
+exclude_from_lookback: ["1"]
+
+# Training parameter overrides
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+# Complete Stage 6 sequence (6.1.1 through 6.22.5)
+stages:
+  # Phase 1: Polynomial Operations
+  - stage_id: "6.1.1"
+    description: "Combine linear like terms, 1-digit coefficients"
+
+  - stage_id: "6.1.2"
+    description: "Combine quadratic+ like terms, 1-digit coefficients"
+
+  - stage_id: "6.1.3"
+    description: "Add and subtract polynomials, 1-digit coefficients"
+
+  - stage_id: "6.1.4"
+    description: "Multiply monomial by polynomial"
+
+  - stage_id: "6.1.5"
+    description: "Polynomial operations with 2-3 digit coefficients, up to 5-digit results"
+
+  # Phase 2: FOIL & Special Products
+  - stage_id: "6.2.1"
+    description: "FOIL (x+a)(x+b) with 1-digit constants"
+
+  - stage_id: "6.2.2"
+    description: "FOIL with negative constants"
+
+  - stage_id: "6.2.3"
+    description: "FOIL (ax+b)(cx+d) with small coefficients"
+
+  - stage_id: "6.2.4"
+    description: "(a+b)², (a-b)², (a+b)(a-b) difference of squares"
+
+  - stage_id: "6.2.5"
+    description: "FOIL with 2-digit coefficients, up to 5-digit results"
+
+  # Phase 3: Factoring
+  - stage_id: "6.3.1"
+    description: "Factor out greatest common factor"
+
+  - stage_id: "6.3.2"
+    description: "Factor x²+bx+c with positive factors"
+
+  - stage_id: "6.3.3"
+    description: "Factor x²+bx+c with mixed-sign factors"
+
+  - stage_id: "6.3.4"
+    description: "Factor ax²+bx+c with a>1, factor by grouping"
+
+  - stage_id: "6.3.5"
+    description: "Difference of squares x²-a², perfect square trinomials"
+
+  - stage_id: "6.3.6"
+    description: "Factor a³±b³ using cube formulas"
+
+  - stage_id: "6.3.7"
+    description: "Complete the square: x²+bx+c=0, leading coefficient 1"
+
+  - stage_id: "6.3.8"
+    description: "Complete the square: ax²+bx+c=0, leading coefficient >1"
+
+  # Phase 4: Polynomial Division
+  - stage_id: "6.4.1"
+    description: "Divide polynomial by monomial"
+
+  - stage_id: "6.4.2"
+    description: "Divide degree 2-3 polynomial by linear factor"
+
+  - stage_id: "6.4.3"
+    description: "Divide degree 3-4 polynomial by linear factor"
+
+  # Phase 5: Quadratic Equations
+  - stage_id: "6.5.1"
+    description: "Solve x²+bx+c=0 by factoring"
+
+  - stage_id: "6.5.2"
+    description: "Solve ax²+bx+c=0 by factoring, a>1"
+
+  - stage_id: "6.5.3"
+    description: "Quadratic formula with perfect square discriminant"
+
+  - stage_id: "6.5.4"
+    description: "Quadratic formula with irrational roots (symbolic √ answer)"
+
+  - stage_id: "6.5.5"
+    description: "Quadratic equations with 2-digit coefficients"
+
+  # Phase 6: Systems of Equations
+  - stage_id: "6.6.1"
+    description: "2×2 systems via substitution, one equation pre-solved"
+
+  - stage_id: "6.6.2"
+    description: "2×2 systems via elimination, coefficients align"
+
+  - stage_id: "6.6.3"
+    description: "General 2×2 systems, may need equation multiplication"
+
+  - stage_id: "6.6.4"
+    description: "2×2 systems with 2-digit coefficients, up to 5-digit solutions"
+
+  # Phase 7: Rational Expressions
+  - stage_id: "6.7.1"
+    description: "Simplify rational expressions by factoring and canceling"
+
+  - stage_id: "6.7.2"
+    description: "Multiply and divide rational expressions"
+
+  - stage_id: "6.7.3"
+    description: "Add/subtract rational expressions with same denominator"
+
+  - stage_id: "6.7.4"
+    description: "Add/subtract rational expressions with different denominators"
+
+  # Phase 8: Radical & Rational Equations
+  - stage_id: "6.8.1"
+    description: "Solve √(ax+b)=c type equations"
+
+  - stage_id: "6.8.2"
+    description: "Solve a/x=b and a/(x+c)=b type equations"
+
+  - stage_id: "6.8.3"
+    description: "Solve a/x + b = c type rational equations"
+
+  # Phase 9: Exponent Rules
+  - stage_id: "6.9.1"
+    description: "Product and quotient rules for exponents"
+
+  - stage_id: "6.9.2"
+    description: "Power rule, zero exponent, negative exponents"
+
+  - stage_id: "6.9.3"
+    description: "Mixed exponent simplification with multiple rules"
+
+  - stage_id: "6.9.4"
+    description: "Numeric exponentiation with 4-6 digit results"
+
+  # Phase 10: Logarithms
+  - stage_id: "6.10.1"
+    description: "Evaluate log_b(x) by converting to exponential form"
+
+  - stage_id: "6.10.2"
+    description: "Product, quotient, power rules for logarithms"
+
+  - stage_id: "6.10.3"
+    description: "Solve logarithmic equations for x"
+
+  - stage_id: "6.10.4"
+    description: "Solve b^x=n with integer exponent solutions"
+
+  - stage_id: "6.10.5"
+    description: "Solve b^x=c requiring logarithm answer"
+
+  - stage_id: "6.10.6"
+    description: "Solve ℯ^(kx)=c using natural logarithm"
+
+  # Phase 11: Symbolic Constants & Radicals
+  - stage_id: "6.11.1"
+    description: "Arithmetic with π: combine, multiply, area formulas"
+
+  - stage_id: "6.11.2"
+    description: "Simplify √n to a√b form"
+
+  - stage_id: "6.11.3"
+    description: "Add/multiply radical expressions"
+
+  - stage_id: "6.11.4"
+    description: "Rationalize 1/√a and b/√a denominators"
+
+  # Phase 12: Inequalities & Absolute Value
+  - stage_id: "6.12.1"
+    description: "Solve linear inequalities with sign flip on negative division"
+
+  - stage_id: "6.12.2"
+    description: "Solve |ax+b|=c with two cases"
+
+  - stage_id: "6.12.3"
+    description: "Solve |ax+b|<c and |ax+b|>c type inequalities"
+
+  - stage_id: "6.12.4"
+    description: "Compound inequality AND: a < bx+c < d"
+
+  - stage_id: "6.12.5"
+    description: "Compound inequality OR: bx+c < a OR bx+c > d"
+
+  # Phase 13: Advanced Literal Equations
+  - stage_id: "6.13.1"
+    description: "Target on both sides: ab+c=db+e, factor and solve"
+
+  - stage_id: "6.13.2"
+    description: "With square roots: a²=bc, ab²=c"
+
+  - stage_id: "6.13.3"
+    description: "Multi-step chains: (ab+c)/d=e, a(b+c)−d=e"
+
+  - stage_id: "6.13.4"
+    description: "Real formula rearrangement via sym_engine (V=πr²h, KE=½mv², etc.)"
+
+  # Phase 14: Function Composition & Inverse
+  - stage_id: "6.14.1"
+    description: "Evaluate f(g(x)) with linear functions"
+
+  - stage_id: "6.14.2"
+    description: "Find inverse of linear function: f⁻¹(x)"
+
+  - stage_id: "6.14.3"
+    description: "Find inverse of rational function: f⁻¹(x) for (x+a)/(x+b)"
+
+  # Phase 15: Sequences & Series
+  - stage_id: "6.15.1"
+    description: "Arithmetic sequences: nth term, common difference"
+
+  - stage_id: "6.15.2"
+    description: "Arithmetic series: Sₙ=n(a₁+aₙ)/2"
+
+  - stage_id: "6.15.3"
+    description: "Geometric sequences: nth term, common ratio"
+
+  - stage_id: "6.15.4"
+    description: "Geometric series: Sₙ=a₁(1−rⁿ)/(1−r)"
+
+  # Phase 16: Piecewise Functions
+  - stage_id: "6.16.1"
+    description: "Evaluate piecewise function at given x"
+
+  - stage_id: "6.16.2"
+    description: "Solve f(x)=k for piecewise functions across branches"
+
+  # Phase 17: Function Behavior & Representation
+  - stage_id: "6.17.1"
+    description: "Quadratic features: vertex, axis, range, intercepts"
+
+  - stage_id: "6.17.2"
+    description: "Function transformations: transformed points and parameters"
+
+  - stage_id: "6.17.3"
+    description: "Rational function features: asymptotes, holes, domain restrictions"
+
+  # Phase 18: Sign Charts & Interval Reasoning
+  - stage_id: "6.18.1"
+    description: "Quadratic inequalities by critical points and sign intervals"
+
+  - stage_id: "6.18.2"
+    description: "Rational inequalities with undefined points and interval signs"
+
+  # Phase 19: Parameter & Root Reasoning
+  - stage_id: "6.19.1"
+    description: "Discriminant parameter cases for root-count conditions"
+
+  - stage_id: "6.19.2"
+    description: "Vieta root transformations and quadratic construction"
+
+  # Phase 20: Algebraic Identities
+  - stage_id: "6.20.1"
+    description: "Verify, complete, or simplify algebraic identities"
+
+  # Phase 21: Modeling
+  - stage_id: "6.21.1"
+    description: "Equation modeling: mixture, rate, work, age, distance"
+
+  - stage_id: "6.21.2"
+    description: "Exponential growth/decay modeling with larger values"
+
+  # Phase 22: Numeric Scale, Scientific Notation, Significant Figures
+  - stage_id: "6.22.1"
+    description: "Scientific notation arithmetic with normalized traces"
+
+  - stage_id: "6.22.2"
+    description: "Significant figures and decimal-place rounding"
+
+  - stage_id: "6.22.3"
+    description: "Five-digit by three-digit formula evaluation with explicit multiplication"
+
+  - stage_id: "6.22.4"
+    description: "Three-digit quadratic evaluation with explicit squaring"
+
+  - stage_id: "6.22.5"
+    description: "Six-digit linear solutions with explicit exact division"

@@ -1,0 +1,24 @@
+# Stage 9 fixed-exposure warmup fragment.
+# Shows all of 9.1..9.9 mixed for a batch-invariant sample budget, THEN the
+# schedule drills each substage per-substage (registry_parents: [9]). Tests
+# whether previewing the whole stage up front (like the stage-1 joint prior,
+# but scoped to stage 9) reduces the data needed for per-substage graduation.
+#
+# reuse_members: true -> this bundle's members (9.1..9.9) are validated to exist
+#   but NOT registered in the composer's duplicate guard, so the subsequent
+#   per-substage 9.1..9.9 stages are not rejected as duplicates.
+# completion mode "samples" -> graduates on a FIXED number of training examples
+#   (data exposure held constant; step count floats with batch). 96,000 samples
+#   = 2,000 steps at batch 48. Tune target_samples to change warmup length.
+name: "stage9_warmup_bundle"
+description: "Stage 9 warmup: fixed 96k-sample bundle preview before per-substage graduation"
+
+stages:
+  - stage_id: "bundle.9.warmup"
+    description: "Stage 9 warmup - all Euclidean foundations mixed, fixed 96k-sample exposure"
+    reuse_members: true
+    sample_stages: ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9"]
+    eval_stages: ["9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9"]
+    completion:
+      mode: "samples"
+      target_samples: 96000

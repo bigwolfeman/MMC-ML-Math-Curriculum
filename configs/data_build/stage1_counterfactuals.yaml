@@ -1,0 +1,8 @@
+input_jsonl: data/ir/gsm8k_v3/gsm8k_ir.train.jsonl
+output_jsonl: data/stage1_build/gsm8k_value_counterfactuals_v3.train.jsonl
+compiler_output_jsonl: data/stage1_build/gsm8k_compiler_augmented_v3.train.jsonl
+manifest: data/stage1_build/gsm8k_value_counterfactuals_v3.manifest.json
+variants_per_record: 6
+certification_required: true
+min_acceptance_rate: 0.95
+seed: 20260710

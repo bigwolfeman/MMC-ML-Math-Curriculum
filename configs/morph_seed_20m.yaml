@@ -1,0 +1,161 @@
+# MORPH Seed Training Configuration (d=256 pinned seed)
+# Design record: .agents/notes/archived/ai-notes/07-01-2026/MORPH-Seed-Growth/{Spec.md §1, Changes.md §O4}
+#
+# Every dim is pinned so seed × 8 = the MORPH cloud target (d=2048) exactly.
+# Do NOT change model dims here without re-deriving the clone factors.
+#
+# Usage:
+#   python src/train_olympiad.py --config configs/morph_seed_20m.yaml --model morph_seed --start-stage 0
+#
+# IMPORTANT — how these keys reach the model (verified train_olympiad.py:2404-2428):
+#   The harness passes ONLY d_model, n_heads, n_layers, d_ff, max_seq_len,
+#   window_size, dropout (plus TitanMAC-specific kwargs the morph_seed factory
+#   ignores) to ModelRegistry.create. All other model keys below are the
+#   morph_seed factory DEFAULTS, restated here for documentation and the wandb
+#   config record — they must stay consistent with MorphSeedConfig
+#   (src/models/morph_seed/morph_seed_config.py), which is the source of truth.
+
+# =============================================================================
+# Model Architecture (~8M params at compact vocab ~4k; embedding-dominated at
+# full 49169 vocab until the O2 CompactTokenizer lands: 3 value-embed tables +
+# tied embed are [V, 256] each)
+# =============================================================================
+model:
+  vocab_size: 49169          # full augmented vocab; CompactTokenizer (O2) shrinks the
+                             # effective size at build (trainer uses len(tokenizer))
+  d_model: 256               # ×8 = cloud 2048
+  n_heads: 2                 # ×8 = cloud 16; head_dim = d/(compression·heads) = 64 (matches cloud)
+  n_kv_heads: 2              # MHA at seed scale (cloud GQA kv=4 → ×2 at transplant)
+  n_layers: 8                # informational: 4 prelude + 4 coda (harness passes it; factory ignores)
+  d_ff: 688                  # EXPLICIT — MORPH auto gives 704, which breaks the ×8 clone (cloud 5504)
+  max_seq_len: 512           # CoPE cache bound; generation is capped here
+  window_size: 256           # local attention window (seq-axis param — matches cloud)
+
+  # Loop topology (factory defaults; documented for the record)
+  n_prelude: 4
+  n_coda: 4
+  n_core: 0                  # non-looped seed — core is inserted SILENT at transplant
+  channel_dims: [128, 80, 48]  # must sum to d_model; ×8 = cloud [1024, 640, 384]
+
+  # Attention compression (seq-axis params match cloud)
+  compression: 2
+  csa_compress_ratio: 8
+  csa_top_k: 256
+  hca_compress_ratio: 256
+
+  # Embeddings
+  lorentz_fraction: 0.25     # 64 lorentz / 192 euclidean dims
+  bigram_hash_vocab: 0       # disabled (MORPH M2 patch); grown target adds a fresh
+                             # table with zero-init lambdas = exactly silent insertion.
+
+  # Retention (GLA)
+  retention: true
+  retention_heads: 2         # state dim d/rheads = 128 (cloud invariant: 2048/16)
+
+  # Quant regime — matches base.yaml/cloud.yaml forward (transplant is only
+  # function-preserving if the quantized forward is what got trained)
+  ternary: true
+  ternary_scope: backbone
+  ternary_scale_group: tensor   # flips to "64" if the clone-commutation test fails
+  embed_quant: int6
+  attn_proj_quant: "off"
+
+  # Kernels / padding
+  use_kernels: false         # pure reference paths; the wrapper also sets
+                             # DISABLE_FUSED_KERNELS=1 at import (MORPH's window
+                             # kernel ignores force_eager AND breaks torch.compile)
+  compile_mode: max-autotune # factory default — 29.8 ms/step vs 90.8 eager (2026-07-01
+                             # pit stop; ~220s one-time compile, inductor-cached)
+  seq_pad_multiple: 256      # wrapper right-pads batches so HCA (m=256) sees whole seq
+
+  # Regularization
+  dropout: 0.0
+
+# =============================================================================
+# Teacher Forcing (off for the seed baseline — enable after the Phase-1
+# overfit gate passes; the wrapper implements the full protocol either way)
+# =============================================================================
+teacher_forcing:
+  enabled: false
+
+  max_grad_norm: 1.0
+
+# =============================================================================
+# Training
+# =============================================================================
+training:
+  batch_size: 64             # ~8M-param model leaves plenty of 5090 headroom at seq 512
+  seq_len: 512               # wrapper pads to multiples of 256 internally
+
+  learning_rate: 3.0e-4        # small model + ternary QAT tolerates higher LR than the
+                             # 120M default (1e-4); tune against the Phase-1 overfit gate
+
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+  max_steps: 1000000
+  warmup_steps: 1000
+
+  use_amp: true              # bf16 autocast (harness default post-NaN fixes)
+  gradient_checkpointing: false
+
+# =============================================================================
+# Curriculum
+# =============================================================================
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  window_size: 1000
+  eval_window: 3
+  eval_aime_threshold: 0.92
+  eval_loss_threshold: 0.5
+  grok_threshold: 0.003
+  grok_window: 600
+
+# =============================================================================
+# Checkpointing
+# =============================================================================
+checkpointing:
+  checkpoint_dir: "checkpoints/morph_seed_20m"
+  save_every: 10000
+  keep_last: 5
+
+# =============================================================================
+# Logging
+# =============================================================================
+logging:
+  log_every: 10
+  eval_every: 100
+
+# =============================================================================
+# WandB
+# =============================================================================
+wandb:
+  project: "olympiad-ai"
+  tags:
+    - "morph-seed"
+    - "curriculum"
+    - "math"
+    - "ternary-qat"
+    - "d256"
+
+# =============================================================================
+# Tokenizer
+# =============================================================================
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v1     # CompactTokenizer: V_c=3581 (built 2026-07-01)
+
+# =============================================================================
+# Data
+# =============================================================================
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

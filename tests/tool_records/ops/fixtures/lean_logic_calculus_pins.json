@@ -1,0 +1,427 @@
+[
+ {
+  "stage": "34.13",
+  "lane": "forall_residue_image",
+  "seed": 1,
+  "question": "Take $n$ to be an arbitrary integer and consider it mod $4$. For $P(n)=1*n^2+3*n+1$, report every possible value of $P(n)\\bmod 4$, true for all integers $n$.",
+  "guess": "{1,3}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "poly_residue_image(m3, n1)",
+  "body": "import Mathlib\ntheorem t : {r : ℤ | ∃ n : ℤ, (1 * n ^ 2 + 3 * n + 1) % 4 = r} = {1, 3} := by\n  ext r\n  constructor\n  · rintro ⟨n, rfl⟩\n    have h1 : 0 ≤ n % 4 := Int.emod_nonneg n (by norm_num)\n    have h2 : n % 4 < 4 := Int.emod_lt_of_pos n (by norm_num)\n    interval_cases h3 : n % 4 <;> simp [pow_succ, Int.add_emod, Int.mul_emod, h3]\n  · rintro (rfl | rfl)\n    · exact ⟨0, by norm_num⟩\n    · exact ⟨2, by norm_num⟩",
+  "checks": "theorem u : ∀ (v1 : Set ℤ), ({r : ℤ | ∃ n : ℤ, (1 * n ^ 2 + 3 * n + 1) % 4 = r} = v1) → v1 = {1, 3} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {r : ℤ | ∃ n : ℤ, (1 * n ^ 2 + 3 * n + 1) % 4 = r} = v1) = ((Set ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 3}"
+  ]
+ },
+ {
+  "stage": "34.14",
+  "lane": "forall_forward_difference",
+  "seed": 1,
+  "question": "Fix an arbitrary integer $n$ and expand. For $P(n)=1*n^3+9*n^2-7*n-1$, give the forward difference $P(n+1)-P(n)$ as an expanded polynomial in $n$.",
+  "guess": "3n²+21n+3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "forward_difference(m2)",
+  "body": "import Mathlib\ntheorem t (P : ℤ → ℤ) (h1 : ∀ n : ℤ, P n = 1 * n ^ 3 + 9 * n ^ 2 - 7 * n - 1) : ∀ n : ℤ, P (n + 1) - P n = 3 * n ^ 2 + 21 * n + 3 := by\n  intro n\n  rw [h1, h1]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ) (v3 : ℤ), (∀ (P : ℤ → ℤ) (h1 : ∀ n : ℤ, P n = 1 * n ^ 3 + 9 * n ^ 2 - 7 * n - 1), ∀ n : ℤ, P (n + 1) - P n = v1 * n ^ 2 + v2 * n + v3) → v1 = 3 ∧ v2 = 21 ∧ v3 = 3 := by\n  intro v1 v2 v3 h\n  have h2 := h (fun n : ℤ => 1 * n ^ 3 + 9 * n ^ 2 - 7 * n - 1) fun (n : ℤ) => rfl\n  have h3 := h2 0\n  have h4 := h2 1\n  have h5 := h2 (-1)\n  norm_num at h3 h4 h5\n  exact ⟨by linarith, by linarith, by linarith⟩\ntheorem ht : type_of% (fun v1 v2 v3 => ∀ (P : ℤ → ℤ) (h1 : ∀ n : ℤ, P n = 1 * n ^ 3 + 9 * n ^ 2 - 7 * n - 1), ∀ n : ℤ, P (n + 1) - P n = v1 * n ^ 2 + v2 * n + v3) = (ℤ → ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3",
+   "21",
+   "3"
+  ]
+ },
+ {
+  "stage": "34.14",
+  "lane": "forall_forward_difference",
+  "seed": 3,
+  "question": "Take $n$ to be arbitrary and expand $P(n+1)-P(n)$ for $P(n)=1*n^3+9*n^2+8*n-5$, reporting the result as a polynomial in $n$.",
+  "guess": "3n²+21n+18",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^Take', q) => forward_difference(m3)",
+  "body": "import Mathlib\ntheorem t (P : ℤ → ℤ) (h1 : ∀ n : ℤ, P n = 1 * n ^ 3 + 9 * n ^ 2 + 8 * n - 5) : ∀ n : ℤ, P (n + 1) - P n = 3 * n ^ 2 + 21 * n + 18 := by\n  intro n\n  rw [h1, h1]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ) (v3 : ℤ), (∀ (P : ℤ → ℤ) (h1 : ∀ n : ℤ, P n = 1 * n ^ 3 + 9 * n ^ 2 + 8 * n - 5), ∀ n : ℤ, P (n + 1) - P n = v1 * n ^ 2 + v2 * n + v3) → v1 = 3 ∧ v2 = 21 ∧ v3 = 18 := by\n  intro v1 v2 v3 h\n  have h2 := h (fun n : ℤ => 1 * n ^ 3 + 9 * n ^ 2 + 8 * n - 5) fun (n : ℤ) => rfl\n  have h3 := h2 0\n  have h4 := h2 1\n  have h5 := h2 (-1)\n  norm_num at h3 h4 h5\n  exact ⟨by linarith, by linarith, by linarith⟩\ntheorem ht : type_of% (fun v1 v2 v3 => ∀ (P : ℤ → ℤ) (h1 : ∀ n : ℤ, P n = 1 * n ^ 3 + 9 * n ^ 2 + 8 * n - 5), ∀ n : ℤ, P (n + 1) - P n = v1 * n ^ 2 + v2 * n + v3) = (ℤ → ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3",
+   "21",
+   "18"
+  ]
+ },
+ {
+  "stage": "34.15",
+  "lane": "forall_order_of_power",
+  "seed": 1,
+  "question": "Fix an arbitrary group $G$ and an arbitrary $g\\in G$ with $\\operatorname{ord}(g)=21$. By reducing the divisibility condition, report $\\operatorname{ord}(g^{14})$ and the $\\gcd$ used.",
+  "guess": "ord=3;gcd=7",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "order_of_power(n1, n2)",
+  "body": "import Mathlib\ntheorem t (G : Type) [Group G] (g : G) (h1 : orderOf g = 21) : orderOf (g ^ 14) = 3 ∧ Nat.gcd 21 14 = 7 := by\n  rw [orderOf_pow' g (by norm_num), h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (G : Type) [Group G] (g : G) (h1 : orderOf g = 21), orderOf (g ^ 14) = v1 ∧ Nat.gcd 21 14 = v2) → v1 = 3 ∧ v2 = 7 := by\n  intro v1 v2 h\n  have h2 : orderOf (Multiplicative.ofAdd (1 : ZMod 21)) = 21 := by\n    rw [orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_one]\n  have h3 := h _ _ h2\n  have h4 := t _ _ h2\n  exact ⟨h3.1.symm.trans h4.1, h3.2.symm.trans h4.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (G : Type) [Group G] (g : G) (h1 : orderOf g = 21), orderOf (g ^ 14) = v1 ∧ Nat.gcd 21 14 = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3",
+   "7"
+  ]
+ },
+ {
+  "stage": "34.16",
+  "lane": "induction_weak_closed_form",
+  "seed": 1,
+  "question": "$S(1)=4$, $S(k+1)=S(k)+(4+2*k)$ for $k\\ge1$, and $C(n)=4*n+2*n*(n-1)/2$. Certify $C=S$ by weak induction and report $S(10)$.",
+  "guess": "130",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "weak_induction_closed_form(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11)",
+  "body": "import Mathlib\ntheorem t (S : ℕ → ℚ) (h1 : S 1 = 4) (h2 : ∀ k : ℕ, 1 ≤ k → S (k + 1) = S k + (4 + 2 * k)) : (∀ n : ℕ, 1 ≤ n → S n = 4 * n + 2 * n * (n - 1) / 2) ∧ S 10 = 130 := by\n  have h3 : ∀ n : ℕ, 1 ≤ n → S n = 4 * n + 2 * n * (n - 1) / 2 := by\n    intro n h4\n    induction n, h4 using Nat.le_induction with\n    | base =>\n      rw [h1]\n      norm_num\n    | succ k h5 h6 =>\n      rw [h2 k h5, h6]\n      push_cast\n      ring\n  exact ⟨h3, by norm_num [h3 10 (by norm_num)]⟩",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (S : ℕ → ℚ) (h1 : S 1 = 4) (h2 : ∀ k : ℕ, 1 ≤ k → S (k + 1) = S k + (4 + 2 * k)), (∀ n : ℕ, 1 ≤ n → S n = 4 * n + 2 * n * (n - 1) / 2) ∧ S 10 = v1) → v1 = 130 := by\n  intro v1 h\n  have h2 := h (fun n : ℕ => 4 * (n : ℚ) + 2 * n * (n - 1) / 2) (by norm_num) fun (k : ℕ) h3 => by\n    push_cast\n    ring\n  have h4 := t (fun n : ℕ => 4 * (n : ℚ) + 2 * n * (n - 1) / 2) (by norm_num) fun (k : ℕ) h3 => by\n    push_cast\n    ring\n  exact h2.2.symm.trans h4.2\ntheorem ht : type_of% (fun v1 => ∀ (S : ℕ → ℚ) (h1 : S 1 = 4) (h2 : ∀ k : ℕ, 1 ≤ k → S (k + 1) = S k + (4 + 2 * k)), (∀ n : ℕ, 1 ≤ n → S n = 4 * n + 2 * n * (n - 1) / 2) ∧ S 10 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "130"
+  ]
+ },
+ {
+  "stage": "34.17",
+  "lane": "induction_strong_split_recurrence",
+  "seed": 1,
+  "question": "Given $T(1)=3$ and $T(m)=T(j)+T(m-j)+6*j*(m-j)$ for every $1\\le j<m$: certify $C(n)=3*n^2$ by strong induction, evaluate $T(6)$.",
+  "guess": "108",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "strong_induction_split(n1, n2, n3, n4, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t (T : ℕ → ℕ) (h1 : T 1 = 3) (h2 : ∀ m j : ℕ, 1 ≤ j → j < m → T m = T j + T (m - j) + 6 * j * (m - j)) : (∀ n : ℕ, 1 ≤ n → T n = 3 * n ^ 2) ∧ T 6 = 108 := by\n  have h3 : ∀ n : ℕ, 1 ≤ n → T n = 3 * n ^ 2 := by\n    intro n\n    induction n using Nat.strong_induction_on with\n    | _ n h4 =>\n      intro h5\n      rcases Nat.eq_or_lt_of_le h5 with h6 | h6\n      · norm_num [← h6, h1]\n      · obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 1 := ⟨n - 1, by omega⟩\n        rw [h2 (k + 1) 1 (le_refl 1) h6, h1, Nat.add_sub_cancel, h4 k (by omega) (by omega)]\n        ring\n  exact ⟨h3, by norm_num [h3 6 (by norm_num)]⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (T : ℕ → ℕ) (h1 : T 1 = 3) (h2 : ∀ m j : ℕ, 1 ≤ j → j < m → T m = T j + T (m - j) + 6 * j * (m - j)), (∀ n : ℕ, 1 ≤ n → T n = 3 * n ^ 2) ∧ T 6 = v1) → v1 = 108 := by\n  intro v1 h\n  have h2 : ∀ m j : ℕ, 1 ≤ j → j < m → 3 * m ^ 2 = 3 * j ^ 2 + 3 * (m - j) ^ 2 + 6 * j * (m - j) := by\n    intro m j h3 h4\n    obtain ⟨d, rfl⟩ : ∃ d : ℕ, m = j + d := ⟨m - j, by omega⟩\n    rw [Nat.add_sub_cancel_left]\n    ring\n  exact (h (fun n : ℕ => 3 * n ^ 2) rfl h2).2.symm.trans (t (fun n : ℕ => 3 * n ^ 2) rfl h2).2\ntheorem ht : type_of% (fun v1 => ∀ (T : ℕ → ℕ) (h1 : T 1 = 3) (h2 : ∀ m j : ℕ, 1 ≤ j → j < m → T m = T j + T (m - j) + 6 * j * (m - j)), (∀ n : ℕ, 1 ≤ n → T n = 3 * n ^ 2) ∧ T 6 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "108"
+  ]
+ },
+ {
+  "stage": "34.17",
+  "lane": "induction_strong_split_recurrence",
+  "seed": 5,
+  "question": "$T(m)=T(j)+T(m-j)+12*j*(m-j)$ for every $1\\le j<m$, $T(1)=6$. Prove $C(n)=6*n^2$ by strong induction over all $j\\le k$, find $T(8)$.",
+  "guess": "384",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^[$]T[(]m[)]', q) => strong_induction_split(n3, n4, n1, n2, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t (T : ℕ → ℕ) (h1 : ∀ m j : ℕ, 1 ≤ j → j < m → T m = T j + T (m - j) + 12 * j * (m - j)) (h2 : T 1 = 6) : (∀ n : ℕ, 1 ≤ n → T n = 6 * n ^ 2) ∧ T 8 = 384 := by\n  have h3 : ∀ n : ℕ, 1 ≤ n → T n = 6 * n ^ 2 := by\n    intro n\n    induction n using Nat.strong_induction_on with\n    | _ n h4 =>\n      intro h5\n      rcases Nat.eq_or_lt_of_le h5 with h6 | h6\n      · norm_num [← h6, h2]\n      · obtain ⟨k, rfl⟩ : ∃ k : ℕ, n = k + 1 := ⟨n - 1, by omega⟩\n        rw [h1 (k + 1) 1 (le_refl 1) h6, h2, Nat.add_sub_cancel, h4 k (by omega) (by omega)]\n        ring\n  exact ⟨h3, by norm_num [h3 8 (by norm_num)]⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (T : ℕ → ℕ) (h1 : ∀ m j : ℕ, 1 ≤ j → j < m → T m = T j + T (m - j) + 12 * j * (m - j)) (h2 : T 1 = 6), (∀ n : ℕ, 1 ≤ n → T n = 6 * n ^ 2) ∧ T 8 = v1) → v1 = 384 := by\n  intro v1 h\n  have h2 : ∀ m j : ℕ, 1 ≤ j → j < m → 6 * m ^ 2 = 6 * j ^ 2 + 6 * (m - j) ^ 2 + 12 * j * (m - j) := by\n    intro m j h3 h4\n    obtain ⟨d, rfl⟩ : ∃ d : ℕ, m = j + d := ⟨m - j, by omega⟩\n    rw [Nat.add_sub_cancel_left]\n    ring\n  exact (h (fun n : ℕ => 6 * n ^ 2) h2 rfl).2.symm.trans (t (fun n : ℕ => 6 * n ^ 2) h2 rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (T : ℕ → ℕ) (h1 : ∀ m j : ℕ, 1 ≤ j → j < m → T m = T j + T (m - j) + 12 * j * (m - j)) (h2 : T 1 = 6), (∀ n : ℕ, 1 ≤ n → T n = 6 * n ^ 2) ∧ T 8 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "384"
+  ]
+ },
+ {
+  "stage": "34.19",
+  "lane": "contradiction_qr_table",
+  "seed": 1,
+  "question": "Using contradiction via the residue table mod $5$: show that $x^2\\equiv2\\pmod{5}$ has no integer solution, then report the table of square residues mod $5$.",
+  "guess": "{0,1,4}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "square_residue_obstruction(n3, n4)",
+  "body": "import Mathlib\ntheorem t : (Finset.range 5).image (fun n : ℕ => n ^ 2 % 5) = {0, 1, 4} ∧ ∀ x : ZMod 5, x ^ 2 ≠ 2 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 5).image (fun n : ℕ => n ^ 2 % 5) = v1 ∧ ∀ x : ZMod 5, x ^ 2 ≠ 2) → v1 = {0, 1, 4} := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (Finset.range 5).image (fun n : ℕ => n ^ 2 % 5) = v1 ∧ ∀ x : ZMod 5, x ^ 2 ≠ 2) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 1, 4}"
+  ]
+ },
+ {
+  "stage": "34.20",
+  "lane": "contradiction_valuation_parity",
+  "seed": 1,
+  "question": "Route: contradiction via $3$-adic valuation parity. Show $N=902691$ is not a perfect square; report $v_{3}(N)$.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "valuation_parity_nonsquare(n1, n2)",
+  "body": "import Mathlib\ntheorem t : ¬ IsSquare (902691 : ℕ) ∧ padicValNat 3 902691 = 3 := by\n  have h1 : Fact (Nat.Prime 3) := ⟨by norm_num⟩\n  have h2 : padicValNat 3 902691 = 3 := by\n    rw [show (902691 : ℕ) = 3 ^ 3 * 33433 by norm_num, padicValNat.mul (by norm_num) (by norm_num),\n      padicValNat.prime_pow, padicValNat.eq_zero_of_not_dvd (by norm_num)]\n  refine ⟨fun ⟨r, h3⟩ => ?_, h2⟩\n  have h4 : r ≠ 0 := by\n    rintro rfl\n    norm_num at h3\n  have h5 := congrArg (padicValNat 3) h3\n  rw [padicValNat.mul h4 h4, h2] at h5\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (¬ IsSquare (902691 : ℕ) ∧ padicValNat 3 902691 = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => ¬ IsSquare (902691 : ℕ) ∧ padicValNat 3 902691 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "34.21",
+  "lane": "contradiction_erdos_gallai",
+  "seed": 1,
+  "question": "Route: contradiction via the Erdos-Gallai bound at $k=2$. Show no simple graph has degree sequence $[1,0,4,0,2]$; report the deficit $L-R$ at $k=2$.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "erdos_gallai_deficit(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (¬ ∃ G : SimpleGraph (Fin 5), ∃ _ : DecidableRel G.Adj, G.degree 0 = 1 ∧ G.degree 1 = 0 ∧ G.degree 2 = 4 ∧ G.degree 3 = 0 ∧ G.degree 4 = 2) ∧ (4 + 2 : ℤ) - (2 * (2 - 1) + (min 1 2 + min 0 2 + min 0 2)) = 3 := by\n  refine ⟨?_, by norm_num⟩\n  rintro ⟨G, h1, h2, h3, h4, h5, h6⟩\n  have h7 : ∀ i j : Fin 5, (if G.Adj i j then 1 else 0 : ℕ) = if G.Adj j i then 1 else 0 := fun (i j : Fin 5) => by\n    simp only [G.adj_comm i j]\n  have h8 : ∀ i j : Fin 5, (if G.Adj i j then 1 else 0 : ℕ) ≤ 1 := fun (i j : Fin 5) => by\n    split_ifs <;> norm_num\n  have h9 : ∀ i : Fin 5, G.degree i = ∑ j : Fin 5, if G.Adj i j then 1 else 0 := fun (i : Fin 5) => by\n    rw [← G.card_neighborFinset_eq_degree, G.neighborFinset_eq_filter, Finset.card_filter]\n  simp only [h9, Fin.sum_univ_five, SimpleGraph.irrefl, if_false] at h2 h3 h4 h5 h6\n  simp only [h7 1 0, h7 2 0, h7 3 0, h7 4 0, h7 2 1, h7 3 1, h7 4 1, h7 3 2, h7 4 2, h7 4 3] at h2 h3 h4 h5 h6\n  have h10 := h8 0 1\n  have h11 := h8 0 2\n  have h12 := h8 0 3\n  have h13 := h8 0 4\n  have h14 := h8 1 2\n  have h15 := h8 1 3\n  have h16 := h8 1 4\n  have h17 := h8 2 3\n  have h18 := h8 2 4\n  have h19 := h8 3 4\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((¬ ∃ G : SimpleGraph (Fin 5), ∃ _ : DecidableRel G.Adj, G.degree 0 = 1 ∧ G.degree 1 = 0 ∧ G.degree 2 = 4 ∧ G.degree 3 = 0 ∧ G.degree 4 = 2) ∧ (4 + 2 : ℤ) - (2 * (2 - 1) + (min 1 2 + min 0 2 + min 0 2)) = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => (¬ ∃ G : SimpleGraph (Fin 5), ∃ _ : DecidableRel G.Adj, G.degree 0 = 1 ∧ G.degree 1 = 0 ∧ G.degree 2 = 4 ∧ G.degree 3 = 0 ∧ G.degree 4 = 2) ∧ (4 + 2 : ℤ) - (2 * (2 - 1) + (min 1 2 + min 0 2 + min 0 2)) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "36.1",
+  "lane": "stage36_difference_quotient",
+  "seed": 2,
+  "question": "Work the exact case. Compute the difference quotient (p(x0+h)−p(x0))/h. Data: p(x)=2x^2 - 7x - 8, x0=-2, h=1.",
+  "guess": "−13",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "difference_quotient(e1, e2, e3)",
+  "body": "import Mathlib\ntheorem t (p : ℝ → ℝ) (h1 : p = fun x : ℝ => 2 * x ^ 2 - 7 * x - 8) : (p (-2 + 1) - p (-2)) / 1 = -13 := by\n  subst h1\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : ℝ → ℝ) (h1 : p = fun x : ℝ => 2 * x ^ 2 - 7 * x - 8), (p (-2 + 1) - p (-2)) / 1 = v1) → v1 = -13 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : ℝ → ℝ) (h1 : p = fun x : ℝ => 2 * x ^ 2 - 7 * x - 8), (p (-2 + 1) - p (-2)) / 1 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-13"
+  ]
+ },
+ {
+  "stage": "36.1",
+  "lane": "stage36_difference_quotient_edge",
+  "seed": 1,
+  "question": "Compute the difference quotient (p(x0+h)−p(x0))/h. Use the stated data: p(x)=2x^2 - x - 7, x0=3, h=2.",
+  "guess": "15",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "difference_quotient(e1, e2, e3)",
+  "body": "import Mathlib\ntheorem t (p : ℝ → ℝ) (h1 : p = fun x : ℝ => 2 * x ^ 2 - x - 7) : (p (3 + 2) - p 3) / 2 = 15 := by\n  subst h1\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : ℝ → ℝ) (h1 : p = fun x : ℝ => 2 * x ^ 2 - x - 7), (p (3 + 2) - p 3) / 2 = v1) → v1 = 15 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : ℝ → ℝ) (h1 : p = fun x : ℝ => 2 * x ^ 2 - x - 7), (p (3 + 2) - p 3) / 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15"
+  ]
+ },
+ {
+  "stage": "36.10",
+  "lane": "stage36_sequence_bounds",
+  "seed": 2,
+  "question": "Sequences and Convergence Intuition. Find the least n with a_n>c. Given a_n=n/(n+1), c=2/3.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('a_n=n/[(]n[+][0-9]+[)], c=[0-9]+/[0-9]+[.]$', q) => least_index_above(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : IsLeast {n : ℕ | (n : ℚ) / (n + 1) > 2 / 3} 3 := by\n  refine ⟨by norm_num, fun (n : ℕ) h1 => not_lt.1 fun h2 => ?_⟩\n  interval_cases n <;> norm_num at h1",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {n : ℕ | (n : ℚ) / (n + 1) > 2 / 3} v1) → v1 = 3 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {n : ℕ | (n : ℚ) / (n + 1) > 2 / 3} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "36.10",
+  "lane": "stage36_sequence_bounds_edge",
+  "seed": 1,
+  "question": "Sequences and Convergence Intuition. Find the least n with a_n>c. Given a_n=n/(n+1), c=3/6.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('a_n=n/[(]n[+][0-9]+[)], c=[0-9]+/[0-9]+[.]$', q) => least_index_above(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : IsLeast {n : ℕ | (n : ℚ) / (n + 1) > 3 / 6} 2 := by\n  refine ⟨by norm_num, fun (n : ℕ) h1 => not_lt.1 fun h2 => ?_⟩\n  interval_cases n <;> norm_num at h1",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {n : ℕ | (n : ℚ) / (n + 1) > 3 / 6} v1) → v1 = 2 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {n : ℕ | (n : ℚ) / (n + 1) > 3 / 6} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "36.2",
+  "lane": "stage36_limit_simplification",
+  "seed": 2,
+  "question": "Limits by Simplification. Evaluate the limit by factoring and cancelling. Given lim_{x→-6} (x^2−-11x+30)/(x−-6).",
+  "guess": "−1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('lim_[{]x→-?[0-9]+[}] [(]x[\\\\^]2−-?[0-9]+x[+]-?[0-9]+[)]/[(]x−-?[0-9]+[)]', q) => limit_by_cancellation(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : Filter.Tendsto (fun x : ℝ => (x ^ 2 - -11 * x + 30) / (x - -6)) (nhdsWithin (-6) {-6}ᶜ) (nhds (-1)) := by\n  have h1 : Filter.Tendsto (fun x : ℝ => x - -5) (nhdsWithin (-6) {-6}ᶜ) (nhds (-6 - -5)) :=\n    ((continuous_sub_right (-5 : ℝ)).tendsto (-6)).mono_left nhdsWithin_le_nhds\n  rw [show (-6 : ℝ) - -5 = -1 by norm_num] at h1\n  refine h1.congr' ?_\n  filter_upwards [self_mem_nhdsWithin] with x h2\n  have h3 : x - -6 ≠ 0 := sub_ne_zero.2 h2\n  field_simp\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Filter.Tendsto (fun x : ℝ => (x ^ 2 - -11 * x + 30) / (x - -6)) (nhdsWithin (-6) {-6}ᶜ) (nhds v1)) → v1 = -1 := by\n  intro v1 h\n  exact tendsto_nhds_unique h t\ntheorem ht : type_of% (fun v1 => Filter.Tendsto (fun x : ℝ => (x ^ 2 - -11 * x + 30) / (x - -6)) (nhdsWithin (-6) {-6}ᶜ) (nhds v1)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(-1)"
+  ]
+ },
+ {
+  "stage": "36.2",
+  "lane": "stage36_limit_simplification_edge",
+  "seed": 1,
+  "question": "Limits by Simplification. Evaluate the limit by factoring and cancelling. Given lim_{x→6} (x^2−12x+36)/(x−6).",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('lim_[{]x→-?[0-9]+[}] [(]x[\\\\^]2−-?[0-9]+x[+]-?[0-9]+[)]/[(]x−-?[0-9]+[)]', q) => limit_by_cancellation(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : Filter.Tendsto (fun x : ℝ => (x ^ 2 - 12 * x + 36) / (x - 6)) (nhdsWithin 6 {6}ᶜ) (nhds 0) := by\n  have h1 : Filter.Tendsto (fun x : ℝ => x - 6) (nhdsWithin 6 {6}ᶜ) (nhds (6 - 6)) :=\n    ((continuous_sub_right (6 : ℝ)).tendsto 6).mono_left nhdsWithin_le_nhds\n  rw [show (6 : ℝ) - 6 = 0 by norm_num] at h1\n  refine h1.congr' ?_\n  filter_upwards [self_mem_nhdsWithin] with x h2\n  have h3 : x - 6 ≠ 0 := sub_ne_zero.2 h2\n  field_simp\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Filter.Tendsto (fun x : ℝ => (x ^ 2 - 12 * x + 36) / (x - 6)) (nhdsWithin 6 {6}ᶜ) (nhds v1)) → v1 = 0 := by\n  intro v1 h\n  exact tendsto_nhds_unique h t\ntheorem ht : type_of% (fun v1 => Filter.Tendsto (fun x : ℝ => (x ^ 2 - 12 * x + 36) / (x - 6)) (nhdsWithin 6 {6}ᶜ) (nhds v1)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "36.7",
+  "lane": "stage36_interval_optimization",
+  "seed": 2,
+  "question": "Task (optimization on Interval): Maximize p over the candidate points. Setup: p(x)=2x^2 - 7x - 8, candidates=[-4,-2,2].",
+  "guess": "52",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "max_over_candidates(e1, d1)",
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℝ | ∃ x : ℝ, x ∈ ({-4, -2, 2} : Set ℝ) ∧ v = 2 * x ^ 2 - 7 * x - 8} 52 := by\n  refine ⟨⟨-4, by norm_num, by norm_num⟩, ?_⟩\n  rintro y ⟨x, h2, rfl⟩\n  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h2\n  rcases h2 with rfl | rfl | rfl <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGreatest {v : ℝ | ∃ x : ℝ, x ∈ ({-4, -2, 2} : Set ℝ) ∧ v = 2 * x ^ 2 - 7 * x - 8} v1) → v1 = 52 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℝ | ∃ x : ℝ, x ∈ ({-4, -2, 2} : Set ℝ) ∧ v = 2 * x ^ 2 - 7 * x - 8} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "52"
+  ]
+ },
+ {
+  "stage": "36.7",
+  "lane": "stage36_interval_optimization_edge",
+  "seed": 1,
+  "question": "Compute symbolically. Maximize p over the candidate points. Inputs: p(x)=2x^2 - x - 7, candidates=[-3,-1,2,3].",
+  "guess": "14",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "max_over_candidates(e1, d1)",
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℝ | ∃ x : ℝ, x ∈ ({-3, -1, 2, 3} : Set ℝ) ∧ v = 2 * x ^ 2 - x - 7} 14 := by\n  refine ⟨⟨-3, by norm_num, by norm_num⟩, ?_⟩\n  rintro y ⟨x, h2, rfl⟩\n  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h2\n  rcases h2 with rfl | rfl | rfl | rfl <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGreatest {v : ℝ | ∃ x : ℝ, x ∈ ({-3, -1, 2, 3} : Set ℝ) ∧ v = 2 * x ^ 2 - x - 7} v1) → v1 = 14 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℝ | ∃ x : ℝ, x ∈ ({-3, -1, 2, 3} : Set ℝ) ∧ v = 2 * x ^ 2 - x - 7} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "14"
+  ]
+ },
+ {
+  "stage": "36.9",
+  "lane": "stage36_definite_integral",
+  "seed": 2,
+  "question": "Work the exact case. Compute the definite integral via FTC. Data: ∫_{-2}^{1} (2x - 7) dx.",
+  "guess": "−24",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "definite_integral_ftc(e1)",
+  "body": "import Mathlib\ntheorem t : (∫ x in (-2 : ℝ)..1, (2 * x - 7)) = -24 := by\n  have h1 : ∀ x ∈ Set.uIcc (-2 : ℝ) 1,\n      HasDerivAt (fun x : ℝ => x ^ 2 - 7 * x) (2 * x - 7) x := by\n    intro x _\n    refine ((hasDerivAt_pow 2 x).sub ((hasDerivAt_id' x).const_mul 7)).congr_deriv ?_\n    ring\n  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h1 (Continuous.intervalIntegrable (by fun_prop) _ _)]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∫ x in (-2 : ℝ)..1, (2 * x - 7)) = v1) → v1 = -24 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∫ x in (-2 : ℝ)..1, (2 * x - 7)) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-24"
+  ]
+ },
+ {
+  "stage": "36.9",
+  "lane": "stage36_definite_integral_edge",
+  "seed": 1,
+  "question": "Compute the definite integral via FTC. Use the stated data: ∫_{0}^{4} (2x - 1) dx.",
+  "guess": "12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "definite_integral_ftc(e1)",
+  "body": "import Mathlib\ntheorem t : (∫ x in (0 : ℝ)..4, (2 * x - 1)) = 12 := by\n  have h1 : ∀ x ∈ Set.uIcc (0 : ℝ) 4,\n      HasDerivAt (fun x : ℝ => x ^ 2 - x) (2 * x - 1) x := by\n    intro x _\n    refine ((hasDerivAt_pow 2 x).sub (hasDerivAt_id' x)).congr_deriv ?_\n    ring\n  rw [intervalIntegral.integral_eq_sub_of_hasDerivAt h1 (Continuous.intervalIntegrable (by fun_prop) _ _)]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∫ x in (0 : ℝ)..4, (2 * x - 1)) = v1) → v1 = 12 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∫ x in (0 : ℝ)..4, (2 * x - 1)) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "12"
+  ]
+ }
+]

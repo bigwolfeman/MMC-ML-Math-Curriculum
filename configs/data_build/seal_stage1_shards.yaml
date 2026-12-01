@@ -1,0 +1,11 @@
+shards:
+  - data/stage1_mix/olympiad_formal_preview
+  - data/stage1_mix/semantic_compiler
+  - data/morph_shards/wp_ir_views_v1/wp_ir_views
+  - data/stage1_mix/paraphrase_invariance
+  - data/stage1_mix/counterfactual_sensitivity
+  - data/stage1_mix/direct_explanation
+  - data/pretrain_mix/finemath
+  - data/pretrain_mix/mathpile_textbooks
+  - data/pretrain_mix/fineweb_edu
+chunk_bytes: 8388608

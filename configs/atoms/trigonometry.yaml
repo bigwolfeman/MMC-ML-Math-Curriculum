@@ -1,0 +1,1014 @@
+domain: trigonometry
+version: 1
+maintainer_notes: >
+  Scope: angle machinery (deg/rad, coterminal, reference angle, arc/sector,
+  angular velocity), unit circle & exact values, the full identity family
+  (Pythagorean/even-odd/cofunction/addition/double/half/triple/power-reduction/
+  product-sum/sum-product/tangent-addition/Weierstrass), equation solving,
+  inverse trig, triangle trig (law of sines/cosines, area, Heron, ambiguous
+  case, circumradius/inradius, Mollweide/tangent rule), graph transformations,
+  and bridges to complex numbers / calculus / olympiad proof technique.
+
+  Verified 2026-07-29 by reading every generator that touches sin/cos/tan
+  in src/olympiad_data/generators/. Confirms and CORRECTS the preliminary
+  scan: identity trig (Pythagorean beyond the basic one, angle-addition family,
+  equations, arctan, graph transforms, Euler/telescoping/Chebyshev bridges) IS
+  absent as claimed, but **law of sines and law of cosines are NOT absent** —
+  both are implemented with real derivations at stages 10.10, 10.11, and (law
+  of sines + area formula + chord length) 10.13, in
+  `src/olympiad_data/generators/geometry/missing_topics.py` and
+  `src/olympiad_data/generators/geometry/trig_bridge.py`. The preliminary
+  "zero hits" scan likely grepped for "law_of_sines"/"law_of_cosines" as
+  literal substrings and missed the actual route keys used in code
+  (`law_sin`, `law_cos`, `law_sines`, `law_cosines`).
+
+  Three generator files carry essentially all identity/triangle-trig content:
+  - `geometry/radian_bridge.py` (band 63, 63.1-63.7): pure angle machinery,
+    NO identities, NO triangle trig. Matches its own docstring scope exactly.
+  - `geometry/missing_topics.py` (10.8-10.11 + 9.8): law of sines, law of
+    cosines, Heron (direct formula), angle bisector theorem, exact
+    sin/cos/arcsin/arccos recovery — all with real derivation lines.
+  - `geometry/trig_bridge.py` (10.12-10.13): Pythagorean identity
+    (sin²+cos²=1), tan-sec identity (1+tan²=sec²), arcsin/arccos domain-range,
+    tan continuity/undefined, triangle area (½ab·sinC), chord length
+    (c=2r·sin(t/2)), law of sines (again, 10.13 lane), right-triangle exact
+    ratio, slope=tan(angle), angle-between-two-lines (tan formula).
+
+  A `title_only` finding worth flagging loudly: stage 73.2 is titled "Polar
+  and De Moivre" and its op is literally named `demoivre_pow`, but the
+  renderer (`verified_goal_steps_c1.py:991-1015`) computes z^n by repeated
+  RECTANGULAR-form (Gaussian-integer) multiplication with a modulus-squared
+  cross-check — it never constructs polar form or emits
+  cos(nθ)+i·sin(nθ)=(cosθ+i·sinθ)^n. The trigonometric content of De Moivre's
+  theorem (the multiple-angle identity) is absent even though a stage named
+  after it exists and produces correct complex arithmetic.
+
+  73.3 ("Roots of Unity") is the interesting counter-case: it DOES render
+  z_k=cos(angle)+i·sin(angle)=exact surd (`verified_goal_steps_c1.py:1018-1025
+  _root_angle_lines`), so roots-of-unity coordinates via cos/sin are genuinely
+  taught — but only as an ingredient in a distance-squared |z_i−z_j|²
+  computation, never as the summation identity (Σ roots = 0, hence
+  Σcos(2πk/n)=0) that olympiad problems actually lean on.
+
+  `algebra/formula_bank.py:266-268` has a category literally named
+  `_TRIGONOMETRY` containing exactly one formula: the Pythagorean THEOREM
+  (a²+b²=c², labelled "trigonometry" in a comment) used as a generic
+  solve-for-a-variable literal equation. It is not a trig identity and not
+  counted as coverage of anything here; flagged only so nobody mistakes the
+  category name for evidence of identity coverage in a future grep.
+
+  No integral calculus band exists in this curriculum at all (calculus
+  band 36 is derivatives only), so trig substitution for integrals is a gap
+  for a structural reason beyond just "trig identities are thin" — the
+  destination technique it would feed doesn't exist yet either.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Angle machinery
+  # ---------------------------------------------------------------------
+  - id: trig.angle.deg_to_rad
+    name: Degree-to-radian conversion
+    statement: "t = D·π/180"
+    tier: core
+    why: >
+      Every downstream trig atom (unit circle, identities, triangle trig)
+      is expressed in radians in this curriculum; this is the entry gate.
+    prereqs: []
+    status: covered
+    covered_by: ["63.1", "10.10"]
+    evidence: >
+      geometry/radian_bridge.py:473-546 `RadianConversionGenerator` (stage
+      63.1); geometry/missing_topics.py:827-841 `degree_to_radian` (stage
+      10.10) — both show `t=D×π/180` then simplify, not a magic jump.
+
+  - id: trig.angle.rad_to_deg
+    name: Radian-to-degree conversion
+    statement: "D = t·180/π"
+    tier: core
+    why: Inverse of deg_to_rad; needed to interpret results back into degrees.
+    prereqs: [trig.angle.deg_to_rad]
+    status: covered
+    covered_by: ["63.1", "10.10"]
+    evidence: >
+      geometry/radian_bridge.py:473-546 (stage 63.1, same generator handles
+      both directions); geometry/missing_topics.py:843-856 `radian_to_degree`
+      (stage 10.10).
+
+  - id: trig.angle.coterminal
+    name: Coterminal angles modulo 2π
+    statement: "u = t − 2πk, chosen so 0 ≤ u < 2π"
+    tier: core
+    why: >
+      Prerequisite for periodicity, reference-angle lookup, and reducing any
+      angle to the domain the unit-circle table actually covers.
+    prereqs: [trig.angle.deg_to_rad]
+    status: covered
+    covered_by: ["63.2", "10.10"]
+    evidence: >
+      geometry/radian_bridge.py:546-610 `CoterminalRadianGenerator` (63.2);
+      geometry/missing_topics.py:858-873 `coterminal_mod_2pi` (10.10). Both
+      show turn-count k explicitly, not a jump straight to the reduced value.
+
+  - id: trig.angle.reference_angle_quadrant_sign
+    name: Reference angle and quadrant sign logic
+    statement: "α = reference angle of t; signs of (cos t, sin t) from t's quadrant"
+    tier: core
+    why: >
+      Gate for every exact-value lookup past quadrant I; without it the
+      unit-circle table only covers a quarter of the circle.
+    prereqs: [trig.angle.coterminal]
+    status: covered
+    covered_by: ["63.6"]
+    evidence: >
+      geometry/radian_bridge.py:855-934 `ReferenceAngleSignGenerator` — ladder
+      over denominators {3,4,6,8,12} × 4 quadrants + axis angles, derives the
+      reference angle via subtraction and states quadrant signs, not a lookup
+      table keyed on the raw angle.
+    notes: >
+      Rebuilt 2026-07-25 per its own docstring — old version had only 3
+      hardcoded angles (4 distinct answers over 600 samples); now genuinely
+      varied.
+
+  - id: trig.angle.arc_length
+    name: Arc length in radians
+    statement: "s = r·t"
+    tier: core
+    why: Direct application connecting radians to physical/geometric length.
+    prereqs: [trig.angle.deg_to_rad]
+    status: covered
+    covered_by: ["63.3", "10.10", "10.13"]
+    evidence: >
+      geometry/radian_bridge.py:610-676 `ArcLengthRadianGenerator` (63.3);
+      geometry/missing_topics.py:999-1012 `arc_length_radian` (10.10);
+      geometry/trig_bridge.py:526-561 `arc_length_zero`/`arc_length_full_turn`
+      (10.13, boundary cases t=0 and t=2π).
+
+  - id: trig.angle.sector_area
+    name: Sector area in radians
+    statement: "A = r²·t/2"
+    tier: core
+    why: Companion formula to arc length; standard AIME/geometry combination.
+    prereqs: [trig.angle.deg_to_rad]
+    status: covered
+    covered_by: ["63.4", "10.10", "10.13"]
+    evidence: >
+      geometry/radian_bridge.py:676-746 `SectorAreaRadianGenerator` (63.4);
+      geometry/missing_topics.py:1014-1027 `sector_area_radian` (10.10);
+      geometry/trig_bridge.py:563-581 `sector_area_radian` (10.13).
+
+  - id: trig.angle.angular_velocity
+    name: Angular velocity / angle-time-omega relations
+    statement: "w = x/t (and its two inversions x=wt, t=x/w)"
+    tier: core
+    why: >
+      Physics-flavored application of radians; appears on AIME occasionally
+      via rotating objects / clock-hand problems.
+    prereqs: [trig.angle.deg_to_rad]
+    status: covered
+    covered_by: ["63.7", "10.10"]
+    evidence: >
+      geometry/radian_bridge.py:935-1052 `AngularVelocityGenerator` — all
+      three inversions (w from x,t; x from w,t; t from x,w), reciprocal-flip
+      step shown explicitly for the division case; geometry/missing_topics.py
+      :1029-1057 `angular_speed_from_revolutions`/`revolution_to_radian`
+      (10.10, revolutions-per-time framing).
+
+  - id: trig.angle.unit_consistency_gate
+    name: Degree/radian unit-consistency precondition
+    statement: "A formula requiring radians (s=rt, law of cosines w/ trig) rejects a degree-unit input until converted"
+    tier: core
+    why: >
+      RL-relevant precondition check: teaches the policy to recognize a
+      malformed/ungrounded unit mismatch rather than silently computing a
+      wrong numeric answer. Directly useful as a reward-route gate.
+    prereqs: [trig.angle.deg_to_rad]
+    status: covered
+    covered_by: ["10.10", "10.11"]
+    evidence: >
+      geometry/missing_topics.py:1059-1101 `reject_degree_angle_in_radian_
+      formula` / `reject_mixed_degree_radian_law` (10.10); :1242-1254
+      `reject_deg_in_trig` (10.11) — all emit an explicit
+      `unit(t)=deg≠rad` / precondition_fails / reject line rather than a
+      silent wrong number.
+
+  # ---------------------------------------------------------------------
+  # Unit circle & exact values
+  # ---------------------------------------------------------------------
+  - id: trig.unit.exact_values_special_angles
+    name: Exact sin/cos values at special angles
+    statement: "sin, cos at multiples of π/6, π/4, π/3, π/2 (and axis angles)"
+    tier: core
+    why: The lookup table every other trig atom in this curriculum is built on.
+    prereqs: [trig.angle.reference_angle_quadrant_sign]
+    status: covered
+    covered_by: ["63.5", "10.10", "10.11", "10.12"]
+    evidence: >
+      geometry/radian_bridge.py:746-855 `UnitCircleExactGenerator` (63.5) —
+      derives quadrant, reference angle, then applies quadrant signs to the
+      Q1 exact value (not a flat 16-row lookup); geometry/missing_topics.py
+      :875-903 `exact_sin_ratio_recovery`/`exact_cos_ratio_recovery` (10.10);
+      geometry/trig_bridge.py:288-314 `identity_unit_circle` (10.12).
+
+  - id: trig.unit.coordinates
+    name: Unit-circle point (cos t, sin t)
+    statement: "P(t) = (cos t, sin t) on the unit circle"
+    tier: core
+    why: Geometric interpretation binding the algebra of sin/cos to a picture.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["63.5"]
+    evidence: >
+      geometry/radian_bridge.py:831-844 final coordinate assembly in
+      `UnitCircleExactGenerator` — `(cos t,sin t)=coordinate` as the result
+      line, built from the signed (cos α, sin α) pair.
+
+  - id: trig.unit.tangent_exact_and_undefined
+    name: Exact tangent values and undefined points
+    statement: "tan t = sin t / cos t, undefined where cos t = 0"
+    tier: core
+    why: >
+      tan is a derived ratio, not a separate table — this atom is the gate
+      that catches the "cos(t)=0" case explicitly rather than dividing by
+      zero silently.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["63.5", "10.12"]
+    evidence: >
+      geometry/radian_bridge.py:805-830 `tangent_exact` lane of
+      `UnitCircleExactGenerator` — explicit `cos t=0` gate before declaring
+      `tan t=undefined`; geometry/trig_bridge.py:198-246
+      `tan_defined_ratio`/`tan_undefined_pi_half` (10.12) — both branches
+      show `tan(t)=sin(t)/cos(t)` then a `gate: cos(t)≠0` line before the
+      result.
+
+  - id: trig.unit.periodicity
+    name: Periodicity of sin/cos (period 2π)
+    statement: "sin(t+2π) = sin t, cos(t+2π) = cos t"
+    tier: core
+    why: >
+      Justifies why coterminal-angle reduction is valid at all; without it,
+      reducing mod 2π is an unexplained procedural rule rather than a
+      consequence of periodicity.
+    prereqs: [trig.angle.coterminal]
+    status: partial
+    covered_by: ["63.2", "63.5", "63.6"]
+    evidence: >
+      The mod-2π WRAP machinery (`geometry/radian_bridge.py:232 _wrap_lines`,
+      shared helper called from 63.2 line 590, 63.5 line 795, 63.6 line 905)
+      procedurally reduces any angle to [0,2π) via `u=t−2πk`, which IS
+      periodicity in action, but no trace line anywhere states "sin/cos
+      period = 2π" as a named fact the way `use: mod_2π` names the reduction
+      rule. Downgraded from covered because the identity itself (not just
+      its consequence) is never surfaced.
+    notes: >
+      Cheap upgrade — add a `fact: period=2π` dsl line to the shared wrap
+      helper.
+
+  # ---------------------------------------------------------------------
+  # Identities
+  # ---------------------------------------------------------------------
+  - id: trig.id.pythagorean_sin_cos
+    name: Pythagorean identity sin²+cos²=1
+    statement: "sin²(t) + cos²(t) = 1"
+    tier: core
+    why: >
+      The single most-used trig identity; feeds law of cosines derivations,
+      trig substitution, and half/double-angle derivations.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.12"]
+    evidence: >
+      geometry/trig_bridge.py:288-314 `identity_unit_circle` — computes
+      sin²(t), cos²(t) from the exact sin/cos values, then states
+      `sin²(t)+cos²(t)=1` as the result line (verified with 3 distinct
+      angles, not a single hardcoded instance).
+
+  - id: trig.id.pythagorean_tan_sec
+    name: Pythagorean identity 1+tan²=sec²
+    statement: "1 + tan²(t) = sec²(t)"
+    tier: core
+    why: Second Pythagorean identity; standard in trig-substitution and equation work.
+    prereqs: [trig.id.pythagorean_sin_cos]
+    status: covered
+    covered_by: ["10.12"]
+    evidence: >
+      geometry/trig_bridge.py:316-342 `identity_tan_sec` — computes
+      tan²(t), sec²(t) then verifies `1+tan²(t)=sec²(t)=true`.
+
+  - id: trig.id.pythagorean_cot_csc
+    name: Pythagorean identity 1+cot²=csc²
+    statement: "1 + cot²(t) = csc²(t)"
+    tier: competition
+    why: >
+      Third member of the Pythagorean triad; used in olympiad trig
+      substitution and csc/cot manipulation. Cheap to add given
+      identity_tan_sec already exists as a template.
+    prereqs: [trig.id.pythagorean_tan_sec]
+    status: gap
+    covered_by: []
+    evidence: >
+      No `cot`/`csc` identity found anywhere in
+      src/olympiad_data/generators/ (grep for `csc(` and `cot²` returns
+      nothing outside directed-angle-mod-π geometry contexts, which are
+      unrelated).
+
+  - id: trig.id.even_odd
+    name: Even/odd symmetry of cos/sin
+    statement: "sin(−t) = −sin(t), cos(−t) = cos(t)"
+    tier: core
+    why: >
+      Needed to simplify negative-angle expressions and is the standard
+      first step in many angle-addition derivations.
+    prereqs: [trig.unit.periodicity]
+    status: gap
+    covered_by: []
+    evidence: >
+      `coterminal_negative` (geometry/radian_bridge.py, part of 63.2/63.6)
+      numerically reduces negative angles via `u=t+2π`, but no trace line
+      states the even/odd rule as a named identity; the negative sign is
+      absorbed into the numeric reduction, not exposed as sin(−t)=−sin(t).
+
+  - id: trig.id.cofunction
+    name: Cofunction identities
+    statement: "sin(π/2 − t) = cos t, cos(π/2 − t) = sin t"
+    tier: core
+    why: Standard bridge between sin and cos; used in right-triangle complementary-angle reasoning.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence of a π/2-complement identity anywhere in the generators."
+
+  - id: trig.id.angle_addition
+    name: Angle addition/subtraction formulas
+    statement: "sin(A±B) = sinA cosB ± cosA sinB; cos(A±B) = cosA cosB ∓ sinA sinB"
+    tier: core
+    why: >
+      The generative identity every other identity in this file (double,
+      half, triple, product-to-sum, sum-to-product, tangent-addition) is
+      derived from. Its absence means none of those can be taught as
+      derivations rather than memorized formulas.
+    prereqs: [trig.id.pythagorean_sin_cos]
+    status: gap
+    covered_by: []
+    evidence: >
+      Zero hits for angle-addition/sum-formula patterns across
+      src/olympiad_data/generators/ (checked literal sin(A+B) patterns and
+      route/op-name variants `angle_add`, `sum_formula`, `addition_formula`).
+      The only "angle addition" in the codebase is 27.4 "Directed Angle
+      Arithmetic mod Pi" (curriculum/stages.py:7169), which is synthetic-
+      geometry directed-angle-chasing modulo 180°, a completely different
+      concept from the trigonometric sum formula.
+    notes: >
+      Highest-leverage single gap in this domain — unlocks 6 other identity
+      atoms below as soon as it exists.
+
+  - id: trig.id.double_angle
+    name: Double angle formulas
+    statement: "sin2t = 2 sinT cosT; cos2t = cos²t−sin²t = 2cos²t−1 = 1−2sin²t; tan2t = 2tanT/(1−tan²t)"
+    tier: core
+    why: Direct consequence of angle addition with A=B=t; ubiquitous in AIME algebra/trig hybrids.
+    prereqs: [trig.id.angle_addition]
+    status: gap
+    covered_by: []
+    evidence: "No double-angle pattern anywhere; see angle_addition evidence."
+
+  - id: trig.id.half_angle
+    name: Half angle formulas
+    statement: "sin(t/2) = ±√((1−cosT)/2); cos(t/2) = ±√((1+cosT)/2)"
+    tier: competition
+    why: Needed for exact-value chains at π/12, π/8, etc., and for Weierstrass substitution.
+    prereqs: [trig.id.double_angle]
+    status: gap
+    covered_by: []
+    evidence: >
+      geometry/trig_bridge.py:500-524 `chord_length` uses the literal
+      variable name `half_angle` for t/2, but only to look t/2 up directly in
+      the exact-value table (`sin(half)=value`) — it never derives sin(t/2)
+      from cos(t) via the half-angle radical formula. Confirmed gap, not a
+      false-positive from the variable name.
+
+  - id: trig.id.triple_angle
+    name: Triple angle formulas
+    statement: "sin3t = 3sinT−4sin³t; cos3t = 4cos³t−3cosT"
+    tier: competition
+    why: Frequent AIME/olympiad lever (e.g. cos3θ=0 root-finding, Chebyshev bridge).
+    prereqs: [trig.id.angle_addition, trig.id.double_angle]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.id.power_reduction
+    name: Power-reduction formulas
+    statement: "sin²t = (1−cos2t)/2; cos²t = (1+cos2t)/2"
+    tier: competition
+    why: Standard technique for integrating/simplifying even powers of sin/cos.
+    prereqs: [trig.id.double_angle]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.id.product_to_sum
+    name: Product-to-sum formulas
+    statement: "sinA cosB = ½[sin(A+B)+sin(A−B)] (and the 3 sibling forms)"
+    tier: competition
+    why: Core telescoping-sum lever for olympiad trig sums/products.
+    prereqs: [trig.id.angle_addition]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.id.sum_to_product
+    name: Sum-to-product formulas
+    statement: "sinA+sinB = 2 sin((A+B)/2) cos((A−B)/2) (and the 3 sibling forms)"
+    tier: competition
+    why: >
+      Inverse of product-to-sum; the standard tool for Mollweide's formula
+      and telescoping trig sums.
+    prereqs: [trig.id.product_to_sum]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.id.tangent_addition
+    name: Tangent addition formula
+    statement: "tan(A±B) = (tanA ± tanB)/(1 ∓ tanA·tanB)"
+    tier: core
+    why: >
+      Directly needed for the arctan-addition AIME staple
+      (arctan a + arctan b type problems) and the tangent rule for triangles.
+    prereqs: [trig.id.angle_addition]
+    status: gap
+    covered_by: []
+    evidence: >
+      geometry/trig_bridge.py:627-653 `angle_between_lines` uses
+      `tan(φ)=|(m2−m1)/(1+m1m2)|`, which is numerically the SAME formula as
+      tangent addition applied to slopes-as-tangents, but the trace never
+      names it as the tangent-addition identity nor derives it from
+      sin(A+B)/cos(A+B) — it is presented as a standalone "angle between two
+      lines" formula. Marking as `gap` rather than `covered`/`partial`
+      because the atom as scoped here is the *identity* (tan(A+B) in terms
+      of tanA, tanB, derived from angle addition), and that derivation never
+      appears — only one specific application of its numeric shape does.
+
+  - id: trig.id.weierstrass_substitution
+    name: Weierstrass (half-angle tangent) substitution
+    statement: "with u=tan(t/2): sinT=2u/(1+u²), cosT=(1−u²)/(1+u²), dt=2du/(1+u²)"
+    tier: advanced
+    why: >
+      Frontier-reach technique for rationalizing trig integrals/equations;
+      rare outside Putnam-level problems but unlocks a whole solving mode
+      when present.
+    prereqs: [trig.id.double_angle, trig.id.half_angle]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  # ---------------------------------------------------------------------
+  # Equations
+  # ---------------------------------------------------------------------
+  - id: trig.eq.basic_principal_value
+    name: Solve sin t = c / cos t = c for the principal value
+    statement: "Given sin t = c (or cos t = c) and a domain restriction, recover t"
+    tier: core
+    why: >
+      The equation-solving mirror of the inverse-trig atoms; needed before
+      general-solution and identity-driven equation solving make sense.
+    prereqs: [trig.inv.arcsin_def_domain_range, trig.inv.arccos_def_domain_range]
+    status: partial
+    covered_by: ["10.10", "10.11", "10.12"]
+    evidence: >
+      geometry/missing_topics.py:905-951 `inverse_sin_exact_angle`/
+      `inverse_cos_exact_angle` (10.10); :1165-1191 `inverse_sin_exact`/
+      `inverse_cos_exact` (10.11); geometry/trig_bridge.py:248-286
+      `inverse_arccos_range`/`inverse_arcsin_range` (10.12) — all solve
+      sin/cos=c for t, but every instance is restricted to the domain that
+      makes the answer unique (principal branch only) and drawn from the
+      same small exact-value table (0, ±1/2, ±√2/2, ±√3/2, 0, 1). Never
+      asked to produce more than one solution or to solve over a stated
+      wider interval like [0,2π).
+    notes: >
+      Restricted domain is the SAME restriction as the arcsin/arccos atoms
+      below by construction — this is effectively "apply the inverse
+      function", not yet "solve an equation with multiple valid roots".
+
+  - id: trig.eq.general_solution
+    name: General solution family (+2kπ / +kπ)
+    statement: "sin t = c ⟹ t = arcsin(c) + 2kπ or t = π − arcsin(c) + 2kπ, k∈ℤ"
+    tier: competition
+    why: >
+      Distinguishes "an" answer from "all" answers; a real assistant asked
+      to solve a trig equation over ℝ (not a restricted domain) needs this.
+    prereqs: [trig.eq.basic_principal_value, trig.unit.periodicity]
+    status: gap
+    covered_by: []
+    evidence: >
+      No `+2kπ`/`+kπ` general-solution pattern found outside the
+      coterminal-angle reduction context (`u=t+2kπ`, which reduces ONE given
+      angle, not enumerates a solution family for an equation).
+
+  - id: trig.eq.quadratic_in_trig
+    name: Quadratic-in-trig equations
+    statement: "e.g. 2sin²t − sinT − 1 = 0, solved by substitution u=sinT then factoring"
+    tier: competition
+    why: Common AIME pattern combining algebra (factoring) with trig (inverse lookup).
+    prereqs: [trig.eq.general_solution, trig.id.pythagorean_sin_cos]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.eq.requires_identity_rewrite
+    name: Equations requiring an identity rewrite before solving
+    statement: "e.g. cos2t + cosT = 0 rewritten via double-angle before factoring"
+    tier: competition
+    why: >
+      Tests whether the identity family (once built) is *selectable* as a
+      solving step, not just evaluable in isolation.
+    prereqs: [trig.eq.general_solution, trig.id.double_angle]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators (depends on double_angle, itself a gap)."
+
+  - id: trig.eq.system_of_trig_equations
+    name: Systems of trig equations
+    statement: "e.g. simultaneous sinA+sinB=p, cosA+cosB=q solved via sum-to-product"
+    tier: advanced
+    why: Rare but appears in Putnam-level problems; natural capstone once sum-to-product exists.
+    prereqs: [trig.eq.general_solution]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  # ---------------------------------------------------------------------
+  # Inverse trig
+  # ---------------------------------------------------------------------
+  - id: trig.inv.arcsin_def_domain_range
+    name: arcsin definition, domain, range
+    statement: "arcsin: [−1,1] → [−π/2, π/2]"
+    tier: core
+    why: Foundational inverse-function atom; the range restriction is the load-bearing fact.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.10", "10.11", "10.12"]
+    evidence: >
+      geometry/missing_topics.py:905-927 `inverse_sin_exact_angle` states
+      `fact: domain=half_closed` and range `|t|≤π/2` explicitly;
+      geometry/trig_bridge.py:268-286 `inverse_arcsin_range` states
+      `range(sin^{-1})=[−π/2,π/2]` as its own trace line.
+
+  - id: trig.inv.arccos_def_domain_range
+    name: arccos definition, domain, range
+    statement: "arccos: [−1,1] → [0, π]"
+    tier: core
+    why: Companion inverse-function atom; range differs from arcsin (a common student error point).
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.10", "10.11", "10.12"]
+    evidence: >
+      geometry/missing_topics.py:929-951 `inverse_cos_exact_angle` states
+      `fact: domain=zero_to_π`; geometry/trig_bridge.py:248-266
+      `inverse_arccos_range` states `range(arccos)=[0,π]`.
+
+  - id: trig.inv.arctan_def_domain_range
+    name: arctan definition, domain, range
+    statement: "arctan: ℝ → (−π/2, π/2)"
+    tier: core
+    why: >
+      Third inverse trig function; AIME/Putnam problems lean on arctan far
+      more than arcsin/arccos because it has no domain restriction on the
+      input.
+    prereqs: [trig.unit.tangent_exact_and_undefined]
+    status: gap
+    covered_by: []
+    evidence: >
+      No `arctan`/`tan^{-1}`/`atan` generator anywhere in
+      src/olympiad_data/generators/ (grep confirmed zero hits beyond an
+      unrelated `arctanh` comment in curved_geometry_bridge.py:790, which is
+      inverse hyperbolic tangent for a Klein-model distance formula, not
+      circular arctan).
+
+  - id: trig.inv.composition_identities
+    name: Inverse-trig composition identities
+    statement: "e.g. sin(arccos x) = √(1−x²), tan(arcsin x) = x/√(1−x²)"
+    tier: competition
+    why: Standard AIME technique for converting between inverse-trig expressions without angles.
+    prereqs: [trig.inv.arcsin_def_domain_range, trig.inv.arccos_def_domain_range, trig.id.pythagorean_sin_cos]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.inv.arctan_addition_formula
+    name: arctan addition formula
+    statement: "arctan a + arctan b = arctan((a+b)/(1−ab)) (+ π correction when ab>1)"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief as an AIME staple (telescoping
+      arctan sums, e.g. Putnam/AIME problems summing arctan(1/n²+n+1)).
+      Depends on both arctan itself and tangent addition, both currently gaps.
+    prereqs: [trig.inv.arctan_def_domain_range, trig.id.tangent_addition]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators; arctan itself does not exist yet (see trig.inv.arctan_def_domain_range)."
+
+  # ---------------------------------------------------------------------
+  # Triangle trig
+  # ---------------------------------------------------------------------
+  - id: trig.tri.law_of_sines
+    name: Law of sines
+    statement: "a/sinA = b/sinB = c/sinC"
+    tier: core
+    why: >
+      CONFIRMED PRESENT, correcting the preliminary scan. Core triangle-
+      solving tool (AAS/ASA cases); prerequisite for circumradius relation,
+      ambiguous SSA case, and Mollweide's formula.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.10", "10.11", "10.13"]
+    evidence: >
+      geometry/missing_topics.py:953-971 `law_of_sines_radian` (10.10, `use:
+      law_sin`, `fact: b=a·sin(B)/sin(A)`, substitutes exact sin values then
+      computes b); geometry/missing_topics.py:1193-1220 `law_sines_radian`
+      (10.11, same formula, ratio shown as its own step); geometry/
+      trig_bridge.py:655-680 `law_sines_radian` (10.13, states
+      `a/sin(A)=b/sin(B)` explicitly before substituting).
+
+  - id: trig.tri.law_of_cosines
+    name: Law of cosines
+    statement: "c² = a² + b² − 2ab·cosC"
+    tier: core
+    why: >
+      CONFIRMED PRESENT, correcting the preliminary scan. SSS/SAS triangle
+      solving; feeds heron_via_cosines once that atom is built.
+    prereqs: [trig.id.pythagorean_sin_cos]
+    status: covered
+    covered_by: ["10.10", "10.11"]
+    evidence: >
+      geometry/missing_topics.py:973-997 `law_of_cosines_radian` (10.10,
+      `use: law_cos`, `fact: c²=a²+b²−2abcos(C)`, cos(C) substituted then c²
+      computed then √ taken); geometry/missing_topics.py:1222-1240
+      `law_cosines_radian` (10.11, same formula, answer given as c²
+      directly).
+    notes: >
+      Also appears as a REJECTED-precondition instance at
+      missing_topics.py:1089-1101 `reject_mixed_degree_radian_law` (angle
+      given in degrees when the formula needs radians) — that is the
+      trig.angle.unit_consistency_gate atom, not extra coverage of this one.
+
+  - id: trig.tri.area_half_ab_sinC
+    name: Triangle area from two sides and included angle
+    statement: "A = (1/2)·a·b·sinC"
+    tier: core
+    why: Standard alternative to Heron when an angle (rather than all 3 sides) is known.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.13"]
+    evidence: >
+      geometry/trig_bridge.py:447-498 `triangle_area_radian`/
+      `triangle_area_degree_convert` — states `A=ab·sin(C)/2`, substitutes
+      the exact sin value, computes numerically; the degree-convert lane
+      additionally converts D→rad first (chains with trig.angle.deg_to_rad).
+      Degenerate case (sinC=0 ⟹ area invalid) also covered at :706-727
+      `reject_degenerate_triangle`.
+
+  - id: trig.tri.heron_direct
+    name: Heron's formula (direct, from 3 sides)
+    statement: "A = √(s(s−a)(s−b)(s−c)), s=(a+b+c)/2"
+    tier: core
+    why: >
+      Standard area formula when only side lengths are known; already solid
+      in this curriculum, listed here for completeness of the triangle-trig
+      cluster and to distinguish it from heron_via_cosines below.
+    prereqs: []
+    status: covered
+    covered_by: ["9.8"]
+    evidence: >
+      geometry/missing_topics.py:205-343 `HeronExactAreaGenerator` — 8
+      problem types (semiperimeter, area_squared, integer/surd area,
+      validate_sides, near_boundary_surd, etc.), each showing s then
+      s(s-a)(s-b)(s-c) as separate steps.
+    notes: >
+      This is the ALGEBRAIC form of Heron (direct from a,b,c) — it never
+      routes through cos C or sin C. See heron_via_cosines for the
+      trig-derivation version, which is the actual gap.
+
+  - id: trig.tri.heron_via_cosines
+    name: Heron's formula derived via law of cosines
+    statement: "cosC from law of cosines → sinC from Pythagorean identity → A=(1/2)ab·sinC ≡ Heron"
+    tier: competition
+    why: >
+      Connects the two triangle-area routes (law-of-cosines chain vs. direct
+      Heron); a genuine olympiad technique for problems that give sides but
+      want an angle-based intermediate quantity too.
+    prereqs: [trig.tri.law_of_cosines, trig.tri.area_half_ab_sinC, trig.id.pythagorean_sin_cos]
+    status: gap
+    covered_by: []
+    evidence: >
+      heron_direct (9.8) never touches cos/sin; law_of_cosines (10.10/10.11)
+      stops at c² and never continues on to an area computation. No
+      generator chains the two.
+
+  - id: trig.tri.ambiguous_ssa
+    name: Ambiguous SSA case
+    statement: "Given a, b, and angle A (not the included angle), 0, 1, or 2 triangles may exist"
+    tier: competition
+    why: >
+      Classic law-of-sines pitfall and a real AIME/Putnam trap; requires
+      case analysis the current law-of-sines generators never exercise
+      (they always give A and B directly, never A, a, b requiring a
+      case split).
+    prereqs: [trig.tri.law_of_sines]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grep for `ambiguous`/`SSA` across generators returns zero hits
+      outside unrelated uses of the English word "unambiguous" in comments
+      about notation. Every law_of_sines instance in missing_topics.py and
+      trig_bridge.py is given two angles directly (AAS-shaped), never an
+      SSA configuration.
+
+  - id: trig.tri.circumradius_relation
+    name: Circumradius relation a/sinA = 2R
+    statement: "a/sinA = b/sinB = c/sinC = 2R"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief; extends law of sines to give
+      the circumradius directly, a common AIME shortcut and a bridge to
+      synthesis_deep.py's existing (non-trig) circumradius/inradius facts.
+    prereqs: [trig.tri.law_of_sines]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every law_of_sines instance (10.10, 10.11, 10.13) stops at the ratio
+      `a/sinA=b/sinB`; none extend the chain to `=2R` or introduce R as a
+      quantity. `geometry/synthesis_deep.py` has circumradius R as a given
+      quantity in several problems (:705, :720) but those use R as an input
+      to inversion/orthocenter facts, never derived from a/sinA.
+
+  - id: trig.tri.mollweide
+    name: Mollweide's formula
+    statement: "(a+b)/c = cos((A−B)/2) / sin(C/2)"
+    tier: advanced
+    why: >
+      Rare but useful triangle identity check (verifies a full triangle
+      solution); frontier-reach rather than must-have.
+    prereqs: [trig.tri.law_of_sines, trig.id.sum_to_product]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.tri.tangent_rule
+    name: Tangent rule / Napier's analogy for triangles
+    statement: "(a−b)/(a+b) = tan((A−B)/2) / tan((A+B)/2)"
+    tier: advanced
+    why: Alternative to law of cosines for SAS that avoids a square root; frontier reach.
+    prereqs: [trig.tri.law_of_sines, trig.id.tangent_addition]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators."
+
+  - id: trig.tri.chord_length_formula
+    name: Chord length from radius and central angle
+    statement: "c = 2r·sin(t/2)"
+    tier: competition
+    why: Standard circle-trig bridge; frequently the fast route to a chord length on AIME/Putnam.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.13"]
+    evidence: >
+      geometry/trig_bridge.py:500-524 `chord_length` — states `c=2r·sin(t/2)`
+      as its own formula line, looks up sin(t/2) from the exact-value table,
+      then substitutes.
+
+  - id: trig.tri.right_triangle_ratio_exact
+    name: Right-triangle side from hypotenuse and angle
+    statement: "opposite = hyp·sinT (and the cos/adjacent sibling)"
+    tier: core
+    why: SOH-CAH-TOA in its exact-value form; the most basic triangle-trig application.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["10.13"]
+    evidence: >
+      geometry/trig_bridge.py:682-704 `right_triangle_exact` — states
+      `opp=h sin(t)` then substitutes the exact sin value.
+
+  - id: trig.tri.slope_angle_tan
+    name: Line slope as tan of inclination angle
+    statement: "m = tanT, where t is the angle the line makes with the positive x-axis"
+    tier: core
+    why: Bridge between coordinate geometry and trig; needed for angle_between_two_lines.
+    prereqs: [trig.unit.tangent_exact_and_undefined]
+    status: covered
+    covered_by: ["10.13"]
+    evidence: >
+      geometry/trig_bridge.py:583-625 `slope_angle_defined`/
+      `slope_angle_vertical` — computes m=tan(t) from sin/cos with an
+      explicit `cos(t)≠0` gate, undefined (vertical line) case included.
+
+  - id: trig.tri.angle_between_two_lines
+    name: Angle between two lines from their slopes
+    statement: "tan(φ) = |(m2−m1)/(1+m1m2)|"
+    tier: competition
+    why: >
+      Common coordinate-geometry/trig hybrid; numerically identical to the
+      tangent-addition formula applied to slopes (see trig.id.tangent_
+      addition notes on why that atom is still scored `gap`).
+    prereqs: [trig.tri.slope_angle_tan]
+    status: covered
+    covered_by: ["10.13"]
+    evidence: >
+      geometry/trig_bridge.py:627-653 `angle_between_lines` — handles the
+      perpendicular-lines special case (`1+m1m2=0` gate → φ=π/2) and the
+      general case with the formula shown explicitly.
+
+  # ---------------------------------------------------------------------
+  # Graphs / transformations
+  # ---------------------------------------------------------------------
+  - id: trig.graph.amplitude_period_phase
+    name: Amplitude, period, and phase shift of A·sin(Bt+C)+D
+    statement: "amplitude=|A|, period=2π/|B|, phase shift=−C/B, vertical shift=D"
+    tier: core
+    why: >
+      Standard precalc graph-reading skill; a general assistant is expected
+      to read off amplitude/period/phase from a trig function's algebraic
+      form. Currently entirely absent — no generator produces a
+      A·sin(Bt+C)+D expression at all.
+    prereqs: [trig.unit.periodicity]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grep for `amplitude`, `period`, `phase_shift`/`phase shift` across all
+      of src/olympiad_data/generators/ returns zero hits.
+
+  - id: trig.graph.vertical_shift
+    name: Vertical shift / midline of a trig graph
+    statement: "midline y=D for f(t)=A·sin(Bt+C)+D"
+    tier: core
+    why: Companion fact to amplitude/period/phase; usually taught and tested together.
+    prereqs: [trig.graph.amplitude_period_phase]
+    status: gap
+    covered_by: []
+    evidence: "Same zero-hit sweep as amplitude_period_phase; no A·sin(Bt+C)+D generator exists."
+
+  - id: trig.graph.asymptotes_tan_sec
+    name: Vertical asymptotes of tan/sec
+    statement: "tan, sec are undefined (vertical asymptote) at t=π/2+kπ"
+    tier: competition
+    why: >
+      Graph-reading fact for tan/sec; the curriculum currently only knows
+      the single-point instance (tan undefined AT π/2), never the general
+      periodic-asymptote pattern needed to describe the full graph.
+    prereqs: [trig.unit.tangent_exact_and_undefined]
+    status: partial
+    covered_by: ["10.12", "10.13"]
+    evidence: >
+      geometry/trig_bridge.py:226-246 `tan_undefined_pi_half` (10.12) and
+      :607-625 `slope_angle_vertical` (10.13) both show `cos(t)=0` ⟹
+      `tan(t)=undefined` at ONE specific angle (π/2 or 3π/2), never
+      generalized to the `+kπ` periodic pattern. `function_behavior.py:449
+      _RationalAsymptoteGenerator` (stage 6.17.3) uses the word "asymptote"
+      but is about RATIONAL functions (p(x)/q(x)), unrelated to trig — a
+      keyword-collision trap for anyone grepping "asymptote", not a
+      title_only case since that stage never claims to be about trig.
+
+  # ---------------------------------------------------------------------
+  # Bridges to other domains
+  # ---------------------------------------------------------------------
+  - id: trig.bridge.euler_formula
+    name: Euler's formula
+    statement: "e^(iT) = cosT + i·sinT"
+    tier: competition
+    why: >
+      Gateway bridge between trig and complex exponentials; prerequisite (in
+      spirit, not necessarily in generator order) for teaching De Moivre's
+      theorem as the trig identity it actually is rather than as repeated
+      Gaussian-integer multiplication.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: gap
+    covered_by: []
+    evidence: >
+      `algebra/complex.py` (stages 10n/10o/10p) is rectangular-form complex
+      arithmetic only (add/multiply/divide a+bi); no polar/exponential form
+      anywhere. Confirmed zero hits for `e^{i` / exponential-form patterns.
+
+  - id: trig.bridge.de_moivre_multiple_angle
+    name: De Moivre's theorem as a multiple-angle identity
+    statement: "(cosT + i·sinT)^n = cos(nT) + i·sin(nT)"
+    tier: competition
+    why: >
+      TITLE_ONLY — report loudly. Stage 73.2 is literally titled "Polar and
+      De Moivre" (verified_goal_breadth_c1.py:18 docstring) and its op is
+      named `demoivre_pow`, but it never derives z^n via polar/trig form.
+      As a curriculum gap this blocks the standard olympiad technique of
+      reading multiple-angle identities (cos3T, sin5T, etc.) off De Moivre.
+    prereqs: [trig.bridge.euler_formula, trig.id.double_angle]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal_breadth_c1.py:573-578 `_demoivre_73_2` draws a Gaussian
+      integer z and exponent n, computes `result=_gpow(z,n)` (repeated
+      rectangular-form multiplication); verified_goal_steps_c1.py:991-1015
+      `_demoivre_pow` renderer confirms the trace: it builds z², z³, ... via
+      `_mul_line`/`_mul_lines` (plain complex multiplication) and closes with
+      a modulus-squared cross-check gate
+      `|z^n|²=(|z|²)^n=...`. Neither the generator nor the renderer ever
+      constructs r,θ (polar form) or emits a `cos(nT)+i·sin(nT)` line — the
+      literal trigonometric content of De Moivre's theorem is absent from a
+      stage named after it.
+
+  - id: trig.bridge.roots_of_unity_exact_coords
+    name: n-th roots of unity as exact cos/sin coordinates
+    statement: "z_k = cos(2πk/n) + i·sin(2πk/n), k=0,...,n−1"
+    tier: competition
+    why: >
+      Genuine trig content inside stage 73.3 ("Roots of Unity") — the
+      counter-example to 73.2's title_only finding: this one actually does
+      what its name claims, at least for the coordinate-generation step.
+    prereqs: [trig.unit.exact_values_special_angles]
+    status: covered
+    covered_by: ["73.3"]
+    evidence: >
+      verified_goal_steps_c1.py:1018-1025 `_root_angle_lines` renders
+      `z_k=cos(angle)+i·sin(angle)=exact surd value` for each root used in
+      the 73.3 distance computation (`_roots_73_3` in
+      verified_goal_breadth_c1.py:585-591 draws n∈{3,4,6,8,12} and looks up
+      the corresponding exact-coordinate table `_ROOT_TABLES`).
+    notes: >
+      The 73.8 assembly stage deliberately SKIPS re-deriving these via
+      cos/sin when `review=True` (verified_goal_steps_c1.py:1052-1058,
+      documented as a token-budget decision to not re-teach an already-
+      mastered fact) — that is intentional design, not a defect.
+
+  - id: trig.bridge.roots_of_unity_sum_zero
+    name: Sum of n-th roots of unity is zero
+    statement: "Σ_{k=0}^{n−1} cos(2πk/n) = 0 and Σ_{k=0}^{n−1} sin(2πk/n) = 0 for n>1"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief ("sum of cosines at roots of
+      unity"); classic olympiad summation lever, distinct from the
+      coordinate-lookup atom above — this is a SUMMATION identity, and the
+      only roots-of-unity generator in the curriculum computes a pairwise
+      distance, never a sum over all n roots.
+    prereqs: [trig.bridge.roots_of_unity_exact_coords]
+    status: gap
+    covered_by: []
+    evidence: >
+      `_roots_73_3` (verified_goal_breadth_c1.py:585-591) only ever computes
+      `|z_i−z_j|²` between exactly two roots (`side_pair`); no generator
+      anywhere sums over all n roots or states the zero-sum identity.
+
+  - id: trig.bridge.telescoping_trig_sums_products
+    name: Telescoping trig sums/products
+    statement: "e.g. Σcot(2^k T)·(csc-diff telescoping), or Πcos(t/2^k) via repeated double-angle"
+    tier: advanced
+    why: >
+      Explicitly named in this task's brief (telescoping cotangent/tangent
+      identities); classic olympiad technique built directly on
+      product-to-sum/sum-to-product/double-angle, all currently gaps.
+    prereqs: [trig.id.product_to_sum, trig.id.sum_to_product]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators; depends on identities that do not exist yet."
+
+  - id: trig.bridge.trig_substitution_integrals
+    name: Trig substitution for integrals
+    statement: "e.g. x=a·sinθ to rationalize √(a²−x²) under an integral sign"
+    tier: advanced
+    why: >
+      Standard calculus technique bridging trig identities to integration;
+      currently blocked on TWO fronts, not one — no trig-substitution
+      generator exists, AND no integral-calculus band exists at all in this
+      curriculum (band 36 is derivatives only), so there is no destination
+      for this atom to feed even if built today.
+    prereqs: [trig.id.pythagorean_sin_cos]
+    status: gap
+    covered_by: []
+    evidence: >
+      `calculus_foundations.py` (band 36) contains only differentiation
+      generators (power/product/chain-rule-named stages); grep for
+      `integrat` in that file returns zero hits. No other file implements
+      integration.
+
+  - id: trig.bridge.chebyshev_connection
+    name: Chebyshev polynomial connection (cos(nθ)=T_n(cosθ))
+    statement: "T_n(cosθ) = cos(nθ), where T_n is the n-th Chebyshev polynomial of the first kind"
+    tier: advanced
+    why: >
+      Frontier-reach bridge named explicitly in this task's brief; natural
+      capstone once De Moivre's multiple-angle identity is taught for real.
+    prereqs: [trig.bridge.de_moivre_multiple_angle]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence of 'chebyshev' anywhere in src/."
+
+  - id: trig.bridge.identity_driven_maximization
+    name: Identity-driven trig maximization
+    statement: "e.g. a·sinT+b·cosT = R·sin(T+φ) where R=√(a²+b²), used to read off the max/min directly"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief; the single most common
+      "use an identity to finish an optimization" pattern on AIME-level
+      trig problems, and a natural RL-explorable action once angle addition
+      exists.
+    prereqs: [trig.id.angle_addition]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in generators; depends on angle_addition, itself a gap."

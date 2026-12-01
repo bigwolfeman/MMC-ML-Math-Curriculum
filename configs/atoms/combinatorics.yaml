@@ -1,0 +1,1384 @@
+domain: combinatorics
+version: 1
+maintainer_notes: >
+  Scope: bands 15 (Combinatorics Strategy), 20 (Combinatorics Strategy II), 41
+  (Combinatorial Modeling), 42 (Combinatorial Counting Proofs), 43 (Generating
+  Functions and Orbits), 61 (Verified Combinatorics and Discrete Structures,
+  the "leaf" verified-goal family). Coverage measured from source per the
+  project rule, using three parallel research passes (bands 15/20 in
+  `generators/combinatorics/{strategy,deep_strategy,counting,combinations,
+  permutations,probability,advanced_combinatorics}.py`; bands 41/42/43 in
+  `generators/rounded_closure_bandc.py` with the dead-code dispatch check
+  against `generators/rounded_closure.py`; band 61 in `generators/
+  verified_goal.py` + renderer `generators/verified_goal_leaf_steps_comb.py`,
+  cross-checked against `tests/generators/test_verified_goal_leaf_steps.py`
+  and live-sampled generation). Several load-bearing findings below (the
+  counting.py/combinations.py/permutations.py/advanced_combinatorics.py
+  `stage=-2` orphan trap, the 43.2 GF-denominator claim, the 61.2≡61.2.1
+  dispatch identity) were independently re-verified by direct file read
+  after the research pass, not taken on faith.
+
+  **Structural trap found first, affecting ~10 atoms below:**
+  `counting.py`, `combinations.py`, `permutations.py`, `probability.py`, and
+  `advanced_combinatorics.py` (all in `generators/combinatorics/`) contain
+  real, correct code for the addition/multiplication principles, plain nPr/
+  nCr, basic probability, binomial expansion, and Pascal's-triangle rows —
+  but every one of these classes hardcodes `stage=-2  # DEPRECATED:
+  combinatorics awaits a staged rebuild` (e.g. `counting.py:43-44`,
+  `combinations.py:44-45`, `permutations.py:44-45`, `probability.py:59-60`,
+  `advanced_combinatorics.py:65-66,175-176,264-265`). `GeneratorRegistry.
+  for_stage()` (`registry.py:289-348`) dispatches on this property, so
+  **none of these five files are reachable by any real curriculum stage**.
+  They are orphaned scaffold code, not currently-taught atoms — every
+  foundational counting atom that lives only there is scored `gap`, not
+  `covered`, even though grep finds working code for it. This is the
+  opposite of the usual title_only defect (name promises more than the
+  code does) — here the code exists and is correct, but nothing routes to
+  it. Worth flagging to the maintainer as a cheap fix: wiring these five classes into
+  a live stage number would close ~7 `core`-tier gaps for near-zero new
+  code.
+
+  **Dispatch/dead-code check for bands 41-43:** `rounded_closure.py::
+  _RoundedClosureBase.generate()` calls `_bandc.build(stage, rng)` FIRST
+  (`rounded_closure.py:2354`); `_bandc.build`'s `BUILDERS` table
+  (`rounded_closure_bandc.py:4172-4175`) maps all 18 of `"41.1"`.."43.6"`
+  1:1 to `_b_41_1`.._b_43_6`, so the legacy `if stage == "41.1": ...`
+  chain in `rounded_closure.py:702-826` is dead code for these bands —
+  same trap documented for band 54 in the linear_algebra inventory.
+  `rounded_closure_bandc.py` is the sole source of truth for 41-43; no
+  Class C sharing among these 18 (flat 1:1 table, confirmed).
+
+  **Band 61 renderer check:** all 9 distinct `op`s emitted by band 61's
+  builders (`derangement`, `regular_edges`, `mul`, `dec`, `handshake`,
+  `parity_partition`, `burnside`, `catalan`, `mod`) have a confirmed
+  renderer entry in `verified_goal_leaf_steps_comb.py` (or the shared base
+  `verified_goal_leaf_steps.py` for `mod`) — **nothing in band 61 is
+  cert-only/unrendered.** `pytest tests/generators/test_verified_goal_leaf_
+  steps.py -q` → 7 passed, confirming this against the full corpus.
+  Directly re-verified: `verified_goal.py:395-401`,
+  `if stage in {"61.2", "61.2.1"}:` — a literal Class C, byte-identical
+  output for both stage ids.
+
+  **Systemic duplication (not itself a defect, but load-bearing):** the
+  tree-handshake arithmetic `2(n-1)` is computed independently under three
+  different names — 15.2 (`strategy.py:317-337`), 15.17
+  (`deep_strategy.py:433-448`), and 20.6 (`deep_strategy.py:517-521`); the
+  plain closed-form Catalan number `C(2n,n)/(n+1)` is computed independently
+  under four names — 15.13, 41.4, 41.6, 43.6. Every band-20 stage except
+  20.4, 20.7, 20.15 shares one literal generic proof template
+  (`deep_strategy.py:601-628`): of 5 rendered lines, only 1 (`leaf`) carries
+  stage-specific content; the other 4 are byte-identical boilerplate across
+  13 different "atoms" (`"check_overcount: small_case_formula_oracle=
+  audited"` and `"construct: witness_or_deficient_subset=recorded_on_
+  claim"` never vary).
+
+  **Scope boundary:** counting-based probability (`comb.prob.*`) is
+  included only where it is a genuinely combinatorial atom (linearity of
+  expectation over a counting random variable, existence-via-averaging).
+  Full probability (independence, conditional probability, distributions)
+  is the scope of the sibling wave-2 agent covering bands 31/53/78/80; see
+  `comb.prob.counting_probability_ratio`'s note for the explicit handoff.
+
+  **Single-answer stage independently reconfirmed:** 20.7 "Ramsey / Turan
+  Seeds" (`deep_strategy.py:522-524,629-657`) hardcodes `answer_value=6`
+  regardless of the drawn `n`/`colors` — CLAUDE.md already lists 20.7 among
+  its 7 documented single-answer stages; this audit reconfirms it via
+  direct code reading and adds the mechanism (the drawn parameters are
+  never read in this branch).
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Foundational counting (orphaned in the live curriculum — see note above)
+  # ---------------------------------------------------------------------
+  - id: comb.count.addition_principle
+    name: Addition principle (union of disjoint choices)
+    statement: "if tasks A, B are mutually exclusive, |A or B| = |A| + |B|"
+    tier: core
+    why: >
+      The other half of the add-vs-multiply decision every counting problem
+      starts with; without it a model can only ever multiply.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `counting.py` docstring (:6) frames the module around the
+      multiplication principle only; `BasicCountingGenerator.generate()`
+      (counting.py:54-97) always computes `prod(values)`, no addition/union
+      branch exists anywhere in the file. `counting.py:43-44` hardcodes
+      `stage=-2` (DEPRECATED), so `GeneratorRegistry.for_stage()`
+      (registry.py:289-348) never reaches it regardless. The union-count
+      technique is exercised only inside 15.9's 3-set inclusion-exclusion
+      (strategy.py:1022-1054), never as the standalone "when do you add
+      vs. multiply" atom.
+
+  - id: comb.count.multiplication_principle
+    name: Multiplication principle (independent sequential choices)
+    statement: "n1 ways to do task 1, ..., nk ways to do task k (independent) ⇒ n1×...×nk ways to do all k"
+    tier: core
+    why: Base counting operation every product-based atom below assumes.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `counting.py:25-147` `BasicCountingGenerator` computes `prod(values)`
+      correctly, but `:43-44` hardcodes `stage=-2` (DEPRECATED scaffold), so
+      it is unreachable via `GeneratorRegistry.for_stage()`. No live stage
+      teaches the multiplication principle as its own named step; it is used
+      implicitly inside other stages' arithmetic but never surfaced as its
+      own atom.
+
+  - id: comb.perm.basic_permutation_npr
+    name: Basic permutations (nPr, ordered selection without repetition)
+    statement: "nPr = n!/(n−r)!"
+    tier: core
+    why: Base case beneath restricted permutations, derangements, and circular permutations.
+    prereqs: [comb.count.multiplication_principle]
+    status: gap
+    covered_by: []
+    evidence: >
+      `permutations.py:26-193` `PermutationGenerator` implements nPr
+      correctly but `:44-45` hardcodes `stage=-2` — orphaned, unreachable
+      from any live curriculum stage.
+
+  - id: comb.perm.basic_combination_ncr
+    name: Basic combinations (nCr, unordered selection without repetition)
+    statement: "nCr = n!/(r!(n−r)!)"
+    tier: core
+    why: Base case beneath stars-and-bars, binomial identities, and Pascal's triangle.
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: gap
+    covered_by: []
+    evidence: >
+      `combinations.py:25-180` `CombinationGenerator` implements nCr
+      correctly but `:44-45` hardcodes `stage=-2` — orphaned, unreachable.
+
+  - id: comb.perm.permutation_with_repetition
+    name: Permutations of a multiset (repeated items)
+    statement: "arrangements of n items with n1,n2,... identical copies = n!/(n1!n2!...)"
+    tier: core
+    why: Standard extension of basic permutations; frequent AIME setup (e.g. arranging letters of a word with repeats).
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `repetition`/`multiset` across all of
+      `generators/combinatorics/*.py`: no hits for the multiset-permutation
+      count n!/(n1!n2!...). Only "combinations with repetition"
+      (stars-and-bars) exists — a different technique, see
+      `comb.comb.stars_and_bars_unbounded`.
+
+  - id: comb.perm.circular_permutation
+    name: Circular permutations
+    statement: "arrangements of n distinct items around a circle = (n−1)!"
+    tier: core
+    why: Standard permutation variant explicitly named in 15.10's own curriculum description, but absent from the builder.
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `circular` across `generators/combinatorics/*.py` — zero matches anywhere."
+
+  - id: comb.perm.multiset_permutation
+    name: Multiset permutation formula as its own derivation
+    statement: "same as permutation_with_repetition, listed separately per SCHEMA granularity — the n!/(n1!...nk!) route step"
+    tier: competition
+    why: Reusable action distinct from a single-repeated-letter instance; needed for multinomial-coefficient-flavored olympiad counting.
+    prereqs: [comb.perm.permutation_with_repetition]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `multiset` across `generators/combinatorics/*.py` — zero matches anywhere."
+
+  - id: comb.perm.restricted_permutation_complement
+    name: Restricted permutation via complementary counting
+    statement: "count(arrangements avoiding a forbidden configuration) = n! − count(arrangements containing it)"
+    tier: core
+    why: The standard route for "no two X adjacent" / "X not in position k" olympiad phrasing.
+    prereqs: [comb.perm.basic_permutation_npr, comb.proof.complementary_counting]
+    status: covered
+    covered_by: ["15.1", "15.10"]
+    evidence: >
+      strategy.py:217-240 `_at_least_one_fixed_point` (n! − D_n via
+      complement), strategy.py:242-265 `_named_people_not_adjacent`
+      (n! − 2(n−1)!); deep_strategy.py:194-212 `_c15_10` ("Restricted
+      Permutations") computes n! − (n−1)! via the same complement route.
+    notes: >
+      Class B at 15.10: curriculum description promises forbidden-position
+      matrices and circular-arrangement restrictions (stages.py:6955), but
+      the builder implements only "one element excluded from one slot" via
+      complement — no forbidden-position matrix, no circular case.
+
+  - id: comb.perm.derangement_recurrence
+    name: Derangement recurrence
+    statement: "D_n = (n−1)·(D_{n−1} + D_{n−2}), D_0=1, D_1=0"
+    tier: core
+    why: Standard second route to derangements, cross-checks the inclusion-exclusion formula.
+    prereqs: [comb.recur.recurrence_setup]
+    status: covered
+    covered_by: ["15.11"]
+    evidence: >
+      deep_strategy.py:215-241 `_c15_11` unrolls the recurrence explicitly
+      and cross-checks against an independent inclusion-exclusion sum at
+      lines 236-239.
+
+  - id: comb.perm.derangement_inclusion_exclusion
+    name: Derangement count via inclusion-exclusion
+    statement: "D_n = n!·Σ_{k=0}^{n} (−1)^k/k!"
+    tier: core
+    why: Canonical IE application; also the base case beneath 15.9's generalized IE audit.
+    prereqs: [comb.ie.two_three_set]
+    status: covered
+    covered_by: ["15.9", "15.1"]
+    evidence: >
+      strategy.py:1056-1080 `_derangements_inclusion_exclusion` (full IE
+      sum); strategy.py:90-98 `_derangements` helper reused by 15.1's
+      `_at_least_one_fixed_point` (:217-240).
+
+  # ---------------------------------------------------------------------
+  # Multisets, stars and bars
+  # ---------------------------------------------------------------------
+  - id: comb.comb.stars_and_bars_unbounded
+    name: Stars and bars (unbounded, = combinations with repetition)
+    statement: "number of ways to write n as an ordered sum of k nonneg integers = C(n+k−1, k−1)"
+    tier: core
+    why: >
+      Central multiset-counting atom; doubles as "combinations with
+      repetition" — same route label, one atom per SCHEMA granularity rule.
+    prereqs: [comb.perm.basic_combination_ncr]
+    status: covered
+    covered_by: ["15.4", "15.12", "20.8"]
+    evidence: >
+      strategy.py:542-563 `_two_coin_partitions` direct enumeration;
+      deep_strategy.py:285-299 `_c15_12` unbounded stratum; deep_strategy.py:
+      63-66 `_stars` helper C(n+k−1,k−1) reused verbatim at 20.8
+      (:525-529).
+    notes: >
+      15.4's `_two_coin_partitions` calls `t.route("generating_function")`
+      (strategy.py:558) and a template says "as the coefficient of x^n in
+      1/((1−x)(1−x²))" (:551), but the trace body (:559-561) never
+      manipulates a generating function — it directly bound-counts
+      ⌊n/2⌋+1. The GF framing is asserted, not derived (see
+      `comb.gf.ordinary_gf_coefficient_extraction`).
+
+  - id: comb.comb.stars_and_bars_bounded
+    name: Stars and bars with an upper bound (shift/IE bijection)
+    statement: "count solutions to x1+...+xk=n, 0≤xi≤m, via inclusion-exclusion over the shift bijection xi→xi−(m+1)"
+    tier: competition
+    why: Genuine strict generalization beyond the unbounded case; a recurring AIME device.
+    prereqs: [comb.comb.stars_and_bars_unbounded, comb.ie.two_three_set]
+    status: covered
+    covered_by: ["15.12"]
+    evidence: >
+      deep_strategy.py:264-284 — genuine bounded stratum via a shift
+      bijection subtracting the over-bound binomial term (`stars_bars_IE`).
+
+  # ---------------------------------------------------------------------
+  # Binomial identities
+  # ---------------------------------------------------------------------
+  - id: comb.binom.binomial_theorem
+    name: Binomial theorem
+    statement: "(x+y)^n = Σ_{k=0}^{n} C(n,k)·x^{n−k}·y^k"
+    tier: core
+    why: Gate for coefficient-extraction problems and every combinatorial-identity proof by expansion.
+    prereqs: [comb.perm.basic_combination_ncr]
+    status: gap
+    covered_by: []
+    evidence: >
+      `advanced_combinatorics.py:172-259` `BinomialExpansionGenerator`
+      implements this correctly but hardcodes `stage=-2` at :175-176 —
+      orphaned, unreachable from bands 15/20/41/42/43/61.
+
+  - id: comb.binom.pascals_identity
+    name: Pascal's identity
+    statement: "C(n,k) = C(n−1,k−1) + C(n−1,k)"
+    tier: core
+    why: Combinatorial-proof workhorse (committee-with/without-a-fixed-member argument) and the recursive definition of Pascal's triangle.
+    prereqs: [comb.perm.basic_combination_ncr]
+    status: gap
+    covered_by: []
+    evidence: >
+      `advanced_combinatorics.py:261-330` `PascalsTriangleGenerator` (also
+      orphaned, stage=-2) computes row-sum 2^n and single entries C(n,k),
+      but never the recursive identity C(n,k)=C(n-1,k-1)+C(n-1,k) itself —
+      gap even within the dead-code module.
+
+  - id: comb.binom.hockey_stick_identity
+    name: Hockey stick identity
+    statement: "Σ_{i=r}^{n} C(i,r) = C(n+1, r+1)"
+    tier: competition
+    why: Common AIME simplification device, natural pairing with stars-and-bars.
+    prereqs: [comb.binom.pascals_identity]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `hockey` across `generators/combinatorics/*.py`,
+      `rounded_closure_bandc.py`, `rounded_closure.py`, `verified_goal*.py`
+      — zero matches anywhere.
+
+  - id: comb.binom.vandermondes_identity
+    name: Vandermonde's identity
+    statement: "C(m+n, r) = Σ_k C(m,k)·C(n,r−k)"
+    tier: competition
+    why: Classic identity connecting two binomial coefficients to a third; feeds symmetric-function arguments.
+    prereqs: [comb.perm.basic_combination_ncr]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `vandermonde` across the same file set — zero matches (also
+      confirmed absent from every `binom()`-using site in
+      rounded_closure_bandc.py 41.4/41.5/41.6/42.6/43.3/43.6).
+
+  - id: comb.binom.multinomial_theorem
+    name: Multinomial theorem
+    statement: "(x1+...+xm)^n = Σ n!/(k1!...km!)·x1^k1·...·xm^km over k1+...+km=n"
+    tier: competition
+    why: Direct generalization of the binomial theorem; needed for multi-category expansions.
+    prereqs: [comb.binom.binomial_theorem, comb.perm.permutation_with_repetition]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `multinomial` across the same file set — zero matches anywhere."
+
+  # ---------------------------------------------------------------------
+  # Inclusion-exclusion
+  # ---------------------------------------------------------------------
+  - id: comb.ie.two_three_set
+    name: Inclusion-exclusion (2/3-set union)
+    statement: "|A∪B∪C| = |A|+|B|+|C| − |A∩B| − |A∩C| − |B∩C| + |A∩B∩C|"
+    tier: core
+    why: Base IE atom; gate for derangements-via-IE, stars-and-bars-with-bounds, and rook-style forbidden-position counting.
+    prereqs: [comb.count.addition_principle]
+    status: covered
+    covered_by: ["15.9"]
+    evidence: "strategy.py:1022-1054 `_three_divisibility_sets` — genuine |A∪B∪C| via inclusion-exclusion over three divisibility sets."
+
+  - id: comb.ie.rook_polynomial_forbidden_positions
+    name: Forbidden-position permutation counting (rook-polynomial IE)
+    statement: "permutations avoiding forbidden (row,col) cells = Σ_k (−1)^k·r_k·(n−k)!, r_k = # ways to place k non-attacking rooks on forbidden cells"
+    tier: competition
+    why: The genuine "rook polynomial" technique; distinct from and stronger than plain complementary counting.
+    prereqs: [comb.ie.two_three_set]
+    status: covered
+    covered_by: ["15.9"]
+    evidence: >
+      strategy.py:1082-1107 `_rook_forbidden_diagonal` —
+      Σ(−1)^k·C(forbidden,k)·(n−k)!, the only genuine rook-style IE
+      computation found in scope.
+    notes: >
+      **title_only elsewhere**: stage 20.1 "Rook Polynomials and Board IE"
+      (deep_strategy.py:480-484) computes plain `n!` — no board, no
+      forbidden cells, no rook-polynomial coefficients. The stage actually
+      named for this technique does not implement it; the real
+      implementation lives, uncredited, at 15.9.
+
+  # ---------------------------------------------------------------------
+  # Pigeonhole
+  # ---------------------------------------------------------------------
+  - id: comb.pigeonhole.basic
+    name: Basic pigeonhole principle
+    statement: "n+1 objects into n boxes ⇒ some box holds ≥2"
+    tier: core
+    why: Foundational existence-argument technique.
+    prereqs: []
+    status: covered
+    covered_by: ["15.7"]
+    evidence: "strategy.py:795-818 `_some_box_at_least`."
+
+  - id: comb.pigeonhole.generalized_strong
+    name: Generalized (strong) pigeonhole
+    statement: "n objects into b boxes ⇒ some box holds ≥⌈n/b⌉"
+    tier: core
+    why: Strict generalization beyond the basic 2-object case; standard AIME phrasing.
+    prereqs: [comb.pigeonhole.basic]
+    status: covered
+    covered_by: ["15.7", "42.3"]
+    evidence: >
+      strategy.py:844-868 `_force_box_at_least_k` (b(k−1)+1 witness);
+      rounded_closure_bandc.py:324-340 `_b_42_3` same ⌈objects/boxes⌉ shape.
+
+  - id: comb.pigeonhole.residue_class
+    name: Pigeonhole on residue classes mod k
+    statement: "n objects assigned residues mod d, n>d ⇒ two share a residue class"
+    tier: competition
+    why: Standard number-theory-flavored pigeonhole application.
+    prereqs: [comb.pigeonhole.generalized_strong]
+    status: covered
+    covered_by: ["15.7"]
+    evidence: >
+      strategy.py:820-842 `_duplicate_residue` — genuine pigeonhole-on-
+      residues (n objects into d residue classes forces a duplicate).
+    notes: >
+      **title_only elsewhere**: stage 42.3 "Pigeonhole with Residues and
+      Intervals" is the stage actually named for this technique, but
+      `_b_42_3` (rounded_closure_bandc.py:324-340) contains zero modular
+      arithmetic — plain generalized pigeonhole only, duplicating 15.7's
+      OTHER builder (`_force_box_at_least_k`). The real residue atom lives,
+      uncredited, at 15.7.
+
+  - id: comb.pigeonhole.interval
+    name: Pigeonhole via interval partition
+    statement: "partition a bounded range into sub-intervals; n objects into fewer intervals than n forces two within one sub-interval's span"
+    tier: competition
+    why: Standard technique for "two elements within distance d" existence proofs.
+    prereqs: [comb.pigeonhole.generalized_strong]
+    status: gap
+    covered_by: []
+    evidence: >
+      No interval-partition pigeonhole argument found in strategy.py,
+      deep_strategy.py, or rounded_closure_bandc.py:324-340 (42.3, the
+      stage named "...and Intervals," implements neither residues nor
+      intervals — see comb.pigeonhole.residue_class notes).
+
+  # ---------------------------------------------------------------------
+  # Bijective techniques
+  # ---------------------------------------------------------------------
+  - id: comb.bij.bijective_proof_construction
+    name: Bijective proof (explicit map + inverse)
+    statement: "to show |A|=|B|, construct f:A→B and an explicit inverse g:B→A"
+    tier: core
+    why: Core proof technique distinct from direct counting; the standard route for combinatorial identities.
+    prereqs: []
+    status: covered
+    covered_by: ["15.3", "41.1"]
+    evidence: >
+      strategy.py:389-410 (bijection S→S∖{1}), strategy.py:412-438
+      (lattice-path bijection + binomial cross-check), strategy.py:440-463
+      (Ferrers conjugation, brute-force enumerated via
+      `_partitions_with_max_parts` at :101-118); rounded_closure_bandc.py:
+      103-140 `_b_41_1` — genuine random function on {0..n-1}, injectivity
+      tested via |image| (:131), explicit inverse `images.index(k)` (:132),
+      and an explicit non-injective witness pair on the 15%-forced-
+      collision branch (:136).
+
+  - id: comb.bij.encoding_decoding_map
+    name: Encoding/decoding map to a known combinatorial set
+    statement: "construct an explicit bijection encode: object→word (or vice versa) and verify decode(encode(x))=x"
+    tier: competition
+    why: Named scope item (band 41), standard technique for word/sequence-representation bijections.
+    prereqs: [comb.bij.bijective_proof_construction]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 41.3 "Encoding and Decoding Maps" (curriculum desc: "encode
+      combinatorial objects as words... and decode them exactly") →
+      `_b_41_3` (rounded_closure_bandc.py:170-191) never constructs an
+      encode or decode map — it only counts admissible strings via a
+      closed-form product a·(a−1)^(L−1) (:175-181). Its own `family`
+      string is literally `"encoding_count"` (:183) — count, not map. No
+      round-trip/decode step appears anywhere in the trace.
+
+  - id: comb.bij.involution_fixed_point_parity
+    name: Involution and fixed-point parity
+    statement: "if f∘f=id, then n = fixed(f) + 2·pairs(f) (non-fixed points pair up)"
+    tier: core
+    why: >
+      Standard technique for parity arguments about permutation counts
+      (e.g. proving a count is even by exhibiting a fixed-point-free
+      involution).
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: covered
+    covered_by: ["41.2"]
+    evidence: >
+      rounded_closure_bandc.py:143-167 `_b_41_2` — builds a permutation
+      from random adjacent transpositions (:147-152), checks f(f(0))=0
+      (:161), counts fixed points (:162), derives pairs=(n−fixed)/2
+      (:163), verified by fixed+2·pairs=n (:164).
+
+  - id: comb.bij.prufer_sequence_encoding
+    name: Prüfer sequence encoding/decoding of labeled trees
+    statement: "labeled trees on n vertices ↔ sequences of length n−2 over {1..n}, via the Prüfer bijection"
+    tier: competition
+    why: Named scope item (20.6 "Prufer-Lite"); the standard bijective proof of Cayley's formula n^{n-2}.
+    prereqs: [comb.bij.bijective_proof_construction, comb.graph.tree_edge_count]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.6 "Trees, Prufer-Lite, and Degree Sequences" —
+      `prufer_len = max(0, vertices−2)` is computed and mentioned in the
+      leaf string (deep_strategy.py:520), but no Prüfer sequence is ever
+      constructed, encoded from a tree, or decoded back into one — only
+      the plain handshake sum 2(n−1) is actually derived (identical
+      arithmetic to 15.2/15.17, see comb.graph.handshake_lemma).
+
+  # ---------------------------------------------------------------------
+  # Proof techniques
+  # ---------------------------------------------------------------------
+  - id: comb.proof.double_counting
+    name: Double counting (two ways to count the same set)
+    statement: "count |X| two different ways and equate the results"
+    tier: core
+    why: One of the most reusable combinatorial-proof techniques; underlies the handshake lemma itself.
+    prereqs: []
+    status: covered
+    covered_by: ["15.2", "42.1"]
+    evidence: >
+      strategy.py:290-364 — three genuine two-ways-to-count instances
+      (handshake-lemma edge count via `t.use("handshake",...)` at :311,
+      tree degree sum, bipartite committee incidence); rounded_closure_
+      bandc.py:267-282 `_b_42_1` sums row degrees and asserts equality to
+      a column-degree total (:278-279).
+    notes: >
+      42.1 is a weaker instance: the "second way to count" (column sum)
+      is asserted equal, not independently derived from a real bipartite
+      edge structure — still counted as covered since the double-counting
+      framing (two expressions for one quantity) is genuinely present.
+
+  - id: comb.proof.complementary_counting
+    name: Complementary counting
+    statement: "|A| = |U| − |U∖A|, count the complement when it is easier"
+    tier: core
+    why: One of the most frequently applicable counting techniques; gate for restricted permutations.
+    prereqs: []
+    status: covered
+    covered_by: ["15.1", "15.10"]
+    evidence: >
+      strategy.py:174-265 — three genuine instances (`_not_divisible_count`,
+      `_at_least_one_fixed_point`, `_named_people_not_adjacent`);
+      deep_strategy.py:194-212 (15.10) reuses the same technique.
+
+  - id: comb.proof.extremal_principle_bound_witness
+    name: Extremal principle (bound + achieving witness)
+    statement: "derive an upper/lower bound on a quantity, then exhibit a construction that attains it"
+    tier: competition
+    why: Core olympiad proof shape; distinguishes a real extremal argument from a bare inequality.
+    prereqs: []
+    status: covered
+    covered_by: ["15.6", "15.18", "42.6"]
+    evidence: >
+      strategy.py:697-770 (min-max box-load ceiling bound + witness;
+      Mantel/Turán triangle-free bound ⌊n²/4⌋ + explicit K(left,right)
+      witness; max-edges-bounded-degree bound + witness);
+      deep_strategy.py:451-469 (15.18, max disjoint-pairs bound ⌊n/2⌋ with
+      an explicit enumerated witness {1,2},{3,4},...).
+    notes: >
+      **Class B at 42.6**: "Extremal Construction Assembly"
+      (rounded_closure_bandc.py:396-411) only evaluates the closed-form
+      Turán bound ⌊n²/4⌋ via `use("turan",...)` — no explicit construction
+      (the balanced bipartite graph achieving the bound) and no refutation
+      branch are ever shown, despite the name promising a bound+
+      construction/refutation pair. See `comb.graph.turan_mantel_bound`.
+
+  - id: comb.proof.invariant_monovariant
+    name: Invariant / monovariant argument
+    statement: "exhibit a quantity preserved (invariant) or monotonically changing (monovariant) under every allowed move, and use it to rule out a target state"
+    tier: core
+    why: Core impossibility-proof technique for combinatorial games and tiling problems.
+    prereqs: []
+    status: covered
+    covered_by: ["15.5"]
+    evidence: >
+      strategy.py:588-672 — three genuine before/after invariant-
+      preservation arguments (parity reachability, domino coloring
+      obstruction, checker jump color), each with `tr.inv(...)` /
+      `tr.eval` / `tr.check`.
+    notes: >
+      **Class B at 20.13**: "Invariant + Coloring Proofs"
+      (deep_strategy.py:546-548) only computes a bare `n % 2` labeled
+      "invariant" — no before/after state transition is ever shown, unlike
+      15.5's genuine traces.
+
+  - id: comb.proof.parity_coloring_argument
+    name: Parity/coloring argument
+    statement: "assign a 2-coloring (or parity label) to the configuration space and show every move preserves a color-count difference, ruling out a target"
+    tier: core
+    why: Standard existence/impossibility technique (e.g. domino-tiling deficient-board arguments).
+    prereqs: [comb.proof.invariant_monovariant]
+    status: covered
+    covered_by: ["15.5"]
+    evidence: >
+      strategy.py:614-639 (domino coloring obstruction), strategy.py:
+      641-672 (checker jump color parity).
+    notes: >
+      **Class B elsewhere**: 42.4 "Coloring Obstruction Proofs"
+      (rounded_closure_bandc.py:343-359) evaluates only the cycle-graph
+      chromatic-polynomial closed form — no actual obstruction/
+      impossibility argument (e.g. "an odd cycle can't be 2-colored
+      because...") is ever constructed. See
+      `comb.graph.graph_coloring_obstruction_argument`.
+
+  - id: comb.proof.multi_lemma_dependency_assembly
+    name: Multi-lemma proof assembly (dependency DAG)
+    statement: "compose named lemmas L1, L2, ... into a proof via an explicit depends_on/verified_by graph (chain/fork/independent_merge/contradiction_gate)"
+    tier: competition
+    why: >
+      A genuinely distinct proof-structuring atom (dependency-graph
+      assembly of sub-results), separate from any single computational
+      technique.
+    prereqs: []
+    status: partial
+    covered_by: ["20.15"]
+    evidence: >
+      deep_strategy.py:558-600 (20.15) — real proof-DAG mechanics
+      (`claim`/`lemma`/`depends_on`/`verified_by`, four shapes
+      chain/fork/independent_merge/contradiction_gate).
+    notes: >
+      Marked partial: both lemmas L1, L2 are stamped with the SAME value
+      `answer_value=n` (:587, :592) and the same underlying triviality
+      (finite-interval representation/count) — the assembly wires two
+      copies of one number rather than combining two mathematically
+      distinct sub-results. The DAG mechanics are real; the content
+      assembled is not. Same weakness independently found in 41.6/42.6/
+      43.6 (each reduces to ≤2 real atoms behind generic assembly
+      ceremony — see the per-band notes on those "Assembly" stages).
+
+  # ---------------------------------------------------------------------
+  # Recurrences
+  # ---------------------------------------------------------------------
+  - id: comb.recur.recurrence_setup
+    name: Recurrence relation setup from a combinatorial construction rule
+    statement: "identify how a size-n object decomposes from size-(n-1)/(n-2)/... objects, and state the resulting recurrence"
+    tier: core
+    why: Prerequisite for every recurrence-solving technique below.
+    prereqs: []
+    status: covered
+    covered_by: ["15.4", "15.11"]
+    evidence: >
+      strategy.py:488-540 (Fibonacci-shaped domino-tiling recurrence
+      T(k)=T(k−1)+T(k−2); tribonacci composition-count recurrence);
+      deep_strategy.py:215-241 (derangement recurrence).
+
+  - id: comb.recur.linear_recurrence_characteristic_root
+    name: Solving a linear recurrence via its characteristic polynomial
+    statement: "for a_n = c1·a_{n-1} + ... + ck·a_{n-k}, solve x^k = c1·x^{k-1}+...+ck for roots and write a_n as a linear combination of root powers"
+    tier: competition
+    why: >
+      The genuine closed-form route (vs. term-by-term unrolling); needed
+      for large-n recurrence problems (the AIME "find a_1000 mod p"
+      pattern).
+    prereqs: [comb.recur.recurrence_setup]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every recurrence found in bands 15/20/41/42/43 is solved by direct
+      DP/unrolling (strategy.py:73-98, deep_strategy.py, rounded_closure_
+      bandc.py:446-465); none derives or solves via the characteristic-
+      polynomial/root-finding route. Grepped for explicit
+      characteristic-equation content — zero hits.
+
+  - id: comb.recur.recurrence_from_gf_denominator
+    name: Recurrence extraction from a generating function's denominator
+    statement: "for A(x)=P(x)/Q(x), the recurrence for [x^n]A(x) has characteristic polynomial = Q(x) (reversed), read off the denominator"
+    tier: competition
+    why: >
+      The named technique for stage 43.2; connects the generating-function
+      view of a sequence to its recurrence.
+    prereqs: [comb.gf.ordinary_gf_coefficient_extraction, comb.recur.linear_recurrence_characteristic_root]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 43.2 "Recurrence from Denominator" (curriculum desc: "Recover
+      coefficient recurrences from rational generating functions") →
+      `_b_43_2` (rounded_closure_bandc.py:446-465) contains ZERO
+      generating-function machinery: no rational function, no denominator,
+      no partial-fraction decomposition, no characteristic equation
+      anywhere in either rounded_closure_bandc.py or rounded_closure.py
+      (grep-confirmed for "denominator"/"partial fraction"/"characteristic
+      equation" as math content). The builder simply iteratively unrolls a
+      hardcoded Fibonacci-style recurrence a_n=a_{n-1}+a_{n-2} term-by-term
+      (:450-462, `route("unroll")` at :458). This atom does not exist
+      anywhere in the codebase under any name.
+    notes: >
+      The single most severe title_only finding in bands 41-43 — the name
+      promises deriving a recurrence FROM a GF denominator; the code never
+      constructs a generating function at all.
+
+  # ---------------------------------------------------------------------
+  # Generating functions
+  # ---------------------------------------------------------------------
+  - id: comb.gf.ordinary_gf_coefficient_extraction
+    name: Ordinary generating function coefficient extraction (memorized formula)
+    statement: "[x^n] (1−x)^{−k} = C(n+k−1, k−1)"
+    tier: core
+    why: Base OGF fact underlying stars-and-bars and every negative-binomial coefficient count.
+    prereqs: [comb.comb.stars_and_bars_unbounded]
+    status: partial
+    covered_by: ["15.14", "20.8"]
+    evidence: >
+      deep_strategy.py:327-344 `_c15_14`, coefficient extraction
+      [x^n](1−x)^{−k}=C(n+k−1,k−1); deep_strategy.py:525-529 (20.8)
+      computes the EXACT same formula via `_stars` — a relabeled
+      duplicate, not a new technique ("II" delivers nothing new).
+    notes: >
+      Marked partial rather than covered: this is pure substitution into a
+      memorized formula — no actual generating-function ALGEBRA (series
+      multiplication, term matching) is ever shown. See
+      `comb.gf.gf_product_convolution` for the one place real GF algebra
+      exists.
+
+  - id: comb.gf.gf_product_convolution
+    name: Generating function product (convolution)
+    statement: "if A(x)=Σaᵢxᵢ, B(x)=Σbⱼxʲ, then [x^d](A(x)·B(x)) = Σ_{i} aᵢ·b_{d−i}"
+    tier: competition
+    why: The real GF-algebra operation (vs. formula lookup); models counting compositions/combined structures.
+    prereqs: [comb.gf.ordinary_gf_coefficient_extraction]
+    status: covered
+    covered_by: ["43.1"]
+    evidence: >
+      rounded_closure_bandc.py:425-443 `_b_43_1`, `_poly_mul` helper
+      (:417-422) performs true formal power-series convolution; the trace
+      shows Σf_i·g_{d-i} explicitly restricted to valid index ranges. The
+      only genuine GF-product atom found across all six scoped bands.
+
+  - id: comb.gf.exponential_generating_function
+    name: Exponential generating functions
+    statement: "EGF of a sequence a_n is Σ a_n·x^n/n!; labeled-structure counts (e.g. permutations, set partitions) compose via EGF product"
+    tier: advanced
+    why: Needed for labeled-structure counting problems beyond what OGFs naturally express.
+    prereqs: [comb.gf.gf_product_convolution]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "exponential generating"/"egf" across
+      `generators/combinatorics/*.py`, `rounded_closure_bandc.py`,
+      `rounded_closure.py`, `verified_goal*.py` — zero matches anywhere.
+
+  # ---------------------------------------------------------------------
+  # Partitions
+  # ---------------------------------------------------------------------
+  - id: comb.partition.integer_partitions_count
+    name: Integer partitions (count, unordered sums)
+    statement: "p(n) or p(n,k) = number of ways to write n as an unordered sum of positive integers (optionally with ≤k parts)"
+    tier: core
+    why: Base partition-counting atom; gate for the conjugation bijection and the GF-product form.
+    prereqs: []
+    status: covered
+    covered_by: ["15.3", "20.9"]
+    evidence: >
+      strategy.py:101-123 (`_partitions_with_max_parts`/
+      `_partitions_at_most`); deep_strategy.py:88-96 `_distinct_partitions`
+      (subset-sum DP counting partitions into distinct parts).
+
+  - id: comb.partition.partition_conjugation_bijection
+    name: Partition conjugation (Ferrers-diagram transpose bijection)
+    statement: "the conjugate of a partition λ (transpose its Ferrers diagram) is itself a valid partition of n, giving a bijection between partitions with largest part k and partitions with exactly k parts"
+    tier: competition
+    why: Standard partition-identity proof technique.
+    prereqs: [comb.partition.integer_partitions_count, comb.bij.bijective_proof_construction]
+    status: covered
+    covered_by: ["15.3"]
+    evidence: "strategy.py:440-463 `_partition_conjugation`, genuine Ferrers-conjugation bijection."
+
+  - id: comb.partition.partition_product_gf_form
+    name: Partition generating function (product form)
+    statement: "Σ p(n)·x^n = ∏_{k=1}^{∞} 1/(1−x^k)"
+    tier: competition
+    why: >
+      Named scope item ("q-lite products"); the generating-function
+      presentation of partition counting, distinct from the DP-recurrence
+      presentation.
+    prereqs: [comb.partition.integer_partitions_count, comb.gf.gf_product_convolution]
+    status: partial
+    covered_by: ["43.5"]
+    evidence: >
+      rounded_closure_bandc.py:528-547 `_b_43_5` — bounded-knapsack DP
+      (dp[s]+=dp[s−part]) that mathematically equals extracting the
+      coefficient of ∏_{k=1}^{maxpart}1/(1−x^k), but the product/GF form
+      itself is never written anywhere in the trace (:541-544 shows only
+      the DP recurrence string, no ∏ notation).
+    notes: Correct math; the generating-function presentation of the atom is absent.
+
+  - id: comb.partition.euler_distinct_odd_parts_theorem
+    name: Euler's theorem (partitions into distinct parts = partitions into odd parts)
+    statement: "the number of partitions of n into distinct parts equals the number of partitions of n into odd parts"
+    tier: competition
+    why: Classic partition-identity, natural bijective-proof exercise once distinct-partition counting exists.
+    prereqs: [comb.partition.integer_partitions_count, comb.bij.bijective_proof_construction]
+    status: title_only
+    covered_by: []
+    evidence: >
+      20.9's leaf claims `bijection: distinct_partitions↔odd_part_
+      partitions` but the odd-part-partition count is never computed or
+      compared anywhere in the 20.9 branch (deep_strategy.py:530-534) —
+      the bijection is asserted in a label string, not exhibited or
+      checked.
+
+  # ---------------------------------------------------------------------
+  # Catalan numbers
+  # ---------------------------------------------------------------------
+  - id: comb.catalan.closed_form
+    name: Catalan number closed form
+    statement: "C_n = C(2n,n)/(n+1)"
+    tier: core
+    why: Base Catalan fact; recognized across balanced-bracket/lattice-path/tree-shape surfaces.
+    prereqs: [comb.perm.basic_combination_ncr]
+    status: covered
+    covered_by: ["15.13", "41.4", "41.6", "43.6"]
+    evidence: >
+      deep_strategy.py:53-54 `_catalan` (C(2n,n)/(n+1)), used at 15.13
+      (:302-324), and reused verbatim at 41.4 (rounded_closure_bandc.py:
+      194-210), 41.6 (:234-261), 43.6 (:550-574).
+    notes: >
+      Heavily duplicated closed-form-only atom across 4+ stages with no
+      new derivation technique each time — see comb.catalan.bijective_
+      realization and comb.catalan.reflection_principle for the promised-
+      but-missing alternate derivations.
+
+  - id: comb.catalan.recursive_convolution
+    name: Catalan recursive convolution
+    statement: "C_n = Σ_{i=0}^{n-1} C_i·C_{n-1-i}, C_0=1"
+    tier: competition
+    why: The recursive definition, cross-checking the closed form; needed for Catalan-recurrence proof problems.
+    prereqs: [comb.catalan.closed_form]
+    status: covered
+    covered_by: ["15.13"]
+    evidence: "deep_strategy.py:318-322 — C_n=ΣC_i·C_{n−1−i} shown as an independent check."
+
+  - id: comb.catalan.reflection_principle
+    name: Catalan via the reflection principle
+    statement: "C_n = C(2n,n) − C(2n,n−1), via reflecting paths that first cross the diagonal"
+    tier: competition
+    why: The genuine derivation technique named by stage 20.10; distinct from — and more informative than — the plain closed form.
+    prereqs: [comb.lattice.reflection_principle_forbidden_touch, comb.catalan.closed_form]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.10 "Catalan II and Reflection Principle"
+      (deep_strategy.py:535-539) computes the identical closed-form
+      Catalan formula as 15.13 with no subtraction C(2n,n)−C(2n,n−1) or any
+      reflected-path derivation ever shown — "Reflection Principle" is
+      asserted in the leaf label only.
+    notes: >
+      The genuine reflection-principle derivation exists at 41.5
+      (rounded_closure_bandc.py:213-231, see
+      comb.lattice.reflection_principle_forbidden_touch) but is for
+      GENERAL lattice paths, never tied to a Catalan-numbered stage.
+
+  - id: comb.catalan.ballot_problem
+    name: Catalan via the ballot problem
+    statement: "C_n = C(2n,n) − C(2n,n+1), the classic Bertrand ballot-form identity"
+    tier: competition
+    why: A second genuine derivation route, distinct in structure from both the closed form and the reflection principle.
+    prereqs: [comb.catalan.closed_form]
+    status: covered
+    covered_by: ["43.3"]
+    evidence: >
+      rounded_closure_bandc.py:468-485 `_b_43_3` — genuine ballot-form
+      identity C_n=C(2n,n)−C(2n,n+1), each binomial computed and
+      subtracted explicitly, checked by cat+c2n1=c2n.
+
+  - id: comb.catalan.bijective_realization
+    name: Catalan bijective realization (balanced strings / lattice paths / triangulations)
+    statement: "exhibit an explicit bijection between two of {balanced bracket sequences, monotone lattice paths staying weakly below the diagonal, triangulations of a convex (n+2)-gon}"
+    tier: competition
+    why: >
+      Named scope item (41.4 "Catalan Object Models" explicitly promises
+      multiple realizations); the point of teaching Catalan numbers at all
+      is that the same count arises from unrelated-looking objects.
+    prereqs: [comb.catalan.closed_form, comb.bij.bijective_proof_construction]
+    status: partial
+    covered_by: ["15.13"]
+    evidence: >
+      Dyck-path/parenthesization phrasing appears in 15.13's question
+      templates (deep_strategy.py:305-310) but no explicit bijection map
+      (balanced-sequence ↔ lattice path ↔ triangulation correspondence) is
+      ever constructed in the trace body — the trace computes only the
+      closed-form/recursive formula.
+    notes: >
+      **Class B at 41.4**: "Catalan Object Models" (curriculum desc:
+      "match Catalan families through balanced strings, paths, and
+      triangulations") only ever renders ONE surface (balanced brackets)
+      via the closed form — no lattice-path or triangulation model
+      appears anywhere in `_b_41_4` (rounded_closure_bandc.py:194-210).
+
+  # ---------------------------------------------------------------------
+  # Lattice paths
+  # ---------------------------------------------------------------------
+  - id: comb.lattice.path_counting_binomial
+    name: Lattice path counting via binomial coefficient
+    statement: "number of monotone lattice paths from (0,0) to (a,b) using unit right/up steps = C(a+b, a)"
+    tier: core
+    why: Base lattice-path atom; gate for the reflection-principle extension.
+    prereqs: [comb.perm.basic_combination_ncr]
+    status: covered
+    covered_by: ["15.3"]
+    evidence: >
+      strategy.py:412-438 `_lattice_paths` — genuine bijection path↔R-slot-
+      choice, binomial cross-check.
+
+  - id: comb.lattice.reflection_principle_forbidden_touch
+    name: Reflection principle for lattice paths (forbidden line/point touch)
+    statement: "paths that touch a forbidden line ↔ (via reflection across that line) all paths to the reflected endpoint; subtract that count from the total"
+    tier: competition
+    why: >
+      The genuine derivation technique underlying Catalan numbers, ballot
+      problems, and any "paths avoiding a boundary" olympiad question.
+    prereqs: [comb.lattice.path_counting_binomial]
+    status: covered
+    covered_by: ["41.5"]
+    evidence: >
+      rounded_closure_bandc.py:213-231 `_b_41_5` — computes
+      total=C(up+right,up) (:225), explicitly invokes `.use("reflection",
+      ...)` to compute bad=C(up+right,up−1) (the reflected/forbidden-
+      first-touch count, :226), then good=total−bad (:227), checked. A
+      genuine reflection-principle derivation, not just a formula for the
+      answer.
+
+  # ---------------------------------------------------------------------
+  # Named counting sequences
+  # ---------------------------------------------------------------------
+  - id: comb.special.stirling_first_kind
+    name: Stirling numbers of the first kind
+    statement: "c(n,k) counts permutations of n elements with exactly k cycles"
+    tier: advanced
+    why: Named scope item; frontier-reach counting-sequence atom.
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `stirling` (case-insensitive) across `generators/
+      combinatorics/*.py`, `rounded_closure_bandc.py`, `rounded_closure.py`,
+      `verified_goal*.py` — zero matches anywhere.
+
+  - id: comb.special.stirling_second_kind
+    name: Stirling numbers of the second kind
+    statement: "S(n,k) counts partitions of an n-set into exactly k nonempty unlabeled blocks"
+    tier: advanced
+    why: Named scope item; gate for Bell numbers (Bell_n = Σ_k S(n,k)).
+    prereqs: [comb.partition.integer_partitions_count]
+    status: gap
+    covered_by: []
+    evidence: "Same grep as comb.special.stirling_first_kind — zero matches anywhere (set-partition/surjection counting never computed in scope)."
+
+  - id: comb.special.bell_numbers
+    name: Bell numbers
+    statement: "Bell_n = number of set partitions of an n-set = Σ_{k=0}^{n} S(n,k)"
+    tier: advanced
+    why: Named scope item; natural capstone once Stirling second-kind numbers exist.
+    prereqs: [comb.special.stirling_second_kind]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `bell number` across all scoped files — zero matches anywhere."
+
+  # ---------------------------------------------------------------------
+  # Group-action counting (Burnside / Pólya)
+  # ---------------------------------------------------------------------
+  - id: comb.symmetry.burnside_lemma_cyclic
+    name: Burnside's lemma (cyclic/rotation group only)
+    statement: "|X/G| = (1/|G|)·Σ_{g∈G} |Fix(g)|, restricted to a cyclic rotation group"
+    tier: competition
+    why: Standard necklace/orbit-counting technique.
+    prereqs: []
+    status: covered
+    covered_by: ["20.2", "43.4"]
+    evidence: >
+      deep_strategy.py:69-85 `_rotation_fixed_counts`/`_rotation_ledger`,
+      used at :488 (20.2); rounded_closure_bandc.py:501-525 `_b_43_4`
+      implements the divisor-grouped equivalent
+      N=(1/n)·Σ_{d|n}φ(d)·k^{n/d} via `_euler_phi` (:488-498) — a
+      mathematically valid, standard equivalent grouping by rotation
+      order, though not a literal per-element fixed-point table.
+
+  - id: comb.symmetry.burnside_full_group_general
+    name: Burnside's lemma for a general (non-cyclic) group action
+    statement: "same average-fixed-points formula, extended to a group including reflections/other symmetries, not just rotations"
+    tier: advanced
+    why: The full statement of the lemma; the cyclic-only restriction found in scope is a genuine narrowing.
+    prereqs: [comb.symmetry.burnside_lemma_cyclic]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every Burnside instance found in scope (20.2, 20.3, 43.4) restricts
+      the group action to CYCLIC rotations only — no reflections, no
+      dihedral group, no abstract group action is ever exercised.
+      `_cycle_colorings` (deep_strategy.py:69-73), the one helper that
+      could plausibly represent a broader group action, is defined but
+      never called anywhere (grep-confirmed).
+
+  - id: comb.symmetry.polya_enumeration_theorem
+    name: Pólya enumeration theorem
+    statement: "number of distinct colorings up to symmetry = (1/|G|)·Σ_{g∈G} k^{c(g)}, expressed via the cycle index polynomial"
+    tier: competition
+    why: Named scope item (20.3 "Polya-Lite Color Orbits"); strict generalization of the plain Burnside average.
+    prereqs: [comb.symmetry.burnside_lemma_cyclic]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.3 "Polya-Lite Color Orbits" (deep_strategy.py:493-501)
+      calls the IDENTICAL `_rotation_ledger(colors,length)` helper used by
+      20.2's plain Burnside average (:496 vs :488) and produces the
+      numerically identical answer for the same inputs — no cycle-index
+      polynomial distinguishing colorings by symmetry TYPE is ever built.
+    notes: >
+      **Class C-adjacent**: 20.2 and 20.3 are the same computation under
+      two names; `_cycle_colorings` (:69-73) is defined but dead code.
+
+  - id: comb.symmetry.orbit_stabilizer_theorem
+    name: Orbit-stabilizer theorem
+    statement: "|orbit(x)| = |G| / |Stab(x)|"
+    tier: advanced
+    why: Companion theorem to Burnside's lemma; frontier-reach group-action atom.
+    prereqs: [comb.symmetry.burnside_full_group_general]
+    status: gap
+    covered_by: []
+    evidence: >
+      No |orbit|=|G|/|Stab| computation found anywhere in bands
+      15/20/41/42/43/61. Not claimed here: the bandc-scope research pass
+      incidentally noted a `_b_56_1` "Orbit-Stabilizer II" at
+      rounded_closure_bandc.py:3988-4016 — that is band 56, OUTSIDE this
+      agent's scope, and was not independently verified; flagged for the
+      band-56 owner to confirm/dedupe against this atom rather than
+      claimed as covered here.
+
+  # ---------------------------------------------------------------------
+  # Graph theory
+  # ---------------------------------------------------------------------
+  - id: comb.graph.handshake_lemma
+    name: Handshake lemma (degree-sum = 2|E|)
+    statement: "Σ_v deg(v) = 2|E|"
+    tier: core
+    why: Base graph-counting fact; gate for regularity feasibility, tree-edge-count, and every degree-based bound.
+    prereqs: [comb.proof.double_counting]
+    status: covered
+    covered_by: ["15.2", "15.6", "15.17", "20.6", "42.2", "61.2.4"]
+    evidence: >
+      strategy.py:290-315 (`t.use("handshake",...)`), strategy.py:746-770;
+      deep_strategy.py:433-448 (15.17), deep_strategy.py:517-521 (20.6);
+      rounded_closure_bandc.py:285-321 `_b_42_2` (`route("handshake")`,
+      parity of n·d); verified_goal.py:126-128 `_g_handshake` +
+      verified_goal_leaf_steps_comb.py:105-125 (61.2.4, fully rendered).
+    notes: >
+      Systemic duplication (not itself a defect): 15.2, 15.17, and 20.6 all
+      independently compute the identical tree-handshake arithmetic
+      2(n−1) under three different stage names.
+
+  - id: comb.graph.tree_edge_count
+    name: Tree edge count (n vertices ⇒ n−1 edges)
+    statement: "a tree on n vertices has exactly n−1 edges"
+    tier: core
+    why: Base tree-structure fact.
+    prereqs: [comb.graph.handshake_lemma]
+    status: covered
+    covered_by: ["15.8", "15.17", "20.6", "61.2.3"]
+    evidence: >
+      strategy.py:916-935 `_tree_edges` (n−1); deep_strategy.py:433-448,
+      :517-521; verified_goal.py:409-414 (op="dec") +
+      verified_goal_leaf_steps_comb.py:94-102 (61.2.3, fully rendered
+      E=V−1).
+    notes: >
+      **Class B at 61.2.3**: "Tree Edge Gate" — empirically confirmed
+      (live-sampled) that case="standard" vs case="reject" produce
+      byte-identical output; the `case` parameter is provably ignored, so
+      there is no actual connectedness check or gate, just the bare
+      formula.
+
+  - id: comb.graph.degree_sequence_realizability_erdos_gallai
+    name: Degree-sequence realizability (Erdős–Gallai)
+    statement: "a nonincreasing sequence d1≥...≥dn is graphical iff Σdi is even AND for every k, Σ_{i≤k} di ≤ k(k−1) + Σ_{i>k} min(di,k)"
+    tier: competition
+    why: >
+      The genuine realizability test; the parity condition alone
+      (necessary but not sufficient) is a much weaker gate.
+    prereqs: [comb.graph.handshake_lemma]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 61.2.4 "Degree Sequence Gate" (verified_goal.py:415-429,
+      `_g_handshake` at :126-128) checks ONLY the necessary-but-
+      insufficient parity condition (Σdeg even) — never applies Erdős–
+      Gallai majorization/prefix-sum realizability, confirmed both
+      statically and by live sampling (the reject branch only exercises
+      odd-sum degree lists, never an even-sum-but-non-graphical one). No
+      other stage in scope implements the full test either.
+
+  - id: comb.graph.euler_path_circuit
+    name: Eulerian path/circuit existence
+    statement: "a connected graph has an Eulerian circuit iff every vertex has even degree; an Eulerian path iff exactly 0 or 2 vertices have odd degree"
+    tier: core
+    why: Classic named theorem, natural pairing with the handshake lemma.
+    prereqs: [comb.graph.handshake_lemma]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `euler.*path`/`euler.*circuit`/`eulerian` across all scoped files — zero matches."
+
+  - id: comb.graph.hamiltonian_path
+    name: Hamiltonian path/cycle existence
+    statement: "a path/cycle visiting every vertex exactly once; existence conditions (Dirac's/Ore's theorem) or explicit construction"
+    tier: competition
+    why: Standard named graph-theory concept, contrasted with the simpler Eulerian case.
+    prereqs: [comb.graph.tree_edge_count]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `hamiltonian` across all scoped files — zero matches."
+
+  - id: comb.graph.graph_coloring_chromatic_polynomial
+    name: Chromatic polynomial (trees and cycles)
+    statement: "P(tree,k) = k·(k−1)^{n−1}; P(cycle_n,k) = (k−1)^n + (−1)^n·(k−1)"
+    tier: competition
+    why: Standard proper-coloring counting technique, restricted here to the two structures with a closed form.
+    prereqs: []
+    status: covered
+    covered_by: ["15.8", "20.4", "42.4"]
+    evidence: >
+      strategy.py:937-959 `_tree_colorings` (rooted-tree proper coloring
+      k(k−1)^{n−1}); rounded_closure_bandc.py:343-359 `_b_42_4` and
+      deep_strategy.py:502-506 (20.4) both compute the cycle-graph
+      chromatic polynomial (k−1)^L+(−1)^L(k−1) by closed form.
+    notes: Scope restricted to trees and cycles only; no general-graph chromatic-number computation anywhere.
+
+  - id: comb.graph.graph_coloring_obstruction_argument
+    name: Graph-coloring obstruction/lower-bound argument
+    statement: "exhibit a structural reason (e.g. an odd cycle, a K_k subgraph) forcing χ(G)≥k, distinct from evaluating the chromatic-count formula"
+    tier: competition
+    why: The genuine "obstruction proof" technique named by stage 42.4; an impossibility argument, not a formula evaluation.
+    prereqs: [comb.graph.graph_coloring_chromatic_polynomial]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 42.4 "Coloring Obstruction Proofs" —
+      `_b_42_4` (rounded_closure_bandc.py:343-359) only evaluates the
+      closed-form chromatic polynomial and checks count≥0; no
+      impossibility/lower-bound argument is ever constructed. The
+      obstruction atom itself, distinct from the chromatic-count formula,
+      does not exist anywhere in bands 41-43 or 61.
+
+  - id: comb.graph.planarity
+    name: Planarity (Euler's formula V−E+F=2, K5/K3,3 non-planarity)
+    statement: "a connected planar graph satisfies V−E+F=2; K5 and K3,3 are the minimal non-planar obstructions"
+    tier: competition
+    why: Standard graph-theory topic named in scope; frontier-adjacent for competition geometry-combinatorics crossovers.
+    prereqs: [comb.graph.handshake_lemma]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `planar` across all scoped files — zero matches."
+
+  - id: comb.graph.turan_mantel_bound
+    name: Turán/Mantel extremal edge bound
+    statement: "a triangle-free graph on n vertices has at most ⌊n²/4⌋ edges, achieved by the balanced complete bipartite graph"
+    tier: competition
+    why: Named scope item; classic extremal-graph-theory result with a real achieving construction.
+    prereqs: [comb.graph.handshake_lemma, comb.proof.extremal_principle_bound_witness]
+    status: covered
+    covered_by: ["15.6", "42.6"]
+    evidence: >
+      strategy.py:722-744 `_turan_triangle_free_edges` — genuine Mantel's-
+      theorem case ⌊n²/4⌋ + explicit K(left,right) witness construction;
+      rounded_closure_bandc.py:396-411 `_b_42_6` computes the same bound
+      but WITHOUT the explicit construction or a refutation branch (weaker
+      instance, see comb.proof.extremal_principle_bound_witness notes).
+
+  - id: comb.graph.ramsey_type_bound
+    name: Ramsey-type bound
+    statement: "R(3,3)=6: any 2-coloring of K6's edges contains a monochromatic triangle, and K5 admits a coloring that avoids one"
+    tier: competition
+    why: Named scope item ("Ramsey-lite"); classic existence-via-pigeonhole result.
+    prereqs: [comb.pigeonhole.generalized_strong]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.7 "Ramsey / Turan Seeds" (deep_strategy.py:522-524,
+      :629-657) hardcodes `answer_value=6` UNCONDITIONALLY regardless of
+      the drawn `n`/`colors` parameters — a fixed K5-witness/K6-pigeonhole
+      narrative with no actual Ramsey-number derivation from the instance.
+    notes: >
+      Single-answer, guessable-by-construction stage — CLAUDE.md already
+      lists 20.7 among its 7 documented single-answer stages; this audit
+      independently reconfirms it via direct code reading and adds the
+      mechanism (n, colors drawn but never read in this branch).
+
+  - id: comb.graph.bipartite_matching
+    name: Maximum bipartite matching (existence/decision)
+    statement: "a bipartite graph (X,Y,E) has a matching saturating X iff a max-matching algorithm finds |M|=|X|"
+    tier: competition
+    why: Named scope item; the algorithmic counterpart to Hall's theorem.
+    prereqs: [comb.graph.halls_marriage_theorem]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.5 "Matchings and Hall-Lite Conditions"
+      (deep_strategy.py:507-516) computes only `int(left≤right)`, a bare
+      0/1 comparison between two random integers standing in for
+      bipartite side sizes — no actual bipartite edge set, no maximum-
+      matching computation, no deficient-subset construction. 61.2.2
+      "Bipartite Edge Gate" (verified_goal.py:402-408, op="mul") is even
+      thinner: edges=left*right, confirmed by live sampling that
+      case="standard" vs case="reject" are byte-identical — the gate
+      never fails.
+    notes: >
+      Real matching-COUNT (not decision) exists at 15.8, see
+      comb.graph.perfect_matching_count.
+
+  - id: comb.graph.halls_marriage_theorem
+    name: Hall's marriage theorem
+    statement: "a bipartite graph (X,Y,E) has a matching saturating X iff for every S⊆X, |N(S)|≥|S|"
+    tier: competition
+    why: Named scope item; the structural (non-algorithmic) characterization of matching existence.
+    prereqs: [comb.graph.bipartite_matching]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.5 (deep_strategy.py:507-516) — "deficient_subset_size" is a
+      cosmetic label string, never a computed set; Hall's condition
+      (∀S⊆X, |N(S)|≥|S|) is invoked by name only, never checked or
+      constructed.
+
+  - id: comb.graph.regular_graph_feasibility
+    name: k-regular graph existence (parity feasibility)
+    statement: "a simple k-regular graph on n vertices exists (necessary condition) only if 0≤k≤n−1 and n·k is even"
+    tier: core
+    why: The handshake-lemma-derived necessary condition for regularity; base feasibility gate.
+    prereqs: [comb.graph.handshake_lemma]
+    status: covered
+    covered_by: ["42.2", "61.2", "61.2.1"]
+    evidence: >
+      rounded_closure_bandc.py:285-321 `_b_42_2` (`route("handshake")`,
+      parity of n·k feasibility); verified_goal.py:395-401
+      `_g_regular_edges` + verified_goal_leaf_steps_comb.py:67-91 (genuine
+      range/parity gate with a real "∄" reject branch, live-sample
+      confirmed).
+    notes: >
+      **Class C**: 61.2 and 61.2.1 dispatch to the literal same code
+      branch (verified_goal.py:395, `if stage in {"61.2","61.2.1"}:`) —
+      confirmed byte-identical output for the same seed. 61.2's curriculum
+      description promises bipartite/tree/connectedness constraints too,
+      but only the k-regular edge-count gate is computed; those live in
+      sibling substages 61.2.2-61.2.4 that 61.2 itself never touches.
+
+  - id: comb.graph.bipartite_graph_feasibility
+    name: Complete bipartite graph edge count / feasibility
+    statement: "the complete bipartite graph K_{m,n} has exactly m·n edges"
+    tier: competition
+    why: Named scope item (61.2.2 "Bipartite Edge Gate"); base fact for bipartite matching setups.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      61.2.2 (verified_goal.py:402-408, op="mul", renderer
+      verified_goal_leaf_steps_ineq.py:132-142) computes a bare product
+      left*right with no bound or feasibility check of any kind —
+      live-sampled confirmation that `case` is completely ignored
+      (standard and reject produce identical output). No genuine
+      bipartite-graph-existence test exists anywhere in scope.
+
+  - id: comb.graph.perfect_matching_count
+    name: Perfect matching count (complete graph on 2n labeled points)
+    statement: "number of perfect matchings on 2n labeled points = (2n)!/(2^n·n!) = (2n−1)!!"
+    tier: competition
+    why: Standard counting formula, distinct from the matching-decision atom above.
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: covered
+    covered_by: ["15.8"]
+    evidence: >
+      strategy.py:961-985 `_perfect_matchings`, genuine n!/(2^p p!) formula
+      with a double-factorial cross-check.
+    notes: >
+      Distinct from (and more substantial than) the matching-DECISION
+      atom, which is title_only everywhere it's claimed (20.5, 61.2.2).
+
+  # ---------------------------------------------------------------------
+  # Combinatorial games
+  # ---------------------------------------------------------------------
+  - id: comb.games.nim_xor_strategy
+    name: Nim and the XOR (Sprague-Grundy) winning condition
+    statement: "in Nim with heaps h1,...,hk, the position is a P-position (previous player wins) iff h1 XOR h2 XOR ... XOR hk = 0"
+    tier: competition
+    why: Named scope item; canonical combinatorial-game atom.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "Grepped `nim\\b`/`grundy`/`sprague` across all scoped files — zero matches anywhere."
+
+  - id: comb.games.sprague_grundy_theorem
+    name: Sprague-Grundy theorem (impartial game decomposition)
+    statement: "every impartial game position has a Grundy value g(pos)=mex{g(pos') : pos' reachable}; a sum of games is a P-position iff the XOR of Grundy values is 0"
+    tier: advanced
+    why: Named scope item ("Sprague-Grundy lite"); the general theory generalizing Nim.
+    prereqs: [comb.games.nim_xor_strategy]
+    status: gap
+    covered_by: []
+    evidence: "Same grep as comb.games.nim_xor_strategy — zero matches anywhere."
+
+  # ---------------------------------------------------------------------
+  # Counting-flavored probability (see maintainer_notes for scope boundary)
+  # ---------------------------------------------------------------------
+  - id: comb.prob.linearity_of_expectation
+    name: Linearity of expectation
+    statement: "E[X1+X2+...+Xn] = E[X1]+E[X2]+...+E[Xn], regardless of dependence"
+    tier: core
+    why: >
+      The single highest-leverage counting-probability technique;
+      converts hard direct-counting problems into per-item expectation
+      sums.
+    prereqs: []
+    status: covered
+    covered_by: ["15.15"]
+    evidence: >
+      deep_strategy.py:347-395 `_c15_15` — three genuine E[ΣXᵢ]=ΣE[Xᵢ]
+      derivations (random-permutation fixed points, dice, coins).
+    notes: >
+      **Class A**: curriculum name is "Probability / Expectation" but the
+      generator's own internal label (deep_strategy.py:704) is
+      "Expectation by Linearity" — the two disagree, and no plain
+      probability computation (P=favorable/total, conditional probability)
+      exists anywhere in this stage. See
+      comb.prob.counting_probability_ratio.
+
+  - id: comb.prob.probabilistic_method_existence_argument
+    name: Probabilistic method (existence via expectation)
+    statement: "if E[X] ≥ c over a random configuration, then some configuration achieves X ≥ c (a real instance exists)"
+    tier: competition
+    why: Named scope item; the standard non-constructive existence-proof technique.
+    prereqs: [comb.prob.linearity_of_expectation]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 20.11 "Probabilistic Method Seeds" (deep_strategy.py:540-542)
+      computes `max(0,colors−1)` labeled "bound: expectation=…;
+      existence_from_average=true" — no random variable is defined and no
+      averaging/linearity computation occurs (contrast with 15.15's
+      genuine derivations); the existence-via-expectation claim is a bare
+      label on unrelated arithmetic.
+
+  - id: comb.prob.expectation_witness_extremal_argument
+    name: Expectation-based extremal witness (above-average element exists)
+    statement: "some element is ≥ the average; rule out every value below average, then exhibit the least value ≥ average as a certified witness"
+    tier: competition
+    why: A real averaging/existence argument, stronger than the bare probabilistic-method label above.
+    prereqs: [comb.prob.linearity_of_expectation]
+    status: covered
+    covered_by: ["42.5"]
+    evidence: >
+      rounded_closure_bandc.py:362-393 `_b_42_5` — computes avg=Σ/n
+      (:381-382), explicitly rules out all values below average as a
+      genuine minimality argument (:385-388), then exhibits the least
+      value ≥ average as a checked witness (:389-390).
+
+  - id: comb.prob.counting_probability_ratio
+    name: Basic probability as a counting ratio
+    statement: "P(event) = |favorable outcomes| / |total outcomes|"
+    tier: core
+    why: The gateway atom 15.15 skips past directly into expectation; needed before linearity of expectation makes sense pedagogically.
+    prereqs: [comb.perm.basic_permutation_npr]
+    status: gap
+    covered_by: []
+    evidence: >
+      Exists only in the orphaned `probability.py` (stage=-2 at :59-60,
+      unreachable via `GeneratorRegistry.for_stage()`). No live stage in
+      bands 15/20/41/42/43/61 computes a bare probability ratio; 15.15
+      jumps straight to expectation-by-linearity.
+    notes: >
+      **Scope boundary**: full probability treatment (independence,
+      conditional probability, distributions) is the scope of the sibling
+      wave-2 agent covering bands 31/53/78/80. This entry is included only
+      because it's the counting-flavored gateway atom that 15.15 skips
+      past; flagged so the two inventories don't silently disagree about
+      ownership of "basic P=favorable/total."
+
+  # ---------------------------------------------------------------------
+  # Order theory
+  # ---------------------------------------------------------------------
+  - id: comb.order.erdos_szekeres_monotone_subsequence
+    name: Erdős–Szekeres theorem
+    statement: "any sequence of (r−1)(s−1)+1 distinct reals contains an increasing subsequence of length r or a decreasing subsequence of length s"
+    tier: advanced
+    why: Named scope item; classic extremal-sequence result, frontier-reach.
+    prereqs: [comb.pigeonhole.generalized_strong]
+    status: gap
+    covered_by: []
+    evidence: "Grepped `erdos.*szekeres` and `monotone subsequence` across all scoped files — zero matches anywhere."
+
+  - id: comb.order.dilworths_theorem
+    name: Dilworth's theorem
+    statement: "in any finite poset, the minimum number of chains needed to cover the poset equals the maximum size of an antichain"
+    tier: advanced
+    why: Named scope item; classic poset-decomposition duality theorem, frontier-reach.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "Grepped `dilworth` across all scoped files — zero matches anywhere."

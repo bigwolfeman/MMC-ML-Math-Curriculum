@@ -1,0 +1,30 @@
+{
+ "bundle": "/tmp/claude-1000/probe_bundle_13811201.pt",
+ "cuda_device_name": null,
+ "device": "cpu",
+ "global_step": 13811201,
+ "label": "baseline 9f51b2b, cpu, 1 thread",
+ "logits_dtype": "torch.float32",
+ "logits_first8": [
+  "-9.913822174072266",
+  "-8.926506042480469",
+  "-8.907886505126953",
+  "-8.887744903564453",
+  "-8.906766891479492",
+  "-8.884270668029785",
+  "-8.92019271850586",
+  "-8.915990829467773"
+ ],
+ "logits_sha256": "e3ddcfcda21f9b7d1e3288cf07afc9c9c6c387b90bedea138e886f3154187660",
+ "logits_shape": [
+  2,
+  64,
+  49169
+ ],
+ "model_cfg_sha256": "2f0d3deb80b3da41205be203bc99d56a302375599fd5288e8398736372ad8bd8",
+ "param_count": 40307192,
+ "schema": "olympiad-equivalence/probe/1",
+ "state_dict_sha256": "e90efeb9cbb47cc529a69fb2c93c89e8f221c4f6b26e1572496b0ea9afbf7a71",
+ "tensor_count": 177,
+ "torch_version": "2.11.0.dev20260130+cu128"
+}

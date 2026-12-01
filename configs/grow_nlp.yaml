@@ -1,0 +1,77 @@
+# Standalone MORPH-seed growth / NLP-forgetting experiment.
+# Loads a trained (compact-vocab) seed checkpoint, expands it function-preservingly
+# to full vocab, then continue-pretrains on OWT with a tunable math-replay fraction,
+# measuring how math gen_em decays. Sweeps the replay fraction to find the knee.
+#
+#   python src/grow_seed_nlp.py                        # full sweep
+#   python src/grow_seed_nlp.py train.max_steps=40 replay.values=[0.1] eval.eval_every=20 wandb.mode=disabled   # smoke
+
+seed:
+  # step_40000 = the clean pre-collapse peak: 64/64 free-running gen_em on stage 2.
+  # (Run diverged/collapsed after ~56k; final_step_102000 is 0/64 — do NOT use it.)
+  ckpt: checkpoints/morph_seed_512/step_40000.migrated.pt
+  variant: d512                 # selects verified build kwargs (d384|d512)
+  vocab_map_dir: data/vocab_map/v1
+  full_vocab_size: 49169
+  compact_vocab_size: 3581
+
+nlp:
+  shard_dir: ${oc.env:MORPH_REPO}/data/pretok/owt   # set MORPH_REPO to the MORPH repo root
+  seq_len: 256                  # 49k-vocab tied head makes logit memory scale with B*T
+
+math:
+  current_stage: 2              # mastered stage to replay (sampler reviews < it too)
+  eval_stage: 2                 # stage to measure gen_em on (the skill we protect)
+  difficulty: 1.0
+
+replay:
+  # Math look-back fractions to sweep. nlp_weight = 1 - fraction.
+  # 0.0 = pure NLP (max forgetting baseline); 1.0 = pure math (control).
+  fractions: [0.0, 0.01, 0.05, 0.1, 0.25, 0.5, 1.0]
+
+train:
+  batch_size: 16                # logits are B*T*49169; keep GPU well under saturation (UPS)
+  lr: 1.0e-4
+  weight_decay: 0.01
+  betas: [0.9, 0.95]
+  warmup_steps: 100
+  max_steps: 1500               # enough to see the forgetting curve; NLP shifts fast
+  grad_clip: 1.0
+  log_every: 25
+
+eval:
+  eval_every: 250               # 7 gen_em points per curve (0,250,...,1500)
+  n_math_eval: 32
+  gen_max_tokens: 96            # stage-2 scratchpads are ~30-45 tokens; 96 is ample
+  eval_at_start: true           # baseline gen_em of the freshly-expanded seed (~1.0)
+
+# Prune → compact lifecycle (off for the sweep; on for the lifecycle run).
+prune:
+  enabled: false
+  protect_frac: 0.20            # top-frac math-salient 128x128 blocks protected (0.0 = no protection)
+  freeze_protected: false       # also ZERO grads on protected tiles (freeze weights, not just spare from prune)
+  calib_batches: 24             # math-only batches to build the math-saliency map first
+  prune_start: 200              # compressed schedule for the short continue-pretrain
+  prune_interval: 50
+  prune_rate: 0.10
+  target_density: 0.25
+  blocking: 32                  # seed d_ff=1376 is NOT 128-aligned (1376=128×10.75); 1376%32=0.
+                                # MORTAR carve(128) is a CLOUD-scale op (d_ff 5504=128×43) — the
+                                # seed can prune at 32-block but cannot carve. So: prune-only here.
+  compact_step: 100000          # > max_steps ⇒ prune-only (carve deferred to cloud scale)
+
+wandb:
+  project: olympiad-ai
+  entity: null
+  mode: online                  # online|offline|disabled
+  tags: [morph-seed, grow, nlp-forgetting, replay-sweep, d512]
+
+device: cuda
+seed_rng: 0
+
+# Keep cwd at project root so relative paths (checkpoints/, data/vocab_map/) resolve.
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/grow_nlp/${now:%Y-%m-%d_%H-%M-%S}

@@ -1,0 +1,73 @@
+# SmolLM2 staged curriculum, PRACTICAL run (compute-limited): Phase B only,
+# new data only. No Phase A (the old DSL pass), no replay of old DSL records,
+# no Phase C. The ideal run is smollm2_staged_ideal.yaml; see its header for
+# the record format, the held-out loss graduation and the tool pool.
+# Agent Note: .agents/notes/proposed/architecture/2026-09-27-smollm2-staged-curriculum.md
+
+stage1: null
+
+# Read for the old stages of each band (their tool records). Their DSL forms
+# are not trained in this run.
+old_schedule: curriculum/stage1_joint_then_full.yaml
+
+# Stage generators no stage of this schedule trains (maintainer 2026-10-05, R-6:
+# 2.95 goes to the NL run, 2.96-2.982 retire as stage generators). The
+# composer raises if a fragment schedules one or the tool pool holds its rows;
+# production_coverage names each one as excluded. runs/smollm2_retired_stages.yaml
+retired_stages: runs/smollm2_retired_stages.yaml
+
+# DSL holdout (maintainer 2026-11-06): see smollm2_staged_ideal.yaml. This schedule
+# draws DSL rows only in its sibling stages, so only a held sibling changes it.
+dsl_holdout: runs/smollm2_dsl_holdout.yaml
+
+sibling_fragments:
+  - path: runs/beside_siblings_bundled.yaml
+  - path: runs/stage9_11_euclidea_siblings_bundled.yaml
+  - path: runs/stage71_84_siblings_bundled.yaml
+  - path: runs/halfdrop_siblings_hd_a.yaml
+  - path: runs/halfdrop_siblings_hd_b.yaml
+
+# The Spec 03 T-609 pool; see smollm2_staged_ideal.yaml for the command.
+tool_pool:
+  dir: data/tool_pool/spec03_b2-84
+  holdout_modulus: 10
+  missing_stage: report
+
+phases:
+  # Per band from 2: bundle.B.<band>.tool (tool rows only), then
+  # bundle.B.<band>.siblings (DSL and 50% tool rows). 100% new data.
+  - name: B
+    kind: tool_pass
+    start_band: 2
+    # Maintainer 2026-10-05 (band 2 in Python is copying): band 2's tool stage
+    # draws 6 groups of its 52 old stages, a group uniformly then a member,
+    # not each old stage once. Same stage count. runs/smollm2_tool_groups.yaml
+    tool_groups: runs/smollm2_tool_groups.yaml
+    new_pct: 1.0
+    replay_pct: 0.0
+    sibling_tool_fraction: 0.5
+    completion:
+      mode: loss
+      loss_threshold: 0.001
+      loss_window: 3
+      timeout_steps: 20000
+      on_timeout: advance
+
+post_stage1:
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  persistent_auxiliary_weight: 0.0
+  tool_variant_fraction: 0.0
+  tool_pool_dir: null
+  tool_variant_missing_stage: error
+
+certification:
+  required: true
+  policy: olympiad_certified
+  manifest: true
+  manifest_dir: data/certification_manifests/smollm2_staged
+  quarantine_dir: data/certification_quarantine/smollm2_staged
+  max_attempts: 3
+
+reserved_parent_stages: {}

@@ -1,0 +1,468 @@
+[
+ {
+  "op": "altitude_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.4",
+  "lane": "reject_altitude_claim",
+  "seed": 5,
+  "question": "Segments $1$ and $100$ are cut by a right-triangle altitude. Determine whether altitude $11$ is possible.",
+  "outcome": "reject altitude claim",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ¬ ∃ A B C D : EuclideanSpace ℝ (Fin 2), ∠ A C B = π / 2 ∧ Sbtw ℝ A D B ∧ ∠ A D C = π / 2 ∧ dist A D = 1 ∧ dist B D = 100 ∧ dist C D = 11 := by\n  rintro ⟨A, B, C, D, h1, h2, h3, h4, h5, h6⟩\n  have h7 : ∠ B D C = π / 2 := by\n    linarith [EuclideanGeometry.angle_add_angle_eq_pi_of_angle_eq_pi C h2.angle₁₂₃_eq_pi, EuclideanGeometry.angle_comm C D A, EuclideanGeometry.angle_comm C D B]\n  have h8 := (EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two A D C).2 h3\n  have h9 := (EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two B D C).2 h7\n  have h10 := (EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two A C B).2 h1\n  have h11 := EuclideanGeometry.dist_eq_add_dist_of_angle_eq_pi h2.angle₁₂₃_eq_pi\n  nlinarith [h8, h9, h10, h11, dist_comm D B]",
+  "others": {
+   "valid altitude": "theorem t : ∃ A B C D : EuclideanSpace ℝ (Fin 2), ∠ A C B = π / 2 ∧ Sbtw ℝ A D B ∧ ∠ A D C = π / 2 ∧ dist A D = 1 ∧ dist B D = 100 ∧ dist C D = 11 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "altitude_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.4",
+  "lane": "validate_altitude",
+  "seed": 3,
+  "question": "Hypotenuse segments are $100$ and $100$; a proposed altitude is $100$. Determine whether it fits.",
+  "outcome": "valid altitude",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ∃ A B C D : EuclideanSpace ℝ (Fin 2), ∠ A C B = π / 2 ∧ Sbtw ℝ A D B ∧ ∠ A D C = π / 2 ∧ dist A D = 100 ∧ dist B D = 100 ∧ dist C D = 100 := by\n  refine ⟨!₂[-100, 0], !₂[100, 0], !₂[0, 100], 0, ?_, ⟨⟨100 / 200, ⟨by norm_num, by norm_num⟩, ?_⟩, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩\n  all_goals first\n    | rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]; norm_num [PiLp.inner_apply, Fin.sum_univ_two]\n    | ext i; fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n    | intro h1; simpa using congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h1\n    | rw [EuclideanSpace.dist_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num)]; norm_num [Fin.sum_univ_two]",
+  "others": {
+   "reject altitude claim": "theorem t : ¬ ∃ A B C D : EuclideanSpace ℝ (Fin 2), ∠ A C B = π / 2 ∧ Sbtw ℝ A D B ∧ ∠ A D C = π / 2 ∧ dist A D = 100 ∧ dist B D = 100 ∧ dist C D = 100 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "common_height_ratio_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "stage": "9.6",
+  "lane": "validate_common_height",
+  "seed": 5,
+  "question": "A pair of triangles has base ratio $100/99$ and area ratio $100/99$. Determine whether equal heights are consistent.",
+  "outcome": "consistent equal heights",
+  "body": "import Mathlib\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) : ∃ A B C D : EuclideanSpace ℝ (Fin 2), A -ᵥ B = (100 / 99 : ℝ) • (B -ᵥ C) ∧ |o.areaForm (A -ᵥ B) (D -ᵥ B)| / 2 = 100 ∧ |o.areaForm (C -ᵥ B) (D -ᵥ B)| / 2 = 99 := by\n  have h1 : ∀ x : ℝ, |o.areaForm !₂[x, 0] !₂[0, 198]| = |x| * 198 := by\n    intro x\n    rw [o.abs_areaForm_of_orthogonal (by simp [PiLp.inner_apply, Fin.sum_univ_two])]\n    simp [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_sq_eq_abs]\n  refine ⟨!₂[100 / 99, 0], 0, !₂[-1, 0], !₂[0, 198], by ext i; fin_cases i <;> simp, ?_, ?_⟩\n  · simp only [vsub_eq_sub, sub_zero, h1]; norm_num\n  · simp only [vsub_eq_sub, sub_zero, h1]; norm_num",
+  "others": {
+   "reject common-height claim": "theorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) : ¬ ∃ A B C D : EuclideanSpace ℝ (Fin 2), A -ᵥ B = (100 / 99 : ℝ) • (B -ᵥ C) ∧ |o.areaForm (A -ᵥ B) (D -ᵥ B)| / 2 = 100 ∧ |o.areaForm (C -ᵥ B) (D -ᵥ B)| / 2 = 99 := by"
+  },
+  "checks": "theorem w : ∃ (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)), (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := by\n  exact ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation, by simp⟩",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "common_height_ratio_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "stage": "9.6",
+  "lane": "reject_height_mismatch",
+  "seed": 16,
+  "question": "A diagram claims two triangles share a height. Their base ratio is $3/5$, but their areas are $301$ and $500$. Recover the claim.",
+  "outcome": "reject common-height claim",
+  "body": "import Mathlib\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) : ¬ ∃ A B C D : EuclideanSpace ℝ (Fin 2), A -ᵥ B = (3 / 5 : ℝ) • (B -ᵥ C) ∧ |o.areaForm (A -ᵥ B) (D -ᵥ B)| / 2 = 301 ∧ |o.areaForm (C -ᵥ B) (D -ᵥ B)| / 2 = 500 := by\n  rintro ⟨A, B, C, D, h1, h2, h3⟩\n  rw [h1, map_smul, LinearMap.smul_apply, smul_eq_mul, abs_mul, ← neg_vsub_eq_vsub_rev C B, map_neg, LinearMap.neg_apply, abs_neg] at h2\n  generalize |o.areaForm (C -ᵥ B) (D -ᵥ B)| = x at h2 h3\n  norm_num at h2\n  linarith",
+  "others": {
+   "consistent equal heights": "theorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) : ∃ A B C D : EuclideanSpace ℝ (Fin 2), A -ᵥ B = (3 / 5 : ℝ) • (B -ᵥ C) ∧ |o.areaForm (A -ᵥ B) (D -ᵥ B)| / 2 = 301 ∧ |o.areaForm (C -ᵥ B) (D -ᵥ B)| / 2 = 500 := by"
+  },
+  "checks": "theorem w : ∃ (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)), (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := by\n  exact ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation, by simp⟩",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "common_height_scale_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.6",
+  "lane": "reject_height_mismatch",
+  "seed": 7,
+  "question": "A diagram claims two triangles share a height. Their base ratio is $2$, but their areas are $201$ and $100$. Calculate the claim.",
+  "outcome": "reject common-height claim",
+  "body": "import Mathlib\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) : ¬ ∃ A B C D : EuclideanSpace ℝ (Fin 2), A -ᵥ B = (2 : ℝ) • (B -ᵥ C) ∧ |o.areaForm (A -ᵥ B) (D -ᵥ B)| / 2 = 201 ∧ |o.areaForm (C -ᵥ B) (D -ᵥ B)| / 2 = 100 := by\n  rintro ⟨A, B, C, D, h1, h2, h3⟩\n  rw [h1, map_smul, LinearMap.smul_apply, smul_eq_mul, abs_mul, ← neg_vsub_eq_vsub_rev C B, map_neg, LinearMap.neg_apply, abs_neg] at h2\n  generalize |o.areaForm (C -ᵥ B) (D -ᵥ B)| = x at h2 h3\n  norm_num at h2\n  linarith",
+  "others": {
+   "consistent equal heights": "theorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) : ∃ A B C D : EuclideanSpace ℝ (Fin 2), A -ᵥ B = (2 : ℝ) • (B -ᵥ C) ∧ |o.areaForm (A -ᵥ B) (D -ᵥ B)| / 2 = 201 ∧ |o.areaForm (C -ᵥ B) (D -ᵥ B)| / 2 = 100 := by"
+  },
+  "checks": "theorem w : ∃ (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)), (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := by\n  exact ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation, by simp⟩",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "correspondence_ratio_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "stage": "9.5",
+  "lane": "reject_correspondence",
+  "seed": 3,
+  "question": "A proposed similarity sends $AB\\leftrightarrow DE$ and $BC\\leftrightarrow EF$. If $AB/DE=99/100$, $BC=6,337$, and $EF=6,300$, determine whether the correspondence is valid.",
+  "outcome": "reject correspondence",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ A B C D E F : EuclideanSpace ℝ (Fin 2), ¬ Collinear ℝ {A, B, C} ∧ dist A B / dist D E = 99 / 100 ∧ dist B C = 6337 ∧ dist E F = 6300 ∧ ∃ x : ℝ, ∀ i j : Fin 3, dist (![A, B, C] i) (![A, B, C] j) = x * dist (![D, E, F] i) (![D, E, F] j) := by\n  rintro ⟨A, B, C, D, E, F, -, h1, h2, h3, x, h4⟩\n  have h5 := h4 0 1\n  have h6 := h4 1 2\n  simp at h5 h6\n  have h7 : dist D E ≠ 0 := fun h8 => by rw [h8, div_zero] at h1; norm_num at h1\n  rw [h5, mul_div_assoc, div_self h7, mul_one] at h1\n  rw [h1, h2, h3] at h6\n  norm_num at h6",
+  "others": {
+   "valid correspondence": "theorem t : ∃ A B C D E F : EuclideanSpace ℝ (Fin 2), ¬ Collinear ℝ {A, B, C} ∧ dist A B / dist D E = 99 / 100 ∧ dist B C = 6337 ∧ dist E F = 6300 ∧ ∃ x : ℝ, ∀ i j : Fin 3, dist (![A, B, C] i) (![A, B, C] j) = x * dist (![D, E, F] i) (![D, E, F] j) := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "correspondence_ratio_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "stage": "9.12",
+  "lane": "correspondence_claim",
+  "seed": 1,
+  "question": "Triangle $ABC$ is claimed similar to triangle $DEF$ with $A$, $B$, $C$ matched to $D$, $E$, $F$. Given $AB:DE=2:5$, $BC=74$ and $EF=185$, decide whether the correspondence is valid.",
+  "outcome": "valid correspondence",
+  "body": "import Mathlib\ntheorem t : ∃ A B C D E F : EuclideanSpace ℝ (Fin 2), ¬ Collinear ℝ {A, B, C} ∧ dist A B / dist D E = 2 / 5 ∧ dist B C = 74 ∧ dist E F = 185 ∧ ∃ x : ℝ, ∀ i j : Fin 3, dist (![A, B, C] i) (![A, B, C] j) = x * dist (![D, E, F] i) (![D, E, F] j) := by\n  refine ⟨(2 / 5 : ℝ) • !₂[0, 185], (2 / 5 : ℝ) • 0, (2 / 5 : ℝ) • !₂[185, 0], !₂[0, 185], 0, !₂[185, 0], ?_, ?_, ?_, ?_, 2 / 5, ?_⟩\n  · rw [EuclideanGeometry.collinear_iff_eq_or_eq_or_sin_eq_zero, EuclideanGeometry.angle, (InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two _ _).1 (by simp [PiLp.inner_apply, Fin.sum_univ_two])]\n    norm_num\n  all_goals norm_num [dist_smul₀, norm_smul, EuclideanSpace.norm_eq, Fin.sum_univ_two, Fin.forall_fin_succ]",
+  "others": {
+   "reject correspondence": "theorem t : ¬ ∃ A B C D E F : EuclideanSpace ℝ (Fin 2), ¬ Collinear ℝ {A, B, C} ∧ dist A B / dist D E = 2 / 5 ∧ dist B C = 74 ∧ dist E F = 185 ∧ ∃ x : ℝ, ∀ i j : Fin 3, dist (![A, B, C] i) (![A, B, C] j) = x * dist (![D, E, F] i) (![D, E, F] j) := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "correspondence_scale_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.5",
+  "lane": "reject_correspondence",
+  "seed": 15,
+  "question": "A proposed similarity sends $AB\\leftrightarrow DE$ and $BC\\leftrightarrow EF$. If $AB/DE=1$, $BC=3$, and $EF=2$, recover whether the correspondence is valid.",
+  "outcome": "reject correspondence",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ A B C D E F : EuclideanSpace ℝ (Fin 2), ¬ Collinear ℝ {A, B, C} ∧ dist A B / dist D E = 1 ∧ dist B C = 3 ∧ dist E F = 2 ∧ ∃ x : ℝ, ∀ i j : Fin 3, dist (![A, B, C] i) (![A, B, C] j) = x * dist (![D, E, F] i) (![D, E, F] j) := by\n  rintro ⟨A, B, C, D, E, F, -, h1, h2, h3, x, h4⟩\n  have h5 := h4 0 1\n  have h6 := h4 1 2\n  simp at h5 h6\n  have h7 : dist D E ≠ 0 := fun h8 => by rw [h8, div_zero] at h1; norm_num at h1\n  rw [h5, mul_div_assoc, div_self h7, mul_one] at h1\n  rw [h1, h2, h3] at h6\n  norm_num at h6",
+  "others": {
+   "valid correspondence": "theorem t : ∃ A B C D E F : EuclideanSpace ℝ (Fin 2), ¬ Collinear ℝ {A, B, C} ∧ dist A B / dist D E = 1 ∧ dist B C = 3 ∧ dist E F = 2 ∧ ∃ x : ℝ, ∀ i j : Fin 3, dist (![A, B, C] i) (![A, B, C] j) = x * dist (![D, E, F] i) (![D, E, F] j) := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "corresponding_parallel_verdict",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "stage": "9.16",
+  "lane": "parallel_claim",
+  "seed": 1,
+  "question": "Line $BC$ crosses line $l$ at $B$ and line $m$ at $C$; $F$ is on ray $BC$ beyond $C$. With $A$ on $l$ and $D$ on $m$ on one side of $BC$, $\\angle ABC=146°$ and $\\angle DCF=143°$. Decide whether $l∥m$.",
+  "outcome": "not parallel",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D F : EuclideanSpace ℝ (Fin 2)) (h1 : Sbtw ℝ B C F) (h2 : line[ℝ, B, C].SSameSide A D) (h3 : ∠ A B C = 146 * π / 180) (h4 : ∠ D C F = 143 * π / 180) : ¬ line[ℝ, A, B].Parallel line[ℝ, C, D] := by\n  intro h5\n  rw [AffineSubspace.affineSpan_pair_parallel_iff_vectorSpan_eq, vectorSpan_pair, vectorSpan_pair] at h5\n  obtain ⟨r, h6⟩ := Submodule.mem_span_singleton.1 (h5 ▸ Submodule.mem_span_singleton_self (C -ᵥ D))\n  have h7 : D -ᵥ C = (-r) • (A -ᵥ B) := by rw [neg_smul, h6, neg_vsub_eq_vsub_rev]\n  rcases lt_trichotomy (-r) 0 with h8 | h8 | h8\n  · have h9 := AffineSubspace.sOppSide_smul_vsub_vadd_left h2.left_notMem (left_mem_affineSpan_pair ℝ B C) (right_mem_affineSpan_pair ℝ B C) h8\n    rw [← h7, vsub_vadd] at h9\n    exact h2.not_sOppSide h9.symm\n  · rw [h8, zero_smul, vsub_eq_zero_iff_eq] at h7\n    exact h2.right_notMem (h7 ▸ right_mem_affineSpan_pair ℝ B C)\n  · have h9 : ∠ D C B = π - ∠ A B C := by\n      unfold EuclideanGeometry.angle\n      rw [h7, InnerProductGeometry.angle_smul_left_of_pos _ _ h8, ← neg_vsub_eq_vsub_rev C B, InnerProductGeometry.angle_neg_right]\n    linarith [EuclideanGeometry.angle_add_angle_eq_pi_of_angle_eq_pi D h1.angle₁₂₃_eq_pi, Real.pi_pos]",
+  "others": {
+   "parallel": "theorem t (A B C D F : EuclideanSpace ℝ (Fin 2)) (h1 : Sbtw ℝ B C F) (h2 : line[ℝ, B, C].SSameSide A D) (h3 : ∠ A B C = 146 * π / 180) (h4 : ∠ D C F = 143 * π / 180) : line[ℝ, A, B].Parallel line[ℝ, C, D] := by"
+  },
+  "checks": "theorem w : ∃ (A B C D F : EuclideanSpace ℝ (Fin 2)), (Sbtw ℝ B C F) ∧ (line[ℝ, B, C].SSameSide A D) ∧ (∠ A B C = 146 * π / 180) ∧ (∠ D C F = 143 * π / 180) := by\n  have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n    intro x y r s h2 h3\n    rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n    simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n    ring_nf\n  have h2 : ∀ a b : ℝ, 0 < a → a < π → 0 < b → b < π → ∃ A B C D F : EuclideanSpace ℝ (Fin 2), Sbtw ℝ B C F ∧ line[ℝ, B, C].SSameSide A D ∧ ∠ A B C = a ∧ ∠ D C F = b ∧ ∠ B C D = π - b := by\n    intro a b h3 h4 h5 h6\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h3 h4\n    have h8 := Real.sin_pos_of_pos_of_lt_pi h5 h6\n    set B : EuclideanSpace ℝ (Fin 2) := 0\n    set C : EuclideanSpace ℝ (Fin 2) := (1 : ℝ) • !₂[Real.cos 0, Real.sin 0]\n    set A : EuclideanSpace ℝ (Fin 2) := (1 : ℝ) • !₂[Real.cos a, Real.sin a]\n    set D : EuclideanSpace ℝ (Fin 2) := C + (1 : ℝ) • !₂[Real.cos b, Real.sin b]\n    set F : EuclideanSpace ℝ (Fin 2) := (2 : ℝ) • !₂[Real.cos 0, Real.sin 0]\n    have h9 : C = AffineMap.lineMap B F (1 / 2 : ℝ) := by\n      ext i; fin_cases i <;> simp [C, B, F, AffineMap.lineMap_apply]\n    have h10 : ∀ r : ℝ, AffineMap.lineMap B C r ∈ line[ℝ, B, C] := fun r => AffineMap.lineMap_mem_affineSpan_pair r B C\n    have h11 : A ∉ line[ℝ, B, C] := by\n      intro h12\n      have h13 := AffineSubspace.vsub_mem_direction h12 (left_mem_affineSpan_pair ℝ B C)\n      rw [direction_affineSpan, mem_vectorSpan_pair_rev] at h13\n      obtain ⟨r, h14⟩ := h13\n      have h15 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h14\n      simp [A, B, C] at h15\n      linarith\n    have h12 : D = (Real.sin b / Real.sin a) • (A -ᵥ AffineMap.lineMap B C (Real.cos a)) +ᵥ AffineMap.lineMap B C (1 + Real.cos b) := by\n      ext i; fin_cases i\n      · simp [A, B, C, D, AffineMap.lineMap_apply]\n      · simp [A, B, C, D, AffineMap.lineMap_apply]; field_simp\n    refine ⟨A, B, C, D, F, ?_, ?_, ?_, ?_, ?_⟩\n    · rw [h9]\n      refine sbtw_lineMap_iff.2 ⟨fun h13 => ?_, by norm_num⟩\n      have h14 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h13\n      simp [B, F] at h14\n    · rw [h12]\n      exact (AffineSubspace.sSameSide_smul_vsub_vadd_left h11 (h10 _) (h10 _) (by positivity)).symm\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ one_pos one_pos, sub_zero, Real.arccos_cos h3.le h4.le]\n    · have h13 : F -ᵥ C = (1 : ℝ) • !₂[Real.cos 0, Real.sin 0] := by\n        ext i; fin_cases i <;> simp [F, C]; norm_num\n      rw [EuclideanGeometry.angle, h13, show D -ᵥ C = (1 : ℝ) • !₂[Real.cos b, Real.sin b] by simp [D], h1 _ _ _ _ one_pos one_pos, sub_zero, Real.arccos_cos h5.le h6.le]\n    · have h13 : B -ᵥ C = (1 : ℝ) • !₂[Real.cos π, Real.sin π] := by\n        ext i; fin_cases i <;> simp [B, C]\n      rw [EuclideanGeometry.angle, h13, show D -ᵥ C = (1 : ℝ) • !₂[Real.cos b, Real.sin b] by simp [D], h1 _ _ _ _ one_pos one_pos, Real.arccos_cos (by linarith) (by linarith)]\n  obtain ⟨A, B, C, D, F, h3, h4, h5, h6, -⟩ := h2 (146 * π / 180) (143 * π / 180) (by positivity) (by linarith [Real.pi_pos]) (by positivity) (by linarith [Real.pi_pos])\n  exact ⟨A, B, C, D, F, h3, h4, h5, h6⟩",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "corresponding_parallel_verdict",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "stage": "9.2",
+  "lane": "converse_parallel_check",
+  "seed": 115,
+  "question": "Two corresponding angles made by a transversal both measure $3π/4$. Compute whether the two lines are parallel.",
+  "outcome": "parallel",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D F : EuclideanSpace ℝ (Fin 2)) (h1 : Sbtw ℝ B C F) (h2 : line[ℝ, B, C].SSameSide A D) (h3 : ∠ A B C = 3 * π / 180) (h4 : ∠ D C F = 4 * π / 180) : line[ℝ, A, B].Parallel line[ℝ, C, D] := by\n  have h5 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩\n  have h6 : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun _ ℝ).toBasis.orientation⟩\n  have h7 : A ≠ B := fun h8 => h2.left_notMem (h8 ▸ left_mem_affineSpan_pair ℝ B C)\n  have h8 : D ≠ C := fun h9 => h2.right_notMem (h9 ▸ right_mem_affineSpan_pair ℝ B C)\n  have h9 : ∡ D C B = ∡ D C F + π := h1.oangle_eq_add_pi_right h8\n  have h10 : ∡ A B C = ∡ D C F := by\n    refine EuclideanGeometry.oangle_eq_of_angle_eq_of_sign_eq (by rw [h3, h4]) ?_\n    have h11 := h2.oangle_sign_eq (left_mem_affineSpan_pair ℝ B C) (right_mem_affineSpan_pair ℝ B C)\n    rw [EuclideanGeometry.oangle_rotate_sign C A B, ← EuclideanGeometry.oangle_swap₁₃_sign B A C, ← h11, ← EuclideanGeometry.oangle_rotate_sign B D C, h9, Real.Angle.sign_add_pi, neg_neg]\n  unfold EuclideanGeometry.oangle at h9 h10\n  rw [← neg_vsub_eq_vsub_rev C B, Orientation.oangle_neg_right _ (vsub_ne_zero.2 h8) (vsub_ne_zero.2 h1.left_ne.symm), add_left_inj, ← h10] at h9\n  have h11 := positiveOrientation.oangle_add (vsub_ne_zero.2 h7) (vsub_ne_zero.2 h1.left_ne.symm) (vsub_ne_zero.2 h8)\n  rw [Orientation.oangle_rev _ (D -ᵥ C) (C -ᵥ B), h9, add_neg_cancel, eq_comm, Orientation.oangle_eq_zero_iff_sameRay] at h11\n  obtain ⟨x, h12, h13⟩ := h11.exists_pos_left (vsub_ne_zero.2 h7) (vsub_ne_zero.2 h8)\n  rw [AffineSubspace.affineSpan_pair_parallel_iff_vectorSpan_eq, vectorSpan_pair, vectorSpan_pair, ← neg_vsub_eq_vsub_rev D C, ← h13, ← neg_smul, Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.2 (by linarith))]",
+  "others": {
+   "not parallel": "theorem t (A B C D F : EuclideanSpace ℝ (Fin 2)) (h1 : Sbtw ℝ B C F) (h2 : line[ℝ, B, C].SSameSide A D) (h3 : ∠ A B C = 3 * π / 180) (h4 : ∠ D C F = 4 * π / 180) : ¬ line[ℝ, A, B].Parallel line[ℝ, C, D] := by"
+  },
+  "checks": "theorem w : ∃ (A B C D F : EuclideanSpace ℝ (Fin 2)), (Sbtw ℝ B C F) ∧ (line[ℝ, B, C].SSameSide A D) ∧ (∠ A B C = 3 * π / 180) ∧ (∠ D C F = 4 * π / 180) := by\n  have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n    intro x y r s h2 h3\n    rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n    simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n    ring_nf\n  have h2 : ∀ a b : ℝ, 0 < a → a < π → 0 < b → b < π → ∃ A B C D F : EuclideanSpace ℝ (Fin 2), Sbtw ℝ B C F ∧ line[ℝ, B, C].SSameSide A D ∧ ∠ A B C = a ∧ ∠ D C F = b ∧ ∠ B C D = π - b := by\n    intro a b h3 h4 h5 h6\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h3 h4\n    have h8 := Real.sin_pos_of_pos_of_lt_pi h5 h6\n    set B : EuclideanSpace ℝ (Fin 2) := 0\n    set C : EuclideanSpace ℝ (Fin 2) := (1 : ℝ) • !₂[Real.cos 0, Real.sin 0]\n    set A : EuclideanSpace ℝ (Fin 2) := (1 : ℝ) • !₂[Real.cos a, Real.sin a]\n    set D : EuclideanSpace ℝ (Fin 2) := C + (1 : ℝ) • !₂[Real.cos b, Real.sin b]\n    set F : EuclideanSpace ℝ (Fin 2) := (2 : ℝ) • !₂[Real.cos 0, Real.sin 0]\n    have h9 : C = AffineMap.lineMap B F (1 / 2 : ℝ) := by\n      ext i; fin_cases i <;> simp [C, B, F, AffineMap.lineMap_apply]\n    have h10 : ∀ r : ℝ, AffineMap.lineMap B C r ∈ line[ℝ, B, C] := fun r => AffineMap.lineMap_mem_affineSpan_pair r B C\n    have h11 : A ∉ line[ℝ, B, C] := by\n      intro h12\n      have h13 := AffineSubspace.vsub_mem_direction h12 (left_mem_affineSpan_pair ℝ B C)\n      rw [direction_affineSpan, mem_vectorSpan_pair_rev] at h13\n      obtain ⟨r, h14⟩ := h13\n      have h15 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h14\n      simp [A, B, C] at h15\n      linarith\n    have h12 : D = (Real.sin b / Real.sin a) • (A -ᵥ AffineMap.lineMap B C (Real.cos a)) +ᵥ AffineMap.lineMap B C (1 + Real.cos b) := by\n      ext i; fin_cases i\n      · simp [A, B, C, D, AffineMap.lineMap_apply]\n      · simp [A, B, C, D, AffineMap.lineMap_apply]; field_simp\n    refine ⟨A, B, C, D, F, ?_, ?_, ?_, ?_, ?_⟩\n    · rw [h9]\n      refine sbtw_lineMap_iff.2 ⟨fun h13 => ?_, by norm_num⟩\n      have h14 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h13\n      simp [B, F] at h14\n    · rw [h12]\n      exact (AffineSubspace.sSameSide_smul_vsub_vadd_left h11 (h10 _) (h10 _) (by positivity)).symm\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ one_pos one_pos, sub_zero, Real.arccos_cos h3.le h4.le]\n    · have h13 : F -ᵥ C = (1 : ℝ) • !₂[Real.cos 0, Real.sin 0] := by\n        ext i; fin_cases i <;> simp [F, C]; norm_num\n      rw [EuclideanGeometry.angle, h13, show D -ᵥ C = (1 : ℝ) • !₂[Real.cos b, Real.sin b] by simp [D], h1 _ _ _ _ one_pos one_pos, sub_zero, Real.arccos_cos h5.le h6.le]\n    · have h13 : B -ᵥ C = (1 : ℝ) • !₂[Real.cos π, Real.sin π] := by\n        ext i; fin_cases i <;> simp [B, C]\n      rw [EuclideanGeometry.angle, h13, show D -ᵥ C = (1 : ℝ) • !₂[Real.cos b, Real.sin b] by simp [D], h1 _ _ _ _ one_pos one_pos, Real.arccos_cos (by linarith) (by linarith)]\n  obtain ⟨A, B, C, D, F, h3, h4, h5, h6, -⟩ := h2 (3 * π / 180) (4 * π / 180) (by positivity) (by linarith [Real.pi_pos]) (by positivity) (by linarith [Real.pi_pos])\n  exact ⟨A, B, C, D, F, h3, h4, h5, h6⟩",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "isosceles_angles_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.3",
+  "lane": "validate_isosceles_angles",
+  "seed": 5,
+  "question": "A triangle with $AB=AC$ has angles $π/2$, $π/4$, $π/4$. Determine whether this is consistent.",
+  "outcome": "consistent isosceles angles",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ dist A B = dist A C ∧ ∠ B A C = 2 * π / 180 ∧ ∠ A B C = 4 * π / 180 ∧ ∠ A C B = 4 * π / 180 := by\n  have h1 : ∀ x : ℝ, 0 < x → x < π → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ dist A B = dist A C ∧ ∠ B A C = x := by\n    intro x h2 h3\n    refine ⟨0, !₂[1, 0], !₂[Real.cos x, Real.sin x], Ne.symm (by simp), by simp [EuclideanSpace.dist_eq, Fin.sum_univ_two], ?_⟩\n    rw [EuclideanGeometry.angle, InnerProductGeometry.angle]\n    simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two, Real.arccos_cos h2.le h3.le]\n  obtain ⟨A, B, C, h4, h5, h6⟩ := h1 (2 * π / 180) (by positivity) (by linarith [Real.pi_pos])\n  exact ⟨A, B, C, h4, h5, h6, by constructor <;> linarith [EuclideanGeometry.angle_eq_angle_of_dist_eq h5, EuclideanGeometry.angle_add_angle_add_angle_eq_pi C h4.symm, EuclideanGeometry.angle_comm A C B, EuclideanGeometry.angle_comm B A C]⟩",
+  "others": {
+   "reject isosceles claim": "theorem t : ¬ ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ dist A B = dist A C ∧ ∠ B A C = 2 * π / 180 ∧ ∠ A B C = 4 * π / 180 ∧ ∠ A C B = 4 * π / 180 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "isosceles_angles_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.14",
+  "lane": "isosceles_claim",
+  "seed": 1,
+  "question": "In triangle $ABC$, $AB=AC$. Decide whether $\\angle A=34°$, $\\angle B=74°$, $\\angle C=72°$ is possible.",
+  "outcome": "reject isosceles claim",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ¬ ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ dist A B = dist A C ∧ ∠ B A C = 34 * π / 180 ∧ ∠ A B C = 74 * π / 180 ∧ ∠ A C B = 72 * π / 180 := by\n  rintro ⟨A, B, C, h1, h2, h3, h4, h5⟩\n  linarith [EuclideanGeometry.angle_eq_angle_of_dist_eq h2, EuclideanGeometry.angle_add_angle_add_angle_eq_pi C h1.symm, EuclideanGeometry.angle_comm A C B, EuclideanGeometry.angle_comm B A C, Real.pi_pos]",
+  "others": {
+   "consistent isosceles angles": "theorem t : ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ dist A B = dist A C ∧ ∠ B A C = 34 * π / 180 ∧ ∠ A B C = 74 * π / 180 ∧ ∠ A C B = 72 * π / 180 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "perp_bisector_verdict",
+  "refs": [
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n1",
+   "n2"
+  ],
+  "stage": "11.21",
+  "lane": "bisector_membership",
+  "seed": 5,
+  "question": "Decide whether the point $P=(−10, 1)$ lies on the perpendicular bisector of $AB$, where $A=(−8, −4)$ and $B=(−6, 2)$.",
+  "outcome": "not on perpendicular bisector",
+  "body": "import Mathlib\ntheorem t : !₂[-10, 1] ∉ AffineSubspace.perpBisector (!₂[-8, -4] : EuclideanSpace ℝ (Fin 2)) !₂[-6, 2] := by\n  rw [AffineSubspace.mem_perpBisector_iff_dist_eq, EuclideanSpace.dist_eq, EuclideanSpace.dist_eq, Real.sqrt_inj (by positivity) (by positivity)]\n  norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]",
+  "others": {
+   "on perpendicular bisector": "theorem t : !₂[-10, 1] ∈ AffineSubspace.perpBisector (!₂[-8, -4] : EuclideanSpace ℝ (Fin 2)) !₂[-6, 2] := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "perp_bisector_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "stage": "11.21",
+  "lane": "bisector_membership",
+  "seed": 7,
+  "question": "$A=(−7, −2)$, $B=(−7, 8)$ and $P=(−8, 3)$. Decide whether $P$ lies on the perpendicular bisector of $AB$.",
+  "outcome": "on perpendicular bisector",
+  "body": "import Mathlib\ntheorem t : !₂[-8, 3] ∈ AffineSubspace.perpBisector (!₂[-7, -2] : EuclideanSpace ℝ (Fin 2)) !₂[-7, 8] := by\n  rw [AffineSubspace.mem_perpBisector_iff_dist_eq, EuclideanSpace.dist_eq, EuclideanSpace.dist_eq, Real.sqrt_inj (by positivity) (by positivity)]\n  norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]",
+  "others": {
+   "not on perpendicular bisector": "theorem t : !₂[-8, 3] ∉ AffineSubspace.perpBisector (!₂[-7, -2] : EuclideanSpace ℝ (Fin 2)) !₂[-7, 8] := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "right_angle_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "stage": "10.18",
+  "lane": "right_angle_at_c",
+  "seed": 5,
+  "question": "$A=(3, 8)$, $B=(−8, 6)$ and $C=(−3, 10)$. Decide whether $∠ACB$ is a right angle.",
+  "outcome": "not a right angle",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ∠ (!₂[3, 8] : EuclideanSpace ℝ (Fin 2)) !₂[-3, 10] !₂[-8, 6] ≠ π / 2 := by\n  rw [EuclideanGeometry.angle, Ne, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]\n  norm_num [PiLp.inner_apply, Fin.sum_univ_two]",
+  "others": {
+   "right angle": "theorem t : ∠ (!₂[3, 8] : EuclideanSpace ℝ (Fin 2)) !₂[-3, 10] !₂[-8, 6] = π / 2 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "right_angle_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "stage": "10.18",
+  "lane": "right_angle_at_c",
+  "seed": 1,
+  "question": "Is $∠ACB$ a right angle for $A=(−6, 0)$, $B=(−5, 7)$ and $C=(−3, 6)$? Decide.",
+  "outcome": "right angle",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ∠ (!₂[-6, 0] : EuclideanSpace ℝ (Fin 2)) !₂[-3, 6] !₂[-5, 7] = π / 2 := by\n  rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]\n  norm_num [PiLp.inner_apply, Fin.sum_univ_two]",
+  "others": {
+   "not a right angle": "theorem t : ∠ (!₂[-6, 0] : EuclideanSpace ℝ (Fin 2)) !₂[-3, 6] !₂[-5, 7] ≠ π / 2 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "same_side_parallel_verdict",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "stage": "9.2",
+  "lane": "same_side_converse",
+  "seed": 5,
+  "question": "Same-side interior angles are $177°$ and $3°$. Determine whether the lines are parallel.",
+  "outcome": "parallel",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : line[ℝ, B, C].SSameSide A D) (h2 : ∠ A B C = 177 * π / 180) (h3 : ∠ B C D = 3 * π / 180) : line[ℝ, A, B].Parallel line[ℝ, C, D] := by\n  rcases eq_or_ne B C with h4 | h4\n  · subst h4\n    have h5 : A ≠ B := fun h6 => h1.left_notMem (h6 ▸ left_mem_affineSpan_pair ℝ B B)\n    have h6 : D ≠ B := fun h7 => h1.right_notMem (h7 ▸ right_mem_affineSpan_pair ℝ B B)\n    obtain ⟨p, h7, h8⟩ := ((AffineSubspace.wSameSide_iff_exists_left (left_mem_affineSpan_pair ℝ B B)).1 h1.wSameSide).resolve_left h1.left_notMem\n    rw [Set.pair_eq_singleton, AffineSubspace.mem_affineSpan_singleton] at h7\n    subst h7\n    obtain ⟨x, h9, h10⟩ := h8.exists_pos_left (vsub_ne_zero.2 h5) (vsub_ne_zero.2 h6)\n    rw [AffineSubspace.affineSpan_pair_parallel_iff_vectorSpan_eq, vectorSpan_pair, vectorSpan_pair, ← neg_vsub_eq_vsub_rev D p, ← h10, ← neg_smul, Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.2 (by linarith))]\n  have h5 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩\n  have h6 : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun _ ℝ).toBasis.orientation⟩\n  have h7 : A ≠ B := fun h8 => h1.left_notMem (h8 ▸ left_mem_affineSpan_pair ℝ B C)\n  have h8 : D ≠ C := fun h9 => h1.right_notMem (h9 ▸ right_mem_affineSpan_pair ℝ B C)\n  have h9 := h1.oangle_sign_eq (left_mem_affineSpan_pair ℝ B C) (right_mem_affineSpan_pair ℝ B C)\n  rw [← EuclideanGeometry.oangle_rotate_sign B D C, ← EuclideanGeometry.oangle_rotate_sign B A C, ← EuclideanGeometry.oangle_rotate_sign A C B] at h9\n  unfold EuclideanGeometry.oangle at h9\n  unfold EuclideanGeometry.angle at h2 h3\n  rw [← neg_vsub_eq_vsub_rev C B, Orientation.oangle_neg_right _ (vsub_ne_zero.2 h8) (vsub_ne_zero.2 h4.symm), Real.Angle.sign_add_pi, Orientation.oangle_rev _ (C -ᵥ B) (D -ᵥ C), Real.Angle.sign_neg, neg_neg] at h9\n  rw [← neg_vsub_eq_vsub_rev C B, InnerProductGeometry.angle_neg_left] at h3\n  have h10 := positiveOrientation.oangle_eq_of_angle_eq_of_sign_eq (by rw [InnerProductGeometry.angle_comm] at h2; linarith) h9.symm\n  have h11 := positiveOrientation.oangle_add (vsub_ne_zero.2 h7) (vsub_ne_zero.2 h4.symm) (vsub_ne_zero.2 h8)\n  rw [Orientation.oangle_rev _ (C -ᵥ B) (A -ᵥ B), h10, neg_add_cancel, eq_comm, Orientation.oangle_eq_zero_iff_sameRay] at h11\n  obtain ⟨x, h12, h13⟩ := h11.exists_pos_left (vsub_ne_zero.2 h7) (vsub_ne_zero.2 h8)\n  rw [AffineSubspace.affineSpan_pair_parallel_iff_vectorSpan_eq, vectorSpan_pair, vectorSpan_pair, ← neg_vsub_eq_vsub_rev D C, ← h13, ← neg_smul, Submodule.span_singleton_smul_eq (isUnit_iff_ne_zero.2 (by linarith))]",
+  "others": {
+   "not parallel": "theorem t (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : line[ℝ, B, C].SSameSide A D) (h2 : ∠ A B C = 177 * π / 180) (h3 : ∠ B C D = 3 * π / 180) : ¬ line[ℝ, A, B].Parallel line[ℝ, C, D] := by"
+  },
+  "checks": "theorem w : ∃ (A B C D : EuclideanSpace ℝ (Fin 2)), (line[ℝ, B, C].SSameSide A D) ∧ (∠ A B C = 177 * π / 180) ∧ (∠ B C D = 3 * π / 180) := by\n  have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n    intro x y r s h2 h3\n    rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n    simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n    ring_nf\n  have h2 : ∀ a b : ℝ, 0 < a → a < π → 0 < b → b < π → ∃ A B C D F : EuclideanSpace ℝ (Fin 2), Sbtw ℝ B C F ∧ line[ℝ, B, C].SSameSide A D ∧ ∠ A B C = a ∧ ∠ D C F = b ∧ ∠ B C D = π - b := by\n    intro a b h3 h4 h5 h6\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h3 h4\n    have h8 := Real.sin_pos_of_pos_of_lt_pi h5 h6\n    set B : EuclideanSpace ℝ (Fin 2) := 0\n    set C : EuclideanSpace ℝ (Fin 2) := (1 : ℝ) • !₂[Real.cos 0, Real.sin 0]\n    set A : EuclideanSpace ℝ (Fin 2) := (1 : ℝ) • !₂[Real.cos a, Real.sin a]\n    set D : EuclideanSpace ℝ (Fin 2) := C + (1 : ℝ) • !₂[Real.cos b, Real.sin b]\n    set F : EuclideanSpace ℝ (Fin 2) := (2 : ℝ) • !₂[Real.cos 0, Real.sin 0]\n    have h9 : C = AffineMap.lineMap B F (1 / 2 : ℝ) := by\n      ext i; fin_cases i <;> simp [C, B, F, AffineMap.lineMap_apply]\n    have h10 : ∀ r : ℝ, AffineMap.lineMap B C r ∈ line[ℝ, B, C] := fun r => AffineMap.lineMap_mem_affineSpan_pair r B C\n    have h11 : A ∉ line[ℝ, B, C] := by\n      intro h12\n      have h13 := AffineSubspace.vsub_mem_direction h12 (left_mem_affineSpan_pair ℝ B C)\n      rw [direction_affineSpan, mem_vectorSpan_pair_rev] at h13\n      obtain ⟨r, h14⟩ := h13\n      have h15 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h14\n      simp [A, B, C] at h15\n      linarith\n    have h12 : D = (Real.sin b / Real.sin a) • (A -ᵥ AffineMap.lineMap B C (Real.cos a)) +ᵥ AffineMap.lineMap B C (1 + Real.cos b) := by\n      ext i; fin_cases i\n      · simp [A, B, C, D, AffineMap.lineMap_apply]\n      · simp [A, B, C, D, AffineMap.lineMap_apply]; field_simp\n    refine ⟨A, B, C, D, F, ?_, ?_, ?_, ?_, ?_⟩\n    · rw [h9]\n      refine sbtw_lineMap_iff.2 ⟨fun h13 => ?_, by norm_num⟩\n      have h14 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h13\n      simp [B, F] at h14\n    · rw [h12]\n      exact (AffineSubspace.sSameSide_smul_vsub_vadd_left h11 (h10 _) (h10 _) (by positivity)).symm\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ one_pos one_pos, sub_zero, Real.arccos_cos h3.le h4.le]\n    · have h13 : F -ᵥ C = (1 : ℝ) • !₂[Real.cos 0, Real.sin 0] := by\n        ext i; fin_cases i <;> simp [F, C]; norm_num\n      rw [EuclideanGeometry.angle, h13, show D -ᵥ C = (1 : ℝ) • !₂[Real.cos b, Real.sin b] by simp [D], h1 _ _ _ _ one_pos one_pos, sub_zero, Real.arccos_cos h5.le h6.le]\n    · have h13 : B -ᵥ C = (1 : ℝ) • !₂[Real.cos π, Real.sin π] := by\n        ext i; fin_cases i <;> simp [B, C]\n      rw [EuclideanGeometry.angle, h13, show D -ᵥ C = (1 : ℝ) • !₂[Real.cos b, Real.sin b] by simp [D], h1 _ _ _ _ one_pos one_pos, Real.arccos_cos (by linarith) (by linarith)]\n  obtain ⟨A, B, C, D, F, -, h3, h4, -, h5⟩ := h2 (177 * π / 180) (π - 3 * π / 180) (by positivity) (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  exact ⟨A, B, C, D, h3, h4, by rw [h5]; ring⟩",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "thirty_sixty_hypotenuse_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "stage": "9.7",
+  "lane": "reject_hypotenuse_claim",
+  "seed": 19,
+  "question": "In a $30°$-$60°$-$90°$ triangle, short leg is $999$ but hypotenuse is claimed $1,999$. Determine the claim.",
+  "outcome": "reject hypotenuse claim",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A B C = 60 * π / 180) (h2 : ∠ A C B = 90 * π / 180) (h3 : dist B C = 999) : ¬ dist A B = 1999 := by\n  have h4 : ∠ A C B = π / 2 := by linarith\n  have h5 := EuclideanGeometry.cos_angle_mul_dist_of_angle_eq_pi_div_two h4\n  rw [EuclideanGeometry.angle_comm C B A, h1, show (60 : ℝ) * π / 180 = π / 3 by ring, Real.cos_pi_div_three, h3] at h5\n  intro h6\n  linarith",
+  "others": {
+   "valid hypotenuse claim": "theorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A B C = 60 * π / 180) (h2 : ∠ A C B = 90 * π / 180) (h3 : dist B C = 999) : dist A B = 1999 := by"
+  },
+  "checks": "theorem w : ∃ (A B C : EuclideanSpace ℝ (Fin 2)), (∠ A B C = 60 * π / 180) ∧ (∠ A C B = 90 * π / 180) ∧ (dist B C = 999) := by\n  have h1 : ∀ x y r : ℝ, 0 < x → 0 < y → x + y < π → 0 < r → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ∠ B A C = x ∧ ∠ A B C = y ∧ ∠ A C B = π - x - y ∧ dist A B = r ∧ dist A C = r * Real.sin y / Real.sin (x + y) ∧ dist B C = r * Real.sin x / Real.sin (x + y) := by\n    have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n      intro x y r s h2 h3\n      rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      ring_nf\n    have h2 : ∀ x r : ℝ, 0 < r → ‖r • !₂[Real.cos x, Real.sin x]‖ = r := by\n      intro x r h3\n      rw [norm_smul, Real.norm_of_nonneg h3.le]\n      simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]\n    intro x y r h3 h4 h5 h11\n    have h6 := Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)\n    have h8 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h9 : (0 : EuclideanSpace ℝ (Fin 2)) -ᵥ r • !₂[Real.cos 0, Real.sin 0] = r • !₂[Real.cos π, Real.sin π] := by\n      ext i; fin_cases i <;> simp\n    have h10 : (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] -ᵥ r • !₂[Real.cos 0, Real.sin 0] = (r * Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i\n      · simp [Real.cos_pi_sub]; field_simp; rw [Real.sin_add]; ring\n      · simp [Real.sin_pi_sub]; field_simp\n    have h12 : dist (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) = r := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ h11]\n    have h13 : dist (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin y / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ (by positivity)]\n    have h14 : dist (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin x / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, ← vsub_eq_sub, h10, h2 _ _ (by positivity)]\n    have h15 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ r • !₂[Real.cos 0, Real.sin 0] := by\n      intro h\n      rw [← h, dist_self] at h12\n      linarith\n    have h16 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h13\n      have : 0 < r * Real.sin y / Real.sin (x + y) := by positivity\n      linarith\n    have h17 : r • !₂[Real.cos 0, Real.sin 0] ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h14\n      have : 0 < r * Real.sin x / Real.sin (x + y) := by positivity\n      linarith\n    have h18 : ∠ (r • !₂[Real.cos 0, Real.sin 0]) 0 ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = x := by\n      rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ h11 (by positivity), zero_sub, Real.cos_neg, Real.arccos_cos h3.le (by linarith)]\n    have h19 : ∠ (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = y := by\n      rw [EuclideanGeometry.angle, h9, h10, h1 _ _ _ _ h11 (by positivity), sub_sub_cancel, Real.arccos_cos h4.le (by linarith)]\n    refine ⟨0, r • !₂[Real.cos 0, Real.sin 0], (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], h15, h16, h17, h18, h19, ?_, h12, h13, h14⟩\n    linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) h15.symm, EuclideanGeometry.angle_comm (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (r • !₂[Real.cos 0, Real.sin 0]), EuclideanGeometry.angle_comm ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0])]\n  have h2 : Real.sin (30 * π / 180 + 60 * π / 180) = 1 := by rw [show 30 * π / 180 + 60 * π / 180 = π / 2 by ring, Real.sin_pi_div_two]\n  have h3 : Real.sin (30 * π / 180) = 1 / 2 := by rw [show (30 : ℝ) * π / 180 = π / 6 by ring, Real.sin_pi_div_six]\n  obtain ⟨A, B, C, -, -, -, -, h4, h5, -, -, h6⟩ := h1 (30 * π / 180) (60 * π / 180) (2 * 999) (by positivity) (by positivity) (by linarith [Real.pi_pos]) (by norm_num)\n  refine ⟨A, B, C, h4, by rw [h5]; ring, ?_⟩\n  rw [h6, h2, h3]; norm_num",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "thirty_sixty_hypotenuse_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "stage": "9.13",
+  "lane": "hypotenuse_claim",
+  "seed": 2,
+  "question": "In triangle $ABC$, $\\angle A=30°$, $\\angle B=60°$ and $\\angle C=90°$. The short leg is $BC=94$, and the hypotenuse is claimed to be $AB=188$. Does the claim hold?",
+  "outcome": "valid hypotenuse claim",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A B C = 60 * π / 180) (h2 : ∠ A C B = 90 * π / 180) (h3 : dist B C = 94) : dist A B = 188 := by\n  have h4 : ∠ A C B = π / 2 := by linarith\n  have h5 := EuclideanGeometry.cos_angle_mul_dist_of_angle_eq_pi_div_two h4\n  rw [EuclideanGeometry.angle_comm C B A, h1, show (60 : ℝ) * π / 180 = π / 3 by ring, Real.cos_pi_div_three, h3] at h5\n  linarith",
+  "others": {
+   "reject hypotenuse claim": "theorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A B C = 60 * π / 180) (h2 : ∠ A C B = 90 * π / 180) (h3 : dist B C = 94) : ¬ dist A B = 188 := by"
+  },
+  "checks": "theorem w : ∃ (A B C : EuclideanSpace ℝ (Fin 2)), (∠ A B C = 60 * π / 180) ∧ (∠ A C B = 90 * π / 180) ∧ (dist B C = 94) := by\n  have h1 : ∀ x y r : ℝ, 0 < x → 0 < y → x + y < π → 0 < r → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ∠ B A C = x ∧ ∠ A B C = y ∧ ∠ A C B = π - x - y ∧ dist A B = r ∧ dist A C = r * Real.sin y / Real.sin (x + y) ∧ dist B C = r * Real.sin x / Real.sin (x + y) := by\n    have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n      intro x y r s h2 h3\n      rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      ring_nf\n    have h2 : ∀ x r : ℝ, 0 < r → ‖r • !₂[Real.cos x, Real.sin x]‖ = r := by\n      intro x r h3\n      rw [norm_smul, Real.norm_of_nonneg h3.le]\n      simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]\n    intro x y r h3 h4 h5 h11\n    have h6 := Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)\n    have h8 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h9 : (0 : EuclideanSpace ℝ (Fin 2)) -ᵥ r • !₂[Real.cos 0, Real.sin 0] = r • !₂[Real.cos π, Real.sin π] := by\n      ext i; fin_cases i <;> simp\n    have h10 : (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] -ᵥ r • !₂[Real.cos 0, Real.sin 0] = (r * Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i\n      · simp [Real.cos_pi_sub]; field_simp; rw [Real.sin_add]; ring\n      · simp [Real.sin_pi_sub]; field_simp\n    have h12 : dist (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) = r := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ h11]\n    have h13 : dist (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin y / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ (by positivity)]\n    have h14 : dist (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin x / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, ← vsub_eq_sub, h10, h2 _ _ (by positivity)]\n    have h15 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ r • !₂[Real.cos 0, Real.sin 0] := by\n      intro h\n      rw [← h, dist_self] at h12\n      linarith\n    have h16 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h13\n      have : 0 < r * Real.sin y / Real.sin (x + y) := by positivity\n      linarith\n    have h17 : r • !₂[Real.cos 0, Real.sin 0] ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h14\n      have : 0 < r * Real.sin x / Real.sin (x + y) := by positivity\n      linarith\n    have h18 : ∠ (r • !₂[Real.cos 0, Real.sin 0]) 0 ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = x := by\n      rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ h11 (by positivity), zero_sub, Real.cos_neg, Real.arccos_cos h3.le (by linarith)]\n    have h19 : ∠ (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = y := by\n      rw [EuclideanGeometry.angle, h9, h10, h1 _ _ _ _ h11 (by positivity), sub_sub_cancel, Real.arccos_cos h4.le (by linarith)]\n    refine ⟨0, r • !₂[Real.cos 0, Real.sin 0], (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], h15, h16, h17, h18, h19, ?_, h12, h13, h14⟩\n    linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) h15.symm, EuclideanGeometry.angle_comm (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (r • !₂[Real.cos 0, Real.sin 0]), EuclideanGeometry.angle_comm ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0])]\n  have h2 : Real.sin (30 * π / 180 + 60 * π / 180) = 1 := by rw [show 30 * π / 180 + 60 * π / 180 = π / 2 by ring, Real.sin_pi_div_two]\n  have h3 : Real.sin (30 * π / 180) = 1 / 2 := by rw [show (30 : ℝ) * π / 180 = π / 6 by ring, Real.sin_pi_div_six]\n  obtain ⟨A, B, C, -, -, -, -, h4, h5, -, -, h6⟩ := h1 (30 * π / 180) (60 * π / 180) (2 * 94) (by positivity) (by positivity) (by linarith [Real.pi_pos]) (by norm_num)\n  refine ⟨A, B, C, h4, by rw [h5]; ring, ?_⟩\n  rw [h6, h2, h3]; norm_num",
+  "names": [
+   "t",
+   "w"
+  ]
+ },
+ {
+  "op": "triangle_angles_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.1",
+  "lane": "reject_triangle_sum",
+  "seed": 7,
+  "question": "A claimed triangle has angles $45°$, $45°$, and $91°$. Calculate whether the claim is valid.",
+  "outcome": "reject triangle claim",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ¬ ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ ∠ B A C = 45 * π / 180 ∧ ∠ A B C = 45 * π / 180 ∧ ∠ A C B = 91 * π / 180 := by\n  rintro ⟨A, B, C, h1, h2, h3, h4⟩\n  linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi C h1.symm, EuclideanGeometry.angle_comm A C B, EuclideanGeometry.angle_comm B A C, Real.pi_pos]",
+  "others": {
+   "valid triangle angles": "theorem t : ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ ∠ B A C = 45 * π / 180 ∧ ∠ A B C = 45 * π / 180 ∧ ∠ A C B = 91 * π / 180 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ },
+ {
+  "op": "triangle_angles_verdict",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "stage": "9.1",
+  "lane": "validate_triangle_sum",
+  "seed": 5,
+  "question": "Angles $46°$, $89°$, and $45°$ are proposed for a triangle. Determine whether they pass the angle-sum check.",
+  "outcome": "valid triangle angles",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t : ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ ∠ B A C = 46 * π / 180 ∧ ∠ A B C = 89 * π / 180 ∧ ∠ A C B = 45 * π / 180 := by\n  have h1 : ∀ a s : ℝ, 0 < s → InnerProductGeometry.angle !₂[1, 0] (s • !₂[Real.cos a, Real.sin a]) = Real.arccos (Real.cos a) := by\n    intro a s h2\n    rw [InnerProductGeometry.angle_smul_right_of_pos _ _ h2, InnerProductGeometry.angle]\n    simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n  have h2 : ∀ x y : ℝ, 0 < x → 0 < y → x + y < π → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ ∠ B A C = x ∧ ∠ A B C = y := by\n    intro x y h3 h4 h5\n    have h6 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h7 : (Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] - !₂[1, 0] = (Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i <;> simp <;> field_simp; rw [Real.sin_add]; ring\n    refine ⟨0, !₂[1, 0], (Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], Ne.symm (by simp), ?_, ?_⟩\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ (div_pos (Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)) h6), Real.arccos_cos h3.le (by linarith)]\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, h7, zero_sub, InnerProductGeometry.angle_neg_left, h1 _ _ (div_pos (Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)) h6), Real.arccos_cos (by linarith) (by linarith), sub_sub_cancel]\n  obtain ⟨A, B, C, h3, h4, h5⟩ := h2 (46 * π / 180) (89 * π / 180) (by positivity) (by positivity) (by linarith [Real.pi_pos])\n  exact ⟨A, B, C, h3, h4, h5, by linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi C h3.symm, EuclideanGeometry.angle_comm A C B, EuclideanGeometry.angle_comm B A C]⟩",
+  "others": {
+   "reject triangle claim": "theorem t : ¬ ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ ∠ B A C = 46 * π / 180 ∧ ∠ A B C = 89 * π / 180 ∧ ∠ A C B = 45 * π / 180 := by"
+  },
+  "checks": "",
+  "names": [
+   "t"
+  ]
+ }
+]

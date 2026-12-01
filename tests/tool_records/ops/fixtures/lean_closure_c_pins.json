@@ -1,0 +1,1134 @@
+[
+ {
+  "stage": "50.1",
+  "lane": "rounded_closure_50_1",
+  "seed": 1,
+  "question": "Valuations and lte gates — Largest power of 2 dividing 8. With p=2, n=8.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "multiplicity(n1, n2)",
+  "body": "import Mathlib\ntheorem t : emultiplicity 2 (8 : ℕ) = 3 := by\n  exact emultiplicity_eq_coe.2 ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ∞), (emultiplicity 2 (8 : ℕ) = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => emultiplicity 2 (8 : ℕ) = v1) = (ℕ∞ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "50.1",
+  "lane": "rounded_closure_50_1",
+  "seed": 2,
+  "question": "Compute v_3 of 5^2−2^2 by LTE. Use the stated data: p=3, a=5, b=2, n=2.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('by LTE', q) => power_difference_multiplicity(n1, n2, n3, n4, n5, n6, n7, n8, n9)",
+  "body": "import Mathlib\ntheorem t : emultiplicity 3 (5 ^ 2 - 2 ^ 2 : ℕ) = 1 := by\n  exact emultiplicity_eq_coe.2 ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ∞), (emultiplicity 3 (5 ^ 2 - 2 ^ 2 : ℕ) = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => emultiplicity 3 (5 ^ 2 - 2 ^ 2 : ℕ) = v1) = (ℕ∞ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "50.2",
+  "lane": "rounded_closure_50_2",
+  "seed": 1,
+  "question": "Orders Modulo n. Multiplicative order of 6 modulo 7. Given a=6, n=7.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "multiplicative_order(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | 0 < v ∧ 6 ^ v % 7 = 1} 2 := by\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 2, 0 < v → 6 ^ v % 7 ≠ 1 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1.1 h1.2",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | 0 < v ∧ 6 ^ v % 7 = 1} v1) → v1 = 2 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | 0 < v ∧ 6 ^ v % 7 = 1} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "50.2.1",
+  "lane": "rounded_closure_50_2_1",
+  "seed": 1,
+  "question": "Task (order Coprimality): Order of 2 modulo 7 (guard coprimality). Inputs: a=2, n=7.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "multiplicative_order_or_undefined(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | 0 < v ∧ 2 ^ v % 7 = 1} 3 := by\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 3, 0 < v → 2 ^ v % 7 ≠ 1 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1.1 h1.2",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | 0 < v ∧ 2 ^ v % 7 = 1} v1) → v1 = 3 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | 0 < v ∧ 2 ^ v % 7 = 1} v1) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ ({v : ℕ | 0 < v ∧ 2 ^ v % 7 = 1} = ∅) := by\n  intro h\n  have h2 := t.1\n  rw [h] at h2\n  exact h2",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "I",
+   "3"
+  ]
+ },
+ {
+  "stage": "50.2.1",
+  "lane": "rounded_closure_50_2_1",
+  "seed": 4,
+  "question": "Compute exactly. Order of 0 modulo 7 (guard coprimality). Values: a=0, n=7.",
+  "guess": "undefined",
+  "kind": "verdict",
+  "outcome": "undefined",
+  "op_line": "multiplicative_order_or_undefined(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : {v : ℕ | 0 < v ∧ 0 ^ v % 7 = 1} = ∅ := by\n  ext v\n  simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]\n  rintro ⟨h1, h2⟩\n  have h3 : 7 ∣ 0 ^ v := Dvd.dvd.pow (by norm_num) h1.ne'\n  omega",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℕ), IsLeast {v : ℕ | 0 < v ∧ 0 ^ v % 7 = 1} v1) := by\n  rintro ⟨v1, h1⟩\n  rw [t] at h1\n  exact h1.1\ntheorem htrv : type_of% (fun v1 => IsLeast {v : ℕ | 0 < v ∧ 0 ^ v % 7 = 1} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "{"
+  ]
+ },
+ {
+  "stage": "50.2.2",
+  "lane": "rounded_closure_50_2_2",
+  "seed": 1,
+  "question": "Task (order Minimality): Give the true order of 6 modulo 7 (claim 4). Inputs: a=6, n=7, claimed order=4.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "order_against_claim(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | 0 < v ∧ 6 ^ v % 7 = 1} 2 ∧ 6 ^ 4 % 7 = 1 := by\n  refine ⟨⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩, by decide +kernel⟩\n  have h2 : ∀ v < 2, 0 < v → 6 ^ v % 7 ≠ 1 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1.1 h1.2",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | 0 < v ∧ 6 ^ v % 7 = 1} v1 ∧ 6 ^ 4 % 7 = 1) → v1 = 2 := by\n  intro v1 h\n  exact h.1.unique t.1\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | 0 < v ∧ 6 ^ v % 7 = 1} v1 ∧ 6 ^ 4 % 7 = 1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "50.2.3",
+  "lane": "rounded_closure_50_2_3",
+  "seed": 1,
+  "question": "Order Divisibility. Index of the subgroup generated by 6 modulo 7. Given a=6, n=7.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "zpowers_index(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (a : (ZMod 7)ˣ) (h1 : (a : ZMod 7) = 6) : (Subgroup.zpowers a).index = 3 := by\n  have h2 : orderOf a = 2 := by\n    rw [← orderOf_units, h1, orderOf_eq_iff (by norm_num)]\n    decide +kernel\n  have h3 := (Subgroup.zpowers a).card_mul_index\n  rw [Nat.card_zpowers, h2, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient] at h3\n  have h4 : Nat.totient 7 = 6 := by decide +kernel\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (a : (ZMod 7)ˣ) (h1 : (a : ZMod 7) = 6), (Subgroup.zpowers a).index = v1) → v1 = 3 := by\n  intro v1 h\n  have h2 := h (ZMod.unitOfCoprime 6 (by norm_num)) rfl\n  have h3 := t (ZMod.unitOfCoprime 6 (by norm_num)) rfl\n  exact h2.symm.trans h3\ntheorem ht : type_of% (fun v1 => ∀ (a : (ZMod 7)ˣ) (h1 : (a : ZMod 7) = 6), (Subgroup.zpowers a).index = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "50.2.4",
+  "lane": "rounded_closure_50_2_4",
+  "seed": 1,
+  "question": "Order Cycle Ledger. Length of the power cycle of 6 modulo 7. Given a=6, n=7.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "power_cycle_length(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ((Finset.range 7).image fun v : ℕ => 6 ^ v % 7).card = 2 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (((Finset.range 7).image fun v : ℕ => 6 ^ v % 7).card = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.range 7).image fun v : ℕ => 6 ^ v % 7).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "50.3",
+  "lane": "rounded_closure_50_3",
+  "seed": 2,
+  "question": "Work the exact case. Compute 2^27 mod 9 (route a power theorem). Setup: a=2, E=27, n=9.",
+  "guess": "8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "coprime_power_residue(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : Nat.Coprime 2 9 ∧ 2 ^ 27 % 9 = 8 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.Coprime 2 9 ∧ 2 ^ 27 % 9 = v1) → v1 = 8 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => Nat.Coprime 2 9 ∧ 2 ^ 27 % 9 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "stage": "50.3.1",
+  "lane": "rounded_closure_50_3_1",
+  "seed": 1,
+  "question": "Fermat prime gate — Reduce 3^72 mod 11 by Fermat. With a=3, E=72, p=11.",
+  "guess": "9",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "fermat_residue(n3, n1, n2)",
+  "body": "import Mathlib\ntheorem t : Nat.Prime 11 ∧ 3 ^ 72 % 11 = 9 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.Prime 11 ∧ 3 ^ 72 % 11 = v1) → v1 = 9 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => Nat.Prime 11 ∧ 3 ^ 72 % 11 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9"
+  ]
+ },
+ {
+  "stage": "50.3.2",
+  "lane": "rounded_closure_50_3_2",
+  "seed": 1,
+  "question": "Euler phi gate — Reduce 9^42 mod 10 by Euler. With a=9, E=42, n=10.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "coprime_power_residue(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : Nat.Coprime 9 10 ∧ 9 ^ 42 % 10 = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.Coprime 9 10 ∧ 9 ^ 42 % 10 = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => Nat.Coprime 9 10 ∧ 9 ^ 42 % 10 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "50.6",
+  "lane": "rounded_closure_50_6",
+  "seed": 1,
+  "question": "Divisor Function Ledgers. Compute φ of 24 from its factorization. Given n=24.",
+  "guess": "8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('φ', q) => totient_value(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Nat.totient 24 = 8 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.totient 24 = v1) → v1 = 8 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Nat.totient 24 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "stage": "50.6",
+  "lane": "rounded_closure_50_6",
+  "seed": 2,
+  "question": "Divisor Function Ledgers. Compute τ of 12 from its factorization. Given n=12.",
+  "guess": "6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('τ', q) => divisor_count(n1, n2)",
+  "body": "import Mathlib\ntheorem t : (Nat.divisors 12).card = 6 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Nat.divisors 12).card = v1) → v1 = 6 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Nat.divisors 12).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "6"
+  ]
+ },
+ {
+  "stage": "50.6",
+  "lane": "rounded_closure_50_6",
+  "seed": 4,
+  "question": "Divisor Function Ledgers. Compute σ of 36 from its factorization. Given n=36.",
+  "guess": "91",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('σ', q) => divisor_sum(n1, n2)",
+  "body": "import Mathlib\ntheorem t : ∑ d ∈ Nat.divisors 36, d = 91 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∑ d ∈ Nat.divisors 36, d = v1) → v1 = 91 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ∑ d ∈ Nat.divisors 36, d = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "91"
+  ]
+ },
+ {
+  "stage": "51.1",
+  "lane": "rounded_closure_51_1",
+  "seed": 1,
+  "question": "Non-coprime crt assembly — Smallest nonnegative simultaneous solution, or none. With x≡0 \\pmod{6}, x≡9 \\pmod{15}.",
+  "guess": "24",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "least_crt_or_none(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {x : ℕ | x % 6 = 0 ∧ x % 15 = 9} 24 := by\n  refine ⟨by norm_num, ?_⟩\n  intro x h1\n  simp only [Set.mem_setOf_eq] at h1\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {x : ℕ | x % 6 = 0 ∧ x % 15 = 9} v1) → v1 = 24 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {x : ℕ | x % 6 = 0 ∧ x % 15 = 9} v1) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (∀ x : ℕ, x % 6 = 0 ∧ x % 15 = 9 ↔ False) := by\n  intro h\n  exact (h 24).1 t.1",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "I",
+   "24"
+  ]
+ },
+ {
+  "stage": "51.1",
+  "lane": "rounded_closure_51_1",
+  "seed": 4,
+  "question": "Work the exact case. Smallest nonnegative simultaneous solution, or none. Setup: x≡0 \\pmod{6}, x≡7 \\pmod{10}.",
+  "guess": "none",
+  "kind": "verdict",
+  "outcome": "none",
+  "op_line": "least_crt_or_none(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∀ x : ℕ, x % 6 = 0 ∧ x % 10 = 7 ↔ False := by\n  intro x\n  exact iff_false_intro (by omega)",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℕ), IsLeast {x : ℕ | x % 6 = 0 ∧ x % 10 = 7} v1) := by\n  rintro ⟨v1, h1⟩\n  exact (t v1).1 h1.1\ntheorem htrv : type_of% (fun v1 => IsLeast {x : ℕ | x % 6 = 0 ∧ x % 10 = 7} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∀"
+  ]
+ },
+ {
+  "stage": "51.2",
+  "lane": "rounded_closure_51_2",
+  "seed": 1,
+  "question": "Task (infinite Descent Atoms): Run the Euclidean descent to termination; report the terminal first entry. Inputs: start=(74,12), map=(a,b)→(b, a \\bmod b).",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "euclid_terminal_entry(d1)",
+  "body": "import Mathlib\ntheorem t : ∃ k : ℕ, IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 = 0} k ∧ ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[k] (74, 12)).1 = 2 := by\n  refine ⟨2, ?_, by decide +kernel⟩\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 2, ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 ≠ 0 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∃ k : ℕ, IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 = 0} k ∧ ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[k] (74, 12)).1 = v1) → v1 = 2 := by\n  intro v1 h\n  obtain ⟨k, h1, h2⟩ := h\n  obtain ⟨j, h3, h4⟩ := t\n  rw [h1.unique h3] at h2\n  exact h2.symm.trans h4\ntheorem ht : type_of% (fun v1 => ∃ k : ℕ, IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 = 0} k ∧ ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[k] (74, 12)).1 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "51.2.1",
+  "lane": "rounded_closure_51_2_1",
+  "seed": 1,
+  "question": "Scalar Descent Map. How many ⌊x/2⌋ steps reduce the start to 1? Given start=42, map=x→⌊x/2⌋.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "halving_steps(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | (fun x : ℕ => x / 2)^[v] 42 = 1} 5 := by\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 5, (fun x : ℕ => x / 2)^[v] 42 ≠ 1 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | (fun x : ℕ => x / 2)^[v] 42 = 1} v1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | (fun x : ℕ => x / 2)^[v] 42 = 1} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "51.2.2",
+  "lane": "rounded_closure_51_2_2",
+  "seed": 1,
+  "question": "Task (parity Descent Map): Count the division steps of the Euclidean descent. Inputs: start=(37,8), map=(a,b)→(b, a \\bmod b).",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "euclid_step_count(d1)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (37, 8)).2 = 0} 5 := by\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 5, ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (37, 8)).2 ≠ 0 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (37, 8)).2 = 0} v1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (37, 8)).2 = 0} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "51.2.3",
+  "lane": "rounded_closure_51_2_3",
+  "seed": 1,
+  "question": "Task (valuation Descent Map): How many times does x→x/2 apply before 2∤x? Inputs: p=2, n=32, map=x→x/2 while 2∣x.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "division_descent_depth(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ¬ 2 ∣ (fun x : ℕ => x / 2)^[v] 32} 5 := by\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 5, 2 ∣ (fun x : ℕ => x / 2)^[v] 32 := by decide +kernel\n  exact not_lt.1 fun h3 => h1 (h2 v h3)",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ¬ 2 ∣ (fun x : ℕ => x / 2)^[v] 32} v1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ¬ 2 ∣ (fun x : ℕ => x / 2)^[v] 32} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "51.2.4",
+  "lane": "rounded_closure_51_2_4",
+  "seed": 1,
+  "question": "Task (lexicographic Descent): Report the lex-minimal terminal pair of the descent. Inputs: start=(74,12), map=(a,b)→(b, a \\bmod b).",
+  "guess": "2,0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "euclid_terminal_pair(d1)",
+  "body": "import Mathlib\ntheorem t : ∃ k : ℕ, IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 = 0} k ∧ (fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[k] (74, 12) = (2, 0) := by\n  refine ⟨2, ?_, by decide +kernel⟩\n  refine ⟨by decide +kernel, fun (v : ℕ) h1 => ?_⟩\n  have h2 : ∀ v < 2, ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 ≠ 0 := by decide +kernel\n  exact not_lt.1 fun h3 => h2 v h3 h1",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∃ k : ℕ, IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 = 0} k ∧ (fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[k] (74, 12) = (v1, v2)) → v1 = 2 ∧ v2 = 0 := by\n  intro v1 v2 h\n  obtain ⟨k, h1, h2⟩ := h\n  obtain ⟨j, h3, h4⟩ := t\n  rw [h1.unique h3] at h2\n  have h5 := h2.symm.trans h4\n  simp only [Prod.mk.injEq] at h5\n  exact ⟨h5.1, h5.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∃ k : ℕ, IsLeast {v : ℕ | ((fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[v] (74, 12)).2 = 0} k ∧ (fun p : ℕ × ℕ => (p.2, p.1 % p.2))^[k] (74, 12) = (v1, v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2",
+   "0"
+  ]
+ },
+ {
+  "stage": "51.3",
+  "lane": "rounded_closure_51_3",
+  "seed": 1,
+  "question": "Vieta Jumping Atoms. Find the other root by Vieta's sum relation. Given x²−7x+12=0, one root r1=4.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "vieta_second_root(n1, n2, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℤ | v ^ 2 - 7 * v + 12 = 0 ∧ v ≠ 4} 3 := by\n  refine ⟨by norm_num, ?_⟩\n  rintro v ⟨h1, h2⟩\n  have h3 : (v - 3) * (v - 4) = 0 := by linear_combination h1\n  rcases mul_eq_zero.1 h3 with h4 | h4 <;> omega",
+  "checks": "theorem u : ∀ (v1 : ℤ), (IsLeast {v : ℤ | v ^ 2 - 7 * v + 12 = 0 ∧ v ≠ 4} v1) → v1 = 3 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℤ | v ^ 2 - 7 * v + 12 = 0 ∧ v ≠ 4} v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "51.3.1",
+  "lane": "rounded_closure_51_3_1",
+  "seed": 1,
+  "question": "Task (second Root Algebra): Find the other root by Vieta's product relation. Inputs: x²−6x+8=0, one root r1=4.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "vieta_cofactor_root(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∀ x : ℤ, x ^ 2 - 6 * x + 8 = 0 ↔ (x - 4) * (x - 2) = 0 := by\n  intro x\n  rw [show x ^ 2 - 6 * x + 8 = (x - 4) * (x - 2) by ring]",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ x : ℤ, x ^ 2 - 6 * x + 8 = 0 ↔ (x - 4) * (x - v1) = 0) → v1 = 2 := by\n  intro v1 h\n  have h2 := (t v1).1 ((h v1).2 (by ring))\n  have h3 := (h 2).1 ((t 2).2 (by ring))\n  rcases mul_eq_zero.1 h2 with h4 | h4 <;> rcases mul_eq_zero.1 h3 with h5 | h5 <;> linarith\ntheorem ht : type_of% (fun v1 => ∀ x : ℤ, x ^ 2 - 6 * x + 8 = 0 ↔ (x - 4) * (x - v1) = 0) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "51.3.2",
+  "lane": "rounded_closure_51_3_2",
+  "seed": 1,
+  "question": "Task (vieta Integrality Gate): Give the integer roots, or none. Inputs: x²−5x+2=0.",
+  "guess": "none",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "monic_integer_roots(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : {x : ℤ | x ^ 2 - 5 * x + 2 = 0} = ∅ := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]\n  intro h1\n  have h2 : 0 < x := by nlinarith\n  have h3 : x < 5 := by nlinarith\n  interval_cases x <;> omega",
+  "checks": "theorem u : ∀ (v1 : Set ℤ), ({x : ℤ | x ^ 2 - 5 * x + 2 = 0} = v1) → v1 = ∅ := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℤ | x ^ 2 - 5 * x + 2 = 0} = v1) = ((Set ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "∅"
+  ]
+ },
+ {
+  "stage": "51.3.3",
+  "lane": "rounded_closure_51_3_3",
+  "seed": 1,
+  "question": "Task (vieta Positivity Gate): Give the smaller (descent) root and confirm positivity. Inputs: x²−6x+5=0, root r1=5.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "vieta_second_root(n1, n2, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℤ | v ^ 2 - 6 * v + 5 = 0 ∧ v ≠ 5} 1 := by\n  refine ⟨by norm_num, ?_⟩\n  rintro v ⟨h1, h2⟩\n  have h3 : (v - 1) * (v - 5) = 0 := by linear_combination h1\n  rcases mul_eq_zero.1 h3 with h4 | h4 <;> omega",
+  "checks": "theorem u : ∀ (v1 : ℤ), (IsLeast {v : ℤ | v ^ 2 - 6 * v + 5 = 0 ∧ v ≠ 5} v1) → v1 = 1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℤ | v ^ 2 - 6 * v + 5 = 0 ∧ v ≠ 5} v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "51.3.4",
+  "lane": "rounded_closure_51_3_4",
+  "seed": 1,
+  "question": "Vieta Descent Step. Apply one Vieta descent step from the current root. Given x²−11x+30=0, current root 6.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "vieta_second_root(n1, n2, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℤ | v ^ 2 - 11 * v + 30 = 0 ∧ v ≠ 6} 5 := by\n  refine ⟨by norm_num, ?_⟩\n  rintro v ⟨h1, h2⟩\n  have h3 : (v - 5) * (v - 6) = 0 := by linear_combination h1\n  rcases mul_eq_zero.1 h3 with h4 | h4 <;> omega",
+  "checks": "theorem u : ∀ (v1 : ℤ), (IsLeast {v : ℤ | v ^ 2 - 11 * v + 30 = 0 ∧ v ≠ 6} v1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℤ | v ^ 2 - 11 * v + 30 = 0 ∧ v ≠ 6} v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "51.4",
+  "lane": "rounded_closure_51_4",
+  "seed": 1,
+  "question": "Task (multiplicative Function Proofs): Compute τ of the coprime product m·n. Inputs: m=8, n=49 (coprime).",
+  "guess": "12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('τ', q) => coprime_divisor_count(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Nat.Coprime 8 49 ∧ (Nat.divisors (8 * 49)).card = 12 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.Coprime 8 49 ∧ (Nat.divisors (8 * 49)).card = v1) → v1 = 12 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => Nat.Coprime 8 49 ∧ (Nat.divisors (8 * 49)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "12"
+  ]
+ },
+ {
+  "stage": "51.4",
+  "lane": "rounded_closure_51_4",
+  "seed": 5,
+  "question": "Compute σ of the coprime product m·n. Data: m=27, n=11 (coprime).",
+  "guess": "480",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('σ', q) => coprime_divisor_sum(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Nat.Coprime 27 11 ∧ ∑ d ∈ Nat.divisors (27 * 11), d = 480 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.Coprime 27 11 ∧ ∑ d ∈ Nat.divisors (27 * 11), d = v1) → v1 = 480 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => Nat.Coprime 27 11 ∧ ∑ d ∈ Nat.divisors (27 * 11), d = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "480"
+  ]
+ },
+ {
+  "stage": "51.5",
+  "lane": "rounded_closure_51_5",
+  "seed": 1,
+  "question": "Pell and Recurrence Number Theory. Apply one Pell composition step to the fundamental solution. Given D=60, fundamental=(31,4).",
+  "guess": "1921;248",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pell_square_step(n1, d1)",
+  "body": "import Mathlib\ntheorem t : (⟨31, 4⟩ : Zsqrtd 60) ^ 2 = ⟨1921, 248⟩ := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), ((⟨31, 4⟩ : Zsqrtd 60) ^ 2 = ⟨v1, v2⟩) → v1 = 1921 ∧ v2 = 248 := by\n  intro v1 v2 h\n  have h2 := h.symm.trans t\n  simp only [Zsqrtd.mk.injEq] at h2\n  exact h2\ntheorem ht : type_of% (fun v1 v2 => (⟨31, 4⟩ : Zsqrtd 60) ^ 2 = ⟨v1, v2⟩) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1921",
+   "248"
+  ]
+ },
+ {
+  "stage": "51.5.1",
+  "lane": "rounded_closure_51_5_1",
+  "seed": 1,
+  "question": "Pell Nonsquare Gate. Fundamental solution of x²−841y²=1, or undefined. Given D=841.",
+  "guess": "undefined",
+  "kind": "verdict",
+  "outcome": "undefined",
+  "op_line": "pell_first_or_undefined(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 841 * y ^ 2 + 1} = ∅ := by\n  ext ⟨x, y⟩\n  constructor\n  · rintro ⟨h1, h2⟩\n    have h3 : 29 * y < x := by nlinarith\n    nlinarith\n  · intro h4\n    aesop",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 841 * y ^ 2 + 1} (v1, v2)) := by\n  rintro ⟨v1, v2, h1⟩\n  exact t.subset h1.1\ntheorem htrv : type_of% (fun v1 v2 => IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 841 * y ^ 2 + 1} (v1, v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "{"
+  ]
+ },
+ {
+  "stage": "51.5.1",
+  "lane": "rounded_closure_51_5_1",
+  "seed": 2,
+  "question": "Pell Nonsquare Gate. Fundamental solution of x²−21y²=1, or undefined. Given D=21.",
+  "guess": "55;12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pell_first_or_undefined(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 21 * y ^ 2 + 1} (55, 12) := by\n  refine ⟨by norm_num, ?_⟩\n  rintro ⟨x, y⟩ ⟨h1, h2⟩\n  have h3 : ∀ k < 12, 0 < k → ¬ IsSquare (21 * k ^ 2 + 1) := by decide +kernel\n  have h4 : 12 ≤ y := not_lt.1 fun h5 => h3 y h5 h1 ⟨x, h2.symm.trans (sq x)⟩\n  exact ⟨by nlinarith, h4⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 21 * y ^ 2 + 1} (v1, v2)) → v1 = 55 ∧ v2 = 12 := by\n  intro v1 v2 h\n  exact Prod.mk.inj (h.unique t)\ntheorem ht : type_of% (fun v1 v2 => IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 21 * y ^ 2 + 1} (v1, v2)) = (ℕ → ℕ → Prop) := rfl\ntheorem r1 : ¬ ({(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 21 * y ^ 2 + 1} = ∅) := by\n  exact fun h => h.subset t.1",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "I",
+   "55",
+   "12"
+  ]
+ },
+ {
+  "stage": "51.5.2",
+  "lane": "rounded_closure_51_5_2",
+  "seed": 1,
+  "question": "Pell Fundamental Seed. Find the fundamental solution of x²−84y²=1 by search. Given D=84, equation x²−84y²=1.",
+  "guess": "55;6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pell_fundamental_solution(n1)",
+  "body": "import Mathlib\ntheorem t : IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 84 * y ^ 2 + 1} (55, 6) := by\n  refine ⟨by norm_num, ?_⟩\n  rintro ⟨x, y⟩ ⟨h1, h2⟩\n  have h3 : ∀ k < 6, 0 < k → ¬ IsSquare (84 * k ^ 2 + 1) := by decide +kernel\n  have h4 : 6 ≤ y := not_lt.1 fun h5 => h3 y h5 h1 ⟨x, h2.symm.trans (sq x)⟩\n  exact ⟨by nlinarith, h4⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 84 * y ^ 2 + 1} (v1, v2)) → v1 = 55 ∧ v2 = 6 := by\n  intro v1 v2 h\n  exact Prod.mk.inj (h.unique t)\ntheorem ht : type_of% (fun v1 v2 => IsLeast {(x, y) : ℕ × ℕ | 0 < y ∧ x ^ 2 = 84 * y ^ 2 + 1} (v1, v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "55",
+   "6"
+  ]
+ },
+ {
+  "stage": "51.5.3",
+  "lane": "rounded_closure_51_5_3",
+  "seed": 1,
+  "question": "Pell Recurrence Step. Advance the current Pell solution one recurrence step. Given D=60, seed=(31,4), current=(1921,248).",
+  "guess": "119071;15372",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pell_compose(n1, d1, d2)",
+  "body": "import Mathlib\ntheorem t : (⟨31, 4⟩ * ⟨1921, 248⟩ : Zsqrtd 60) = ⟨119071, 15372⟩ := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), ((⟨31, 4⟩ * ⟨1921, 248⟩ : Zsqrtd 60) = ⟨v1, v2⟩) → v1 = 119071 ∧ v2 = 15372 := by\n  intro v1 v2 h\n  have h2 := h.symm.trans t\n  simp only [Zsqrtd.mk.injEq] at h2\n  exact h2\ntheorem ht : type_of% (fun v1 v2 => (⟨31, 4⟩ * ⟨1921, 248⟩ : Zsqrtd 60) = ⟨v1, v2⟩) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "119071",
+   "15372"
+  ]
+ },
+ {
+  "stage": "51.5.4",
+  "lane": "rounded_closure_51_5_4",
+  "seed": 1,
+  "question": "Pell Solution Ledger. List the second Pell solution. Given D=60, fundamental=(31,4).",
+  "guess": "1921;248",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pell_next(n2, n3, n1)",
+  "body": "import Mathlib\ntheorem t : IsLeast {(x, y) : ℕ × ℕ | 31 < x ∧ 4 < y ∧ x ^ 2 = 60 * y ^ 2 + 1} (1921, 248) := by\n  refine ⟨by norm_num, ?_⟩\n  rintro ⟨x, y⟩ ⟨h1, h2, h3⟩\n  have h4 : ∀ k < 4, 0 < k → ¬ IsSquare (60 * k ^ 2 + 1) := by decide +kernel\n  have h5 : 248 ≤ y := by\n    by_contra h6\n    have h7 : 4 * x < 31 * y := by nlinarith\n    have h8 : 60 * 4 * y < 31 * x := by nlinarith\n    have h9 : 31 * y < 4 * x + 4 := by nlinarith\n    exact h4 (31 * y - 4 * x) (by omega) (by omega) ⟨31 * x - 60 * 4 * y, by zify [h7.le, h8.le] at h3 ⊢; linear_combination -h3⟩\n  exact ⟨by nlinarith, h5⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (IsLeast {(x, y) : ℕ × ℕ | 31 < x ∧ 4 < y ∧ x ^ 2 = 60 * y ^ 2 + 1} (v1, v2)) → v1 = 1921 ∧ v2 = 248 := by\n  intro v1 v2 h\n  exact Prod.mk.inj (h.unique t)\ntheorem ht : type_of% (fun v1 v2 => IsLeast {(x, y) : ℕ × ℕ | 31 < x ∧ 4 < y ∧ x ^ 2 = 60 * y ^ 2 + 1} (v1, v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1921",
+   "248"
+  ]
+ },
+ {
+  "stage": "52.1",
+  "lane": "rounded_closure_52_1",
+  "seed": 1,
+  "question": "Sequence limit witnesses — Give the least N with |a_n−L| below ε for all n≥N. With a_n=2+3/(n+3), ε=1/4.",
+  "guess": "10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "least_epsilon_index(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : IsLeast {N : ℕ | ∀ n : ℕ, N ≤ n → |(2 + 3 / (n + 3) : ℝ) - 2| < 1 / 4} 10 := by\n  constructor\n  · intro n h1\n    have h2 : (10 : ℝ) ≤ n := by exact_mod_cast h1\n    rw [add_sub_cancel_left, abs_of_pos (by positivity), div_lt_div_iff₀ (by positivity) (by norm_num)]\n    linarith\n  · intro N h1\n    refine not_lt.1 fun h2 => ?_\n    have h3 := h1 N le_rfl\n    have h4 : (N : ℝ) ≤ 9 := by exact_mod_cast (by omega : N ≤ 9)\n    rw [add_sub_cancel_left, abs_of_pos (by positivity), div_lt_div_iff₀ (by positivity) (by norm_num)] at h3\n    linarith",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {N : ℕ | ∀ n : ℕ, N ≤ n → |(2 + 3 / (n + 3) : ℝ) - 2| < 1 / 4} v1) → v1 = 10 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {N : ℕ | ∀ n : ℕ, N ≤ n → |(2 + 3 / (n + 3) : ℝ) - 2| < 1 / 4} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "52.3",
+  "lane": "rounded_closure_52_3",
+  "seed": 1,
+  "question": "Task (epsilon Delta Linear Witnesses): Give the largest δ forcing |f(x)−f(a)|<ε, or any. Inputs: f(x)=−5x, ε=3.",
+  "guess": "3/5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "linear_delta_or_any(n1, n2)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x) : IsGreatest {δ : ℝ | 0 < δ ∧ ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 3} (3 / 5) := by\n  subst h1\n  refine ⟨⟨by norm_num, fun (x a : ℝ) h2 => ?_⟩, fun (δ : ℝ) h2 => ?_⟩\n  · rw [show -5 * x - -5 * a = -5 * (x - a) by ring, abs_mul]\n    norm_num\n    linarith\n  · refine not_lt.1 fun h3 => ?_\n    have h4 := h2.2 (3 / 5) 0 (by rw [sub_zero, abs_of_pos (by norm_num)]; exact h3)\n    norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x), IsGreatest {δ : ℝ | 0 < δ ∧ ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 3} v1) → v1 = 3 / 5 := by\n  intro v1 h\n  exact (h _ rfl).unique (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x), IsGreatest {δ : ℝ | 0 < δ ∧ ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 3} v1) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x), ∀ δ : ℝ, 0 < δ → ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 3) := by\n  intro h\n  have h2 := (t _ rfl).2 ⟨by norm_num, h _ rfl ((3 / 5) + 1) (by norm_num)⟩\n  norm_num at h2",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "I",
+   "(3 / 5)"
+  ]
+ },
+ {
+  "stage": "52.3",
+  "lane": "rounded_closure_52_3",
+  "seed": 2,
+  "question": "Give the largest δ forcing |f(x)−f(a)|<ε, or any. Use the stated data: f(x)=0x, ε=1.",
+  "guess": "any",
+  "kind": "verdict",
+  "outcome": "any",
+  "op_line": "linear_delta_or_any(n1, n2)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 0 * x) : ∀ δ : ℝ, 0 < δ → ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 1 := by\n  subst h1\n  intro δ h2 x a h3\n  norm_num",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℝ), ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 0 * x), IsGreatest {δ : ℝ | 0 < δ ∧ ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 1} v1) := by\n  rintro ⟨v1, h⟩\n  have h2 := (h _ rfl).1.1\n  have h3 := (h _ rfl).2 ⟨by linarith, t _ rfl (v1 + 1) (by linarith)⟩\n  linarith\ntheorem htrv : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 0 * x), IsGreatest {δ : ℝ | 0 < δ ∧ ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 1} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∀"
+  ]
+ },
+ {
+  "stage": "52.4",
+  "lane": "rounded_closure_52_4",
+  "seed": 1,
+  "question": "Continuity Classification. Classify the point: continuous, removable, or jump. Given lim⁻=2, lim⁺=2, f(c)=2.",
+  "guess": "continuous",
+  "kind": "verdict",
+  "outcome": "continuous",
+  "op_line": "continuity_class(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 2)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds 2)) : f c = 2 → ContinuousAt f c := by\n  intro h3\n  rw [continuousAt_iff_continuous_left'_right', ContinuousWithinAt, ContinuousWithinAt, h3]\n  exact ⟨h1, h2⟩",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 2)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds 2)), f c = 2 → ¬ ∃ L : ℝ, Filter.Tendsto f (nhdsWithin c {c}ᶜ) (nhds L)) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 2 else if 0 < x then 2 else 2 : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds 2) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 2 else if 0 < x then 2 else 2 : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 2) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then 2 else if 0 < x then 2 else 2 : ℝ)) 0 = 2 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact B ⟨_, A.tendsto.mono_left nhdsWithin_le_nhds⟩\ntheorem r2 : ¬ (∀ (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 2)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds 2)), f c = 2 → Filter.Tendsto f (nhdsWithin c {c}ᶜ) (nhds 2) ∧ ¬ ContinuousAt f c) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 2 else if 0 < x then 2 else 2 : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds 2) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 2 else if 0 < x then 2 else 2 : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 2) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then 2 else if 0 < x then 2 else 2 : ℝ)) 0 = 2 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact B.2 A",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "C"
+  ]
+ },
+ {
+  "stage": "52.4",
+  "lane": "rounded_closure_52_4",
+  "seed": 2,
+  "question": "Task (continuity Classification): Classify the point: continuous, removable, or jump. Inputs: lim⁻=0, lim⁺=−1, f(c)=2.",
+  "guess": "jump",
+  "kind": "verdict",
+  "outcome": "jump",
+  "op_line": "continuity_class(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 0)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds (-1))) : f c = 2 → ¬ ∃ L : ℝ, Filter.Tendsto f (nhdsWithin c {c}ᶜ) (nhds L) := by\n  rintro _ ⟨L, h3⟩\n  rw [← nhdsLT_sup_nhdsGT, Filter.tendsto_sup] at h3\n  have h4 := tendsto_nhds_unique h3.1 h1\n  have h5 := tendsto_nhds_unique h3.2 h2\n  linarith",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 0)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds (-1))), f c = 2 → ContinuousAt f c) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 0 else if 0 < x then (-1) else 2 : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds 0) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 0 else if 0 < x then (-1) else 2 : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then 0 else if 0 < x then (-1) else 2 : ℝ)) 0 = 2 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact A ⟨_, B.tendsto.mono_left nhdsWithin_le_nhds⟩\ntheorem r2 : ¬ (∀ (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 0)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds (-1))), f c = 2 → Filter.Tendsto f (nhdsWithin c {c}ᶜ) (nhds 0) ∧ ¬ ContinuousAt f c) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 0 else if 0 < x then (-1) else 2 : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds 0) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 0 else if 0 < x then (-1) else 2 : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then 0 else if 0 < x then (-1) else 2 : ℝ)) 0 = 2 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact A ⟨_, B.1⟩",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "52.4",
+  "lane": "rounded_closure_52_4",
+  "seed": 3,
+  "question": "Continuity classification — Classify the point: continuous, removable, or jump. With lim⁻=3, lim⁺=3, f(c)=5.",
+  "guess": "removable",
+  "kind": "verdict",
+  "outcome": "removable",
+  "op_line": "continuity_class(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 3)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds 3)) : f c = 5 → Filter.Tendsto f (nhdsWithin c {c}ᶜ) (nhds 3) ∧ ¬ ContinuousAt f c := by\n  intro h3\n  refine ⟨?_, fun h4 => ?_⟩\n  · rw [← nhdsLT_sup_nhdsGT]\n    exact h1.sup h2\n  · have h5 := tendsto_nhds_unique (h4.tendsto.mono_left nhdsWithin_le_nhds) h1\n    rw [h3] at h5\n    norm_num at h5",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 3)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds 3)), f c = 5 → ContinuousAt f c) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 3 else if 0 < x then 3 else 5 : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds 3) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 3 else if 0 < x then 3 else 5 : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 3) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then 3 else if 0 < x then 3 else 5 : ℝ)) 0 = 5 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact A.2 B\ntheorem r2 : ¬ (∀ (f : ℝ → ℝ) (c : ℝ) (h1 : Filter.Tendsto f (nhdsWithin c (Set.Iio c)) (nhds 3)) (h2 : Filter.Tendsto f (nhdsWithin c (Set.Ioi c)) (nhds 3)), f c = 5 → ¬ ∃ L : ℝ, Filter.Tendsto f (nhdsWithin c {c}ᶜ) (nhds L)) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 3 else if 0 < x then 3 else 5 : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds 3) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then 3 else if 0 < x then 3 else 5 : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 3) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun x h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then 3 else if 0 < x then 3 else 5 : ℝ)) 0 = 5 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact B ⟨_, A.1⟩",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "F"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 1,
+  "question": "Supremum and Infimum Ledgers. Give the infimum of S and whether it is attained. Given S=(−4,2).",
+  "guess": "−4,approached",
+  "kind": "value",
+  "outcome": "$0,approached",
+  "op_line": "search('the infimum of S', q) and not search(r'S=\\[', q) and not search(r'\\]', q) => interval_inf_oo(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsGLB {v : ℝ | -4 < v ∧ v < 2} (-4) ∧ -4 ∉ {v : ℝ | -4 < v ∧ v < 2} := by\n  exact ⟨isGLB_Ioo (by norm_num), by norm_num⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGLB {v : ℝ | -4 < v ∧ v < 2} v1 ∧ v1 ∉ {v : ℝ | -4 < v ∧ v < 2}) → v1 = -4 := by\n  intro v1 h\n  exact h.1.unique t.1\ntheorem ht : type_of% (fun v1 => IsGLB {v : ℝ | -4 < v ∧ v < 2} v1 ∧ v1 ∉ {v : ℝ | -4 < v ∧ v < 2}) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsLeast {v : ℝ | -4 < v ∧ v < 2} v1) := by\n  rintro ⟨v1, h1⟩\n  rw [← t.1.unique h1.isGLB] at h1\n  exact t.2 h1.1\ntheorem htrv : type_of% (fun v1 => IsLeast {v : ℝ | -4 < v ∧ v < 2} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "G",
+   "(-4)"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 2,
+  "question": "Task (supremum and Infimum Ledgers): Give the infimum of S and whether it is attained. Inputs: S=[−6,−4).",
+  "guess": "−6,attained",
+  "kind": "value",
+  "outcome": "$0,attained",
+  "op_line": "search('the infimum of S', q) and search(r'S=\\[', q) and not search(r'\\]', q) => interval_inf_co(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | -6 ≤ v ∧ v < -4} (-6) := by\n  exact ⟨⟨le_rfl, by norm_num⟩, fun (v : ℝ) h1 => h1.1⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | -6 ≤ v ∧ v < -4} v1) → v1 = -6 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | -6 ≤ v ∧ v < -4} v1) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsGLB {v : ℝ | -6 ≤ v ∧ v < -4} v1 ∧ v1 ∉ {v : ℝ | -6 ≤ v ∧ v < -4}) := by\n  rintro ⟨v1, h1, h2⟩\n  rw [h1.unique t.isGLB] at h2\n  exact h2 t.1\ntheorem htrv : type_of% (fun v1 => IsGLB {v : ℝ | -6 ≤ v ∧ v < -4} v1 ∧ v1 ∉ {v : ℝ | -6 ≤ v ∧ v < -4}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "(-6)"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 3,
+  "question": "Supremum and Infimum Ledgers. Give the infimum of S and whether it is attained. Given S=(−3,3].",
+  "guess": "−3,approached",
+  "kind": "value",
+  "outcome": "$0,approached",
+  "op_line": "search('the infimum of S', q) and not search(r'S=\\[', q) and search(r'\\]', q) => interval_inf_oc(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsGLB {v : ℝ | -3 < v ∧ v ≤ 3} (-3) ∧ -3 ∉ {v : ℝ | -3 < v ∧ v ≤ 3} := by\n  exact ⟨isGLB_Ioc (by norm_num), by norm_num⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGLB {v : ℝ | -3 < v ∧ v ≤ 3} v1 ∧ v1 ∉ {v : ℝ | -3 < v ∧ v ≤ 3}) → v1 = -3 := by\n  intro v1 h\n  exact h.1.unique t.1\ntheorem ht : type_of% (fun v1 => IsGLB {v : ℝ | -3 < v ∧ v ≤ 3} v1 ∧ v1 ∉ {v : ℝ | -3 < v ∧ v ≤ 3}) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsLeast {v : ℝ | -3 < v ∧ v ≤ 3} v1) := by\n  rintro ⟨v1, h1⟩\n  rw [← t.1.unique h1.isGLB] at h1\n  exact t.2 h1.1\ntheorem htrv : type_of% (fun v1 => IsLeast {v : ℝ | -3 < v ∧ v ≤ 3} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "G",
+   "(-3)"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 4,
+  "question": "Supremum and Infimum Ledgers. Give the supremum of S and whether it is attained. Given S=[−3,1].",
+  "guess": "1,attained",
+  "kind": "value",
+  "outcome": "$0,attained",
+  "op_line": "search('the supremum of S', q) and search(r'S=\\[', q) and search(r'\\]', q) => interval_sup_cc(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℝ | -3 ≤ v ∧ v ≤ 1} 1 := by\n  exact ⟨⟨by norm_num, le_rfl⟩, fun (v : ℝ) h1 => h1.2⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGreatest {v : ℝ | -3 ≤ v ∧ v ≤ 1} v1) → v1 = 1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℝ | -3 ≤ v ∧ v ≤ 1} v1) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsLUB {v : ℝ | -3 ≤ v ∧ v ≤ 1} v1 ∧ v1 ∉ {v : ℝ | -3 ≤ v ∧ v ≤ 1}) := by\n  rintro ⟨v1, h1, h2⟩\n  rw [h1.unique t.isLUB] at h2\n  exact h2 t.1\ntheorem htrv : type_of% (fun v1 => IsLUB {v : ℝ | -3 ≤ v ∧ v ≤ 1} v1 ∧ v1 ∉ {v : ℝ | -3 ≤ v ∧ v ≤ 1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "G",
+   "1"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 5,
+  "question": "Supremum and infimum ledgers — Give the supremum of S and whether it is attained. With S=(3,7).",
+  "guess": "7,approached",
+  "kind": "value",
+  "outcome": "$0,approached",
+  "op_line": "search('the supremum of S', q) and not search(r'S=\\[', q) and not search(r'\\]', q) => interval_sup_oo(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsLUB {v : ℝ | 3 < v ∧ v < 7} 7 ∧ 7 ∉ {v : ℝ | 3 < v ∧ v < 7} := by\n  exact ⟨isLUB_Ioo (by norm_num), by norm_num⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsLUB {v : ℝ | 3 < v ∧ v < 7} v1 ∧ v1 ∉ {v : ℝ | 3 < v ∧ v < 7}) → v1 = 7 := by\n  intro v1 h\n  exact h.1.unique t.1\ntheorem ht : type_of% (fun v1 => IsLUB {v : ℝ | 3 < v ∧ v < 7} v1 ∧ v1 ∉ {v : ℝ | 3 < v ∧ v < 7}) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsGreatest {v : ℝ | 3 < v ∧ v < 7} v1) := by\n  rintro ⟨v1, h1⟩\n  rw [← t.1.unique h1.isLUB] at h1\n  exact t.2 h1.1\ntheorem htrv : type_of% (fun v1 => IsGreatest {v : ℝ | 3 < v ∧ v < 7} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "7"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 6,
+  "question": "Give the supremum of S and whether it is attained. Data: S=[3,11).",
+  "guess": "11,approached",
+  "kind": "value",
+  "outcome": "$0,approached",
+  "op_line": "search('the supremum of S', q) and search(r'S=\\[', q) and not search(r'\\]', q) => interval_sup_co(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsLUB {v : ℝ | 3 ≤ v ∧ v < 11} 11 ∧ 11 ∉ {v : ℝ | 3 ≤ v ∧ v < 11} := by\n  exact ⟨isLUB_Ico (by norm_num), by norm_num⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsLUB {v : ℝ | 3 ≤ v ∧ v < 11} v1 ∧ v1 ∉ {v : ℝ | 3 ≤ v ∧ v < 11}) → v1 = 11 := by\n  intro v1 h\n  exact h.1.unique t.1\ntheorem ht : type_of% (fun v1 => IsLUB {v : ℝ | 3 ≤ v ∧ v < 11} v1 ∧ v1 ∉ {v : ℝ | 3 ≤ v ∧ v < 11}) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsGreatest {v : ℝ | 3 ≤ v ∧ v < 11} v1) := by\n  rintro ⟨v1, h1⟩\n  rw [← t.1.unique h1.isLUB] at h1\n  exact t.2 h1.1\ntheorem htrv : type_of% (fun v1 => IsGreatest {v : ℝ | 3 ≤ v ∧ v < 11} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "11"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 8,
+  "question": "Supremum and Infimum Ledgers. Give the supremum of S and whether it is attained. Given S=(−3,1].",
+  "guess": "1,attained",
+  "kind": "value",
+  "outcome": "$0,attained",
+  "op_line": "search('the supremum of S', q) and not search(r'S=\\[', q) and search(r'\\]', q) => interval_sup_oc(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℝ | -3 < v ∧ v ≤ 1} 1 := by\n  exact ⟨⟨by norm_num, le_rfl⟩, fun (v : ℝ) h1 => h1.2⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGreatest {v : ℝ | -3 < v ∧ v ≤ 1} v1) → v1 = 1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℝ | -3 < v ∧ v ≤ 1} v1) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsLUB {v : ℝ | -3 < v ∧ v ≤ 1} v1 ∧ v1 ∉ {v : ℝ | -3 < v ∧ v ≤ 1}) := by\n  rintro ⟨v1, h1, h2⟩\n  rw [h1.unique t.isLUB] at h2\n  exact h2 t.1\ntheorem htrv : type_of% (fun v1 => IsLUB {v : ℝ | -3 < v ∧ v ≤ 1} v1 ∧ v1 ∉ {v : ℝ | -3 < v ∧ v ≤ 1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "G",
+   "1"
+  ]
+ },
+ {
+  "stage": "52.5",
+  "lane": "rounded_closure_52_5",
+  "seed": 16,
+  "question": "Give the infimum of S and whether it is attained. Data: S=[−1,4].",
+  "guess": "−1,attained",
+  "kind": "value",
+  "outcome": "$0,attained",
+  "op_line": "search('the infimum of S', q) and search(r'S=\\[', q) and search(r'\\]', q) => interval_inf_cc(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | -1 ≤ v ∧ v ≤ 4} (-1) := by\n  exact ⟨⟨le_rfl, by norm_num⟩, fun (v : ℝ) h1 => h1.1⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | -1 ≤ v ∧ v ≤ 4} v1) → v1 = -1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | -1 ≤ v ∧ v ≤ 4} v1) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), IsGLB {v : ℝ | -1 ≤ v ∧ v ≤ 4} v1 ∧ v1 ∉ {v : ℝ | -1 ≤ v ∧ v ≤ 4}) := by\n  rintro ⟨v1, h1, h2⟩\n  rw [h1.unique t.isGLB] at h2\n  exact h2 t.1\ntheorem htrv : type_of% (fun v1 => IsGLB {v : ℝ | -1 ≤ v ∧ v ≤ 4} v1 ∧ v1 ∉ {v : ℝ | -1 ≤ v ∧ v ≤ 4}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "(-1)"
+  ]
+ },
+ {
+  "stage": "52.6.1",
+  "lane": "rounded_closure_52_6_1",
+  "seed": 1,
+  "question": "Geometric Series Gate. Sum the infinite geometric series, or state diverges. Given a=3, r=7/8.",
+  "guess": "24",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "geometric_sum_or_diverges(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : HasSum (fun n : ℕ => 3 * (7 / 8 : ℝ) ^ n) 24 := by\n  have h1 := (hasSum_geometric_of_lt_one (by norm_num : (0 : ℝ) ≤ 7 / 8) (by norm_num)).mul_left 3\n  rwa [show (3 : ℝ) * (1 - 7 / 8)⁻¹ = 24 by norm_num] at h1",
+  "checks": "theorem u : ∀ (v1 : ℝ), (HasSum (fun n : ℕ => 3 * (7 / 8 : ℝ) ^ n) v1) → v1 = 24 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => HasSum (fun n : ℕ => 3 * (7 / 8 : ℝ) ^ n) v1) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ (¬ Summable (fun n : ℕ => 3 * (7 / 8 : ℝ) ^ n)) := by\n  exact fun h => h t.summable",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "H",
+   "24"
+  ]
+ },
+ {
+  "stage": "52.6.1",
+  "lane": "rounded_closure_52_6_1",
+  "seed": 2,
+  "question": "Task (geometric Series Gate): Sum the infinite geometric series, or state diverges. Inputs: a=1, r=5/4.",
+  "guess": "diverges",
+  "kind": "verdict",
+  "outcome": "diverges",
+  "op_line": "geometric_sum_or_diverges(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ¬ Summable (fun n : ℕ => 1 * (5 / 4 : ℝ) ^ n) := by\n  rw [summable_mul_left_iff (by norm_num), summable_geometric_iff_norm_lt_one, Real.norm_eq_abs]\n  norm_num [abs_div]",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℝ), HasSum (fun n : ℕ => 1 * (5 / 4 : ℝ) ^ n) v1) := by\n  exact fun ⟨v1, h⟩ => t h.summable\ntheorem htrv : type_of% (fun v1 => HasSum (fun n : ℕ => 1 * (5 / 4 : ℝ) ^ n) v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "52.6.2",
+  "lane": "rounded_closure_52_6_2",
+  "seed": 1,
+  "question": "Task (finite Geometric Sum): Sum the first k terms of the geometric series. Inputs: a=2, r=1/4, k=3.",
+  "guess": "21/8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "finite_geometric_sum(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∑ i ∈ Finset.range 3, 2 * (1 / 4 : ℚ) ^ i = 21 / 8 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∑ i ∈ Finset.range 3, 2 * (1 / 4 : ℚ) ^ i = v1) → v1 = 21 / 8 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ∑ i ∈ Finset.range 3, 2 * (1 / 4 : ℚ) ^ i = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "21 / 8"
+  ]
+ },
+ {
+  "stage": "51.6",
+  "lane": "rounded_closure_51_6",
+  "seed": 1,
+  "question": "Number Theory Proof Assembly II. Solve the system for the least positive x, then count the divisors of x. Given x≡0 \\pmod{4}, x≡4 \\pmod{15}.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "crt_least_positive_divisor_count(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∃ y : ℕ, IsLeast {x : ℕ | 0 < x ∧ x % 4 = 0 ∧ x % 15 = 4} y ∧ (Nat.divisors y).card = 3 := by\n  refine ⟨4, ⟨by norm_num, ?_⟩, by decide +kernel⟩\n  intro y h1\n  simp only [Set.mem_setOf_eq] at h1\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∃ y : ℕ, IsLeast {x : ℕ | 0 < x ∧ x % 4 = 0 ∧ x % 15 = 4} y ∧ (Nat.divisors y).card = v1) → v1 = 3 := by\n  intro v1 h\n  obtain ⟨x, hx, hc⟩ := h\n  obtain ⟨y, hy, hd⟩ := t\n  rw [hx.unique hy] at hc\n  exact hc.symm.trans hd\ntheorem ht : type_of% (fun v1 => ∃ y : ℕ, IsLeast {x : ℕ | 0 < x ∧ x % 4 = 0 ∧ x % 15 = 4} y ∧ (Nat.divisors y).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ }
+]

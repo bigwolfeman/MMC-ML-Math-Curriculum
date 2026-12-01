@@ -1,0 +1,41 @@
+name: "stage10_full"
+description: "Stage 10: Circle Geometry Strategy"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "10.1"
+    description: "Inscribed angle and arc relations"
+  - stage_id: "10.2"
+    description: "Cyclic quadrilateral opposite angles"
+  - stage_id: "10.3"
+    description: "Tangent-chord angle relations"
+  - stage_id: "10.4"
+    description: "Intersecting chord power equations"
+  - stage_id: "10.5"
+    description: "Secant-tangent power equations"
+  - stage_id: "10.6"
+    description: "Equal tangent lengths"
+  - stage_id: "10.7"
+    description: "Equal-power/radical-axis equations"
+  - stage_id: "10.8"
+    description: "External secant-tangent arc-difference angles"
+  - stage_id: "10.9"
+    description: "Circle equations and line-circle intersections"

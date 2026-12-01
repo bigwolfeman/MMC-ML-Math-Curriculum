@@ -1,0 +1,126 @@
+# MORPH Seed — 2× CAPACITY DIAGNOSTIC (d=384, ~24M params)
+# =============================================================================
+# Purpose (2026-07-02): the pinned d=256 / 12M seed plateaus at ~0.12 gen_em on
+# stage 2.1 (teacher-forced loss 0.0000 but free-running emits degenerate C:00
+# carries + wrong sums — memorization without the carry-addition circuit). Data
+# and eval verified clean. The maintainer: "the model may be too small... double the size
+# and launch again" — expect dramatic uplift quickly, plateauing as we scale.
+#
+# This is a CAPACITY PROBE, not the transplant seed. It DOUBLES params via width
+# (d 256→384 = 1.5×; d²-scaled matrices ×2.25, d-scaled embeds ×1.5 → ~2.0× total)
+# and does NOT preserve the ×8 clone factors:
+#   - n_heads 2→3 so head_dim stays 64 (384/(compression2·heads3)); kernel-friendly
+#     and closest to the transplant regime, but 3 does not ×k→16 cloud heads.
+#   - d=384 is not cloud/8 (=256); channel_dims/d_ff below don't clone to d=2048.
+# If 2× rescues generation, the transplant-clean way to bank it is depth (needs a
+# small harness change to pass n_prelude/n_coda — they are factory-only today).
+#
+# IMPORTANT — how these keys reach the model (train_olympiad.py:2449-2473):
+#   The harness forwards ONLY d_model, n_heads, n_layers, d_ff, max_seq_len,
+#   window_size, dropout to ModelRegistry.create. The morph_seed factory, seeing
+#   d_model≠256, AUTO-derives channel_dims=(192,120,72), retention_heads=3,
+#   n_kv_heads=n_heads. The other model keys below are DOCUMENTATION of those
+#   derived values (they are NOT read from YAML).
+
+model:
+  vocab_size: 49169
+  d_model: 384               # 1.5× the 256 seed → ~2.0× total params
+  n_heads: 3                 # head_dim = 384/(2·3) = 64 (unchanged from the seed)
+  n_kv_heads: 3              # factory sets = n_heads (MHA); documentation only
+  n_layers: 8                # informational (4 prelude + 4 coda); factory ignores
+  d_ff: 1024                 # 8/3·384 rounded to 64 (passed by harness → factory)
+  max_seq_len: 512
+  window_size: 256
+
+  # Loop topology (factory defaults; documented)
+  n_prelude: 4
+  n_coda: 4
+  n_core: 0
+  channel_dims: [192, 120, 72]  # factory-derived (128,80,48)×384/256; sums to 384
+
+  compression: 2
+  csa_compress_ratio: 8
+  csa_top_k: 256
+  hca_compress_ratio: 256
+
+  lorentz_fraction: 0.25
+  bigram_hash_vocab: 0
+
+  retention: true
+  retention_heads: 3         # factory-derived 384//128 = 3 (GLA state dim 128)
+
+  ternary: true
+  ternary_scope: backbone
+  ternary_scale_group: tensor
+  embed_quant: int6
+  attn_proj_quant: "off"
+
+  use_kernels: false         # reference paths + DISABLE_FUSED_KERNELS (wrapper) + compile
+  compile_mode: max-autotune # inductor fusion (recompiles for the new d=384 shapes)
+  seq_pad_multiple: 256
+
+  dropout: 0.0
+
+teacher_forcing:
+  enabled: false
+
+  max_grad_norm: 1.0
+
+training:
+  batch_size: 64
+  seq_len: 512
+
+  learning_rate: 3.0e-4
+
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+  max_steps: 1000000
+  warmup_steps: 1000
+
+  use_amp: true
+  gradient_checkpointing: false
+
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  window_size: 1000
+  eval_window: 3
+  eval_aime_threshold: 0.92
+  eval_loss_threshold: 0.5
+  grok_threshold: 0.003
+  grok_window: 600
+
+checkpointing:
+  checkpoint_dir: "checkpoints/morph_seed_2x_d384"
+  save_every: 10000
+  keep_last: 5
+
+logging:
+  log_every: 10
+  eval_every: 100
+
+wandb:
+  project: "olympiad-ai"
+  tags:
+    - "morph-seed"
+    - "curriculum"
+    - "math"
+    - "ternary-qat"
+    - "d384"
+    - "2x-capacity-probe"
+
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v1
+
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

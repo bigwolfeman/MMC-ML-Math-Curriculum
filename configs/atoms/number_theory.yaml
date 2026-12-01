@@ -1,0 +1,1282 @@
+domain: number_theory
+version: 1
+maintainer_notes: >
+  Scope: bands 8 (Number Theory Strategy), 16 (Advanced Number Theory
+  Strategy), 23 (Number Theory Theorem Families), 50 (Number Theory Theorem
+  Selection), 51 (Number Theory Proof Assembly) — 44 stage ids total, all
+  read at source (strategy.py, advanced_strategy.py, theorem_families.py,
+  rounded_closure_bandc.py). Number theory is heavily represented at the
+  competition tier per the maintainer's instruction; tiered generously.
+
+  **Cross-domain boundary with `discrete_algebra.yaml`** (wave 1, read
+  first): that file already claims `da.mod.euler_totient`,
+  `da.mod.fermat_little_theorem`, `da.mod.eulers_theorem`,
+  `da.mod.wilson_theorem`, `da.mod.crt`, `da.mod.order_mod_n`,
+  `da.mod.primitive_root_mod_n` (gap there), `da.mod.discrete_log_lite` (gap
+  there), `da.mod.quadratic_residue_legendre`,
+  `da.mod.multiplicative_group_structure_zn` (gap there), and
+  `da.mod.multiplicative_functions`. None of those ids are duplicated here.
+  Where this band's stages produce ADDITIONAL evidence for those atoms
+  beyond what `discrete_algebra.yaml` cites, it is recorded below as a
+  cross-reference note, not a new atom:
+    - `da.mod.order_mod_n`: also fully implemented at 50.2/50.2.1-4 (order
+      coprimality/minimality/divisibility-index/cycle-ledger lanes),
+      `rounded_closure_bandc.py:1666-1781`, not just 16.3.
+    - `da.mod.fermat_little_theorem` / `da.mod.eulers_theorem` /
+      `da.mod.wilson_theorem`: also implemented at 16.3
+      (`advanced_strategy.py:592-746`, the SAME class also drives 16.11's
+      atoms under a different stage id) and 50.3/50.3.1-4
+      (`rounded_closure_bandc.py:1804-1931`).
+    - `da.mod.crt`: also implemented at 16.9 (non-coprime, 3 lanes),
+      51.1 (non-coprime, bandc), and 23.3 (genuinely n-ary: a 3-congruence
+      pairwise-compatibility graph, `theorem_families.py:1402-1478` — a real
+      generalization past the pairwise case `da.mod.crt`'s evidence covers).
+    - `da.mod.multiplicative_functions`: also implemented at 51.4
+      (`rounded_closure_bandc.py:2377-2411`, τ/σ merge over a coprime
+      product) — same atom, same coprime-decomposition shortcut.
+
+  **Legacy dead code inside `number_theory/`.** Five files in this package
+  — `gcd_lcm.py`, `divisibility.py`, `primes.py`, `modular.py`,
+  `diophantine.py` — are NOT part of the active curriculum: every generator
+  in them hardcodes `stage = -2  # DEPRECATED: use Stage 8 strategy
+  substages instead`, so `GeneratorRegistry.for_stage` never returns them
+  for any live stage id. This matters for the inventory because
+  `divisibility.py` is the ONLY place in the entire generator tree that
+  implements digit-sum-based divisibility rules (2/3/4/5/6/8/9/10/11) —
+  `grep -rl digit_sum src/olympiad_data/generators` returns nothing outside
+  this dead file. Those atoms are therefore real GAPS in the trained
+  curriculum despite the code existing, and are marked `gap` below with the
+  dead file cited as "implemented but unreachable," not as coverage.
+
+  **Class A/B/C findings** (see SCHEMA and root CLAUDE.md's own "Wrapper-
+  that-wraps-nothing" section, which already names part of this):
+
+  - **Class C confirmed, 6 stage ids, 0 new math**: 23.1, 23.4, 23.5, 23.6,
+    23.9, 23.11 are byte-for-byte `class Foo23X(Foo16Y): stage -> "23.X"`
+    with NO method overrides (`theorem_families.py:1327-1332` [23.1 wraps
+    16.11], `:1481-1486` [23.4 wraps 16.12], `:1488-1493` [23.5 wraps
+    16.13], `:1495-1499` [23.6 wraps 16.17], `:1659-1665` [23.9 wraps
+    16.14], `:1770-1774` [23.11 wraps 16.16]). Six curriculum stage ids,
+    zero incremental atoms. This is the exact population root CLAUDE.md's
+    "19 stages are 3 generators" section already names for band 23; this
+    inventory independently re-derived and confirms all six.
+  - **Class B, "Infinite Descent Atoms" (51.2 family) is not infinite
+    descent.** 51.2/51.2.1-4 (`rounded_closure_bandc.py:2164-2262`) are
+    titled as a descent family but the computation is a mechanical Euclidean
+    division-chain, a halving iteration, or a p-adic valuation strip —
+    reporting the terminal value or step count. None of the four lanes
+    constructs a minimal-counterexample assumption, a forced-smaller
+    solution, or a contradiction. Contrast with 16.4/23.7
+    (`advanced_strategy.py:754-877`, `theorem_families.py:1502-1585`), which
+    DO run the genuine descent argument (assumed-minimal y, forced
+    divisibility, strictly smaller pair, contradiction). See
+    `nt.proof.descent_mechanized_iteration` vs `nt.proof.infinite_descent`
+    below — same curriculum word, two different mathematical objects.
+  - **Class B, "Vieta Jumping" never touches a Diophantine equation.**
+    Every Vieta-jumping instance in the corpus — 16.5
+    (`advanced_strategy.py:884-1008`), 23.8
+    (`theorem_families.py:1588-1656`), and 51.3/51.3.1-4
+    (`rounded_closure_bandc.py:2265-2374`) — is "given a monic (or
+    nonmonic) quadratic $t^2-St+P=0$ with one stated root, use Vieta's
+    formulas to find the other root, then gate on integrality/positivity."
+    The actual olympiad technique this name refers to (fix one variable in
+    a symmetric parametrized Diophantine equation such as
+    $k=(a^2+b^2)/(ab+1)$, treat it as a quadratic in the other variable,
+    and use the second Vieta root to descend to a smaller solution,
+    contradiction) never appears: no stage constructs the parametrized
+    equation, the parameter $k$, or links the "smaller root" back to a
+    smaller SOLUTION of that equation. What is taught is plain Vieta's
+    formulas plus two genuinely useful descent-flavored gates (integrality,
+    positivity) — real, but not Vieta jumping. Marked `partial` /
+    `title_only` split below.
+
+  Reported to vlt thread `atom-inventory` per the audit brief.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Divisibility & residue basics
+  # ---------------------------------------------------------------------
+  - id: nt.div.rule_last_digit
+    name: Divisibility by 2, 5, 10 (last-digit rule)
+    statement: "n divisible by 2/5/10 iff last digit is even / in {0,5} / 0"
+    tier: core
+    why: >
+      Most basic number-sense fact a general assistant is expected to state
+      without computing a full division; base case for the digit-based
+      divisibility family.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rl digit_sum src/olympiad_data/generators` finds only
+      `number_theory/divisibility.py:22` (`digit_sum`) and
+      `:165-185` (the divisor==2 branch), `:232-252` (divisor==5),
+      `:318-329` (divisor==10). That whole class carries
+      `stage = -2  # DEPRECATED: use Stage 8 strategy substages instead`
+      (`divisibility.py:58-59`) and is never returned by
+      `GeneratorRegistry.for_stage` for any live stage. Bands 8/16/23/50/51
+      never re-implement it; no stage asks "is N divisible by 2/5/10."
+    notes: Implemented, but dead code — see maintainer_notes.
+
+  - id: nt.div.rule_digit_sum
+    name: Divisibility by 3, 9 (digit-sum rule)
+    statement: "n divisible by 3/9 iff digit_sum(n) divisible by 3/9"
+    tier: core
+    why: Standard mental-math shortcut; direct prerequisite for casting-out-nines.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "divisibility.py:187-208 (div 3), :295-316 (div 9) — same dead-code status as nt.div.rule_last_digit."
+
+  - id: nt.div.rule_last_k_digits
+    name: Divisibility by 4, 8 (last-two/three-digit rule)
+    statement: "n divisible by 4/8 iff last 2/3 digits form a number divisible by 4/8"
+    tier: core
+    why: Standard shortcut avoiding full long division on large n.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "divisibility.py:210-231 (div 4), :273-294 (div 8) — dead code, same as above."
+
+  - id: nt.div.rule_alternating_sum
+    name: Divisibility by 11 (alternating digit-sum rule)
+    statement: "n divisible by 11 iff alternating_digit_sum(n) divisible by 11"
+    tier: core
+    why: Completes the standard small-divisor rule set; direct precursor to
+      base-11 place-value reasoning.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "divisibility.py:27-30 `alternating_digit_sum`, :330-360 — dead code, same as above."
+
+  - id: nt.div.rule_composite_via_coprime_factors
+    name: Divisibility by a composite (e.g. 6) via coprime sub-tests
+    statement: "n divisible by ab (gcd(a,b)=1) iff n divisible by a AND by b"
+    tier: core
+    why: Bridges single-prime-power divisibility rules to arbitrary composite
+      divisors; a genuinely different (AND-combination) atom from any single rule.
+    prereqs: [nt.div.rule_last_digit, nt.div.rule_digit_sum]
+    status: gap
+    covered_by: []
+    evidence: "divisibility.py:254-271 (divisor==6 branch checks div-by-2 AND div-by-3) — dead code, same status."
+
+  - id: nt.div.residue_case_split
+    name: Exhaustive residue case-split (build the square-residue table mod m)
+    statement: "enumerate n≡0,...,m-1, tabulate n² mod m for each, read off the achievable residue set"
+    tier: core
+    why: >
+      The proof-by-cases workhorse underlying every "which residues are
+      squares mod m" and "is r achievable" question; distinct from
+      Legendre's criterion because it needs no primality of m and produces
+      the full table, not a single symbol value.
+    prereqs: []
+    status: covered
+    covered_by: ["8.1"]
+    evidence: >
+      strategy.py:134-255 `ResidueClassCasesGenerator` — full case-split
+      lane builds `square_residues = sorted({(r*r)%m for r in residues})`
+      then a converse lane (`converse_residue`, lines 137-178) asks whether
+      a target IS in that set (yes with witness / no with the table cited
+      as the refutation), plus boundary (`n≡-1`) and negative-residue
+      normalization lanes.
+
+  - id: nt.div.negative_residue_normalization
+    name: Reduce a negative residue class before computing
+    statement: "n ≡ -k (mod m) should be normalized to n ≡ m-k (mod m) before squaring/multiplying"
+    tier: core
+    why: >
+      Common source of sign errors; a genuinely separate step from the
+      residue-table atom (normalize THEN look up), reusable anywhere a
+      negative representative appears.
+    prereqs: []
+    status: covered
+    covered_by: ["8.1"]
+    evidence: >
+      strategy.py:106-132, 218-227 `ResidueClassCasesGenerator._negative_residue`
+      — `raw = -rng.choice(...)`, trace line
+      `{raw} \equiv {residue} \pmod{m}` shown as its own derivation step
+      before squaring.
+
+  - id: nt.div.divisibility_constraint_solve
+    name: Solve a linear divisibility constraint m ∣ a(n-r) for the residue class of n
+    statement: "m ∣ a(n-r) ⟺ n ≡ r (mod m/gcd(a,m)), lifted to the residue set mod m"
+    tier: core
+    why: >
+      The general form behind "find all n such that ..." divisibility
+      questions; distinct from plain linear-congruence solving because the
+      unknown coefficient sits with a shifted variable, not a bare
+      congruence.
+    prereqs: [nt.euclid.algorithm]
+    status: covered
+    covered_by: ["8.5"]
+    evidence: >
+      strategy.py:764-915 `DivisibilityConstraintsGenerator` — `g=gcd(a,m)`,
+      `reduced_mod=m/g`, residue set lifted via
+      `{(r+k*reduced_mod)%m for k in range(g)}`; candidate-accept/reject
+      lanes independently re-derive the remainder rather than restate the
+      verdict.
+
+  - id: nt.div.modular_contradiction_proof
+    name: Prove non-existence via a modular obstruction (general pattern)
+    statement: "if the claimed value's residue is absent from the achievable residue set mod m, no solution exists"
+    tier: core
+    why: >
+      The template every non-existence proof in this corpus follows
+      (mod-4 sum-of-squares, gcd-based linear-congruence rejection, CRT
+      incompatibility); worth its own atom as the unifying pattern, distinct
+      from any one instance.
+    prereqs: [nt.div.residue_case_split]
+    status: covered
+    covered_by: ["8.2"]
+    evidence: >
+      strategy.py:258-445 `ModularContradictionGenerator` — 4 lanes (square
+      mod-m impossibility, sum-of-two-squares mod-4, linear-congruence gcd
+      gate, incompatible CRT pair), each ending `answer="no solution"` /
+      `"no integer solutions"`.
+    notes: >
+      All 4 lanes of this stage converge on one of two constant answer
+      strings ("no solution" / "no integer solutions") regardless of the
+      sampled data — every branch is a refutation by construction, so the
+      10x-weighted answer token is trivially guessable here specifically
+      (not a `title_only`/gap issue, but worth flagging for the RL
+      `final_answer_exactness` route: this stage's answer is reward-hackable
+      by a constant-output policy). Distinct from the genuinely computed
+      residue-table derivation, which does vary per instance.
+
+  # ---------------------------------------------------------------------
+  # GCD / Euclidean machinery
+  # ---------------------------------------------------------------------
+  - id: nt.euclid.algorithm
+    name: Euclidean algorithm (explicit division chain to gcd)
+    statement: "gcd(a,b): repeat (a,b) → (b, a mod b) until b=0; gcd = final a"
+    tier: core
+    why: >
+      The base computational procedure for every gcd-dependent atom below
+      (Bezout, linear Diophantine, linear congruences, CRT, Pell
+      normalization).
+    prereqs: []
+    status: covered
+    covered_by: ["51.2"]
+    evidence: >
+      rounded_closure_bandc.py:2133-2138 `_euclid_chain` — full
+      `(dividend, divisor, quotient, remainder)` chain; `_b_51_2` (lines
+      2164-2178) renders each division as its own `rw` line
+      `{X}={Q}·{Y}+{R} → ({Y},{R})`, terminates on remainder 0, gcd cross-
+      checked by `g∣a, g∣b`.
+    notes: >
+      8.3 (`GcdEuclideanStructureGenerator`) computes gcd of LINEAR FORMS
+      (`gcd(n+a, n+a+gap)`) via the difference-divides argument, a related
+      but distinct derivation from the raw division chain — see
+      `nt.div.gcd_of_linear_forms` neighbor note; it does not itself run
+      the division chain shown here.
+
+  - id: nt.euclid.step_count
+    name: Number of division/halving/valuation steps to termination
+    statement: "count the iterations of a terminating map (Euclidean division, ⌊x/2⌋, or x/p while p∣x) before it halts"
+    tier: competition
+    why: >
+      A distinct deliverable from the terminal VALUE (gcd, or v_p) — this is
+      "how many steps," used for termination/complexity arguments and as the
+      measure function in a genuine descent proof.
+    prereqs: [nt.euclid.algorithm]
+    status: covered
+    covered_by: ["51.2.1", "51.2.2", "51.2.3", "51.2.4"]
+    evidence: >
+      rounded_closure_bandc.py:2181-2200 `_b_51_2_1` (halving, ⌊x/2⌋, counts
+      steps to reach 1), `:2203-2223` `_b_51_2_2` (Euclidean division-chain
+      step count), `:2226-2245` `_b_51_2_3` (p-adic valuation via repeated
+      division, step count = v_p), `:2248-2262` `_b_51_2_4` (same Euclidean
+      chain, reports the lex-minimal terminal PAIR instead of a count).
+    notes: >
+      **Class B — see maintainer_notes.** The curriculum calls this cluster
+      "Infinite Descent Atoms" (51.2's title) and the certification/route
+      label is `"descent"`, but every lane here is a mechanical
+      division/halving/valuation ITERATION with no minimal-counterexample
+      framing, no forced-smaller-solution argument, and no contradiction —
+      it is the Euclidean algorithm / valuation-stripping wearing a
+      descent-shaped word. Kept as its own atom (it is a real, useful, and
+      correctly-derived computation) but must not be cited as evidence for
+      `nt.proof.infinite_descent`.
+
+  - id: nt.euclid.lcm_via_gcd_formula
+    name: Compute lcm(a,b) via lcm(a,b) = a·b / gcd(a,b)
+    statement: "lcm(a,b) = a·b / gcd(a,b)"
+    tier: core
+    why: >
+      Named scope item (gcd/lcm); LCM is the modulus of a merged non-
+      coprime CRT system, so it is mathematically load-bearing throughout
+      16.7/16.9/51.1, but the formula itself is never taught as its own
+      derivation step.
+    prereqs: [nt.euclid.algorithm]
+    status: gap
+    covered_by: []
+    evidence: >
+      advanced_strategy.py:202-213 `_crt_residue` computes
+      `lcm = m1 * reduced_m2` internally and returns it; the trace at
+      `:1252` (`CrtConstructionGenerator._compatible`) jumps directly from
+      `gcd(m1,m2)=...` to `x≡x mod {lcm}` — the VALUE of lcm appears in the
+      merged modulus, but `lcm(a,b)=a·b/gcd(a,b)` is never rendered as its
+      own rewrite line, and no stage in 8/16/23/50/51 asks "compute
+      lcm(a,b)" as a standalone goal (the deprecated `gcd_lcm.py:24-26`
+      `lcm()` + `:209-388` `LCMGenerator` is the only place the formula is
+      explicit, and it is dead code, `stage=-2`).
+
+  - id: nt.euclid.gcd_of_linear_forms
+    name: gcd of two linear forms in n via the difference-divides argument
+    statement: "gcd(n+a, n+b) divides (n+b)-(n+a) = b-a; reduce to gcd(n+a mod (b-a), b-a)"
+    tier: core
+    why: >
+      A genuinely different derivation route from the raw Euclidean chain —
+      the key move is "g divides the CONSTANT difference," not iterated
+      division of two known integers; common in "find gcd(n+k, n+j) for all
+      n" olympiad questions.
+    prereqs: []
+    status: covered
+    covered_by: ["8.3"]
+    evidence: >
+      strategy.py:448-608 `GcdEuclideanStructureGenerator` — `g ∣
+      (n+base+gap)-(n+base) = gap` shown as its own line before reducing to
+      a residue lookup; consecutive-shift lane proves g=1 by `g∣1`.
+
+  - id: nt.euclid.extended_bezout
+    name: Extended Euclidean algorithm (Bezout coefficients)
+    statement: "recursively compute x,y with ax+by=gcd(a,b) alongside the Euclidean recursion"
+    tier: core
+    why: >
+      Direct prerequisite for the linear Diophantine general solution, the
+      modular-inverse construction, and every "produce x,y with ax+by=c"
+      atom.
+    prereqs: [nt.euclid.algorithm]
+    status: covered
+    covered_by: ["8.6"]
+    evidence: >
+      strategy.py:41-45 `_extended_gcd` (genuine recursive extended
+      Euclidean algorithm) — called at `:954` inside
+      `DiophantineFamilyGenerator`, coefficients scaled and checked at
+      `:1125-1127`.
+    notes: >
+      16.6 (`GcdNormalizationGenerator`, `advanced_strategy.py:1034-1049`)
+      finds an equivalent Bezout witness pair by BRUTE-FORCE SEARCH
+      (`for x in range(-20,21): ...`) rather than running the extended
+      Euclidean recursion — a different method producing the same kind of
+      certificate. Both are cited under `nt.mod.modular_inverse` /
+      `nt.dioph.linear_diophantine_general_solution` as evidence, but the
+      brute-force lane does not itself teach the extended-Euclidean
+      RECURSION.
+
+  # ---------------------------------------------------------------------
+  # Modular arithmetic beyond the discrete_algebra carve-out
+  # ---------------------------------------------------------------------
+  - id: nt.mod.modular_inverse
+    name: Modular inverse via a verified certificate (a·u = k·m+1)
+    statement: "u is the inverse of a mod m iff gcd(a,m)=1 and a·u ≡ 1 (mod m); exhibit u and the certificate a·u=k·m+1"
+    tier: core
+    why: >
+      Direct prerequisite for linear-congruence solving and CRT
+      construction; the certificate line (not a materialized inverse) is
+      what makes this a real derivation rather than a magic jump.
+    prereqs: [nt.euclid.extended_bezout]
+    status: covered
+    covered_by: ["16.7", "16.10"]
+    evidence: >
+      advanced_strategy.py:216-219 `_mod_inverse`, consumed at
+      `:1285-1310` `CrtConstructionGenerator._inverse_exists` (gate
+      gcd=1, certificate `a·inverse=product=modulus·k+1`, `_inverse_blocked`
+      at `:1312-1334` rejects when gcd>1); `theorem_families.py:417-428`
+      `ModularInverseGcdGenerator._build` — identical certificate shape,
+      independently implemented (systemic duplication, not itself a defect).
+
+  - id: nt.mod.linear_congruence_general_solution
+    name: Solve ax ≡ b (mod n) in general (gcd may exceed 1)
+    statement: "ax≡b (mod n) solvable iff gcd(a,n) ∣ b; then gcd(a,n) solutions mod n, spaced by n/gcd(a,n)"
+    tier: core
+    why: >
+      The general linear-congruence solver (multiple solutions, or none) —
+      distinct from `nt.mod.modular_inverse`, which only covers the
+      gcd(a,n)=1 single-solution case.
+    prereqs: [nt.euclid.algorithm, nt.mod.modular_inverse]
+    status: covered
+    covered_by: ["16.10", "23.2"]
+    evidence: >
+      theorem_families.py:141-152 `_linear_congruence_solutions` (reduces by
+      gcd, inverts the reduced coefficient, lifts to `gcd` solutions mod n);
+      `:369-388` `ModularInverseGcdGenerator._build` (linear_congruence_many
+      lane); 23.2 (`NonCoprimeLinearCongruencesGenerator`,
+      `:1334-1399`) ADDS a genuinely new `linear_congruence_none` lane (gcd
+      ∤ b, no solution) not present in the 16.10 parent — not a pure
+      title_only wrapper like its five band-23 siblings.
+    notes: >
+      8.5 (`DivisibilityConstraintsGenerator`) is the shifted-variable
+      special case `m∣a(n-r)`; cited separately under
+      `nt.div.divisibility_constraint_solve` because the unknown sits in a
+      shift, not a bare congruence.
+
+  - id: nt.mod.quadratic_residue_table_general_modulus
+    name: Solve x² ≡ a (mod m) by table lookup for GENERAL (not necessarily prime) m
+    statement: "tabulate {x² mod m : x=0,...,m-1}; a is solvable iff a is in the table, with roots read off directly"
+    tier: core
+    why: >
+      Complements `da.mod.quadratic_residue_legendre` (prime modulus, Euler
+      criterion): this atom is the brute-enumeration solver that also works
+      for COMPOSITE m, where the Legendre symbol does not directly apply.
+    prereqs: [nt.div.residue_case_split]
+    status: covered
+    covered_by: ["16.1", "50.4", "50.5"]
+    evidence: >
+      advanced_strategy.py:335-373 `ModularObstructionGenerator._square_mod`
+      — modulus drawn from {4,8,9,16} (composite AND non-prime-power mixed),
+      roots exhibited via `_square_roots`, "no solution" branch when the
+      target is absent; `rounded_closure_bandc.py:1937-1981` `_b_50_4` same
+      pattern (comment at 1938-1941 explicitly documents dropping m=3,4 to
+      avoid a root==target guessability collapse); `:1987-2019` `_b_50_5`
+      is the PRIME-modulus special case of the same table method (drawn
+      from residues AND non-residues, not via Euler's criterion).
+
+  - id: nt.mod.exponent_theorem_auto_routing
+    name: Auto-select Fermat vs Euler by modulus primality, then reduce
+    statement: "given (a,E,n): gate gcd(a,n)=1, then if n prime use period n-1 (Fermat) else period φ(n) (Euler), reduce E mod period"
+    tier: competition
+    why: >
+      A genuinely different skill from "apply Fermat" or "apply Euler" when
+      TOLD which theorem to use — here the modulus's primality must first
+      be recognized to pick the right period, which is the actual
+      difficulty in an un-cued exponent-reduction problem.
+    prereqs: [nt.euclid.algorithm]
+    status: covered
+    covered_by: ["50.3", "50.3.4"]
+    evidence: >
+      rounded_closure_bandc.py:1804-1844 `_b_50_3` — `roll` branches into a
+      gcd-reject lane, a prime-modulus lane (`route="fermat"`, period=n-1),
+      or a composite-coprime lane (`route="euler"`, period=φ(n), factoring
+      shown via `_factstr`); `:1906-1931` `_b_50_3_4` is the same routing
+      with the answer being the REDUCED EXPONENT itself rather than the
+      final residue.
+    notes: >
+      The underlying theorems (Fermat's little theorem, Euler's theorem)
+      are `da.mod.fermat_little_theorem` / `da.mod.eulers_theorem` in
+      `discrete_algebra.yaml`; this atom is specifically the ROUTING
+      decision between them, which those atoms' evidence does not exercise.
+
+  - id: nt.mod.theorem_selection_with_distractors
+    name: Select the correct first-move theorem among competing candidates, reject a stated distractor
+    statement: "given ungrounded-looking data, identify which theorem family's preconditions match (CRT / valuation / inverse / residue) and state why a named rival theorem does not apply"
+    tier: competition
+    why: >
+      A genuine route-selection atom: distinct from applying any one
+      theorem, this is "recognize which theorem this problem even is,"
+      directly relevant to the RL action space's selection layer even
+      though the project's own contract assigns broad method-selection to
+      RL rather than pretraining.
+    prereqs: [nt.mod.modular_inverse, nt.valuation.p_adic_valuation]
+    status: covered
+    covered_by: ["16.18"]
+    evidence: >
+      theorem_families.py:1246-1324 `NtRecognitionDistractorsGenerator` —
+      4 lanes each state `first_move` (the correct route) and `reject_reason`
+      (why a NAMED rival, e.g. "wilson", "vieta", "crt", "euler", fails its
+      own precondition on this instance); answer is the theorem NAME, not a
+      numeric result.
+    notes: >
+      Worth flagging against THE PRETRAINING CONTRACT in the project
+      CLAUDE.md ("method selection is an RL job, not a pretraining job") —
+      this stage is pretraining doing a selection task. It is internally
+      consistent (the question DOES disclose which data belongs to which
+      candidate, so the trace shape is still fully determined), but it sits
+      right at the boundary the contract describes.
+
+  - id: nt.mod.crt_multiway_compatibility_graph
+    name: n-ary (3+) CRT compatibility audit via pairwise shared-gcd edges
+    statement: "a system of k>2 congruences merges to one class iff every PAIR of congruences is compatible mod their shared gcd"
+    tier: competition
+    why: >
+      A genuine generalization of pairwise CRT (`da.mod.crt`) to 3+
+      simultaneous congruences, including duplicate-node and shared-gcd-
+      chain edge cases that never arise with only 2 congruences.
+    prereqs: []
+    status: covered
+    covered_by: ["23.3"]
+    evidence: >
+      theorem_families.py:1402-1478 `CrtCompatibilityGraphGenerator` — 4
+      lanes over 3 congruences (`compatible_graph`, `incompatible_graph`,
+      `duplicate_node`, `shared_gcd_chain`), every pairwise edge computed
+      and listed (`edge_checks`, lines 1444-1448) before the merge/reject
+      verdict.
+
+  - id: nt.mod.quadratic_reciprocity_law
+    name: Law of quadratic reciprocity
+    statement: "for odd primes p,q: (p/q)(q/p) = (-1)^((p-1)/2·(q-1)/2)"
+    tier: competition
+    why: >
+      The standard tool for evaluating a Legendre symbol with a large prime
+      argument without brute-force table enumeration; a defining olympiad
+      number-theory technique.
+    prereqs: [da.mod.quadratic_residue_legendre]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rli reciprocity src/olympiad_data/generators` returns nothing.
+      Not present anywhere in the tree; every QR stage (16.1, 16.13, 50.4,
+      50.5, 23.5) uses brute enumeration or Euler's criterion, never the
+      reciprocity law.
+
+  - id: nt.mod.jacobi_symbol
+    name: Jacobi symbol (Legendre symbol generalized to odd composite denominators)
+    statement: "(a/n) for odd n via multiplicativity over n's prime factorization; agrees with Legendre symbol when n is prime"
+    tier: advanced
+    why: >
+      Needed to run reciprocity-style arguments when the modulus is not
+      known to be prime; natural extension once Legendre symbol and
+      multiplicative functions both exist.
+    prereqs: [da.mod.quadratic_residue_legendre, nt.mod.quadratic_reciprocity_law]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rli jacobi src/olympiad_data/generators` returns nothing."
+
+  # ---------------------------------------------------------------------
+  # p-adic valuation / lifting-the-exponent
+  # ---------------------------------------------------------------------
+  - id: nt.valuation.p_adic_valuation
+    name: p-adic valuation v_p(n) via factor ladder
+    statement: "v_p(n) = largest k with p^k ∣ n, computed by repeated division"
+    tier: core
+    why: >
+      Base valuation atom; direct prerequisite for LTE, for the
+      divisor-function formulas, and for prime-factorization-based
+      reasoning generally.
+    prereqs: []
+    status: covered
+    covered_by: ["8.4", "50.1", "51.2.3"]
+    evidence: >
+      strategy.py:611-761 `PrimeValuationGenerator` — `v_p(n1)` and `v_p(n2)`
+      each derived, then combined via the product-power rule (see next
+      atom); `rounded_closure_bandc.py:1600-1622` `_b_50_1` valuation lane
+      (division ladder rendered line-by-line); `:2226-2245` `_b_51_2_3`
+      same computation framed as a "descent depth."
+
+  - id: nt.valuation.valuation_of_products_and_powers
+    name: Valuation is additive over products and scales over powers
+    statement: "v_p(A^r · B^s) = r·v_p(A) + s·v_p(B)"
+    tier: core
+    why: >
+      The composition rule that lets valuation be computed on a compound
+      expression rather than only on a bare integer; also the precondition-
+      comparison device behind "does p^k divide N" threshold questions.
+    prereqs: [nt.valuation.p_adic_valuation]
+    status: covered
+    covered_by: ["8.4"]
+    evidence: >
+      strategy.py:739-761 `PrimeValuationGenerator.generate_reasoning` —
+      `v_p(A^rB^s)=r·v_p(A)+s·v_p(B)` stated as its own rewrite line, then
+      instantiated; the threshold-comparison lane (`divisibility_threshold`;
+      `threshold_accept/reject` merged into it by D-76, 2026-10-06) reuses the
+      same sum and only adds the final comparison, so treated as one atom per
+      the "same route" rule.
+
+  - id: nt.valuation.lte_odd_prime
+    name: Lifting the exponent (odd prime, p ∣ a-b branch)
+    statement: "for odd prime p, p∤a, p∤b, p∣a-b: v_p(a^n-b^n) = v_p(a-b) + v_p(n)"
+    tier: competition
+    why: Named scope item; a standard high-leverage olympiad exponent tool.
+    prereqs: [nt.valuation.p_adic_valuation]
+    status: covered
+    covered_by: ["16.2", "50.1"]
+    evidence: >
+      advanced_strategy.py:482-512 `ValuationLiftingGenerator._lte_odd` —
+      gate `p∣base-1` shown, `v_p(base-1)` and `v_p(exponent)` each
+      derived then summed; `rounded_closure_bandc.py:1623-1644` `_b_50_1`
+      second lane, same formula, constructed so `a=b+p` guarantees the
+      gate.
+
+  - id: nt.valuation.lte_p2_special_case
+    name: Lifting the exponent (p=2 special case)
+    statement: "for odd a, even n: v_2(a^n-1) = v_2(a-1) + v_2(a+1) + v_2(n) - 1"
+    tier: competition
+    why: >
+      p=2 requires a genuinely different formula from the odd-prime LTE
+      branch (extra v_2(a+1) term, minus 1) — a common trap if treated as a
+      special case of the general rule rather than its own identity.
+    prereqs: [nt.valuation.lte_odd_prime]
+    status: covered
+    covered_by: ["16.2", "16.17"]
+    evidence: >
+      advanced_strategy.py:514-540 `ValuationLiftingGenerator._lte_p2` —
+      all three valuations (`v_2(a-1)`, `v_2(a+1)`, `v_2(n)`) derived
+      separately then combined via the `-1` formula;
+      `theorem_families.py:1199-1217` `PadicEdgeCasesGenerator` else-branch,
+      same formula via the shared `_lte_power_difference` helper
+      (`theorem_families.py:172-185`).
+
+  - id: nt.valuation.lte_domain_and_precondition_gates
+    name: LTE precondition/domain audits (branch legality, v_p(0) undefined)
+    statement: "LTE's odd-prime branch requires p∣a-b; its p=2 branch requires odd base AND even exponent; v_p(0) is undefined (unbounded)"
+    tier: competition
+    why: >
+      The gate-only half of LTE — recognizing when a branch does NOT apply
+      is as important as running the formula, and is a separate failure
+      mode from a wrong arithmetic answer.
+    prereqs: [nt.valuation.lte_odd_prime, nt.valuation.lte_p2_special_case]
+    status: covered
+    covered_by: ["16.2", "16.17", "23.6"]
+    evidence: >
+      advanced_strategy.py:542-585 `ValuationLiftingGenerator._zero` (v_p(0)
+      unbounded → "undefined") and `_precondition` (p∤a-1 → branch
+      rejected, not "no answer"); `theorem_families.py:1140-1198`
+      `PadicEdgeCasesGenerator` (`zero_reject`, `lte_invalid`,
+      `p2_odd_exponent_invalid` lanes) — 23.6 is a pure stage-id wrapper of
+      this class (`:1495-1499`), no new math.
+
+  - id: nt.valuation.legendres_formula_factorial
+    name: "Legendre's formula: v_p(n!) via the digit/floor-sum"
+    statement: "v_p(n!) = Σ_{i≥1} ⌊n/p^i⌋"
+    tier: competition
+    why: >
+      The standard tool for factorial-valuation questions (trailing zeros,
+      binomial-coefficient divisibility via Kummer's theorem); distinct
+      from `nt.valuation.p_adic_valuation`, which only values a single
+      integer, not a factorial.
+    prereqs: [nt.valuation.p_adic_valuation]
+    status: gap
+    covered_by: []
+    evidence: >
+      No generator computes v_p(n!) or uses a floor-sum over powers of p;
+      `grep -rli "n!" number_theory/*.py` and a factorial-valuation search
+      both return nothing. 8.4/50.1 value products and powers of GIVEN
+      integers, never a factorial.
+
+  # ---------------------------------------------------------------------
+  # Diophantine equations
+  # ---------------------------------------------------------------------
+  - id: nt.dioph.linear_diophantine_general_solution
+    name: General integer solution of ax+by=c
+    statement: "solvable iff gcd(a,b)∣c; then x=x0+（b/g)t, y=y0-(a/g)t for a Bezout particular solution (x0,y0)"
+    tier: core
+    why: >
+      Named scope item; the standard parametrized-family answer format for
+      a linear Diophantine equation, as opposed to a single particular
+      solution.
+    prereqs: [nt.euclid.extended_bezout]
+    status: covered
+    covered_by: ["8.6", "16.6"]
+    evidence: >
+      strategy.py:918-1137 `DiophantineFamilyGenerator` — `integer_family`
+      lane derives the full family with the parameter t explicit;
+      `particular_solution` lane forces `scale≠1` so its check line differs
+      byte-for-byte from the Bezout line (comment at strategy.py:1010-1014
+      documents the fix); `advanced_strategy.py:1034-1071`
+      `GcdNormalizationGenerator._normalize` reduces by gcd first, same
+      family shape.
+
+  - id: nt.dioph.linear_diophantine_no_solution
+    name: Reject ax+by=c when gcd(a,b) ∤ c
+    statement: "ax+by=c has no integer solution iff gcd(a,b) does not divide c"
+    tier: core
+    why: Solvability gate that must precede constructing the family — the
+      other half of the general-solution atom.
+    prereqs: [nt.euclid.algorithm]
+    status: covered
+    covered_by: ["8.6", "16.6"]
+    evidence: >
+      strategy.py:939-978, 1100-1105 (`no_solution` lane, `g∤c` derived
+      then cited); advanced_strategy.py:1073-1103
+      `GcdNormalizationGenerator._obstruction`.
+
+  - id: nt.dioph.linear_diophantine_homogeneous
+    name: Homogeneous linear Diophantine family ax+by=0
+    statement: "all integer solutions of ax+by=0 are x=(b/g)t, y=-(a/g)t for g=gcd(a,b)"
+    tier: core
+    why: >
+      The degenerate c=0 case has a cleaner, fully general (no particular-
+      solution offset) answer shape; kept distinct per the generator's own
+      comment that conflating it with the general case produced 3
+      different answer surfaces for the same equation.
+    prereqs: [nt.euclid.algorithm]
+    status: covered
+    covered_by: ["8.6", "16.6"]
+    evidence: >
+      strategy.py:980-1004, 1006-1014 (comment explains why `zero_rhs_family`
+      is the single canonical home for c=0), 1107-1115;
+      advanced_strategy.py:1137-1165 `GcdNormalizationGenerator._zero_rhs`.
+
+  - id: nt.dioph.pythagorean_parametrize_forward
+    name: "Generate a primitive Pythagorean triple from Euclid's formula"
+    statement: "for coprime m>n>0 of opposite parity: (a,b,c)=(m²-n², 2mn, m²+n²) is a primitive Pythagorean triple"
+    tier: core
+    why: Named scope item; the standard forward construction for Pythagorean triples.
+    prereqs: []
+    status: covered
+    covered_by: ["8.7"]
+    evidence: >
+      strategy.py:1140-1425 `PythagoreanParamGenerator` (default and
+      `boundary_gap_generate` lanes) — `odd_leg=m²-n²`, `even_leg=2mn`,
+      `hyp=m²+n²` all computed and checked at `:1513-1518`.
+
+  - id: nt.dioph.pythagorean_recover_parameters
+    name: Recover Euclid parameters (m,n) from a known primitive triple
+    statement: "given primitive (a,b,c): m²=(c+a_odd)/2, n²=(c-a_odd)/2 (or via the even leg: m=(s+t)/2, n=(s-t)/2 for s,t=√(c±b_even))"
+    tier: competition
+    why: >
+      The inverse problem to forward parametrization — genuinely harder
+      (requires recognizing which leg is odd/even and taking square roots),
+      and a common "reverse-engineer the generator" olympiad question.
+    prereqs: [nt.dioph.pythagorean_parametrize_forward]
+    status: covered
+    covered_by: ["8.7"]
+    evidence: >
+      strategy.py:1324-1365, 1443-1467 `PythagoreanParamGenerator`
+      (`recover_params` via the odd leg, `recover_from_even_leg` via the
+      even leg producing s,t then m,n, `recover_n_from_leg_hyp` isolating
+      just n) — three distinct recovery routes, all cross-checked against
+      the forward formula.
+
+  - id: nt.dioph.pythagorean_primitivity_test
+    name: Test/reject primitivity of a Pythagorean triple
+    statement: "(a,b,c) is primitive iff gcd(a,b,c)=1, equivalently iff its Euclid parameters are coprime and of opposite parity"
+    tier: core
+    why: >
+      Distinguishes a genuine primitive triple from a scaled multiple or an
+      illegally-constructed (non-coprime or same-parity) parameter pair;
+      three independent failure modes each get their own reject lane.
+    prereqs: [nt.dioph.pythagorean_parametrize_forward]
+    status: covered
+    covered_by: ["8.7"]
+    evidence: >
+      strategy.py:1191-1299 (`reject_nonprimitive`: scale by a factor,
+      gcd>1; `reject_non_coprime_params`: non-coprime m,n; `
+      reject_same_parity_params`: same-parity m,n) and `:1303-1322`
+      (`validate_primitive`, gcd(a,b,c)=1 AND exactly-one-leg-even check) —
+      4 independent gates, not one collapsed verdict.
+
+  - id: nt.dioph.pell_fundamental_solution
+    name: "Fundamental (minimal positive) solution of Pell's equation x²-Dy²=1"
+    statement: "for nonsquare D>0, search y=1,2,... for the least y with Dy²+1 a perfect square"
+    tier: competition
+    why: Named scope item; base case every Pell recurrence atom builds from.
+    prereqs: []
+    status: covered
+    covered_by: ["16.8", "16.14", "51.5.1", "51.5.2"]
+    evidence: >
+      advanced_strategy.py:224-232 `_first_pell_solution` (bounded search),
+      consumed at `:1385-1406` `BoundingIntegerSolutionsGenerator._pell`;
+      `theorem_families.py:875-895` `PellTypeGenerator` (minimality ledger
+      shown: "∀y'<y: 1+Dy'² ∉ squares"); `rounded_closure_bandc.py:2433-2483`
+      `_b_51_5_1`/`_b_51_5_2` (search shown line-by-line per candidate y).
+
+  - id: nt.dioph.pell_recurrence_step
+    name: Generate the next Pell solution via unit multiplication
+    statement: "(x+y√D)² = (x²+Dy²) + 2xy√D gives the next solution (x'=x²+Dy², y'=2xy)"
+    tier: competition
+    why: >
+      The genuine Pell RECURRENCE (as opposed to re-running the bounded
+      search) — the actual mechanism that generates the infinite solution
+      family from the fundamental one.
+    prereqs: [nt.dioph.pell_fundamental_solution]
+    status: covered
+    covered_by: ["16.14", "51.5", "51.5.3", "51.5.4"]
+    evidence: >
+      theorem_families.py:200-201 `_pell_next`, used at `:853-874`
+      `PellTypeGenerator` (`next_solution` lane, unit-square identity stated
+      then instantiated); `rounded_closure_bandc.py:2089-2090` `_pell_step`,
+      `:2414-2431` `_b_51_5` (one step from fundamental), `:2486-2503`
+      `_b_51_5_3` (full two-term recurrence x'=x0x1+Dy0y1, y'=x0y1+y0x1 from
+      an arbitrary current solution, not just the fundamental → second),
+      `:2506-2522` `_b_51_5_4` (same step, framed as "2nd solution ledger").
+
+  - id: nt.dioph.pell_legality_gates
+    name: Pell-equation domain gates (D must be positive and nonsquare)
+    statement: "x²-Dy²=1 has the standard nontrivial solution family only for D a positive nonsquare integer"
+    tier: competition
+    why: >
+      Recognizing when the Pell machinery does NOT apply (D square →
+      factors as a difference of squares, trivial; D negative → equation is
+      x²+|D|y²=1, bounded, no infinite family) is a separate skill from
+      running the recurrence.
+    prereqs: [nt.dioph.pell_fundamental_solution]
+    status: covered
+    covered_by: ["16.14", "51.5.1"]
+    evidence: >
+      theorem_families.py:804-849 `PellTypeGenerator` (`square_d_reject`:
+      factors as (x-ay)(x+ay)=1; `negative_d_reject`: bounds x²+|D|y²≥|D|+1
+      >1); `rounded_closure_bandc.py:2434-2447` `_b_51_5_1` reject lane
+      (D=r² gate).
+
+  - id: nt.dioph.sum_two_squares_construct
+    name: Represent n as x²+y² by bounded constructive search
+    statement: "for x=0,...,⌊√n⌋, test whether n-x² is a perfect square"
+    tier: competition
+    why: >
+      The constructive half of the sum-of-two-squares question — produces
+      an actual witness pair, as opposed to only ruling representations out.
+    prereqs: []
+    status: covered
+    covered_by: ["16.1", "16.8", "16.15", "23.10"]
+    evidence: >
+      advanced_strategy.py:235-244 `_sum_two_squares`, consumed at
+      `:375-411` (`ModularObstructionGenerator._two_squares`) and
+      `:1408-1431` (`BoundingIntegerSolutionsGenerator._two_squares`);
+      `theorem_families.py:921-950, 998-1023`
+      (`SumTwoSquaresGenerator._zero_construct`/default `construct` lane,
+      bound `x≤√n` stated before the search).
+
+  - id: nt.dioph.sum_two_squares_obstruction
+    name: "Reject x²+y²=n via the mod-4 / prime≡3(mod 4) obstruction"
+    statement: "n≡3 (mod 4) has no representation; a prime p≡3 (mod 4) is never x²+y²"
+    tier: competition
+    why: >
+      The refutation half; the prime-specific lane is the entry point to
+      the full Fermat two-squares characterization (every prime ≡3 mod 4
+      must divide n to an even power), which this corpus does not go on to
+      generalize (see notes).
+    prereqs: [nt.div.residue_case_split]
+    status: partial
+    covered_by: ["8.2", "16.1", "16.15", "23.10"]
+    evidence: >
+      strategy.py:285-305, 403-410 (mod-4 obstruction, 8.2);
+      advanced_strategy.py:404-411 (same, `ModularObstructionGenerator`);
+      theorem_families.py:952-996 `SumTwoSquaresGenerator`
+      (`prime_3_mod4_obstruct` and general `obstruct` lanes);
+      `theorem_families.py:1666-1769` `SumTwoSquaresObstructionsGenerator`
+      (23.10, real new lanes: residue-gap and factor-based obstructions,
+      NOT a pure wrapper — computes a genuine blocking Fermat prime by
+      factorization, per the docstring at `:1679-1685`).
+    notes: >
+      The FULL characterization theorem (n is a sum of two squares iff
+      every prime ≡3 mod 4 in n's factorization appears to an even power)
+      is only ever exercised for n itself PRIME (mod-4 test suffices) or via
+      brute search for small composite n; no stage derives the general
+      composite case from prime factorization the way 23.10's docstring
+      implies is possible. Tier `competition` reflects that the covered
+      subset (prime case + brute search) is already load-bearing; the
+      general composite characterization would upgrade this to fully
+      `covered`.
+
+  - id: nt.dioph.exponential_diophantine_bounded
+    name: Solve a^x+b^y=N by exponent bounding
+    statement: "since a^x,b^y ≤ N-1, x ≤ log_a(N-1) and y ≤ log_b(N-1); enumerate the finite candidate grid"
+    tier: competition
+    why: >
+      Named scope item; the standard technique for small exponential
+      Diophantine equations before invoking heavier machinery (Zsygmondy,
+      Mihailescu/Catalan).
+    prereqs: []
+    status: covered
+    covered_by: ["16.16", "23.11"]
+    evidence: >
+      advanced_strategy.py:244-249 `_exponential_solutions`; used at
+      `:1433-1467` `BoundingIntegerSolutionsGenerator._exponential`;
+      `theorem_families.py:1100-1122` `ExponentialDiophantineGenerator`
+      (`bounded_unique` lane, bound stated as its own atom line before
+      listing candidates). 23.11 is a pure stage-id wrapper (`:1770-1774`),
+      no new math.
+
+  - id: nt.dioph.exponential_diophantine_obstruction
+    name: "Reject a^x+b^y=N via parity/mod-3/mod-4 obstruction"
+    statement: "if the equation's residue mod a small m never matches N mod m for any valid case split, no solution exists"
+    tier: competition
+    why: Refutation half of the exponential Diophantine atom; a different
+      lane from the bounded-search construction.
+    prereqs: [nt.dioph.exponential_diophantine_bounded]
+    status: covered
+    covered_by: ["16.16"]
+    evidence: >
+      theorem_families.py:1056-1099 `ExponentialDiophantineGenerator`
+      (`parity_reject` mod 2, `mod3_reject` mod 3, `mod4_reject` mod 4 — 3
+      distinct moduli, each with its own case-split line).
+    notes: >
+      Comment at theorem_families.py:1036-1041 documents an explicit
+      answer-label-collapse fix (these 3 reject lanes all emit the constant
+      "no solution"; weighted down to 3/8 combined so a blind guess is
+      wrong ~5/8 of the time) — a good example of the corpus actively
+      managing the guessability risk this project's "answer-distribution
+      scan" work targets.
+
+  - id: nt.dioph.factor_pair_bounding
+    name: Enumerate all factor pairs (x,y), x≤y, of a fixed product via the √N bound
+    statement: "for xy=N, x≤y implies x≤√N; enumerate divisors of N up to √N"
+    tier: core
+    why: >
+      A general bounding technique reused across factor-pair, Pell-search,
+      and sum-of-two-squares atoms; worth its own entry as the "bound the
+      smaller factor" move in isolation.
+    prereqs: []
+    status: covered
+    covered_by: ["16.8"]
+    evidence: >
+      advanced_strategy.py:193-201 `_divisor_pairs`; consumed at
+      `:1360-1383` `BoundingIntegerSolutionsGenerator._factor_pairs` — bound
+      `x≤√N` stated as its own line before enumerating.
+
+  - id: nt.dioph.mordell_lite
+    name: "Mordell equation y²=x³+k (small-k lite treatment)"
+    statement: "for fixed integer k, find/bound integer solutions of y²=x³+k"
+    tier: advanced
+    why: >
+      Named in scope as "Mordell-lite"; a natural next step past Pell/sum-
+      of-two-squares for a frontier-reach cubic Diophantine family.
+    prereqs: [nt.valuation.p_adic_valuation]
+    status: gap
+    covered_by: []
+    evidence: >
+      No generator constructs or bounds y²=x³+k anywhere; `grep -rli
+      mordell src/olympiad_data/generators` returns nothing.
+
+  - id: nt.dioph.gaussian_integers
+    name: "Arithmetic in the Gaussian integers Z[i] (norm, factorization, sum-of-two-squares via N(a+bi))"
+    statement: "N(a+bi)=a²+b²; a prime p≡1 (mod 4) factors as ππ̄ in Z[i], giving its two-square representation"
+    tier: advanced
+    why: >
+      The structural explanation FOR the sum-of-two-squares theorem
+      (currently taught only as a mod-4 obstruction plus brute search,
+      never via the underlying ring); natural bridge to
+      `da.ring.*`/`da.grp.*` structure atoms already in discrete_algebra.
+    prereqs: [nt.dioph.sum_two_squares_construct]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rli "gaussian" src/olympiad_data/generators` returns nothing.
+      Sum-of-two-squares (16.1/16.15/23.10) is entirely brute-force search
+      plus mod-4 obstruction; no complex-integer ring, norm, or
+      factorization is ever constructed.
+
+  - id: nt.dioph.frobenius_chicken_mcnugget
+    name: Frobenius number for two coprime denominations
+    statement: "for coprime a,b>1, the largest integer NOT representable as a non-negative combination xa+yb is ab-a-b"
+    tier: competition
+    why: >
+      A classic, frequently-tested olympiad result ("Chicken McNugget
+      theorem"); cheap to add once linear Diophantine machinery exists,
+      since it is a direct corollary of the non-negative solvability
+      condition.
+    prereqs: [nt.dioph.linear_diophantine_general_solution]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rli "frobenius\|mcnugget" src/olympiad_data/generators` returns
+      nothing. 8.6/16.6 solve ax+by=c over ALL integers, never restrict to
+      non-negative x,y or ask for the largest non-representable target.
+
+  # ---------------------------------------------------------------------
+  # Proof techniques (descent, Vieta jumping, assembly)
+  # ---------------------------------------------------------------------
+  - id: nt.proof.infinite_descent
+    name: Infinite descent (minimal-counterexample contradiction)
+    statement: "assume a minimal positive solution exists; show it forces a strictly smaller positive solution; contradiction, so no positive solution exists"
+    tier: competition
+    why: >
+      Named scope item and a core olympiad proof technique; genuinely
+      distinct from `nt.euclid.step_count` (see maintainer_notes Class B
+      finding) because it carries the minimality ASSUMPTION and the
+      CONTRADICTION, not just an iteration count.
+    prereqs: []
+    status: covered
+    covered_by: ["16.4", "23.7"]
+    evidence: >
+      advanced_strategy.py:754-877 `InfiniteDescentGenerator` — `_squarefree`
+      (x²=py², forced divisibility, smaller pair, `(x+y)/p < x+y` cited as
+      the contradiction), `_coprime` (primitive-pair rejection via
+      gcd(x,y)=1 contradiction), plus 2 gate-audit reject lanes (non-
+      squarefree D has a witness family; the zero-measure case blocks
+      minimality); `theorem_families.py:1502-1585`
+      `InfiniteDescentIiGenerator` (23.7, 4 lanes: even/coprime/residue/
+      default descent, each producing the smaller descended value as a
+      genuine computed answer, per the fix noted at lines 1519-1523).
+
+  - id: nt.proof.descent_mechanized_iteration
+    name: Mechanized descent iteration (Euclidean/halving/valuation, no contradiction)
+    statement: "iterate a terminating reduction map and report the terminal value or step count — no minimality assumption, no forced-smaller-solution argument, no contradiction"
+    tier: competition
+    why: >
+      Kept as its own atom rather than folded into `nt.proof.infinite_descent`
+      because it is mathematically a different object — see the Class B
+      finding in maintainer_notes. It IS a real, useful computation
+      (measures termination), just not a proof by descent.
+    prereqs: [nt.euclid.step_count]
+    status: covered
+    covered_by: ["51.2", "51.2.1", "51.2.2", "51.2.3", "51.2.4"]
+    evidence: >
+      rounded_closure_bandc.py:2164-2262 — see `nt.euclid.step_count` for
+      the identical evidence; duplicated here because the curriculum labels
+      this cluster "Infinite Descent Atoms" and a reader following that
+      label to find the descent PROOF technique would be misled.
+    notes: "See maintainer_notes Class B finding — report loudly."
+
+  - id: nt.proof.vieta_second_root_construction
+    name: "Construct the second root of a quadratic via Vieta's formulas, given one root"
+    statement: "for t²-St+P=0 with known root r1, the other root is r2=S-r1 (or P/r1), verified by r1·r2=P"
+    tier: competition
+    why: >
+      A genuine, correctly-taught atom — the mechanical piece "Vieta
+      jumping" is built from — even though (see next atom) it is never
+      embedded in an actual Diophantine descent argument anywhere in the
+      corpus.
+    prereqs: []
+    status: covered
+    covered_by: ["16.5", "23.8", "51.3", "51.3.1"]
+    evidence: >
+      advanced_strategy.py:903-926 `VietaJumpingGenerator._second_root`
+      (sum route), `:954-978` `_smaller` (sum route + positivity gate);
+      `rounded_closure_bandc.py:2265-2281` `_b_51_3` (sum route),
+      `:2284-2300` `_b_51_3_1` (product route P/r1).
+
+  - id: nt.proof.vieta_jumping
+    name: "Vieta jumping (descend an infinite family of Diophantine solutions via the second root)"
+    statement: "fix one variable of a symmetric Diophantine equation to get a quadratic in the other with a known root; the Vieta second root is a SMALLER solution of the SAME equation; descend to contradiction or a base case"
+    tier: competition
+    why: >
+      The actual named olympiad technique (e.g. IMO 1988 Problem 6); what
+      makes it more than "solve a quadratic given one root" is the link
+      back to a smaller solution of the ORIGINAL Diophantine equation,
+      which is precisely the piece missing corpus-wide (see below).
+    prereqs: [nt.proof.vieta_second_root_construction, nt.proof.infinite_descent]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Every "Vieta jumping" instance in the corpus — 16.5
+      (`advanced_strategy.py:884-1008`), 23.8
+      (`theorem_families.py:1588-1656`), 51.3/51.3.1-4
+      (`rounded_closure_bandc.py:2265-2374`) — operates on an ABSTRACT
+      quadratic `t²-St+P=0` with S, P drawn directly as free parameters, not
+      derived from a parametrized Diophantine equation with a free
+      parameter k (e.g. `k=(a²+b²)/(ab+1)`). No stage anywhere constructs
+      such an equation, states the parameter k, or shows that the Vieta
+      second root corresponds to a smaller INTEGER SOLUTION PAIR of that
+      equation (as opposed to just a smaller root of an already-given
+      quadratic). The integrality gate (`_b_51_3_2`), positivity gate
+      (`_b_51_3_3`/`_smaller`), and "strictly descends" gate (`_b_51_3_4`)
+      are real and correctly derived, but they decorate the wrong object —
+      a bare quadratic, not a Diophantine-equation-induced one.
+    notes: >
+      **Report loudly — Class B.** The curriculum names this technique 7
+      times (16.5, 23.8, 51.3, 51.3.1-4) across two bands without ever
+      building its defining feature. Fixing this needs a genuinely new
+      generator (construct a symmetric Diophantine relation with a free
+      integer parameter, e.g. via Vieta on `x²-kxy+y²=k` or the classic
+      `(a²+b²)/(ab+1)=k` family), not a relabeling of the existing atom.
+
+  - id: nt.proof.multi_lemma_assembly_c3
+    name: Assemble a multi-lemma number-theory proof via a dependency graph
+    statement: "chain 2+ certified lemmas (from different theorem families — descent, LTE, Pell, CRT) into one target claim via explicit depends_on/verified_by/assemble structure"
+    tier: competition
+    why: >
+      The proof-composition atom: distinct from any single theorem-family
+      atom because it is specifically about CHAINING independently-verified
+      facts into a larger claim.
+    prereqs: []
+    status: covered
+    covered_by: ["23.12"]
+    evidence: >
+      theorem_families.py:1777-1880 `NtMultiLemmaAssemblyGenerator` — 4
+      lanes (`crt_then_euler`, `residue_then_descent`, `lte_then_residue`,
+      `pell_then_modular`), each a `claim`→`lemma`(×2)→`depends_on`→
+      `assemble`→`check` chain with the dependency structure explicit in
+      the trace (e.g. `depends_on: L2 <- {L1}`).
+
+  - id: nt.proof.fact_chain_assembly_c2
+    name: Two-fact chain assembly (lighter C2-style, sub/fact ops)
+    statement: "solve one sub-problem (e.g. CRT), cite its result as a fact F1, then apply a second technique (e.g. divisor-count) to F1's output"
+    tier: competition
+    why: >
+      A lighter two-step composition than the full lemma/depends_on graph
+      of `nt.proof.multi_lemma_assembly_c3` — worth its own atom since it
+      uses a different trace-op vocabulary (`sub`/`fact` rather than
+      `lemma`/`depends_on`/`verified_by`).
+    prereqs: []
+    status: covered
+    covered_by: ["51.6"]
+    evidence: >
+      rounded_closure_bandc.py:2525-2547 `_b_51_6` — CRT solved via `sub`
+      (`x=m2k+a2≡a1 mod m1 → k=k0`), result cited as `fact("F1", ...,
+      just="crt")`, then τ(x) computed from F1's factorization.
+
+  # ---------------------------------------------------------------------
+  # Prime factorization basics
+  # ---------------------------------------------------------------------
+  - id: nt.prime.factorization_standalone
+    name: Prime factorization as a standalone goal (given N, factor it)
+    statement: "N = p1^e1·p2^e2·...·pk^ek, computed by repeated trial division"
+    tier: core
+    why: >
+      Named scope item and the base fact `nt.prime.fundamental_theorem_of_
+      arithmetic`, every valuation atom, and every divisor-function atom
+      quietly assumes; a general assistant is expected to factor a number
+      as its OWN task, not only as a hidden subroutine inside a larger
+      question.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `_prime_factorization` (advanced_strategy.py:128-146) is called as a
+      SUBROUTINE by 8.4's valuation setup, 50.6's divisor-function ledgers,
+      and 16.3's φ computation — its input is always already given/derived,
+      never the thing the QUESTION asks for. The only stage whose stated
+      goal is literally "factor N" is
+      `number_theory/primes.py:75-93 PrimeFactorizationGenerator`, which
+      carries `stage = -2  # DEPRECATED: use Stage 8 strategy substages
+      instead` and is unreachable from any live curriculum stage.
+
+  - id: nt.prime.fundamental_theorem_of_arithmetic
+    name: Fundamental theorem of arithmetic (existence and uniqueness of prime factorization)
+    statement: "every integer n>1 has a prime factorization, unique up to the order of factors"
+    tier: core
+    why: >
+      The theorem that JUSTIFIES every divisor-function formula and every
+      valuation-additivity argument in this file; currently used
+      everywhere and stated nowhere.
+    prereqs: [nt.prime.factorization_standalone]
+    status: gap
+    covered_by: []
+    evidence: >
+      No stage in 8/16/23/50/51 states or proves existence/uniqueness of
+      prime factorization as its own claim — it is the silent precondition
+      behind every `_prime_factorization` call (50.6, 8.4, 16.3, 51.4) but
+      never the object of a "why does this factorization formula work"
+      question.
+
+  - id: nt.prime.primality_test_trial_division
+    name: Primality test by trial division
+    statement: "n>1 is prime iff no integer 2≤d≤√n divides n"
+    tier: core
+    why: >
+      Base decision procedure every prime-dependent stage (Wilson, Fermat,
+      Legendre symbol, Pell fundamental-solution nonsquare gate) silently
+      assumes has already been run on its sampled modulus/prime.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `_is_prime` is DEFINED at `theorem_families.py:194-197` (trial
+      division up to `math.isqrt(value)`) but is never called anywhere in
+      the file — a dead helper. Every stage that needs a prime (16.11's
+      Wilson/Fermat, 16.13/50.4/50.5's quadratic-residue moduli, 16.14's
+      Pell D-values) draws it from a hardcoded pool of known primes rather
+      than testing primality as part of the trace; primality is never the
+      QUESTION.
+
+  # ---------------------------------------------------------------------
+  # Divisor / arithmetic functions and special number families
+  # ---------------------------------------------------------------------
+  - id: nt.count.divisor_functions_from_factorization
+    name: "Compute τ(n), σ(n), φ(n) directly from n's prime factorization"
+    statement: "for n=Πp_i^e_i: τ(n)=Π(e_i+1); σ(n)=Π((p_i^{e_i+1}-1)/(p_i-1)); φ(n)=Πp_i^{e_i-1}(p_i-1)"
+    tier: core
+    why: >
+      The closed-form PRODUCT FORMULA applied to a single n's own
+      factorization — distinct from `da.mod.multiplicative_functions`,
+      whose evidence is specifically the coprime-DECOMPOSITION shortcut
+      (f(ab)=f(a)f(b) for two separate coprime factors), not the direct
+      formula from one number's factorization.
+    prereqs: [nt.valuation.p_adic_valuation]
+    status: covered
+    covered_by: ["50.6"]
+    evidence: >
+      rounded_closure_bandc.py:2025-2065 `_b_50_6` — all three functions
+      (`which` ∈ {tau, sigma, phi}) derived via `n=factorization` shown
+      first, then the closed-form product line, e.g.
+      `τ(fs)=Π(e+1)=...=val`.
+
+  - id: nt.count.perfect_and_amicable_numbers
+    name: Perfect numbers (σ(n)=2n) and amicable pairs (σ(a)=σ(b)=a+b, a≠b)
+    statement: "n is perfect iff σ(n)=2n; (a,b) are amicable iff σ(a)-a=b and σ(b)-b=a, a≠b"
+    tier: competition
+    why: >
+      Classic number-theory objects that are a direct, cheap application of
+      the σ-from-factorization atom already covered (50.6); natural next
+      stage.
+    prereqs: [nt.count.divisor_functions_from_factorization]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rli "perfect_number\|amicable" src/olympiad_data/generators`
+      returns nothing. 50.6 computes σ(n) as a bare value but never checks
+      σ(n)=2n or pairs two numbers via their proper-divisor sums.
+
+  - id: nt.count.mersenne_and_fermat_numbers
+    name: "Mersenne numbers (2^p-1) and Fermat numbers (2^(2^n)+1)"
+    statement: "test/characterize primality candidates of the forms 2^p-1 and 2^{2^n}+1"
+    tier: advanced
+    why: >
+      Standard special-form-integer olympiad topic; natural pairing with
+      the existing prime-factorization and valuation machinery.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "`grep -rli mersenne src/olympiad_data/generators` returns nothing; no generator constructs 2^p-1 or 2^(2^n)+1 as a distinguished form."
+
+  - id: nt.count.prime_counting_and_bertrand
+    name: "Prime-counting π(x) and Bertrand's postulate (lite)"
+    statement: "for n>1, there exists a prime p with n<p<2n (Bertrand); π(x) counts primes ≤ x"
+    tier: advanced
+    why: >
+      Named in scope ("Bertrand lite"); a standard existence-style olympiad
+      lemma, cheap to add as a bounded-search verification exercise.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "`grep -rli bertrand src/olympiad_data/generators` returns nothing; no prime-counting function π(x) is computed anywhere."
+
+  # ---------------------------------------------------------------------
+  # Representation: base-b, floor/ceiling, continued fractions
+  # ---------------------------------------------------------------------
+  - id: nt.rep.base_b_representation
+    name: Base-b positional representation and conversion
+    statement: "n = Σ d_i b^i, 0≤d_i<b; convert between base-10 and base-b"
+    tier: core
+    why: >
+      Foundational representation fact underlying digit-sum divisibility
+      rules, base-b digit-sum problems, and any olympiad question phrased
+      in a non-decimal base.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rli "base.b\|radix" src/olympiad_data/generators` returns
+      nothing in the active tree (the deprecated `divisibility.py` only
+      ever operates in base 10). No stage in 8/16/23/50/51, nor elsewhere,
+      converts a number to/from an arbitrary base.
+
+  - id: nt.rep.floor_ceiling_hermite_identity
+    name: "Floor/ceiling manipulation and Hermite's identity"
+    statement: "⌊x⌋+⌊x+1/n⌋+...+⌊x+(n-1)/n⌋ = ⌊nx⌋"
+    tier: competition
+    why: >
+      Standard floor-function identity underlying Legendre's formula and
+      many olympiad floor-sum problems; distinct from ad hoc floor
+      computations (e.g. bounding √N) already present elsewhere.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No generator states or uses Hermite's identity; floor appears only
+      as an ad hoc bound (`x≤√N` in 16.8/50.4/50.5), never as its own
+      identity/manipulation target.
+
+  - id: nt.rep.continued_fractions
+    name: Continued fraction expansion of a rational (or quadratic irrational)
+    statement: "a/b = [a0; a1, a2, ...] via repeated floor-and-invert; periodic for quadratic irrationals, feeding the Pell fundamental solution"
+    tier: competition
+    why: >
+      The standard alternative (and for large D, the ONLY practical) route
+      to the Pell fundamental solution, which this corpus currently reaches
+      only by bounded brute-force search — continued fractions would both
+      be a new atom and strengthen `nt.dioph.pell_fundamental_solution` for
+      larger D.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rli continued_fraction src/olympiad_data/generators` returns
+      nothing. Pell's equation (16.8, 16.14, 51.5.x) is solved purely by
+      bounded search over y, never via a continued-fraction expansion of
+      √D.
+
+  - id: nt.rep.farey_and_stern_brocot
+    name: Farey sequences and the Stern-Brocot tree
+    statement: "Farey sequence F_n: all reduced fractions in [0,1] with denominator ≤n, ordered; mediant (a+c)/(b+d) inserted between neighbors a/b, c/d"
+    tier: advanced
+    why: >
+      Frontier-reach rational-approximation structure; natural extension
+      once continued fractions exist (both organize the same rational-
+      approximation territory).
+    prereqs: [nt.rep.continued_fractions]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rli 'farey\\|stern.?brocot\\|mediant' src/olympiad_data/generators` returns nothing."

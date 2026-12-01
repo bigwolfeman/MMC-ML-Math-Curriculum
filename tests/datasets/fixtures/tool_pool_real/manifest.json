@@ -1,0 +1,339 @@
+{
+ "admitted": 15444,
+ "bands": "2-8",
+ "by_code": {
+  "admitted": 15444,
+  "degenerate_instance": 400,
+  "no_lane_block": 149,
+  "status_beside": 1980,
+  "template_excluded": 411,
+  "unbound_template": 16
+ },
+ "collisions": 0,
+ "difficulty": 1.0,
+ "draws": 18400,
+ "emitter_version": "tool-records-emitter-1",
+ "exemplars": {
+  "match": 225,
+  "mismatch": 0,
+  "out_of_range": 0,
+  "rejected": 0
+ },
+ "lean": {},
+ "lean_environment": "",
+ "lock_sha256": "966ddf3c88ab1c94",
+ "over_512": 0,
+ "per_lane": {
+  "2.10.1/multiplication_3x1_substage": {
+   "admitted": 360,
+   "degenerate_instance": 40
+  },
+  "2.10.2/multiplication_3x2_substage": {
+   "admitted": 392,
+   "degenerate_instance": 8
+  },
+  "2.10.3/multiplication_3x3_substage": {
+   "admitted": 392,
+   "degenerate_instance": 8
+  },
+  "2.10/multiplication_3digit": {
+   "admitted": 389,
+   "degenerate_instance": 11
+  },
+  "2.12.1/multiplication_4x1_substage": {
+   "admitted": 353,
+   "degenerate_instance": 47
+  },
+  "2.12.2/multiplication_4x2_substage": {
+   "admitted": 393,
+   "degenerate_instance": 7
+  },
+  "2.12.3/multiplication_4x3_substage": {
+   "admitted": 393,
+   "degenerate_instance": 7
+  },
+  "2.12.4/multiplication_4x4_substage": {
+   "admitted": 396,
+   "degenerate_instance": 4
+  },
+  "2.12/multiplication_4digit": {
+   "admitted": 389,
+   "degenerate_instance": 11
+  },
+  "2.3/multiplication_1_2_digit": {
+   "admitted": 357,
+   "degenerate_instance": 43
+  },
+  "3.3/fraction_diff_denom_add_sub": {
+   "admitted": 400
+  },
+  "3.4/fraction_multiplication": {
+   "admitted": 400
+  },
+  "3.5/fraction_division": {
+   "admitted": 384,
+   "degenerate_instance": 16
+  },
+  "3.6/mixed_number_add_sub": {
+   "admitted": 400
+  },
+  "3.7.1/mixed_number_mul_div": {
+   "admitted": 400
+  },
+  "4.4.1/decimal_add_1_2int_1dp": {
+   "admitted": 400
+  },
+  "4.4.2/decimal_sub_1_2int_1dp": {
+   "admitted": 400
+  },
+  "4.4.3/decimal_mul_dec_by_int_1dp": {
+   "admitted": 378,
+   "degenerate_instance": 22
+  },
+  "4.4.4/decimal_mul_1dp_x_1dp": {
+   "admitted": 400
+  },
+  "4.4.5/decimal_div_dec_by_int_1dp": {
+   "admitted": 284,
+   "degenerate_instance": 116
+  },
+  "4.4.6/decimal_div_1dp_by_1dp": {
+   "admitted": 346,
+   "degenerate_instance": 54
+  },
+  "4.5.1/decimal_add_1_2int_2dp": {
+   "admitted": 400
+  },
+  "4.5.2/decimal_sub_1_2int_2dp": {
+   "admitted": 400
+  },
+  "4.5.3/decimal_mul_2dp_x_1dp": {
+   "admitted": 400
+  },
+  "4.5.4/decimal_mul_2dp_x_2dp": {
+   "admitted": 400
+  },
+  "4.5.5/decimal_div_2dp": {
+   "admitted": 394,
+   "degenerate_instance": 6
+  },
+  "4.6.1/decimal_add_3int": {
+   "admitted": 400
+  },
+  "4.6.2/decimal_sub_3int": {
+   "admitted": 400
+  },
+  "4.6.3/decimal_mul_3int": {
+   "admitted": 400
+  },
+  "4.6.4/decimal_div_3int": {
+   "admitted": 400
+  },
+  "4.7.1/decimal_add_4int": {
+   "admitted": 400
+  },
+  "4.7.2/decimal_sub_4int": {
+   "admitted": 400
+  },
+  "4.7.3/decimal_mul_4int": {
+   "admitted": 400
+  },
+  "4.7.4/decimal_div_4int": {
+   "admitted": 400
+  },
+  "6.5.1/factor_simple_boundary": {
+   "status_beside": 79
+  },
+  "6.5.1/factor_simple_distinct": {
+   "status_beside": 89
+  },
+  "6.5.1/factor_simple_negative_roots": {
+   "status_beside": 79
+  },
+  "6.5.1/factor_simple_repeated": {
+   "status_beside": 72
+  },
+  "6.5.1/factor_simple_zero_root": {
+   "status_beside": 81
+  },
+  "6.5.2/factor_lead_ac": {
+   "admitted": 108,
+   "unbound_template": 1
+  },
+  "6.5.2/factor_lead_boundary": {
+   "status_beside": 94
+  },
+  "6.5.2/factor_lead_negative": {
+   "admitted": 100
+  },
+  "6.5.2/factor_lead_repeated": {
+   "admitted": 97
+  },
+  "6.5.3/formula_rational_boundary_discriminant": {
+   "status_beside": 97
+  },
+  "6.5.3/formula_rational_negative_b": {
+   "status_beside": 94
+  },
+  "6.5.3/formula_rational_unit_discriminant": {
+   "status_beside": 100
+  },
+  "6.5.3/formula_rational_zero_discriminant": {
+   "status_beside": 109
+  },
+  "6.5.4/formula_irrational_large_d": {
+   "admitted": 95,
+   "unbound_template": 2
+  },
+  "6.5.4/formula_irrational_negative_b": {
+   "admitted": 100
+  },
+  "6.5.4/formula_irrational_prime_d": {
+   "admitted": 109
+  },
+  "6.5.4/formula_irrational_unit_a": {
+   "admitted": 94
+  },
+  "6.5.5/quad_large_boundary": {
+   "status_beside": 109
+  },
+  "6.5.5/quad_large_irrational": {
+   "admitted": 94
+  },
+  "6.5.5/quad_large_negative_b": {
+   "status_beside": 100
+  },
+  "6.5.5/quad_large_zero_b": {
+   "status_beside": 97
+  },
+  "8.1/boundary_residue": {
+   "status_beside": 100
+  },
+  "8.1/converse_residue": {
+   "admitted": 97
+  },
+  "8.1/negative_residue": {
+   "admitted": 94
+  },
+  "8.1/square_residue_set": {
+   "admitted": 109
+  },
+  "8.2/incompatible_crt_pair": {
+   "status_beside": 94
+  },
+  "8.2/linear_congruence_impossible": {
+   "status_beside": 97
+  },
+  "8.2/single_square_impossible": {
+   "status_beside": 109
+  },
+  "8.2/sum_two_squares_impossible": {
+   "status_beside": 100
+  },
+  "8.3/consecutive_gcd": {
+   "no_lane_block": 149
+  },
+  "8.3/controlled_gap_gcd": {
+   "admitted": 131
+  },
+  "8.3/target_gcd_check": {
+   "admitted": 120
+  },
+  "8.4/divisibility_threshold": {
+   "admitted": 34,
+   "template_excluded": 66
+  },
+  "8.4/product_power_valuation": {
+   "admitted": 68,
+   "template_excluded": 41
+  },
+  "8.4/threshold_accept": {
+   "admitted": 33,
+   "template_excluded": 64
+  },
+  "8.4/threshold_reject": {
+   "admitted": 28,
+   "template_excluded": 66
+  },
+  "8.5/candidate_accept": {
+   "status_beside": 97
+  },
+  "8.5/candidate_reject": {
+   "status_beside": 94
+  },
+  "8.5/linear_factor_constraint": {
+   "admitted": 109
+  },
+  "8.5/zero_boundary_constraint": {
+   "admitted": 100
+  },
+  "8.6/integer_family": {
+   "admitted": 109
+  },
+  "8.6/no_solution": {
+   "admitted": 37,
+   "template_excluded": 63
+  },
+  "8.6/particular_solution": {
+   "admitted": 37,
+   "template_excluded": 60
+  },
+  "8.6/zero_rhs_family": {
+   "admitted": 94
+  },
+  "8.7/boundary_gap_generate": {
+   "admitted": 52
+  },
+  "8.7/generate_primitive": {
+   "admitted": 47
+  },
+  "8.7/recover_from_even_leg": {
+   "admitted": 44,
+   "unbound_template": 4
+  },
+  "8.7/recover_n_from_leg_hyp": {
+   "admitted": 37
+  },
+  "8.7/recover_params": {
+   "admitted": 35,
+   "unbound_template": 7
+  },
+  "8.7/reject_non_coprime_params": {
+   "status_beside": 44
+  },
+  "8.7/reject_nonprimitive": {
+   "admitted": 17,
+   "template_excluded": 24
+  },
+  "8.7/reject_same_parity_params": {
+   "status_beside": 45
+  },
+  "8.7/validate_primitive": {
+   "admitted": 15,
+   "template_excluded": 27,
+   "unbound_template": 2
+  }
+ },
+ "python_environment": {
+  "executable": "python",
+  "hashseed": "0",
+  "memory_bytes": 2147483648,
+  "network_isolation": "unshare -rn",
+  "preload": "math,fractions,itertools,sympy",
+  "python": "3.11.14 (main, Dec 17 2025, 21:07:37) [Clang 21.1.4 ]",
+  "sympy": "1.14.0",
+  "timeout_s": 10.0
+ },
+ "python_environment_digest": "c5f008166817132b",
+ "seeds": "1-400",
+ "style_version": "2.1",
+ "timing_s": {
+  "emit": 5.13,
+  "python_bodies_run": 14263,
+  "python_exec": 23.69,
+  "wall": 29.81
+ },
+ "tools": [
+  "python"
+ ]
+}

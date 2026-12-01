@@ -1,0 +1,1253 @@
+domain: inequalities
+version: 1
+maintainer_notes: >
+  Scope: bands 13 (Inequalities and Bounding, 13.1-13.16), 22 (Inequality and
+  Functional Equation Proofs, 22.1-22.12 -- inequality-flavored leaves only;
+  22.6/22.7/22.8/22.9/22.12 are FE not inequality and are out of THIS domain's
+  atom list, but their dispatch collision is flagged below because it is the
+  same defect class as 22.x's inequality leaves and belongs in whichever
+  inventory covers functional equations), 44 (Inequality Method Selection,
+  44.1-44.6), 45 (Inequality Equality and Smoothing, 45.1-45.6), and 59
+  (Verified Inequalities and Extremal Algebra, 59.1-59.7 incl. 59.2.1-59.2.4).
+  Coverage measured from source per project rule, not stage titles.
+
+  Four files hold the math: `generators/algebra/inequality_strategy.py`
+  (13.1-13.8, `Trace` DSL with real `gate:`/`eq_iff:` verbs),
+  `generators/algebra/olympiad_expansion.py` (13.9-13.16 via `_ineq_builder`
+  dispatch at line 493, and 22.1-22.12 via `_stage22_builder`/`_stage22_leaf`
+  at line 1135), `generators/rounded_closure_bandc.py` (44.1-44.6, 45.1-45.6,
+  same `Trace` DSL), and `generators/verified_goal.py` + renderer
+  `generators/verified_goal_leaf_steps_ineq.py` (band 59, C2/C3 cert-leaf
+  framework: `_g_*` builder arithmetic in `verified_goal.py`, independently
+  reimplemented `_rg_*`-equivalent rendering in the leaf-steps module, one
+  `@renders("op")` per op).
+
+  RENDERER CHECK FOR BAND 59 (per the task's explicit instruction): every op
+  emitted by `verified_goal.py`'s `_inequality()` builder (`sign_legal`,
+  `amgm_gap`, `cauchy_gap`, `disc`, `sum_list`, `bounded_min`, `mul`) HAS a
+  matching `@renders(...)` entry in `verified_goal_leaf_steps_ineq.py`. Unlike
+  the historical 58-62/71-84 defect (`generate_reasoning()` returning `()`),
+  band 59 renders every leaf into `steps`; no op here is cert-only-and-silent.
+
+  TWO DIFFERENT TRACE FRAMEWORKS, ONE HAS NO PRECONDITION/EQUALITY VOCABULARY.
+  `inequality_strategy.py` and `rounded_closure_bandc.py` build traces through
+  `trace_dsl.Trace`, which has FIRST-CLASS verbs `gate()` (precondition) and
+  `eq_iff()` (equality case) -- see `trace_dsl.py:388` and `:415` -- distinct
+  from `rw`/`eval`/`check`. Band 59 does NOT use `Trace` at all; its leaves are
+  rendered by `verified_goal_leaf_steps_ineq.py` as bare `rw:`/`eval:` strings
+  with no `gate:`/`eq_iff:` verb anywhere in the file. This matters because
+  band 59's own curriculum titles are explicitly about equality/legality
+  (59.1 "Domain and Sign Legality", 59.2 "Equality Case Certification", 59.2.1
+  "AM-GM Equality Witness", 59.2.2 "Cauchy Equality Witness", 59.2.3 "Boundary
+  Equality Rejection") -- the one band whose titles promise this content is
+  architecturally the one band that cannot render it as a first-class line.
+  See the equality/precondition atoms below for the concrete consequence.
+
+  SEVERE CLASS C FINDING -- band 22, two shared dispatch tables collapse 10
+  of 12 stage IDs into 2 trace shapes:
+  `_STAGE22_GAP = {"22.1","22.2","22.3","22.4","22.5","22.10","22.11"}`
+  (olympiad_expansion.py:1131) and `_STAGE22_AFFINE = {"22.6","22.7","22.9"}`
+  (:1132). Every stage in `_STAGE22_GAP` computes the SAME thing --
+  `gap=(a-b)^2` via `.gate/.rw/.eval/.check` at :1147-1178 -- regardless of
+  the theorem its OWN curriculum title names: 22.1 "Homogenize then
+  Inequality" never homogenizes anything; 22.2 "Normalize then uvw/Symmetric
+  Reduction" never substitutes uvw or p,q; 22.3 "Jensen/Tangent Proof with
+  Domain Ledger" never states convexity or a tangent line (the question text
+  at :1247 SAYS "Tangent-line trick at the vertex" but the leaf executed is
+  the identical (a-b)^2 branch); 22.4 "SOS Proof Assembly" never constructs an
+  SOS decomposition beyond the same (a-b)^2; 22.10 "Inequality + FE Mixed
+  Functional Bound" touches no function at all. Only the `lane` (problem_type
+  -- core/edge/domain/equality/reject/assembly) changes the rendered wording
+  slightly (":1160" equality lane, ":1150" reject lane), and every one of
+  22.1/22.2/22.3/22.4/22.10 can roll any lane -- so 22.5 "Equality Case Prove
+  or Reject" is not distinctively about equality either, it just shares the
+  same lane menu as its five siblings. 22.11 "Invalid Theorem Distractor
+  Rejection" is the only stage FORCED onto the reject lane
+  (`if stage=="22.11" ... `, :1150), but see the precondition-violation atom
+  below: even there, the "missing precondition" is a hardcoded string, not an
+  instance that actually violates positivity. `_STAGE22_AFFINE` is the same
+  disease one level up for FE: 22.6/22.7/22.9 all evaluate one affine map at
+  a target point (:1180-1203) despite claiming existence-uniqueness,
+  domain-specific casework, and parameter classification respectively. Only
+  22.8 (finite-table orbit iteration, FE) and 22.12 (residue-class exhaustion,
+  FE) have their own dispatch branch. Net: of 12 stage IDs in band 22, 10
+  share 2 trace shapes; only 2 are genuinely distinct.
+
+  SEVERE CLASS C FINDING -- band 59, 59.3 and 59.7 are byte-identical.
+  `verified_goal.py:290-295` (59.3, curriculum title "Normalization and
+  Substitution") and `:305-310` (59.7, curriculum title "Inequality Branch
+  Handoff") are the SAME three lines of code: draw a 3-value list, sum it,
+  render via the shared `sum_list` op. Neither line touches normalization,
+  substitution, or branching between inequality techniques -- it is plain
+  addition with zero inequality content, filed under two different
+  proof-technique names.
+
+  CLASS B FINDING -- 13.10 "Holder / Generalized Cauchy" implements neither.
+  `_b13_10` (olympiad_expansion.py:567-608) computes the classic 2-term
+  Cauchy-Schwarz/Engel gap `(a^2/x+b^2/y)(x+y)-(a+b)^2` -- exactly the same
+  identity as 13.2's Engel form and 44.3's Cauchy gap. Hoelder's inequality
+  (which needs an exponent pair p,q with 1/p+1/q=1, or 3+ sequences) never
+  appears anywhere in the file. "Generalized Cauchy" in the title oversells a
+  restatement of the 2-term case already covered by 13.2/44.3.
+
+  CLASS B FINDING -- 13.11 "Jensen / Tangent Bounds" is one f, one point.
+  `_b13_11` (olympiad_expansion.py:611-633) always uses the SAME convex
+  function f(x)=x^2, evaluated ONLY at the arithmetic midpoint (p+q)/2 --
+  there is no general convex f, no non-midpoint tangent point, and therefore
+  no tangent LINE is ever constructed (a tangent line trick needs a tangent
+  at an arbitrary contact point, e.g. f(x) >= f(x0)+f'(x0)(x-x0); this file
+  has no derivative anywhere). "Tangent Bounds" in the title is unearned.
+
+  DEPTH CAVEAT (same class the wave-1 consolidated doc flags): every
+  `covered` atom below is a single-technique, single-instance-family action.
+  13.16's family-recognition atom offers exactly 3 tactics (am_gm, engel,
+  sq_nonneg) despite the band's own scope naming Schur, SOS, Muirhead,
+  majorization, and rearrangement as siblings -- recognition never has to
+  discriminate against those.
+
+atoms:
+  # =========================================================================
+  # Basic inequality manipulation
+  # =========================================================================
+  - id: ineq.basic.sign_aware_scalar_multiply
+    name: Multiply an inequality by a scalar (sign-aware)
+    statement: "a<b, m>0 ⟹ am<bm; a<b, m<0 ⟹ am>bm"
+    tier: core
+    why: >
+      The single most common inequality-manipulation error (forgetting to
+      flip on a negative multiplier) is exactly what this atom must gate;
+      every later chained-inequality proof depends on getting this right.
+    prereqs: []
+    status: covered
+    covered_by: ["44.5"]
+    evidence: >
+      rounded_closure_bandc.py:667 `_b_44_5` — draws a<b, nonzero m, computes
+      am,bm and the correct relation glyph (`rel = "<" if m>0 else ">"`),
+      `.gate` line states the sign branch taken before the multiply.
+    notes: Only scalar multiplication; see gaps below for add/multiply of
+      two inequalities together.
+
+  - id: ineq.basic.add_two_inequalities
+    name: Adding two inequalities termwise
+    statement: "a<b and c<d ⟹ a+c<b+d"
+    tier: core
+    why: >
+      Base combination rule, prerequisite for building compound bounds
+      (e.g. summing per-variable AM-GM instances into a symmetric bound).
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for termwise addition of two independent inequalities in
+      inequality_strategy.py, olympiad_expansion.py (13.x/22.x),
+      rounded_closure_bandc.py (44.x/45.x), or verified_goal.py (59.x).
+      44.5 only multiplies a SINGLE inequality by a scalar.
+
+  - id: ineq.basic.multiply_two_inequalities
+    name: Multiplying two inequalities (both sides positive)
+    statement: "0<a<b, 0<c<d ⟹ ac<bd"
+    tier: core
+    why: Prerequisite for AM-GM-style products and for bounding a product of
+      bounded quantities.
+    prereqs: [ineq.precond.positivity_gate]
+    status: gap
+    covered_by: []
+    evidence: "No hits for multiplying two independent inequalities anywhere
+      in the five scoped bands."
+
+  - id: ineq.basic.transitivity_chaining
+    name: Transitive chaining of inequalities
+    statement: "a≤b, b≤c ⟹ a≤c"
+    tier: core
+    why: Implicit in every multi-step bound derivation but never its own
+      taught step.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Chains like 13.4's "f(endpoint) ≥ f(other)" use transitivity
+      implicitly but no stage states or exercises it as a standalone claim
+      (e.g. given a≤b≤c infer a≤c from two separately-given facts).
+
+  - id: ineq.basic.absolute_value_bound_on_interval
+    name: Maximizing |x−center| by comparing endpoint distances
+    statement: "for x∈[lo,hi], max|x−c| = max(|lo−c|,|hi−c|)"
+    tier: core
+    why: Direct application of interval splitting to the corner of an
+      absolute-value function; common AIME device.
+    prereqs: [ineq.basic.interval_splitting]
+    status: covered
+    covered_by: ["13.7"]
+    evidence: >
+      inequality_strategy.py:601 `IntervalSplittingGenerator` — splits at the
+      corner x=center, evaluates both branch pieces at the two endpoints,
+      picks the larger, and CHECKS against the other endpoint's value rather
+      than asserting the max.
+    notes: Only the max case (not "solve |x−c|<k for x", the classic
+      solve-the-inequality direction); see gap below.
+
+  - id: ineq.basic.absolute_value_inequality_solve
+    name: Solving |expr|<k / |expr|>k for the variable
+    statement: "|x−c|<k ⟺ c−k<x<c+k; |x−c|>k ⟺ x<c−k or x>c+k"
+    tier: core
+    why: >
+      The complementary direction to 13.7's max-on-interval: given a bound k,
+      SOLVE for the set of x, rather than given an interval, find the max.
+      Both directions are needed for a general assistant.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      13.7 (interval_splitting_13_7) only maximizes |x−c| given a fixed
+      interval; no stage in bands 13/22/44/45/59 poses the inverse problem
+      (given the bound k, solve for the interval of x).
+
+  - id: ineq.basic.triangle_inequality_reals
+    name: Triangle inequality for real/complex numbers
+    statement: "|a+b| ≤ |a|+|b|, with equality iff a,b same sign (or same
+      argument for complex a,b)"
+    tier: core
+    why: >
+      Named in the task's atom list; the most basic bounding tool for sums
+      of signed quantities, prerequisite for Minkowski's inequality.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for the algebraic triangle inequality |a+b|≤|a|+|b| anywhere in
+      inequality_strategy.py, olympiad_expansion.py, rounded_closure_bandc.py,
+      or verified_goal.py.
+    notes: >
+      CROSS-DOMAIN: the metric-space (geometric) triangle inequality
+      d(x,z)≤d(x,y)+d(y,z) IS genuinely implemented, but lives under band 81
+      (point-set topology) via `verified_goal_steps_c4.py:134 _metric_axioms_table`
+      — quantified over every unordered triple with the binding (largest-side)
+      instance isolated, a real proof not an assertion. That is out of this
+      domain's scope (bands 13/22/44/45/59) and does not cover the plain
+      algebraic |a+b|≤|a|+|b| form this atom names.
+
+  - id: ineq.basic.monotonic_bounding
+    name: Bounding a monotone function by evaluating at the controlling endpoint
+    statement: "if f is increasing (resp. decreasing) on [lo,hi], max f =
+      f(hi) (resp. f(lo)), min f at the other endpoint"
+    tier: core
+    why: >
+      The mechanical device behind every "find max/min on a closed interval"
+      question once no critical point is in play.
+    prereqs: []
+    status: covered
+    covered_by: ["13.4"]
+    evidence: >
+      inequality_strategy.py:388 `MonotonicBoundGenerator` — two problem
+      types (linear f, and 1/x on a negative interval); direction of
+      monotonicity derived from the sign of the slope, not asserted, and
+      CHECKED against the other endpoint's (smaller) value.
+
+  - id: ineq.basic.interval_splitting
+    name: Splitting an interval at a breakpoint (piecewise/case analysis)
+    statement: "if f has a corner/breakpoint at x0∈[lo,hi], evaluate each
+      piece separately on its side of x0 and compare"
+    tier: core
+    why: Prerequisite for the absolute-value-on-interval atom and for any
+      piecewise-defined bounding argument.
+    prereqs: []
+    status: covered
+    covered_by: ["13.7"]
+    evidence: >
+      inequality_strategy.py:653-655 `t.route(f"interval_split at corner
+      x={center}")`, `t.case(...)` used twice (once per side of the corner).
+
+  # =========================================================================
+  # Classical means (AM-GM family, QM/power-mean, GM-HM)
+  # =========================================================================
+  - id: ineq.means.am_gm_two_var
+    name: AM-GM for two positive terms
+    statement: "for u,v>0, u+v ≥ 2√(uv), equality iff u=v"
+    tier: core
+    why: The single most-used inequality tool in olympiad algebra; base case
+      every n-variable and weighted generalization builds from.
+    prereqs: []
+    status: covered
+    covered_by: ["13.1", "44.2"]
+    evidence: >
+      inequality_strategy.py:191-215 `AmGmDirectGenerator`
+      (`positive_reciprocal_minimum`) — `x+k/x ≥ 2√(x·k/x)` with the
+      equality point derived (`t.eq_iff`) and CHECKED by direct substitution;
+      rounded_closure_bandc.py:599 `_b_44_2` — same identity phrased as the
+      gap `(a+b)²−4ab`.
+
+  - id: ineq.means.am_gm_two_var_with_constraint
+    name: AM-GM under a product constraint (xy=P)
+    statement: "for x,y>0 with xy=P, min(ax+y) is attained via AM-GM on
+      (ax, y)"
+    tier: competition
+    why: >
+      Common AIME/Putnam phrasing (minimize a linear combination subject to
+      a fixed product) distinct from the unconstrained x+k/x form.
+    prereqs: [ineq.means.am_gm_two_var]
+    status: covered
+    covered_by: ["13.9"]
+    evidence: >
+      olympiad_expansion.py:545-564 `_b13_9` (second branch, ~50% of draws)
+      — `ax+y ≥ 2√(ax·y)` under `xy=P`, equality point (x0,y0) both derived
+      and checked (`x0·y0=P` verified, not asserted).
+
+  - id: ineq.means.am_gm_fixed_sum_square
+    name: Minimizing a sum of squares under a fixed linear-sum constraint
+    statement: "for x1+...+xn=S (n∈{2,3} here), Σxi² ≥ S²/n, equality iff all
+      xi equal"
+    tier: core
+    why: The QM-AM identity in disguise; also the base case of the SOS
+      3-variable symmetric bound.
+    prereqs: [ineq.means.qm_am]
+    status: covered
+    covered_by: ["13.5", "45.1"]
+    evidence: >
+      inequality_strategy.py:470 `EqualityCaseTrackingGenerator` — literally
+      routes through `t.use(f"qm_am({vars_expr})", ...)` at line 511, n∈{2,3};
+      rounded_closure_bandc.py:713 `_b_45_1` — n=2 only, equality point stated
+      via `.rw` (see the `eq_iff`-vs-`rw` inconsistency note on
+      `ineq.precond.equality_case_analysis`).
+
+  - id: ineq.means.qm_am
+    name: QM-AM inequality (2-term)
+    statement: "√((a²+b²)/2) ≥ (a+b)/2, equivalently a²+b² ≥ (a+b)²/2"
+    tier: core
+    why: >
+      Named scope item; the two-term instance is the theorem literally
+      invoked (by name, `qm_am`) as the justification for 13.5's fixed-sum
+      minimum, but the theorem statement itself (as an inequality between
+      two means, not just a min-value computation) is never independently
+      stated.
+    prereqs: []
+    status: partial
+    covered_by: ["13.5", "44.4"]
+    evidence: >
+      inequality_strategy.py:511 `t.use(f"qm_am({vars_expr})", f"{sq_expr} ≥
+      ({sum_expr})²/{n}")` — the QM-AM CONSEQUENCE (a min-value bound) is
+      derived and used, but no stage states the mean-comparison form
+      √(mean of squares) ≥ mean directly; rounded_closure_bandc.py:646
+      `_b_44_4` computes the same Jensen-gap identity for f=x², which is the
+      same inequality viewed as midpoint convexity.
+
+  - id: ineq.means.weighted_am_gm
+    name: Weighted AM-GM (2-3 positive terms, distinct weights/coefficients)
+    statement: "for positive terms with positive coefficients, a weighted sum
+      is bounded below by a weighted geometric mean via AM-GM on the split
+      terms"
+    tier: competition
+    why: >
+      Generalizes plain AM-GM to asymmetric coefficient structure; the named
+      scope item.
+    prereqs: [ineq.means.am_gm_two_var]
+    status: covered
+    covered_by: ["13.1", "13.9"]
+    evidence: >
+      inequality_strategy.py:138-164 `weighted_am_gm_minimum` (2x+k/x², split
+      as x+x+k/x² then 3-term AM-GM via cube root) and
+      olympiad_expansion.py:521-544 `_b13_9` (ax+k/x with a on one term
+      only). Both use CUBE-root or square-root AM-GM with a coefficient on
+      one side, but neither exercises a general n-term weighted AM-GM with
+      arbitrary rational weights summing to 1 (the textbook weighted-AM-GM
+      statement); see `ineq.means.am_gm_n_var_general` (gap).
+
+  - id: ineq.means.am_gm_n_var_general
+    name: AM-GM for n≥4 positive terms with general weights
+    statement: "for x1,...,xn>0 and weights w1,...,wn>0 summing to 1,
+      Σwi·xi ≥ Πxi^wi"
+    tier: competition
+    why: >
+      The fully general form; every instance found in the corpus is
+      restricted to n∈{2,3} with equal or simple integer weights.
+    prereqs: [ineq.means.weighted_am_gm]
+    status: gap
+    covered_by: []
+    evidence: >
+      The widest n found (13.5's fixed-sum-square, 13.2's 3-variable Engel)
+      caps at n=3; no stage exercises n=4+ or genuinely irrational/general
+      rational weight vectors.
+
+  - id: ineq.means.power_mean_inequality
+    name: Power mean inequality (general exponent ordering)
+    statement: "for p>q, M_p(x) ≥ M_q(x) where M_p is the p-th power mean"
+    tier: competition
+    why: >
+      Named scope item; QM-AM (p=2 vs p=1) is the only special case present
+      — the general ordering across arbitrary exponents is absent.
+    prereqs: [ineq.means.qm_am]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for a general power-mean exponent parameter anywhere in the
+      five scoped bands; only the fixed p=2-vs-p=1 (QM-AM) instance exists.
+
+  - id: ineq.means.gm_hm_inequality
+    name: GM-HM inequality
+    statement: "for positive x1,...,xn, geometric mean ≥ harmonic mean"
+    tier: competition
+    why: Named scope item; completes the AM≥GM≥HM chain, of which only the
+      AM≥GM half is ever exercised.
+    prereqs: [ineq.means.am_gm_n_var_general]
+    status: gap
+    covered_by: []
+    evidence: "No hits for harmonic mean / GM-HM anywhere in the five scoped
+      bands."
+
+  - id: ineq.means.nesbitt_inequality
+    name: Nesbitt's inequality
+    statement: "for a,b,c>0, a/(b+c)+b/(c+a)+c/(a+b) ≥ 3/2"
+    tier: competition
+    why: Named scope item; classic 3-variable AM-GM/Cauchy application and a
+      frequent competition warm-up.
+    prereqs: [ineq.means.am_gm_two_var, ineq.cs.cauchy_schwarz_two_term]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'nesbitt' anywhere under src/olympiad_data."
+
+  - id: ineq.means.minkowski_inequality
+    name: Minkowski's inequality
+    statement: "‖x+y‖_p ≤ ‖x‖_p+‖y‖_p for p≥1"
+    tier: advanced
+    why: Named scope item; the norm-triangle-inequality generalization,
+      natural once vector norms and the plain triangle inequality exist.
+    prereqs: [ineq.basic.triangle_inequality_reals]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'minkowski' anywhere under src/olympiad_data."
+
+  - id: ineq.means.bernoulli_inequality
+    name: Bernoulli's inequality
+    statement: "(1+x)^r ≥ 1+rx for x>−1 and r≥1 (or r≤0); ≤ for 0≤r≤1"
+    tier: competition
+    why: Named scope item; a workhorse bounding tool for exponential/power
+      expressions and a common induction-on-inequalities base case.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'bernoulli' anywhere under src/olympiad_data."
+
+  # =========================================================================
+  # Cauchy-Schwarz / Engel / Hoelder
+  # =========================================================================
+  - id: ineq.cs.cauchy_schwarz_two_term
+    name: Cauchy-Schwarz inequality (2-term sum form)
+    statement: "(a²+b²)(x²+y²) ≥ (ax+by)², equivalently the Engel-form gap
+      (a²/x+b²/y)(x+y) ≥ (a+b)²"
+    tier: core
+    why: >
+      Named scope item; the base 2-term case every generalized/n-term
+      Cauchy-Schwarz and Engel-form (Titu's lemma) statement builds from.
+    prereqs: []
+    status: covered
+    covered_by: ["44.3", "59.2.2"]
+    evidence: >
+      rounded_closure_bandc.py:620 `_b_44_3` — computes lhs, rhs, and the gap
+      of the Engel-form Cauchy-Schwarz, with `.gate` for x+y>0 and `.eq_iff`
+      for the a/x=b/y equality condition; verified_goal.py:276 `59.2.2`
+      computes the equivalent `(ad−bc)²` gap via `_g_cauchy_gap`, but see
+      `ineq.cs.cauchy_equality_witness` (title_only) for why the equality
+      condition is NOT rendered there despite the stage's own title.
+    notes: 13.10 also computes this exact identity under the "Holder /
+      Generalized Cauchy" title — see `ineq.cs.holder_inequality` (title_only).
+
+  - id: ineq.cs.engel_form_titu
+    name: Engel form / Titu's lemma (2- and 3-term)
+    statement: "Σ xi²/ai ≥ (Σxi)²/(Σai) for ai>0"
+    tier: core
+    why: >
+      Named scope item; the form most directly useful for constrained
+      minimization (fixed-sum, minimize sum of squares over denominators).
+    prereqs: [ineq.cs.cauchy_schwarz_two_term]
+    status: covered
+    covered_by: ["13.2"]
+    evidence: >
+      inequality_strategy.py:230 `CauchyEngelGenerator` — both a 2-variable
+      (`weighted_two_variable_minimum`) and a 3-variable
+      (`three_variable_engel_minimum`) instance, each with the proportional
+      equality case derived (`t.eq_iff`) and checked by direct substitution,
+      not asserted.
+    notes: Caps at n=3 variables; a general n-term Engel form is a gap (see
+      `ineq.means.am_gm_n_var_general` for the analogous AM-GM cap).
+
+  - id: ineq.cs.cauchy_equality_witness
+    name: Cauchy-Schwarz equality-case witness (proportionality)
+    statement: "equality in (a²+b²)(c²+d²)≥(ac+bd)² holds iff a/c=b/d (the
+      vectors are parallel)"
+    tier: core
+    why: >
+      The load-bearing "when is this tight" fact for Cauchy-Schwarz; without
+      it the theorem is a one-way bound with no certifiable equality
+      condition, exactly the gap the RL reward route for proof-partial-credit
+      needs closed.
+    prereqs: [ineq.cs.cauchy_schwarz_two_term]
+    status: title_only
+    covered_by: ["59.2.2"]
+    evidence: >
+      Stage 59.2.2 is literally titled "Cauchy Equality Witness"
+      (curriculum/stages.py), and verified_goal.py:276-281 draws a,b,c,d and
+      computes `_g_cauchy_gap(a,b,c,d)=(ad−bc)²`. But the renderer
+      `verified_goal_leaf_steps_ineq.py:49 _cauchy_gap` emits only `rw:`/
+      `eval:` lines for the GAP value (ad−bc)² — no line ever states or
+      checks the proportionality condition a/c=b/d that the title promises
+      as the "witness". Compare 44.3 (`ineq.cs.cauchy_schwarz_two_term`),
+      which DOES render an explicit `eq_iff` line for the same identity —
+      the witness this stage's title claims exists two stages over, not here.
+
+  - id: ineq.cs.holder_inequality
+    name: Hoelder's inequality
+    statement: "Σ|xi·yi| ≤ (Σ|xi|^p)^(1/p)·(Σ|yi|^q)^(1/q) for 1/p+1/q=1"
+    tier: competition
+    why: >
+      Named scope item and the stage 13.10 title's explicit claim
+      ("Holder / Generalized Cauchy"); the natural generalization of
+      Cauchy-Schwarz to exponent pairs (p,q)≠(2,2) or to 3+ sequences.
+    prereqs: [ineq.cs.cauchy_schwarz_two_term]
+    status: title_only
+    covered_by: ["13.10"]
+    evidence: >
+      olympiad_expansion.py:567-608 `_b13_10` — despite its registry title
+      "Holder / Generalized Cauchy", the builder computes EXACTLY the same
+      2-term Engel-form Cauchy-Schwarz gap `(a²/x+b²/y)(x+y)-(a+b)²` as
+      44.3 and 13.2 (compare `.eval` lines at :598-600 to
+      rounded_closure_bandc.py:636-637). No exponent parameter, no 3+ term
+      sum, no p/q pair appears anywhere in the function. Hoelder's
+      inequality is not implemented under this or any other stage in the
+      five scoped bands.
+
+  # =========================================================================
+  # Ordering (rearrangement / Chebyshev)
+  # =========================================================================
+  - id: ineq.order.rearrangement_inequality
+    name: Rearrangement inequality
+    statement: "for sorted a1≤...≤an and b1≤...≤bn, Σai·b_σ(i) is maximized
+      by σ=identity (same order) and minimized by σ=reverse"
+    tier: core
+    why: Named scope item; classical device for pairing-based bounds and a
+      frequent building block for Chebyshev's sum inequality.
+    prereqs: []
+    status: covered
+    covered_by: ["13.3", "45.5"]
+    evidence: >
+      inequality_strategy.py:320 `RearrangementOrderingGenerator` — computes
+      both same-order and opposite-order pairings, CHECKS the claimed
+      extremum against an adjacent-swap perturbation (exchange argument, not
+      an assertion); rounded_closure_bandc.py:797 `_b_45_5` — computes both
+      same-order and reversed-order dot products and states `same≥rev` as a
+      checked fact.
+
+  - id: ineq.order.chebyshev_sum_inequality
+    name: Chebyshev's sum inequality
+    statement: "for similarly sorted a1≤...≤an, b1≤...≤bn: n·Σaibi ≥
+      (Σai)(Σbi)"
+    tier: competition
+    why: >
+      Named scope item; a genuinely distinct claim from rearrangement (it
+      bounds the SAME-order sum against the average-of-sums product, not
+      against a different permutation of the same data).
+    prereqs: [ineq.order.rearrangement_inequality]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'chebyshev' in an inequality sense anywhere under
+      the five scoped bands (there IS an unrelated `chebyshev` reference in
+      trigonometric polynomial generators outside this domain's scope, not
+      checked here)."
+
+  # =========================================================================
+  # Convexity (Jensen, tangent line, SOS-adjacent convexity tools)
+  # =========================================================================
+  - id: ineq.convex.jensen_midpoint_gap_specific
+    name: Jensen midpoint-convexity gap for f(x)=x²
+    statement: "(f(p)+f(q))/2 − f((p+q)/2) = (q−p)²/4 for f(x)=x²"
+    tier: core
+    why: >
+      Concrete, computable instance of Jensen's inequality that a
+      pretraining trace can grade exactly; the base case the general
+      atom below is missing.
+    prereqs: []
+    status: covered
+    covered_by: ["13.11", "44.4"]
+    evidence: >
+      olympiad_expansion.py:611-633 `_b13_11` — computes the exact gap and
+      CHECKS it against the closed form `(q−p)²/4`, not merely asserting
+      Jensen's direction; rounded_closure_bandc.py:646 `_b_44_4` — same
+      identity with `.eq_iff` for the a=b equality case.
+
+  - id: ineq.convex.jensen_general_convex_function
+    name: Jensen's inequality for a general convex function
+    statement: "for convex f and weights summing to 1, f(Σ wi xi) ≤ Σ wi
+      f(xi)"
+    tier: competition
+    why: >
+      The actual theorem; every instance found specializes f to the single
+      function x² at the midpoint (weights 1/2,1/2) only.
+    prereqs: [ineq.convex.jensen_midpoint_gap_specific]
+    status: gap
+    covered_by: []
+    evidence: >
+      13.11 and 44.4 both hardcode f(x)=x² and the equal-weight midpoint;
+      no stage varies f (e.g. to x³ on x>0, -ln(x), or a piecewise convex
+      function) or uses unequal weights.
+
+  - id: ineq.convex.tangent_line_trick
+    name: Tangent line trick (bound f by its tangent at a chosen contact point)
+    statement: "for convex f and any x0, f(x) ≥ f(x0)+f'(x0)(x−x0) for all x
+      (concave: ≤)"
+    tier: competition
+    why: >
+      Named scope item and stage 13.11's own title ("Jensen / Tangent
+      Bounds"); a distinct technique from Jensen's midpoint identity — it
+      needs a derivative and an arbitrary (not necessarily midpoint)
+      contact point, and is the standard SOS-avoidance shortcut for
+      symmetric-sum competition inequalities.
+    prereqs: [ineq.convex.jensen_general_convex_function]
+    status: title_only
+    covered_by: ["13.11"]
+    evidence: >
+      Stage 13.11's registry title is literally "Jensen / Tangent Bounds"
+      (olympiad_expansion.py:1329), but `_b13_11` (:611-633) never computes a
+      derivative, never picks a tangent contact point other than the
+      midpoint, and never constructs a line f(x0)+f'(x0)(x−x0). The only
+      content is the Jensen midpoint gap already recorded under
+      `ineq.convex.jensen_midpoint_gap_specific`. The tangent-line trick is
+      not implemented anywhere in the five scoped bands.
+
+  - id: ineq.convex.concave_function_case
+    name: Jensen's inequality for a concave function (reversed direction)
+    statement: "for concave f, f(Σwi xi) ≥ Σwi f(xi)"
+    tier: competition
+    why: >
+      Every Jensen instance found uses the convex direction (f=x²) only;
+      the reversed inequality for a concave function (e.g. log, sqrt) is
+      never exercised, so the direction-flip itself is untrained.
+    prereqs: [ineq.convex.jensen_general_convex_function]
+    status: gap
+    covered_by: []
+    evidence: "13.11/44.4 both fix f(x)=x² (convex); no concave instance
+      (log, sqrt, or any f with f''<0) appears in the five scoped bands."
+
+  - id: ineq.convex.second_derivative_convexity_test
+    name: Determining convexity/concavity via the sign of f''
+    statement: "f is convex on I iff f''≥0 on I (concave iff f''≤0)"
+    tier: core
+    why: >
+      The precondition-verification step Jensen and the tangent-line trick
+      both require before they may be applied; currently every convex
+      function used (always x²) has convexity assumed by construction,
+      never derived from a computed second derivative.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No stage in bands 13/22/44/45/59 computes f'' or otherwise derives
+      convexity from a calculus argument; convexity is always a hardcoded
+      property of the fixed function f(x)=x² (13.11, 44.4).
+
+  # =========================================================================
+  # SOS / Schur / Muirhead / majorization / smoothing
+  # =========================================================================
+  - id: ineq.sos.sum_of_squares_method
+    name: Sum-of-squares (SOS) decomposition to prove nonnegativity
+    statement: "write a symmetric expression as a sum of squares (or a
+      nonnegative combination of squares) to prove it is ≥0"
+    tier: core
+    why: Named scope item; the general-purpose fallback proof technique when
+      no named theorem applies directly.
+    prereqs: []
+    status: covered
+    covered_by: ["13.6", "13.8", "13.13", "44.6"]
+    evidence: >
+      inequality_strategy.py:528 `_b_13_6`'s `fixed_sum_product_maximum`
+      branch derives `4xy≤(x+y)²` from `(x−y)²≥0`; :666 `ProveExtremumGenerator`
+      completes the square for both 1- and 2-variable quadratics;
+      olympiad_expansion.py:668 `_b13_13` derives
+      `a²+b²+c²−ab−bc−ca=((a−b)²+(b−c)²+(c−a)²)/2` and evaluates both sides
+      independently; rounded_closure_bandc.py:691 `_b_44_6` completes the
+      square of a general monic quadratic and reports the (possibly
+      negative, correctly signed) residual.
+
+  - id: ineq.sos.schur_inequality
+    name: Schur's inequality (t=1)
+    statement: "for x,y,z≥0, x(x−y)(x−z)+y(y−x)(y−z)+z(z−x)(z−y) ≥ 0"
+    tier: competition
+    why: Named scope item; a genuinely distinct 3-variable symmetric
+      inequality not derivable from AM-GM/Cauchy alone.
+    prereqs: [ineq.means.am_gm_two_var]
+    status: covered
+    covered_by: ["13.12"]
+    evidence: >
+      olympiad_expansion.py:636 `_b13_12` — evaluates the Schur t=1
+      expression at sampled (x,y,z)≥0 (with a forced equality stratum x=y),
+      each term its own eval line, sum checked ≥0.
+    notes: Only t=1 (the classical case); the general Schur-t parameter is
+      not exercised.
+
+  - id: ineq.sos.muirhead_inequality
+    name: Muirhead's inequality
+    statement: "if (a1,...,an) majorizes (b1,...,bn), the symmetric sum
+      Σ_sym x^a ≥ Σ_sym x^b for nonnegative x"
+    tier: advanced
+    why: Named scope item; the general machine behind Schur/AM-GM/many
+      symmetric inequalities, absent here despite Schur (a special case)
+      being covered.
+    prereqs: [ineq.sos.majorization, ineq.sos.schur_inequality]
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'muirhead' anywhere under src/olympiad_data."
+
+  - id: ineq.sos.majorization
+    name: Majorization ordering of sequences
+    statement: "(a) majorizes (b) if their sorted partial sums dominate
+      termwise and totals are equal"
+    tier: advanced
+    why: Named scope item; prerequisite concept for Muirhead and for the
+      Schur-convex-function framework generally.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'majoriz' anywhere under src/olympiad_data."
+
+  - id: ineq.sos.smoothing_mixing_variables
+    name: Smoothing (mixing variables) — moving a pair toward equality
+      decreases a sum of squares
+    statement: "for x+y fixed, replacing (x,y) by (x−d,y+d) increases x²+y²
+      by 2d² as the pair moves away from equal, and decreases it as it moves
+      toward equal"
+    tier: competition
+    why: Named scope item; the constructive proof technique behind
+      equal-variable extremal claims (the "SOS" method's dynamic cousin).
+    prereqs: [ineq.sos.sum_of_squares_method]
+    status: covered
+    covered_by: ["45.3"]
+    evidence: >
+      rounded_closure_bandc.py:752 `_b_45_3` — computes the drop in Σsquares
+      moving from `(m−d,m+d)` to `(m,m)`, verified as `drop=2d²` by direct
+      recomputation, not asserted.
+    notes: Single smoothing step only (one before/after pair); iterating a
+      smoothing argument to a full n-variable extremal proof is not
+      exercised.
+
+  - id: ineq.sos.uvw_pqr_symmetric_reduction
+    name: uvw/pqr method — expressing symmetric functions via p=Σx, q=Σxy
+    statement: "for two variables with p=a+b, q=ab known, a²+b²=p²−2q and
+      (a−b)²=p²−4q (extends to u,v,w for three variables)"
+    tier: competition
+    why: >
+      Named scope item; the standard reduction that turns a symmetric
+      inequality in the original variables into one in the elementary
+      symmetric functions, where AM-GM/discriminant arguments become
+      mechanical.
+    prereqs: []
+    status: partial
+    covered_by: ["45.2", "45.6"]
+    evidence: >
+      rounded_closure_bandc.py:730 `_b_45_2` — derives a²+b²=p²−2q with a
+      `.gate` enforcing the realness precondition 4q≤p² (discriminant ≥0,
+      the fix documented inline at :732-735 for a prior ~28%
+      impossible-premise defect); :819 `_b_45_6` chains the same p,q data
+      through a 2-fact assembly to the AM-GM gap p²−4q.
+    notes: >
+      This is the TWO-variable case (p,q only). The genuine three-variable
+      uvw method (u=(a+b+c)/3, v²=(ab+bc+ca)/3, w³=abc, plus the boundary
+      principle that a symmetric inequality's extremum over reals occurs
+      either at a=b or on the boundary of the (u,v,w) region) is never
+      constructed — 13.6's `uvw_pairwise_sum_maximum` gets the p,q-style
+      answer via SOS instead of naming or using u,v,w. See
+      `ineq.sos.uvw_three_variable_boundary_principle` (gap).
+
+  - id: ineq.sos.uvw_three_variable_boundary_principle
+    name: uvw method's boundary principle for 3-variable symmetric extrema
+    statement: "for fixed u=(a+b+c)/3 and v²=(ab+bc+ca)/3, a symmetric
+      inequality in a,b,c attains its extremum in w=∛(abc) either at a=b
+      (interior critical case) or at the boundary of the feasible w-range
+      (two variables equal / one variable zero)"
+    tier: advanced
+    why: >
+      The actual load-bearing theorem the "uvw-lite" name in 13.12's own
+      title promises; without it, "uvw" reduces to plain p,q-substitution
+      (2-variable case, already covered) rather than the 3-variable
+      extremal-search machine competition problems actually need.
+    prereqs: [ineq.sos.uvw_pqr_symmetric_reduction]
+    status: gap
+    covered_by: []
+    evidence: >
+      Stage 13.12's registry title is "Schur and uvw-lite"
+      (olympiad_expansion.py:1330), but `_b13_12` (:636-665) only evaluates
+      the Schur t=1 expression at a sampled point — it never introduces u,v,w
+      or the boundary principle. No stage in the five scoped bands does.
+
+  # =========================================================================
+  # Normalization / substitution
+  # =========================================================================
+  - id: ineq.subst.homogenization
+    name: Homogenizing an inequality by scaling out a constraint
+    statement: "given a constraint like Σx=1, replace it with the
+      homogeneous form of the target inequality (e.g. multiply the
+      inhomogeneous side by (Σx)^k) so scale-invariance can be checked"
+    tier: competition
+    why: >
+      Named scope item and stage 13.14's own title; the standard
+      first move for turning a constrained inequality into an
+      unconstrained homogeneous one.
+    prereqs: []
+    status: partial
+    covered_by: ["13.14"]
+    evidence: >
+      olympiad_expansion.py:696 `_b13_14` — implements a SCALE TEST for
+      determining a function's homogeneity DEGREE (evaluate f at (p,q) and
+      at (tp,tq), compare the ratio to t^d) including a genuine "not
+      homogeneous" reject branch (:699-719). This verifies whether an
+      expression IS homogeneous of some degree, which is the PRECONDITION
+      check for homogenization, but it never performs the homogenization
+      MOVE itself (substituting a constraint into a target inequality to
+      make it scale-invariant, then applying a bound to the result).
+    notes: See `ineq.subst.homogenize_then_bound` (gap) for the missing
+      second half of the technique.
+
+  - id: ineq.subst.homogenize_then_bound
+    name: Homogenize a constrained inequality, then apply a bound to it
+    statement: "given Σx=S and a target inequality, substitute the
+      constraint to make both sides the same degree, then bound the
+      resulting homogeneous inequality by AM-GM/SOS/etc."
+    tier: competition
+    why: >
+      The actual two-step technique stage 22.1 ("Homogenize then
+      Inequality") claims to teach; the first half (homogeneity testing)
+      exists at 13.14, but the SECOND half — using homogenization as a
+      setup step before a real bound — is absent.
+    prereqs: [ineq.subst.homogenization]
+    status: title_only
+    covered_by: ["22.1"]
+    evidence: >
+      Stage 22.1's registry title is "Homogenize then Inequality"
+      (olympiad_expansion.py:1349), routed through `_stage22_leaf` at
+      `_STAGE22_GAP` (:1147-1178) — the SAME dispatch as 6 other stage
+      titles (22.2/22.3/22.4/22.5/22.10/22.11). The leaf computes
+      `gap=(a−b)²` with no constraint, no homogeneity degree, and no
+      scale-out step of any kind. See the maintainer_notes Class C finding.
+
+  - id: ineq.subst.normalization_scale_fixing
+    name: Normalizing variables by fixing a scale (e.g. set Σx=1 or max
+      term=1)
+    statement: "for a scale-invariant (homogeneous) inequality, fix one
+      degree of freedom (e.g. Σxi=1) without loss of generality before
+      bounding"
+    tier: competition
+    why: >
+      Named scope item, and stage 22.2's own title ("Normalize then
+      uvw/Symmetric Reduction") plus 59.3's own title ("Normalization and
+      Substitution"); the standard companion move to homogenization.
+    prereqs: [ineq.subst.homogenization]
+    status: title_only
+    covered_by: ["22.2", "59.3"]
+    evidence: >
+      22.2 shares the identical `_STAGE22_GAP` dispatch as 22.1 (same
+      evidence as `ineq.subst.homogenize_then_bound`) — no normalization
+      step exists. 59.3 is WORSE: `verified_goal.py:290-295` draws a
+      3-element list and sums it (`sum_list` op) — byte-identical code to
+      59.7 (`:305-310`, titled "Inequality Branch Handoff"). Neither
+      normalizes anything; this is plain list addition under a
+      normalization/substitution label. See the maintainer_notes Class C
+      finding for the 59.3≡59.7 collision in full.
+
+  - id: ineq.subst.ravi_substitution
+    name: Ravi substitution for triangle-side inequalities
+    statement: "for triangle sides a,b,c, substitute a=y+z, b=z+x, c=x+y
+      (x,y,z>0) to convert triangle-inequality constraints into unconstrained
+      positivity"
+    tier: competition
+    why: Named scope item; the standard device for turning a triangle-side
+      inequality into an unconstrained positive-variable one.
+    prereqs: [ineq.basic.triangle_inequality_reals]
+    status: gap
+    covered_by: []
+    evidence: "No hits for Ravi substitution (or the a=y+z pattern by name)
+      anywhere under src/olympiad_data."
+
+  - id: ineq.subst.trigonometric_substitution
+    name: Trigonometric substitution for constrained inequalities
+    statement: "e.g. for a²+b²=1, substitute a=cosθ, b=sinθ to convert an
+      algebraic constraint into an unconstrained trig identity"
+    tier: competition
+    why: Named scope item; common device for circle/sphere-constrained
+      optimization problems.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "No hits for a trig substitution used to solve an inequality
+      anywhere in the five scoped bands."
+
+  # =========================================================================
+  # Equality-case and precondition handling (first-class-ness question)
+  # =========================================================================
+  - id: ineq.precond.equality_case_analysis
+    name: Identifying and verifying the equality case of an inequality
+    statement: "state the condition (e.g. x=y, or a/x=b/y) under which the
+      inequality becomes an equality, and verify it by direct substitution"
+    tier: core
+    why: >
+      THE central atom this task was asked to specifically assess. Without
+      it a model can state a correct bound but never know when it is tight
+      — exactly the failure mode that makes an RL policy exploitable (it
+      would claim tightness anywhere).
+    prereqs: []
+    status: partial
+    covered_by: ["13.1", "13.5", "13.6", "13.8", "13.9", "13.15", "44.2", "44.4"]
+    evidence: >
+      `eq_iff()` is a FIRST-CLASS verb in `trace_dsl.Trace` (trace_dsl.py:415,
+      distinct from `rw`/`eval`/`check`) and is genuinely used — with the
+      equality point DERIVED (not asserted) and CHECKED by substitution — in
+      inequality_strategy.py (13.1:161-162, 13.5:513, 13.6:564/591,
+      13.8:705/733/757) and olympiad_expansion.py (13.9:541/561,
+      13.15:774-777) and rounded_closure_bandc.py (44.2:608/614, 44.4:655/661).
+      This is real, not decorative — the equality point is always
+      independently re-verified in the `.check` line, never just stated.
+    notes: >
+      NOT first-class everywhere it should be: 13.10 (Cauchy/Engel, gap
+      only), 13.12 (Schur, no x=y=z statement despite an `equality`
+      stratum existing in the sampling), 13.13 (SOS, the a=b=c equality
+      stratum is SAMPLED but never tagged with `eq_iff` — see
+      `ineq.precond.equality_case_gap_in_schur_sos`), and 45.1 (states the
+      equality point via `.rw` rather than the dedicated `.eq_iff` verb
+      used two functions over in the same file at 44.2/44.4 — an internal
+      inconsistency in verb choice, not a missing fact). Band 22 and band 59
+      are the two worst offenders — see the two atoms immediately below.
+
+  - id: ineq.precond.equality_case_gap_in_schur_sos
+    name: Equality-case statement for Schur's inequality and the SOS identity
+    statement: "Schur t=1 equality holds iff x=y=z (or one var=0, others
+      equal); the SOS gap a²+b²+c²−ab−bc−ca=0 iff a=b=c"
+    tier: competition
+    why: >
+      Both theorems are covered as VALUE computations (13.12, 13.13) and
+      both generators even SAMPLE an explicit equality stratum, but neither
+      ever tags the equality condition with the same `eq_iff` verb used
+      for AM-GM/QM-AM two rows up — the fact that the sampled instance IS at
+      equality is never surfaced as its own trace line.
+    prereqs: [ineq.precond.equality_case_analysis]
+    status: partial
+    covered_by: ["13.12", "13.13"]
+    evidence: >
+      olympiad_expansion.py:638-641 `_b13_12` draws `y=x` on the "equality"
+      stratum but the trace never states "x=y=z ⟹ S=0" as its own line
+      (only `.check(f"S=... ≥0 ✓")`, no `eq_iff`); :670-673 `_b13_13` draws
+      `b=c=a` on the equality stratum with the same omission.
+
+  - id: ineq.precond.equality_case_absent_in_band22_and_band59
+    name: Equality-case witness expected by curriculum titles but not rendered
+    statement: "n/a — this atom records a titled-but-missing capability
+      rather than a mathematical statement"
+    tier: competition
+    why: >
+      Bands 22 and 59 are where the curriculum ITSELF names equality
+      handling as the explicit topic (22.5 "Equality Case Prove or Reject",
+      59.2 "Equality Case Certification", 59.2.1 "AM-GM Equality Witness",
+      59.2.2 "Cauchy Equality Witness", 59.2.3 "Boundary Equality
+      Rejection") — and these are architecturally the WEAKEST at delivering
+      it, because their rendering paths (`_stage22_leaf`,
+      `verified_goal_leaf_steps_ineq.py`) never call `Trace.eq_iff` or emit
+      an equivalent line at all.
+    prereqs: [ineq.precond.equality_case_analysis]
+    status: title_only
+    covered_by: ["22.5", "59.2", "59.2.1", "59.2.2", "59.2.3"]
+    evidence: >
+      22.5 shares `_STAGE22_GAP` with 6 siblings (olympiad_expansion.py:1147-
+      1178) — the "equality" lane (:1160-1169) states `witness =
+      "attained" if a==b else "rejected"` and prints it, which IS an
+      equality-case line, but is identical across all 7 stage titles, not
+      specific to "Equality Case Prove or Reject". 59.2/59.2.1/59.2.3 share
+      one dispatch (verified_goal.py:266-275) that renders only the AM-GM
+      GAP value via `verified_goal_leaf_steps_ineq.py:32 _amgm_gap` — no
+      `eq_iff`-equivalent line anywhere in that renderer file (confirmed by
+      reading the whole file: only `rw:`/`eval:` lines exist for every op).
+      59.2.2 is covered separately under `ineq.cs.cauchy_equality_witness`.
+
+  - id: ineq.precond.positivity_gate
+    name: Verifying a positivity precondition before applying AM-GM/Engel
+    statement: "state and check that the terms involved are positive (or
+      the denominators are, for Engel form) before invoking a
+      positivity-dependent theorem"
+    tier: core
+    why: >
+      AM-GM, Engel, and most classical mean inequalities REQUIRE positive
+      operands; applying them to a term of unknown sign is unsound, exactly
+      the exploit an RL policy would find if this gate is decorative.
+    prereqs: []
+    status: partial
+    covered_by: ["13.2", "44.1", "44.3"]
+    evidence: >
+      inequality_strategy.py:266/302 `t.gate(f"{a}>0, {b}>0")` (genuine,
+      independently stated `gate:` line before the Engel-form `use:`);
+      rounded_closure_bandc.py:591 `_b_44_1` `.gate(f"Σ={...}>0")` and
+      :635 `_b_44_3` `.gate(f"x+y={...}>0")`. But in every one of these the
+      SAMPLED values are drawn already-positive (e.g. 44.1's
+      `rng.randint(1,9)`, 44.2's `rng.randint(1,9)`) — the gate always
+      passes, so the precondition is stated but never TESTED against a
+      genuine failure. See `ineq.precond.precondition_violation_rejection`
+      for the missing failure-case half.
+
+  - id: ineq.precond.discriminant_realness_gate
+    name: Discriminant gate for realness of roots before a symmetric
+      power-sum identity
+    statement: "for p=a+b, q=ab to describe REAL a,b, require the
+      discriminant p²−4q≥0 before using p,q-substitution identities"
+    tier: core
+    why: >
+      Load-bearing precondition for the uvw/pqr method: sampling p,q freely
+      states an impossible premise (complex a,b) ~28% of the time if
+      unguarded — a documented, already-fixed defect in this exact file.
+    prereqs: [ineq.sos.uvw_pqr_symmetric_reduction]
+    status: covered
+    covered_by: ["45.2", "45.6", "59.2.4"]
+    evidence: >
+      rounded_closure_bandc.py:735 `q_ = rng.randint(-8, min(8, p*p//4))`
+      with an explicit `.gate(f"4q=...≤p²... ✓")` line
+      (:743, :833) — the inline comment at :732-735 and :821-824
+      documents this as a real, previously-shipped defect (~28% of draws
+      asserted a negative a²+b²) that is fixed in the current source;
+      verified_goal.py:282-289 (59.2.4) computes the discriminant b²−4ac
+      directly as the graded quantity, which IS the same realness-gate
+      value, though there it is the ANSWER rather than a precondition gate
+      for a further step.
+
+  - id: ineq.precond.domain_convexity_gate
+    name: Verifying convexity holds on the relevant domain before Jensen/
+      tangent-line
+    statement: "before applying Jensen or the tangent-line trick, check f is
+      convex (f''≥0) on the SPECIFIC interval the variables range over, not
+      just in general"
+    tier: competition
+    why: >
+      Jensen and the tangent-line trick are unsound outside the region of
+      convexity; every instance found fixes f=x² (convex everywhere), so
+      this precondition is never exercised as a live check.
+    prereqs: [ineq.convex.second_derivative_convexity_test]
+    status: gap
+    covered_by: []
+    evidence: >
+      13.11/44.4 both hardcode f(x)=x²; no stage varies the domain or uses
+      a function that is convex only on part of its domain (which would
+      make the domain-restriction check load-bearing rather than vacuous).
+
+  - id: ineq.precond.precondition_violation_rejection
+    name: Rejecting a theorem application because its precondition fails,
+      grounded in an actual violating instance
+    statement: "given an instance where a stated precondition (positivity,
+      convexity, domain) genuinely fails, reject the naive application of
+      the theorem and show WHY (the failing instance), rather than
+      asserting a generic 'precondition missing' label"
+    tier: core
+    why: >
+      This is the atom the task explicitly flags as the highest-risk gap:
+      "an inequality applied without its precondition is exactly the kind
+      of unsound action RL would learn to exploit." A model that has only
+      ever seen preconditions PASS has no data on what a failure looks
+      like, and RL would be free to invent one.
+    prereqs: [ineq.precond.positivity_gate]
+    status: title_only
+    covered_by: ["22.11"]
+    evidence: >
+      Stage 22.11's registry title is literally "Invalid Theorem Distractor
+      Rejection" and it is the only stage FORCED onto the reject lane
+      (`if stage=="22.11" or lane=="reject"`, olympiad_expansion.py:1150).
+      But the rejected reason is a HARDCODED STRING —
+      `"reject: theorem_shortcut ⊥ (missing precondition: positivity/
+      convexity)"` (:1154) — printed regardless of the sampled a,b, which
+      are drawn from the SAME always-nonnegative pools as every other
+      _STAGE22_GAP stage (`_stage22_builder` :1273-1276: a,b∈{0,1,9,...} or
+      {1,2,3,4,5}, never negative). The instance shown never actually
+      violates positivity or convexity — the "missing precondition" is
+      narration, not a property of the sampled numbers. No stage across the
+      five scoped bands constructs a genuinely precondition-violating
+      instance (e.g. AM-GM invoked with a negative operand) and shows the
+      bound failing on it.
+
+  # =========================================================================
+  # Method selection / proof assembly / distractor rejection
+  # =========================================================================
+  - id: ineq.method.tactic_family_recognition
+    name: Recognizing which named tactic (AM-GM / Engel / SOS) an expression's
+      shape calls for, then executing it
+    statement: "route a min/max expression to am_gm, engel, or sq_nonneg
+      based on its algebraic shape, then carry out that tactic"
+    tier: competition
+    why: >
+      Named scope item; the actual RL-relevant skill (selecting AMONG
+      available actions), distinct from executing any single one.
+    prereqs: [ineq.means.am_gm_two_var, ineq.cs.engel_form_titu,
+      ineq.sos.sum_of_squares_method]
+    status: covered
+    covered_by: ["13.16"]
+    evidence: >
+      olympiad_expansion.py:783-841 `_b13_16` — three shapes each routed to
+      the correct tactic (`t.route("am_gm"/"engel"/"sq_nonneg")`) and
+      EXECUTED (not just labeled) with a checked numeric result.
+    notes: >
+      Only 3 of the ~15 techniques this domain names are ever offered as
+      recognition options (no Schur, SOS-beyond-sq_nonneg, rearrangement,
+      Cauchy/Engel-vs-Holder, Jensen, or smoothing as alternatives) — the
+      recognition task never has to discriminate against those, so it is
+      narrower than the band's own scope suggests.
+
+  - id: ineq.method.proof_assembly_multi_leaf
+    name: Assembling a proof from 2+ independently-verified leaves in a
+      dependency chain
+    statement: "derive intermediate fact F1, then use F1 (not a restated
+      raw computation) to derive the final gap/bound, with both leaves
+      independently re-verifiable"
+    tier: competition
+    why: >
+      Named scope item (band 22's own header: "Multi-Branch Proof
+      Assembly", "SOS Proof Assembly"); the genuine multi-step-proof
+      analogue of a single-leaf computation.
+    prereqs: []
+    status: partial
+    covered_by: ["45.6", "59.5"]
+    evidence: >
+      rounded_closure_bandc.py:819 `_b_45_6` — TWO independently-labeled
+      facts (`F1` for a²+b², then the gap citing `[F1]`) forming a real
+      2-step dependency chain; verified_goal.py:311-322 (59.5) — L1 (AM-GM
+      gap) feeds L2 (`mul`, scaled by k) via `_ref("L1")`, the honest-C3
+      pattern the module's own docstring (:14-19) requires (≥2 load-bearing
+      leaves in a valid DAG). Both are genuine 2-leaf chains, but neither
+      reaches 3+ leaves or combines two DIFFERENT inequality techniques
+      (e.g. AM-GM feeding into an SOS residual) — every assembly found
+      chains the SAME technique's own sub-results.
+    notes: >
+      Band 22's own "Multi-Branch Proof Assembly" (22.12) and "SOS Proof
+      Assembly" (22.4) titles suggest this atom should be well-represented
+      there, but 22.4 shares `_STAGE22_GAP` (title_only, see
+      `ineq.subst.homogenize_then_bound`'s sibling finding) and 22.12 is a
+      residue-exhaustion (number-theory/FE) leaf, not an inequality
+      assembly at all.
+
+  - id: ineq.method.boundary_vs_interior_extremum
+    name: Choosing between an interior critical point and an interval
+      endpoint for an extremum
+    statement: "for f convex/monotone on [lo,hi], the extremum is at an
+      endpoint if f is monotone throughout, or at the interior critical
+      point (clamped into [lo,hi] if outside it) if f has one"
+    tier: core
+    why: >
+      Named scope item ("boundedness proofs", "sandwich/squeeze for
+      bounds"); the general decision this domain's bounding stages all
+      make implicitly.
+    prereqs: [ineq.basic.monotonic_bounding]
+    status: covered
+    covered_by: ["13.4", "45.4", "59.4"]
+    evidence: >
+      inequality_strategy.py:388 (13.4, linear/monotone endpoint choice);
+      rounded_closure_bandc.py:773 (45.4, same linear-endpoint idea);
+      verified_goal.py:296-304 + renderer `verified_goal_leaf_steps_ineq.py:
+      101 _bounded_min` (59.4, genuinely different — clamps a QUADRATIC
+      vertex into [lo,hi] with an explicit case split on whether the true
+      vertex falls inside or outside the interval, rendered as its own
+      `case_line`, not asserted).
+    notes: >
+      Systemic duplication across 13.4/45.4 (near-identical linear case);
+      59.4 is the only one that genuinely generalizes to a non-monotone
+      (quadratic) function, so it is not purely redundant.
+
+  # =========================================================================
+  # Bounding techniques not otherwise covered
+  # =========================================================================
+  - id: ineq.bound.isolated_fudging
+    name: Isolated fudging (bound distinct terms by distinct per-term
+      inequalities, not a single symmetric application)
+    statement: "e.g. to prove a+b+c ≥ ab+bc+ca is false in general but
+      a²+b²+c² ≥ ab+bc+ca is true, bound each pairwise term ab≤(a²+b²)/2
+      separately then sum, rather than one symmetric theorem application"
+    tier: competition
+    why: Named scope item; the standard rescue technique when no single
+      named theorem applies to the whole expression at once.
+    prereqs: [ineq.sos.sum_of_squares_method]
+    status: gap
+    covered_by: []
+    evidence: >
+      13.6's `fixed_sum_product_maximum` and `uvw_pairwise_sum_maximum`
+      apply ONE symmetric SOS/AM-GM step to the whole expression; no stage
+      bounds distinct terms with distinct per-term inequalities before
+      summing.
+
+  - id: ineq.bound.sandwich_squeeze
+    name: Sandwich/squeeze bounding (two-sided bound from two independent
+      inequalities)
+    statement: "show L≤f≤U by proving the lower and upper bounds via two
+      (possibly different) techniques, then conclude f is pinned between
+      them"
+    tier: competition
+    why: Named scope item; distinct from every extremal-search atom here,
+      which always computes a single-sided (max XOR min) exact value.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Every extremal atom found (13.4, 13.7, 44.*, 45.4, 59.4) computes
+      exactly one of max or min as an exact numeric target — consistent
+      with the pretraining contract's uniqueness requirement, but it means
+      no stage poses or proves a genuine two-sided squeeze.
+
+  - id: ineq.bound.lagrange_constrained_bounding
+    name: Lagrange-multiplier-style constrained extremum
+    statement: "for extremizing f(x) subject to g(x)=0, set ∇f=λ∇g and
+      solve the resulting system"
+    tier: advanced
+    why: Named scope item; the calculus-based alternative to AM-GM/SOS for
+      constrained bounding.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for a genuine Lagrange-multiplier method in the five scoped
+      bands (13/22/44/45/59). NOTE: `rounded_closure_bandc.py` and
+      `abstract_algebra/groups.py` both contain a DIFFERENT "lagrange" —
+      Lagrange's theorem in group theory (`|H| divides |G|`, e.g.
+      groups.py:400 `_b_coset_index`) and band 67.1
+      (`optimization/constrained_discrete.py:1254`,
+      "Lagrange equality constraints") which is OUT of this domain's
+      assigned bands and not verified here. Neither is the calculus
+      Lagrange-multiplier method this atom names.
+
+  - id: ineq.bound.induction_on_inequalities
+    name: Proving an inequality by induction on n
+    statement: "verify a base case (small n), then show the inequality for
+      n implies it for n+1 (e.g. inductive proof of n-variable AM-GM from
+      the 2-variable case)"
+    tier: competition
+    why: >
+      Named scope item; the standard way n-variable AM-GM and Bernoulli's
+      inequality are actually PROVEN (as opposed to merely stated), and
+      currently every n-variable claim in this corpus caps at n≤3 without
+      an inductive argument for why it should generalize.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No stage in bands 13/22/44/45/59 constructs an induction step
+      (base case + n→n+1 implication) for any inequality; the n=3 cases
+      found (13.2, 13.5, 13.6, 13.12, 13.13) are each verified by direct
+      substitution at the sampled instance, never by an inductive argument
+      that would extend to arbitrary n.
+
+  - id: ineq.method.invalid_theorem_distractor_rejection
+    name: Rejecting an invalid theorem-shortcut distractor
+    statement: "recognize a plausible-looking but INVALID inequality
+      shortcut, reject it, and repair the argument with a valid technique"
+    tier: competition
+    why: >
+      Named in stage 22.11's own title; a genuinely useful robustness skill
+      distinct from precondition-violation rejection (this is about a
+      WRONG THEOREM, not a right theorem misapplied) — but see the evidence
+      for why the current implementation does not actually deliver it.
+    prereqs: [ineq.precond.precondition_violation_rejection]
+    status: title_only
+    covered_by: ["22.11"]
+    evidence: >
+      Same builder as `ineq.precond.precondition_violation_rejection`
+      (olympiad_expansion.py:1147-1159): the "invalid theorem" is never
+      named or shown as a specific false claim (e.g. "AM-GM without
+      positivity" or "Cauchy-Schwarz with mismatched vector lengths") — the
+      trace only prints the generic string `theorem_shortcut` and computes
+      the same `(a−b)²` gap as every sibling `_STAGE22_GAP` stage. There is
+      no DISTRACTOR (a second, wrong, superficially-plausible derivation)
+      anywhere in the leaf; "distractor rejection" promises a choice between
+      a correct and incorrect path, and only one path is ever shown.

@@ -1,0 +1,723 @@
+[
+ {
+  "stage": "67.1",
+  "lane": "line_quadratic_min",
+  "seed": 2,
+  "question": "Lagrange equality constraints. Data: min x^2+y^2, x+y=4. Return the exact optimum.",
+  "guess": "8 at (2,2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('min x\\\\^2[+]y\\\\^2, x[+]y=[0-9]+[.]', q) => sum_squares_line_min(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 4}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x ^ 2 + y ^ 2) : IsLeast (f '' D) 8 ∧ {p ∈ D | f p = 8} = {(2, 2)} := by\n  subst h1 h2\n  refine ⟨⟨⟨(2, 2), by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨⟨x, y⟩, h3, rfl⟩\n    simp only [Set.mem_setOf_eq] at h3\n    nlinarith [sq_nonneg (x - y)]\n  · ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq]\n    constructor\n    · rintro ⟨h3, h4⟩\n      have h5 : (x - y) ^ 2 = 0 := by nlinarith\n      have h6 : x - y = 0 := pow_eq_zero_iff two_ne_zero |>.1 h5\n      constructor <;> linarith\n    · rintro ⟨rfl, rfl⟩\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set (ℝ × ℝ)), (∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 4}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x ^ 2 + y ^ 2), IsLeast (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) → v1 = 8 ∧ v2 = {(2, 2)} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 4}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x ^ 2 + y ^ 2), IsLeast (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) = (ℝ → (Set (ℝ × ℝ)) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8",
+   "{(2, 2)}"
+  ]
+ },
+ {
+  "stage": "67.1",
+  "lane": "product_line_max",
+  "seed": 1,
+  "question": "Lagrange equality constraints. Data: max xy, x+y=20. Return the exact optimum.",
+  "guess": "100 at (10,10)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('max xy, x[+]y=[0-9]+[.]', q) => product_line_max(n1)",
+  "body": "import Mathlib\ntheorem t (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 20}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x * y) : IsGreatest (f '' D) 100 ∧ {p ∈ D | f p = 100} = {(10, 10)} := by\n  subst h1 h2\n  refine ⟨⟨⟨(10, 10), by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨⟨x, y⟩, h3, rfl⟩\n    simp only [Set.mem_setOf_eq] at h3\n    nlinarith [sq_nonneg (x - y)]\n  · ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq]\n    constructor\n    · rintro ⟨h3, h4⟩\n      have h5 : (x - y) ^ 2 = 0 := by nlinarith\n      have h6 : x - y = 0 := pow_eq_zero_iff two_ne_zero |>.1 h5\n      constructor <;> linarith\n    · rintro ⟨rfl, rfl⟩\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set (ℝ × ℝ)), (∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 20}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x * y), IsGreatest (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) → v1 = 100 ∧ v2 = {(10, 10)} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 20}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x * y), IsGreatest (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) = (ℝ → (Set (ℝ × ℝ)) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100",
+   "{(10, 10)}"
+  ]
+ },
+ {
+  "stage": "67.2",
+  "lane": "active_lower_bound",
+  "seed": 2,
+  "question": "Resolve KKT inequality gates with the finite/exact data min (x-1)^2, x>=2.",
+  "guess": "1 at x=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('min [(]x-[0-9]+[)]\\\\^2, x>=[0-9]+[.]', q) => shifted_square_min_ray(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Ici 2) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x - 1) ^ 2) : IsLeast (f '' D) 1 ∧ {x ∈ D | f x = 1} = {2} := by\n  subst h1 h2\n  refine ⟨⟨⟨2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨x, h3, rfl⟩\n    simp only [Set.mem_Ici] at h3\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Ici, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨h3, h4⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Ici 2) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x - 1) ^ 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 1 ∧ v2 = {2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Ici 2) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x - 1) ^ 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1",
+   "{2}"
+  ]
+ },
+ {
+  "stage": "67.2",
+  "lane": "box_left_active",
+  "seed": 5,
+  "question": "KKT inequality gates. Data: min x^2, 6<=x<=9. Return the exact optimum.",
+  "guess": "36 at x=6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('min x\\\\^2, [0-9]+<=x<=[0-9]+[.]', q) => square_min_box(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Icc 6 9) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2) : IsLeast (f '' D) 36 ∧ {x ∈ D | f x = 36} = {6} := by\n  subst h1 h2\n  refine ⟨⟨⟨6, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h3, h4⟩, h5⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Icc 6 9) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 36 ∧ v2 = {6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Icc 6 9) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "36",
+   "{6}"
+  ]
+ },
+ {
+  "stage": "67.3",
+  "lane": "polygon_max",
+  "seed": 2,
+  "question": "Resolve linear programming vertices with the finite/exact data max 3x+2y, x>=0,y>=0,x+y<=4,x<=2.",
+  "guess": "10 at (2,2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('max [0-9]+x[+][0-9]+y, x>=0,y>=0,x[+]y<=[0-9]+,x<=[0-9]+[.]', q) => lp_polygon_max(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 4 ∧ x ≤ 2}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => 3 * x + 2 * y) : IsGreatest (f '' D) 10 ∧ {p ∈ D | f p = 10} = {(2, 2)} := by\n  subst h1 h2\n  refine ⟨⟨⟨(2, 2), by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨⟨x, y⟩, ⟨h3, h4, h5, h6⟩, rfl⟩\n    linarith\n  · ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq]\n    constructor\n    · rintro ⟨⟨h3, h4, h5, h6⟩, h7⟩\n      constructor <;> linarith\n    · rintro ⟨rfl, rfl⟩\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set (ℝ × ℝ)), (∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 4 ∧ x ≤ 2}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => 3 * x + 2 * y), IsGreatest (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) → v1 = 10 ∧ v2 = {(2, 2)} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x ≥ 0 ∧ y ≥ 0 ∧ x + y ≤ 4 ∧ x ≤ 2}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => 3 * x + 2 * y), IsGreatest (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) = (ℝ → (Set (ℝ × ℝ)) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10",
+   "{(2, 2)}"
+  ]
+ },
+ {
+  "stage": "67.4",
+  "lane": "lp_upper_bound",
+  "seed": 2,
+  "question": "Compute the exact dual bounds result for max 3x+2y, x+y<=2, x<=1, x,y>=0; dual u=4,v=2.",
+  "guess": "upper bound 10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('max [0-9]+x[+][0-9]+y, x[+]y<=[0-9]+, x<=[0-9]+, x,y>=0; dual u=[0-9]+,v=[0-9]+[.]', q) => lp_dual_bound(n1, n2, n3, n4, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t : (2 : ℝ) * 4 + 1 * 2 = 10 ∧ ∀ x y : ℝ, x + y ≤ 2 → x ≤ 1 → x ≥ 0 → y ≥ 0 → 3 * x + 2 * y ≤ 10 := by\n  refine ⟨by norm_num, ?_⟩\n  intro x y h1 h2 h3 h4\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((2 : ℝ) * 4 + 1 * 2 = v1 ∧ ∀ x y : ℝ, x + y ≤ 2 → x ≤ 1 → x ≥ 0 → y ≥ 0 → 3 * x + 2 * y ≤ v1) → v1 = 10 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (2 : ℝ) * 4 + 1 * 2 = v1 ∧ ∀ x y : ℝ, x + y ≤ 2 → x ≤ 1 → x ≥ 0 → y ≥ 0 → 3 * x + 2 * y ≤ v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "67.5",
+  "lane": "max_lp_match",
+  "seed": 2,
+  "question": "Resolve strong duality lite with the finite/exact data max 3x+2y, x<=2,y<=2.",
+  "guess": "10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('max [0-9]+x[+][0-9]+y, x<=[0-9]+,y<=[0-9]+[.]', q) => lp_box_max(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℝ | ∃ x y : ℝ, x ≤ 2 ∧ y ≤ 2 ∧ v = 3 * x + 2 * y} 10 := by\n  refine ⟨⟨2, 2, by norm_num, by norm_num, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, h1, h2, rfl⟩\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsGreatest {v : ℝ | ∃ x y : ℝ, x ≤ 2 ∧ y ≤ 2 ∧ v = 3 * x + 2 * y} v1) → v1 = 10 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℝ | ∃ x y : ℝ, x ≤ 2 ∧ y ≤ 2 ∧ v = 3 * x + 2 * y} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "67.6",
+  "lane": "equality_nonnegative_assembly",
+  "seed": 5,
+  "question": "constrained optimization assembly. Data: min x^2+y^2, x+y=13, x,y>=0. Return the exact optimum.",
+  "guess": "169/2 at (13/2,13/2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('min x\\\\^2[+]y\\\\^2, x[+]y=[0-9]+, x,y>=0[.]', q) => sum_squares_line_min_nonneg(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 13 ∧ x ≥ 0 ∧ y ≥ 0}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x ^ 2 + y ^ 2) : IsLeast (f '' D) (169 / 2) ∧ {p ∈ D | f p = 169 / 2} = {(13 / 2, 13 / 2)} := by\n  subst h1 h2\n  refine ⟨⟨⟨(13 / 2, 13 / 2), by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨⟨x, y⟩, ⟨h3, h4, h5⟩, rfl⟩\n    nlinarith [sq_nonneg (x - y)]\n  · ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq]\n    constructor\n    · rintro ⟨⟨h3, h4, h5⟩, h6⟩\n      have h7 : (x - y) ^ 2 = 0 := by nlinarith\n      have h8 : x - y = 0 := pow_eq_zero_iff two_ne_zero |>.1 h7\n      constructor <;> linarith\n    · rintro ⟨rfl, rfl⟩\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set (ℝ × ℝ)), (∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 13 ∧ x ≥ 0 ∧ y ≥ 0}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x ^ 2 + y ^ 2), IsLeast (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) → v1 = 169 / 2 ∧ v2 = {(13 / 2, 13 / 2)} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y = 13 ∧ x ≥ 0 ∧ y ≥ 0}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => x ^ 2 + y ^ 2), IsLeast (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) = (ℝ → (Set (ℝ × ℝ)) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(169 / 2)",
+   "{(13 / 2, 13 / 2)}"
+  ]
+ },
+ {
+  "stage": "67.6",
+  "lane": "quadratic_kkt_assembly",
+  "seed": 2,
+  "question": "Compute the exact constrained optimization assembly result for min (x-1)^2+(y-1)^2, x+y>=8.",
+  "guess": "18 at (4,4)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('min [(]x-[0-9]+[)]\\\\^2[+][(]y-[0-9]+[)]\\\\^2, x[+]y>=[0-9]+[.]', q) => halfplane_square_min(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y ≥ 8}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => (x - 1) ^ 2 + (y - 1) ^ 2) : IsLeast (f '' D) 18 ∧ {p ∈ D | f p = 18} = {(4, 4)} := by\n  subst h1 h2\n  refine ⟨⟨⟨(4, 4), by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro v ⟨⟨x, y⟩, h3, rfl⟩\n    simp only [Set.mem_setOf_eq] at h3\n    nlinarith [sq_nonneg (x - y - 0), sq_nonneg (x + y - 8)]\n  · ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq]\n    constructor\n    · rintro ⟨h3, h4⟩\n      have h5 : x - y - 0 = 0 := by nlinarith [sq_nonneg (x - y - 0), sq_nonneg (x + y - 8)]\n      have h6 : x + y - 8 = 0 := by nlinarith [sq_nonneg (x - y - 0), sq_nonneg (x + y - 8)]\n      constructor <;> linarith\n    · rintro ⟨rfl, rfl⟩\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set (ℝ × ℝ)), (∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y ≥ 8}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => (x - 1) ^ 2 + (y - 1) ^ 2), IsLeast (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) → v1 = 18 ∧ v2 = {(4, 4)} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set (ℝ × ℝ)) (h1 : D = {(x, y) : ℝ × ℝ | x + y ≥ 8}) (f : ℝ × ℝ → ℝ) (h2 : f = fun ((x, y) : ℝ × ℝ) => (x - 1) ^ 2 + (y - 1) ^ 2), IsLeast (f '' D) v1 ∧ {p ∈ D | f p = v1} = v2) = (ℝ → (Set (ℝ × ℝ)) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "18",
+   "{(4, 4)}"
+  ]
+ },
+ {
+  "stage": "68.1",
+  "lane": "canonical_coin",
+  "seed": 5,
+  "question": "Resolve greedy choice gates with the finite/exact data coins 1,5,10; amount 22.",
+  "guess": "4 coins",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('coins 1,5,10; amount [0-9]+[.]', q) => min_coins(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∃ a b c : ℕ, 1 * a + 5 * b + 10 * c = 22 ∧ v = a + b + c} 4 := by\n  refine ⟨⟨2, 0, 2, by norm_num, by norm_num⟩, ?_⟩\n  rintro v ⟨a, b, c, h1, rfl⟩\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∃ a b c : ℕ, 1 * a + 5 * b + 10 * c = 22 ∧ v = a + b + c} v1) → v1 = 4 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∃ a b c : ℕ, 1 * a + 5 * b + 10 * c = 22 ∧ v = a + b + c} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent",
+  "seed": 1,
+  "question": "Gradient Descent Updates: compute the exact optimization atom for f=a(x−h)²; a=1; h=4; x_0=6; eta=3/4.",
+  "guess": "x_1=3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+/[0-9]+[.:]', q) => gd_step_if(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (6 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 6 = 3 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((6 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 6 = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (6 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 6 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent",
+  "seed": 5,
+  "question": "Gradient Descent Updates ledger with f=a(x−h)²; a=1/2; h=−1; x_0=5; eta=1/4: give the exact answer.",
+  "guess": "x_1=7/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+/[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+/[0-9]+[.:]', q) => gd_step_ff(n1, n2, n3, n4, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t : (5 : ℝ) - 1 / 4 * deriv (fun x : ℝ => 1 / 2 * (x - (-1)) ^ 2) 5 = 7 / 2 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((5 : ℝ) - 1 / 4 * deriv (fun x : ℝ => 1 / 2 * (x - (-1)) ^ 2) 5 = v1) → v1 = 7 / 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (5 : ℝ) - 1 / 4 * deriv (fun x : ℝ => 1 / 2 * (x - (-1)) ^ 2) 5 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "7 / 2"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent",
+  "seed": 72,
+  "question": "Compute Gradient Descent Updates; keep the arithmetic exact for f=a(x−h)²; a=1; h=4; x_0=5; eta=1.",
+  "guess": "x_1=3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+[.:]', q) => gd_step_ii(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (5 : ℝ) - 1 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 5 = 3 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((5 : ℝ) - 1 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 5 = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (5 : ℝ) - 1 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 5 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_large_step",
+  "seed": 3,
+  "question": "Compute Gradient Descent Updates; keep the arithmetic exact for f=a(x−h)²; a=1; h=4; x_0=2; eta=3/2.",
+  "guess": "x_1=8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+/[0-9]+[.:]', q) => gd_step_if(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (2 : ℝ) - 3 / 2 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 2 = 8 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((2 : ℝ) - 3 / 2 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 2 = v1) → v1 = 8 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (2 : ℝ) - 3 / 2 * deriv (fun x : ℝ => 1 * (x - 4) ^ 2) 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_large_step",
+  "seed": 12,
+  "question": "Use exact rational arithmetic for Gradient Descent Updates; data f=a(x−h)²; a=3; h=−1; x_0=4; eta=1.",
+  "guess": "x_1=−26",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+[.:]', q) => gd_step_ii(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (4 : ℝ) - 1 * deriv (fun x : ℝ => 3 * (x - (-1)) ^ 2) 4 = -26 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((4 : ℝ) - 1 * deriv (fun x : ℝ => 3 * (x - (-1)) ^ 2) 4 = v1) → v1 = -26 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (4 : ℝ) - 1 * deriv (fun x : ℝ => 3 * (x - (-1)) ^ 2) 4 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-26"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_large_step",
+  "seed": 27,
+  "question": "Use exact rational arithmetic for Gradient Descent Updates; data f=a(x−h)²; a=3/2; h=2; x_0=5; eta=3/4.",
+  "guess": "x_1=−7/4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+/[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+/[0-9]+[.:]', q) => gd_step_ff(n1, n2, n3, n4, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t : (5 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 3 / 2 * (x - 2) ^ 2) 5 = -7 / 4 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((5 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 3 / 2 * (x - 2) ^ 2) 5 = v1) → v1 = -7 / 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (5 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 3 / 2 * (x - 2) ^ 2) 5 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-7 / 4"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_large_step",
+  "seed": 118,
+  "question": "Return the canonical Gradient Descent Updates value from f=a(x−h)²; a=3/2; h=5; x_0=−4; eta=1.",
+  "guess": "x_1=23",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+/[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+[.:]', q) => gd_step_fi(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (-4 : ℝ) - 1 * deriv (fun x : ℝ => 3 / 2 * (x - 5) ^ 2) (-4) = 23 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((-4 : ℝ) - 1 * deriv (fun x : ℝ => 3 / 2 * (x - 5) ^ 2) (-4) = v1) → v1 = 23 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (-4 : ℝ) - 1 * deriv (fun x : ℝ => 3 / 2 * (x - 5) ^ 2) (-4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "23"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_negative_start",
+  "seed": 29,
+  "question": "Gradient Descent Updates: compute the exact optimization atom for f=a(x−h)²; a=1/2; h=−4; x_0=−1; eta=3/4.",
+  "guess": "x_1=−13/4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+/[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+/[0-9]+[.:]', q) => gd_step_ff(n1, n2, n3, n4, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t : (-1 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 1 / 2 * (x - (-4)) ^ 2) (-1) = -13 / 4 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((-1 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 1 / 2 * (x - (-4)) ^ 2) (-1) = v1) → v1 = -13 / 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (-1 : ℝ) - 3 / 4 * deriv (fun x : ℝ => 1 / 2 * (x - (-4)) ^ 2) (-1) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-13 / 4"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_negative_start",
+  "seed": 32,
+  "question": "Gradient Descent Updates ledger with f=a(x−h)²; a=1; h=−2; x_0=−4; eta=2/3: give the exact answer.",
+  "guess": "x_1=−4/3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+/[0-9]+[.:]', q) => gd_step_if(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : (-4 : ℝ) - 2 / 3 * deriv (fun x : ℝ => 1 * (x - (-2)) ^ 2) (-4) = -4 / 3 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((-4 : ℝ) - 2 / 3 * deriv (fun x : ℝ => 1 * (x - (-2)) ^ 2) (-4) = v1) → v1 = -4 / 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (-4 : ℝ) - 2 / 3 * deriv (fun x : ℝ => 1 * (x - (-2)) ^ 2) (-4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-4 / 3"
+  ]
+ },
+ {
+  "stage": "69.1",
+  "lane": "stage69_gradient_descent_negative_start",
+  "seed": 160,
+  "question": "Compute Gradient Descent Updates; keep the arithmetic exact for f=a(x−h)²; a=1; h=3; x_0=−1; eta=1.",
+  "guess": "x_1=7",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=a[(]x−h[)]²; a=[0-9]+; h=−?[0-9]+; x_0=−?[0-9]+; eta=[0-9]+[.:]', q) => gd_step_ii(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (-1 : ℝ) - 1 * deriv (fun x : ℝ => 1 * (x - 3) ^ 2) (-1) = 7 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((-1 : ℝ) - 1 * deriv (fun x : ℝ => 1 * (x - 3) ^ 2) (-1) = v1) → v1 = 7 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (-1 : ℝ) - 1 * deriv (fun x : ℝ => 1 * (x - 3) ^ 2) (-1) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "7"
+  ]
+ },
+ {
+  "stage": "69.2",
+  "lane": "stage69_newton",
+  "seed": 2,
+  "question": "Resolve Newton Updates over the stated finite symbolic data f=ax³+px²+qx; a=1; p=1; q=−1; x_0=5.",
+  "guess": "x_1=19/8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=ax³[+]px²[+]qx; a=[0-9]+; p=−?[0-9]+; q=−?[0-9]+; x_0=−?[0-9]+[.:]', q) => newton_step_i(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-1) * x) : (5 : ℝ) - deriv f 5 / deriv (deriv f) 5 = 19 / 8 := by\n  subst h1\n  have h2 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-1) * x) (1 * (3 * x ^ 2) + 1 * (2 * x) + (-1)) x := by\n    intro x\n    exact ((((hasDerivAt_pow 3 x).const_mul (1 : ℝ)).fun_add ((hasDerivAt_pow 2 x).const_mul (1 : ℝ))).fun_add ((hasDerivAt_id' x).const_mul ((-1) : ℝ))).congr_deriv (by norm_num)\n  have h3 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 1 * (3 * x ^ 2) + 1 * (2 * x) + (-1)) (1 * (3 * (2 * x)) + 1 * 2) x := by\n    intro x\n    exact (((((hasDerivAt_pow 2 x).const_mul (3 : ℝ)).const_mul (1 : ℝ)).fun_add (((hasDerivAt_id' x).const_mul (2 : ℝ)).const_mul (1 : ℝ))).add_const ((-1) : ℝ)).congr_deriv (by norm_num)\n  rw [funext fun x : ℝ => (h2 x).deriv, (h3 5).deriv]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-1) * x), (5 : ℝ) - deriv f 5 / deriv (deriv f) 5 = v1) → v1 = 19 / 8 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-1) * x), (5 : ℝ) - deriv f 5 / deriv (deriv f) 5 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "19 / 8"
+  ]
+ },
+ {
+  "stage": "69.2",
+  "lane": "stage69_newton_rational_start",
+  "seed": 4,
+  "question": "Use exact rational arithmetic for Newton Updates; data f=ax³+px²+qx; a=1; p=1; q=−8; x_0=1/4.",
+  "guess": "x_1=131/56",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=ax³[+]px²[+]qx; a=[0-9]+; p=−?[0-9]+; q=−?[0-9]+; x_0=−?[0-9]+/[0-9]+[.:]', q) => newton_step_f(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-8) * x) : (1 / 4 : ℝ) - deriv f (1 / 4) / deriv (deriv f) (1 / 4) = 131 / 56 := by\n  subst h1\n  have h2 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-8) * x) (1 * (3 * x ^ 2) + 1 * (2 * x) + (-8)) x := by\n    intro x\n    exact ((((hasDerivAt_pow 3 x).const_mul (1 : ℝ)).fun_add ((hasDerivAt_pow 2 x).const_mul (1 : ℝ))).fun_add ((hasDerivAt_id' x).const_mul ((-8) : ℝ))).congr_deriv (by norm_num)\n  have h3 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 1 * (3 * x ^ 2) + 1 * (2 * x) + (-8)) (1 * (3 * (2 * x)) + 1 * 2) x := by\n    intro x\n    exact (((((hasDerivAt_pow 2 x).const_mul (3 : ℝ)).const_mul (1 : ℝ)).fun_add (((hasDerivAt_id' x).const_mul (2 : ℝ)).const_mul (1 : ℝ))).add_const ((-8) : ℝ)).congr_deriv (by norm_num)\n  rw [funext fun x : ℝ => (h2 x).deriv, (h3 (1 / 4)).deriv]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-8) * x), (1 / 4 : ℝ) - deriv f (1 / 4) / deriv (deriv f) (1 / 4) = v1) → v1 = 131 / 56 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 * x ^ 3 + 1 * x ^ 2 + (-8) * x), (1 / 4 : ℝ) - deriv f (1 / 4) / deriv (deriv f) (1 / 4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "131 / 56"
+  ]
+ },
+ {
+  "stage": "69.2",
+  "lane": "stage69_newton_rational_start",
+  "seed": 15,
+  "question": "Return the canonical Newton Updates value from f=ax³+px²+qx; a=2; p=4; q=−1; x_0=0.",
+  "guess": "x_1=1/8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=ax³[+]px²[+]qx; a=[0-9]+; p=−?[0-9]+; q=−?[0-9]+; x_0=−?[0-9]+[.:]', q) => newton_step_i(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-1) * x) : (0 : ℝ) - deriv f 0 / deriv (deriv f) 0 = 1 / 8 := by\n  subst h1\n  have h2 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-1) * x) (2 * (3 * x ^ 2) + 4 * (2 * x) + (-1)) x := by\n    intro x\n    exact ((((hasDerivAt_pow 3 x).const_mul (2 : ℝ)).fun_add ((hasDerivAt_pow 2 x).const_mul (4 : ℝ))).fun_add ((hasDerivAt_id' x).const_mul ((-1) : ℝ))).congr_deriv (by norm_num)\n  have h3 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 2 * (3 * x ^ 2) + 4 * (2 * x) + (-1)) (2 * (3 * (2 * x)) + 4 * 2) x := by\n    intro x\n    exact (((((hasDerivAt_pow 2 x).const_mul (3 : ℝ)).const_mul (2 : ℝ)).fun_add (((hasDerivAt_id' x).const_mul (2 : ℝ)).const_mul (4 : ℝ))).add_const ((-1) : ℝ)).congr_deriv (by norm_num)\n  rw [funext fun x : ℝ => (h2 x).deriv, (h3 0).deriv]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-1) * x), (0 : ℝ) - deriv f 0 / deriv (deriv f) 0 = v1) → v1 = 1 / 8 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-1) * x), (0 : ℝ) - deriv f 0 / deriv (deriv f) 0 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1 / 8"
+  ]
+ },
+ {
+  "stage": "69.2",
+  "lane": "stage69_newton_scaled",
+  "seed": 1,
+  "question": "Newton Updates: compute the exact optimization atom for f=ax³+px²+qx; a=2; p=4; q=−3; x_0=1.",
+  "guess": "x_1=9/20",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('f=ax³[+]px²[+]qx; a=[0-9]+; p=−?[0-9]+; q=−?[0-9]+; x_0=−?[0-9]+[.:]', q) => newton_step_i(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-3) * x) : (1 : ℝ) - deriv f 1 / deriv (deriv f) 1 = 9 / 20 := by\n  subst h1\n  have h2 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-3) * x) (2 * (3 * x ^ 2) + 4 * (2 * x) + (-3)) x := by\n    intro x\n    exact ((((hasDerivAt_pow 3 x).const_mul (2 : ℝ)).fun_add ((hasDerivAt_pow 2 x).const_mul (4 : ℝ))).fun_add ((hasDerivAt_id' x).const_mul ((-3) : ℝ))).congr_deriv (by norm_num)\n  have h3 : ∀ x : ℝ, HasDerivAt (fun x : ℝ => 2 * (3 * x ^ 2) + 4 * (2 * x) + (-3)) (2 * (3 * (2 * x)) + 4 * 2) x := by\n    intro x\n    exact (((((hasDerivAt_pow 2 x).const_mul (3 : ℝ)).const_mul (2 : ℝ)).fun_add (((hasDerivAt_id' x).const_mul (2 : ℝ)).const_mul (4 : ℝ))).add_const ((-3) : ℝ)).congr_deriv (by norm_num)\n  rw [funext fun x : ℝ => (h2 x).deriv, (h3 1).deriv]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-3) * x), (1 : ℝ) - deriv f 1 / deriv (deriv f) 1 = v1) → v1 = 9 / 20 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x ^ 3 + 4 * x ^ 2 + (-3) * x), (1 : ℝ) - deriv f 1 / deriv (deriv f) 1 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9 / 20"
+  ]
+ },
+ {
+  "stage": "69.3",
+  "lane": "stage69_conditioning",
+  "seed": 7,
+  "question": "Compute Conditioning and Curvature; keep the arithmetic exact for H=[[4,0],[0,8]].",
+  "guess": "kappa=2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('H=\\\\[\\\\[[0-9]+,−?[0-9]+\\\\],\\\\[−?[0-9]+,[0-9]+\\\\]\\\\][.:]', q) => condition_number(d1)",
+  "body": "import Mathlib\ntheorem t (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![4, 0; 0, 8]) : sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = 2 := by\n  subst h1\n  have h2 : spectrum ℝ (!![4, 0; 0, 8] : Matrix (Fin 2) (Fin 2) ℝ) = {4, 8} := by\n    have h1 : (!![4, 0; 0, 8] : Matrix (Fin 2) (Fin 2) ℝ).trace = 12 := by norm_num [Matrix.trace_fin_two]\n    have h2 : (!![4, 0; 0, 8] : Matrix (Fin 2) (Fin 2) ℝ).det = 32 := by norm_num [Matrix.det_fin_two_of]\n    ext x\n    rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n    simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n    constructor\n    · intro h3\n      have h4 : (x - 4) * (x - 8) = 0 := by linear_combination h3\n      rcases mul_eq_zero.1 h4 with h5 | h5\n      · left\n        linarith\n      · right\n        linarith\n    · rintro (h3 | h3) <;> subst h3 <;> norm_num\n  rw [h2, csSup_pair, csInf_pair]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![4, 0; 0, 8]), sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = v1) → v1 = 2 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![4, 0; 0, 8]), sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "69.3",
+  "lane": "stage69_conditioning_coupled_2x2",
+  "seed": 2,
+  "question": "Compute Conditioning and Curvature; keep the arithmetic exact for H=[[2,2],[2,5]].",
+  "guess": "kappa=6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('H=\\\\[\\\\[[0-9]+,−?[0-9]+\\\\],\\\\[−?[0-9]+,[0-9]+\\\\]\\\\][.:]', q) => condition_number(d1)",
+  "body": "import Mathlib\ntheorem t (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![2, 2; 2, 5]) : sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = 6 := by\n  subst h1\n  have h2 : spectrum ℝ (!![2, 2; 2, 5] : Matrix (Fin 2) (Fin 2) ℝ) = {1, 6} := by\n    have h1 : (!![2, 2; 2, 5] : Matrix (Fin 2) (Fin 2) ℝ).trace = 7 := by norm_num [Matrix.trace_fin_two]\n    have h2 : (!![2, 2; 2, 5] : Matrix (Fin 2) (Fin 2) ℝ).det = 6 := by norm_num [Matrix.det_fin_two_of]\n    ext x\n    rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n    simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n    constructor\n    · intro h3\n      have h4 : (x - 1) * (x - 6) = 0 := by linear_combination h3\n      rcases mul_eq_zero.1 h4 with h5 | h5\n      · left\n        linarith\n      · right\n        linarith\n    · rintro (h3 | h3) <;> subst h3 <;> norm_num\n  rw [h2, csSup_pair, csInf_pair]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![2, 2; 2, 5]), sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = v1) → v1 = 6 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![2, 2; 2, 5]), sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "6"
+  ]
+ },
+ {
+  "stage": "69.3",
+  "lane": "stage69_conditioning_wide",
+  "seed": 5,
+  "question": "Conditioning and Curvature ledger with H=[[7,6],[6,7]]: give the exact answer.",
+  "guess": "kappa=13",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('H=\\\\[\\\\[[0-9]+,−?[0-9]+\\\\],\\\\[−?[0-9]+,[0-9]+\\\\]\\\\][.:]', q) => condition_number(d1)",
+  "body": "import Mathlib\ntheorem t (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![7, 6; 6, 7]) : sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = 13 := by\n  subst h1\n  have h2 : spectrum ℝ (!![7, 6; 6, 7] : Matrix (Fin 2) (Fin 2) ℝ) = {1, 13} := by\n    have h1 : (!![7, 6; 6, 7] : Matrix (Fin 2) (Fin 2) ℝ).trace = 14 := by norm_num [Matrix.trace_fin_two]\n    have h2 : (!![7, 6; 6, 7] : Matrix (Fin 2) (Fin 2) ℝ).det = 13 := by norm_num [Matrix.det_fin_two_of]\n    ext x\n    rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n    simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n    constructor\n    · intro h3\n      have h4 : (x - 1) * (x - 13) = 0 := by linear_combination h3\n      rcases mul_eq_zero.1 h4 with h5 | h5\n      · left\n        linarith\n      · right\n        linarith\n    · rintro (h3 | h3) <;> subst h3 <;> norm_num\n  rw [h2, csSup_pair, csInf_pair]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![7, 6; 6, 7]), sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = v1) → v1 = 13 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (H : Matrix (Fin 2) (Fin 2) ℝ) (h1 : H = !![7, 6; 6, 7]), sSup (spectrum ℝ H) / sInf (spectrum ℝ H) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "13"
+  ]
+ },
+ {
+  "stage": "69.4",
+  "lane": "stage69_least_squares",
+  "seed": 4,
+  "question": "Least Squares Optimization: compute the exact optimization atom for A=(6,1); b=(1,−4).",
+  "guess": "x_hat=2/37",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('A=[(]−?[0-9]+(,−?[0-9]+)+[)]; b=[(]−?[0-9]+(,−?[0-9]+)+[)][.:]', q) => normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 1) ℚ) (h1 : A = !![6; 1]) : (A.transpose * A).mulVec ![2 / 37] = A.transpose.mulVec ![1, -4] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 1) ℚ) (h1 : A = !![6; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![1, -4]) → v1 = 2 / 37 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 2) (Fin 1) ℚ) (h1 : A = !![6; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![1, -4]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2 / 37"
+  ]
+ },
+ {
+  "stage": "69.4",
+  "lane": "stage69_least_squares_signed",
+  "seed": 1,
+  "question": "Least Squares Optimization ledger with A=(−4,−1); b=(−5,1): give the exact answer.",
+  "guess": "x_hat=19/17",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('A=[(]−?[0-9]+(,−?[0-9]+)+[)]; b=[(]−?[0-9]+(,−?[0-9]+)+[)][.:]', q) => normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 1) ℚ) (h1 : A = !![-4; -1]) : (A.transpose * A).mulVec ![19 / 17] = A.transpose.mulVec ![-5, 1] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 1) ℚ) (h1 : A = !![-4; -1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![-5, 1]) → v1 = 19 / 17 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 2) (Fin 1) ℚ) (h1 : A = !![-4; -1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![-5, 1]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "19 / 17"
+  ]
+ },
+ {
+  "stage": "69.4",
+  "lane": "stage69_least_squares_wide",
+  "seed": 5,
+  "question": "Least Squares Optimization: compute the exact optimization atom for A=(0,6,6); b=(4,8,2).",
+  "guess": "x_hat=5/6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('A=[(]−?[0-9]+(,−?[0-9]+)+[)]; b=[(]−?[0-9]+(,−?[0-9]+)+[)][.:]', q) => normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![0; 6; 6]) : (A.transpose * A).mulVec ![5 / 6] = A.transpose.mulVec ![4, 8, 2] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![0; 6; 6]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![4, 8, 2]) → v1 = 5 / 6 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![0; 6; 6]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![4, 8, 2]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5 / 6"
+  ]
+ },
+ {
+  "stage": "69.6",
+  "lane": "stage69_regularization",
+  "seed": 1,
+  "question": "Regularization: compute the exact optimization atom for L=(w−y)²+lambda·w²; y=−1; lambda=1.",
+  "guess": "w_star=−1/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('L=[(]w−y[)]²[+]lambda·w²; y=−?[0-9]+; lambda=[0-9]+[.:]', q) => ridge_argmin(n1, n2)",
+  "body": "import Mathlib\ntheorem t (L : ℝ → ℝ) (h1 : L = fun w : ℝ => (w - (-1)) ^ 2 + 1 * w ^ 2) : {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {-1 / 2} := by\n  subst h1\n  ext w\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · intro h2\n    have h3 := h2 (-1 / 2)\n    have h4 : (w + 1 / 2) ^ 2 = 0 := by nlinarith [sq_nonneg (w + 1 / 2)]\n    have h5 := pow_eq_zero_iff two_ne_zero |>.1 h4\n    linarith\n  · rintro rfl u\n    nlinarith [sq_nonneg (u + 1 / 2)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => (w - (-1)) ^ 2 + 1 * w ^ 2), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) → v1 = -1 / 2 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl).symm.trans (t _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => (w - (-1)) ^ 2 + 1 * w ^ 2), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1 / 2"
+  ]
+ },
+ {
+  "stage": "69.6",
+  "lane": "stage69_regularization_l1_negative",
+  "seed": 2,
+  "question": "Regularization: compute the exact optimization atom for L=1/2(w−z)²+lambda·|w|; z=−7; lambda=1.",
+  "guess": "w_star=−6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('L=1/2[(]w−z[)]²[+]lambda·[|]w[|]; z=−?[0-9]+; lambda=[0-9]+[.:]', q) => soft_threshold_argmin(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - (-7)) ^ 2 + 1 * |w|) : {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {-6} := by\n  subst h1\n  ext w\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · intro h2\n    have h3 := h2 (-6)\n    rcases le_total 0 w with h4 | h4\n    · rw [abs_of_nonneg h4] at h3\n      norm_num at h3\n      nlinarith [sq_nonneg (w + 6)]\n    · rw [abs_of_nonpos h4] at h3\n      norm_num at h3\n      nlinarith [sq_nonneg (w + 6)]\n  · rintro rfl u\n    rcases le_total 0 u with h5 | h5\n    · rw [abs_of_nonneg h5]\n      norm_num\n      nlinarith [sq_nonneg (u + 6)]\n    · rw [abs_of_nonpos h5]\n      norm_num\n      nlinarith [sq_nonneg (u + 6)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - (-7)) ^ 2 + 1 * |w|), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) → v1 = -6 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl).symm.trans (t _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - (-7)) ^ 2 + 1 * |w|), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-6"
+  ]
+ },
+ {
+  "stage": "69.6",
+  "lane": "stage69_regularization_l1_positive",
+  "seed": 6,
+  "question": "Return the canonical Regularization value from L=1/2(w−z)²+lambda·|w|; z=6; lambda=1.",
+  "guess": "w_star=5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('L=1/2[(]w−z[)]²[+]lambda·[|]w[|]; z=−?[0-9]+; lambda=[0-9]+[.:]', q) => soft_threshold_argmin(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - 6) ^ 2 + 1 * |w|) : {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {5} := by\n  subst h1\n  ext w\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · intro h2\n    have h3 := h2 5\n    rcases le_total 0 w with h4 | h4\n    · rw [abs_of_nonneg h4] at h3\n      norm_num at h3\n      nlinarith [sq_nonneg (w - 5)]\n    · rw [abs_of_nonpos h4] at h3\n      norm_num at h3\n      nlinarith [sq_nonneg (w - 5)]\n  · rintro rfl u\n    rcases le_total 0 u with h5 | h5\n    · rw [abs_of_nonneg h5]\n      norm_num\n      nlinarith [sq_nonneg (u - 5)]\n    · rw [abs_of_nonpos h5]\n      norm_num\n      nlinarith [sq_nonneg (u - 5)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - 6) ^ 2 + 1 * |w|), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) → v1 = 5 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl).symm.trans (t _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - 6) ^ 2 + 1 * |w|), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "69.6",
+  "lane": "stage69_regularization_l1_zero",
+  "seed": 5,
+  "question": "Compute Regularization; keep the arithmetic exact for L=1/2(w−z)²+lambda·|w|; z=2; lambda=6.",
+  "guess": "w_star=0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('L=1/2[(]w−z[)]²[+]lambda·[|]w[|]; z=−?[0-9]+; lambda=[0-9]+[.:]', q) => soft_threshold_argmin(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - 2) ^ 2 + 6 * |w|) : {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {0} := by\n  subst h1\n  ext w\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · intro h2\n    have h3 := h2 0\n    rcases le_total 0 w with h4 | h4\n    · rw [abs_of_nonneg h4] at h3\n      norm_num at h3\n      nlinarith [sq_nonneg (w - 0)]\n    · rw [abs_of_nonpos h4] at h3\n      norm_num at h3\n      nlinarith [sq_nonneg (w - 0)]\n  · rintro rfl u\n    rcases le_total 0 u with h5 | h5\n    · rw [abs_of_nonneg h5]\n      norm_num\n      nlinarith [sq_nonneg (u - 0)]\n    · rw [abs_of_nonpos h5]\n      norm_num\n      nlinarith [sq_nonneg (u - 0)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - 2) ^ 2 + 6 * |w|), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) → v1 = 0 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl).symm.trans (t _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (L : ℝ → ℝ) (h1 : L = fun w : ℝ => 1 / 2 * (w - 2) ^ 2 + 6 * |w|), {w : ℝ | ∀ u : ℝ, L w ≤ L u} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ }
+]

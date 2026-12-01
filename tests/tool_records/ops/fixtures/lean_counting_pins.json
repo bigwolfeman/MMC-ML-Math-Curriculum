@@ -1,0 +1,1555 @@
+[
+ {
+  "op": "count_perms_with_fixed_point",
+  "stage": "15.1",
+  "lane": "at_least_one_fixed_point",
+  "seed": 7,
+  "refs": [
+   "n1"
+  ],
+  "question": "How many arrangements of 2 labelled hats return at least one hat to its owner?",
+  "guess": "1",
+  "outcome": "(value)",
+  "value": 1,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 2) => ∃ i : Fin 2, σ i = i)).card = 1 := by\n  have h1 : Finset.univ.filter (fun σ : Equiv.Perm (Fin 2) => ∃ i : Fin 2, σ i = i) = Finset.univ \\ (derangements (Fin 2)).toFinset := by\n    ext σ\n    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff, Set.mem_toFinset, derangements, Set.mem_setOf_eq, not_forall, not_not]\n  rw [h1, Finset.card_sdiff_of_subset (Finset.subset_univ _), Set.toFinset_card, card_derangements_eq_numDerangements, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 2) => ∃ i : Fin 2, σ i = i)).card = 1 := by\n  have h1 : Finset.univ.filter (fun σ : Equiv.Perm (Fin 2) => ∃ i : Fin 2, σ i = i) = Finset.univ \\ (derangements (Fin 2)).toFinset := by\n    ext σ\n    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_sdiff, Set.mem_toFinset, derangements, Set.mem_setOf_eq, not_forall, not_not]\n  rw [h1, Finset.card_sdiff_of_subset (Finset.subset_univ _), Set.toFinset_card, card_derangements_eq_numDerangements, Finset.card_univ, Fintype.card_perm, Fintype.card_fin]\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 2) => ∃ i : Fin 2, σ i = i)).card = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 2) => ∃ i : Fin 2, σ i = i)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "op": "count_perms_apart",
+  "stage": "15.1",
+  "lane": "named_people_not_adjacent",
+  "seed": 35,
+  "refs": [
+   "n1"
+  ],
+  "question": "4 people stand in a line. In how many orders are Alice and Bob not adjacent?",
+  "guess": "12",
+  "outcome": "(value)",
+  "value": 12,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 4) => ¬ ((σ 0).val + 1 = (σ 1).val ∨ (σ 1).val + 1 = (σ 0).val))).card = 12 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 4) => ¬ ((σ 0).val + 1 = (σ 1).val ∨ (σ 1).val + 1 = (σ 0).val))).card = 12 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 4) => ¬ ((σ 0).val + 1 = (σ 1).val ∨ (σ 1).val + 1 = (σ 0).val))).card = v1) → v1 = 12 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 4) => ¬ ((σ 0).val + 1 = (σ 1).val ∨ (σ 1).val + 1 = (σ 0).val))).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "12"
+  ]
+ },
+ {
+  "op": "count_not_divisible",
+  "stage": "15.1",
+  "lane": "not_divisible_count",
+  "seed": 14,
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "question": "Count the integers from 1 to 29 that avoid divisibility by 9.",
+  "guess": "26",
+  "outcome": "(value)",
+  "value": 26,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 1 29).filter (fun n : ℕ => ¬ 9 ∣ n)).card = 26 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 1 29).filter (fun n : ℕ => ¬ 9 ∣ n)).card = 26 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 1 29).filter (fun n : ℕ => ¬ 9 ∣ n)).card = v1) → v1 = 26 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 1 29).filter (fun n : ℕ => ¬ 9 ∣ n)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "26"
+  ]
+ },
+ {
+  "op": "committee_people",
+  "stage": "15.2",
+  "lane": "committee_incidence",
+  "seed": 19,
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "question": "By counting memberships two ways: 2 committees of size 6, each person in 1 of them. How many people?",
+  "guess": "12",
+  "outcome": "(value)",
+  "value": 12,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (n : ℕ) (M : Finset (Fin 2 × Fin n)) (h1 : ∀ i : Fin 2, (M.filter (fun e : Fin 2 × Fin n => e.1 = i)).card = 6) (h2 : ∀ j : Fin n, (M.filter (fun e : Fin 2 × Fin n => e.2 = j)).card = 1) : n = 12 := by\n  have h3 := Finset.card_eq_sum_card_fiberwise (f := Prod.fst) (s := M) (t := Finset.univ) (by simp)\n  have h4 := Finset.card_eq_sum_card_fiberwise (f := Prod.snd) (s := M) (t := Finset.univ) (by simp)\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3 h4\n  omega",
+  "template_body": "import Mathlib\ntheorem t (n : ℕ) (M : Finset (Fin 2 × Fin n)) (h1 : ∀ i : Fin 2, (M.filter (fun e : Fin 2 × Fin n => e.1 = i)).card = 6) (h2 : ∀ j : Fin n, (M.filter (fun e : Fin 2 × Fin n => e.2 = j)).card = 1) : n = 12 := by\n  have h3 := Finset.card_eq_sum_card_fiberwise (f := Prod.fst) (s := M) (t := Finset.univ) (by simp)\n  have h4 := Finset.card_eq_sum_card_fiberwise (f := Prod.snd) (s := M) (t := Finset.univ) (by simp)\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3 h4\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (n : ℕ) (M : Finset (Fin 2 × Fin n)) (h1 : ∀ i : Fin 2, (M.filter (fun e : Fin 2 × Fin n => e.1 = i)).card = 6) (h2 : ∀ j : Fin n, (M.filter (fun e : Fin 2 × Fin n => e.2 = j)).card = 1), n = v1) → v1 = 12 := by\n  intro v1 h\n  exact (h 12 (Finset.univ.filter (fun e : Fin 2 × Fin 12 => (e.2.val + 12 - e.1.val * 6 % 12) % 12 < 6)) (by decide +kernel) (by decide +kernel)).symm\ntheorem ht : type_of% (fun v1 => ∀ (n : ℕ) (M : Finset (Fin 2 × Fin n)) (h1 : ∀ i : Fin 2, (M.filter (fun e : Fin 2 × Fin n => e.1 = i)).card = 6) (h2 : ∀ j : Fin n, (M.filter (fun e : Fin 2 × Fin n => e.2 = j)).card = 1), n = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "12"
+  ]
+ },
+ {
+  "op": "tree_degree_sum",
+  "stage": "15.2",
+  "lane": "tree_degree_sum",
+  "seed": 7,
+  "refs": [
+   "n1"
+  ],
+  "question": "A connected acyclic graph has 99 vertices. What is its degree sum?",
+  "guess": "196",
+  "outcome": "(value)",
+  "value": 196,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 99)) [DecidableRel G.Adj] (h1 : G.IsTree) : ∑ i : Fin 99, G.degree i = 196 := by\n  have h2 := h1.card_edgeFinset\n  rw [G.sum_degrees_eq_twice_card_edges]\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 99)) [DecidableRel G.Adj] (h1 : G.IsTree) : ∑ i : Fin 99, G.degree i = 196 := by\n  have h2 := h1.card_edgeFinset\n  rw [G.sum_degrees_eq_twice_card_edges]\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 99)) [DecidableRel G.Adj] (h1 : G.IsTree), ∑ i : Fin 99, G.degree i = v1) → v1 = 196 := by\n  intro v1 h\n  classical\n  exact SimpleGraph.connected_top.exists_isTree_le.elim fun T h1 => (h T h1.2).symm.trans (t T h1.2)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 99)) [DecidableRel G.Adj] (h1 : G.IsTree), ∑ i : Fin 99, G.degree i = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "196"
+  ]
+ },
+ {
+  "op": "lattice_paths",
+  "stage": "15.3",
+  "lane": "lattice_paths",
+  "seed": 7,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Using a bijection with step positions, count the R/U paths with 2 right and 6 up steps.",
+  "guess": "28",
+  "outcome": "(value)",
+  "value": 28,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin (2 + 6) → Bool => (Finset.univ.filter (fun i : Fin (2 + 6) => f i = true)).card = 2)).card = 28 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin (2 + 6) → Bool => (Finset.univ.filter (fun i : Fin (2 + 6) => f i = true)).card = 2)).card = 28 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun f : Fin (2 + 6) → Bool => (Finset.univ.filter (fun i : Fin (2 + 6) => f i = true)).card = 2)).card = v1) → v1 = 28 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun f : Fin (2 + 6) → Bool => (Finset.univ.filter (fun i : Fin (2 + 6) => f i = true)).card = 2)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "28"
+  ]
+ },
+ {
+  "op": "lattice_paths_between",
+  "stage": "15.3",
+  "lane": "lattice_paths",
+  "seed": 60,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Count the paths from (0,0) to (4,2) that move only right or up.",
+  "guess": "15",
+  "outcome": "(value)",
+  "value": 15,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin (4 + 2) → Bool => (Finset.univ.filter (fun i : Fin (4 + 2) => f i = true)).card = 4)).card = 15 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin (4 + 2) → Bool => (Finset.univ.filter (fun i : Fin (4 + 2) => f i = true)).card = 4)).card = 15 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun f : Fin (4 + 2) → Bool => (Finset.univ.filter (fun i : Fin (4 + 2) => f i = true)).card = 4)).card = v1) → v1 = 15 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun f : Fin (4 + 2) → Bool => (Finset.univ.filter (fun i : Fin (4 + 2) => f i = true)).card = 4)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15"
+  ]
+ },
+ {
+  "op": "partitions_at_most_parts",
+  "stage": "15.3",
+  "lane": "partition_conjugation",
+  "seed": 5,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Count the partitions of 3 into at most 3 parts using Ferrers conjugation.",
+  "guess": "3",
+  "outcome": "(value)",
+  "value": 3,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin 3 → Fin (3 + 1) => Antitone f ∧ ∑ i : Fin 3, (f i).val = 3)).card = 3 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin 3 → Fin (3 + 1) => Antitone f ∧ ∑ i : Fin 3, (f i).val = 3)).card = 3 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun f : Fin 3 → Fin (3 + 1) => Antitone f ∧ ∑ i : Fin 3, (f i).val = 3)).card = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun f : Fin 3 → Fin (3 + 1) => Antitone f ∧ ∑ i : Fin 3, (f i).val = 3)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "op": "subsets_containing_one",
+  "stage": "15.3",
+  "lane": "subsets_containing_marked_element",
+  "seed": 1,
+  "refs": [
+   "n1"
+  ],
+  "question": "A set has 12 elements. How many of its subsets contain element 1?",
+  "guess": "2,048",
+  "outcome": "(value)",
+  "value": 2048,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 1 12).powerset.filter (fun s : Finset ℕ => 1 ∈ s)).card = 2048 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 1 12).powerset.filter (fun s : Finset ℕ => 1 ∈ s)).card = 2048 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 1 12).powerset.filter (fun s : Finset ℕ => 1 ∈ s)).card = v1) → v1 = 2048 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 1 12).powerset.filter (fun s : Finset ℕ => 1 ∈ s)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2048"
+  ]
+ },
+ {
+  "op": "compositions_parts_123",
+  "stage": "15.4",
+  "lane": "compositions_1_2_3",
+  "seed": 7,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Count the ordered ways to write 2 using ordered parts equal to 1, 2, or 3.",
+  "guess": "2",
+  "outcome": "(value)",
+  "value": 2,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 0 2).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 2 ∈ s ∧ ∀ n ∈ s, n < 2 → n + 1 ∈ s ∨ n + 2 ∈ s ∨ n + 3 ∈ s)).card = 2 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 0 2).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 2 ∈ s ∧ ∀ n ∈ s, n < 2 → n + 1 ∈ s ∨ n + 2 ∈ s ∨ n + 3 ∈ s)).card = 2 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 0 2).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 2 ∈ s ∧ ∀ n ∈ s, n < 2 → n + 1 ∈ s ∨ n + 2 ∈ s ∨ n + 3 ∈ s)).card = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 0 2).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 2 ∈ s ∧ ∀ n ∈ s, n < 2 → n + 1 ∈ s ∨ n + 2 ∈ s ∨ n + 3 ∈ s)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "op": "two_coin_solutions",
+  "stage": "15.4",
+  "lane": "generating_function_two_coin_partitions",
+  "seed": 17,
+  "refs": [
+   "n5",
+   "n6"
+  ],
+  "question": "As the coefficient of x^26 in 1/((1−x)(1−x²)), how many solutions are there to a+2b=26?",
+  "guess": "14",
+  "outcome": "(value)",
+  "value": 14,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : {(a, b) : ℕ × ℕ | a + 2 * b = 26}.ncard = 14 := by\n  have h1 : {(a, b) : ℕ × ℕ | a + 2 * b = 26} = (Finset.range 14).image (fun b : ℕ => (26 - 2 * b, b)) := by\n    ext ⟨a, b⟩\n    simp only [Set.mem_setOf_eq, Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio, Prod.mk.injEq]\n    constructor\n    · intro h2\n      exact ⟨b, by omega, by omega, rfl⟩\n    · rintro ⟨m, h3, rfl, rfl⟩\n      omega\n  rw [h1, Set.ncard_coe_finset, Finset.card_image_of_injective _ (fun (m k : ℕ) h4 => by simpa using congrArg Prod.snd h4)]\n  exact Finset.card_range _",
+  "template_body": "import Mathlib\ntheorem t : {(a, b) : ℕ × ℕ | a + 2 * b = 26}.ncard = 14 := by\n  have h1 : {(a, b) : ℕ × ℕ | a + 2 * b = 26} = (Finset.range 14).image (fun b : ℕ => (26 - 2 * b, b)) := by\n    ext ⟨a, b⟩\n    simp only [Set.mem_setOf_eq, Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio, Prod.mk.injEq]\n    constructor\n    · intro h2\n      exact ⟨b, by omega, by omega, rfl⟩\n    · rintro ⟨m, h3, rfl, rfl⟩\n      omega\n  rw [h1, Set.ncard_coe_finset, Finset.card_image_of_injective _ (fun (m k : ℕ) h4 => by simpa using congrArg Prod.snd h4)]\n  exact Finset.card_range _",
+  "extra": "theorem u : ∀ (v1 : ℕ), ({(a, b) : ℕ × ℕ | a + 2 * b = 26}.ncard = v1) → v1 = 14 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {(a, b) : ℕ × ℕ | a + 2 * b = 26}.ncard = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "14"
+  ]
+ },
+ {
+  "op": "two_coin_solutions",
+  "stage": "15.4",
+  "lane": "generating_function_two_coin_partitions",
+  "seed": 20,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "How many nonnegative integer solutions does a+2b=2 have?",
+  "guess": "2",
+  "outcome": "(value)",
+  "value": 2,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : {(a, b) : ℕ × ℕ | a + 2 * b = 2}.ncard = 2 := by\n  have h1 : {(a, b) : ℕ × ℕ | a + 2 * b = 2} = (Finset.range 2).image (fun b : ℕ => (2 - 2 * b, b)) := by\n    ext ⟨a, b⟩\n    simp only [Set.mem_setOf_eq, Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio, Prod.mk.injEq]\n    constructor\n    · intro h2\n      exact ⟨b, by omega, by omega, rfl⟩\n    · rintro ⟨m, h3, rfl, rfl⟩\n      omega\n  rw [h1, Set.ncard_coe_finset, Finset.card_image_of_injective _ (fun (m k : ℕ) h4 => by simpa using congrArg Prod.snd h4)]\n  exact Finset.card_range _",
+  "template_body": "import Mathlib\ntheorem t : {(a, b) : ℕ × ℕ | a + 2 * b = 2}.ncard = 2 := by\n  have h1 : {(a, b) : ℕ × ℕ | a + 2 * b = 2} = (Finset.range 2).image (fun b : ℕ => (2 - 2 * b, b)) := by\n    ext ⟨a, b⟩\n    simp only [Set.mem_setOf_eq, Finset.coe_image, Finset.coe_range, Set.mem_image, Set.mem_Iio, Prod.mk.injEq]\n    constructor\n    · intro h2\n      exact ⟨b, by omega, by omega, rfl⟩\n    · rintro ⟨m, h3, rfl, rfl⟩\n      omega\n  rw [h1, Set.ncard_coe_finset, Finset.card_image_of_injective _ (fun (m k : ℕ) h4 => by simpa using congrArg Prod.snd h4)]\n  exact Finset.card_range _",
+  "extra": "theorem u : ∀ (v1 : ℕ), ({(a, b) : ℕ × ℕ | a + 2 * b = 2}.ncard = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {(a, b) : ℕ × ℕ | a + 2 * b = 2}.ncard = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "op": "monomer_domino_tilings",
+  "stage": "15.4",
+  "lane": "monomer_domino_tilings",
+  "seed": 1,
+  "refs": [
+   "n2"
+  ],
+  "question": "How many ways can a 1×9 board be tiled by 1×1 squares and 1×2 dominoes?",
+  "guess": "55",
+  "outcome": "(value)",
+  "value": 55,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = 55 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = 55 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = v1) → v1 = 55 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "55"
+  ]
+ },
+ {
+  "op": "monomer_domino_tilings",
+  "stage": "15.4",
+  "lane": "monomer_domino_tilings",
+  "seed": 3,
+  "refs": [
+   "n1"
+  ],
+  "question": "Choosing the right state, how many monomer-domino tilings does a length-9 board have?",
+  "guess": "55",
+  "outcome": "(value)",
+  "value": 55,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = 55 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = 55 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = v1) → v1 = 55 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 0 9).powerset.filter (fun s : Finset ℕ => 0 ∈ s ∧ 9 ∈ s ∧ ∀ n ∈ s, n < 9 → n + 1 ∈ s ∨ n + 2 ∈ s)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "55"
+  ]
+ },
+ {
+  "op": "checker_color",
+  "stage": "15.5",
+  "lane": "checker_jump_color",
+  "seed": 5,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "On a checkerboard, compare the colors of (2,10) and (4,12).",
+  "guess": "same color",
+  "outcome": "same color",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (2 + 10) % 2 = (4 + 12) % 2 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (2 + 10) % 2 = (4 + 12) % 2 := by\n  decide +kernel",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "="
+  ]
+ },
+ {
+  "op": "checker_color",
+  "stage": "15.5",
+  "lane": "checker_jump_color",
+  "seed": 17,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "A checker at (3,2) moves to (5,5). Is the destination the same color or the opposite color?",
+  "guess": "opposite color",
+  "outcome": "opposite color",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (3 + 2) % 2 ≠ (5 + 5) % 2 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ¬ (3 + 2) % 2 = (5 + 5) % 2 := by\n  decide +kernel",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "≠"
+  ]
+ },
+ {
+  "op": "parity_reachability",
+  "stage": "15.5",
+  "lane": "parity_reachability",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "question": "A token starts at 99 and changes by ±2 each move. Can it land on 0?",
+  "guess": "not reachable",
+  "outcome": "not reachable",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 99 0 := by\n  intro h1\n  have h2 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 99 k → k % 2 = 1 := by\n    intro k h3\n    induction h3 with\n    | refl => decide +kernel\n    | tail _ h4 ih => rcases h4 with rfl | rfl <;> omega\n  have h5 := h2 0 h1\n  omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 99 0 := by\n  intro h1\n  have h2 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 99 k → k % 2 = 1 := by\n    intro k h3\n    induction h3 with\n    | refl => decide +kernel\n    | tail _ h4 ih => rcases h4 with rfl | rfl <;> omega\n  have h5 := h2 0 h1\n  omega",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "parity_reachability",
+  "stage": "15.5",
+  "lane": "parity_reachability",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2",
+   "n4"
+  ],
+  "question": "Starting at 0, each move adds +2 or −2. Is 37 reachable?",
+  "guess": "not reachable",
+  "outcome": "not reachable",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 0 37 := by\n  intro h1\n  have h2 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 0 k → k % 2 = 0 := by\n    intro k h3\n    induction h3 with\n    | refl => decide +kernel\n    | tail _ h4 ih => rcases h4 with rfl | rfl <;> omega\n  have h5 := h2 37 h1\n  omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 0 37 := by\n  intro h1\n  have h2 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 0 k → k % 2 = 0 := by\n    intro k h3\n    induction h3 with\n    | refl => decide +kernel\n    | tail _ h4 ih => rcases h4 with rfl | rfl <;> omega\n  have h5 := h2 37 h1\n  omega",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "parity_reachability",
+  "stage": "15.5",
+  "lane": "parity_reachability",
+  "seed": 4,
+  "refs": [
+   "n1",
+   "n2",
+   "n4"
+  ],
+  "question": "Starting at 9, each move adds +2 or −2. Is 1 reachable?",
+  "guess": "reachable",
+  "outcome": "reachable",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 1 := by\n  have h1 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 (9 + 2 * k) := by\n    intro k\n    refine Int.induction_on k ?_ ?_ ?_\n    · rw [mul_zero, add_zero]\n    · intro i ih\n      exact ih.tail (Or.inl (by ring))\n    · intro i ih\n      exact ih.tail (Or.inr (by ring))\n  simpa using h1 (-4)",
+  "template_body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 1 := by\n  have h1 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 (9 + 2 * k) := by\n    intro k\n    refine Int.induction_on k ?_ ?_ ?_\n    · rw [mul_zero, add_zero]\n    · intro i ih\n      exact ih.tail (Or.inl (by ring))\n    · intro i ih\n      exact ih.tail (Or.inr (by ring))\n  simpa using h1 (-4)",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "R"
+  ]
+ },
+ {
+  "op": "parity_reachability",
+  "stage": "15.5",
+  "lane": "parity_reachability",
+  "seed": 22,
+  "refs": [
+   "n3",
+   "n1",
+   "n2"
+  ],
+  "question": "Using a parity invariant, decide whether moves of ±2 reach 999 from 1.",
+  "guess": "reachable",
+  "outcome": "reachable",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 1 999 := by\n  have h1 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 1 (1 + 2 * k) := by\n    intro k\n    refine Int.induction_on k ?_ ?_ ?_\n    · rw [mul_zero, add_zero]\n    · intro i ih\n      exact ih.tail (Or.inl (by ring))\n    · intro i ih\n      exact ih.tail (Or.inr (by ring))\n  simpa using h1 499",
+  "template_body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 1 999 := by\n  have h1 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 1 (1 + 2 * k) := by\n    intro k\n    refine Int.induction_on k ?_ ?_ ?_\n    · rw [mul_zero, add_zero]\n    · intro i ih\n      exact ih.tail (Or.inl (by ring))\n    · intro i ih\n      exact ih.tail (Or.inr (by ring))\n  simpa using h1 499",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "R"
+  ]
+ },
+ {
+  "op": "parity_reachability",
+  "stage": "15.5",
+  "lane": "parity_reachability",
+  "seed": 31,
+  "refs": [
+   "n3",
+   "n1",
+   "n2"
+  ],
+  "question": "Using a parity invariant, decide whether moves of ±2 reach 1 from 10.",
+  "guess": "not reachable",
+  "outcome": "not reachable",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 10 1 := by\n  intro h1\n  have h2 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 10 k → k % 2 = 0 := by\n    intro k h3\n    induction h3 with\n    | refl => decide +kernel\n    | tail _ h4 ih => rcases h4 with rfl | rfl <;> omega\n  have h5 := h2 1 h1\n  omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 10 1 := by\n  intro h1\n  have h2 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 10 k → k % 2 = 0 := by\n    intro k h3\n    induction h3 with\n    | refl => decide +kernel\n    | tail _ h4 ih => rcases h4 with rfl | rfl <;> omega\n  have h5 := h2 1 h1\n  omega",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "parity_reachability",
+  "stage": "15.5",
+  "lane": "parity_reachability",
+  "seed": 70,
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "question": "A token starts at 9 and changes by ±2 each move. Can it land on 99?",
+  "guess": "reachable",
+  "outcome": "reachable",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 99 := by\n  have h1 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 (9 + 2 * k) := by\n    intro k\n    refine Int.induction_on k ?_ ?_ ?_\n    · rw [mul_zero, add_zero]\n    · intro i ih\n      exact ih.tail (Or.inl (by ring))\n    · intro i ih\n      exact ih.tail (Or.inr (by ring))\n  simpa using h1 45",
+  "template_body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 99 := by\n  have h1 : ∀ k : ℤ, Relation.ReflTransGen (fun n m : ℤ => m = n + 2 ∨ m = n - 2) 9 (9 + 2 * k) := by\n    intro k\n    refine Int.induction_on k ?_ ?_ ?_\n    · rw [mul_zero, add_zero]\n    · intro i ih\n      exact ih.tail (Or.inl (by ring))\n    · intro i ih\n      exact ih.tail (Or.inr (by ring))\n  simpa using h1 45",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "R"
+  ]
+ },
+ {
+  "op": "max_edges_bounded_degree",
+  "stage": "15.6",
+  "lane": "max_edges_bounded_degree",
+  "seed": 5,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Using handshaking, bound the edges of a simple graph with 5 vertices and all degrees ≤ 2.",
+  "guess": "5",
+  "outcome": "(value)",
+  "value": 5,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | ∃ (G : SimpleGraph (Fin 5)) (_ : DecidableRel G.Adj), (∀ i : Fin 5, G.degree i ≤ 2) ∧ v = G.edgeFinset.card} 5 := by\n  refine ⟨⟨SimpleGraph.fromRel (fun i j : Fin 5 => 2 * ((j.val + 5 - i.val) % 5) ≤ 2 ∨ (2 % 2 = 1 ∧ i.val < 5 / 2 ∧ j.val = i.val + 5 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩, ?_⟩\n  rintro v ⟨G, _, h1, rfl⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  have h3 := Finset.sum_le_sum (fun (i : Fin 5) (_ : i ∈ Finset.univ) => h1 i)\n  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "template_body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | ∃ (G : SimpleGraph (Fin 5)) (_ : DecidableRel G.Adj), (∀ i : Fin 5, G.degree i ≤ 2) ∧ v = G.edgeFinset.card} 5 := by\n  refine ⟨⟨SimpleGraph.fromRel (fun i j : Fin 5 => 2 * ((j.val + 5 - i.val) % 5) ≤ 2 ∨ (2 % 2 = 1 ∧ i.val < 5 / 2 ∧ j.val = i.val + 5 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩, ?_⟩\n  rintro v ⟨G, _, h1, rfl⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  have h3 := Finset.sum_le_sum (fun (i : Fin 5) (_ : i ∈ Finset.univ) => h1 i)\n  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsGreatest {v : ℕ | ∃ (G : SimpleGraph (Fin 5)) (_ : DecidableRel G.Adj), (∀ i : Fin 5, G.degree i ≤ 2) ∧ v = G.edgeFinset.card} v1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℕ | ∃ (G : SimpleGraph (Fin 5)) (_ : DecidableRel G.Adj), (∀ i : Fin 5, G.degree i ≤ 2) ∧ v = G.edgeFinset.card} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "op": "min_max_box_load",
+  "stage": "15.6",
+  "lane": "minimize_max_box_load",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Placing 38 objects into 3 boxes, what is the minimum achievable maximum occupancy?",
+  "guess": "13",
+  "outcome": "(value)",
+  "value": 13,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∃ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = 38 ∧ ∀ i : Fin 3, f i ≤ v} 13 := by\n  refine ⟨⟨fun i : Fin 3 => (38 + i.val) / 3, by decide +kernel, by decide +kernel⟩, ?_⟩\n  rintro v ⟨f, h1, h2⟩\n  have h3 := Finset.sum_le_sum (fun (i : Fin 3) (_ : i ∈ Finset.univ) => h2 i)\n  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "template_body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∃ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = 38 ∧ ∀ i : Fin 3, f i ≤ v} 13 := by\n  refine ⟨⟨fun i : Fin 3 => (38 + i.val) / 3, by decide +kernel, by decide +kernel⟩, ?_⟩\n  rintro v ⟨f, h1, h2⟩\n  have h3 := Finset.sum_le_sum (fun (i : Fin 3) (_ : i ∈ Finset.univ) => h2 i)\n  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∃ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = 38 ∧ ∀ i : Fin 3, f i ≤ v} v1) → v1 = 13 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∃ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = 38 ∧ ∀ i : Fin 3, f i ≤ v} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "13"
+  ]
+ },
+ {
+  "op": "triangle_free_max_edges",
+  "stage": "15.6",
+  "lane": "turan_triangle_free_edges",
+  "seed": 9,
+  "refs": [
+   "n1"
+  ],
+  "question": "Using the balanced bipartite construction, bound the edges of a triangle-free graph on 20 vertices.",
+  "guess": "100",
+  "outcome": "(value)",
+  "value": 100,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : SimpleGraph.extremalNumber 20 (⊤ : SimpleGraph (Fin 3)) = 100 := by\n  rw [SimpleGraph.extremalNumber_top, SimpleGraph.card_edgeFinset_turanGraph]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : SimpleGraph.extremalNumber 20 (⊤ : SimpleGraph (Fin 3)) = 100 := by\n  rw [SimpleGraph.extremalNumber_top, SimpleGraph.card_edgeFinset_turanGraph]\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (SimpleGraph.extremalNumber 20 (⊤ : SimpleGraph (Fin 3)) = v1) → v1 = 100 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => SimpleGraph.extremalNumber 20 (⊤ : SimpleGraph (Fin 3)) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100"
+  ]
+ },
+ {
+  "op": "duplicate_residue_count",
+  "stage": "15.7",
+  "lane": "duplicate_residue",
+  "seed": 7,
+  "refs": [
+   "n1"
+  ],
+  "question": "What is the fewest integers forcing a repeated residue modulo 3?",
+  "guess": "4",
+  "outcome": "(value)",
+  "value": 4,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∀ f : Fin v → ℤ, ∃ i j : Fin v, i ≠ j ∧ f i % 3 = f j % 3} 4 := by\n  refine ⟨fun (f : Fin 4 → ℤ) => ?_, fun (v : ℕ) h1 => ?_⟩\n  · obtain ⟨i, -, j, -, h2, h3⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to (s := Finset.univ) (t := Finset.Ico (0 : ℤ) 3) (f := fun i : Fin 4 => f i % 3) (by decide +kernel) (by intro i _; simp only [Finset.mem_coe, Finset.mem_Ico]; omega)\n    exact ⟨i, j, h2, h3⟩\n  · by_contra! h2\n    obtain ⟨i, j, h3, h4⟩ := h1 (fun i : Fin v => (i.val : ℤ))\n    exact h3 (Fin.ext (by omega))",
+  "template_body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∀ f : Fin v → ℤ, ∃ i j : Fin v, i ≠ j ∧ f i % 3 = f j % 3} 4 := by\n  refine ⟨fun (f : Fin 4 → ℤ) => ?_, fun (v : ℕ) h1 => ?_⟩\n  · obtain ⟨i, -, j, -, h2, h3⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to (s := Finset.univ) (t := Finset.Ico (0 : ℤ) 3) (f := fun i : Fin 4 => f i % 3) (by decide +kernel) (by intro i _; simp only [Finset.mem_coe, Finset.mem_Ico]; omega)\n    exact ⟨i, j, h2, h3⟩\n  · by_contra! h2\n    obtain ⟨i, j, h3, h4⟩ := h1 (fun i : Fin v => (i.val : ℤ))\n    exact h3 (Fin.ext (by omega))",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∀ f : Fin v → ℤ, ∃ i j : Fin v, i ≠ j ∧ f i % 3 = f j % 3} v1) → v1 = 4 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∀ f : Fin v → ℤ, ∃ i j : Fin v, i ≠ j ∧ f i % 3 = f j % 3} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "op": "objects_forcing_load",
+  "stage": "15.7",
+  "lane": "force_box_at_least_k",
+  "seed": 5,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Using generalized pigeonhole, how many objects force a box among 3 to reach 4?",
+  "guess": "10",
+  "outcome": "(value)",
+  "value": 10,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∀ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = v → ∃ i : Fin 3, 4 ≤ f i} 10 := by\n  refine ⟨fun (f : Fin 3 → ℕ) h1 => ?_, fun (v : ℕ) h2 => ?_⟩\n  · by_contra! h3\n    have h4 := Finset.sum_le_sum (fun (i : Fin 3) (_ : i ∈ Finset.univ) => Nat.le_of_lt_succ (h3 i))\n    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h4\n    omega\n  · by_contra! h3\n    obtain ⟨i, h4⟩ := h2 (fun i : Fin 3 => min 3 (v - 3 * i.val)) (by interval_cases v <;> decide +kernel)\n    omega",
+  "template_body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∀ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = v → ∃ i : Fin 3, 4 ≤ f i} 10 := by\n  refine ⟨fun (f : Fin 3 → ℕ) h1 => ?_, fun (v : ℕ) h2 => ?_⟩\n  · by_contra! h3\n    have h4 := Finset.sum_le_sum (fun (i : Fin 3) (_ : i ∈ Finset.univ) => Nat.le_of_lt_succ (h3 i))\n    simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h4\n    omega\n  · by_contra! h3\n    obtain ⟨i, h4⟩ := h2 (fun i : Fin 3 => min 3 (v - 3 * i.val)) (by interval_cases v <;> decide +kernel)\n    omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∀ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = v → ∃ i : Fin 3, 4 ≤ f i} v1) → v1 = 10 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∀ f : Fin 3 → ℕ, ∑ i : Fin 3, f i = v → ∃ i : Fin 3, 4 ≤ f i} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "op": "pigeonhole_guaranteed_load",
+  "stage": "15.7",
+  "lane": "some_box_at_least",
+  "seed": 15,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "By the pigeonhole principle, what is the guaranteed fullest-box load for 3 objects in 11 boxes?",
+  "guess": "1",
+  "outcome": "(value)",
+  "value": 1,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | ∀ f : Fin 11 → ℕ, ∑ i : Fin 11, f i = 3 → ∃ i : Fin 11, v ≤ f i} 1 := by\n  refine ⟨fun (f : Fin 11 → ℕ) h1 => ?_, fun (v : ℕ) h2 => ?_⟩\n  · by_contra! h3\n    have h4 := Finset.sum_le_sum (fun (i : Fin 11) (_ : i ∈ Finset.univ) => Nat.succ_le_of_lt (h3 i))\n    simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, Nat.succ_eq_add_one] at h4\n    omega\n  · obtain ⟨i, h5⟩ := h2 (fun i : Fin 11 => (3 + i.val) / 11) (by decide +kernel)\n    omega",
+  "template_body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | ∀ f : Fin 11 → ℕ, ∑ i : Fin 11, f i = 3 → ∃ i : Fin 11, v ≤ f i} 1 := by\n  refine ⟨fun (f : Fin 11 → ℕ) h1 => ?_, fun (v : ℕ) h2 => ?_⟩\n  · by_contra! h3\n    have h4 := Finset.sum_le_sum (fun (i : Fin 11) (_ : i ∈ Finset.univ) => Nat.succ_le_of_lt (h3 i))\n    simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, Nat.succ_eq_add_one] at h4\n    omega\n  · obtain ⟨i, h5⟩ := h2 (fun i : Fin 11 => (3 + i.val) / 11) (by decide +kernel)\n    omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsGreatest {v : ℕ | ∀ f : Fin 11 → ℕ, ∑ i : Fin 11, f i = 3 → ∃ i : Fin 11, v ≤ f i} v1) → v1 = 1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℕ | ∀ f : Fin 11 → ℕ, ∑ i : Fin 11, f i = 3 → ∃ i : Fin 11, v ≤ f i} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "op": "complete_graph_edges",
+  "stage": "15.8",
+  "lane": "complete_graph_edges",
+  "seed": 10,
+  "refs": [
+   "n1"
+  ],
+  "question": "How many unordered pairs can be formed from 45 people?",
+  "guess": "990",
+  "outcome": "(value)",
+  "value": 990,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (⊤ : SimpleGraph (Fin 45)).edgeFinset.card = 990 := by\n  rw [SimpleGraph.card_edgeFinset_top_eq_card_choose_two, Fintype.card_fin]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (⊤ : SimpleGraph (Fin 45)).edgeFinset.card = 990 := by\n  rw [SimpleGraph.card_edgeFinset_top_eq_card_choose_two, Fintype.card_fin]\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((⊤ : SimpleGraph (Fin 45)).edgeFinset.card = v1) → v1 = 990 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (⊤ : SimpleGraph (Fin 45)).edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "990"
+  ]
+ },
+ {
+  "op": "pairing_count",
+  "stage": "15.8",
+  "lane": "perfect_matchings",
+  "seed": 9,
+  "refs": [
+   "n1"
+  ],
+  "question": "Count the ways to split 8 labelled points into unordered pairs.",
+  "guess": "105",
+  "outcome": "(value)",
+  "value": 105,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 8) => σ.cycleType = Multiset.replicate 4 2)).card = 105 := by\n  rw [Equiv.Perm.card_of_cycleType]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : Nat.factorial 8 / (2 ^ (8 / 2) * Nat.factorial (8 / 2)) = 105 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 8) => σ.cycleType = Multiset.replicate 4 2)).card = v1) → v1 = 105 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 8) => σ.cycleType = Multiset.replicate 4 2)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "105"
+  ]
+ },
+ {
+  "op": "tree_edge_count",
+  "stage": "15.8",
+  "lane": "tree_edges",
+  "seed": 3,
+  "refs": [
+   "n1"
+  ],
+  "question": "How many edges does a tree with 1,000 vertices have?",
+  "guess": "999",
+  "outcome": "(value)",
+  "value": 999,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 1000)) [DecidableRel G.Adj] (h1 : G.IsTree) : G.edgeFinset.card = 999 := by\n  have h2 := h1.card_edgeFinset\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 1000)) [DecidableRel G.Adj] (h1 : G.IsTree) : G.edgeFinset.card = 999 := by\n  have h2 := h1.card_edgeFinset\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 1000)) [DecidableRel G.Adj] (h1 : G.IsTree), G.edgeFinset.card = v1) → v1 = 999 := by\n  intro v1 h\n  classical\n  exact SimpleGraph.connected_top.exists_isTree_le.elim fun T h1 => (h T h1.2).symm.trans (t T h1.2)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 1000)) [DecidableRel G.Adj] (h1 : G.IsTree), G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "999"
+  ]
+ },
+ {
+  "op": "derangement_count",
+  "stage": "15.9",
+  "lane": "derangements_inclusion_exclusion",
+  "seed": 9,
+  "refs": [
+   "n1"
+  ],
+  "question": "By inclusion-exclusion, count the permutations of 5 objects with no fixed point.",
+  "guess": "44",
+  "outcome": "(value)",
+  "value": 44,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => ∀ i : Fin 5, σ i ≠ i)).card = 44 := by\n  have h1 : (derangements (Fin 5)).toFinset = Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => ∀ i : Fin 5, σ i ≠ i) := by\n    ext\n    simp [derangements]\n  rw [← h1, Set.toFinset_card, card_derangements_eq_numDerangements, Fintype.card_fin]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => ∀ i : Fin 5, σ i ≠ i)).card = 44 := by\n  have h1 : (derangements (Fin 5)).toFinset = Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => ∀ i : Fin 5, σ i ≠ i) := by\n    ext\n    simp [derangements]\n  rw [← h1, Set.toFinset_card, card_derangements_eq_numDerangements, Fintype.card_fin]\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => ∀ i : Fin 5, σ i ≠ i)).card = v1) → v1 = 44 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 5) => ∀ i : Fin 5, σ i ≠ i)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "44"
+  ]
+ },
+ {
+  "op": "rook_placements_off_diagonal",
+  "stage": "15.9",
+  "lane": "rook_forbidden_diagonal",
+  "seed": 5,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "By rook inclusion-exclusion, count the bijections on 3 elements avoiding 2 prescribed diagonal positions.",
+  "guess": "3",
+  "outcome": "(value)",
+  "value": 3,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 3) => ∀ i : Fin 3, i.val < 2 → σ i ≠ i)).card = 3 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ∑ k ∈ Finset.range (2 + 1), (-1 : ℤ) ^ k * (Nat.choose 2 k * Nat.factorial (3 - k) : ℕ) = 3 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 3) => ∀ i : Fin 3, i.val < 2 → σ i ≠ i)).card = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 3) => ∀ i : Fin 3, i.val < 2 → σ i ≠ i)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "op": "rook_placements_off_diagonal",
+  "stage": "15.9",
+  "lane": "rook_forbidden_diagonal",
+  "seed": 6,
+  "refs": [
+   "n1",
+   "n4"
+  ],
+  "question": "Place 7 non-attacking rooks on an 7×7 board avoiding 1 forbidden diagonal cells. How many placements?",
+  "guess": "4,320",
+  "outcome": "(value)",
+  "value": 4320,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, i.val < 1 → σ i ≠ i)).card = 4320 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ∑ k ∈ Finset.range (1 + 1), (-1 : ℤ) ^ k * (Nat.choose 1 k * Nat.factorial (7 - k) : ℕ) = 4320 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, i.val < 1 → σ i ≠ i)).card = v1) → v1 = 4320 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, i.val < 1 → σ i ≠ i)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4320"
+  ]
+ },
+ {
+  "op": "count_divisible_by_one_of_three",
+  "stage": "15.9",
+  "lane": "three_divisibility_sets",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "question": "How many integers from 1 to 336 are divisible by 2, 3, or 7?",
+  "guess": "240",
+  "outcome": "(value)",
+  "value": 240,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 1 336).filter (fun n : ℕ => 2 ∣ n ∨ 3 ∣ n ∨ 7 ∣ n)).card = 240 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 1 336).filter (fun n : ℕ => 2 ∣ n ∨ 3 ∣ n ∨ 7 ∣ n)).card = 240 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 1 336).filter (fun n : ℕ => 2 ∣ n ∨ 3 ∣ n ∨ 7 ∣ n)).card = v1) → v1 = 240 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 1 336).filter (fun n : ℕ => 2 ∣ n ∨ 3 ∣ n ∨ 7 ∣ n)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "240"
+  ]
+ },
+ {
+  "op": "count_divisible_by_one_of_three",
+  "stage": "15.9",
+  "lane": "three_divisibility_sets",
+  "seed": 4,
+  "refs": [
+   "n4",
+   "n5",
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "question": "Count the union of the multiples of 3, 5, and 7 among the integers 1 to 105.",
+  "guess": "57",
+  "outcome": "(value)",
+  "value": 57,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 1 105).filter (fun n : ℕ => 3 ∣ n ∨ 5 ∣ n ∨ 7 ∣ n)).card = 57 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : ((Finset.Icc 1 105).filter (fun n : ℕ => 3 ∣ n ∨ 5 ∣ n ∨ 7 ∣ n)).card = 57 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 1 105).filter (fun n : ℕ => 3 ∣ n ∨ 5 ∣ n ∨ 7 ∣ n)).card = v1) → v1 = 57 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 1 105).filter (fun n : ℕ => 3 ∣ n ∨ 5 ∣ n ∨ 7 ∣ n)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "57"
+  ]
+ },
+ {
+  "op": "perms_first_not_fixed",
+  "stage": "15.10",
+  "lane": "edge",
+  "seed": 3,
+  "refs": [
+   "n1"
+  ],
+  "question": "In how many ways can 7 runners finish so that A is not first?",
+  "guess": "4,320",
+  "outcome": "(value)",
+  "value": 4320,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => σ 0 ≠ 0)).card = 4320 := by\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => σ 0 ≠ 0)).card = 4320 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => σ 0 ≠ 0)).card = v1) → v1 = 4320 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => σ 0 ≠ 0)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4320"
+  ]
+ },
+ {
+  "op": "derangement_count",
+  "stage": "15.11",
+  "lane": "edge",
+  "seed": 1,
+  "refs": [
+   "n1"
+  ],
+  "question": "7 letters go into 7 addressed envelopes. In how many ways does no letter reach its own envelope?",
+  "guess": "1,854",
+  "outcome": "(value)",
+  "value": 1854,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, σ i ≠ i)).card = 1854 := by\n  have h1 : (derangements (Fin 7)).toFinset = Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, σ i ≠ i) := by\n    ext\n    simp [derangements]\n  rw [← h1, Set.toFinset_card, card_derangements_eq_numDerangements, Fintype.card_fin]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, σ i ≠ i)).card = 1854 := by\n  have h1 : (derangements (Fin 7)).toFinset = Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, σ i ≠ i) := by\n    ext\n    simp [derangements]\n  rw [← h1, Set.toFinset_card, card_derangements_eq_numDerangements, Fintype.card_fin]\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, σ i ≠ i)).card = v1) → v1 = 1854 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 7) => ∀ i : Fin 7, σ i ≠ i)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1854"
+  ]
+ },
+ {
+  "op": "dyck_word_count",
+  "stage": "15.13",
+  "lane": "edge",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "How many Dyck paths have 6 up-steps and 6 down-steps (never dipping below the start)?",
+  "guess": "132",
+  "outcome": "(value)",
+  "value": 132,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Fintype.card {p : DyckWord // p.semilength = 6} = 132 := by\n  rw [DyckWord.card_dyckWord_semilength_eq_catalan, catalan_eq_centralBinom_div]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : Nat.choose (2 * 6) 6 / (6 + 1) = 132 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (Fintype.card {p : DyckWord // p.semilength = 6} = v1) → v1 = 132 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Fintype.card {p : DyckWord // p.semilength = 6} = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "132"
+  ]
+ },
+ {
+  "op": "dyck_word_count",
+  "stage": "15.13",
+  "lane": "edge",
+  "seed": 54,
+  "refs": [
+   "n1"
+  ],
+  "question": "How many ways can 5 pairs of parentheses be matched correctly?",
+  "guess": "42",
+  "outcome": "(value)",
+  "value": 42,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Fintype.card {p : DyckWord // p.semilength = 5} = 42 := by\n  rw [DyckWord.card_dyckWord_semilength_eq_catalan, catalan_eq_centralBinom_div]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : Nat.choose (2 * 5) 5 / (5 + 1) = 42 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (Fintype.card {p : DyckWord // p.semilength = 5} = v1) → v1 = 42 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Fintype.card {p : DyckWord // p.semilength = 5} = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "42"
+  ]
+ },
+ {
+  "op": "inverse_power_coefficient",
+  "stage": "15.14",
+  "lane": "edge",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "question": "Find $[x^{11}]\\,(1-x)^{-2}$.",
+  "guess": "12",
+  "outcome": "(value)",
+  "value": 12,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∀ f : PowerSeries ℤ, f * (1 - PowerSeries.X) ^ 2 = 1 → PowerSeries.coeff 11 f = 12 := by\n  intro f h1\n  have h2 := PowerSeries.mk_add_choose_mul_one_sub_pow_eq_one ℤ 1\n  have h3 : f = PowerSeries.mk fun (n : ℕ) => (Nat.choose (1 + n) 1 : ℤ) := by\n    linear_combination (PowerSeries.mk fun (n : ℕ) => (Nat.choose (1 + n) 1 : ℤ)) * h1 - f * h2\n  rw [h3, PowerSeries.coeff_mk]\n  decide +kernel",
+  "template_body": "import Mathlib\ntheorem t : Nat.choose (11 + 2 - 1) (2 - 1) = 12 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ f : PowerSeries ℤ, f * (1 - PowerSeries.X) ^ 2 = 1 → PowerSeries.coeff 11 f = v1) → v1 = 12 := by\n  intro v1 h\n  have h1 := PowerSeries.mk_add_choose_mul_one_sub_pow_eq_one ℤ 1\n  exact (h _ h1).symm.trans (t _ h1)\ntheorem ht : type_of% (fun v1 => ∀ f : PowerSeries ℤ, f * (1 - PowerSeries.X) ^ 2 = 1 → PowerSeries.coeff 11 f = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "12"
+  ]
+ },
+ {
+  "op": "regular_graph_or_infeasible",
+  "stage": "15.16",
+  "lane": "edge",
+  "seed": 1,
+  "refs": [
+   "n2",
+   "n1"
+  ],
+  "question": "Is a 2-regular simple graph on 8 vertices possible? If yes, give its edge count.",
+  "guess": "8",
+  "outcome": "(value)",
+  "value": null,
+  "holes": [
+   "8"
+  ],
+  "body": "import Mathlib\ntheorem t : ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 2) ∧ G.edgeFinset.card = 8 := by\n  refine ⟨SimpleGraph.fromRel (fun i j : Fin 8 => 2 * ((j.val + 8 - i.val) % 8) ≤ 2 ∨ (2 % 2 = 1 ∧ i.val < 8 / 2 ∧ j.val = i.val + 8 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩",
+  "template_body": "import Mathlib\ntheorem t : ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 2) ∧ G.edgeFinset.card = 8 := by\n  refine ⟨SimpleGraph.fromRel (fun i j : Fin 8 => 2 * ((j.val + 8 - i.val) % 8) ≤ 2 ∨ (2 % 2 = 1 ∧ i.val < 8 / 2 ∧ j.val = i.val + 8 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 2) ∧ G.edgeFinset.card = v1) → v1 = 8 := by\n  intro v1 h\n  obtain ⟨G, _, hdeg, hcard⟩ := h\n  have h1 := G.sum_degrees_eq_twice_card_edges\n  simp only [hdeg, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h1\n  omega\ntheorem ht : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 2) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (¬ ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), ∀ i : Fin 8, G.degree i = 2) := by\n  exact fun h => h ⟨SimpleGraph.fromRel (fun i j : Fin 8 => 2 * ((j.val + 8 - i.val) % 8) ≤ 2 ∨ (2 % 2 = 1 ∧ i.val < 8 / 2 ∧ j.val = i.val + 8 / 2)), inferInstance, by decide +kernel⟩",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "∃",
+   "8"
+  ]
+ },
+ {
+  "op": "regular_graph_or_infeasible",
+  "stage": "15.16",
+  "lane": "edge",
+  "seed": 3,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Does a simple graph with 8 vertices, all of degree 6, exist? How many edges would it have?",
+  "guess": "24",
+  "outcome": "(value)",
+  "value": null,
+  "holes": [
+   "24"
+  ],
+  "body": "import Mathlib\ntheorem t : ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 6) ∧ G.edgeFinset.card = 24 := by\n  refine ⟨SimpleGraph.fromRel (fun i j : Fin 8 => 2 * ((j.val + 8 - i.val) % 8) ≤ 6 ∨ (6 % 2 = 1 ∧ i.val < 8 / 2 ∧ j.val = i.val + 8 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩",
+  "template_body": "import Mathlib\ntheorem t : ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 6) ∧ G.edgeFinset.card = 24 := by\n  refine ⟨SimpleGraph.fromRel (fun i j : Fin 8 => 2 * ((j.val + 8 - i.val) % 8) ≤ 6 ∨ (6 % 2 = 1 ∧ i.val < 8 / 2 ∧ j.val = i.val + 8 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 6) ∧ G.edgeFinset.card = v1) → v1 = 24 := by\n  intro v1 h\n  obtain ⟨G, _, hdeg, hcard⟩ := h\n  have h1 := G.sum_degrees_eq_twice_card_edges\n  simp only [hdeg, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h1\n  omega\ntheorem ht : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), (∀ i : Fin 8, G.degree i = 6) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (¬ ∃ (G : SimpleGraph (Fin 8)) (_ : DecidableRel G.Adj), ∀ i : Fin 8, G.degree i = 6) := by\n  exact fun h => h ⟨SimpleGraph.fromRel (fun i j : Fin 8 => 2 * ((j.val + 8 - i.val) % 8) ≤ 6 ∨ (6 % 2 = 1 ∧ i.val < 8 / 2 ∧ j.val = i.val + 8 / 2)), inferInstance, by decide +kernel⟩",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "∃",
+   "24"
+  ]
+ },
+ {
+  "op": "regular_graph_or_infeasible",
+  "stage": "15.16",
+  "lane": "edge",
+  "seed": 87,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "Does a simple graph with 9 vertices, all of degree 3, exist? How many edges would it have?",
+  "guess": "infeasible",
+  "outcome": "infeasible",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), ∀ i : Fin 9, G.degree i = 3 := by\n  rintro ⟨G, _, h1⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), ∀ i : Fin 9, G.degree i = 3 := by\n  rintro ⟨G, _, h1⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "extra": "theorem rv : ¬ (∃ (v1 : ℕ), ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), (∀ i : Fin 9, G.degree i = 3) ∧ G.edgeFinset.card = v1) := by\n  rintro ⟨v1, G, _, h1, -⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega\ntheorem htrv : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), (∀ i : Fin 9, G.degree i = 3) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "regular_graph_or_infeasible",
+  "stage": "15.16",
+  "lane": "edge",
+  "seed": 216,
+  "refs": [
+   "n2",
+   "n1"
+  ],
+  "question": "Is a 3-regular simple graph on 9 vertices possible? If yes, give its edge count.",
+  "guess": "infeasible",
+  "outcome": "infeasible",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), ∀ i : Fin 9, G.degree i = 3 := by\n  rintro ⟨G, _, h1⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), ∀ i : Fin 9, G.degree i = 3 := by\n  rintro ⟨G, _, h1⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "extra": "theorem rv : ¬ (∃ (v1 : ℕ), ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), (∀ i : Fin 9, G.degree i = 3) ∧ G.edgeFinset.card = v1) := by\n  rintro ⟨v1, G, _, h1, -⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega\ntheorem htrv : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 9)) (_ : DecidableRel G.Adj), (∀ i : Fin 9, G.degree i = 3) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "tree_degree_sum",
+  "stage": "15.17",
+  "lane": "edge",
+  "seed": 1,
+  "refs": [
+   "n1"
+  ],
+  "question": "A tree has 5 vertices. What is the total of its vertex degrees?",
+  "guess": "8",
+  "outcome": "(value)",
+  "value": 8,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 5)) [DecidableRel G.Adj] (h1 : G.IsTree) : ∑ i : Fin 5, G.degree i = 8 := by\n  have h2 := h1.card_edgeFinset\n  rw [G.sum_degrees_eq_twice_card_edges]\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 5)) [DecidableRel G.Adj] (h1 : G.IsTree) : ∑ i : Fin 5, G.degree i = 8 := by\n  have h2 := h1.card_edgeFinset\n  rw [G.sum_degrees_eq_twice_card_edges]\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 5)) [DecidableRel G.Adj] (h1 : G.IsTree), ∑ i : Fin 5, G.degree i = v1) → v1 = 8 := by\n  intro v1 h\n  classical\n  exact SimpleGraph.connected_top.exists_isTree_le.elim fun T h1 => (h T h1.2).symm.trans (t T h1.2)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 5)) [DecidableRel G.Adj] (h1 : G.IsTree), ∑ i : Fin 5, G.degree i = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "op": "max_disjoint_pairs",
+  "stage": "15.18",
+  "lane": "edge",
+  "seed": 1,
+  "refs": [
+   "n1"
+  ],
+  "question": "What is the maximum number of disjoint pairs among 6 points?",
+  "guess": "3",
+  "outcome": "(value)",
+  "value": 3,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | ∃ M : Finset (Fin 6 × Fin 6), (∀ p ∈ M, p.1 < p.2) ∧ (∀ p ∈ M, ∀ q ∈ M, p ≠ q → Disjoint ({p.1, p.2} : Finset (Fin 6)) {q.1, q.2}) ∧ M.card = v} 3 := by\n  constructor\n  · exact ⟨{(0, 1), (2, 3), (4, 5)}, by decide +kernel, by decide +kernel, by decide +kernel⟩\n  · rintro v ⟨M, h1, h2, rfl⟩\n    have h3 := Finset.card_biUnion (s := M) (t := fun p : Fin 6 × Fin 6 => ({p.1, p.2} : Finset (Fin 6))) h2\n    have h4 := (M.biUnion (fun p : Fin 6 × Fin 6 => ({p.1, p.2} : Finset (Fin 6)))).card_le_univ\n    rw [Finset.sum_congr rfl fun (p : Fin 6 × Fin 6) h5 => Finset.card_pair (h1 p h5).ne, Finset.sum_const, smul_eq_mul] at h3\n    rw [Fintype.card_fin] at h4\n    omega",
+  "template_body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | 2 * v ≤ 6} 3 := by\n  refine ⟨by simp only [Set.mem_setOf_eq]; omega, fun (v2 : ℕ) h1 => by simp only [Set.mem_setOf_eq] at h1; omega⟩",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsGreatest {v : ℕ | ∃ M : Finset (Fin 6 × Fin 6), (∀ p ∈ M, p.1 < p.2) ∧ (∀ p ∈ M, ∀ q ∈ M, p ≠ q → Disjoint ({p.1, p.2} : Finset (Fin 6)) {q.1, q.2}) ∧ M.card = v} v1) → v1 = 3 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℕ | ∃ M : Finset (Fin 6 × Fin 6), (∀ p ∈ M, p.1 < p.2) ∧ (∀ p ∈ M, ∀ q ∈ M, p ≠ q → Disjoint ({p.1, p.2} : Finset (Fin 6)) {q.1, q.2}) ∧ M.card = v} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "op": "domino_region_tiling",
+  "stage": "15.19",
+  "lane": "domino_region_tiling",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "question": "Take the squares (x, y) with 0 ≤ x ≤ 1 and 0 ≤ y ≤ 3, and delete (0, 1) and (0, 3). Decide whether dominoes can tile what is left: possible or not possible?",
+  "guess": "not possible",
+  "outcome": "not possible",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 1 ×ˢ Finset.Icc 0 3) \\ {(0, 1), (0, 3)} := by\n  rintro ⟨D, h1, h2⟩\n  have h3 := congrArg (fun s : Finset (ℤ × ℤ) => ∑ c ∈ s, if (c.1 + c.2) % 2 = 0 then (1 : ℤ) else -1) h2\n  rw [Finset.sum_biUnion h1, Finset.sum_eq_zero fun (d : (ℤ × ℤ) × Bool) _ => ?_] at h3\n  · exact absurd h3 (by decide +kernel)\n  rcases d with ⟨⟨x, y⟩, _ | _⟩ <;> simp <;> split_ifs <;> omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 1 ×ˢ Finset.Icc 0 3) \\ {(0, 1), (0, 3)} := by\n  have h1 : ∀ d : (ℤ × ℤ) × Bool, (({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => (c.1 + c.2) % 2 = 0)).card = 1 := by\n    rintro ⟨⟨x, y⟩, (_ | _)⟩ <;> simp only [Bool.false_eq_true, ↓reduceIte, Prod.mk_add_mk, add_zero, Finset.filter_insert, Finset.filter_singleton] <;> split_ifs <;> simp_all <;> omega\n  have h2 : ∀ d : (ℤ × ℤ) × Bool, (({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => ¬ (c.1 + c.2) % 2 = 0)).card = 1 := by\n    rintro ⟨⟨x, y⟩, (_ | _)⟩ <;> simp only [Bool.false_eq_true, ↓reduceIte, Prod.mk_add_mk, add_zero, Finset.filter_insert, Finset.filter_singleton] <;> split_ifs <;> simp_all <;> omega\n  have h3 : (((Finset.Icc 0 1 ×ˢ Finset.Icc 0 3) \\ {(0, 1), (0, 3)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => (c.1 + c.2) % 2 = 0)).card = 4 := by decide +kernel\n  have h4 : (((Finset.Icc 0 1 ×ˢ Finset.Icc 0 3) \\ {(0, 1), (0, 3)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => ¬ (c.1 + c.2) % 2 = 0)).card = 2 := by decide +kernel\n  rintro ⟨D, h5, h6⟩\n  rw [← h6, Finset.filter_biUnion, Finset.card_biUnion (fun (d : (ℤ × ℤ) × Bool) h7 (e : (ℤ × ℤ) × Bool) h8 h9 => Finset.disjoint_filter_filter (h5 d h7 e h8 h9))] at h3 h4\n  simp only [h1, h2, Finset.sum_const, smul_eq_mul, mul_one] at h3 h4\n  omega",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "domino_region_tiling",
+  "stage": "15.19",
+  "lane": "domino_region_tiling",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "question": "Take the squares (x, y) with 0 ≤ x ≤ 1 and 0 ≤ y ≤ 5, and delete (0, 2) and (1, 4). Decide whether dominoes can tile what is left: possible or not possible?",
+  "guess": "possible",
+  "outcome": "possible",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 1 ×ˢ Finset.Icc 0 5) \\ {(0, 2), (1, 4)} := by\n  exact ⟨{((0, 0), false), ((0, 3), false), ((0, 5), true), ((1, 0), false), ((1, 2), false)}, by decide +kernel, by decide +kernel⟩",
+  "template_body": "import Mathlib\ntheorem t : ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 1 ×ˢ Finset.Icc 0 5) \\ {(0, 2), (1, 4)} := by\n  exact ⟨(((List.range 2).flatMap fun x : ℕ => (List.range 6).map fun y : ℕ => ((x : ℤ), (y : ℤ))).foldl (fun (s : Finset (ℤ × ℤ) × Finset ((ℤ × ℤ) × Bool)) (c : ℤ × ℤ) => if c ∉ s.1 then s else if c + (0, 1) ∈ s.1 then (s.1 \\ {c, c + (0, 1)}, insert (c, false) s.2) else (s.1 \\ {c, c + (1, 0)}, insert (c, true) s.2)) ((Finset.Icc 0 1 ×ˢ Finset.Icc 0 5) \\ {(0, 2), (1, 4)}, ∅)).2, by decide +kernel⟩",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "op": "domino_region_tiling",
+  "stage": "15.19",
+  "lane": "domino_region_tiling",
+  "seed": 4,
+  "refs": [
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Remove the squares (0, 1) and (1, 1) from the board of squares (x, y) with 0 ≤ x ≤ 3, 0 ≤ y ≤ 2. Is it possible to tile the rest with dominoes?",
+  "guess": "possible",
+  "outcome": "possible",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 3 ×ˢ Finset.Icc 0 2) \\ {(0, 1), (1, 1)} := by\n  exact ⟨{((0, 0), true), ((0, 2), true), ((2, 0), false), ((2, 2), true), ((3, 0), false)}, by decide +kernel, by decide +kernel⟩",
+  "template_body": "import Mathlib\ntheorem t : ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 3 ×ˢ Finset.Icc 0 2) \\ {(0, 1), (1, 1)} := by\n  exact ⟨(((List.range 4).flatMap fun x : ℕ => (List.range 3).map fun y : ℕ => ((x : ℤ), (y : ℤ))).foldl (fun (s : Finset (ℤ × ℤ) × Finset ((ℤ × ℤ) × Bool)) (c : ℤ × ℤ) => if c ∉ s.1 then s else if c + (0, 1) ∈ s.1 then (s.1 \\ {c, c + (0, 1)}, insert (c, false) s.2) else (s.1 \\ {c, c + (1, 0)}, insert (c, true) s.2)) ((Finset.Icc 0 3 ×ˢ Finset.Icc 0 2) \\ {(0, 1), (1, 1)}, ∅)).2, by decide +kernel⟩",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "op": "domino_region_tiling",
+  "stage": "15.19",
+  "lane": "domino_region_tiling",
+  "seed": 11,
+  "refs": [
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Remove the squares (2, 1) and (2, 2) from the board of squares (x, y) with 0 ≤ x ≤ 2, 0 ≤ y ≤ 2. Is it possible to tile the rest with dominoes?",
+  "guess": "not possible",
+  "outcome": "not possible",
+  "value": null,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 2 ×ˢ Finset.Icc 0 2) \\ {(2, 1), (2, 2)} := by\n  rintro ⟨D, h1, h2⟩\n  have h3 := congrArg (fun s : Finset (ℤ × ℤ) => ∑ c ∈ s, if (c.1 + c.2) % 2 = 0 then (1 : ℤ) else -1) h2\n  rw [Finset.sum_biUnion h1, Finset.sum_eq_zero fun (d : (ℤ × ℤ) × Bool) _ => ?_] at h3\n  · exact absurd h3 (by decide +kernel)\n  rcases d with ⟨⟨x, y⟩, _ | _⟩ <;> simp <;> split_ifs <;> omega",
+  "template_body": "import Mathlib\ntheorem t : ¬ ∃ D : Finset ((ℤ × ℤ) × Bool), (∀ d ∈ D, ∀ e ∈ D, d ≠ e → Disjoint ({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)) {e.1, e.1 + if e.2 then (1, 0) else (0, 1)}) ∧ D.biUnion (fun d : (ℤ × ℤ) × Bool => {d.1, d.1 + if d.2 then (1, 0) else (0, 1)}) = (Finset.Icc 0 2 ×ˢ Finset.Icc 0 2) \\ {(2, 1), (2, 2)} := by\n  have h1 : ∀ d : (ℤ × ℤ) × Bool, (({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => (c.1 + c.2) % 2 = 0)).card = 1 := by\n    rintro ⟨⟨x, y⟩, (_ | _)⟩ <;> simp only [Bool.false_eq_true, ↓reduceIte, Prod.mk_add_mk, add_zero, Finset.filter_insert, Finset.filter_singleton] <;> split_ifs <;> simp_all <;> omega\n  have h2 : ∀ d : (ℤ × ℤ) × Bool, (({d.1, d.1 + if d.2 then (1, 0) else (0, 1)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => ¬ (c.1 + c.2) % 2 = 0)).card = 1 := by\n    rintro ⟨⟨x, y⟩, (_ | _)⟩ <;> simp only [Bool.false_eq_true, ↓reduceIte, Prod.mk_add_mk, add_zero, Finset.filter_insert, Finset.filter_singleton] <;> split_ifs <;> simp_all <;> omega\n  have h3 : (((Finset.Icc 0 2 ×ˢ Finset.Icc 0 2) \\ {(2, 1), (2, 2)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => (c.1 + c.2) % 2 = 0)).card = 4 := by decide +kernel\n  have h4 : (((Finset.Icc 0 2 ×ˢ Finset.Icc 0 2) \\ {(2, 1), (2, 2)} : Finset (ℤ × ℤ)).filter (fun c : ℤ × ℤ => ¬ (c.1 + c.2) % 2 = 0)).card = 3 := by decide +kernel\n  rintro ⟨D, h5, h6⟩\n  rw [← h6, Finset.filter_biUnion, Finset.card_biUnion (fun (d : (ℤ × ℤ) × Bool) h7 (e : (ℤ × ℤ) × Bool) h8 h9 => Finset.disjoint_filter_filter (h5 d h7 e h8 h9))] at h3 h4\n  simp only [h1, h2, Finset.sum_const, smul_eq_mul, mul_one] at h3 h4\n  omega",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "op": "regular_graph_degree",
+  "stage": "15.20",
+  "lane": "regular_degree",
+  "seed": 5,
+  "refs": [
+   "n2",
+   "n1"
+  ],
+  "question": "A regular simple graph has 77 edges on 22 vertices. What is the degree of each vertex?",
+  "guess": "7",
+  "outcome": "(value)",
+  "value": 7,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 22)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 22, G.degree i = n) (h2 : G.edgeFinset.card = 77) : n = 7 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 22)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 22, G.degree i = n) (h2 : G.edgeFinset.card = 77) : n = 7 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 22)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 22, G.degree i = n) (h2 : G.edgeFinset.card = 77), n = v1) → v1 = 7 := by\n  intro v1 h\n  have h1 : ∀ i : Fin 22, (SimpleGraph.fromRel (fun i j : Fin 22 => 2 * ((j.val + 22 - i.val) % 22) ≤ 7 ∨ (7 % 2 = 1 ∧ i.val < 22 / 2 ∧ j.val = i.val + 22 / 2))).degree i = 7 := by decide +kernel\n  have h2 := (SimpleGraph.fromRel (fun i j : Fin 22 => 2 * ((j.val + 22 - i.val) % 22) ≤ 7 ∨ (7 % 2 = 1 ∧ i.val < 22 / 2 ∧ j.val = i.val + 22 / 2))).sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  exact (h _ _ h1 (by omega)).symm\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 22)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 22, G.degree i = n) (h2 : G.edgeFinset.card = 77), n = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "7"
+  ]
+ },
+ {
+  "op": "regular_graph_degree",
+  "stage": "15.20",
+  "lane": "regular_degree",
+  "seed": 19,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "A simple graph has 11 vertices and 22 edges, and all its vertices have the same degree. What is that degree?",
+  "guess": "4",
+  "outcome": "(value)",
+  "value": 4,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 11)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 11, G.degree i = n) (h2 : G.edgeFinset.card = 22) : n = 4 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 11)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 11, G.degree i = n) (h2 : G.edgeFinset.card = 22) : n = 4 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 11)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 11, G.degree i = n) (h2 : G.edgeFinset.card = 22), n = v1) → v1 = 4 := by\n  intro v1 h\n  have h1 : ∀ i : Fin 11, (SimpleGraph.fromRel (fun i j : Fin 11 => 2 * ((j.val + 11 - i.val) % 11) ≤ 4 ∨ (4 % 2 = 1 ∧ i.val < 11 / 2 ∧ j.val = i.val + 11 / 2))).degree i = 4 := by decide +kernel\n  have h2 := (SimpleGraph.fromRel (fun i j : Fin 11 => 2 * ((j.val + 11 - i.val) % 11) ≤ 4 ∨ (4 % 2 = 1 ∧ i.val < 11 / 2 ∧ j.val = i.val + 11 / 2))).sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  exact (h _ _ h1 (by omega)).symm\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 11)) [DecidableRel G.Adj] (n : ℕ) (h1 : ∀ i : Fin 11, G.degree i = n) (h2 : G.edgeFinset.card = 22), n = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "op": "regular_graph_edges",
+  "stage": "15.20",
+  "lane": "regular_edges",
+  "seed": 1,
+  "refs": [
+   "n2",
+   "n1"
+  ],
+  "question": "Every vertex of a simple graph has degree 9, and the graph has 12 vertices. How many edges are there?",
+  "guess": "54",
+  "outcome": "(value)",
+  "value": 54,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 12)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 12, G.degree i = 9) : G.edgeFinset.card = 54 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 12)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 12, G.degree i = 9) : G.edgeFinset.card = 54 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 12)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 12, G.degree i = 9), G.edgeFinset.card = v1) → v1 = 54 := by\n  intro v1 h\n  have h1 : ∀ i : Fin 12, (SimpleGraph.fromRel (fun i j : Fin 12 => 2 * ((j.val + 12 - i.val) % 12) ≤ 9 ∨ (9 % 2 = 1 ∧ i.val < 12 / 2 ∧ j.val = i.val + 12 / 2))).degree i = 9 := by decide +kernel\n  exact (h _ h1).symm.trans (t _ h1)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 12)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 12, G.degree i = 9), G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "54"
+  ]
+ },
+ {
+  "op": "regular_graph_edges",
+  "stage": "15.20",
+  "lane": "regular_edges",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "A simple graph has 14 vertices, and every vertex has degree 9. How many edges does it have?",
+  "guess": "63",
+  "outcome": "(value)",
+  "value": 63,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 14)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 14, G.degree i = 9) : G.edgeFinset.card = 63 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "template_body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 14)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 14, G.degree i = 9) : G.edgeFinset.card = 63 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 14)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 14, G.degree i = 9), G.edgeFinset.card = v1) → v1 = 63 := by\n  intro v1 h\n  have h1 : ∀ i : Fin 14, (SimpleGraph.fromRel (fun i j : Fin 14 => 2 * ((j.val + 14 - i.val) % 14) ≤ 9 ∨ (9 % 2 = 1 ∧ i.val < 14 / 2 ∧ j.val = i.val + 14 / 2))).degree i = 9 := by decide +kernel\n  exact (h _ h1).symm.trans (t _ h1)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 14)) [DecidableRel G.Adj] (h1 : ∀ i : Fin 14, G.degree i = 9), G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "63"
+  ]
+ },
+ {
+  "op": "regular_graph_vertices",
+  "stage": "15.20",
+  "lane": "regular_vertices",
+  "seed": 7,
+  "refs": [
+   "n2",
+   "n1"
+  ],
+  "question": "How many vertices does a simple graph with 27 edges have if each vertex has degree 3?",
+  "guess": "18",
+  "outcome": "(value)",
+  "value": 18,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 3) (h2 : G.edgeFinset.card = 27) : n = 18 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "template_body": "import Mathlib\ntheorem t (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 3) (h2 : G.edgeFinset.card = 27) : n = 18 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 3) (h2 : G.edgeFinset.card = 27), n = v1) → v1 = 18 := by\n  intro v1 h\n  have h1 : ∀ i : Fin 18, (SimpleGraph.fromRel (fun i j : Fin 18 => 2 * ((j.val + 18 - i.val) % 18) ≤ 3 ∨ (3 % 2 = 1 ∧ i.val < 18 / 2 ∧ j.val = i.val + 18 / 2))).degree i = 3 := by decide +kernel\n  have h2 := (SimpleGraph.fromRel (fun i j : Fin 18 => 2 * ((j.val + 18 - i.val) % 18) ≤ 3 ∨ (3 % 2 = 1 ∧ i.val < 18 / 2 ∧ j.val = i.val + 18 / 2))).sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  exact (h _ _ h1 (by omega)).symm\ntheorem ht : type_of% (fun v1 => ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 3) (h2 : G.edgeFinset.card = 27), n = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "18"
+  ]
+ },
+ {
+  "op": "regular_graph_vertices",
+  "stage": "15.20",
+  "lane": "regular_vertices",
+  "seed": 9,
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "question": "A simple graph is 7-regular and has 91 edges. How many vertices does it have?",
+  "guess": "26",
+  "outcome": "(value)",
+  "value": 26,
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 7) (h2 : G.edgeFinset.card = 91) : n = 26 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "template_body": "import Mathlib\ntheorem t (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 7) (h2 : G.edgeFinset.card = 91) : n = 26 := by\n  have h3 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, h2, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 7) (h2 : G.edgeFinset.card = 91), n = v1) → v1 = 26 := by\n  intro v1 h\n  have h1 : ∀ i : Fin 26, (SimpleGraph.fromRel (fun i j : Fin 26 => 2 * ((j.val + 26 - i.val) % 26) ≤ 7 ∨ (7 % 2 = 1 ∧ i.val < 26 / 2 ∧ j.val = i.val + 26 / 2))).degree i = 7 := by decide +kernel\n  have h2 := (SimpleGraph.fromRel (fun i j : Fin 26 => 2 * ((j.val + 26 - i.val) % 26) ≤ 7 ∨ (7 % 2 = 1 ∧ i.val < 26 / 2 ∧ j.val = i.val + 26 / 2))).sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  exact (h _ _ h1 (by omega)).symm\ntheorem ht : type_of% (fun v1 => ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj] (h1 : ∀ i : Fin n, G.degree i = 7) (h2 : G.edgeFinset.card = 91), n = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "26"
+  ]
+ }
+]

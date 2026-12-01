@@ -1,0 +1,1563 @@
+domain: proof_methods
+version: 1
+maintainer_notes: >
+  Wave 2 of the atom inventory. Scope: bands 18 (Formalization Bridge), 19
+  (AIME/Olympiad Mixed Assembly), 24 (ATOMS formal proof-state), 25 (REFUTE),
+  26 (DESCENT), 28 (IMO-Style Multi-Lemma Proof Assembly), 29 (Lean/Z3
+  Bridge), 30 (IMO-Lite Certified Proofs), 62 (Mixed Verified Proof
+  Assembly). Built by four parallel research passes, each with file:line
+  citations and, for band 19/28/30/62, live empirical runs (not just static
+  reads) against the registry and certifier.
+
+  These are the META atoms: the proof moves themselves. They compose with
+  every other domain's computational atoms (a "minimal counterexample"
+  argument needs a number-theory fact to be minimal ABOUT; a "case split"
+  needs the cases from some other domain). Missing meta-atoms are more
+  costly than missing domain atoms because RL cannot even FRAME an approach
+  without the move existing in the emittable action space.
+
+  ## Cross-domain collisions checked before writing this file
+
+  Five wave-1 YAMLs already exist. A stage-id scan against all of them
+  (every `covered_by` entry containing "18.","19.","24.","25.","26.","28.",
+  "29.","30.","62.", or "34.13"-"34.21") found four real collisions, all in
+  `discrete_algebra.yaml` and `spaces_manifolds_maps.yaml`. Handled as
+  follows, and **not duplicated in this file**:
+
+  - `sm.order.well_ordering_least_element` already canonically owns **26.1**
+    (`spaces_manifolds_maps.yaml:1650`). No `proof.descent.well_ordering`
+    atom is created here. Its own evidence text already independently
+    fingers `proof_machinery.py:836-861` (part of **25.11**'s builder) as
+    "the identical framing" — but does **not** list 25.11 in `covered_by`.
+    **Recommend patching that entry's `covered_by` to add "25.11".**
+  - `da.proof.universal_generalization` already canonically owns **34.13,
+    34.14, 34.15** (`discrete_algebra.yaml:1019`). This file's
+    `proof.logic.forall_intro_eigenvariable` is scoped to **24.7 only** —
+    the same technique, different stage, not re-claiming 34.13-15.
+  - `da.proof.induction_weak` / `induction_strong` / `induction_structural`
+    (`discrete_algebra.yaml:1037,1051,1061`) already canonically own
+    **34.16/34.17/34.18** respectively. **No `proof.induction.*` atoms are
+    created in this file at all** — band 26's 26.2/26.3/26.4 teach the
+    identical atoms (same granularity, same route-label) with markedly
+    *worse* rigor (26.3 never needs the strong hypothesis it's named for;
+    26.4 certifies coverage only, zero arithmetic) and are **missing from
+    those three entries' `covered_by` lists**. This is a completeness gap
+    in `discrete_algebra.yaml`, not a new atom — **recommend patching
+    `covered_by` there to add "26.2"/"26.3"/"26.4" with a rigor caveat**,
+    rather than forking a duplicate id here.
+  - `da.proof.proof_by_contradiction` (`discrete_algebra.yaml:1071`) owns
+    **34.19-34.21** as one coarse umbrella atom. This file's
+    `proof.refute.*` group provides the fine-grained decomposition the
+    schema's own granularity rule calls for (fifteen distinct band-25
+    contradiction techniques plus three proof_verbs.py ones) — the same
+    three stages are legitimately multiply-covered at two granularities,
+    same as a stage covering both a whole-band umbrella and one specific
+    named theorem elsewhere in the corpus. **The umbrella atom itself is a
+    severe undercount**: its `covered_by` lists 3 stages; this file finds
+    ~20 contradiction-shaped stages across bands 18/25/28/30 alone.
+  - `da.bool.exists_witness` (34.9) and `da.bool.logic_proof_assembly`
+    (34.12) are close siblings of `proof.logic.exists_intro_witness` and
+    `proof.formal.micro_proof_assembly_two_leaf` respectively, but cover
+    different stages with different builders — kept as separate atoms,
+    cross-referenced in `notes`.
+
+  ## Critical question answered up front: is check:/verify: ever genuine?
+
+  **Yes, but it is the minority pattern, and it lives disproportionately in
+  the certification oracle rather than the in-trace `check:` line the model
+  actually trains on.** Strongest confirmed independent recomputes (real
+  math, not string restatement): the QR-table contradiction oracle
+  (`number_theory.py:1290-1345`, recomputes `{(v*v)%m for v in range(m)}`
+  from scratch), the Vieta-jump oracle (`number_theory.py:1924-2013`,
+  re-solves the quadratic independently), band 62's `_rg_*` recompute-root
+  family (`certification/oracles/verified_goal.py:242`+, rebuilds every leaf
+  from raw givens), the polynomial rewrite-chain check (`formal_nd.py:
+  641-676`), the witness-evaluation check (`formal_nd.py:371-432`), and
+  proof_verbs.py's sympy-based strong-induction/structural-induction
+  oracles (`certification/oracles/proof_verbs.py:216-283`, which are
+  strictly more rigorous than band 26's own 26.3/26.4). The **dominant**
+  pattern, however, is that the in-trace `check:`/`verify:` line merely
+  restates a value already computed one line above (band 18's 18.1-18.3/
+  18.5-18.10/18.13/18.16, band 24's schema-only `_nd_schema_checks`, band
+  29's single `check: deps={L0}; branches_exhaustive=single` verbatim
+  across all 10 substages, and most of bands 19/28/30's single-leaf
+  stages). Band 29 additionally teaches "cite a hash-pinned external
+  artifact" as its own atom, which is legitimate as a *provenance* atom but
+  is not a derivation atom, and the corpus's own certification policy
+  agrees C4 self-attestation grants no tier (`formal_artifacts.py:63-93`).
+
+  ## Systemic finding beyond individual atom entries: verdict-leak in REFUTE
+
+  9 of 15 band-25 substages (25.1,25.3,25.5,25.7,25.8,25.9,25.11,25.14,
+  25.15) have question templates that state the refutation verdict outright
+  ("Show no integer x satisfies...", "Prove ... is unsolvable", "Refute...")
+  rather than asking the model to decide, and in several cases (25.11: `{a}|
+  {m}`; 25.14: 3 of 4 templates embed the answer verbatim) the answer is a
+  trivial copy/transform of numbers already in the question. This means the
+  derivation is not causally necessary to produce the reward-weighted answer
+  tokens in the majority of the REFUTE band — flagged per-atom below via
+  `status: covered (verdict-leak)` and recorded once here rather than
+  repeated nine times.
+
+atoms:
+  # ==========================================================================
+  # FORMAL PROOF-STATE (proof.formal.*) — bands 18 and 24
+  # ==========================================================================
+  - id: proof.formal.given_goal_normalize
+    name: Given/goal normalization into typed proof-state atoms
+    statement: "A claim is normalized into vars:/hypotheses:/target: (or given:/goal:) atoms before any derivation begins"
+    tier: core
+    why: Entry point for every later formal atom in bands 18/24/28/29/30; without it there is no typed proof state to attach lemmas/dependencies to.
+    prereqs: []
+    status: covered
+    covered_by: ["18.3", "24.1"]
+    evidence: >
+      `formalization_bridge.py:355-401` (18.3, `GivensGoalNormalizationGenerator`).
+      `proof_machinery.py:167-205` (24.1, `_build_24_1`); oracle
+      `_nd_schema_checks` (`certification/oracles/formal_nd.py:103-186`)
+      verifies goal-stack bookkeeping consistency only, never the underlying
+      arithmetic claim — generator docstring at `proof_machinery.py:173`
+      admits "correctness is guaranteed by construction rather than
+      externally recomputed."
+    notes: "Both stages' check: lines are restatements; truth is guaranteed only by generator construction, not independently verified."
+
+  - id: proof.formal.claim_extraction
+    name: Claim-atom extraction without proof
+    statement: "Decompose a compound statement into named, covering claim atoms C1..Cn, separating WHAT must be shown from HOW"
+    tier: core
+    why: Precondition for dependency-graph and lemma-citation atoms; teaches parsing prose into discrete provable units.
+    prereqs: []
+    status: covered
+    covered_by: ["18.1", "24.2"]
+    evidence: >
+      `formalization_bridge.py:127-258` (18.1, `ClaimExtractionGenerator`).
+      `proof_machinery.py:208-250` (24.2, `_build_24_2`; registers
+      `Domain.ALGEBRA` while curriculum row is `Domain.COMPETITION` —
+      Class A-adjacent domain-field mismatch, low severity).
+    notes: "18.1's check: lines (:166,:189,:214,:237) repeat the eval: line directly above — restatement."
+
+  - id: proof.formal.dependency_edges
+    name: Bare lemma-to-target dependency edge declaration
+    statement: "Declare which lemma a target relies on without yet ordering multiple lemmas"
+    tier: core
+    why: Simplest unit of the dependency-tracking family; prereq of the full topo-ordered graph atom.
+    prereqs: []
+    status: covered
+    covered_by: ["24.3"]
+    evidence: "proof_machinery.py:253-292 (_build_24_3); check: at :274 (\"dependency: acyclic; edges cite atoms\") is a restatement."
+
+  - id: proof.formal.lemma_dependency_graph
+    name: Multi-lemma dependency DAG with canonical topological build order
+    statement: "Given several lemma-dependency edges, emit a deterministic topological order (Kahn's algorithm, tie-broken) certifying no lemma is used before its dependencies are established"
+    tier: competition
+    why: Real DAG-ordering discipline needed once a proof cites more than one lemma — a genuine reusable skill absent from dependency_edges.
+    prereqs: [proof.formal.dependency_edges]
+    status: covered
+    covered_by: ["18.2"]
+    evidence: "formalization_bridge.py:260-352; _topo_order at :67-90 (Kahn's algorithm, deterministic tie-break). check: at :349 restates containment, never recomputes the topo order."
+
+  - id: proof.formal.cycle_rejection
+    name: Reject a proposed dependency edge that would close a cycle
+    statement: "A dependency edge that would make the lemma graph cyclic must be rejected before assembly"
+    tier: competition
+    why: Acyclicity as a first-class checked property, not merely assumed — the negative-branch complement of lemma_dependency_graph.
+    prereqs: [proof.formal.lemma_dependency_graph]
+    status: covered
+    covered_by: ["18.2"]
+    evidence: "formalization_bridge.py:287-319 (cycle_reject_dependency_graph branch of the same 18.2 generator)."
+
+  - id: proof.formal.algebra_leaf_verify_square_gap
+    name: Verify (a-b)^2 leaf via an independent algebraic route
+    statement: "Compute (a-b)^2 by the factored form, then independently re-derive it via the expanded form a^2+b^2-2ab and confirm agreement"
+    tier: core
+    why: "One of the only genuine independent-recompute check: patterns found in band 18 — worth preserving as the canonical shape of 'verify via alternate derivation.'"
+    prereqs: []
+    status: covered
+    covered_by: ["18.4", "18.11", "18.12"]
+    evidence: >
+      `formalization_bridge.py:442` (eval, factored form) vs `:445` (check,
+      expanded form) — genuinely different computational route to the same
+      number. Same pattern reused at `olympiad_capstone.py:672,675` for
+      18.11/18.12 (shared code path).
+    notes: >
+      **Class A/B on 18.11**: curriculum name "Domain Ledger"
+      (`stages.py:7019`, "domain controls legal transform") and the
+      generator's own row title ("Domain Ledger", `olympiad_capstone.py:1897`)
+      agree with each other but **neither matches the code** — there is no
+      domain-normalization logic anywhere in `olympiad_capstone.py:656-695`;
+      18.11's non-equality draws are byte-identical to 18.12's own
+      non-equality draws (Class C, same branch, two stage ids).
+
+  - id: proof.formal.equality_attainment
+    name: Check whether an equality candidate attains an extremal bound
+    statement: "Given an inequality gap, additionally test the disclosed a=b branch and confirm the gap collapses to exactly zero"
+    tier: core
+    why: AM-GM-style equality-case reasoning as an explicit, disclosed branch rather than a silently dropped edge case.
+    prereqs: [proof.formal.algebra_leaf_verify_square_gap]
+    status: covered
+    covered_by: ["18.12"]
+    evidence: "olympiad_capstone.py:659-666 (50%-forced equality branch, shared code with 18.11)."
+
+  - id: proof.formal.geometry_leaf_verify_distance
+    name: Verify a coordinate-distance leaf from a declared anchor
+    statement: "Compute AB^2 from coordinates and independently substitute back to confirm the value"
+    tier: core
+    why: Geometry predicate as a checked leaf feeding a later theorem application; the geometric analogue of the algebra square-gap leaf.
+    prereqs: []
+    status: covered
+    covered_by: ["18.5", "18.13", "19.3", "28.5", "30.4"]
+    evidence: >
+      `formalization_bridge.py:451-503` (18.5). `olympiad_capstone.py:697-730`
+      (18.13 — **Class A**: curriculum name "Geometry Predicate Ledger"
+      (`stages.py:7021`) disagrees with the generator's own row title
+      "Dependency Repair Ledger", and the rendered question text itself
+      says "Repair the dependency by proving AB²..." (`:717`), matching the
+      generator's self-description, not the curriculum's).
+      `mixed_assembly.py:275-329` (19.3). `olympiad_capstone.py:1335-1362`
+      (28.5, title downgraded to "Geometry Proof Leaf" at `:1353` vs
+      spec.title "...Proof Assembly"). `imo_lite_stage30.py:441-493` (30.4,
+      genuine two-leaf: AB²+AC² via `geometry_coordinate_distance` +
+      `_second`).
+    notes: Anchor is always the coordinate origin — restricted case, not the fully general two-arbitrary-points distance.
+
+  - id: proof.formal.contradiction_skeleton_qr
+    name: Assume-and-refute skeleton via a genuinely computed QR table
+    statement: "State an assumption, compute the real quadratic-residue table for the modulus, and show the assumed value is absent from it"
+    tier: competition
+    why: Canonical assume-then-derive-contradiction shape with an honestly-computed (not hardcoded) residue table.
+    prereqs: [da.mod.quadratic_residue_legendre]
+    status: covered
+    covered_by: ["18.6"]
+    evidence: "formalization_bridge.py:506-561 (ContradictionSkeletonGenerator); check: at :554-557 restates params already computed at :552."
+
+  - id: proof.logic.disjunction_case_split
+    name: Exhaustive residue/branch disjunction with structural coverage check
+    statement: "Partition into an exhaustive set of residue classes or cases and certify no case is omitted"
+    tier: core
+    why: Base unit of every case-split proof; the structural half of exhaustive-case-analysis (the arithmetic half lives per-domain).
+    prereqs: []
+    status: covered
+    covered_by: ["18.7", "18.10", "18.16", "24.6", "19.8", "19.15", "28.9"]
+    evidence: >
+      `formalization_bridge.py:564-610` (18.7). `olympiad_capstone.py:630-654`
+      (18.10). `olympiad_capstone.py:799-825` (18.16 — **Class B**: row title
+      cue "two or three checked leaves joined" `[:1902]`, but code assembles
+      exactly ONE leaf, `assemble: target <- {L_cases}` at `:811`).
+      `proof_machinery.py:362-413` (24.6 — strongest instance: every `case:`
+      line's arithmetic is asserted at import time in `_disjunction_case_pool`
+      `:295-356`, and `branch_exhaustive:` triggers a genuine external z3
+      obligation per docstring `:380-383`). `olympiad_capstone.py:1123-1153`
+      (19.15 — **Class A/B, loud**: row title "Polynomial to Divisibility"
+      `[:1911]`, rendered question hardcodes "Combinatorics Assembly"
+      `:1143`, actual content has zero polynomial/divisibility material).
+      `olympiad_capstone.py:1476-1523` (28.9, genuine two-independent-modulus
+      lcm combine, uses spec.title directly, no mismatch).
+    notes: >
+      **Duplication flag**: 18.7/18.10/18.16 independently reimplement the
+      identical "declare exhaustive residues, certify coverage" atom under
+      three different curriculum names — same learnable skill taught 3x
+      with no distinguishing content, diluting rather than reinforcing
+      signal (unlike deliberate commutative-order coverage).
+
+  - id: proof.formal.theorem_precondition_citation
+    name: Cite a theorem's required preconditions before applying it
+    statement: "Before invoking a theorem, declare its precondition set and confirm the instance satisfies it"
+    tier: competition
+    why: Precondition-before-use discipline — prerequisite for the precondition-repair family.
+    prereqs: []
+    status: partial
+    covered_by: ["18.9"]
+    evidence: "olympiad_capstone.py:597-628; precondition_check: line at :606-607 is itself an unfalsifiable assertion — no instance of 18.9 ever draws a FAILED precondition to reject."
+    notes: Curriculum name agrees with generator row title ("Theorem Precondition Ledger") — no Class A here, but the atom never exercises the negative case.
+
+  - id: proof.formal.lemma_precondition_discharge
+    name: Named lemma with explicitly discharged preconditions (AM-GM)
+    statement: "Cite a named inequality lemma (e.g. AM-GM), declare its preconditions, and discharge them before applying the conclusion"
+    tier: competition
+    why: Classic 2-variable AM-GM pattern with an explicit precondition ledger, not a bare inequality assertion.
+    prereqs: [proof.formal.theorem_precondition_citation]
+    status: covered
+    covered_by: ["24.11"]
+    evidence: "proof_machinery.py:416-464 (_build_24_11; domain field ALGEBRA vs curriculum COMPETITION, minor mismatch). check: at :446 restates derive_property above it."
+    notes: Oracle-side precondition-check depth beyond schema presence was not independently traced to the same rigor as the QR/Vieta/witness oracles — flagged for follow-up, not overclaimed as fully verified.
+
+  - id: proof.formal.single_precondition_repair
+    name: Reject a bad theorem application and repair exactly one missing precondition
+    statement: "Detect that a theorem's required precondition set is not fully satisfied, then supply the one missing precondition before reapplying"
+    tier: competition
+    why: Repair-before-reuse discipline, the building block of the larger missing_lemma_repair assembly atom.
+    prereqs: [proof.formal.lemma_precondition_discharge]
+    status: covered
+    covered_by: ["24.12"]
+    evidence: "proof_machinery.py:467-523 (_build_24_12); required={cyclic,nondegenerate} known={cyclic} at :483/:500 — exactly one precondition ever missing."
+    notes: >
+      **Class B**: curriculum/generator name "Multi-Precondition Repair" but
+      every instance repairs exactly ONE precondition — never genuinely
+      multi. Recommend either renaming or building a real 2+-missing variant.
+
+  - id: proof.formal.declared_multi_leaf_assembly
+    name: Assembly ceremony (lemma:/depends_on:/assemble:) wrapped around a single leaf
+    statement: "Trace vocabulary claims a multi-leaf proof assembly; the actual dependency graph has exactly one node"
+    tier: competition
+    why: "This id exists to carry the DEFECT, not a capability — RL reward routes that credit assemble:/depends_on: syntax would be paying for ceremony with no multi-leaf content behind it."
+    prereqs: []
+    status: partial
+    covered_by: ["18.8", "18.9", "18.16", "28.1", "28.2", "28.3", "28.4", "28.5", "28.6"]
+    evidence: >
+      `formalization_bridge.py:613-656` (18.8, single leaf).
+      `olympiad_capstone.py:799-825` (18.16, single leaf despite "two or
+      three checked leaves" cue). **28.1-28.6 are the loudest instance**:
+      explicitly reclassified 2026-07-20 (in-code comments e.g.
+      `olympiad_capstone.py:1196-1201`, "unreachable C3") from multi-leaf
+      assembly down to a single oracle-checked leaf with the entire
+      lemma:/depends_on:/assemble: liturgy DROPPED — the rendered question
+      title was updated to "Algebra Proof Leaf" etc. (`:1216,1250,1293,
+      1325,1353,1390`) but `spec.title`/registry class name/curriculum
+      stage name were never updated, so the curriculum still calls the
+      band "IMO-Style Multi-Lemma Proof Assembly" and stage 28.1 is still
+      literally `AlgebraProofAssemblyGenerator`/"Algebra Proof Assembly"
+      for a generator that assembles nothing (**Class A, six stages**).
+    notes: Contrast with genuinely multi-leaf stages, which exist and are cataloged separately — see proof.formal.micro_proof_assembly_two_leaf, proof.assembly.two_leaf_stitch, proof.assembly.three_leaf_stitch.
+
+  - id: proof.formal.micro_proof_assembly_two_leaf
+    name: Genuine two-independent-leaf micro-proof assembly with QED audit
+    statement: "Assemble two independently-derived facts (e.g. parity mod 2 and mod 3) into one target, then audit that no goal remains open"
+    tier: competition
+    why: The one band-24 substage that actually assembles two independent leaves rather than dressing up a single one — the honest positive example contrasted against declared_multi_leaf_assembly.
+    prereqs: [proof.formal.declared_multi_leaf_assembly]
+    status: covered
+    covered_by: ["24.14"]
+    evidence: "proof_machinery.py:595-646 (_build_24_14); both leaves asserted true at import in _six_consecutive_entry/_six_assembly_pool (:548-592). Domain field mismatch (NUMBER_THEORY vs curriculum COMPETITION)."
+    notes: Sibling atom in a different band and domain -- da.bool.logic_proof_assembly (discrete_algebra.yaml, stage 34.12, boolean_logic.py:525) is the same PATTERN (real 2-leaf citation) instantiated for classification+count instead of parity.
+
+  - id: proof.formal.crt_merge_and_verify
+    name: CRT construction with independent back-substitution into both original congruences
+    statement: "Merge two congruences via CRT into one residue class mod lcm, then verify by substituting the constructed solution back into BOTH original congruences"
+    tier: competition
+    why: One of the strongest genuine-recompute atoms in this scope, and the most repeated across bands 18/19/25/28/30 — a real convergence point worth building deliberately rather than accidentally duplicating.
+    prereqs: [da.mod.crt]
+    status: covered
+    covered_by: ["18.14", "19.2", "19.14", "25.6", "28.4", "30.5"]
+    evidence: >
+      `olympiad_capstone.py:734-749` (18.14, `check: {merged} mod {m1}={a},
+      {merged} mod {m2}={b}` genuinely substitutes back into both — **Class A**:
+      curriculum name "NT Compatibility Ledger" `stages.py:7022` disagrees
+      with generator row title "Semantic Leaf Status" `olympiad_capstone.py:
+      1900`). `mixed_assembly.py:206-268` (19.2). `olympiad_capstone.py:
+      1089-1121` (19.14 — **Class B**: curriculum name "Recurrence to
+      Congruence" but zero recurrence content anywhere, it is a bare CRT
+      merge identical to 19.2/28.4). `proof_machinery_b3a.py:436-556`
+      (25.6's solvable-branch half — see proof.refute.crt_incompatibility
+      for the reject-branch half of the same generator).
+      `olympiad_capstone.py:1303-1333` (28.4, title downgraded to "Number
+      Theory Proof Leaf"). `imo_lite_stage30.py:495-539` (30.5, genuine
+      two-leaf: gcd-divisibility solvability lemma + CRT construction).
+      `certification/oracles/number_theory.py:2264-2338` (`_check_crt_pair`,
+      genuine independent gcd+merge recompute).
+    notes: 18.14's "compatibility" precondition is unfalsifiable by construction (x0 = rng.randint(0,m1*m2); a,b = x0%m1, x0%m2 always compatible) -- the stage never draws a genuinely incompatible pair, so despite the genuine back-substitution check, there is nothing for the ledger to ever reject.
+
+  - id: proof.formal.linear_inequality_normalize_and_verify
+    name: Normalize a linear inequality to typed atoms, solve the bound, verify by back-substitution
+    statement: "Normalize cx+d>=0 into vars:/hypotheses:/target: atoms, solve for the bound, then substitute the solved bound back into the ORIGINAL inequality"
+    tier: competition
+    why: Genuine independent back-substitution check, distinct from the division that produced the bound.
+    prereqs: [proof.formal.given_goal_normalize]
+    status: covered
+    covered_by: ["18.15"]
+    evidence: "olympiad_capstone.py:767-797, esp. :781-782 (back-substitution independent of the solving division)."
+
+  - id: proof.formal.lean_normal_form
+    name: Canonical Lean-style linear normal form
+    statement: "Rewrite a linear statement into a canonical coefficient-normalized Lean-shaped form"
+    tier: core
+    why: Prerequisite bridge atom for the Lean/Z3 formal-artifact family — teaches the syntactic normal form before any external checker is invoked.
+    prereqs: []
+    status: covered
+    covered_by: ["24.15"]
+    evidence: "proof_machinery_b3a.py:822-890; docstring at :831 self-reports the arithmetic is generator-exact but not yet independently oracle-verified."
+
+  - id: proof.formal.affine_value_leaf
+    name: Single affine-value leaf recompute (f(x)=ax+b evaluated and checked)
+    statement: "Evaluate an affine expression at a point and independently confirm the value against the stated intercept/slope"
+    tier: competition
+    why: The most repeated single-leaf atom in the corpus — base unit that four differently-named curriculum stages all reduce to.
+    prereqs: []
+    status: covered
+    covered_by: ["19.1", "19.10", "19.18", "28.1"]
+    evidence: >
+      `mixed_assembly.py:144-199` (19.1). `olympiad_capstone.py:936-971`
+      (19.10). `olympiad_capstone.py:894-934` (19.18 — **Class B**: name
+      "Long High-SNR Numeric Trace" claims chunked long-multiplication
+      decomposition; content is the identical 2-line affine eval as 19.1,
+      just bigger numbers, plus a vacuous `branch_exhaustive:modulus=1`
+      decoration). `olympiad_capstone.py:1191-1225` (28.1, title downgraded
+      to "Algebra Proof Leaf" — see declared_multi_leaf_assembly Class A).
+    notes: 19.1≈19.10≈28.1≈19.18 all certify through the identical algebra_affine_value oracle -- four curriculum stage NAMES for one atom.
+
+  - id: proof.formal.inequality_gap_leaf
+    name: Single inequality-gap leaf recompute
+    statement: "Compute an inequality gap value (e.g. a-b bound) and independently confirm it"
+    tier: competition
+    why: Second most repeated single-leaf atom.
+    prereqs: []
+    status: covered
+    covered_by: ["19.6", "28.2", "30.2"]
+    evidence: "mixed_assembly.py:484-537 (19.6). olympiad_capstone.py:1227-1259 (28.2, title downgraded to 'Inequality Proof Leaf'). imo_lite_stage30.py:332-384 (30.2, genuine two-leaf: a^2+b^2=(a-b)^2+2ab, two distinct computations)."
+
+  - id: proof.formal.fe_candidate_witness_check
+    name: Functional-equation candidate confirmed on a finite witness set (no uniqueness)
+    statement: "Propose a candidate function, evaluate it on a small finite witness set, and confirm it satisfies the equation there"
+    tier: competition
+    why: Base FE-verification move — but see notes for the overclaim this atom's own row cue makes.
+    prereqs: []
+    status: partial
+    covered_by: ["19.12"]
+    evidence: >
+      `olympiad_capstone.py:1008-1048`. Read directly (this agent, not
+      delegated): the row cue at `:1908` is **"candidate then uniqueness"**,
+      but the builder (lines 1008-1048) samples exactly ONE candidate
+      `f(x)=s*x+i` and checks it against witnesses `{0,1}` — **no
+      alternative candidate is ever constructed or ruled out anywhere in
+      this generator.** There is no uniqueness argument here at all.
+    notes: >
+      **Class B, new finding, LOUD**: maps directly onto the task's
+      required "uniqueness proof" checklist item — see
+      `proof.method.uniqueness_proof` (status title_only) for the
+      cross-reference; the two entries describe the same gap from two
+      angles (what 19.12 actually does vs. what its own cue claims).
+
+  - id: proof.formal.polynomial_root_leaf
+    name: Polynomial root fact feeding a divisibility conclusion
+    statement: "A root of a stated polynomial equation is used to derive a divisibility fact about a related integer"
+    tier: competition
+    why: Would connect the algebra and number-theory bridges named by 19.15's own row title — currently does not exist.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      Claimed by row 19.15 title "Polynomial to Divisibility"
+      (`olympiad_capstone.py:1911`); actual builder (`:1123-1153`) is a
+      bare residue branch-coverage leaf (see
+      proof.logic.disjunction_case_split) with **zero polynomial or
+      divisibility content** — confirmed no polynomial expression, root,
+      or divisor computation appears anywhere in the function. The rendered
+      question even hardcodes a THIRD, different title, "Combinatorics
+      Assembly" (`:1143`) — neither the row title nor the rendered title
+      matches the content.
+    notes: Report loudly per instructions -- triple mismatch (curriculum name / row title / rendered title / actual content all disagree).
+
+  - id: proof.formal.geometry_to_algebra_handoff
+    name: Geometry predicate converted into an algebraic equation
+    statement: "A proven geometric distance/predicate fact is restated as an algebraic equation and solved"
+    tier: competition
+    why: Would be a genuine cross-domain handoff distinct from geometry-feeds-number-theory (19.5/28.7) — currently absent.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      Claimed by row 19.16 title "Geometry to Algebra Assembly"
+      (`olympiad_capstone.py:1912`); builder (`:1155-1189`) is the same
+      distance+CRT two-leaf as 19.5/28.7 (geometry feeds NUMBER THEORY, via
+      CRT, not algebra) — no algebraic equation is ever produced. Rendered
+      question hardcodes yet another title, "Number Theory Assembly"
+      (`:1178`).
+    notes: Same triple-mismatch shape as polynomial_root_leaf; the actual atom taught here is already covered under proof.assembly.two_leaf_stitch / proof.assembly.domain_handoff (geo+NT), just under the wrong name.
+
+  - id: proof.formal.long_arithmetic_chunking
+    name: Long arithmetic decomposed into signal-bearing partial steps
+    statement: "A large-magnitude computation is broken into explicit intermediate partial-product/partial-sum lines rather than jumped to in one step"
+    tier: competition
+    why: Would be the trace-SNR technique CLAUDE.md documents elsewhere (carry notation, partial products) applied to a longer olympiad-scale computation — currently absent from this stage despite its name.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: "Claimed by row 19.18 title 'Long High-SNR Numeric Trace'; builder (olympiad_capstone.py:894-934) is the same unchunked 2-line affine eval as every other affine_value_leaf stage, just with larger numbers."
+    notes: See proof.formal.affine_value_leaf, which is what 19.18 actually teaches.
+
+  # ==========================================================================
+  # LEAN / Z3 BRIDGE (proof.lean_z3.*) — band 29, plus 28.14/28.15
+  # ==========================================================================
+  - id: proof.lean_z3.z3_certificate_citation
+    name: Cite a pinned, offline-checked Z3 certificate for an arithmetic/branch/contradiction obligation
+    statement: "Instead of re-deriving a proof, cite a hash-verified, pre-computed Z3 SMT certificate as evidence"
+    tier: advanced
+    why: Provenance/trust-delegation atom — legitimate as a citation move, not a derivation move; RL credit for this atom should route through a provenance reward, not final_answer_exactness alone.
+    prereqs: []
+    status: covered
+    covered_by: ["29.1", "29.2", "29.3"]
+    evidence: >
+      `formal_bridge.py:196-314` (shared `_problem()` builder, `_BridgeSpec`
+      table `:317-448`); all ten 29.x substages emit the **identical**
+      `check: deps={L0}; branches_exhaustive=single` line (`:301`) —
+      restatement, not per-sample recompute. One real Z3 check occurred
+      once, offline, at fixture-build time (e.g.
+      `certification/fixtures/formal_bridge/stage29_1_z3_arithmetic_leaf.json:24-76`,
+      genuine z3 4.16.0 invocation, `exit_code=0`) and is reused verbatim
+      across every draw — 1-2 fixtures per stage, already-documented depth
+      cap, not a new defect.
+
+  - id: proof.lean_z3.lean_statement_parse_citation
+    name: Cite a Lean-kernel-parsed statement/skeleton/checked-proof artifact
+    statement: "Cite a Lean statement that has been parsed, skeleton-checked, or kernel-verified by an external Lean process"
+    tier: advanced
+    why: Lean-specific analogue of the Z3 citation atom.
+    prereqs: []
+    status: covered
+    covered_by: ["29.4", "29.5", "29.6"]
+    evidence: "formal_bridge.py:363-395 (_BridgeSpec entries); same shared restated check: line as all of band 29."
+
+  - id: proof.lean_z3.cross_oracle_provenance
+    name: Record which oracle (Lean/Z3) certified which leaf in a mixed proof graph
+    statement: "A proof graph with leaves certified by different backends explicitly tags provenance per leaf"
+    tier: advanced
+    why: Useful for RL credit assignment (crediting the right reward route to the right leaf) even though it is not itself a derivation atom.
+    prereqs: [proof.lean_z3.z3_certificate_citation, proof.lean_z3.lean_statement_parse_citation]
+    status: covered
+    covered_by: ["29.7"]
+    evidence: "formal_bridge.py:396-406."
+
+  - id: proof.lean_z3.autoformalization_rejection
+    name: Cite an artifact recording a rejected/malformed autoformalization attempt
+    statement: "An informal claim that fails to translate into a well-formed formal statement is recorded as rejected, not silently dropped"
+    tier: advanced
+    why: Teaches recognizing ill-formed formalizations — but by citation of a pre-recorded rejection, not by the model independently re-checking the malformed input.
+    prereqs: []
+    status: covered
+    covered_by: ["29.8"]
+    evidence: "formal_bridge.py:407-421."
+
+  - id: proof.lean_z3.artifact_manifest_provenance
+    name: Manifest-level provenance bookkeeping across multiple formal artifacts
+    statement: "Record path/hash/backend/toolchain metadata for every formal artifact cited in a proof"
+    tier: advanced
+    why: Traceability atom for auditing which external tool verified what, at what version.
+    prereqs: [proof.lean_z3.cross_oracle_provenance]
+    status: covered
+    covered_by: ["29.9"]
+    evidence: "formal_bridge.py:422-436."
+
+  - id: proof.lean_z3.c4_terminal_assembly
+    name: Assemble a formal-artifact citation as the terminal C4-certified leaf of a proof graph
+    statement: "The final leaf of a proof graph is closed by a self-authored, self-attested certification artifact granting the highest certification tier"
+    tier: advanced
+    why: As named, this atom does not and cannot exist in this codebase — self-attestation was formally ruled insufficient for certification.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 29.10 is literally named "C4 Proof Assembly", but **C4 as a
+      certification tier is retired**: `certification/formal_artifacts.py:
+      63-93` docstring — "C4 is RETIRED (maintainer ruling, 2026-07-20; AuditD
+      hole #3)... a fake `1=2 by sorry` proof plus a self-authored manifest
+      self-certified C4. Self-attestation is not verification... grants NO
+      certification tier." `formal_artifacts.py:292-314`: even a
+      self-attested "verified" artifact is recorded as
+      `VerificationStatus.UNKNOWN`, never `VERIFIED`. `certification/
+      policy.py:96-102`: stage 29's honest required tier is `C1_ANSWER_ORACLE`.
+      `certifier.py:315-320` (`_NON_ASSEMBLY_C3_SUBSTAGES`, including
+      "29.10"): explicitly demoted in the 2026-07-20 GateFix for being
+      "tier-inflated by a closed hole."
+    notes: >
+      **Report loudly**: the stage name promises a certification tier the
+      corpus's own policy has formally abolished. This is corroborating,
+      independent confirmation of the "check:/verify: is mostly
+      restatement" verdict above, not a contradiction of it — the
+      certification stack already agrees.
+
+  - id: proof.lean_z3.formalization_ready_state
+    name: Typed Lean-shaped proof state with a real Lean-kernel true/false outcome
+    statement: "Emit a typed hypothesis/target ledger and cite a genuine (not self-attested) Lean kernel check result, which may be either accept or reject"
+    tier: advanced
+    why: The one place in bands 28/29/30 where both TRUE and FALSE outcomes come from a real external tool invocation rather than a fabricated status string.
+    prereqs: [proof.lean_z3.lean_statement_parse_citation]
+    status: covered
+    covered_by: ["28.14", "28.15"]
+    evidence: >
+      `olympiad_capstone.py:1710-1830`, `_formal_artifact_step`
+      (`:1710-1764`) — pinned sha256 Lean artifact citations with genuine
+      true/false outcomes.
+    notes: >
+      Depth-capped identically to band 29 — only 2 targets x 2 lanes = 4
+      distinct instances total across both stages. Genuinely different
+      from a guessable/constant answer (both outcomes are real, distinct
+      Lean invocations), but the instance space is as narrow as band 29's.
+
+  # ==========================================================================
+  # LOGIC / QUANTIFIERS (proof.logic.*) — band 24, 25.4, 26.9/26.10 vacuous
+  # ==========================================================================
+  - id: proof.logic.conjunction_split_goal_stack
+    name: Conjunction split into a goal stack, closed exactly once per subgoal
+    statement: "To prove P AND Q, push both as separate subgoals and discharge each exactly once"
+    tier: core
+    why: Teaches spawning and correctly closing subgoals — the bookkeeping discipline every later multi-leaf assembly atom depends on.
+    prereqs: []
+    status: covered
+    covered_by: ["24.5"]
+    evidence: "proof_machinery_atoms_refute.py:200-244; check: lines (nd_close/nd_scope, :220-225) are goal-stack restatements, oracle is schema-only (same _nd_schema_checks as 24.1), no semantic recompute of the underlying n^2>=k^2 claim."
+
+  - id: proof.logic.forall_intro_eigenvariable
+    name: Forall-introduction via a fresh eigenvariable
+    statement: "To prove forall x P(x), fix a fresh variable not occurring elsewhere and prove P of that variable"
+    tier: core
+    why: Universal-generalization proof technique for band 24's specific instance family.
+    prereqs: []
+    status: partial
+    covered_by: ["24.7"]
+    evidence: >
+      `proof_machinery_atoms_refute.py:251-294`. **Class A/B**: curriculum
+      name (`stages.py:7125`) is "Forall-Intro / Forall-Elim", promising
+      BOTH directions; the generator's own `_Spec` title (`:697`) already
+      silently narrows to "Forall-Intro Eigenvariable" alone, and zero
+      forall-elimination (instantiation-legality) content exists anywhere
+      in the builder. `check:` lines (:275-276) are eigenvariable-freshness
+      bookkeeping restatements (`formal_nd.py:216-243`), never a semantic
+      check of the claim itself.
+    notes: >
+      **Scoped to 24.7 only** — the identical technique for 34.13/34.14/
+      34.15 is already canonically inventoried as
+      `da.proof.universal_generalization` in `discrete_algebra.yaml:1019`;
+      not re-claimed here to avoid a duplicate id for the same atom.
+
+  - id: proof.logic.forall_elim
+    name: Forall-elimination / instantiation legality
+    statement: "From forall x P(x), instantiate at a specific legal value t to conclude P(t), with the legality of the substitution itself checked"
+    tier: core
+    why: Curriculum stage 24.7 explicitly promises this half of the name; without it, "apply a universal fact at a specific instance, with the substitution's legality checked" does not exist as an emittable action anywhere in the corpus.
+    prereqs: [proof.logic.forall_intro_eigenvariable]
+    status: gap
+    covered_by: []
+    evidence: "No occurrence anywhere in proof_machinery_atoms_refute.py, proof_machinery.py, proof_verbs.py, or any other file read in this scope. stages.py:7125 names it; no builder implements it."
+
+  - id: proof.logic.exists_intro_witness
+    name: Existential introduction via a genuine witness
+    statement: "To prove exists x P(x), exhibit a concrete witness value and confirm P holds at that value by independent evaluation"
+    tier: core
+    why: Constructive-existence proof-writing move, genuinely oracle-verified in this scope (contrast with band 25's leakier witness stages).
+    prereqs: []
+    status: covered
+    covered_by: ["24.8"]
+    evidence: >
+      `proof_machinery_atoms_refute.py:297-336`; oracle `_witness_check`
+      (`formal_nd.py:371-432`) genuinely, symbolically evaluates the
+      declared `poly=` template at the witness value and compares to the
+      claimed `value=` — real semantic verification, not schema-only.
+    notes: Sibling of da.bool.exists_witness (discrete_algebra.yaml, stage 34.9) -- same proof-move family (exhibit-a-witness), different stage/domain, kept separate since the builders and domains differ.
+
+  - id: proof.logic.assumption_discharge
+    name: Assumption introduction and discharge with contradiction-type tagging
+    statement: "Introduce a temporary assumption for RAA, then discharge it and tag which contradiction-type it feeds"
+    tier: core
+    why: Bookkeeping bridge between the logic-atom family and the refute-atom family.
+    prereqs: [proof.logic.conjunction_split_goal_stack]
+    status: covered
+    covered_by: ["24.9"]
+    evidence: "proof_machinery_atoms_refute.py:339-379; check: (:361) restates a tag, oracle _contradiction_type_checks (formal_nd.py:268+) is tag-presence bookkeeping only."
+
+  - id: proof.logic.definition_unfold
+    name: Definition unfold, one substitution per line
+    statement: "Replace a defined term by its definition, one substitution at a time, each independently checked"
+    tier: core
+    why: The forward half of the unfold/fold pair; needed before any definitional-equality reasoning.
+    prereqs: []
+    status: partial
+    covered_by: ["24.10"]
+    evidence: >
+      `proof_machinery_atoms_refute.py:382-424`; the builder only ever
+      emits `substitute: unfold ...` lines (`:403-404`) — never a `fold`
+      direction. `_one_unfold_matches` (`formal_nd.py:596-602`) genuinely
+      recomputes each substitution via regex and string-compares — a real
+      independent check, one of the strongest in band 24.
+    notes: Curriculum/generator both name this "Unfold/Fold" -- see proof.logic.definition_fold for the missing half.
+
+  - id: proof.logic.definition_fold
+    name: Definition fold, reverse substitution back to the defined term
+    statement: "Replace an unfolded expression back by the defined term it matches"
+    tier: core
+    why: Named explicitly by the 24.10 curriculum entry; the oracle already supports checking it (direction-agnostic), so this is a pure generator gap, cheap to close.
+    prereqs: [proof.logic.definition_unfold]
+    status: gap
+    covered_by: []
+    evidence: >
+      `formal_nd.py:596-602` supports a fold direction generically
+      (`direction, ... = match.groups(); source, target = (before, after) if
+      direction == "unfold" else (after, before)`) — the oracle is
+      fold-ready. `proof_machinery_atoms_refute.py:382-424`'s pool never
+      exercises that branch; no generator anywhere emits a fold direction.
+
+  - id: proof.logic.suffices_backward_reduction
+    name: Suffices-style backward goal reduction
+    statement: "Replace the target goal by a sufficient subgoal, recording the implication edge from subgoal to goal"
+    tier: core
+    why: Backward-reasoning complement to forward_rewrite_chain — needed for problems more naturally attacked from the goal side.
+    prereqs: []
+    status: covered
+    covered_by: ["24.13"]
+    evidence: "proof_machinery_atoms_refute.py:427-470; check: lines (:449-452) are goal-stack restatements, same schema-only oracle as 24.1/24.5."
+
+  - id: proof.logic.quantifier_nnf
+    name: Quantifier negation normal form
+    statement: "Push a negation inward through quantifiers and connectives to reach negation normal form (¬∀ becomes ∃¬, ¬∃ becomes ∀¬, De Morgan on the body)"
+    tier: core
+    why: Mechanical prerequisite for stating what must be refuted before a refutation proof begins.
+    prereqs: []
+    status: covered
+    covered_by: ["25.4"]
+    evidence: "proof_machinery_b3a.py:378-427; correctly leak-fixed 2026-07-22 (docstring :388-395): given: states only raw, target_expr is not echoed. No leak found -- one of only three genuinely clean band-25 substages."
+
+  - id: proof.logic.vacuous_truth
+    name: Vacuous truth via a failed nondegeneracy precondition
+    statement: "When the precondition required for a claim to be non-trivial fails (e.g. no positive solution exists), the claim holds vacuously and no further derivation is needed"
+    tier: competition
+    why: New finding via a targeted keyword sweep of the whole scope (grep for 'vacuous' across all 13 generator files) — a genuine, correctly-rendered instance of a proof move explicitly required by the task brief that the four per-band research passes did not individually name.
+    prereqs: []
+    status: covered
+    covered_by: ["26.9", "26.10"]
+    evidence: >
+      `proof_machinery.py:326` (`assert len(image) < m, "power image must
+      miss a residue, else the claim is vacuous"`) is a generation-time
+      guard, not itself the rendered atom. The rendered instances:
+      `proof_machinery_descent_geo.py:625` (`check: x,y>0 absent ⇒
+      minimality vacuous`) and `:634-636` (question text: "Show why descent
+      on x^2={d}y^2 is vacuous without a positive-solution hypothesis") —
+      part of 26.10's `zero_measure_reject` lane. `proof_machinery.py:1044-1057`
+      and `proof_machinery_descent_geo.py:554` are the matching
+      `square_multiplier_reject`/zero-measure lanes of 26.9/26.10.
+    notes: Overlaps with proof.descent.infinite_descent (26.9) and proof.descent.fermat_descent_worked (26.10) at the stage level -- those atoms are the "does descent work" question; this atom is specifically the "precondition absent, therefore vacuously true" branch shared by both.
+
+  - id: proof.logic.contrapositive
+    name: Proof by contraposition
+    statement: "To prove P implies Q, prove not-Q implies not-P instead"
+    tier: core
+    why: >
+      Distinct logical move from proof-by-contradiction (assumes the
+      negation of the CONCLUSION and derives falsum from the ENTIRE
+      hypothesis set, vs. contraposition which restates the implication and
+      proves a different, logically equivalent implication) — a genuinely
+      missing basic technique, explicitly named in the task's required
+      checklist.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Keyword sweep ("contrapositive") across all 13 generator files in
+      scope (proof_machinery*.py x5, formal_bridge.py, formalization_bridge.py,
+      imo_lite_stage30.py, proof_verbs.py, olympiad_capstone.py,
+      mixed_assembly.py, verified_goal*.py) returns zero hits. 25.3
+      "Classical by_contra + Double-Negation Discharge" is reductio ad
+      absurdum (assume ¬conclusion, derive falsum), not contraposition, and
+      is cataloged separately as `proof.refute.classical_raa_qr`.
+
+  - id: proof.logic.wlog_reduction
+    name: Without-loss-of-generality reduction, with its justification stated
+    statement: "Reduce to a special case (e.g. an assumed ordering a<=b) after stating why the reduction loses no generality (symmetry of the claim under the swap)"
+    tier: competition
+    why: >
+      Extremely common olympiad move (used constantly alongside symmetry
+      arguments and extremal principle) and explicitly named in the task's
+      required checklist, including its justification requirement.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "Keyword sweep ('wlog', case-insensitive) across all 13 generator files in scope returns zero hits."
+
+  - id: proof.logic.iff_split
+    name: "If-and-only-if split into forward and backward implications"
+    statement: "To prove P iff Q, prove P implies Q and Q implies P as two separate, independently-derived directions"
+    tier: competition
+    why: Structural move needed whenever a claim is an equivalence rather than a one-way implication; explicitly named in the task's required checklist.
+    prereqs: [proof.logic.conjunction_split_goal_stack]
+    status: gap
+    covered_by: []
+    evidence: "Keyword sweep ('iff') across all 13 generator files in scope returns zero hits of a rendered two-direction-split proof atom. Band 25.6/25.13/26.9 are DECISION stages that classify an instance into one of two branches, which is a related but distinct move (case classification, not proving both directions of a stated equivalence)."
+
+  # ==========================================================================
+  # REFUTE / CONTRADICTION FAMILY (proof.refute.*, proof.combinatorics.*) — band 25, 34.19-21, plus 18.6/19.7/28.10/30.9
+  # ==========================================================================
+  - id: proof.refute.ex_falso_lnc
+    name: Ex falso from a scanned, genuinely clashing (P, not-P) pair
+    statement: "From an explicit hypothesis pair P and not-P found in the premises, conclude anything (ex falso quodlibet), witnessing the law of non-contradiction"
+    tier: core
+    why: The cleanest, best-guarded contradiction stage in this scope -- the correct template for what a leak-free refutation stage looks like.
+    prereqs: []
+    status: covered
+    covered_by: ["25.2"]
+    evidence: >
+      `proof_machinery_b3a.py:247-375`. 2026-07-22 redesign (docstring
+      `:248-286`) randomizes labels/order/position and makes distractors
+      provably compatible by construction — the answer requires actually
+      scanning and normalizing the negation. No leak found.
+
+  - id: proof.refute.proof_of_negation_qr
+    name: Direct proof-of-negation via a quadratic-residue table
+    statement: "Prove not-exists x. x^2 = t (mod m) by computing the full residue table and showing t is absent"
+    tier: core
+    why: Canonical direct-refutation shape once the QR table exists.
+    prereqs: [da.mod.quadratic_residue_legendre]
+    status: covered
+    covered_by: ["25.1"]
+    evidence: >
+      `proof_machinery_b3a.py:169-238`; `_Spec` title (`:1009`) is "Proof of
+      Negation, Decidable Bottom" — **Class A (mild)**: curriculum name
+      (`stages.py:7135`) says "Decidable Falsum", generator says "Decidable
+      Bottom" (synonymous but literally different words). **Verdict-leak**:
+      every question template states the impossibility directly, and
+      `answer` is a pure `==`-to-`!=` transform of the `given:` line's own
+      clause — see the maintainer_notes systemic finding.
+
+  - id: proof.refute.classical_raa_qr
+    name: Classical reductio ad absurdum via a quadratic-residue table, with double-negation discharge
+    statement: "Assume x^2 = t (mod m) has a solution, derive falsum from the residue table, discharge the double negation to conclude not-exists"
+    tier: core
+    why: The formally-explicit RAA/double-negation version of proof_of_negation_qr — same underlying fact, different logical scaffolding, worth distinguishing.
+    prereqs: [proof.refute.proof_of_negation_qr]
+    status: covered
+    covered_by: ["25.3"]
+    evidence: >
+      `proof_machinery.py:676-744`. Same verdict-leak pattern as 25.1:
+      `given:` line's G: clause already states the impossibility (`:704`).
+      Genuine leaf-level soundness at the oracle
+      (`_check_quadratic_residue_contradiction`, `number_theory.py:1291-1330`,
+      independently recomputes `{(v*v)%m for v in range(m)}` from scratch)
+      — but that recompute is certifier-side, not causally required for the
+      model to emit the correct answer given the leak.
+
+  - id: proof.refute.universal_by_witness
+    name: Refute a universal claim by exhibiting a single counterexample witness
+    statement: "To refute forall n. P(n), exhibit one n where P(n) fails"
+    tier: competition
+    why: >
+      The counterexample-construction move explicitly named in the task's
+      required checklist as a distinct atom from minimal-counterexample
+      (this is a single disproof witness, not an extremal/minimal one).
+    prereqs: []
+    status: covered
+    covered_by: ["25.5"]
+    evidence: >
+      `proof_machinery_atoms_refute.py:478-519`; `answer = f"refuted by
+      n={k}"` where k is already stated in every question template
+      ("Refute: n^2+n+{k} is prime for every natural n.") — direct copy,
+      zero computation required, contrast with the sibling exists_intro_witness
+      (24.8) whose answer value is NOT in the question.
+
+  - id: proof.refute.crt_incompatibility
+    name: Refute solvability of a congruence pair via a gcd obstruction
+    statement: "Two congruences x=a (mod m1), x=b (mod m2) are jointly unsolvable iff gcd(m1,m2) does not divide (b-a); exhibit this failure"
+    tier: competition
+    why: The negative-branch complement to CRT construction — genuinely distinct skill (recognizing when CRT does NOT apply) from merging compatible congruences.
+    prereqs: [da.mod.crt]
+    status: covered
+    covered_by: ["25.6"]
+    evidence: >
+      `proof_machinery_b3a.py:436-556`; ~50/50 solvable/unsolvable DECISION
+      stage (2026-07-22 blend, docstring `:474-485`) with correctly neutral
+      question phrasing. `_check_crt_pair` (`number_theory.py:2264-2338`)
+      genuinely recomputes `math.gcd(m1,m2)` and the true merged residue.
+    notes: >
+      **Class B**: name says "Incompatible Congruences" but ~50% of drawn
+      instances are actually SOLVABLE (compatible) — see
+      `proof.formal.crt_merge_and_verify` for that half of the same
+      generator. The name is stale relative to the 2026-07-22 blend, though
+      the neutral phrasing mitigation is correctly applied.
+
+  - id: proof.refute.parity_contradiction
+    name: Parity (mod-2) exhaustive contradiction
+    statement: "Show n(n+c) is never odd by exhausting the two parity cases of n and deriving a contradiction with an assumed odd value"
+    tier: core
+    why: The most foundational RAA pattern in the whole scope — parity is usually a student's first contradiction argument.
+    prereqs: [proof.logic.disjunction_case_split]
+    status: covered
+    covered_by: ["25.7"]
+    evidence: "proof_machinery_b3a.py:559-614; per-branch arithmetic asserted at generation time (:575-578), branch_exhaustive: triggers a genuine external z3 obligation (same mechanism as 24.6). Verdict-leak: answer is a bare copy/transform of the question's own c."
+
+  - id: proof.refute.residue_impossibility_qr
+    name: Quadratic-residue-table impossibility over an arbitrary modulus
+    statement: "Show x^2 = t (mod m) is impossible by computing the residue table for any modulus in a broad pool, not just 3/4/8/9"
+    tier: competition
+    why: General form of the mod-specific impossibility pattern.
+    prereqs: [da.mod.quadratic_residue_legendre]
+    status: covered
+    covered_by: ["25.8", "25.9"]
+    evidence: >
+      `proof_machinery.py:756-811` (25.8; `_Spec` title already broadened to
+      "Residue Impossibility, Varied Modulus"; `_QR_MODULI = (3,4,5,7,8,9,
+      11,12)` at `:753`). `proof_machinery_b3a.py:617-672` (25.9; **Class
+      C** — near-verbatim copy of `_build_25_8`'s skeleton and oracle,
+      restricted to `{8,9}`, a strict subset of 25.8's own pool). Same
+      verdict-leak pattern as 25.1/25.3.
+    notes: 25.9 is functionally an impostor of 25.8 -- same technique, same certifying surface, no distinguishing proof-method content, differing only in which numbers get drawn (numbers 25.8 already draws).
+
+  - id: proof.combinatorics.pigeonhole_guaranteed_load
+    name: Guaranteed maximum box load via the pigeonhole bound
+    statement: "Placing n objects into k boxes forces some box to hold at least ceil(n/k) objects"
+    tier: core
+    why: The most basic pigeonhole computation; legitimate atom, just misdescribed by its own curriculum name (see notes).
+    prereqs: []
+    status: covered
+    covered_by: ["25.10"]
+    evidence: >
+      `proof_machinery_b3a.py:675-728`; trace shape is `given -> goal ->
+      recognize -> compute -> check -> check -> answer`, a pure direct
+      computation of `ceil(objects/boxes)` (`combinatorics.py:574-582`).
+    notes: >
+      **Class B, loud**: despite the name "Pigeonhole **as Contradiction**",
+      this generator contains zero contradiction-shaped trace content — no
+      `claim: assume injective`, no `reject:`, no `contradiction_type=` tag
+      anywhere (contrast directly with 25.7, which has all of those). The
+      2026-07-22 reframe (docstring `:676-693`) deliberately dropped the
+      RAA framing to fix an unrelated soundness bug, but never renamed the
+      stage. See `proof.refute.pigeonhole_contradiction` for the missing
+      RAA-shaped version this name promises.
+
+  - id: proof.refute.pigeonhole_contradiction
+    name: Pigeonhole via assumed-injective reductio
+    statement: "Assume an injective map from n objects into k<n boxes, derive a contradiction from the box-count bound"
+    tier: competition
+    why: The RAA-shaped pigeonhole argument the 25.10 curriculum name and the discrete_algebra.yaml-adjacent literature both expect; currently the corpus only has the direct-computation form.
+    prereqs: [proof.combinatorics.pigeonhole_guaranteed_load]
+    status: gap
+    covered_by: []
+    evidence: "proof_machinery_b3a.py:675-728 (25.10's only builder) confirmed schema-only-arithmetic, no assume/reject/contradiction_type tag exists anywhere in the pool. The old RAA-framed version existed before the 2026-07-22 fix but was dropped for being unsound (given-line surface didn't match what the oracle parsed), and never rebuilt soundly."
+
+  - id: proof.refute.minimal_counterexample
+    name: Descent to a minimal counterexample and derive a smaller one
+    statement: "Assume a smallest counterexample exists (by well-ordering); construct a strictly smaller instance satisfying the same hypotheses, contradicting minimality"
+    tier: competition
+    why: One of the highest-leverage classical techniques (irrationality of sqrt(2), Fermat descent, many number-theory olympiad problems all reduce to this shape).
+    prereqs: [sm.order.well_ordering_least_element]
+    status: covered
+    covered_by: ["25.11", "26.8"]
+    evidence: >
+      `proof_machinery.py:817-869` (25.11 — verdict-leak: `answer =
+      f"{a}|{m}"`, and every question template states `m={m}={a}*{b}`
+      verbatim, so the answer is a pure copy). `_check_descent_measure_decrease`
+      (`number_theory.py:1640-1660`) is schema-only (`before>=0 and after>=0
+      and after<before` on declared fields), never verifies `a` is
+      genuinely the cofactor of `m`'s smallest-prime-factor split.
+      `proof_machinery_descent_geo.py:457-506` (26.8 — the smaller witness
+      is genuinely constructed by the generator, not merely asserted).
+    notes: >
+      **Merged from two curriculum bands**: 25.11 ("Minimal Counterexample",
+      REFUTE band) and 26.8 ("Minimal Counterexample Construction", DESCENT
+      band) are the same technique at the same granularity, taught in two
+      different places — not a Class C (different builders, not a shared
+      dispatch branch) but the same duplication risk. See
+      `sm.order.well_ordering_least_element` (`spaces_manifolds_maps.yaml`)
+      for the anchor atom; that entry's own evidence text already cites
+      `proof_machinery.py:836-861` (inside 25.11's builder) but its
+      `covered_by` list omits "25.11" — **recommend patching that entry**.
+
+  - id: proof.refute.extremal_vieta_jump
+    name: Refute an assumed-extremal Vieta pair by jumping to a strictly smaller one
+    statement: "Assume (a,b) is the minimal solution pair to a Vieta-structured Diophantine equation; construct a strictly smaller solution via the Vieta root-flip, contradicting minimality"
+    tier: advanced
+    why: Genuinely hard classical technique (IMO 1988/6-style); the strongest genuine independent recompute found anywhere in scope.
+    prereqs: [proof.descent.vieta_formulas, proof.refute.minimal_counterexample]
+    status: covered
+    covered_by: ["25.12"]
+    evidence: >
+      `proof_machinery_atoms_refute.py:551-630`. No leak: `a_prime` (the
+      answer) never appears in the question, only `a,b,k` do (confirmed
+      across every template). The trace's own `verify_solution:` line
+      (`:604`) re-derives that the jumped root satisfies the ORIGINAL
+      equation via a path different from the Vieta-flip formula that
+      produced it, AND the oracle `_vieta_checks` (`number_theory.py:
+      1924-2013`) independently re-solves the quadratic
+      (`large*large-total*large+product==0`) and re-verifies
+      `small==total-large`, `small*large==product`, `0<=small<large` — a
+      corrupted jump value is provably refuted, not just format-checked.
+
+  - id: proof.refute.coprime_descent
+    name: Coprime-prime-power infinite descent
+    statement: "For a squarefree-prime hypothesis, descend to a strictly smaller coprime instance, deriving a contradiction with a minimality/positivity assumption"
+    tier: competition
+    why: Classical Fermat-style descent restricted to the coprime case, correctly leak-free and neutrally phrased.
+    prereqs: [proof.refute.minimal_counterexample]
+    status: covered
+    covered_by: ["25.13"]
+    evidence: >
+      `proof_machinery.py:878-941`; correctly a DECISION stage
+      (squarefree-prime descent-contradiction vs perfect-square witness
+      family, 2026-07-22 blend) with all 8 templates verified genuinely
+      neutral (none presuppose the verdict) — a real 2-class classification
+      the model must compute, not a value-copy. No leak found.
+    notes: The perfect-square witness-family branch produces no contradiction at all -- see proof.formal.square_multiplier_witness for that half of the same generator's sample space.
+
+  - id: proof.formal.square_multiplier_witness
+    name: Perfect-square-multiplier explicit witness family (descent invalid)
+    statement: "When the equation's multiplier is a perfect square, descent does not apply; exhibit the explicit witness family instead"
+    tier: competition
+    why: The boundary/failure-mode complement to descent and coprime-descent — recognizing when the descent technique does NOT apply is itself a real, distinct skill.
+    prereqs: []
+    status: covered
+    covered_by: ["25.13", "26.9", "26.10"]
+    evidence: >
+      Near-byte-identical trace skeletons across three stage ids, all
+      drawing overlapping multiplier pools: `proof_machinery.py:896-909`
+      (25.13's `square_multiplier_reject` branch, pool
+      `_DESCENT_SQUARE_MULTIPLIERS = (4,9,16,25,36,49)` at `:875`),
+      `proof_machinery.py:1044-1057` (26.9's own `square_multiplier_reject`
+      branch), `proof_machinery_descent_geo.py:589-615` (26.10's version,
+      pool `k^2 for k in 2..13` at `:528`).
+    notes: >
+      **Near-Class-C finding**: not literally one dispatch branch shared
+      by two stage IDs (three separate functions), but the same
+      wrapper-that-wraps-nothing pattern CLAUDE.md already documents
+      elsewhere in the corpus ("19 stages are 3 generators") — three
+      curriculum stage names teaching one fact via three near-identical
+      implementations.
+
+  - id: proof.refute.euclid_infinitude
+    name: Euclid's product-plus-one witness for infinitude of primes
+    statement: "Given a finite list of primes, form N = product+1; N is not divisible by any listed prime, so a prime outside the list exists"
+    tier: competition
+    why: The single most iconic olympiad/classical infinitude argument.
+    prereqs: []
+    status: covered
+    covered_by: ["25.14"]
+    evidence: >
+      `proof_machinery_atoms_refute.py:636-687`. **Leak, precisely
+      quantified**: 3 of 4 question templates (`:671-674`) embed
+      `n_value` verbatim ("...derive a contradiction from
+      N={product_text}+1={n_value}", "Certify the Euclid witness
+      N={product_text}+1={n_value}...", "Show N={n_value} leaves remainder
+      1..."); only the 4th template omits it. `answer = str(n_value)` is
+      therefore a direct verbatim copy in ~75% of samples — more severe
+      than the other REFUTE-band leaks because the exact answer string is
+      literally present in the question text for most draws.
+      `_euclid_witness_checks` (`number_theory.py:1666-1725`) genuinely
+      recomputes the product+1 and every remainder — real oracle-side
+      soundness, undercut by the leak.
+
+  - id: proof.refute.mixed_multi_hypothesis
+    name: Refutation assembling two independent leaves (QR + parity)
+    statement: "Combine an independently-certified quadratic-residue impossibility leaf and an independently-certified parity leaf into one joint refutation"
+    tier: advanced
+    why: Genuinely combines two independent mechanisms rather than restating one — the most structurally complex REFUTE-band stage.
+    prereqs: [proof.refute.residue_impossibility_qr, proof.refute.parity_contradiction]
+    status: covered
+    covered_by: ["25.15"]
+    evidence: >
+      `proof_machinery_b3a.py:734-814`; genuinely assembles two
+      independently-certified leaves (`L_qr` via oracle recompute, `L_par`
+      via the shared z3 `branch_exhaustive` obligation). Same verdict-leak
+      family as the rest of REFUTE: `target`, `modulus`, `c` are all stated
+      in the question, and `answer` is a pure transform of the two given
+      hypotheses.
+
+  - id: proof.refute.contradiction_qr_table
+    name: Contradiction via an exhaustively-enumerated quadratic-residue table (proof_verbs.py form)
+    statement: "Contradiction proof that a target value is a genuine non-residue, certified by exhaustive residue enumeration"
+    tier: competition
+    why: A fine-grained decomposition of the coarse da.proof.proof_by_contradiction umbrella atom (discrete_algebra.yaml) — the schema's own granularity rule calls for this level of specificity.
+    prereqs: [da.mod.quadratic_residue_legendre]
+    status: covered
+    covered_by: ["34.19"]
+    evidence: >
+      `proof_verbs.py:714-745` (`ContradictionQrTableGenerator`); oracle
+      (`certification/oracles/proof_verbs.py:290-307`) recomputes the full
+      residue table by exhaustive enumeration and independently confirms
+      the target is a genuine non-residue.
+    notes: Also covered_by the coarse da.proof.proof_by_contradiction (discrete_algebra.yaml:1071) -- this is a deliberate multi-granularity double-cover, not an error; see maintainer_notes.
+
+  - id: proof.refute.valuation_parity
+    name: Contradiction via p-adic valuation parity
+    statement: "Derive a contradiction from the parity of a p-adic valuation v_p(N), recomputed by independent trial division"
+    tier: competition
+    why: Fine-grained decomposition of the contradiction umbrella; distinct valuation-theoretic technique.
+    prereqs: []
+    status: covered
+    covered_by: ["34.20"]
+    evidence: "proof_verbs.py:797-826; oracle (certification/oracles/proof_verbs.py:310-334) recomputes v_p(N) by independent trial division (not reusing generator-stored v), confirms odd."
+    notes: Also covered_by da.proof.proof_by_contradiction (discrete_algebra.yaml:1071) -- see maintainer_notes.
+
+  - id: proof.refute.extremal_bound_erdos_gallai
+    name: Contradiction via an Erdos-Gallai degree-sum bound violation
+    statement: "Derive a contradiction from a degree sequence violating the Erdos-Gallai bound, recomputed by independent re-sorting and re-summing"
+    tier: competition
+    why: Fine-grained decomposition of the contradiction umbrella; combinatorics-flavored extremal-bound technique.
+    prereqs: []
+    status: covered
+    covered_by: ["34.21"]
+    evidence: "proof_verbs.py:891-925; oracle (certification/oracles/proof_verbs.py:337-359) independently re-sorts and re-sums, confirms deficit>0."
+    notes: Also covered_by da.proof.proof_by_contradiction (discrete_algebra.yaml:1071) -- see maintainer_notes.
+
+  - id: proof.refute.contradiction_refutation_assembly
+    name: Assembly-scale QR contradiction (band 19/28/30 form)
+    statement: "The same exhaustive-QR-table contradiction technique, assembled and certified at multi-lemma-proof scale"
+    tier: competition
+    why: Highest-confidence genuine independent recompute confirmed by live execution (not just static read) — the strongest verification story anywhere in bands 19/28/30.
+    prereqs: [proof.refute.residue_impossibility_qr]
+    status: covered
+    covered_by: ["19.7", "28.10", "30.9"]
+    evidence: >
+      `mixed_assembly.py:558-651` (19.7). `olympiad_capstone.py:1525-1570`
+      (28.10). `imo_lite_stage30.py:662-713` (30.9). All three certified by
+      `_check_quadratic_residue_contradiction`
+      (`certification/oracles/number_theory.py:1290-1345`), independently
+      recomputing `expected_residues = sorted({(v*v)%modulus for v in
+      range(modulus)})` from scratch — empirically confirmed by live
+      execution against the registry and certifier, not just source
+      reading.
+    notes: Same underlying oracle as proof.refute.residue_impossibility_qr/proof_of_negation_qr/classical_raa_qr -- flagged cross-band redundancy, one technique certified via the identical mechanism in at least 7 different curriculum stages (25.1,25.3,25.8,25.9,25.15,19.7,28.10,30.9).
+
+  # ==========================================================================
+  # DESCENT / INDUCTION SUPPORT (proof.descent.*) — band 26
+  # ==========================================================================
+  - id: proof.descent.monovariant
+    name: Monovariant/potential-function termination argument
+    statement: "Exhibit a strictly-decreasing, bounded-below natural-number measure (monovariant) across a sequence of moves, guaranteeing termination"
+    tier: core
+    why: One of the most broadly applicable olympiad process-termination arguments (invariant/monovariant problems).
+    prereqs: []
+    status: covered
+    covered_by: ["26.5"]
+    evidence: >
+      `proof_machinery.py:949-1027` (`_build_26_5`); real per-instance chain
+      `n -> n - lpd(n)` via `_largest_proper_divisor`. Oracle `descent_wf`
+      (`certification/oracles/descent.py:89-220`) recomputes `mu(parent)`/
+      `mu(child)` from stated states via `_eval_mu` (`:223-232`) and checks
+      against declared `measure_before`/`measure_after` — genuine recompute.
+
+  - id: proof.descent.invariant_impossibility
+    name: Invariant-based impossibility argument
+    statement: "Exhibit a conserved quantity (invariant) that a proposed sequence of moves cannot reach a stated target state, by modular-arithmetic reachability"
+    tier: competition
+    why: The conserved-quantity counterpart to monovariant descent — proves impossibility rather than termination.
+    prereqs: [proof.descent.monovariant]
+    status: covered
+    covered_by: ["26.6"]
+    evidence: "proof_machinery_descent_geo.py:352-403; oracle invariant_preserved (certification/oracles/descent.py:273-323) genuinely recomputes reachability from start/per_move_delta/required_end via modular arithmetic (:289-293)."
+
+  - id: proof.descent.extremal_principle
+    name: Extremal principle (assumed-maximum contradiction)
+    statement: "Assume an extremal (max or min) instance exists among a class satisfying the hypotheses; derive a strictly more-extremal instance, contradicting extremality"
+    tier: competition
+    why: Sibling technique to minimal-counterexample, phrased via a maximum rather than a minimum.
+    prereqs: [proof.refute.minimal_counterexample]
+    status: covered
+    covered_by: ["26.7"]
+    evidence: "proof_machinery_descent_geo.py:404-456; certified via the shared descent_wf gap-measure recompute, same mechanism as 26.5."
+
+  - id: proof.descent.infinite_descent
+    name: Infinite descent via an explicit well-founded chain
+    statement: "Construct an infinite strictly-decreasing chain of positive-integer solutions, contradicting well-foundedness of the naturals"
+    tier: core
+    why: The archetypal Fermat-style descent argument.
+    prereqs: [sm.order.well_ordering_least_element]
+    status: partial
+    covered_by: ["26.9"]
+    evidence: >
+      `proof_machinery.py:1028-1057` (`_build_26_9`). **Class B-adjacent**:
+      ~half its instances (`square_multiplier_reject` branch) are the
+      boundary case where descent is INVALID, not a descent walk — see
+      `proof.formal.square_multiplier_witness`. Curriculum name
+      "Well-Foundedness Explicit" oversells: only the `even_descent` branch
+      actually walks a well-founded chain. That branch's descent_step lines
+      are purely symbolic by design (comment `:1009-1011`), so the numeric
+      `descent_wf` oracle skips them (`descent.py:105-108`) and defers to
+      `nt_symbolic_descent` (`number_theory.py:1435-1479`), a hybrid check:
+      one genuine numeric fact (`_is_prime(coefficient)`) plus **substring
+      pattern matching** for the canonical phrase "x=2z forces y even"
+      (`:1458`) — not a full logical re-derivation of the descent step.
+
+  - id: proof.descent.fermat_descent_worked
+    name: Fermat-style descent with preconditions and failure modes
+    statement: "A 3-way classification of a descent instance into valid coprime descent, invalid-perfect-square-multiplier rejection, or vacuous zero-measure rejection"
+    tier: competition
+    why: The most complete single-stage treatment of when Fermat descent applies vs. fails vs. is vacuous.
+    prereqs: [proof.refute.coprime_descent, proof.formal.square_multiplier_witness, proof.logic.vacuous_truth]
+    status: covered
+    covered_by: ["26.10"]
+    evidence: >
+      `proof_machinery_descent_geo.py:535-615`; docstring `:536-560`
+      confirms a genuine 3-way decision. 2 of 3 lanes independently
+      recomputed (`number_theory.py:1754-1797`).
+    notes: >
+      **Class A, loud**: curriculum name (`stages.py:7160`) is "Fermat
+      Descent Worked", implying a single positive worked proof; the
+      generator's own `_Spec` title (`descent_geo.py:1345`) is already
+      "Fermat Descent Preconditions & Failure Modes" — even the row's own
+      registry/class name (`descent_fermat_worked_26_10`) disagrees with
+      its own title string in the same tuple. None of "Preconditions &
+      Failure Modes" is captured by "Worked."
+
+  - id: proof.descent.vieta_formulas
+    name: Vieta's formulas for integral roots
+    statement: "For a quadratic with integral roots r1,r2: r1+r2=-b/a and r1*r2=c/a, recomputed and cross-checked against a trace's own stated values"
+    tier: core
+    why: Foundation atom for the entire Vieta-jumping family.
+    prereqs: []
+    status: covered
+    covered_by: ["26.11"]
+    evidence: >
+      `proof_machinery_descent_geo.py:651-762`; oracle
+      `nt_vieta_integral_roots` (`number_theory.py:429-445`) genuinely
+      recomputes: parses roots from the trace's own `jump:` line, sum/
+      product from the `precondition_check:` line, independently checks
+      `sum(roots)==total`, `product(roots)==product`, `answer==roots` — a
+      real cross-check against the trace's own textual claims.
+
+  - id: proof.descent.vieta_jumping_root_flip
+    name: Vieta jumping — flip to the conjugate root
+    statement: "Given one root b of a Vieta-structured quadratic and the other root a, compute the conjugate root a'=k*b-a via the recurrence, producing a smaller solution"
+    tier: advanced
+    why: The core mechanical move of Vieta jumping, shown and generation-time-verified as real arithmetic in the trace.
+    prereqs: [proof.descent.vieta_formulas]
+    status: partial
+    covered_by: ["26.12"]
+    evidence: >
+      `proof_machinery_descent_geo.py:763-822`. Root-flip arithmetic IS
+      actually computed: `flipped = k*b - a` from a real chain recurrence
+      (`_vieta_chain`, `:712-724`), cross-checked by `assert` at generation
+      time (`:779-781`), and rendered as visible arithmetic (`:795`). **But**
+      only the shared `descent_wf` oracle runs at certification time — it
+      recomputes the parent/child sum-measure drop but **never
+      independently re-derives `flipped=k*b-a` from the trace's own stated
+      a,b,k**, nor checks that `(b,flipped)` satisfies the Diophantine
+      equation. Confirmed by grep: no oracle anywhere parses the "jump:"
+      flip syntax.
+    notes: Genuine gap between "shown in trace and generator-time-verified" and "independently oracle-verified at the flip-identity level" -- worth closing since this is an advanced-tier, high-value technique.
+
+  - id: proof.descent.vieta_jumping_extremal_minimality
+    name: Vieta jumping — extremal-minimality contradiction
+    statement: "Assume the minimal Vieta-jump solution pair, flip to a strictly smaller pair via the recurrence, contradicting minimality"
+    tier: advanced
+    why: The full IMO-1988/6-style proof, combining Vieta jumping with the minimal-counterexample technique.
+    prereqs: [proof.descent.vieta_jumping_root_flip, proof.refute.minimal_counterexample]
+    status: partial
+    covered_by: ["26.13"]
+    evidence: "proof_machinery_descent_geo.py:825-887; same verification profile and gap as 26.12 (shares descent_wf, same gap between generation-time assert and cert-time recompute)."
+
+  - id: proof.descent.composite_capstone
+    name: Composite single-leaf descent capstone
+    statement: "A capstone stage certifying one well-foundedness measure, presented with lemma:/depends_on:/assemble: vocabulary"
+    tier: competition
+    why: Terminal stage of the DESCENT band, intended to combine multiple descent techniques.
+    prereqs: [proof.descent.monovariant, proof.descent.invariant_impossibility]
+    status: covered
+    covered_by: ["26.14"]
+    evidence: "proof_machinery_descent_geo.py:890-949."
+    notes: >
+      **Class A, loud**: curriculum name (`stages.py:7164`) is "Composite
+      Descent + Invariant Capstone", promising a multi-leaf assembly
+      combining descent AND invariant reasoning. But the builder's own
+      docstring (`:898-908`) explicitly states the opposite: "GENUINELY
+      SINGLE-LEAF descent (one wf measure)... there is no honest second
+      descent leaf here... The lemma:/depends_on:/assemble: liturgy... is
+      dropped." The `_Spec` title itself (`:1349`) was already quietly
+      corrected to "Composite Descent Capstone" (dropping "+ Invariant"),
+      but stages.py was never updated to match.
+
+  # ==========================================================================
+  # ASSEMBLY / MULTI-LEAF (proof.assembly.*) — bands 19, 28, 30, 62
+  # ==========================================================================
+  - id: proof.assembly.single_leaf_recompute
+    name: Single oracle-checked leaf recompute, presented as the terminal deliverable
+    statement: "Compute one value from the given data and independently confirm it via the domain's oracle"
+    tier: competition
+    why: Base unit every multi-leaf assembly atom composes from; the modal shape of bands 19/28/30.
+    prereqs: []
+    status: covered
+    covered_by: ["19.2", "19.4", "19.9", "19.11", "19.13", "28.3", "28.6"]
+    evidence: >
+      `mixed_assembly.py:144-780` (19.1-19.9 family). `olympiad_capstone.py:
+      936-1189` (19.10-19.13, 19.15-19.18). `olympiad_capstone.py:1191-1399`
+      (28.1-28.6, downgraded from "assembly" per proof.formal.declared_multi_leaf_assembly).
+      `olympiad_capstone.py:1572-1607` (28.11, inversion R^2/2d — genuinely
+      oracle-verified, `geometry_inversion_formula`,
+      `certification/oracles/geometry.py:1515-1547`). `imo_lite_stage30.py:
+      386-439` (30.3, fe_semantics exhaustive finite domain).
+      `imo_lite_stage30.py:715-762` (30.10, inversion, same formula as
+      28.11).
+    notes: See proof.formal.affine_value_leaf, proof.formal.inequality_gap_leaf, proof.formal.crt_merge_and_verify, proof.formal.geometry_leaf_verify_distance for the specific named single-leaf computations this atom generalizes over.
+
+  - id: proof.assembly.two_leaf_stitch
+    name: Genuine two-independent-leaf combination
+    statement: "Compute two independently-derivable facts and combine them into one deliverable, each leaf separately oracle-verified"
+    tier: competition
+    why: The strongest "not-just-a-single-answer" assembly pattern found in this scope — second-leaf reconstruction is the anti-guessability mechanism.
+    prereqs: [proof.assembly.single_leaf_recompute]
+    status: covered
+    covered_by: ["19.5", "19.16", "28.7", "30.1", "30.2", "30.4", "30.5", "30.6", "30.7", "30.11", "62.1", "62.2", "62.2.1", "62.2.2", "62.2.3", "62.2.4", "62.3", "62.4", "62.5"]
+    evidence: >
+      `mixed_assembly.py:394-477` (19.5, geometry+NT domain handoff).
+      `olympiad_capstone.py:1155-1189` (19.16, mislabeled — see
+      proof.formal.geometry_to_algebra_handoff). `olympiad_capstone.py:
+      1401-1435` (28.7, uses spec.title directly, no mismatch).
+      `imo_lite_stage30.py:254-539` (30.1 f(p)+f(q), 30.2 a^2+b^2 identity,
+      30.4 AB^2+AC^2, 30.5 CRT solvability+construction — each verified via
+      a genuine SECOND independent oracle call, e.g.
+      `algebra_affine_value_second`; docstring `:270-276` notes tampering
+      either leaf drops certification). `imo_lite_stage30.py:592-634`
+      (30.7). `imo_lite_stage30.py:764-838` (30.11, missing-lemma-repair
+      variant — see proof.assembly.missing_lemma_repair).
+      `verified_goal.py:468-573` (62.1-62.5 family; independently recomputed
+      via `_rg_*` functions, `certification/oracles/verified_goal.py:
+      ~249-380`, `_RECOMPUTE_ROOTS={58,59,60,61,62}` at `:242` — the
+      strongest numeric-certification story in bands 19/28/30/62, rebuilds
+      every leaf from raw givens carried off-trace in `cert_payload`,
+      independent of the generator's own arithmetic).
+    notes: >
+      **Class B, five stages within this atom's footprint**: 62.2/62.2.1/
+      62.2.2/62.2.4's curriculum names claim specific semantic content
+      (algebraic parameter branch, p-adic valuation feeding an inequality,
+      solvability-gate parameter split) the code and renderer never
+      implement — see the three dedicated gap atoms
+      `proof.assembly.valuation_to_inequality_bound`,
+      `proof.assembly.solvability_gate_parameter_split`, and this atom's own
+      generic `domain_handoff` partial status. 62.2.2 is the worst case:
+      neither "valuation" nor "inequality" appears anywhere in
+      `verified_goal.py:512-522` or the renderer
+      `verified_goal_leaf_steps_mixed.py` (confirmed: that file only ever
+      emits `rw:`/`eval:` lines for square/add/divide/isqrt/crt2 — no
+      `gate:`, `branch:`, or `valuation:` atom is ever rendered for any
+      62.2.x stage, so this is not just a mislabeled title, the model never
+      sees anything resembling the claimed atom).
+
+  - id: proof.assembly.three_leaf_stitch
+    name: Genuine three-independent-leaf combination
+    statement: "Compute three independently-derivable facts and combine them into one deliverable"
+    tier: competition
+    why: Scale-up of two_leaf_stitch; tests whether the assembly discipline holds at one more leaf.
+    prereqs: [proof.assembly.two_leaf_stitch]
+    status: covered
+    covered_by: ["28.8", "30.8", "30.12", "62.7"]
+    evidence: "olympiad_capstone.py:1437-1474 (28.8, dist+CRT+parity). imo_lite_stage30.py:636-657,840-903 (30.8,30.12). verified_goal.py:601-612 (62.7, catalan->mod->square)."
+
+  - id: proof.assembly.domain_handoff
+    name: Output of one domain's leaf feeds the input of a different domain's leaf
+    statement: "A value computed in one mathematical domain (e.g. geometry distance) is consumed as the input to a leaf in a different domain (e.g. number theory CRT)"
+    tier: competition
+    why: >
+      Cross-domain composition is exactly the AlphaZero-recombination
+      target — an RL policy needs this move to chain unrelated domain
+      atoms together within one proof.
+    prereqs: [proof.assembly.two_leaf_stitch]
+    status: partial
+    covered_by: ["19.5", "19.7", "19.16", "28.7", "28.8", "30.7", "30.8", "30.12", "62.1", "62.2", "62.2.1", "62.2.2", "62.2.3", "62.2.4", "62.3", "62.4", "62.5", "62.6", "62.7"]
+    evidence: "Same builders as proof.assembly.two_leaf_stitch/three_leaf_stitch."
+    notes: Marked partial because 62.2.x's SPECIFIC claimed handoffs (valuation-to-inequality, solvability-gate-to-parameter-split) are unmet -- the generic cross-domain chaining exists and is genuine, but the more semantically rich handoffs the curriculum names promise do not.
+
+  - id: proof.assembly.distractor_theorem_rejection
+    name: Reject a candidate theorem application for a stated missing precondition
+    statement: "A proposed theorem citation is rejected because its precondition set is not satisfied by the instance, with the missing precondition named"
+    tier: competition
+    why: >
+      Necessary defensive move for an RL policy that must learn NOT to
+      apply a plausible-looking but inapplicable theorem — without this
+      atom, wrong-theorem application has no rejection pathway to learn.
+    prereqs: [proof.formal.theorem_precondition_citation]
+    status: partial
+    covered_by: ["19.17", "28.12"]
+    evidence: >
+      `olympiad_capstone.py:835-892` (19.17), `:1609-1661` (28.12,
+      title downgraded to "Theorem-Distractor Rejection Leaf"). Precondition
+      set arithmetic (`required-known==missing_preconditions`) is genuinely
+      recomputed by `theorem_preconditions.py:286-343`. **But the numeric
+      deliverable (e.g. angle_C=120) is never independently recomputed by
+      any oracle** — empirically confirmed by running the actual certifier
+      (live execution, not static read): only
+      `theorem_preconditions`/`theorem_distractor_rejection`/`proof_dependency_graph`
+      fire; `geometry_cyclic_angle_relation` returns UNKNOWN because these
+      stages don't use the exact string format it parses for.
+    notes: The precondition-set bookkeeping is real and structurally checked; the arithmetic payoff is not -- a narrower version of band 21's "no independent verification" failure mode.
+
+  - id: proof.assembly.missing_lemma_repair
+    name: Insert a repair leaf supplying a missing precondition before theorem reuse
+    statement: "Detect a missing precondition for a theorem application, construct/cite the leaf that supplies it, then reapply the theorem in the corrected order"
+    tier: competition
+    why: >
+      The constructive complement to distractor_theorem_rejection — not just
+      recognizing a broken application but repairing it, a genuinely
+      distinct and higher-value RL action.
+    prereqs: [proof.assembly.distractor_theorem_rejection]
+    status: partial
+    covered_by: ["19.17", "28.13", "30.11"]
+    evidence: >
+      `olympiad_capstone.py:1663-1708` (28.13, same string-format gap as
+      distractor_theorem_rejection — precondition ordering checked,
+      numeric deliverable not). `imo_lite_stage30.py:764-838` (**30.11 is
+      genuine, the strongest instance across all four bands**: explicitly
+      split into `L_area` (nondegeneracy witness) + `L_repair`
+      (repair-before-use); `geometry_triangle_area` oracle
+      (`certification/oracles/geometry.py:1461-1512`) independently
+      recomputes `area2=|bx*cy|` from the trace's own coordinates AND
+      checks it equals the answer — the numeric deliverable IS certified
+      here, unlike 19.17/28.13).
+    notes: 30.11 should be the template for repairing 19.17/28.13's format gap, since it is the one proof-repair stage in this entire scope where the numeric result, not just the ledger, is independently checked.
+
+  - id: proof.assembly.qed_audit
+    name: Dependency-graph closure and acyclicity audit
+    statement: "Confirm every declared leaf is used, no goal remains open, and the dependency graph is acyclic before emitting the final answer"
+    tier: competition
+    why: Structural completeness check that every multi-leaf assembly stage nominally performs — real, if shallow (graph shape, not the underlying math).
+    prereqs: []
+    status: covered
+    covered_by: ["18.8", "18.9", "18.16", "24.14", "28.1", "28.2", "28.3", "28.4", "28.5", "28.6", "28.7", "28.8", "30.1", "30.2", "30.4", "30.5", "30.6", "30.7", "30.8", "30.12", "62.1", "62.7"]
+    evidence: "Confirmed by live certifier execution (proof_dependency_graph check fires) across the 28/30/62 stages tested directly; formalization_bridge.py/proof_machinery.py assemble: + depends_on: + check:deps= lines for 18.x/24.14."
+    notes: Verifies the LEDGER (graph shape), never the underlying math -- see proof.formal.declared_multi_leaf_assembly for the cases where the ledger itself is also thin (single node dressed as multi-leaf).
+
+  - id: proof.assembly.edge_case_rejection
+    name: Reject a cross-domain assembly on mismatched leaf output
+    statement: "When two leaves' outputs are jointly inconsistent (an edge-case mismatch), the assembly is explicitly rejected rather than silently combined"
+    tier: competition
+    why: Named directly by stage 62.6's curriculum title; without it, "recognize and reject an edge-case assembly failure" does not exist as an emittable action.
+    prereqs: [proof.assembly.two_leaf_stitch]
+    status: gap
+    covered_by: []
+    evidence: >
+      `verified_goal.py:560-573` — **Class C, confirmed empirically by live
+      execution with an identical seed**: 62.5 ("Formal Leaf Stitching")
+      and 62.6 ("Mixed Edge-Case Rejection") share the identical branch
+      (`if stage in {"62.5", "62.6"}:`). The only differentiation is
+      `if stage == "62.6" and case == "reject": bv += rng.randint(1,4)`
+      (`:563-564`), and `case="reject"` is 1 of 7 possible draws
+      (`_CASE_TYPES`, `:43`). Live run output: `62_5 standard -> 2 (a=7,
+      b=7, m=3)`; `62_6 standard -> 2 (a=7, b=7, m=3)` — byte-identical.
+      `62_6 reject -> 0 (a=7, b=9, m=4)` — still just add-then-mod, **no
+      reject: atom rendered even in the stage's own designated reject
+      case-type**.
+    notes: Report loudly -- 6/7 of 62.6's instances are indistinguishable from 62.5, and the remaining 1/7 differs only in which numbers were drawn, never in any rejection-shaped trace content.
+
+  - id: proof.assembly.valuation_to_inequality_bound
+    name: p-adic valuation feeding an inequality bound
+    statement: "Use a computed p-adic valuation v_p(n) to derive a bound on a related expression"
+    tier: competition
+    why: Named directly by stage 62.2.2's curriculum title.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "verified_goal.py:512-522 draws a plain mod (not a p-adic valuation) feeding a square, with no inequality bound anywhere in the trace. Renderer verified_goal_leaf_steps_mixed.py has no matching op for either 'valuation' or an inequality-bound rw:/eval: shape."
+
+  - id: proof.assembly.solvability_gate_parameter_split
+    name: Solvability gate splitting into parameter cases
+    statement: "Use a solvability precondition (e.g. a Diophantine gate) to split subsequent reasoning into distinct parameter cases"
+    tier: competition
+    why: Named directly by stage 62.2/62.2.4's curriculum titles.
+    prereqs: [proof.logic.disjunction_case_split]
+    status: gap
+    covered_by: []
+    evidence: "verified_goal.py:481-500 (both 62.2 and 62.2.4 dispatch to the same code) is plain CRT feeding a mod-4 reduction or a scalar multiply -- no gate, no case split anywhere."
+
+  # ==========================================================================
+  # CLASSICAL NAMED MOVES (proof.method.*) — checklist completeness pass
+  # ==========================================================================
+  - id: proof.method.direct_proof
+    name: Direct proof (forward chain from hypotheses to conclusion, no case split, no contradiction, no induction)
+    statement: "Assume the hypotheses, apply a forward chain of valid steps, arrive at the conclusion"
+    tier: core
+    why: The default, unlabeled shape of every single-leaf computation stage in this scope — the baseline every other proof move is a variation on.
+    prereqs: []
+    status: covered
+    covered_by: ["18.1", "18.3", "18.4", "18.5", "19.1", "19.2", "19.3", "19.4", "24.1", "28.1", "28.2", "28.3", "28.4", "28.5", "28.6", "30.3"]
+    evidence: "Every proof.formal.single_leaf_recompute / affine_value_leaf / inequality_gap_leaf / geometry_leaf_verify_distance instance is a direct-proof shape (given -> compute -> check -> answer, no case-split/induction/contradiction wrapper)."
+    notes: "Never rendered as an explicit route: direct_proof tag anywhere in the corpus -- it is the unlabeled default mode whenever no other wrapper is present, which is itself worth naming as a first-class atom for RL's action space (the null/base action)."
+
+  - id: proof.method.symmetry_argument
+    name: Symmetry argument (exploit invariance of a claim under a relabeling/reflection)
+    statement: "Exploit that the hypotheses and conclusion are invariant under a specific relabeling (e.g. swapping two variables, reflecting a configuration) to reduce the proof burden"
+    tier: advanced
+    why: Frequently paired with WLOG in olympiad inequality/combinatorics proofs; explicitly named in the task's required checklist.
+    prereqs: [proof.logic.wlog_reduction]
+    status: gap
+    covered_by: []
+    evidence: "Keyword sweep ('symmetr') across all 13 generator files in scope has exactly one hit: proof_machinery_descent_geo.py:1181, a docstring describing an unrelated harmonic construction ('symmetric harmonic construction t1=-a,t2=a,...') -- not a rendered proof-move atom anywhere."
+
+  - id: proof.method.colouring_argument
+    name: Colouring/parity-labeling argument
+    statement: "Assign a colour (or label from a small finite set) to each element of a configuration such that a proposed operation is shown impossible by a colour-count invariant"
+    tier: advanced
+    why: Classical combinatorics/tiling technique (chessboard colouring, etc.); explicitly named in the task's required checklist, distinct from the plain mod-2 parity_contradiction already covered.
+    prereqs: [proof.descent.invariant_impossibility]
+    status: gap
+    covered_by: []
+    evidence: "Keyword sweep ('colou', 'color') across all 13 generator files in scope returns zero hits."
+
+  - id: proof.method.discharging_lite
+    name: Discharging method (lite) — redistribute a graph-theoretic charge to derive a contradiction
+    statement: "Assign an initial charge to each vertex/face of a graph, redistribute it by local rules, and derive a contradiction from a global charge-sum invariant"
+    tier: advanced
+    why: Named explicitly in the task's required checklist as a distinct technique from ordinary invariant/assumption-discharge; frontier-adjacent (Four Color Theorem family) but cheap to flag as absent.
+    prereqs: [proof.descent.invariant_impossibility]
+    status: gap
+    covered_by: []
+    evidence: >
+      Keyword sweep ("discharg") across all 13 generator files in scope
+      finds only the unrelated logical sense of "discharge" already
+      cataloged (assumption/precondition/double-negation discharge in
+      proof.logic.assumption_discharge, proof.formal.lemma_precondition_discharge,
+      proof.refute.classical_raa_qr) — the graph-theoretic charge-redistribution
+      method does not exist anywhere in this scope.
+
+  - id: proof.method.double_counting
+    name: Double counting (bijective/combinatorial identity via two counts of one set)
+    statement: "Count one finite set two different ways and equate the results to derive an identity or bound"
+    tier: competition
+    why: One of the most load-bearing combinatorics proof techniques; explicitly named in the task's required checklist.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "Keyword sweep ('double') across all 13 generator files in scope hits only 'double-negation' (25.3's classical RAA) -- no double-counting argument found anywhere in this scope."
+
+  - id: proof.method.bijection_argument
+    name: Bijection argument (establish a one-to-one correspondence between two sets to prove equal cardinality)
+    statement: "Exhibit an explicit bijection f between sets A and B to conclude |A|=|B|"
+    tier: competition
+    why: Foundational combinatorics proof technique; explicitly named in the task's required checklist.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "Keyword sweep ('biject') across all 13 generator files in scope returns zero hits."
+
+  - id: proof.method.non_constructive_existence
+    name: Non-constructive existence proof
+    statement: "Prove exists x. P(x) without exhibiting a specific x (e.g. via a counting/pigeonhole/probabilistic argument that guarantees existence)"
+    tier: advanced
+    why: Every existence claim currently in this scope is constructive (exists_intro_witness, universal_by_witness, euclid_infinitude, minimal_counterexample all produce an explicit object) — the genuinely non-constructive form (existence without a witness) is absent, and is explicitly named in the task's required checklist as distinct from constructive existence.
+    prereqs: [proof.combinatorics.pigeonhole_guaranteed_load]
+    status: gap
+    covered_by: []
+    evidence: "All witness/existence-producing atoms in this scope (proof.logic.exists_intro_witness 24.8, proof.refute.universal_by_witness 25.5, proof.refute.euclid_infinitude 25.14, proof.refute.minimal_counterexample 25.11/26.8) construct an explicit object. No stage proves existence via a counting argument (e.g. |S| > 0 without naming an element) without also naming the element."
+
+  - id: proof.method.uniqueness_proof
+    name: Uniqueness proof (show a solution is the ONLY one satisfying the hypotheses)
+    statement: "Having exhibited a candidate solution, show that any other solution must coincide with it (rule out alternatives), not merely that the candidate works"
+    tier: competition
+    why: Explicitly named in the task's required checklist as distinct from existence; this codebase's one stage that names uniqueness in its own row-level cue does not implement it.
+    prereqs: [proof.refute.universal_by_witness]
+    status: title_only
+    covered_by: []
+    evidence: >
+      `olympiad_capstone.py:1008-1048` (19.12); row cue at `:1908` is
+      "candidate then uniqueness" — read directly, the builder samples
+      exactly ONE candidate `f(x)=s*x+i` and checks it against witnesses
+      `{0,1}`; **no alternative candidate is ever constructed or ruled out
+      anywhere in this generator**. No other stage in the 9-band scope
+      claims or attempts a uniqueness argument.
+    notes: >
+      **Report loudly, new finding**: see
+      `proof.formal.fe_candidate_witness_check` (19.12) for the atom this
+      stage actually teaches (candidate-satisfies-witnesses only). The gap
+      here is specifically the missing "and nothing else works" half.
+
+  - id: proof.method.generalization_specialization
+    name: Generalization / specialization move
+    statement: "Prove a more general statement than required because the general case is no harder (generalization), or reduce a general claim to a representative special case (specialization) to make progress"
+    tier: advanced
+    why: Standard olympiad heuristic (e.g. strengthening an induction hypothesis is a form of this, as is reducing to n=1 to find the pattern); explicitly named in the task's required checklist.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Keyword sweep ("generaliz"/"specializ") across all 13 generator files
+      in scope: the only hit is
+      `proof_machinery_atoms_refute.py:482`, a docstring describing the
+      Euler-polynomial family as "generalized" — prose, not a rendered
+      proof-move atom. No stage explicitly generalizes a claim before
+      proving it or specializes a general claim to make progress.
+    notes: >
+      Distinct from, and not to be confused with, "induction with a
+      strengthened hypothesis" (also in the task's required checklist) --
+      that specific sub-move is likewise absent: none of 26.2/26.3/34.16/
+      34.17 strengthen the inductive hypothesis beyond the bare P(k); it is
+      the ORDINARY-strength hypothesis in every instance found.

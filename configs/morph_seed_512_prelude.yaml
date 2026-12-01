@@ -1,0 +1,155 @@
+# MORPH Seed — d=512 PRELUDE-ONLY (n_coda=0) + Cayley-fix VALIDATION variant
+# Design record: .agents/notes/archived/ai-notes/07-02-2026/MORPH-Seed-Growth/Cayley-Fix-Implement-and-Retrain-Plan.md
+#
+# Two changes vs morph_seed_512.yaml:
+#   1. n_coda: 0 — put ALL math upstream of the (future) looped core. Only viable now
+#      that the exact-Cayley HC fix trains all 4 prelude blocks (pre-fix: only prelude.0
+#      trained → prelude-only would be a 1-layer lobotomy). Verified fwd+bwd, 2.2x grad
+#      spread on a fresh build (scratchpad/prelude_only_probe.py).
+#   2. Short stage-2-only validation run (NOT full curriculum): confirm the fix holds
+#      under training — HC ‖W‖ grows past 20 WITHOUT activation explosion, all 4 prelude
+#      blocks keep training, real free-running gen_em rises (not the TF crutch), no collapse.
+#
+# NOTE: n_coda=0 changes the transplant target topology vs the ×4 cloud clone — this is an
+# architecture EXPERIMENT (Phase 3 of the plan), not the pinned transplant seed. The cloud
+# clone factors (channel_dims/d_ff/n_heads ×4) are preserved for later reuse.
+#
+# Usage:
+#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/train_olympiad.py \
+#       --config configs/morph_seed_512_prelude.yaml --model morph_seed \
+#       --start-stage 2 --end-stage 3 --max-steps 20000
+#
+# IMPORTANT — key flow is identical to morph_seed_20m.yaml: the harness passes
+# only d_model/n_heads/n_layers/d_ff/max_seq_len/window_size/dropout to the
+# factory; the factory DERIVES channel_dims [256,160,96], n_kv_heads=4 (MHA),
+# retention_heads=4 from d_model=512 (rules in create_morph_seed, verified by
+# tests). The keys below restate those derivations for the wandb record.
+
+# =============================================================================
+# Model Architecture (~26M at compact vocab)
+# =============================================================================
+model:
+  vocab_size: 49169          # see morph_seed_20m.yaml note (CompactTokenizer / O2)
+  d_model: 512               # ×4 = cloud 2048
+  n_heads: 4                 # ×4 = cloud 16; head_dim = 512/(2·4) = 64 (matches cloud)
+  n_kv_heads: 4              # MHA; cloud kv=4 → EXACT kv match at transplant (no kv cloning)
+  n_layers: 4                # informational: 4 prelude only (n_coda=0)
+  d_ff: 1376                 # EXPLICIT: ×4 = cloud 5504 (auto formula gives 1408 — wrong)
+  max_seq_len: 512
+  window_size: 256
+
+  n_prelude: 4
+  n_coda: 0                  # PRELUDE-ONLY: all math upstream of the future looped core
+  n_core: 0
+  channel_dims: [256, 160, 96]  # ×4 = cloud [1024, 640, 384]
+
+  compression: 2
+  csa_compress_ratio: 8
+  csa_top_k: 256
+  hca_compress_ratio: 256
+
+  lorentz_fraction: 0.25     # 128 lorentz / 384 euclidean dims
+  bigram_hash_vocab: 0       # disabled (MORPH M2 patch) — see morph_seed_20m.yaml
+
+  retention: true
+  retention_heads: 4         # state dim 512/4 = 128 (cloud invariant)
+
+  ternary: true
+  ternary_scope: backbone
+  ternary_scale_group: tensor
+  embed_quant: int6
+  attn_proj_quant: "off"
+
+  use_kernels: false
+  seq_pad_multiple: 256
+
+  dropout: 0.0
+
+# =============================================================================
+# Teacher Forcing
+# =============================================================================
+teacher_forcing:
+  enabled: false
+
+  max_grad_norm: 1.0
+
+# =============================================================================
+# Training
+# =============================================================================
+training:
+  batch_size: 64
+  seq_len: 512
+
+  learning_rate: 3.0e-4
+
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+  max_steps: 1000000
+  warmup_steps: 1000
+
+  use_amp: true
+  gradient_checkpointing: false
+
+# =============================================================================
+# Curriculum
+# =============================================================================
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  window_size: 1000
+  eval_window: 6
+  eval_aime_threshold: 1.0
+  eval_loss_threshold: 0.1
+  grok_threshold: 0.003
+  grok_window: 600
+
+# =============================================================================
+# Checkpointing
+# =============================================================================
+checkpointing:
+  checkpoint_dir: "checkpoints/morph_seed_512_prelude"
+  save_every: 2000          # frequent: probe ‖W‖ growth + gradflow during the short run
+  keep_last: 8
+
+# =============================================================================
+# Logging
+# =============================================================================
+logging:
+  log_every: 10
+  eval_every: 100
+
+# =============================================================================
+# WandB
+# =============================================================================
+wandb:
+  project: "olympiad-ai"
+  tags:
+    - "morph-seed"
+    - "curriculum"
+    - "math"
+    - "ternary-qat"
+    - "d512"
+    - "prelude-only"
+    - "cayley-fix"
+
+# =============================================================================
+# Tokenizer
+# =============================================================================
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v1   # O2 CompactTokenizer HAS landed (proven on d=384 run) — compact vocab 3581
+
+# =============================================================================
+# Data
+# =============================================================================
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

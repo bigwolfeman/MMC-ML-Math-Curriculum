@@ -1,0 +1,53 @@
+name: "stage11_full"
+description: "Stage 11: Geometry Synthesis and Coordinate Bridge"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "11.1"
+    description: "Ceva missing-ratio products"
+  - stage_id: "11.2"
+    description: "Menelaus missing-ratio products"
+  - stage_id: "11.3"
+    description: "Centroid median ratios"
+  - stage_id: "11.4"
+    description: "Coordinate line intersections"
+  - stage_id: "11.5"
+    description: "Affine section ratios"
+  - stage_id: "11.6"
+    description: "Reflections and rotations"
+  - stage_id: "11.7"
+    description: "Shoelace coordinate area"
+  - stage_id: "11.8"
+    description: "Ptolemy cyclic quadrilateral equations"
+  - stage_id: "11.9"
+    description: "Stewart median length equations"
+  - stage_id: "11.10"
+    description: "Mass-points cevian split ratios"
+  - stage_id: "11.11"
+    description: "Homothety scale and image distances"
+  - stage_id: "11.12"
+    description: "Inversion power distance equations"
+  - stage_id: "11.13"
+    description: "Angle-bisector side split ratios"
+  - stage_id: "11.14"
+    description: "Theorem recognition from geometry configuration signals"
+  - stage_id: "11.15"
+    description: "Auxiliary construction witnesses before theorem use"

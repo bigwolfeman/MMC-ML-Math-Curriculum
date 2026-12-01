@@ -1,0 +1,1746 @@
+[
+ {
+  "stage": "32.1",
+  "lane": "stage32_vector_operations_edge",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute v+c·w componentwise. Use the stated data: v=[−7,−1,−6], w=[6,5,6], c=5.",
+  "guess": "[23,24,24]",
+  "body": "import Mathlib\ntheorem t : (![-7, -1, -6] : Fin 3 → ℤ) + (5 : ℤ) • ![6, 5, 6] = ![23, 24, 24] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Fin 3 → ℤ), ((![-7, -1, -6] : Fin 3 → ℤ) + (5 : ℤ) • ![6, 5, 6] = v1) → v1 = ![23, 24, 24] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (![-7, -1, -6] : Fin 3 → ℤ) + (5 : ℤ) • ![6, 5, 6] = v1) = ((Fin 3 → ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "vector_add_scaled(d1, d2, n7)"
+ },
+ {
+  "stage": "32.1",
+  "lane": "stage32_vector_operations",
+  "seed": 2,
+  "gen": 0,
+  "question": "Compute v+c·w componentwise. Here v=[−8,−7,−7], w=[2,−4,0], c=−1.",
+  "guess": "[−10,−3,−7]",
+  "body": "import Mathlib\ntheorem t : (![-8, -7, -7] : Fin 3 → ℤ) + (-1 : ℤ) • ![2, -4, 0] = ![-10, -3, -7] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Fin 3 → ℤ), ((![-8, -7, -7] : Fin 3 → ℤ) + (-1 : ℤ) • ![2, -4, 0] = v1) → v1 = ![-10, -3, -7] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (![-8, -7, -7] : Fin 3 → ℤ) + (-1 : ℤ) • ![2, -4, 0] = v1) = ((Fin 3 → ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "vector_add_scaled(d1, d2, n7)"
+ },
+ {
+  "stage": "32.2",
+  "lane": "stage32_dot_norm_edge",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute v·w+|v|². Use the stated data: v=[−7,−1,−6], w=[6,5,6].",
+  "guess": "3",
+  "body": "import Mathlib\ntheorem t (v : Fin 3 → ℤ) (h1 : v = ![-7, -1, -6]) : v ⬝ᵥ ![6, 5, 6] + v ⬝ᵥ v = 3 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (v : Fin 3 → ℤ) (h1 : v = ![-7, -1, -6]), v ⬝ᵥ ![6, 5, 6] + v ⬝ᵥ v = v1) → v1 = 3 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (v : Fin 3 → ℤ) (h1 : v = ![-7, -1, -6]), v ⬝ᵥ ![6, 5, 6] + v ⬝ᵥ v = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "dot_plus_square_norm(d1, d2)"
+ },
+ {
+  "stage": "32.2",
+  "lane": "stage32_dot_norm",
+  "seed": 2,
+  "gen": 0,
+  "question": "Work the exact case. Compute v·w+|v|². Data: v=[−8,−7,−7], w=[2,−4,0].",
+  "guess": "174",
+  "body": "import Mathlib\ntheorem t (v : Fin 3 → ℤ) (h1 : v = ![-8, -7, -7]) : v ⬝ᵥ ![2, -4, 0] + v ⬝ᵥ v = 174 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (v : Fin 3 → ℤ) (h1 : v = ![-8, -7, -7]), v ⬝ᵥ ![2, -4, 0] + v ⬝ᵥ v = v1) → v1 = 174 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (v : Fin 3 → ℤ) (h1 : v = ![-8, -7, -7]), v ⬝ᵥ ![2, -4, 0] + v ⬝ᵥ v = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "dot_plus_square_norm(d1, d2)"
+ },
+ {
+  "stage": "32.3",
+  "lane": "stage32_matrix_affine_edge",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute exactly. Compute A+c·B entrywise. Inputs: A=[[−7,−1],[−6,6]], B=[[5,6],[3,−3]], c=−3.",
+  "guess": "[[−22,−19],[−15,15]]",
+  "body": "import Mathlib\ntheorem t : (!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℤ) + (-3 : ℤ) • !![5, 6; 3, -3] = !![-22, -19; -15, 15] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Matrix (Fin 2) (Fin 2) ℤ), ((!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℤ) + (-3 : ℤ) • !![5, 6; 3, -3] = v1) → v1 = !![-22, -19; -15, 15] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℤ) + (-3 : ℤ) • !![5, 6; 3, -3] = v1) = ((Matrix (Fin 2) (Fin 2) ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "matrix_add_scaled(d1, d2, n9)"
+ },
+ {
+  "stage": "32.3",
+  "lane": "stage32_matrix_affine",
+  "seed": 2,
+  "gen": 0,
+  "question": "Compute A+c·B entrywise. Data: A=[[−8,−7],[−7,2]], B=[[−4,0],[−1,−3]], c=5.",
+  "guess": "[[−28,−7],[−12,−13]]",
+  "body": "import Mathlib\ntheorem t : (!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℤ) + (5 : ℤ) • !![-4, 0; -1, -3] = !![-28, -7; -12, -13] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Matrix (Fin 2) (Fin 2) ℤ), ((!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℤ) + (5 : ℤ) • !![-4, 0; -1, -3] = v1) → v1 = !![-28, -7; -12, -13] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℤ) + (5 : ℤ) • !![-4, 0; -1, -3] = v1) = ((Matrix (Fin 2) (Fin 2) ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "matrix_add_scaled(d1, d2, n9)"
+ },
+ {
+  "stage": "32.4",
+  "lane": "stage32_matrix_multiplication",
+  "seed": 2,
+  "gen": 0,
+  "question": "Compute the matrix product AB. Data: A=[[−8,−7],[−7,2]], B=[[−4,0],[−1,−3]].",
+  "guess": "[[39,21],[26,−6]]",
+  "body": "import sympy\nprint(sympy.Matrix([[-8, -7], [-7, 2]]) @ sympy.Matrix([[-4, 0], [-1, -3]]))",
+  "checks": "",
+  "names": [],
+  "same_as_template": false,
+  "tool": "python",
+  "op_line": "matmul(d1, d2)"
+ },
+ {
+  "stage": "32.6",
+  "lane": "stage32_row_reduction_edge",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute exactly. Row-reduce A to reduced row echelon form. Inputs: A=[[−7,−1],[−6,6]].",
+  "guess": "[[1,0],[0,1]]",
+  "body": "import sympy\nprint(sympy.Matrix([[-7, -1], [-6, 6]]).rref(pivots=False))",
+  "checks": "",
+  "names": [],
+  "same_as_template": false,
+  "tool": "python",
+  "op_line": "rref(d1)"
+ },
+ {
+  "stage": "32.6",
+  "lane": "stage32_row_reduction",
+  "seed": 3,
+  "gen": 0,
+  "question": "Row-reduce A to reduced row echelon form. Data: A=[[2,6],[9,−7]].",
+  "guess": "[[1,0],[0,1]]",
+  "body": "import sympy\nprint(sympy.Matrix([[2, 6], [9, -7]]).rref()[0])",
+  "checks": "",
+  "names": [],
+  "same_as_template": true,
+  "tool": "python",
+  "op_line": "rref(d1)"
+ },
+ {
+  "stage": "32.7",
+  "lane": "stage32_determinant_edge",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute exactly. Compute det(A) by cofactor expansion. Inputs: A=[[−7,−1,−6],[6,5,6],[3,−3,−6]].",
+  "guess": "228",
+  "body": "import Mathlib\ntheorem t : (!![-7, -1, -6; 6, 5, 6; 3, -3, -6] : Matrix (Fin 3) (Fin 3) ℤ).det = 228 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((!![-7, -1, -6; 6, 5, 6; 3, -3, -6] : Matrix (Fin 3) (Fin 3) ℤ).det = v1) → v1 = 228 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-7, -1, -6; 6, 5, 6; 3, -3, -6] : Matrix (Fin 3) (Fin 3) ℤ).det = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "matrix_det(d1)"
+ },
+ {
+  "stage": "32.7",
+  "lane": "stage32_determinant",
+  "seed": 2,
+  "gen": 0,
+  "question": "Solve this determinants. Values: A=[[−8,−7,−7],[2,−4,0],[−1,−3,−8]].",
+  "guess": "−298",
+  "body": "import Mathlib\ntheorem t : (!![-8, -7, -7; 2, -4, 0; -1, -3, -8] : Matrix (Fin 3) (Fin 3) ℤ).det = -298 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((!![-8, -7, -7; 2, -4, 0; -1, -3, -8] : Matrix (Fin 3) (Fin 3) ℤ).det = v1) → v1 = -298 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-8, -7, -7; 2, -4, 0; -1, -3, -8] : Matrix (Fin 3) (Fin 3) ℤ).det = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "matrix_det(d1)"
+ },
+ {
+  "stage": "32.9",
+  "lane": "stage32_rank_nullity",
+  "seed": 3,
+  "gen": 0,
+  "question": "Rank and Nullity. Compute the rank and nullity of A (3 columns). Given A=[[−1,3,1],[−2,6,2]].",
+  "guess": "rank=1,nullity=2",
+  "body": "import sympy\nr = sympy.Matrix([[-1, 3, 1], [-2, 6, 2]]).rank()\nprint((r, 3 - r))",
+  "checks": "",
+  "names": [],
+  "same_as_template": false,
+  "tool": "python",
+  "op_line": "rank_nullity_columns(d1, n1)"
+ },
+ {
+  "stage": "32.10",
+  "lane": "stage32_linear_image_edge",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute the image Ax. Use the stated data: A=[[−7,−1],[−6,6]], x=[5,6].",
+  "guess": "[−41,6]",
+  "body": "import Mathlib\ntheorem t : (!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![5, 6] = ![-41, 6] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℤ), ((!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![5, 6] = v1) → v1 = ![-41, 6] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![5, 6] = v1) = ((Fin 2 → ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "matrix_mul_vec(d1, d2)"
+ },
+ {
+  "stage": "32.10",
+  "lane": "stage32_linear_image",
+  "seed": 2,
+  "gen": 0,
+  "question": "Work the exact case. Compute the image Ax. Data: A=[[−8,−7],[−7,2]], x=[−4,0].",
+  "guess": "[32,28]",
+  "body": "import Mathlib\ntheorem t : (!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![-4, 0] = ![32, 28] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℤ), ((!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![-4, 0] = v1) → v1 = ![32, 28] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![-4, 0] = v1) = ((Fin 2 → ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "matrix_mul_vec(d1, d2)"
+ },
+ {
+  "stage": "32.12",
+  "lane": "stage32_linear_assembly",
+  "seed": 3,
+  "gen": 0,
+  "question": "Compute exactly. Assemble det and rank of A. Inputs: A=[[2,−4],[−1,3]].",
+  "guess": "det=2,rank=2",
+  "body": "import sympy\nA = sympy.Matrix([[2, -4], [-1, 3]])\nprint((A.det(), len(A.rowspace())))",
+  "checks": "",
+  "names": [],
+  "same_as_template": false,
+  "tool": "python",
+  "op_line": "det_rank(d1)"
+ },
+ {
+  "stage": "65.1",
+  "lane": "root_domain_singleton_min",
+  "seed": 5,
+  "gen": 0,
+  "question": "Find the minimum of $f(x)=\\sqrt{x}+3$ over $D={−4,0,4}$.",
+  "guess": "3 at x=0",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => √x + 3) (D : Set ℝ) (h2 : D = {-4, 0, 4}) : IsLeast (f '' (D ∩ Set.Ici 0)) 3 ∧ {x ∈ D ∩ Set.Ici 0 | f x = 3} = {0} := by\n  subst h1 h2\n  refine ⟨⟨⟨0, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => √x + 3) (D : Set ℝ) (h2 : D = {-4, 0, 4}), IsLeast (f '' (D ∩ Set.Ici 0)) v1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = v1} = v2) → v1 = 3 ∧ v2 = {0} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => √x + 3) (D : Set ℝ) (h2 : D = {-4, 0, 4}), IsLeast (f '' (D ∩ Set.Ici 0)) v1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('sqrt\\\\{x\\\\}[+−-]', q) => finite_min_nonneg(m1, n2, n3, n4)"
+ },
+ {
+  "stage": "65.1",
+  "lane": "root_domain_singleton_min",
+  "seed": 7,
+  "gen": 0,
+  "question": "For $D={−1,0,9}$, compute the feasible minimum of $\\sqrt{x}−1$.",
+  "guess": "−1 at x=0",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {-1, 0, 9}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => √x - 1) : IsLeast (f '' (D ∩ Set.Ici 0)) (-1) ∧ {x ∈ D ∩ Set.Ici 0 | f x = -1} = {0} := by\n  subst h1 h2\n  refine ⟨⟨⟨0, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {-1, 0, 9}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => √x - 1), IsLeast (f '' (D ∩ Set.Ici 0)) v1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = v1} = v2) → v1 = -1 ∧ v2 = {0} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {-1, 0, 9}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => √x - 1), IsLeast (f '' (D ∩ Set.Ici 0)) v1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => finite_min_nonneg(m2, n1, n2, n3)"
+ },
+ {
+  "stage": "65.1",
+  "lane": "root_domain_singleton_min",
+  "seed": 13,
+  "gen": 0,
+  "question": "Find the minimum of $f(x)=\\sqrt{x}$ over $D={−2,1,16}$.",
+  "guess": "1 at x=1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => √x) (D : Set ℝ) (h2 : D = {-2, 1, 16}) : IsLeast (f '' (D ∩ Set.Ici 0)) 1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = 1} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => √x) (D : Set ℝ) (h2 : D = {-2, 1, 16}), IsLeast (f '' (D ∩ Set.Ici 0)) v1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = v1} = v2) → v1 = 1 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => √x) (D : Set ℝ) (h2 : D = {-2, 1, 16}), IsLeast (f '' (D ∩ Set.Ici 0)) v1 ∧ {x ∈ D ∩ Set.Ici 0 | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "finite_min_nonneg(m1, n1, n2, n3)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_quadratic_max",
+  "seed": 2,
+  "gen": 0,
+  "question": "Over ${−5,−4,−2,−1}$, find the maximum of $x^2−6x$.",
+  "guess": "55 at x=−5",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {-5, -4, -2, -1}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 - 6 * x) : IsGreatest (f '' D) 55 ∧ {x ∈ D | f x = 55} = {-5} := by\n  subst h1 h2\n  refine ⟨⟨⟨-5, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {-5, -4, -2, -1}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 - 6 * x), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 55 ∧ v2 = {-5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {-5, -4, -2, -1}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 - 6 * x), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^Over', q) => finite_max(m2, n1, n2, n3, n4)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_rational_min",
+  "seed": 5,
+  "gen": 0,
+  "question": "Enumerate $6x$ on ${1/2,3/2,5/2}$ and return the min.",
+  "guess": "3 at x=1/2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 6 * x) (D : Set ℝ) (h2 : D = {1 / 2, 3 / 2, 5 / 2}) : IsLeast (f '' D) 3 ∧ {x ∈ D | f x = 3} = {1 / 2} := by\n  subst h1 h2\n  refine ⟨⟨⟨1 / 2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 6 * x) (D : Set ℝ) (h2 : D = {1 / 2, 3 / 2, 5 / 2}), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 3 ∧ v2 = {1 / 2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 6 * x) (D : Set ℝ) (h2 : D = {1 / 2, 3 / 2, 5 / 2}), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\dx\\\\$', q) => finite_min_fractions(m1, n2, n3, n4, n5, n6, n7)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_quadratic_max",
+  "seed": 6,
+  "gen": 0,
+  "question": "Maximize $f(x)=x^2+8x$ over $x\\in{−6,−2,4,6}$.",
+  "guess": "84 at x=6",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 8 * x) (D : Set ℝ) (h2 : D = {-6, -2, 4, 6}) : IsGreatest (f '' D) 84 ∧ {x ∈ D | f x = 84} = {6} := by\n  subst h1 h2\n  refine ⟨⟨⟨6, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 8 * x) (D : Set ℝ) (h2 : D = {-6, -2, 4, 6}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 84 ∧ v2 = {6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 8 * x) (D : Set ℝ) (h2 : D = {-6, -2, 4, 6}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('x\\\\^2[+−-]\\\\d', q) => finite_max(m1, n3, n4, n5, n6)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_quadratic_max",
+  "seed": 14,
+  "gen": 0,
+  "question": "Enumerate $f(x)=x^2−x$ on ${−2,4,5,6}$ and return the max.",
+  "guess": "30 at x=6",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - x) (D : Set ℝ) (h2 : D = {-2, 4, 5, 6}) : IsGreatest (f '' D) 30 ∧ {x ∈ D | f x = 30} = {6} := by\n  subst h1 h2\n  refine ⟨⟨⟨6, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - x) (D : Set ℝ) (h2 : D = {-2, 4, 5, 6}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 30 ∧ v2 = {6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - x) (D : Set ℝ) (h2 : D = {-2, 4, 5, 6}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "finite_max(m1, n2, n3, n4, n5)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_rational_min",
+  "seed": 16,
+  "gen": 0,
+  "question": "Over ${5/2,7/2,9/2}$, find the minimum of $4x$.",
+  "guess": "10 at x=5/2",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {5 / 2, 7 / 2, 9 / 2}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => 4 * x) : IsLeast (f '' D) 10 ∧ {x ∈ D | f x = 10} = {5 / 2} := by\n  subst h1 h2\n  refine ⟨⟨⟨5 / 2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {5 / 2, 7 / 2, 9 / 2}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => 4 * x), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 10 ∧ v2 = {5 / 2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {5 / 2, 7 / 2, 9 / 2}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => 4 * x), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^Over', q) => finite_min_fractions(m2, n1, n2, n3, n4, n5, n6)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_rational_min",
+  "seed": 23,
+  "gen": 0,
+  "question": "Enumerate $x$ on ${−7/2,−5/2,−3/2}$ and return the min.",
+  "guess": "−7/2 at x=−7/2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x) (D : Set ℝ) (h2 : D = {-7 / 2, -5 / 2, -3 / 2}) : IsLeast (f '' D) (-7 / 2) ∧ {x ∈ D | f x = -7 / 2} = {-7 / 2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-7 / 2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x) (D : Set ℝ) (h2 : D = {-7 / 2, -5 / 2, -3 / 2}), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -7 / 2 ∧ v2 = {-7 / 2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x) (D : Set ℝ) (h2 : D = {-7 / 2, -5 / 2, -3 / 2}), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "finite_min_fractions(m1, n1, n2, n3, n4, n5, n6)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_max",
+  "seed": 1,
+  "gen": 0,
+  "question": "Compute the vertex maximum of $−x^2+2x−6$.",
+  "guess": "−5 at x=1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 + 2 * x - 6) : IsGreatest (Set.range f) (-5) ∧ {x : ℝ | f x = -5} = {1} := by\n  subst h1\n  refine ⟨⟨⟨1, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x - 1)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x - 1)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 + 2 * x - 6), IsGreatest (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -5 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 + 2 * x - 6), IsGreatest (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('(=|\\\\$)−', q) => vertex_max_range(m1)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_min",
+  "seed": 2,
+  "gen": 0,
+  "question": "Find the minimum of $f(x)=x^2+6x+3$.",
+  "guess": "−6 at x=−3",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 6 * x + 3) : IsLeast (Set.range f) (-6) ∧ {x : ℝ | f x = -6} = {-3} := by\n  subst h1\n  refine ⟨⟨⟨-3, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x + 3)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x + 3)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 6 * x + 3), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -6 ∧ v2 = {-3} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 6 * x + 3), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "vertex_min_range(m1)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_fraction_vertex",
+  "seed": 5,
+  "gen": 0,
+  "question": "Compute the vertex of $−4x^2+7x−9$ and give the maximum.",
+  "guess": "−95/16 at x=7/8",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -4 * x ^ 2 + 7 * x - 9) : IsGreatest (Set.range f) (-95 / 16) ∧ {x : ℝ | f x = -95 / 16} = {7 / 8} := by\n  subst h1\n  refine ⟨⟨⟨7 / 8, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x - 7 / 8)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x - 7 / 8)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -4 * x ^ 2 + 7 * x - 9), IsGreatest (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -95 / 16 ∧ v2 = {7 / 8} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -4 * x ^ 2 + 7 * x - 9), IsGreatest (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('(=|\\\\$)−', q) => vertex_max_range(m1)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_gate_linear",
+  "seed": 9,
+  "gen": 0,
+  "question": "Find the minimum of the linear quadratic−degenerate case $5x+3$ on $[−2,0]$.",
+  "guess": "−7 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x + 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 0) : IsLeast (f '' D) (-7) ∧ {x ∈ D | f x = -7} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x + 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 0), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -7 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x + 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 0), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "len(n) == 4 => linear_min_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_gate_linear",
+  "seed": 12,
+  "gen": 0,
+  "question": "Maximize $f(x)=−x+8$ on $[−1,1]$.",
+  "guess": "9 at x=−1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 8) (D : Set ℝ) (h2 : D = Set.Icc (-1) 1) : IsGreatest (f '' D) 9 ∧ {x ∈ D | f x = 9} = {-1} := by\n  subst h1 h2\n  refine ⟨⟨⟨-1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 8) (D : Set ℝ) (h2 : D = Set.Icc (-1) 1), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 9 ∧ v2 = {-1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 8) (D : Set ℝ) (h2 : D = Set.Icc (-1) 1), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('[Mm]ax', q) => linear_max_icc(m1, n2, n3)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_gate_linear",
+  "seed": 25,
+  "gen": 0,
+  "question": "Maximize $f(x)=−5x−3$ on $[−2,4]$.",
+  "guess": "7 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x - 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4) : IsGreatest (f '' D) 7 ∧ {x ∈ D | f x = 7} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x - 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 7 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x - 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('[Mm]ax', q) and len(n) == 4 => linear_max_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_gate_linear",
+  "seed": 27,
+  "gen": 0,
+  "question": "With $a=0$, optimize $−x+1$ over $[−3,−2]$: give the minimum.",
+  "guess": "3 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 1) (D : Set ℝ) (h2 : D = Set.Icc (-3) (-2)) : IsLeast (f '' D) 3 ∧ {x ∈ D | f x = 3} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 1) (D : Set ℝ) (h2 : D = Set.Icc (-3) (-2)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 3 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 1) (D : Set ℝ) (h2 : D = Set.Icc (-3) (-2)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^With', q) => linear_min_icc(m2, n3, n4)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_fraction_vertex",
+  "seed": 30,
+  "gen": 0,
+  "question": "Compute the vertex of $4x^2+11x−3$ and give the minimum.",
+  "guess": "−169/16 at x=−11/8",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 4 * x ^ 2 + 11 * x - 3) : IsLeast (Set.range f) (-169 / 16) ∧ {x : ℝ | f x = -169 / 16} = {-11 / 8} := by\n  subst h1\n  refine ⟨⟨⟨-11 / 8, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x + 11 / 8)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x + 11 / 8)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 4 * x ^ 2 + 11 * x - 3), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -169 / 16 ∧ v2 = {-11 / 8} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 4 * x ^ 2 + 11 * x - 3), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "vertex_min_range(m1)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_gate_linear",
+  "seed": 38,
+  "gen": 0,
+  "question": "With $a=0$, optimize $2x−6$ over $[−5,−2]$: give the maximum.",
+  "guess": "−10 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x - 6) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-2)) : IsGreatest (f '' D) (-10) ∧ {x ∈ D | f x = -10} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x - 6) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-2)), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -10 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 2 * x - 6) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-2)), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^With', q) and search('[Mm]ax', q) and len(n) == 5 => linear_max_icc(m2, n4, n5)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_gate_linear",
+  "seed": 50,
+  "gen": 0,
+  "question": "With $a=0$, optimize $−x+3$ over $[−3,3]$: give the maximum.",
+  "guess": "6 at x=−3",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 3) (D : Set ℝ) (h2 : D = Set.Icc (-3) 3) : IsGreatest (f '' D) 6 ∧ {x ∈ D | f x = 6} = {-3} := by\n  subst h1 h2\n  refine ⟨⟨⟨-3, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 3) (D : Set ℝ) (h2 : D = Set.Icc (-3) 3), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 6 ∧ v2 = {-3} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 3) (D : Set ℝ) (h2 : D = Set.Icc (-3) 3), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^With', q) and search('[Mm]ax', q) => linear_max_icc(m2, n3, n4)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "open_interval_interior_max",
+  "seed": 1,
+  "gen": 0,
+  "question": "Maximize $f(x)=−(x−1)^2+3$ on $(0,3)$.",
+  "guess": "3 at x=1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - 1) ^ 2 + 3) (D : Set ℝ) (h2 : D = Set.Ioo 0 3) : IsGreatest (f '' D) 3 ∧ {x ∈ D | f x = 3} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sq_nonneg (x - 1)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Ioo, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith [sq_nonneg (x - 1)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - 1) ^ 2 + 3) (D : Set ℝ) (h2 : D = Set.Ioo 0 3), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 3 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - 1) ^ 2 + 3) (D : Set ℝ) (h2 : D = Set.Ioo 0 3), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\^2[+−]', q) => vertex_max_ioo(m1, n4, n5)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "cubic_boundary_interior_min",
+  "seed": 2,
+  "gen": 0,
+  "question": "Compute the boundary and stationary candidates for $x^3−3x$ on $[−2,4]$ and give the min.",
+  "guess": "−2 at x=−2,1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 3 - 3 * x) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4) : IsLeast (f '' D) (-2) ∧ {x ∈ D | f x = -2} = {-2, 1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ x + 2) (sq_nonneg (x - 1))]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      have h8 : (x + 2) * (x ^ 2 - 2 * x + 1) = 0 := by linear_combination h7\n      rcases mul_eq_zero.1 h8 with h9 | h9\n      · obtain rfl : x = -2 := by linarith\n        norm_num at *\n      · obtain rfl : x = 1 := by nlinarith [sq_nonneg (x - 1)]\n        norm_num\n    · rintro (rfl | rfl)\n      all_goals norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 3 - 3 * x) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -2 ∧ v2 = {-2, 1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 3 - 3 * x) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "cubic_min_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "open_interval_interior_max",
+  "seed": 3,
+  "gen": 0,
+  "question": "For $(0,3)$, compute the interior optimum of $−(x−1)^2+1$.",
+  "guess": "1 at x=1",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Ioo 0 3) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -(x - 1) ^ 2 + 1) : IsGreatest (f '' D) 1 ∧ {x ∈ D | f x = 1} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sq_nonneg (x - 1)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Ioo, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith [sq_nonneg (x - 1)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Ioo 0 3) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -(x - 1) ^ 2 + 1), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 1 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Ioo 0 3) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -(x - 1) ^ 2 + 1), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => vertex_max_ioo(m2, n1, n2)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "no_critical_endpoint_min",
+  "seed": 5,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2+6x$ on $[−9,−4]$.",
+  "guess": "−8 at x=−4",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 6 * x) (D : Set ℝ) (h2 : D = Set.Icc (-9) (-4)) : IsLeast (f '' D) (-8) ∧ {x ∈ D | f x = -8} = {-4} := by\n  subst h1 h2\n  refine ⟨⟨⟨-4, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 6 * x) (D : Set ℝ) (h2 : D = Set.Icc (-9) (-4)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -8 ∧ v2 = {-4} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 6 * x) (D : Set ℝ) (h2 : D = Set.Icc (-9) (-4)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "quadratic_min_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "repeated_critical_max",
+  "seed": 9,
+  "gen": 0,
+  "question": "Maximize $f(x)=−(x−1)^4−1$ on $[−1,2]$.",
+  "guess": "−1 at x=1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - 1) ^ 4 - 1) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2) : IsGreatest (f '' D) (-1) ∧ {x ∈ D | f x = -1} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sq_nonneg ((x - 1) ^ 2)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      have h8 : (x - 1) ^ 4 = 0 := by linarith\n      linarith [pow_eq_zero_iff four_ne_zero |>.1 h8]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - 1) ^ 4 - 1) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -1 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - 1) ^ 4 - 1) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\^4[+−]', q) => quartic_max_icc(m1, n4, n5)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "cubic_boundary_interior_min",
+  "seed": 14,
+  "gen": 0,
+  "question": "Find the maximum of $x^3−27x$ over $[−5,6]$.",
+  "guess": "54 at x=−3,6",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 3 - 27 * x) (D : Set ℝ) (h2 : D = Set.Icc (-5) 6) : IsGreatest (f '' D) 54 ∧ {x ∈ D | f x = 54} = {-3, 6} := by\n  subst h1 h2\n  refine ⟨⟨⟨-3, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ 6 - x) (sq_nonneg (x + 3))]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      have h8 : (x - 6) * (x ^ 2 + 6 * x + 9) = 0 := by linear_combination h7\n      rcases mul_eq_zero.1 h8 with h9 | h9\n      · obtain rfl : x = 6 := by linarith\n        norm_num at *\n      · obtain rfl : x = -3 := by nlinarith [sq_nonneg (x + 3)]\n        norm_num\n    · rintro (rfl | rfl)\n      all_goals norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 3 - 27 * x) (D : Set ℝ) (h2 : D = Set.Icc (-5) 6), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 54 ∧ v2 = {-3, 6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 3 - 27 * x) (D : Set ℝ) (h2 : D = Set.Icc (-5) 6), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('[Mm]ax', q) => cubic_max_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.4",
+  "lane": "open_interval_interior_max",
+  "seed": 39,
+  "gen": 0,
+  "question": "Maximize $f(x)=−(x−−1)^2$ on $(−2,0)$.",
+  "guess": "0 at x=−1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - -1) ^ 2) (D : Set ℝ) (h2 : D = Set.Ioo (-2) 0) : IsGreatest (f '' D) 0 ∧ {x ∈ D | f x = 0} = {-1} := by\n  subst h1 h2\n  refine ⟨⟨⟨-1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sq_nonneg (x + 1)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Ioo, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith [sq_nonneg (x + 1)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - -1) ^ 2) (D : Set ℝ) (h2 : D = Set.Ioo (-2) 0), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 0 ∧ v2 = {-1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -(x - -1) ^ 2) (D : Set ℝ) (h2 : D = Set.Ioo (-2) 0), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "vertex_max_ioo(m1, n3, n4)"
+ },
+ {
+  "stage": "65.5",
+  "lane": "open_endpoint_sup_monotone",
+  "seed": 9,
+  "gen": 0,
+  "question": "Maximize $f(x)=5x$ on $(0,5)$.",
+  "guess": "sup 25, no max",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x) (D : Set ℝ) (h2 : D = Set.Ioo 0 5) : IsLUB (f '' D) 25 ∧ 25 ∉ f '' D := by\n  subst h1 h2\n  norm_num [Set.image_mul_left_Ioo]\n  exact isLUB_Ioo (by norm_num)",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x) (D : Set ℝ) (h2 : D = Set.Ioo 0 5), IsLUB (f '' D) v1 ∧ v1 ∉ f '' D) → v1 = 25 := by\n  intro v1 h\n  exact (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x) (D : Set ℝ) (h2 : D = Set.Ioo 0 5), IsLUB (f '' D) v1 ∧ v1 ∉ f '' D) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\dx', q) => linear_sup_ioo(m1, n2, n3)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_finite_gate_min",
+  "seed": 2,
+  "gen": 0,
+  "question": "For $D={1,2,3}$, compute the exact minimum of $x^2−5/x$.",
+  "guess": "−4 at x=1",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {1, 2, 3}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 - 5 / x) : IsLeast (f '' (D \\ {0})) (-4) ∧ {x ∈ D \\ {0} | f x = -4} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {1, 2, 3}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 - 5 / x), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) → v1 = -4 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {1, 2, 3}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 - 5 / x), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => finite_min_punctured(m2, n1, n2, n3)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_finite_gate_min",
+  "seed": 6,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2+2/x$ over $x\\in{1,3,5}$.",
+  "guess": "3 at x=1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 2 / x) (D : Set ℝ) (h2 : D = {1, 3, 5}) : IsLeast (f '' (D \\ {0})) 3 ∧ {x ∈ D \\ {0} | f x = 3} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 2 / x) (D : Set ℝ) (h2 : D = {1, 3, 5}), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) → v1 = 3 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 2 / x) (D : Set ℝ) (h2 : D = {1, 3, 5}), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "finite_min_punctured(m1, n3, n4, n5)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_domain_filter_min",
+  "seed": 8,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2+1/(x−1)$ over $x\\in{−2,1,2}$.",
+  "guess": "11/3 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 1 / (x - 1)) (D : Set ℝ) (h2 : D = {-2, 1, 2}) : IsLeast (f '' (D \\ {1})) (11 / 3) ∧ {x ∈ D \\ {1} | f x = 11 / 3} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 1 / (x - 1)) (D : Set ℝ) (h2 : D = {-2, 1, 2}), IsLeast (f '' (D \\ {1})) v1 ∧ {x ∈ D \\ {1} | f x = v1} = v2) → v1 = 11 / 3 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 1 / (x - 1)) (D : Set ℝ) (h2 : D = {-2, 1, 2}), IsLeast (f '' (D \\ {1})) v1 ∧ {x ∈ D \\ {1} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\(x[+−]', q) => finite_min_punctured(m1, n4, n5, n6)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_endpoint_stationary_max",
+  "seed": 9,
+  "gen": 0,
+  "question": "Maximize $f(x)=−x^2+10x$ on $[1,8]$.",
+  "guess": "25 at x=5",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 + 10 * x) (D : Set ℝ) (h2 : D = Set.Icc 1 8) : IsGreatest (f '' D) 25 ∧ {x ∈ D | f x = 25} = {5} := by\n  subst h1 h2\n  refine ⟨⟨⟨5, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sq_nonneg (x - 5)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith [sq_nonneg (x - 5)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 + 10 * x) (D : Set ℝ) (h2 : D = Set.Icc 1 8), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 25 ∧ v2 = {5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 + 10 * x) (D : Set ℝ) (h2 : D = Set.Icc 1 8), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "vertex_max_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_endpoint_stationary_max",
+  "seed": 11,
+  "gen": 0,
+  "question": "For $D=[2,9]$, compute the maximum of $−x^2+10x$.",
+  "guess": "25 at x=5",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Icc 2 9) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -x ^ 2 + 10 * x) : IsGreatest (f '' D) 25 ∧ {x ∈ D | f x = 25} = {5} := by\n  subst h1 h2\n  refine ⟨⟨⟨5, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sq_nonneg (x - 5)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith [sq_nonneg (x - 5)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Icc 2 9) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -x ^ 2 + 10 * x), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 25 ∧ v2 = {5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Icc 2 9) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -x ^ 2 + 10 * x), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => vertex_max_icc(m2, n1, n2)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_domain_filter_min",
+  "seed": 26,
+  "gen": 0,
+  "question": "For $D={−1,0,3}$, compute the feasible minimum of $x^2+1/(x+1)$.",
+  "guess": "1 at x=0",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {-1, 0, 3}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 + 1 / (x + 1)) : IsLeast (f '' (D \\ {-1})) 1 ∧ {x ∈ D \\ {-1} | f x = 1} = {0} := by\n  subst h1 h2\n  refine ⟨⟨⟨0, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {-1, 0, 3}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 + 1 / (x + 1)), IsLeast (f '' (D \\ {-1})) v1 ∧ {x ∈ D \\ {-1} | f x = v1} = v2) → v1 = 1 ∧ v2 = {0} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {-1, 0, 3}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2 + 1 / (x + 1)), IsLeast (f '' (D \\ {-1})) v1 ∧ {x ∈ D \\ {-1} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => finite_min_punctured(m2, n1, n2, n3)"
+ },
+ {
+  "stage": "65.6",
+  "lane": "assembly_domain_filter_min",
+  "seed": 39,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2+1/(x)$ over $x\\in{−5,0,1}$.",
+  "guess": "2 at x=1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 1 / x) (D : Set ℝ) (h2 : D = {-5, 0, 1}) : IsLeast (f '' (D \\ {0})) 2 ∧ {x ∈ D \\ {0} | f x = 2} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 1 / x) (D : Set ℝ) (h2 : D = {-5, 0, 1}), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) → v1 = 2 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 1 / x) (D : Set ℝ) (h2 : D = {-5, 0, 1}), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "finite_min_punctured(m1, n3, n4, n5)"
+ },
+ {
+  "stage": "66.3",
+  "lane": "boundary_no_stationary_min",
+  "seed": 1,
+  "gen": 0,
+  "question": "Minimize $f(x)=(x−3)^2$ on $[−1,2]$ using first−order gates.",
+  "guess": "1 at x=2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 3) ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2) : IsLeast (f '' D) 1 ∧ {x ∈ D | f x = 1} = {2} := by\n  subst h1 h2\n  refine ⟨⟨⟨2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 3) ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 1 ∧ v2 = {2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 3) ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\(x[+−]\\\\d+\\\\)\\\\^2', q) => quadratic_min_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "66.3",
+  "lane": "stationary_global_min",
+  "seed": 2,
+  "gen": 0,
+  "question": "Find the global minimum of the convex function $(x+5)^2−5$.",
+  "guess": "−5 at x=−5",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x + 5) ^ 2 - 5) : IsLeast (Set.range f) (-5) ∧ {x : ℝ | f x = -5} = {-5} := by\n  subst h1\n  refine ⟨⟨⟨-5, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x + 5)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x + 5)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x + 5) ^ 2 - 5), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -5 ∧ v2 = {-5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x + 5) ^ 2 - 5), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "vertex_min_range(m1)"
+ },
+ {
+  "stage": "66.3",
+  "lane": "fraction_stationary_global_min",
+  "seed": 9,
+  "gen": 0,
+  "question": "Minimize $f(x)=5x^2+4x−2$ using first−order optimality.",
+  "guess": "−14/5 at x=−2/5",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x ^ 2 + 4 * x - 2) : IsLeast (Set.range f) (-14 / 5) ∧ {x : ℝ | f x = -14 / 5} = {-2 / 5} := by\n  subst h1\n  refine ⟨⟨⟨-2 / 5, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x + 2 / 5)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x + 2 / 5)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x ^ 2 + 4 * x - 2), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -14 / 5 ∧ v2 = {-2 / 5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x ^ 2 + 4 * x - 2), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "vertex_min_range(m1)"
+ },
+ {
+  "stage": "66.3",
+  "lane": "fraction_stationary_global_min",
+  "seed": 11,
+  "gen": 0,
+  "question": "Use $f'(x)=0$ to optimize $5x^2+7x+1$ exactly.",
+  "guess": "−29/20 at x=−7/10",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x ^ 2 + 7 * x + 1) : IsLeast (Set.range f) (-29 / 20) ∧ {x : ℝ | f x = -29 / 20} = {-7 / 10} := by\n  subst h1\n  refine ⟨⟨⟨-7 / 10, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x + 7 / 10)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x + 7 / 10)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x ^ 2 + 7 * x + 1), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -29 / 20 ∧ v2 = {-7 / 10} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * x ^ 2 + 7 * x + 1), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "search(\"^Use \\\\$f'\", q) => vertex_min_range(m2)"
+ },
+ {
+  "stage": "66.3",
+  "lane": "boundary_no_stationary_min",
+  "seed": 21,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2$ on $[−7,−3]$ using first−order gates.",
+  "guess": "9 at x=−3",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)) : IsLeast (f '' D) 9 ∧ {x ∈ D | f x = 9} = {-3} := by\n  subst h1 h2\n  refine ⟨⟨⟨-3, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 9 ∧ v2 = {-3} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "quadratic_min_icc(m1, n2, n3)"
+ },
+ {
+  "stage": "66.4",
+  "lane": "absolute_shift_subgradient",
+  "seed": 1,
+  "gen": 0,
+  "question": "Minimize $f(x)=5|x−6|+6$ using subgradients.",
+  "guess": "6 at x=6",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * |x - 6| + 6) : IsLeast (Set.range f) 6 ∧ {x : ℝ | f x = 6} = {6} := by\n  subst h1\n  refine ⟨⟨⟨6, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [abs_nonneg (x - 6)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      rcases abs_cases (x - 6) with ⟨h3, h4⟩ | ⟨h3, h4⟩ <;> linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * |x - 6| + 6), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = 6 ∧ v2 = {6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 5 * |x - 6| + 6), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "abs_min_range(m1)"
+ },
+ {
+  "stage": "66.4",
+  "lane": "max_affine_subgradient",
+  "seed": 9,
+  "gen": 0,
+  "question": "Use the max−affine subgradient gate for $\\max(x+3,−x−1)$.",
+  "guess": "1 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => max (x + 3) (-x - 1)) : IsLeast (Set.range f) 1 ∧ {x : ℝ | f x = 1} = {-2} := by\n  subst h1\n  refine ⟨⟨⟨-2, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    linarith [le_max_left (x + 3) (-x - 1), le_max_right (x + 3) (-x - 1)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      rcases le_total (x + 3) (-x - 1) with h3 | h3\n      · rw [max_eq_right h3] at h2\n        linarith\n      · rw [max_eq_left h3] at h2\n        linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => max (x + 3) (-x - 1)), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = 1 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => max (x + 3) (-x - 1)), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "max_affine_min_range(m1)"
+ },
+ {
+  "stage": "66.5",
+  "lane": "box_projection",
+  "seed": 1,
+  "gen": 0,
+  "question": "Find $\\Pi_D(7,2)$ for $D=[4,5]\\times[−1,0]$.",
+  "guess": "(5,0)",
+  "body": "import Mathlib\ntheorem t (z : ℝ × ℝ) (h1 : z = (7, 2)) (D : Set (ℝ × ℝ)) (h2 : D = Set.Icc 4 5 ×ˢ Set.Icc (-1) 0) : {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {(5, 0)} := by\n  subst h1 h2\n  ext ⟨p1, p2⟩\n  simp only [Set.mem_setOf_eq, Set.mem_prod, Set.mem_Icc, Set.mem_singleton_iff, Prod.mk.injEq, Prod.forall]\n  constructor\n  · rintro ⟨⟨⟨h3, h4⟩, h5, h6⟩, h7⟩\n    have h8 := h7 5 p2 ⟨⟨by norm_num, by norm_num⟩, h5, h6⟩\n    have h9 := h7 p1 0 ⟨⟨h3, h4⟩, by norm_num, by norm_num⟩\n    constructor\n    · nlinarith\n    · nlinarith\n  · rintro ⟨rfl, rfl⟩\n    refine ⟨⟨⟨by norm_num, by norm_num⟩, by norm_num, by norm_num⟩, ?_⟩\n    rintro q1 q2 ⟨⟨h10, h11⟩, h12, h13⟩\n    nlinarith",
+  "checks": "theorem u : ∀ (v1 : ℝ × ℝ), (∀ (z : ℝ × ℝ) (h1 : z = (7, 2)) (D : Set (ℝ × ℝ)) (h2 : D = Set.Icc 4 5 ×ˢ Set.Icc (-1) 0), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) → v1 = (5, 0) := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl _ rfl).symm.trans (t _ rfl _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (z : ℝ × ℝ) (h1 : z = (7, 2)) (D : Set (ℝ × ℝ)) (h2 : D = Set.Icc 4 5 ×ˢ Set.Icc (-1) 0), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) = ((ℝ × ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "box_projection(n1, n2, n3, n4, n5, n6)"
+ },
+ {
+  "stage": "66.5",
+  "lane": "line_projection",
+  "seed": 5,
+  "gen": 0,
+  "question": "Compute $\\Pi_{x=y}(5,−1)$ exactly.",
+  "guess": "(2,2)",
+  "body": "import Mathlib\ntheorem t (z : ℝ × ℝ) (h1 : z = (5, -1)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | x = y}) : {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {(2, 2)} := by\n  subst h1 h2\n  ext ⟨p1, p2⟩\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq, Prod.forall]\n  constructor\n  · rintro ⟨rfl, h4⟩\n    have h5 := h4 2 2 rfl\n    constructor\n    · nlinarith [sq_nonneg (p1 - 2)]\n    · nlinarith [sq_nonneg (p1 - 2)]\n  · rintro ⟨rfl, rfl⟩\n    refine ⟨rfl, ?_⟩\n    rintro q1 q2 rfl\n    nlinarith [sq_nonneg (q1 - 2)]",
+  "checks": "theorem u : ∀ (v1 : ℝ × ℝ), (∀ (z : ℝ × ℝ) (h1 : z = (5, -1)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | x = y}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) → v1 = (2, 2) := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl _ rfl).symm.trans (t _ rfl _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (z : ℝ × ℝ) (h1 : z = (5, -1)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | x = y}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) = ((ℝ × ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "diagonal_projection(n1, n2)"
+ },
+ {
+  "stage": "66.5",
+  "lane": "hyperplane_projection",
+  "seed": 9,
+  "gen": 0,
+  "question": "Compute the affine hyperplane projection of $(−4,−4)$ onto $3x+2y=−2$.",
+  "guess": "(2/13,−16/13)",
+  "body": "import Mathlib\ntheorem t (z : ℝ × ℝ) (h1 : z = (-4, -4)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | 3 * x + 2 * y = -2}) : {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {(2 / 13, -16 / 13)} := by\n  subst h1 h2\n  ext ⟨p1, p2⟩\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq, Prod.forall]\n  constructor\n  · rintro ⟨h3, h4⟩\n    have h5 := h4 (2 / 13) (-16 / 13) (by norm_num)\n    constructor\n    · nlinarith [sq_nonneg (p1 - 2 / 13), sq_nonneg (p2 + 16 / 13)]\n    · nlinarith [sq_nonneg (p1 - 2 / 13), sq_nonneg (p2 + 16 / 13)]\n  · rintro ⟨rfl, rfl⟩\n    refine ⟨by norm_num, ?_⟩\n    rintro q1 q2 h6\n    nlinarith [sq_nonneg (q1 - 2 / 13), sq_nonneg (q2 + 16 / 13)]",
+  "checks": "theorem u : ∀ (v1 : ℝ × ℝ), (∀ (z : ℝ × ℝ) (h1 : z = (-4, -4)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | 3 * x + 2 * y = -2}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) → v1 = (2 / 13, -16 / 13) := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl _ rfl).symm.trans (t _ rfl _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (z : ℝ × ℝ) (h1 : z = (-4, -4)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | 3 * x + 2 * y = -2}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) = ((ℝ × ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "search('\\\\dx\\\\+\\\\dy=', q) => hyperplane_projection_ab(n1, n2, n3, n4, n5)"
+ },
+ {
+  "stage": "66.5",
+  "lane": "hyperplane_projection",
+  "seed": 24,
+  "gen": 0,
+  "question": "Project $z=(−4,−3)$ onto the hyperplane $3x+y=−3$.",
+  "guess": "(−2/5,−9/5)",
+  "body": "import Mathlib\ntheorem t (z : ℝ × ℝ) (h1 : z = (-4, -3)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | 3 * x + y = -3}) : {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {(-2 / 5, -9 / 5)} := by\n  subst h1 h2\n  ext ⟨p1, p2⟩\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq, Prod.forall]\n  constructor\n  · rintro ⟨h3, h4⟩\n    have h5 := h4 (-2 / 5) (-9 / 5) (by norm_num)\n    constructor\n    · nlinarith [sq_nonneg (p1 + 2 / 5), sq_nonneg (p2 + 9 / 5)]\n    · nlinarith [sq_nonneg (p1 + 2 / 5), sq_nonneg (p2 + 9 / 5)]\n  · rintro ⟨rfl, rfl⟩\n    refine ⟨by norm_num, ?_⟩\n    rintro q1 q2 h6\n    nlinarith [sq_nonneg (q1 + 2 / 5), sq_nonneg (q2 + 9 / 5)]",
+  "checks": "theorem u : ∀ (v1 : ℝ × ℝ), (∀ (z : ℝ × ℝ) (h1 : z = (-4, -3)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | 3 * x + y = -3}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) → v1 = (-2 / 5, -9 / 5) := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl _ rfl).symm.trans (t _ rfl _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (z : ℝ × ℝ) (h1 : z = (-4, -3)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | 3 * x + y = -3}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) = ((ℝ × ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "search('\\\\dx\\\\+y=', q) => hyperplane_projection_a(n1, n2, n3, n4)"
+ },
+ {
+  "stage": "66.5",
+  "lane": "hyperplane_projection",
+  "seed": 25,
+  "gen": 0,
+  "question": "Project $z=(4,1)$ onto the hyperplane $x+y=−2$.",
+  "guess": "(1/2,−5/2)",
+  "body": "import Mathlib\ntheorem t (z : ℝ × ℝ) (h1 : z = (4, 1)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | x + y = -2}) : {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {(1 / 2, -5 / 2)} := by\n  subst h1 h2\n  ext ⟨p1, p2⟩\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff, Prod.mk.injEq, Prod.forall]\n  constructor\n  · rintro ⟨h3, h4⟩\n    have h5 := h4 (1 / 2) (-5 / 2) (by norm_num)\n    constructor\n    · nlinarith [sq_nonneg (p1 - 1 / 2), sq_nonneg (p2 + 5 / 2)]\n    · nlinarith [sq_nonneg (p1 - 1 / 2), sq_nonneg (p2 + 5 / 2)]\n  · rintro ⟨rfl, rfl⟩\n    refine ⟨by norm_num, ?_⟩\n    rintro q1 q2 h6\n    nlinarith [sq_nonneg (q1 - 1 / 2), sq_nonneg (q2 + 5 / 2)]",
+  "checks": "theorem u : ∀ (v1 : ℝ × ℝ), (∀ (z : ℝ × ℝ) (h1 : z = (4, 1)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | x + y = -2}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) → v1 = (1 / 2, -5 / 2) := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 ((h _ rfl _ rfl).symm.trans (t _ rfl _ rfl))\ntheorem ht : type_of% (fun v1 => ∀ (z : ℝ × ℝ) (h1 : z = (4, 1)) (D : Set (ℝ × ℝ)) (h2 : D = {(x, y) : ℝ × ℝ | x + y = -2}), {p ∈ D | ∀ q ∈ D, (z.1 - p.1) ^ 2 + (z.2 - p.2) ^ 2 ≤ (z.1 - q.1) ^ 2 + (z.2 - q.2) ^ 2} = {v1}) = ((ℝ × ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "hyperplane_projection_unit(n1, n2, n3)"
+ },
+ {
+  "stage": "66.6",
+  "lane": "assembly_convex_boundary",
+  "seed": 1,
+  "gen": 0,
+  "question": "Minimize $f(x)=(x−3)^2$ on $[−1,2]$.",
+  "guess": "1 at x=2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 3) ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2) : IsLeast (f '' D) 1 ∧ {x ∈ D | f x = 1} = {2} := by\n  subst h1 h2\n  refine ⟨⟨⟨2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 3) ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 1 ∧ v2 = {2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 3) ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-1) 2), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\(x[+−]\\\\d+\\\\)\\\\^2', q) => quadratic_min_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "66.6",
+  "lane": "assembly_convex_stationary",
+  "seed": 2,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2−6x−1$ over $R$.",
+  "guess": "−10 at x=3",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - 6 * x - 1) : IsLeast (Set.range f) (-10) ∧ {x : ℝ | f x = -10} = {3} := by\n  subst h1\n  refine ⟨⟨⟨3, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl⟩\n    nlinarith [sq_nonneg (x - 3)]\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n    constructor\n    · intro h2\n      nlinarith [sq_nonneg (x - 3)]\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - 6 * x - 1), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) → v1 = -10 ∧ v2 = {3} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl).1.unique (t _ rfl).1\n  exact ⟨rfl, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - 6 * x - 1), IsLeast (Set.range f) v1 ∧ {x : ℝ | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "vertex_min_range(m1)"
+ },
+ {
+  "stage": "66.6",
+  "lane": "assembly_abs_subgradient",
+  "seed": 5,
+  "gen": 0,
+  "question": "Minimize $f(x)=3|x−4|$ on $[3,8]$.",
+  "guess": "0 at x=4",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 3 * |x - 4|) (D : Set ℝ) (h2 : D = Set.Icc 3 8) : IsLeast (f '' D) 0 ∧ {x ∈ D | f x = 0} = {4} := by\n  subst h1 h2\n  refine ⟨⟨⟨4, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    rcases abs_cases (x - 4) with ⟨h5, h6⟩ | ⟨h5, h6⟩ <;> linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      rcases abs_cases (x - 4) with ⟨h8, h9⟩ | ⟨h8, h9⟩ <;> linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 3 * |x - 4|) (D : Set ℝ) (h2 : D = Set.Icc 3 8), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 0 ∧ v2 = {4} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 3 * |x - 4|) (D : Set ℝ) (h2 : D = Set.Icc 3 8), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "len(n) == 4 => abs_min_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "66.6",
+  "lane": "assembly_convex_boundary",
+  "seed": 21,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2$ on $[−7,−3]$.",
+  "guess": "9 at x=−3",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)) : IsLeast (f '' D) 9 ∧ {x ∈ D | f x = 9} = {-3} := by\n  subst h1 h2\n  refine ⟨⟨⟨-3, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 9 ∧ v2 = {-3} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "quadratic_min_icc(m1, n2, n3)"
+ },
+ {
+  "stage": "66.6",
+  "lane": "assembly_abs_subgradient",
+  "seed": 36,
+  "gen": 0,
+  "question": "Minimize $f(x)=|x+4|$ on $[−7,−3]$.",
+  "guess": "0 at x=−4",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => |x + 4|) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)) : IsLeast (f '' D) 0 ∧ {x ∈ D | f x = 0} = {-4} := by\n  subst h1 h2\n  refine ⟨⟨⟨-4, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    rcases abs_cases (x + 4) with ⟨h5, h6⟩ | ⟨h5, h6⟩ <;> linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      rcases abs_cases (x + 4) with ⟨h8, h9⟩ | ⟨h8, h9⟩ <;> linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => |x + 4|) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 0 ∧ v2 = {-4} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => |x + 4|) (D : Set ℝ) (h2 : D = Set.Icc (-7) (-3)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "abs_min_icc(m1, n2, n3)"
+ },
+ {
+  "stage": "71.12",
+  "lane": "verified_goal_sibling_71_12",
+  "seed": 1,
+  "gen": 0,
+  "question": "Let a_n=(3n-2)/(4n+3) for n≥1. Find the least N≥1 such that |a_n-L|<1/50 for every n≥N, where L is the limit of a_n.",
+  "guess": "53",
+  "body": "import Mathlib\ntheorem t : IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → |(3 * (n : ℚ) - 2) / (4 * n + 3) - 3 / 4| < 1 / 50} 53 := by\n  refine ⟨⟨by norm_num, fun (n : ℕ) h1 => ?_⟩, fun (M : ℕ) ⟨_, h2⟩ => ?_⟩\n  · have h3 : (53 : ℚ) ≤ n := by exact_mod_cast h1\n    have h4 : (0 : ℚ) < 4 * n + 3 := by positivity\n    rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ h4, div_lt_iff₀ h4]\n    constructor <;> nlinarith\n  · by_contra h3\n    have h4 := h2 52 (by omega)\n    norm_num [abs_lt] at h4",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → |(3 * (n : ℚ) - 2) / (4 * n + 3) - 3 / 4| < 1 / 50} v1) → v1 = 53 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → |(3 * (n : ℚ) - 2) / (4 * n + 3) - 3 / 4| < 1 / 50} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search(r\"\\dn-\", q) => epsilon_tail_least_n_minus(n1, n2, n3, n4, n8)"
+ },
+ {
+  "stage": "71.12",
+  "lane": "verified_goal_sibling_71_12",
+  "seed": 3,
+  "gen": 0,
+  "question": "Let a_n=(3n+2)/(4n+1) for n≥1. Find the least N≥1 such that |a_n-L|<1/100 for every n≥N, where L is the limit of a_n.",
+  "guess": "32",
+  "body": "import Mathlib\ntheorem t : IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → |(3 * (n : ℚ) + 2) / (4 * n + 1) - 3 / 4| < 1 / 100} 32 := by\n  refine ⟨⟨by norm_num, fun (n : ℕ) h1 => ?_⟩, fun (M : ℕ) ⟨_, h2⟩ => ?_⟩\n  · have h3 : (32 : ℚ) ≤ n := by exact_mod_cast h1\n    have h4 : (0 : ℚ) < 4 * n + 1 := by positivity\n    rw [abs_lt, lt_sub_iff_add_lt, sub_lt_iff_lt_add, lt_div_iff₀ h4, div_lt_iff₀ h4]\n    constructor <;> nlinarith\n  · by_contra h3\n    have h4 := h2 31 (by omega)\n    norm_num [abs_lt] at h4",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → |(3 * (n : ℚ) + 2) / (4 * n + 1) - 3 / 4| < 1 / 100} v1) → v1 = 32 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → |(3 * (n : ℚ) + 2) / (4 * n + 1) - 3 / 4| < 1 / 100} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "epsilon_tail_least_n(n1, n2, n3, n4, n8)"
+ },
+ {
+  "stage": "71.13",
+  "lane": "verified_goal_sibling_71_13",
+  "seed": 1,
+  "gen": 0,
+  "question": "A sequence satisfies |a_n|≤5/n for every n≥1. Find the least N≥1 such that 5/n<1/300 for every n≥N.",
+  "guess": "1,501",
+  "body": "import Mathlib\ntheorem t : IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → (5 : ℚ) / n < 1 / 300} 1501 := by\n  refine ⟨⟨by norm_num, fun (n : ℕ) h1 => ?_⟩, fun (M : ℕ) ⟨_, h2⟩ => ?_⟩\n  · have h3 : (1501 : ℚ) ≤ n := by exact_mod_cast h1\n    rw [div_lt_div_iff₀ (by linarith) (by norm_num)]\n    linarith\n  · by_contra h3\n    have h4 := h2 1500 (by omega)\n    norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → (5 : ℚ) / n < 1 / 300} v1) → v1 = 1501 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {N : ℕ | 1 ≤ N ∧ ∀ n : ℕ, N ≤ n → (5 : ℚ) / n < 1 / 300} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "squeeze_least_n(n1, n6)"
+ },
+ {
+  "stage": "71.15",
+  "lane": "verified_goal_sibling_71_15",
+  "seed": 1,
+  "gen": 0,
+  "question": "A sequence satisfies |a_m-a_n|≤5/(K+1) for every K≥0 and all m,n≥K. Find the least N≥0 such that 5/(N+1)<1/300.",
+  "guess": "1,500",
+  "body": "import Mathlib\ntheorem t : IsLeast {N : ℕ | (5 : ℚ) / (N + 1) < 1 / 300} 1500 := by\n  refine ⟨by norm_num, fun (M : ℕ) h1 => ?_⟩\n  by_contra h2\n  have h3 : (M : ℚ) + 1 ≤ 1500 := by exact_mod_cast (by omega : M + 1 ≤ 1500)\n  rw [Set.mem_setOf_eq, div_lt_div_iff₀ (by positivity) (by norm_num)] at h1\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {N : ℕ | (5 : ℚ) / (N + 1) < 1 / 300} v1) → v1 = 1500 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {N : ℕ | (5 : ℚ) / (N + 1) < 1 / 300} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "cauchy_least_n(n1, n8)"
+ },
+ {
+  "stage": "71.16",
+  "lane": "verified_goal_sibling_71_16",
+  "seed": 1,
+  "gen": 0,
+  "question": "Let a_n=(-1)^n(3+19/n) for n≥1. Find sup a_n and inf a_n over n≥28. Give them as (sup, inf).",
+  "guess": "(103/28, −106/29)",
+  "body": "import Mathlib\ntheorem t : IsLUB {v : ℝ | ∃ n : ℕ, 28 ≤ n ∧ v = (-1) ^ n * (3 + 19 / n)} (103 / 28) ∧ IsGLB {v : ℝ | ∃ n : ℕ, 28 ≤ n ∧ v = (-1) ^ n * (3 + 19 / n)} (-106 / 29) := by\n  refine ⟨IsGreatest.isLUB ⟨⟨28, by norm_num, by norm_num⟩, ?_⟩, IsLeast.isGLB ⟨⟨29, by norm_num, by norm_num⟩, ?_⟩⟩\n  · rintro x ⟨n, h1, rfl⟩\n    rcases Nat.even_or_odd n with h2 | h2\n    · have h3 : (28 : ℝ) ≤ n := by exact_mod_cast (by obtain ⟨k, h4⟩ := h2; omega : 28 ≤ n)\n      have h5 : (19 : ℝ) / n ≤ 19 / 28 := div_le_div_of_nonneg_left (by norm_num) (by norm_num) h3\n      rw [h2.neg_one_pow]\n      linarith\n    · have h6 : (0 : ℝ) ≤ 19 / n := by positivity\n      rw [h2.neg_one_pow]\n      linarith\n  · rintro x ⟨n, h7, rfl⟩\n    rcases Nat.even_or_odd n with h8 | h8\n    · have h9 : (0 : ℝ) ≤ 19 / n := by positivity\n      rw [h8.neg_one_pow]\n      linarith\n    · have h10 : (29 : ℝ) ≤ n := by exact_mod_cast (by obtain ⟨k, h11⟩ := h8; omega : 29 ≤ n)\n      have h12 : (19 : ℝ) / n ≤ 19 / 29 := div_le_div_of_nonneg_left (by norm_num) (by norm_num) h10\n      rw [h8.neg_one_pow]\n      linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (IsLUB {v : ℝ | ∃ n : ℕ, 28 ≤ n ∧ v = (-1) ^ n * (3 + 19 / n)} v1 ∧ IsGLB {v : ℝ | ∃ n : ℕ, 28 ≤ n ∧ v = (-1) ^ n * (3 + 19 / n)} v2) → v1 = 103 / 28 ∧ v2 = -106 / 29 := by\n  intro v1 v2 h\n  exact ⟨h.1.unique t.1, h.2.unique t.2⟩\ntheorem ht : type_of% (fun v1 v2 => IsLUB {v : ℝ | ∃ n : ℕ, 28 ≤ n ∧ v = (-1) ^ n * (3 + 19 / n)} v1 ∧ IsGLB {v : ℝ | ∃ n : ℕ, 28 ≤ n ∧ v = (-1) ^ n * (3 + 19 / n)} v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "alternating_sup_inf(n2, n3, n5)"
+ },
+ {
+  "stage": "71.18",
+  "lane": "verified_goal_sibling_71_18",
+  "seed": 1,
+  "gen": 0,
+  "question": "Let c_n=1/(an+b) with a=3, b=9, and let S=Σ_(n≥1)(-1)^(n+1)c_n. The alternating series estimate bounds |S-S_15|, where S_15 is the sum of the first 15 terms, by the first omitted term. Give that bound.",
+  "guess": "1/57",
+  "body": "import Mathlib\ntheorem t (c : ℕ → ℝ) (h1 : c = fun n : ℕ => 1 / (3 * (n : ℝ) + 9)) (S : ℝ) (h2 : Filter.Tendsto (fun m : ℕ => ∑ i ∈ Finset.range m, (-1) ^ i * c (i + 1)) Filter.atTop (nhds S)) : |S - ∑ i ∈ Finset.range 15, (-1) ^ i * c (i + 1)| ≤ c (15 + 1) ∧ c (15 + 1) = 1 / 57 := by\n  subst h1\n  have h3 : Antitone (fun i : ℕ => 1 / (3 * ((i + 1 : ℕ) : ℝ) + 9)) := fun (i j : ℕ) h4 => by\n    dsimp only\n    gcongr\n  have h5 := h3.tendsto_le_alternating_series h2 7\n  have h6 := h3.alternating_series_le_tendsto h2 8\n  refine ⟨?_, by norm_num⟩\n  norm_num [Finset.sum_range_succ] at h5 h6 ⊢\n  rw [abs_le]\n  constructor <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (c : ℕ → ℝ) (h1 : c = fun n : ℕ => 1 / (3 * (n : ℝ) + 9)) (S : ℝ) (h2 : Filter.Tendsto (fun m : ℕ => ∑ i ∈ Finset.range m, (-1) ^ i * c (i + 1)) Filter.atTop (nhds S)), |S - ∑ i ∈ Finset.range 15, (-1) ^ i * c (i + 1)| ≤ c (15 + 1) ∧ c (15 + 1) = v1) → v1 = 1 / 57 := by\n  intro v1 h\n  have h1 : ∀ a b : ℝ, 0 < a → 0 ≤ b → ∃ S : ℝ, Filter.Tendsto (fun m : ℕ => ∑ i ∈ Finset.range m, (-1) ^ i * (fun n : ℕ => 1 / (a * (n : ℝ) + b)) (i + 1)) Filter.atTop (nhds S) := by\n    intro a b h2 h3\n    refine Antitone.tendsto_alternating_series_of_tendsto_zero (fun i j h4 => ?_) ?_\n    · have h5 : (1 : ℝ) ≤ ((i + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : 1 ≤ i + 1)\n      have h6 : ((i + 1 : ℕ) : ℝ) ≤ ((j + 1 : ℕ) : ℝ) := by exact_mod_cast (by omega : i + 1 ≤ j + 1)\n      exact one_div_le_one_div_of_le (by nlinarith) (by nlinarith)\n    · exact tendsto_const_nhds.div_atTop (Filter.tendsto_atTop_add_const_right _ b ((tendsto_natCast_atTop_atTop.comp (Filter.tendsto_add_atTop_nat 1)).const_mul_atTop h2))\n  exact (h1 _ _ (by norm_num) (by norm_num)).elim fun S h2 => (h _ rfl S h2).2.symm.trans (t _ rfl S h2).2\ntheorem ht : type_of% (fun v1 => ∀ (c : ℕ → ℝ) (h1 : c = fun n : ℕ => 1 / (3 * (n : ℝ) + 9)) (S : ℝ) (h2 : Filter.Tendsto (fun m : ℕ => ∑ i ∈ Finset.range m, (-1) ^ i * c (i + 1)) Filter.atTop (nhds S)), |S - ∑ i ∈ Finset.range 15, (-1) ^ i * c (i + 1)| ≤ c (15 + 1) ∧ c (15 + 1) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "alternating_error_bound(n2, n3, n7)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 1,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥0)(x+5)^(2n)/(121^n).",
+  "guess": "11",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x + 5| < 11 → Summable (fun n : ℕ => (x + 5) ^ (2 * n) / 121 ^ n)) ∧ ∀ x : ℝ, 11 < |x + 5| → ¬ Summable (fun n : ℕ => (x + 5) ^ (2 * n) / 121 ^ n) := by\n  simp_rw [pow_mul, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : (x + 5) ^ 2 < 121 := by nlinarith [abs_lt.1 h1]\n    exact summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)\n  · intro x h1\n    have h2 : 121 < (x + 5) ^ 2 := by rw [← sq_abs]; nlinarith\n    rw [summable_geometric_iff_norm_lt_one, Real.norm_eq_abs, abs_of_nonneg (by positivity), div_lt_one (by norm_num)]\n    linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x + 5| < v1 → Summable (fun n : ℕ => (x + 5) ^ (2 * n) / 121 ^ n)) ∧ ∀ x : ℝ, v1 < |x + 5| → ¬ Summable (fun n : ℕ => (x + 5) ^ (2 * n) / 121 ^ n)) → v1 = 11 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 11) ∧ ¬ (11 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 11 with h4 | h4 | h4\n  · have h5 : max v1 0 < 11 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 11) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 11) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x + 5| < v1 → Summable (fun n : ℕ => (x + 5) ^ (2 * n) / 121 ^ n)) ∧ ∀ x : ℝ, v1 < |x + 5| → ¬ Summable (fun n : ℕ => (x + 5) ^ (2 * n) / 121 ^ n)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x+\" in q and \"/(n\" not in q => series_radius_plus_plain(n2, n3, n4)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 3,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥1)(x+2)^(2n)/(n^2*121^n).",
+  "guess": "11",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x + 2| < 11 → Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n ^ 2 * 121 ^ n))) ∧ ∀ x : ℝ, 11 < |x + 2| → ¬ Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n ^ 2 * 121 ^ n)) := by\n  simp_rw [pow_mul, div_mul_eq_div_div_swap, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : (x + 2) ^ 2 < 121 := by nlinarith [abs_lt.1 h1]\n    exact (summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)).of_nonneg_of_le (fun n : ℕ => by positivity) (fun n : ℕ => by exact_mod_cast div_nat_le_self_of_nonnneg (by positivity) (n ^ 2))\n  · intro x h1 h2\n    have h3 : 121 < (x + 2) ^ 2 := by rw [← sq_abs]; nlinarith\n    obtain ⟨n, h4, h5⟩ := (((h2.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt 2 ((one_lt_div (by norm_num)).2 h3))).eventually_lt_const ((mul_zero 0).trans_lt one_pos)).and (Filter.eventually_ne_atTop 0)).exists\n    exact h4.ne (by field_simp)",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x + 2| < v1 → Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n ^ 2 * 121 ^ n))) ∧ ∀ x : ℝ, v1 < |x + 2| → ¬ Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n ^ 2 * 121 ^ n))) → v1 = 11 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 11) ∧ ¬ (11 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 11 with h4 | h4 | h4\n  · have h5 : max v1 0 < 11 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 11) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 11) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x + 2| < v1 → Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n ^ 2 * 121 ^ n))) ∧ ∀ x : ℝ, v1 < |x + 2| → ¬ Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n ^ 2 * 121 ^ n))) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x+\" in q and \"/(n^\" in q => series_radius_plus_n2(n2, n3, n4, n5)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 6,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥1)(x-9)^(2n)/(n*9^n).",
+  "guess": "3",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x - 9| < 3 → Summable (fun n : ℕ => (x - 9) ^ (2 * n) / (n * 9 ^ n))) ∧ ∀ x : ℝ, 3 < |x - 9| → ¬ Summable (fun n : ℕ => (x - 9) ^ (2 * n) / (n * 9 ^ n)) := by\n  simp_rw [pow_mul, div_mul_eq_div_div_swap, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : (x - 9) ^ 2 < 9 := by nlinarith [abs_lt.1 h1]\n    exact (summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)).of_nonneg_of_le (fun n : ℕ => by positivity) (fun n : ℕ => div_nat_le_self_of_nonnneg (by positivity) n)\n  · intro x h1 h2\n    have h3 : 9 < (x - 9) ^ 2 := by rw [← sq_abs]; nlinarith\n    obtain ⟨n, h4, h5⟩ := (((h2.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt 1 ((one_lt_div (by norm_num)).2 h3))).eventually_lt_const ((mul_zero 0).trans_lt one_pos)).and (Filter.eventually_ne_atTop 0)).exists\n    exact h4.ne (by field_simp)",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x - 9| < v1 → Summable (fun n : ℕ => (x - 9) ^ (2 * n) / (n * 9 ^ n))) ∧ ∀ x : ℝ, v1 < |x - 9| → ¬ Summable (fun n : ℕ => (x - 9) ^ (2 * n) / (n * 9 ^ n))) → v1 = 3 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 3) ∧ ¬ (3 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 3 with h4 | h4 | h4\n  · have h5 : max v1 0 < 3 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 3) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 3) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x - 9| < v1 → Summable (fun n : ℕ => (x - 9) ^ (2 * n) / (n * 9 ^ n))) ∧ ∀ x : ℝ, v1 < |x - 9| → ¬ Summable (fun n : ℕ => (x - 9) ^ (2 * n) / (n * 9 ^ n))) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x-\" in q and \"/(n*\" in q => series_radius_minus_n(n2, n3, n4)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 8,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥1)(x+2)^(2n)/(n*49^n).",
+  "guess": "7",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x + 2| < 7 → Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n * 49 ^ n))) ∧ ∀ x : ℝ, 7 < |x + 2| → ¬ Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n * 49 ^ n)) := by\n  simp_rw [pow_mul, div_mul_eq_div_div_swap, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : (x + 2) ^ 2 < 49 := by nlinarith [abs_lt.1 h1]\n    exact (summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)).of_nonneg_of_le (fun n : ℕ => by positivity) (fun n : ℕ => div_nat_le_self_of_nonnneg (by positivity) n)\n  · intro x h1 h2\n    have h3 : 49 < (x + 2) ^ 2 := by rw [← sq_abs]; nlinarith\n    obtain ⟨n, h4, h5⟩ := (((h2.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt 1 ((one_lt_div (by norm_num)).2 h3))).eventually_lt_const ((mul_zero 0).trans_lt one_pos)).and (Filter.eventually_ne_atTop 0)).exists\n    exact h4.ne (by field_simp)",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x + 2| < v1 → Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n * 49 ^ n))) ∧ ∀ x : ℝ, v1 < |x + 2| → ¬ Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n * 49 ^ n))) → v1 = 7 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 7) ∧ ¬ (7 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 7 with h4 | h4 | h4\n  · have h5 : max v1 0 < 7 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 7) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 7) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x + 2| < v1 → Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n * 49 ^ n))) ∧ ∀ x : ℝ, v1 < |x + 2| → ¬ Summable (fun n : ℕ => (x + 2) ^ (2 * n) / (n * 49 ^ n))) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x+\" in q and \"/(n*\" in q => series_radius_plus_n(n2, n3, n4)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 12,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥1)(x-6)^(2n)/(n^2*36^n).",
+  "guess": "6",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x - 6| < 6 → Summable (fun n : ℕ => (x - 6) ^ (2 * n) / (n ^ 2 * 36 ^ n))) ∧ ∀ x : ℝ, 6 < |x - 6| → ¬ Summable (fun n : ℕ => (x - 6) ^ (2 * n) / (n ^ 2 * 36 ^ n)) := by\n  simp_rw [pow_mul, div_mul_eq_div_div_swap, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : (x - 6) ^ 2 < 36 := by nlinarith [abs_lt.1 h1]\n    exact (summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)).of_nonneg_of_le (fun n : ℕ => by positivity) (fun n : ℕ => by exact_mod_cast div_nat_le_self_of_nonnneg (by positivity) (n ^ 2))\n  · intro x h1 h2\n    have h3 : 36 < (x - 6) ^ 2 := by rw [← sq_abs]; nlinarith\n    obtain ⟨n, h4, h5⟩ := (((h2.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt 2 ((one_lt_div (by norm_num)).2 h3))).eventually_lt_const ((mul_zero 0).trans_lt one_pos)).and (Filter.eventually_ne_atTop 0)).exists\n    exact h4.ne (by field_simp)",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x - 6| < v1 → Summable (fun n : ℕ => (x - 6) ^ (2 * n) / (n ^ 2 * 36 ^ n))) ∧ ∀ x : ℝ, v1 < |x - 6| → ¬ Summable (fun n : ℕ => (x - 6) ^ (2 * n) / (n ^ 2 * 36 ^ n))) → v1 = 6 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 6) ∧ ¬ (6 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 6 with h4 | h4 | h4\n  · have h5 : max v1 0 < 6 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 6) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 6) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x - 6| < v1 → Summable (fun n : ℕ => (x - 6) ^ (2 * n) / (n ^ 2 * 36 ^ n))) ∧ ∀ x : ℝ, v1 < |x - 6| → ¬ Summable (fun n : ℕ => (x - 6) ^ (2 * n) / (n ^ 2 * 36 ^ n))) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x-\" in q and \"/(n^\" in q => series_radius_minus_n2(n2, n3, n4, n5)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 23,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥0)(x)^(2n)/(9^n).",
+  "guess": "3",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x| < 3 → Summable (fun n : ℕ => x ^ (2 * n) / 9 ^ n)) ∧ ∀ x : ℝ, 3 < |x| → ¬ Summable (fun n : ℕ => x ^ (2 * n) / 9 ^ n) := by\n  simp_rw [pow_mul, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : x ^ 2 < 9 := by nlinarith [abs_lt.1 h1]\n    exact summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)\n  · intro x h1\n    have h2 : 9 < x ^ 2 := by rw [← sq_abs]; nlinarith\n    rw [summable_geometric_iff_norm_lt_one, Real.norm_eq_abs, abs_of_nonneg (by positivity), div_lt_one (by norm_num)]\n    linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x| < v1 → Summable (fun n : ℕ => x ^ (2 * n) / 9 ^ n)) ∧ ∀ x : ℝ, v1 < |x| → ¬ Summable (fun n : ℕ => x ^ (2 * n) / 9 ^ n)) → v1 = 3 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 3) ∧ ¬ (3 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 3 with h4 | h4 | h4\n  · have h5 : max v1 0 < 3 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 3) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 3) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x| < v1 → Summable (fun n : ℕ => x ^ (2 * n) / 9 ^ n)) ∧ ∀ x : ℝ, v1 < |x| → ¬ Summable (fun n : ℕ => x ^ (2 * n) / 9 ^ n)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x)\" in q and \"/(n\" not in q => series_radius_none_plain(n2, n3)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 24,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥0)(x-3)^(2n)/(121^n).",
+  "guess": "11",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x - 3| < 11 → Summable (fun n : ℕ => (x - 3) ^ (2 * n) / 121 ^ n)) ∧ ∀ x : ℝ, 11 < |x - 3| → ¬ Summable (fun n : ℕ => (x - 3) ^ (2 * n) / 121 ^ n) := by\n  simp_rw [pow_mul, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : (x - 3) ^ 2 < 121 := by nlinarith [abs_lt.1 h1]\n    exact summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)\n  · intro x h1\n    have h2 : 121 < (x - 3) ^ 2 := by rw [← sq_abs]; nlinarith\n    rw [summable_geometric_iff_norm_lt_one, Real.norm_eq_abs, abs_of_nonneg (by positivity), div_lt_one (by norm_num)]\n    linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x - 3| < v1 → Summable (fun n : ℕ => (x - 3) ^ (2 * n) / 121 ^ n)) ∧ ∀ x : ℝ, v1 < |x - 3| → ¬ Summable (fun n : ℕ => (x - 3) ^ (2 * n) / 121 ^ n)) → v1 = 11 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 11) ∧ ¬ (11 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 11 with h4 | h4 | h4\n  · have h5 : max v1 0 < 11 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 11) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 11) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x - 3| < v1 → Summable (fun n : ℕ => (x - 3) ^ (2 * n) / 121 ^ n)) ∧ ∀ x : ℝ, v1 < |x - 3| → ¬ Summable (fun n : ℕ => (x - 3) ^ (2 * n) / 121 ^ n)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x-\" in q and \"/(n\" not in q => series_radius_minus_plain(n2, n3, n4)"
+ },
+ {
+  "stage": "71.19",
+  "lane": "verified_goal_sibling_71_19",
+  "seed": 60,
+  "gen": 0,
+  "question": "Find the radius of convergence R of the power series Σ_(n≥1)(x)^(2n)/(n^2*36^n).",
+  "guess": "6",
+  "body": "import Mathlib\ntheorem t : (∀ x : ℝ, |x| < 6 → Summable (fun n : ℕ => x ^ (2 * n) / (n ^ 2 * 36 ^ n))) ∧ ∀ x : ℝ, 6 < |x| → ¬ Summable (fun n : ℕ => x ^ (2 * n) / (n ^ 2 * 36 ^ n)) := by\n  simp_rw [pow_mul, div_mul_eq_div_div_swap, ← div_pow]\n  constructor\n  · intro x h1\n    have h2 : x ^ 2 < 36 := by nlinarith [abs_lt.1 h1]\n    exact (summable_geometric_of_lt_one (by positivity) ((div_lt_one (by norm_num)).2 h2)).of_nonneg_of_le (fun n : ℕ => by positivity) (fun n : ℕ => by exact_mod_cast div_nat_le_self_of_nonnneg (by positivity) (n ^ 2))\n  · intro x h1 h2\n    have h3 : 36 < x ^ 2 := by rw [← sq_abs]; nlinarith\n    obtain ⟨n, h4, h5⟩ := (((h2.tendsto_atTop_zero.mul (tendsto_pow_const_div_const_pow_of_one_lt 2 ((one_lt_div (by norm_num)).2 h3))).eventually_lt_const ((mul_zero 0).trans_lt one_pos)).and (Filter.eventually_ne_atTop 0)).exists\n    exact h4.ne (by field_simp)",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∀ x : ℝ, |x| < v1 → Summable (fun n : ℕ => x ^ (2 * n) / (n ^ 2 * 36 ^ n))) ∧ ∀ x : ℝ, v1 < |x| → ¬ Summable (fun n : ℕ => x ^ (2 * n) / (n ^ 2 * 36 ^ n))) → v1 = 6 := by\n  intro v1 h\n  have h1 : ∀ m : ℝ, ¬ (v1 < |m| ∧ |m| < 6) ∧ ¬ (6 < |m| ∧ |m| < v1) := by\n    intro m\n    constructor <;> rintro ⟨h2, h3⟩\n    · try exact h.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (t.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact h.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (t.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact h.2 m h2 (t.1 m h3)\n    · try exact t.2 _ (h2.trans_eq (congrArg abs (sub_add_cancel m _)).symm) (h.1 _ ((congrArg abs (sub_add_cancel m _)).trans_lt h3))\n      try exact t.2 _ (h2.trans_eq (congrArg abs (add_sub_cancel_right m _)).symm) (h.1 _ ((congrArg abs (add_sub_cancel_right m _)).trans_lt h3))\n      try exact t.2 m h2 (h.1 m h3)\n  have h2 : v1 ≤ max v1 0 := le_max_left v1 0\n  have h3 : (0 : ℝ) ≤ max v1 0 := le_max_right v1 0\n  rcases lt_trichotomy v1 6 with h4 | h4 | h4\n  · have h5 : max v1 0 < 6 := max_lt h4 (by norm_num)\n    exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((max v1 0 + 6) / 2)).1\n  · exact h4\n  · exact absurd ⟨by rw [abs_of_nonneg (by linarith)]; linarith, by rw [abs_of_nonneg (by linarith)]; linarith⟩ (h1 ((v1 + 6) / 2)).2\ntheorem ht : type_of% (fun v1 => (∀ x : ℝ, |x| < v1 → Summable (fun n : ℕ => x ^ (2 * n) / (n ^ 2 * 36 ^ n))) ∧ ∀ x : ℝ, v1 < |x| → ¬ Summable (fun n : ℕ => x ^ (2 * n) / (n ^ 2 * 36 ^ n))) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "\"(x)\" in q and \"/(n^\" in q => series_radius_none_n2(n2, n3, n4)"
+ },
+ {
+  "stage": "71.20",
+  "lane": "verified_goal_sibling_71_20",
+  "seed": 1,
+  "gen": 0,
+  "question": "Let S_N=Σ_(n=1)^N 1/(n(n+1)). Find S_139.",
+  "guess": "139/140",
+  "body": "import Mathlib\ntheorem t : ∑ n ∈ Finset.Icc (1 : ℕ) 139, (1 : ℚ) / (n * (n + 1)) = 139 / 140 := by\n  have h1 : ∀ m : ℕ, ∑ n ∈ Finset.Icc 1 m, (1 : ℚ) / (n * (n + 1)) = m / (m + 1) := by\n    intro m\n    induction m with\n    | zero => simp\n    | succ k ih =>\n      rw [Finset.sum_Icc_succ_top (by omega), ih]\n      push_cast\n      field_simp\n      ring\n  rw [h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∑ n ∈ Finset.Icc (1 : ℕ) 139, (1 : ℚ) / (n * (n + 1)) = v1) → v1 = 139 / 140 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ∑ n ∈ Finset.Icc (1 : ℕ) 139, (1 : ℚ) / (n * (n + 1)) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "telescoping_sum(n4)"
+ },
+ {
+  "stage": "65.1",
+  "lane": "reciprocal_min_gate",
+  "seed": 2,
+  "gen": 0,
+  "question": "Optimize $1/(x+3)$ on the finite domain ${−7,−6,2}$: give the minimum.",
+  "guess": "−1/3 at x=−6",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 / (x + 3)) (D : Set ℝ) (h2 : D = {-7, -6, 2}) : IsLeast (f '' (D \\ {-3})) (-1 / 3) ∧ {x ∈ D \\ {-3} | f x = -1 / 3} = {-6} := by\n  subst h1 h2\n  refine ⟨⟨⟨-6, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 / (x + 3)) (D : Set ℝ) (h2 : D = {-7, -6, 2}), IsLeast (f '' (D \\ {-3})) v1 ∧ {x ∈ D \\ {-3} | f x = v1} = v2) → v1 = -1 / 3 ∧ v2 = {-6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 / (x + 3)) (D : Set ℝ) (h2 : D = {-7, -6, 2}), IsLeast (f '' (D \\ {-3})) v1 ∧ {x ∈ D \\ {-3} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('\\\\(x[+−]', q) => finite_min_punctured(m1, n3, n4, n5)"
+ },
+ {
+  "stage": "65.1",
+  "lane": "reciprocal_min_gate",
+  "seed": 6,
+  "gen": 0,
+  "question": "For $D={−2,0,2}$, compute $\\min 1/(x−3)$.",
+  "guess": "−1 at x=2",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {-2, 0, 2}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => 1 / (x - 3)) : IsLeast (f '' (D \\ {3})) (-1) ∧ {x ∈ D \\ {3} | f x = -1} = {2} := by\n  subst h1 h2\n  refine ⟨⟨⟨2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {-2, 0, 2}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => 1 / (x - 3)), IsLeast (f '' (D \\ {3})) v1 ∧ {x ∈ D \\ {3} | f x = v1} = v2) → v1 = -1 ∧ v2 = {2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {-2, 0, 2}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => 1 / (x - 3)), IsLeast (f '' (D \\ {3})) v1 ∧ {x ∈ D \\ {3} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => finite_min_punctured(m2, n1, n2, n3)"
+ },
+ {
+  "stage": "65.1",
+  "lane": "reciprocal_min_gate",
+  "seed": 66,
+  "gen": 0,
+  "question": "Optimize $1/(x)$ on the finite domain ${−2,1,2}$: give the minimum.",
+  "guess": "−1/2 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 / x) (D : Set ℝ) (h2 : D = {-2, 1, 2}) : IsLeast (f '' (D \\ {0})) (-1 / 2) ∧ {x ∈ D \\ {0} | f x = -1 / 2} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨rfl | rfl | rfl, h3⟩, rfl⟩ <;> norm_num at *\n  · ext x\n    constructor\n    · rintro ⟨⟨rfl | rfl | rfl, h4⟩, h5⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 / x) (D : Set ℝ) (h2 : D = {-2, 1, 2}), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) → v1 = -1 / 2 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 / x) (D : Set ℝ) (h2 : D = {-2, 1, 2}), IsLeast (f '' (D \\ {0})) v1 ∧ {x ∈ D \\ {0} | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": false,
+  "tool": "lean",
+  "op_line": "finite_min_punctured(m1, n2, n3, n4)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_tie_argmax",
+  "seed": 1,
+  "gen": 0,
+  "question": "Find all maximizers of $x^2$ on ${−2,0,2}$.",
+  "guess": "4 at x=−2,2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = {-2, 0, 2}) : IsGreatest (f '' D) 4 ∧ {x ∈ D | f x = 4} = {-2, 2} := by\n  subst h1 h2\n  refine ⟨⟨⟨2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = {-2, 0, 2}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 4 ∧ v2 = {-2, 2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2) (D : Set ℝ) (h2 : D = {-2, 0, 2}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "finite_max_tie(m1, n2, n3, n4)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_negative_max",
+  "seed": 9,
+  "gen": 0,
+  "question": "Maximize $f(x)=−x^2−5$ over $x\\in{−4,−2,−1}$.",
+  "guess": "−6 at x=−1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 - 5) (D : Set ℝ) (h2 : D = {-4, -2, -1}) : IsGreatest (f '' D) (-6) ∧ {x ∈ D | f x = -6} = {-1} := by\n  subst h1 h2\n  refine ⟨⟨⟨-1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 - 5) (D : Set ℝ) (h2 : D = {-4, -2, -1}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -6 ∧ v2 = {-1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x ^ 2 - 5) (D : Set ℝ) (h2 : D = {-4, -2, -1}), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "finite_max(m1, n3, n4, n5)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_negative_max",
+  "seed": 11,
+  "gen": 0,
+  "question": "Over ${1,5,6}$, compute $\\max(−x^2−5)$.",
+  "guess": "−6 at x=1",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {1, 5, 6}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -x ^ 2 - 5) : IsGreatest (f '' D) (-6) ∧ {x ∈ D | f x = -6} = {1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {1, 5, 6}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -x ^ 2 - 5), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -6 ∧ v2 = {1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {1, 5, 6}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => -x ^ 2 - 5), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^Over', q) => finite_max(m2, n1, n2, n3)"
+ },
+ {
+  "stage": "65.2",
+  "lane": "finite_tie_argmax",
+  "seed": 15,
+  "gen": 0,
+  "question": "Over ${−1,0,1}$, compute $\\arg\\max x^2$.",
+  "guess": "1 at x=−1,1",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = {-1, 0, 1}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2) : IsGreatest (f '' D) 1 ∧ {x ∈ D | f x = 1} = {-1, 1} := by\n  subst h1 h2\n  refine ⟨⟨⟨1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, rfl | rfl | rfl, rfl⟩ <;> norm_num\n  · ext x\n    constructor\n    · rintro ⟨rfl | rfl | rfl, h3⟩ <;> norm_num at *\n    · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = {-1, 0, 1}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 1 ∧ v2 = {-1, 1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = {-1, 0, 1}) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x ^ 2), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^Over', q) => finite_max_tie(m2, n1, n2, n3)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_interval_endpoint",
+  "seed": 7,
+  "gen": 0,
+  "question": "For $[−4,0]$, compute $\\max ((x−1)^2−5)$.",
+  "guess": "20 at x=−4",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Icc (-4) 0) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x - 1) ^ 2 - 5) : IsGreatest (f '' D) 20 ∧ {x ∈ D | f x = 20} = {-4} := by\n  subst h1 h2\n  refine ⟨⟨⟨-4, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Icc (-4) 0) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x - 1) ^ 2 - 5), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 20 ∧ v2 = {-4} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Icc (-4) 0) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x - 1) ^ 2 - 5), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) and search('[Mm]ax', q) => quadratic_max_icc(m2, n1, n2)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_interval_endpoint",
+  "seed": 13,
+  "gen": 0,
+  "question": "Minimize $f(x)=(x−6)^2−1$ on $[−2,4]$.",
+  "guess": "3 at x=4",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 6) ^ 2 - 1) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4) : IsLeast (f '' D) 3 ∧ {x ∈ D | f x = 3} = {4} := by\n  subst h1 h2\n  refine ⟨⟨⟨4, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 6) ^ 2 - 1) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 3 ∧ v2 = {4} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x - 6) ^ 2 - 1) (D : Set ℝ) (h2 : D = Set.Icc (-2) 4), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "len(n) == 5 => quadratic_min_icc(m1, n4, n5)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_interval_endpoint",
+  "seed": 23,
+  "gen": 0,
+  "question": "Maximize $f(x)=x^2+5$ on $[−5,−4]$.",
+  "guess": "30 at x=−5",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 5) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-4)) : IsGreatest (f '' D) 30 ∧ {x ∈ D | f x = 30} = {-5} := by\n  subst h1 h2\n  refine ⟨⟨⟨-5, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 5) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-4)), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 30 ∧ v2 = {-5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 + 5) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-4)), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('[Mm]ax', q) => quadratic_max_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_interval_endpoint",
+  "seed": 36,
+  "gen": 0,
+  "question": "For $[−6,−5]$, compute $\\min ((x+2)^2−6)$.",
+  "guess": "3 at x=−5",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Icc (-6) (-5)) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x + 2) ^ 2 - 6) : IsLeast (f '' D) 3 ∧ {x ∈ D | f x = 3} = {-5} := by\n  subst h1 h2\n  refine ⟨⟨⟨-5, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Icc (-6) (-5)) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x + 2) ^ 2 - 6), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 3 ∧ v2 = {-5} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Icc (-6) (-5)) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => (x + 2) ^ 2 - 6), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => quadratic_min_icc(m2, n1, n2)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_interval_endpoint",
+  "seed": 60,
+  "gen": 0,
+  "question": "Find the constrained maximum of $(x+4)^2+8$ over $[−2,3]$.",
+  "guess": "57 at x=3",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x + 4) ^ 2 + 8) (D : Set ℝ) (h2 : D = Set.Icc (-2) 3) : IsGreatest (f '' D) 57 ∧ {x ∈ D | f x = 57} = {3} := by\n  subst h1 h2\n  refine ⟨⟨⟨3, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x + 4) ^ 2 + 8) (D : Set ℝ) (h2 : D = Set.Icc (-2) 3), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 57 ∧ v2 = {3} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => (x + 4) ^ 2 + 8) (D : Set ℝ) (h2 : D = Set.Icc (-2) 3), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('[Mm]ax', q) and len(n) == 5 => quadratic_max_icc(m1, n4, n5)"
+ },
+ {
+  "stage": "65.5",
+  "lane": "decreasing_endpoint_max",
+  "seed": 1,
+  "gen": 0,
+  "question": "Use monotonicity to find the maximum of $−5x−7$ on $[−2,0]$.",
+  "guess": "3 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x - 7) (D : Set ℝ) (h2 : D = Set.Icc (-2) 0) : IsGreatest (f '' D) 3 ∧ {x ∈ D | f x = 3} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x - 7) (D : Set ℝ) (h2 : D = Set.Icc (-2) 0), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 3 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x - 7) (D : Set ℝ) (h2 : D = Set.Icc (-2) 0), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "len(n) == 4 => linear_max_icc(m1, n3, n4)"
+ },
+ {
+  "stage": "65.5",
+  "lane": "increasing_endpoint_max",
+  "seed": 2,
+  "gen": 0,
+  "question": "For $[−1,2]$, compute $\\max(x−7)$.",
+  "guess": "−5 at x=2",
+  "body": "import Mathlib\ntheorem t (D : Set ℝ) (h1 : D = Set.Icc (-1) 2) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x - 7) : IsGreatest (f '' D) (-5) ∧ {x ∈ D | f x = -5} = {2} := by\n  subst h1 h2\n  refine ⟨⟨⟨2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (D : Set ℝ) (h1 : D = Set.Icc (-1) 2) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x - 7), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -5 ∧ v2 = {2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (D : Set ℝ) (h1 : D = Set.Icc (-1) 2) (f : ℝ → ℝ) (h2 : f = fun x : ℝ => x - 7), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "search('^For', q) => linear_max_icc(m2, n1, n2)"
+ },
+ {
+  "stage": "65.5",
+  "lane": "decreasing_endpoint_max",
+  "seed": 15,
+  "gen": 0,
+  "question": "Maximize $f(x)=−x+7$ on $[−6,−3]$.",
+  "guess": "13 at x=−6",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 7) (D : Set ℝ) (h2 : D = Set.Icc (-6) (-3)) : IsGreatest (f '' D) 13 ∧ {x ∈ D | f x = 13} = {-6} := by\n  subst h1 h2\n  refine ⟨⟨⟨-6, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 7) (D : Set ℝ) (h2 : D = Set.Icc (-6) (-3)), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 13 ∧ v2 = {-6} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x + 7) (D : Set ℝ) (h2 : D = Set.Icc (-6) (-3)), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "len(n) == 3 => linear_max_icc(m1, n2, n3)"
+ },
+ {
+  "stage": "65.5",
+  "lane": "decreasing_endpoint_max",
+  "seed": 78,
+  "gen": 0,
+  "question": "Maximize $f(x)=−x$ on $[−2,5]$.",
+  "guess": "2 at x=−2",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x) (D : Set ℝ) (h2 : D = Set.Icc (-2) 5) : IsGreatest (f '' D) 2 ∧ {x ∈ D | f x = 2} = {-2} := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    linarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      linarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x) (D : Set ℝ) (h2 : D = Set.Icc (-2) 5), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = 2 ∧ v2 = {-2} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -x) (D : Set ℝ) (h2 : D = Set.Icc (-2) 5), IsGreatest (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "linear_max_icc(m1, n1, n2)"
+ },
+ {
+  "stage": "65.3",
+  "lane": "quadratic_vertex_interval_endpoint",
+  "seed": 238,
+  "gen": 0,
+  "question": "Minimize $f(x)=x^2−6$ on $[−5,−1]$.",
+  "guess": "−5 at x=−1",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - 6) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-1)) : IsLeast (f '' D) (-5) ∧ {x ∈ D | f x = -5} = {-1} := by\n  subst h1 h2\n  refine ⟨⟨⟨-1, by norm_num, by norm_num⟩, ?_⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith\n  · ext x\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Set.mem_singleton_iff]\n    constructor\n    · rintro ⟨⟨h5, h6⟩, h7⟩\n      nlinarith\n    · rintro rfl\n      norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : Set ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - 6) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-1)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) → v1 = -5 ∧ v2 = {-1} := by\n  intro v1 v2 h\n  obtain rfl := (h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1\n  exact ⟨rfl, (h _ rfl _ rfl).2.symm.trans (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => x ^ 2 - 6) (D : Set ℝ) (h2 : D = Set.Icc (-5) (-1)), IsLeast (f '' D) v1 ∧ {x ∈ D | f x = v1} = v2) = (ℝ → (Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "same_as_template": true,
+  "tool": "lean",
+  "op_line": "quadratic_min_icc(m1, n3, n4)"
+ }
+]

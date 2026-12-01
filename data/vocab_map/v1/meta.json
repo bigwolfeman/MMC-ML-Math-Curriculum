@@ -1,0 +1,2171 @@
+{
+  "build_args": {
+    "generation_workers": 8,
+    "max_seq_len": 4096,
+    "samples_per_stage": 500,
+    "seed": 42,
+    "stages_restricted_to": null
+  },
+  "built_at": "2026-07-02T03:08:25.212699+00:00",
+  "compact_vocab_size": 3581,
+  "coverage_mass": 1.0,
+  "failed_stages": {},
+  "format_mode": "structured",
+  "full_vocab_size": 49169,
+  "git_sha": "7d751b9cc05fdfec914ff3ae54e3bf816a6be2aa",
+  "n_forced_only_tokens": 29,
+  "n_forced_tokens": 99,
+  "n_observed_tokens": 3552,
+  "scan_seconds": 29.5,
+  "skipped_no_generators": [
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "overfit-0",
+    "overfit-2"
+  ],
+  "stage_stats": {
+    "0": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 21407,
+      "unique_tokens": 39
+    },
+    "1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 14517,
+      "unique_tokens": 33
+    },
+    "10.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68225,
+      "unique_tokens": 71
+    },
+    "10.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72034,
+      "unique_tokens": 73
+    },
+    "10.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73481,
+      "unique_tokens": 79
+    },
+    "10.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73897,
+      "unique_tokens": 76
+    },
+    "10.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68364,
+      "unique_tokens": 74
+    },
+    "10.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 76529,
+      "unique_tokens": 74
+    },
+    "10.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82583,
+      "unique_tokens": 85
+    },
+    "10.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73436,
+      "unique_tokens": 81
+    },
+    "10.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 74882,
+      "unique_tokens": 103
+    },
+    "11.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67302,
+      "unique_tokens": 72
+    },
+    "11.10": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 84392,
+      "unique_tokens": 74
+    },
+    "11.11": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67375,
+      "unique_tokens": 64
+    },
+    "11.12": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59153,
+      "unique_tokens": 65
+    },
+    "11.13": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 83116,
+      "unique_tokens": 70
+    },
+    "11.14": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63417,
+      "unique_tokens": 272
+    },
+    "11.15": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 74011,
+      "unique_tokens": 119
+    },
+    "11.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68098,
+      "unique_tokens": 75
+    },
+    "11.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49918,
+      "unique_tokens": 67
+    },
+    "11.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 86145,
+      "unique_tokens": 66
+    },
+    "11.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75272,
+      "unique_tokens": 74
+    },
+    "11.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 50540,
+      "unique_tokens": 62
+    },
+    "11.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 95109,
+      "unique_tokens": 77
+    },
+    "11.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73482,
+      "unique_tokens": 81
+    },
+    "11.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 69115,
+      "unique_tokens": 70
+    },
+    "12.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 101795,
+      "unique_tokens": 143
+    },
+    "12.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 104838,
+      "unique_tokens": 162
+    },
+    "12.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 84806,
+      "unique_tokens": 120
+    },
+    "12.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82219,
+      "unique_tokens": 85
+    },
+    "12.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 106924,
+      "unique_tokens": 96
+    },
+    "12.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 93240,
+      "unique_tokens": 95
+    },
+    "12.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 112335,
+      "unique_tokens": 162
+    },
+    "12.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 80445,
+      "unique_tokens": 88
+    },
+    "13.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 92451,
+      "unique_tokens": 157
+    },
+    "13.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 106322,
+      "unique_tokens": 96
+    },
+    "13.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 100021,
+      "unique_tokens": 124
+    },
+    "13.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 74926,
+      "unique_tokens": 111
+    },
+    "13.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 80148,
+      "unique_tokens": 113
+    },
+    "13.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 84083,
+      "unique_tokens": 119
+    },
+    "13.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82070,
+      "unique_tokens": 94
+    },
+    "13.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 80992,
+      "unique_tokens": 119
+    },
+    "14.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 71387,
+      "unique_tokens": 110
+    },
+    "14.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 92209,
+      "unique_tokens": 95
+    },
+    "14.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 77443,
+      "unique_tokens": 119
+    },
+    "14.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67771,
+      "unique_tokens": 122
+    },
+    "14.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 79349,
+      "unique_tokens": 121
+    },
+    "14.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 85030,
+      "unique_tokens": 100
+    },
+    "14.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 83357,
+      "unique_tokens": 115
+    },
+    "14.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 87528,
+      "unique_tokens": 147
+    },
+    "15.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72418,
+      "unique_tokens": 163
+    },
+    "15.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 66529,
+      "unique_tokens": 143
+    },
+    "15.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68501,
+      "unique_tokens": 167
+    },
+    "15.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 86483,
+      "unique_tokens": 189
+    },
+    "15.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 66311,
+      "unique_tokens": 142
+    },
+    "15.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72416,
+      "unique_tokens": 167
+    },
+    "15.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72006,
+      "unique_tokens": 196
+    },
+    "15.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 62653,
+      "unique_tokens": 178
+    },
+    "15.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 88689,
+      "unique_tokens": 188
+    },
+    "16.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82590,
+      "unique_tokens": 157
+    },
+    "16.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 78220,
+      "unique_tokens": 136
+    },
+    "16.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67717,
+      "unique_tokens": 182
+    },
+    "16.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 84531,
+      "unique_tokens": 97
+    },
+    "16.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 94294,
+      "unique_tokens": 91
+    },
+    "16.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75864,
+      "unique_tokens": 104
+    },
+    "16.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73562,
+      "unique_tokens": 169
+    },
+    "16.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 95024,
+      "unique_tokens": 172
+    },
+    "17.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 96670,
+      "unique_tokens": 131
+    },
+    "17.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 90455,
+      "unique_tokens": 130
+    },
+    "17.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 91068,
+      "unique_tokens": 130
+    },
+    "17.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 100904,
+      "unique_tokens": 130
+    },
+    "17.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 94827,
+      "unique_tokens": 112
+    },
+    "17.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 92077,
+      "unique_tokens": 116
+    },
+    "17.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 99765,
+      "unique_tokens": 152
+    },
+    "18.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 91459,
+      "unique_tokens": 98
+    },
+    "18.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 74958,
+      "unique_tokens": 93
+    },
+    "18.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 79048,
+      "unique_tokens": 103
+    },
+    "18.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 70943,
+      "unique_tokens": 91
+    },
+    "18.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 70125,
+      "unique_tokens": 90
+    },
+    "18.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 85625,
+      "unique_tokens": 99
+    },
+    "18.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 64642,
+      "unique_tokens": 89
+    },
+    "18.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75171,
+      "unique_tokens": 95
+    },
+    "19.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73796,
+      "unique_tokens": 83
+    },
+    "19.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 81642,
+      "unique_tokens": 103
+    },
+    "19.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 77266,
+      "unique_tokens": 97
+    },
+    "19.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 88111,
+      "unique_tokens": 94
+    },
+    "19.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 88163,
+      "unique_tokens": 129
+    },
+    "19.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 131811,
+      "unique_tokens": 103
+    },
+    "19.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 149039,
+      "unique_tokens": 108
+    },
+    "19.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 131654,
+      "unique_tokens": 115
+    },
+    "19.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 127243,
+      "unique_tokens": 106
+    },
+    "2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 33994,
+      "unique_tokens": 56
+    },
+    "2.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 22565,
+      "unique_tokens": 42
+    },
+    "2.10.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 76949,
+      "unique_tokens": 57
+    },
+    "2.10.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 80213,
+      "unique_tokens": 57
+    },
+    "2.10.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 91739,
+      "unique_tokens": 57
+    },
+    "2.11.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59640,
+      "unique_tokens": 50
+    },
+    "2.11.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49433,
+      "unique_tokens": 50
+    },
+    "2.11.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 45951,
+      "unique_tokens": 50
+    },
+    "2.12.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 100654,
+      "unique_tokens": 58
+    },
+    "2.12.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 100861,
+      "unique_tokens": 58
+    },
+    "2.12.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 112044,
+      "unique_tokens": 58
+    },
+    "2.12.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 130044,
+      "unique_tokens": 58
+    },
+    "2.13": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 64157,
+      "unique_tokens": 52
+    },
+    "2.14": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41315,
+      "unique_tokens": 65
+    },
+    "2.15": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 64140,
+      "unique_tokens": 66
+    },
+    "2.16.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40883,
+      "unique_tokens": 54
+    },
+    "2.16.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 52576,
+      "unique_tokens": 63
+    },
+    "2.16.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63310,
+      "unique_tokens": 67
+    },
+    "2.17.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 66175,
+      "unique_tokens": 57
+    },
+    "2.17.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 83121,
+      "unique_tokens": 64
+    },
+    "2.17.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 87850,
+      "unique_tokens": 65
+    },
+    "2.17.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 88581,
+      "unique_tokens": 66
+    },
+    "2.17.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 101726,
+      "unique_tokens": 67
+    },
+    "2.18.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 83681,
+      "unique_tokens": 58
+    },
+    "2.18.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 85094,
+      "unique_tokens": 58
+    },
+    "2.18.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 96215,
+      "unique_tokens": 62
+    },
+    "2.19": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 119641,
+      "unique_tokens": 62
+    },
+    "2.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 22561,
+      "unique_tokens": 46
+    },
+    "2.20": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 19739,
+      "unique_tokens": 46
+    },
+    "2.21": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 23794,
+      "unique_tokens": 47
+    },
+    "2.22": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 28838,
+      "unique_tokens": 47
+    },
+    "2.23": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 34758,
+      "unique_tokens": 47
+    },
+    "2.24": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 35922,
+      "unique_tokens": 49
+    },
+    "2.25": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 93089,
+      "unique_tokens": 68
+    },
+    "2.26": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26657,
+      "unique_tokens": 50
+    },
+    "2.27": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 45029,
+      "unique_tokens": 68
+    },
+    "2.28": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40838,
+      "unique_tokens": 61
+    },
+    "2.29.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41887,
+      "unique_tokens": 48
+    },
+    "2.29.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 116658,
+      "unique_tokens": 64
+    },
+    "2.29.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73292,
+      "unique_tokens": 69
+    },
+    "2.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 39076,
+      "unique_tokens": 53
+    },
+    "2.30.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 52326,
+      "unique_tokens": 48
+    },
+    "2.30.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 158340,
+      "unique_tokens": 64
+    },
+    "2.30.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 148476,
+      "unique_tokens": 60
+    },
+    "2.30.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 98928,
+      "unique_tokens": 69
+    },
+    "2.31": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 113839,
+      "unique_tokens": 71
+    },
+    "2.32": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 136352,
+      "unique_tokens": 71
+    },
+    "2.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26012,
+      "unique_tokens": 45
+    },
+    "2.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 28399,
+      "unique_tokens": 46
+    },
+    "2.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26336,
+      "unique_tokens": 43
+    },
+    "2.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26531,
+      "unique_tokens": 46
+    },
+    "2.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 29731,
+      "unique_tokens": 43
+    },
+    "2.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 30242,
+      "unique_tokens": 47
+    },
+    "3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 45964,
+      "unique_tokens": 97
+    },
+    "3.1.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 44062,
+      "unique_tokens": 56
+    },
+    "3.1.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 50924,
+      "unique_tokens": 56
+    },
+    "3.1.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63041,
+      "unique_tokens": 56
+    },
+    "3.10.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 136155,
+      "unique_tokens": 76
+    },
+    "3.10.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 144099,
+      "unique_tokens": 76
+    },
+    "3.10.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 150887,
+      "unique_tokens": 76
+    },
+    "3.11.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73012,
+      "unique_tokens": 69
+    },
+    "3.11.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 79861,
+      "unique_tokens": 69
+    },
+    "3.11.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 93879,
+      "unique_tokens": 69
+    },
+    "3.11.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 109603,
+      "unique_tokens": 69
+    },
+    "3.12": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54669,
+      "unique_tokens": 44
+    },
+    "3.13.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 144120,
+      "unique_tokens": 71
+    },
+    "3.13.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 110245,
+      "unique_tokens": 78
+    },
+    "3.13.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 172473,
+      "unique_tokens": 78
+    },
+    "3.13.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 187565,
+      "unique_tokens": 84
+    },
+    "3.14": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 28879,
+      "unique_tokens": 47
+    },
+    "3.15.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72115,
+      "unique_tokens": 75
+    },
+    "3.15.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54734,
+      "unique_tokens": 75
+    },
+    "3.15.3.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 98694,
+      "unique_tokens": 82
+    },
+    "3.15.3.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 111812,
+      "unique_tokens": 82
+    },
+    "3.15.3.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 165087,
+      "unique_tokens": 82
+    },
+    "3.15.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48202,
+      "unique_tokens": 58
+    },
+    "3.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 38212,
+      "unique_tokens": 68
+    },
+    "3.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 71242,
+      "unique_tokens": 71
+    },
+    "3.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48274,
+      "unique_tokens": 63
+    },
+    "3.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54089,
+      "unique_tokens": 64
+    },
+    "3.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 102027,
+      "unique_tokens": 75
+    },
+    "3.7.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 101786,
+      "unique_tokens": 71
+    },
+    "3.7.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 117779,
+      "unique_tokens": 76
+    },
+    "3.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 127914,
+      "unique_tokens": 76
+    },
+    "3.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 69791,
+      "unique_tokens": 66
+    },
+    "4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40356,
+      "unique_tokens": 82
+    },
+    "4.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 25326,
+      "unique_tokens": 43
+    },
+    "4.10.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67451,
+      "unique_tokens": 56
+    },
+    "4.10.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 143567,
+      "unique_tokens": 68
+    },
+    "4.10.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 101001,
+      "unique_tokens": 71
+    },
+    "4.10.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 108017,
+      "unique_tokens": 73
+    },
+    "4.10.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 162832,
+      "unique_tokens": 73
+    },
+    "4.11.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59883,
+      "unique_tokens": 65
+    },
+    "4.11.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 78914,
+      "unique_tokens": 76
+    },
+    "4.11.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 180474,
+      "unique_tokens": 83
+    },
+    "4.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59013,
+      "unique_tokens": 57
+    },
+    "4.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 34709,
+      "unique_tokens": 48
+    },
+    "4.4.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 34282,
+      "unique_tokens": 49
+    },
+    "4.4.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 33739,
+      "unique_tokens": 50
+    },
+    "4.4.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 79867,
+      "unique_tokens": 62
+    },
+    "4.4.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 92149,
+      "unique_tokens": 62
+    },
+    "4.4.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63209,
+      "unique_tokens": 55
+    },
+    "4.4.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48175,
+      "unique_tokens": 53
+    },
+    "4.5.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41314,
+      "unique_tokens": 50
+    },
+    "4.5.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41256,
+      "unique_tokens": 52
+    },
+    "4.5.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 113429,
+      "unique_tokens": 62
+    },
+    "4.5.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 134653,
+      "unique_tokens": 62
+    },
+    "4.5.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54239,
+      "unique_tokens": 53
+    },
+    "4.6.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 47230,
+      "unique_tokens": 50
+    },
+    "4.6.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 46670,
+      "unique_tokens": 52
+    },
+    "4.6.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 127124,
+      "unique_tokens": 59
+    },
+    "4.6.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59113,
+      "unique_tokens": 54
+    },
+    "4.7.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 52318,
+      "unique_tokens": 50
+    },
+    "4.7.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 52949,
+      "unique_tokens": 52
+    },
+    "4.7.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 137713,
+      "unique_tokens": 59
+    },
+    "4.7.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 58924,
+      "unique_tokens": 55
+    },
+    "4.8.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 58900,
+      "unique_tokens": 56
+    },
+    "4.8.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 125212,
+      "unique_tokens": 60
+    },
+    "4.8.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 116364,
+      "unique_tokens": 62
+    },
+    "4.9.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 51863,
+      "unique_tokens": 45
+    },
+    "4.9.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40503,
+      "unique_tokens": 43
+    },
+    "5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48746,
+      "unique_tokens": 136
+    },
+    "5.1.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 31259,
+      "unique_tokens": 47
+    },
+    "5.1.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40922,
+      "unique_tokens": 48
+    },
+    "5.1.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 47580,
+      "unique_tokens": 50
+    },
+    "5.1.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 60150,
+      "unique_tokens": 51
+    },
+    "5.10.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48835,
+      "unique_tokens": 68
+    },
+    "5.10.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 43834,
+      "unique_tokens": 167
+    },
+    "5.10.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67525,
+      "unique_tokens": 168
+    },
+    "5.10.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48128,
+      "unique_tokens": 175
+    },
+    "5.11.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 45675,
+      "unique_tokens": 74
+    },
+    "5.11.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59968,
+      "unique_tokens": 72
+    },
+    "5.11.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 35129,
+      "unique_tokens": 73
+    },
+    "5.2.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 46578,
+      "unique_tokens": 55
+    },
+    "5.2.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59942,
+      "unique_tokens": 55
+    },
+    "5.2.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40282,
+      "unique_tokens": 58
+    },
+    "5.2.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54855,
+      "unique_tokens": 58
+    },
+    "5.3.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 64890,
+      "unique_tokens": 57
+    },
+    "5.3.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75896,
+      "unique_tokens": 57
+    },
+    "5.4.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63952,
+      "unique_tokens": 56
+    },
+    "5.4.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 77301,
+      "unique_tokens": 56
+    },
+    "5.5.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75297,
+      "unique_tokens": 58
+    },
+    "5.5.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 88192,
+      "unique_tokens": 58
+    },
+    "5.6.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 92832,
+      "unique_tokens": 59
+    },
+    "5.6.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 114759,
+      "unique_tokens": 59
+    },
+    "5.6.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 105081,
+      "unique_tokens": 59
+    },
+    "5.6.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 125389,
+      "unique_tokens": 59
+    },
+    "5.7.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72528,
+      "unique_tokens": 63
+    },
+    "5.7.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 71107,
+      "unique_tokens": 59
+    },
+    "5.8.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 34653,
+      "unique_tokens": 177
+    },
+    "5.8.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 29253,
+      "unique_tokens": 480
+    },
+    "5.8.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 34521,
+      "unique_tokens": 285
+    },
+    "5.8.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 43844,
+      "unique_tokens": 183
+    },
+    "5.8.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 39151,
+      "unique_tokens": 183
+    },
+    "5.9.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54776,
+      "unique_tokens": 259
+    },
+    "5.9.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49743,
+      "unique_tokens": 278
+    },
+    "5.9.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 65142,
+      "unique_tokens": 260
+    },
+    "5.9.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 62414,
+      "unique_tokens": 410
+    },
+    "6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72927,
+      "unique_tokens": 224
+    },
+    "6.1.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41208,
+      "unique_tokens": 48
+    },
+    "6.1.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 61477,
+      "unique_tokens": 50
+    },
+    "6.1.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 100023,
+      "unique_tokens": 56
+    },
+    "6.1.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 85537,
+      "unique_tokens": 54
+    },
+    "6.1.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 69003,
+      "unique_tokens": 74
+    },
+    "6.10.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 32236,
+      "unique_tokens": 47
+    },
+    "6.10.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 45124,
+      "unique_tokens": 60
+    },
+    "6.10.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 43467,
+      "unique_tokens": 61
+    },
+    "6.10.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26145,
+      "unique_tokens": 59
+    },
+    "6.10.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 29019,
+      "unique_tokens": 59
+    },
+    "6.10.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 27962,
+      "unique_tokens": 66
+    },
+    "6.11.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 27498,
+      "unique_tokens": 53
+    },
+    "6.11.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 39676,
+      "unique_tokens": 58
+    },
+    "6.11.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 35424,
+      "unique_tokens": 55
+    },
+    "6.11.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41732,
+      "unique_tokens": 56
+    },
+    "6.12.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48185,
+      "unique_tokens": 59
+    },
+    "6.12.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 37779,
+      "unique_tokens": 54
+    },
+    "6.12.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 47610,
+      "unique_tokens": 59
+    },
+    "6.12.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 42802,
+      "unique_tokens": 72
+    },
+    "6.12.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63157,
+      "unique_tokens": 70
+    },
+    "6.13.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 39943,
+      "unique_tokens": 470
+    },
+    "6.13.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26014,
+      "unique_tokens": 366
+    },
+    "6.13.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 37056,
+      "unique_tokens": 454
+    },
+    "6.13.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 26518,
+      "unique_tokens": 301
+    },
+    "6.14.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59445,
+      "unique_tokens": 58
+    },
+    "6.14.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 53646,
+      "unique_tokens": 59
+    },
+    "6.14.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 96035,
+      "unique_tokens": 70
+    },
+    "6.15.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 56665,
+      "unique_tokens": 62
+    },
+    "6.15.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 76404,
+      "unique_tokens": 62
+    },
+    "6.15.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49042,
+      "unique_tokens": 59
+    },
+    "6.15.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72084,
+      "unique_tokens": 66
+    },
+    "6.16.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49218,
+      "unique_tokens": 65
+    },
+    "6.16.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 62549,
+      "unique_tokens": 76
+    },
+    "6.17.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75809,
+      "unique_tokens": 102
+    },
+    "6.17.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 69460,
+      "unique_tokens": 86
+    },
+    "6.17.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82599,
+      "unique_tokens": 89
+    },
+    "6.18.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68969,
+      "unique_tokens": 80
+    },
+    "6.18.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 74624,
+      "unique_tokens": 77
+    },
+    "6.19.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 57242,
+      "unique_tokens": 66
+    },
+    "6.19.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 77439,
+      "unique_tokens": 81
+    },
+    "6.2.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 63710,
+      "unique_tokens": 51
+    },
+    "6.2.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 71790,
+      "unique_tokens": 56
+    },
+    "6.2.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 78825,
+      "unique_tokens": 55
+    },
+    "6.2.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 67273,
+      "unique_tokens": 57
+    },
+    "6.2.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 97023,
+      "unique_tokens": 56
+    },
+    "6.20.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 60134,
+      "unique_tokens": 70
+    },
+    "6.21.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49779,
+      "unique_tokens": 78
+    },
+    "6.21.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 84250,
+      "unique_tokens": 48
+    },
+    "6.22.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68331,
+      "unique_tokens": 47
+    },
+    "6.22.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 44278,
+      "unique_tokens": 43
+    },
+    "6.22.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 83052,
+      "unique_tokens": 61
+    },
+    "6.3.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 44946,
+      "unique_tokens": 56
+    },
+    "6.3.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 50654,
+      "unique_tokens": 61
+    },
+    "6.3.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 53296,
+      "unique_tokens": 64
+    },
+    "6.3.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 76675,
+      "unique_tokens": 67
+    },
+    "6.3.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 40696,
+      "unique_tokens": 60
+    },
+    "6.3.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 43047,
+      "unique_tokens": 55
+    },
+    "6.3.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 51929,
+      "unique_tokens": 65
+    },
+    "6.3.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59863,
+      "unique_tokens": 66
+    },
+    "6.4.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 61057,
+      "unique_tokens": 47
+    },
+    "6.4.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 102878,
+      "unique_tokens": 55
+    },
+    "6.4.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 145663,
+      "unique_tokens": 57
+    },
+    "6.5.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 54894,
+      "unique_tokens": 61
+    },
+    "6.5.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 53209,
+      "unique_tokens": 64
+    },
+    "6.5.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 74376,
+      "unique_tokens": 70
+    },
+    "6.5.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 96341,
+      "unique_tokens": 74
+    },
+    "6.5.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82844,
+      "unique_tokens": 71
+    },
+    "6.6.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 84456,
+      "unique_tokens": 63
+    },
+    "6.6.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 72047,
+      "unique_tokens": 64
+    },
+    "6.6.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 87363,
+      "unique_tokens": 66
+    },
+    "6.6.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 117673,
+      "unique_tokens": 66
+    },
+    "6.7.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 53088,
+      "unique_tokens": 60
+    },
+    "6.7.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 71677,
+      "unique_tokens": 55
+    },
+    "6.7.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 65621,
+      "unique_tokens": 50
+    },
+    "6.7.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 88993,
+      "unique_tokens": 58
+    },
+    "6.8.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 48591,
+      "unique_tokens": 59
+    },
+    "6.8.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 51644,
+      "unique_tokens": 62
+    },
+    "6.8.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 59086,
+      "unique_tokens": 59
+    },
+    "6.9.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 29527,
+      "unique_tokens": 58
+    },
+    "6.9.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 22526,
+      "unique_tokens": 58
+    },
+    "6.9.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 44516,
+      "unique_tokens": 59
+    },
+    "6.9.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 41409,
+      "unique_tokens": 46
+    },
+    "7.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 68210,
+      "unique_tokens": 42
+    },
+    "7.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 65721,
+      "unique_tokens": 39
+    },
+    "7.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 58776,
+      "unique_tokens": 51
+    },
+    "7.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 124765,
+      "unique_tokens": 64
+    },
+    "7.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 61401,
+      "unique_tokens": 44
+    },
+    "7.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 80041,
+      "unique_tokens": 54
+    },
+    "7.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 103059,
+      "unique_tokens": 57
+    },
+    "8.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 73258,
+      "unique_tokens": 58
+    },
+    "8.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 53250,
+      "unique_tokens": 56
+    },
+    "8.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 49735,
+      "unique_tokens": 52
+    },
+    "8.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 62647,
+      "unique_tokens": 61
+    },
+    "8.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 65682,
+      "unique_tokens": 51
+    },
+    "8.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 55268,
+      "unique_tokens": 75
+    },
+    "8.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 66157,
+      "unique_tokens": 68
+    },
+    "9.1": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 76949,
+      "unique_tokens": 78
+    },
+    "9.2": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 70546,
+      "unique_tokens": 79
+    },
+    "9.3": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 81364,
+      "unique_tokens": 85
+    },
+    "9.4": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 69612,
+      "unique_tokens": 85
+    },
+    "9.5": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 78696,
+      "unique_tokens": 82
+    },
+    "9.6": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 93284,
+      "unique_tokens": 79
+    },
+    "9.7": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 80982,
+      "unique_tokens": 83
+    },
+    "9.8": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 75014,
+      "unique_tokens": 81
+    },
+    "9.9": {
+      "docs": 500,
+      "error_docs": 0,
+      "tokens": 82041,
+      "unique_tokens": 75
+    }
+  },
+  "tokenizer_name": "bigcode/starcoder2-15b",
+  "version": "v1"
+}

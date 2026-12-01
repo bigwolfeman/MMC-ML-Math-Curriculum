@@ -1,0 +1,1329 @@
+domain: probability_statistics_information
+version: 1
+maintainer_notes: >
+  Scope: bands 31 (Probability and Statistics, `generators/probability_stats.py`),
+  53 (Probability and Statistics II, `generators/rounded_closure_bandc.py::_b_53_*`),
+  37 (Information Theory and ML Math Bridge, `generators/ml_math_bridge.py`), 78
+  (Information Theory and Statistical Learning Theory Lite,
+  `generators/verified_goal_breadth_c3.py::_information78_data`, renderers in
+  `generators/verified_goal_steps_c3.py`), and 80 (Measure/Integration and
+  Probability Bridge Lite, `generators/verified_goal_breadth_c3.py::_measure80_data`,
+  same renderer file). Coverage measured from source, not curriculum titles.
+
+  Cross-domain notes (read before treating anything below as a gap):
+  - **`la.app.correlation_coefficient`** and **`corrcoef|correlation_coef|pearson`
+    return zero hits corpus-wide** was already established in wave 1
+    (`configs/atoms/linear_algebra.yaml`). This file independently re-derives the
+    SAME defect at stage 31.14 (see the Class A/B finding below) rather than
+    re-searching for the atom itself — do not create a second correlation-
+    coefficient atom id; `prob.rv.correlation_coefficient` below IS
+    `la.app.correlation_coefficient` restated with band-31-specific evidence.
+  - **`la.decomp.least_squares_normal_equations`** (33.9/37.8/69.4, single-column,
+    no intercept) is a DIFFERENT atom from `prob.stat.regression_least_squares`
+    (37.7, two-parameter slope+intercept fit) — 37.7 is NOT in that wave-1
+    atom's `covered_by` list and should not be added there; they solve genuinely
+    different systems (1x1 normal equation vs. a 2x2 one via Cramer's rule).
+  - **The linear-algebra wave-1 root-cause finding also explains three gaps
+    here**: `utils/exact_polynomial.py`-style exact arithmetic has no
+    transcendental representation (no `exp`, no `sigmoid=1/(1+e^-z)`, no
+    Gaussian density). This is why `prob.dist.normal`, `prob.dist.exponential`,
+    `prob.ml.sigmoid_function`, and `prob.rv.mgf` are all gaps for the SAME
+    underlying engine-limit reason, not four independent oversights. Grepped
+    `sigmoid|logistic_function|1/(1+exp` across all of `src/`: zero hits.
+  - **Counting-based probability is a parallel agent's scope** (bands
+    15/20/41/42/43/61). One load-bearing exception is cited anyway:
+    `prob.rv.expectation_indicator_technique` / `prob.rv.linearity_of_expectation`
+    are genuinely implemented ONLY at stage **15.15** (`combinatorics/
+    deep_strategy.py::_c15_15`, lines 347-386 — random-permutation fixed points,
+    dice, and coin-flip indicator sums, each showing `use: linearity, E[ΣXᵢ] =
+    ΣE[Xᵢ]`), which sits in the combinatorics agent's band range. It is cited
+    here because stage **31.6**, which is *in this file's scope* and is
+    literally titled "Expectation by Indicator Sum", does NOT implement this
+    technique (see the Class A/B finding below) — so the reader needs to know
+    the real implementation lives one domain and 16 stage-numbers away, or they
+    will conclude the technique is a total gap when it is actually a
+    misplaced/mislabeled one.
+
+  Three defect classes found, all in bands squarely inside this file's scope
+  (see full detail inline on each atom):
+  - **31.6** "Expectation by Indicator Sum" (curriculum name) / `problem_type=
+    "expectation_indicator_sum"` (the generator's OWN label) computes a plain
+    weighted average with no indicator variables anywhere — Class A+B at once.
+  - **31.14** "Correlation and Covariance" computes ONLY covariance; no
+    division by σx·σy anywhere in the file or corpus — Class A/B.
+  - **53.3** "Variance Covariance Assembly" computes ONLY population variance
+    (single-variable data) — no covariance, and not a multi-leaf assembly
+    (one `Trace`, one route) — Class B, and arguably Class A on "Assembly" too.
+  - **78.1** "Entropy/CE/KL/JS" never computes a Jensen-Shannon divergence
+    anywhere in `_information78_data` (only entropy / cross-entropy / a KL
+    finiteness gate) — Class B.
+
+  Two stages (78.9, 80.8) are NOT literal-string-greppable: they are the
+  trailing `else` branch of their root's `if/elif` chain (auto-registered via
+  `verified_goal_breadth.py::register_root`/`_specs_for_root`, which enumerates
+  every substage in `curriculum/stages.py` under `parent_stage==78/80`). Both
+  resolve and generate correctly (verified via `GeneratorRegistry.for_stage`).
+  Per `verified_goal_breadth.py`'s own docstring (lines ~68-98), these two are
+  deliberately built as a single bundled-checks leaf, NOT a genuine multi-leaf
+  C3 proof DAG — a prior attempt to fake real C3 (`lemma`/`depends_on`/
+  `assemble` ceremony) on this exact stage population failed certification on
+  100% of samples and was reverted. Recorded as `covered` here (the math in
+  each bundled check is real and independently recomputed) but the "assembly"
+  framing is honest-C2-with-3-checks, not honest-C3; flagged so a future reader
+  does not re-discover this and re-attempt the fix that already failed.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Foundations: sample space, set-theoretic probability
+  # ---------------------------------------------------------------------
+  - id: prob.found.finite_probability
+    name: Finite/equally-likely probability P(A)=|A|/|Ω|
+    statement: "for a finite sample space Ω with an explicit event A⊆Ω, P(A)=|A|/|Ω|"
+    tier: core
+    why: >
+      The base action every other probability atom is built from; also the
+      gate for recognizing when an "event" is malformed (not a subset of Ω).
+    prereqs: []
+    status: covered
+    covered_by: ["31.1"]
+    evidence: >
+      probability_stats.py:105 `_s1` — samples an explicit Ω and A⊆Ω, reduces
+      |A|/|Ω| via `_frac_rw`; edge lane (line 106) rejects when A contains an
+      element outside Ω (`answer="rejected:not_event"`), so malformed-event
+      detection is exercised, not just the well-formed case.
+    notes: >
+      Subsumes "sample space and events" and "equally-likely probability" from
+      the scope list as one atom — both draws share the same `route:
+      finite_prob` label, per the SCHEMA granularity rule. Discrete-uniform
+      distribution over Ω is implicit here (every outcome weight 1) rather than
+      a separately named atom.
+
+  - id: prob.found.complementary_probability
+    name: Complement rule P(Aᶜ)=1−P(A)
+    statement: "P(Aᶜ) = 1 − P(A) for A ⊆ Ω"
+    tier: core
+    why: Named scope item; the standard shortcut for "at least one" problems.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["31.15"]
+    evidence: >
+      probability_stats.py:554 `_s15` — genuine two-leaf assembly via
+      `trace_ops_assembly.append_two_leaf`: leaf `L_pa` computes P(A)=k/n, leaf
+      `L_pac` independently computes P(Aᶜ)=(n−k)/n from |Aᶜ|=n−k, not derived
+      as 1−P(A) by subtraction (a stronger check: both leaves are recomputed
+      from the same Ω/A rather than one being algebra on the other).
+
+  - id: prob.found.addition_rule
+    name: Addition rule / inclusion-exclusion for two events
+    statement: "P(A∪B) = P(A) + P(B) − P(A∩B)"
+    tier: core
+    why: Named scope item; direct prerequisite for any 3+-event
+      inclusion-exclusion and for the union-bound atom.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["31.2"]
+    evidence: >
+      probability_stats.py:149 `_s2` — |A∪B|=|A|+|B|−|A∩B| computed as its own
+      `eval:` line before the P=|A∪B|/|Ω| reduction; overlap is gated
+      (`0≤overlap≤min(A,B)`) and the union size is gated (`≤|Ω|`) rather than
+      asserted.
+
+  - id: prob.found.multiplication_rule
+    name: Multiplication (chain) rule P(A∩B)=P(A)·P(B|A)
+    statement: "P(A∩B) = P(A)·P(B|A)"
+    tier: core
+    why: >
+      Companion to the addition rule; the general joint-probability
+      mechanism that Bayes' theorem is a rearrangement of.
+    prereqs: [prob.cond.conditional_probability]
+    status: partial
+    covered_by: ["31.4", "53.1"]
+    evidence: >
+      probability_stats.py:212 `_s4` computes `wa=p[0]·likelihood[0]` — this
+      IS P(A)·P(D|A), the multiplication rule's joint-weight — but it is only
+      ever a sub-step inside Bayes' theorem, never disclosed as its own named
+      rule with an explicit P(A∩B) target. No stage asks for a joint
+      probability as the goal in its own right.
+
+  # ---------------------------------------------------------------------
+  # Conditional probability, independence, Bayes
+  # ---------------------------------------------------------------------
+  - id: prob.cond.conditional_probability
+    name: Conditional probability P(A|B)=P(A∩B)/P(B)
+    statement: "P(A|B) = |A∩B|/|B| (finite form); undefined when P(B)=0"
+    tier: core
+    why: Central gate for independence, Bayes, and multiplication-rule reasoning.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["31.3"]
+    evidence: >
+      probability_stats.py:175 `_s3` — standard lane gates on B≠∅ before
+      dividing; edge lane (line 176, `|B|=0`) returns `answer="undefined"`
+      rather than silently dividing by zero.
+
+  - id: prob.cond.independence
+    name: Independence test P(A∩B)=P(A)P(B)
+    statement: "A⊥B iff P(A∩B) = P(A)·P(B)"
+    tier: core
+    why: >
+      Gate for factoring joint distributions and for recognizing when the
+      multiplication rule simplifies.
+    prereqs: [prob.cond.conditional_probability]
+    status: covered
+    covered_by: ["31.5", "53.2"]
+    evidence: >
+      probability_stats.py:257 `_s5` — verdict CONSTRUCTED via a factored
+      Ω=p·q so the independent case i0=ka·kb is exact, then ~50% of draws
+      perturb the intersection to a genuinely dependent instance (not sampled-
+      and-observed, so the class balance is guaranteed, not incidental);
+      rounded_closure_bandc.py:2934 `_b_53_2` extends this to a genuine 3-way
+      verdict (disjoint / independent / dependent) via a separate |A∩B|=0
+      branch plus the same cross-product test.
+
+  - id: prob.cond.bayes_theorem
+    name: Bayes' theorem (posterior probability form)
+    statement: "P(A|D) = P(D|A)P(A) / [P(D|A)P(A) + P(D|B)P(B)]"
+    tier: core
+    why: Named scope item; the standard update-on-evidence mechanism.
+    prereqs: [prob.found.multiplication_rule]
+    status: covered
+    covered_by: ["31.4"]
+    evidence: >
+      probability_stats.py:212 `_s4` — both joint weights `w_A`, `w_B` and the
+      denominator are each their own `eval:` line before the division; edge
+      lane (`likelihood=[0,0]`) drives `denom=0` and answers "undefined" rather
+      than dividing by zero; `check:` independently verifies the two posterior
+      fractions sum to 1.
+
+  - id: prob.cond.bayes_odds_form
+    name: Bayes' theorem in odds/likelihood-ratio form
+    statement: "posterior_odds = prior_odds × likelihood_ratio"
+    tier: competition
+    why: >
+      A genuinely distinct representation from the probability form — the
+      odds form is the standard mental-math shortcut and generalizes cleanly
+      to sequential updating (posterior odds compound multiplicatively across
+      independent evidence), which the probability form does not expose.
+    prereqs: [prob.cond.bayes_theorem]
+    status: covered
+    covered_by: ["53.1"]
+    evidence: >
+      rounded_closure_bandc.py:2911 `_b_53_1` — `post=(a·c):(b·d)` computed
+      then reduced via `\gcd`, both as their own lines; `check:` re-derives the
+      original numerator/denominator from the reduced pair and the gcd,
+      independent of the reduction step.
+
+  - id: prob.cond.law_of_total_probability
+    name: Law of total probability
+    statement: "P(A) = Σᵢ P(A|Bᵢ)·P(Bᵢ) for a partition {Bᵢ} of Ω"
+    tier: core
+    why: >
+      Named scope item; the denominator identity that makes Bayes' theorem
+      well-posed, and the direct prerequisite for `total_expectation`'s
+      probability analogue.
+    prereqs: [prob.found.multiplication_rule]
+    status: partial
+    covered_by: ["31.4", "53.1"]
+    evidence: >
+      probability_stats.py:237 `denom=wa+wb` IS the law of total probability
+      applied to a 2-hypothesis partition {A,B} — but it only ever appears as
+      the (unlabelled) denominator inside a Bayes computation. No stage states
+      "compute P(D) via total probability" as its own goal, and no partition
+      of size >2 is ever exercised.
+    notes: >
+      Distinct from `prob.measure.total_expectation_tower` (80.7), which is the
+      analogous identity for expectation, not probability, and IS taught as
+      its own named goal there.
+
+  # ---------------------------------------------------------------------
+  # Random variables: pmf/cdf, expectation, variance, moments
+  # ---------------------------------------------------------------------
+  - id: prob.rv.pmf_discrete
+    name: Point mass / probability mass function evaluation
+    statement: "P(X=k) for a named discrete distribution, evaluated exactly at k"
+    tier: core
+    why: >
+      Base action for reading off any discrete-distribution probability; also
+      the pattern for the out-of-support (k outside domain ⇒ P=0) edge case.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["53.4", "31.8", "31.9"]
+    evidence: >
+      rounded_closure_bandc.py:3033 `_b_53_4` — binomial pmf via
+      `C(n,k)·pᵏ·qⁿ⁻ᵏ`, exact fraction arithmetic, WITH an out-of-support gate
+      (`k>n → P=0`, ~15% of draws) so the boundary is genuinely exercised, not
+      just the in-support case; probability_stats.py:355/384 (`_s8`/`_s9`)
+      give the binomial and geometric pmf as their own single-family stages.
+
+  - id: prob.rv.cdf
+    name: Cumulative distribution function / survival function
+    statement: "F(t)=P(X≤t); survival P(X>t)=1−F(t)"
+    tier: core
+    why: >
+      Named scope item; the object that makes "probability of an interval"
+      well-defined and the natural bridge to the continuous case.
+    prereqs: [prob.rv.pmf_discrete]
+    status: covered
+    covered_by: ["80.4"]
+    evidence: >
+      verified_goal_breadth_c3.py:1132 `_measure80_data` (`cdf_survival`
+      branch) — `F(t)`, `P(X>t)`, `P(X≥t)` all computed independently by
+      summing over the disclosed support/probability table; ~50% of draws
+      place `t` exactly ON a support point so the boundary-mass case (F(t)
+      includes the point, survival does not) is genuinely exercised, not just
+      the between-points case.
+
+  - id: prob.rv.expectation_finite
+    name: Expectation of a finite weighted distribution
+    statement: "E[X] = (Σ vᵢwᵢ) / (Σ wᵢ) for values vᵢ with weights wᵢ"
+    tier: core
+    why: Base expectation computation; prerequisite for variance and covariance.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["31.6"]
+    evidence: >
+      probability_stats.py:300 `_s6` — Σwv and Σw each their own `eval:` line,
+      division gated on Σw>0, `check:` recomputes E from the same ratio.
+    notes: >
+      **Class A+B finding.** Curriculum name for 31.6 is "Expectation by
+      Indicator Sum" AND the generator's own `problem_type` string (line 653,
+      `"expectation_indicator_sum"`) claims the indicator-variable technique —
+      but `_s6` never constructs an indicator variable Xᵢ=[event i occurs];
+      it is a generic weighted-average expectation, identical in kind to
+      computing E[X] for any finite categorical X. The genuine
+      linearity-via-indicators technique (E[ΣXᵢ]=ΣE[Xᵢ], with an actual
+      Xᵢ=[permutation fixes i] / [die i shows f] / [coin i heads] construction)
+      exists only at combinatorics stage **15.15**
+      (`combinatorics/deep_strategy.py:347` `_c15_15`) — a different band, in a
+      different agent's scope, correctly titled "Expectation by Linearity".
+      See `prob.rv.expectation_indicator_technique` below.
+
+  - id: prob.rv.expectation_indicator_technique
+    name: Expectation via sum of indicator variables (linearity of expectation)
+    statement: "for X=ΣXᵢ with each Xᵢ an indicator (0/1) variable, E[X]=ΣE[Xᵢ]
+      regardless of dependence between the Xᵢ"
+    tier: core
+    why: >
+      THE workhorse counting/expectation technique for competition math
+      (expected fixed points, expected inversions, expected coincidences) —
+      its power is that it needs no independence assumption. Named scope item.
+    prereqs: [prob.rv.expectation_finite]
+    status: covered
+    covered_by: ["15.15"]
+    evidence: >
+      combinatorics/deep_strategy.py:347 `_c15_15` — three families (random
+      permutation fixed points, n dice showing a face, n coin flips), each
+      with an explicit `Xᵢ=[...]` construction in `given:`, `use: linearity,
+      E[ΣXᵢ]=ΣE[Xᵢ]`, then `E[Xᵢ]` and the sum as separate `eval:` lines.
+    notes: >
+      **Lives entirely outside this file's assigned bands** (15 is the
+      parallel combinatorics agent's scope, not 31/37/53/78/80). Cited here
+      only because stage 31.6 — which IS in scope — is mislabeled as this
+      exact technique and is not; omitting this atom would make the technique
+      look like a total gap when it is really a misplaced/duplicated-title
+      one. Cross-reference with the combinatorics agent's inventory before
+      assuming this atom needs building; it does not.
+
+  - id: prob.rv.variance
+    name: Variance of a finite distribution
+    statement: "Var(X) = E[(X−μ)²] = E[X²]−μ², as an exact fraction"
+    tier: core
+    why: Named scope item; base of standard deviation, z-scores, and CLT.
+    prereqs: [prob.rv.expectation_finite]
+    status: covered
+    covered_by: ["31.7", "53.3"]
+    evidence: >
+      probability_stats.py:326 `_s7` — mean, per-term squared deviation, and
+      the sum each their own line; rounded_closure_bandc.py:2984 `_b_53_3`
+      uses the integer identity n²·Var=n·Σx²−(Σx)² (keeps every intermediate
+      an integer) and cross-checks against the INDEPENDENT pairwise identity
+      Σᵢ<ⱼ(xᵢ−xⱼ)²=n·Σx²−(Σx)² rather than restating the mean.
+    notes: >
+      53.3 is titled "Variance Covariance Assembly" — see
+      `prob.rv.covariance` below for why that title overstates this stage.
+
+  - id: prob.rv.standard_deviation
+    name: Standard deviation σ=√Var(X)
+    statement: "σ = √(Var(X))"
+    tier: core
+    why: >
+      The scale-matched companion to variance; needed to state z-scores and
+      CLT standardization from FIRST PRINCIPLES rather than being handed σ.
+    prereqs: [prob.rv.variance]
+    status: gap
+    covered_by: []
+    evidence: >
+      No stage ever takes a square root of a computed variance. 31.11
+      (z-score) and 53.6 (CLT standardization) both take σ/σ² as a GIVEN
+      input parameter (`sigma = rng.randint(...)`, `s2 = rng.randint(...)`),
+      never derived from raw data via `_s7`/`_b_53_3`'s variance computation.
+      No stage chains "compute Var from data" into "take its square root".
+
+  - id: prob.rv.covariance
+    name: Covariance of two finite paired samples
+    statement: "Cov(x,y) = E[(x−x̄)(y−ȳ)] = (n·Σxᵢyᵢ − Σxᵢ·Σyᵢ)/n²"
+    tier: core
+    why: Base bivariate-dependence statistic; prerequisite for correlation and
+      for the ML-adjacent covariance-matrix atom.
+    prereqs: [prob.rv.variance]
+    status: covered
+    covered_by: ["31.14", "37.5"]
+    evidence: >
+      probability_stats.py:523 `_s14` — mean-deviation products shown per
+      pair before summing; ml_math_bridge.py:277 `_b_covariance_matrix`
+      derives the FULL 2x2 covariance matrix (all three distinct entries,
+      Cov[1][1] included after a prior defect where it never appeared in the
+      trace) via the same n²·Cov integer identity as `prob.rv.variance`, with
+      an independent PSD check (`n01²≤n00·n11`).
+    notes: >
+      **Class A/B finding**, mirroring wave 1's 37.6 result. 31.14's curriculum
+      name is "Correlation and Covariance", but `_s14` computes ONLY
+      covariance — no division by σx·σy anywhere. See
+      `prob.rv.correlation_coefficient`. Separately, 53.3 is titled "Variance
+      Covariance Assembly" but `_b_53_3` computes ONLY population variance on
+      a single-variable dataset (`data=[...]`, no paired ys) — no covariance
+      at all, and not an "assembly" (one `Trace`, one route, not a multi-leaf
+      combine). Both are Class B; 31.14 is Class A+B together.
+
+  - id: prob.rv.correlation_coefficient
+    name: Pearson correlation coefficient r=Cov(x,y)/(σx·σy)
+    statement: "r = Cov(x,y) / (σx·σy), −1≤r≤1"
+    tier: core
+    why: >
+      The single most-used bivariate statistic outside the corpus (and the
+      ML-adjacent second consumer's default "how related are X and Y"
+      question); currently unreachable because both its ingredients
+      (`prob.rv.standard_deviation` and division by the product of two σ's)
+      are gaps.
+    prereqs: [prob.rv.covariance, prob.rv.standard_deviation]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Corpus-wide grep for `corrcoef|correlation_coef|pearson` returns ZERO
+      hits (confirmed independently of wave 1's `la.app.correlation_coefficient`
+      finding, which flagged the identical defect at 37.6). Stage 31.14 is
+      titled "Correlation and Covariance" in `curriculum/stages.py` — the
+      curriculum's own name for this exact stage claims the atom — and its
+      builder `_s14` (probability_stats.py:523) computes covariance only.
+      **Do not build a second correlation-coefficient atom under a different
+      id**: this and `la.app.correlation_coefficient` are the same missing
+      capability observed from two stages (31.14, 37.6).
+
+  - id: prob.rv.moments_higher
+    name: Higher moments (3rd/4th central moment, skewness, kurtosis)
+    statement: "μ₃ = E[(X−μ)³] (skewness numerator); μ₄ = E[(X−μ)⁴] (kurtosis
+      numerator)"
+    tier: advanced
+    why: >
+      Frontier-reach statistic; cheap conceptually once variance (the 2nd
+      central moment) is covered, but the corpus never generalizes past k=2.
+    prereqs: [prob.rv.variance]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `skewness|kurtosis|third_moment|fourth_moment` anywhere
+      under `src/`; every variance/covariance builder stops at the 2nd moment.
+
+  - id: prob.rv.mgf
+    name: Moment generating function (lite)
+    statement: "M_X(t) = E[e^{tX}]"
+    tier: advanced
+    why: >
+      Named scope item ("MGF lite"); standard tool for deriving moments and
+      for proving CLT/large-deviation results.
+    prereqs: [prob.rv.moments_higher]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `mgf|moment.generating` under `src/`. Same root cause as
+      `prob.dist.normal`/`prob.dist.exponential`: the exact-arithmetic engine
+      has no transcendental (`e^x`) representation, so an MGF cannot be
+      expressed even symbolically without an engine extension.
+
+  - id: prob.rv.joint_marginal_distribution
+    name: Joint distribution table with row/column marginals
+    statement: "given a joint table P(i,j), row marginal P_r(i)=Σⱼ P(i,j) and
+      column marginal P_c(j)=Σᵢ P(i,j)"
+    tier: competition
+    why: >
+      Prerequisite for mutual information and for any bivariate discrete
+      reasoning beyond a single pair (x,y) sample.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["78.2"]
+    evidence: >
+      verified_goal_breadth_c3.py:658 `_information78_data` (78.2 branch) +
+      renderer `verified_goal_steps_c3.py:379` `_mi_table_dyadic` — row and
+      column marginals each their own `eval:` line, summed independently from
+      the joint table cells before the mutual-information computation uses
+      them.
+
+  - id: prob.rv.lotus_expectation_of_function
+    name: Expectation of a function of X (law of the unconscious statistician)
+    statement: "E[g(X)] = Σᵢ g(xᵢ)·P(X=xᵢ), without first deriving the
+      distribution of g(X) itself"
+    tier: core
+    why: >
+      The general-purpose shortcut that avoids deriving the distribution of a
+      transformed random variable just to take its expectation; distinct from
+      plain E[X] (X itself, not a function of X).
+    prereqs: [prob.rv.expectation_finite]
+    status: partial
+    covered_by: ["80.2", "80.3"]
+    evidence: >
+      verified_goal_breadth_c3.py:1111/1120 (`simple_integral`/
+      `expectation_as_integral`, 80.2/80.3) computes exactly ∫f dμ = Σf(atom)·
+      μ(atom), which IS LOTUS in measure-theoretic dress — but it is only ever
+      exercised inside the measure-bridge (band 80) framing. No stage in the
+      elementary probability bands (31/53) computes E[g(X)] for an explicit
+      discrete X and a stated nonlinear g(x) (e.g. E[X²] as a standalone goal,
+      distinct from its use as an unlabeled intermediate inside variance).
+
+  # ---------------------------------------------------------------------
+  # Named distributions
+  # ---------------------------------------------------------------------
+  - id: prob.dist.bernoulli
+    name: Bernoulli distribution
+    statement: "X∈{0,1}, P(X=1)=p, P(X=0)=1−p"
+    tier: core
+    why: >
+      The base case every other discrete distribution (binomial, geometric,
+      negative binomial) is built from as a sum/wait-time of Bernoullis; a
+      general assistant is expected to name it directly.
+    prereqs: [prob.found.finite_probability]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `bernoulli` anywhere under `src/olympiad_data/generators/`.
+      31.8's binomial pmf (`_s8`) draws n∈[3,8], never n=1, so the Bernoulli
+      case is never even incidentally exercised.
+
+  - id: prob.dist.discrete_uniform
+    name: Discrete uniform distribution
+    statement: "X uniform over a finite set S: P(X=x)=1/|S| for all x∈S"
+    tier: core
+    why: Simplest named discrete distribution; implicit substrate of every
+      "equally likely" finite-probability computation.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["31.1"]
+    evidence: >
+      probability_stats.py:105 `_s1` — every element of Ω carries equal
+      weight by construction (P(A)=|A|/|Ω| treats every outcome identically);
+      never stated as its own named distribution, but structurally present in
+      every draw.
+
+  - id: prob.dist.binomial
+    name: Binomial distribution
+    statement: "P(X=k) = C(n,k)·pᵏ·(1−p)ⁿ⁻ᵏ"
+    tier: core
+    why: Named scope item; the standard "k successes in n trials" distribution.
+    prereqs: [prob.dist.bernoulli]
+    status: covered
+    covered_by: ["31.8", "53.4"]
+    evidence: >
+      probability_stats.py:355 `_s8` — C(n,k), pᵏ, qⁿ⁻ᵏ each their own `eval:`
+      line before the product; rounded_closure_bandc.py:3033 `_b_53_4` adds
+      the out-of-support (k>n) rejection lane.
+
+  - id: prob.dist.geometric
+    name: Geometric distribution (number of trials to first success)
+    statement: "P(X=k) = (1−p)^(k−1)·p"
+    tier: core
+    why: Named scope item; standard "waiting time" distribution.
+    prereqs: [prob.dist.bernoulli]
+    status: covered
+    covered_by: ["31.9"]
+    evidence: "probability_stats.py:384 `_s9` — qᵏ⁻¹ then ×p, each its own line."
+    notes: >
+      Memorylessness (P(X>m+n|X>m)=P(X>n)) is the classic olympiad-relevant
+      fact about this distribution and is never stated or exercised anywhere
+      — see `prob.dist.geometric_memorylessness`.
+
+  - id: prob.dist.geometric_memorylessness
+    name: Memorylessness property of the geometric distribution
+    statement: "P(X>m+n | X>m) = P(X>n) for the geometric distribution"
+    tier: advanced
+    why: >
+      The one property that makes the geometric distribution special among
+      discrete distributions (unique discrete memoryless distribution);
+      frequent in olympiad/probability-puzzle framing.
+    prereqs: [prob.dist.geometric]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `memoryless` anywhere under `src/`. 31.9 only ever computes
+      the point probability P(X=k), never a conditional-tail comparison.
+
+  - id: prob.dist.negative_binomial
+    name: Negative binomial distribution (r-th success)
+    statement: "P(X=k) = C(k−1,r−1)·pʳ·(1−p)^(k−r)"
+    tier: competition
+    why: >
+      Direct generalization of the geometric distribution (r=1 case); named
+      scope item.
+    prereqs: [prob.dist.geometric]
+    status: gap
+    covered_by: []
+    evidence: "No hits for `negative_binomial|neg_binom` anywhere under `src/`."
+
+  - id: prob.dist.hypergeometric
+    name: Hypergeometric distribution
+    statement: "P(X=k) = C(K,k)·C(N−K,n−k) / C(N,n) — sampling without
+      replacement"
+    tier: competition
+    why: >
+      The without-replacement counterpart to the binomial; recurring
+      competition-combinatorics/probability crossover object.
+    prereqs: [prob.dist.binomial]
+    status: gap
+    covered_by: []
+    evidence: "No hits for `hypergeometric` anywhere under `src/`."
+
+  - id: prob.dist.poisson
+    name: Poisson distribution
+    statement: "P(X=k) = e^(−λ)λᵏ/k!"
+    tier: competition
+    why: >
+      Standard rare-event/count distribution; also the large-n limit of the
+      binomial, a classic asymptotic argument.
+    prereqs: [prob.rv.pmf_discrete]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `poisson` anywhere under `src/`. Same engine-limit root
+      cause as `prob.dist.normal`/`prob.dist.exponential`: e^(−λ) has no exact
+      representation in the current arithmetic layer.
+
+  - id: prob.dist.uniform_continuous
+    name: Continuous uniform distribution
+    statement: "density f(x) = 1/(hi−lo) on [lo,hi], 0 elsewhere"
+    tier: core
+    why: Named scope item; simplest continuous density, base case for the
+      density-normalization and change-of-variable atoms.
+    prereqs: [prob.measure.density_normalization]
+    status: covered
+    covered_by: ["80.5"]
+    evidence: >
+      verified_goal_breadth_c3.py:1164 `_measure80_data` (80.5 branch) —
+      `g=[Fraction(1)]` labelled `# uniform` in-code is one of five density
+      shapes drawn (~20% of non-rejection draws); the constant-density
+      normalization constant c=1/(hi−lo) is derived through the same
+      `poly_density_normalize` machinery as every other shape.
+    notes: >
+      Not a dedicated named-distribution stage — it is one embedded case
+      inside a generic polynomial-density builder, not distinguished in the
+      question or answer as "this is the uniform distribution."
+
+  - id: prob.dist.exponential
+    name: Exponential distribution
+    statement: "density f(x) = λe^(−λx) for x≥0"
+    tier: competition
+    why: >
+      Standard continuous waiting-time distribution; the continuous analogue
+      of the geometric distribution.
+    prereqs: [prob.dist.uniform_continuous]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `exponential_dist|expon_pdf|exp_distribution` under `src/`.
+      80.5/80.6's density engine is polynomial-only (`_poly_integrate` on
+      `Fraction` coefficient lists) — an exponential density is not
+      expressible in it without an engine extension, mirroring the calculus
+      wave-1 finding about `utils/exact_polynomial.py`.
+
+  - id: prob.dist.normal
+    name: Normal (Gaussian) distribution
+    statement: "density f(x) = (1/√(2πσ²))·e^(−(x−μ)²/(2σ²))"
+    tier: core
+    why: >
+      THE central continuous distribution — CLT's limit, the default model
+      for measurement error, and load-bearing for the ML-adjacent second
+      consumer (loss surfaces, calibration, Gaussian priors). A general 1-4B
+      assistant is expected to reason about it directly.
+    prereqs: [prob.dist.uniform_continuous]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `normal_pdf|gaussian_pdf|normal_density` under `src/`. 53.6
+      (CLT standardization) computes the z-statistic z=(S−nμ)/√(nσ²) but never
+      takes the next step of evaluating a normal density/CDF at that z — see
+      `prob.limit.clt_lite`. Same polynomial-only engine root cause as
+      `prob.dist.exponential`.
+
+  # ---------------------------------------------------------------------
+  # Inequalities and limit theorems
+  # ---------------------------------------------------------------------
+  - id: prob.ineq.markov
+    name: Markov's inequality
+    statement: "for X≥0, P(X≥a) ≤ E[X]/a for a>0"
+    tier: competition
+    why: >
+      Simplest concentration inequality; direct prerequisite for Chebyshev
+      (applied to (X−μ)²) and for tail-bound competition arguments generally.
+    prereqs: [prob.rv.expectation_finite]
+    status: gap
+    covered_by: []
+    evidence: "No hits for `markov_ineq|markov's` (probability sense) under `src/`."
+
+  - id: prob.ineq.chebyshev
+    name: Chebyshev's inequality
+    statement: "P(|X−μ|≥k) ≤ Var(X)/k² for k>0"
+    tier: competition
+    why: >
+      Named scope item; the standard concentration bound used to prove weak
+      LLN and to bound tail probabilities without knowing the distribution.
+    prereqs: [prob.ineq.markov, prob.rv.variance]
+    status: gap
+    covered_by: []
+    evidence: "No hits for `chebyshev_ineq|chebyshev's` under `src/`."
+
+  - id: prob.ineq.union_bound
+    name: Union bound (Boole's inequality)
+    statement: "P(∪ᵢAᵢ) ≤ ΣᵢP(Aᵢ)"
+    tier: competition
+    why: >
+      The n-event generalization of `prob.found.addition_rule` (which is
+      exact only for 2 events); a distinct, cheaper-to-apply tool whenever
+      exact intersection sizes are unknown or unneeded.
+    prereqs: [prob.found.addition_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for a genuine union-bound/Boole's-inequality computation
+      anywhere under `src/olympiad_data/generators/` (a keyword scan for
+      "union_bound"/"boole" only matched unrelated substrings — `union` and
+      `bound` as separate words — in boolean_logic.py/react_bridge.py/etc.,
+      confirmed by inspection, not a real hit).
+
+  - id: prob.limit.law_of_large_numbers
+    name: (Weak) law of large numbers
+    statement: "for iid X₁,...,Xₙ with mean μ, the sample mean X̄ₙ converges in
+      probability to μ as n→∞"
+    tier: competition
+    why: >
+      The theorem that JUSTIFIES using a sample mean as an estimator of the
+      population mean — currently the corpus computes sample means (53.5)
+      without ever stating why that is a sensible thing to do.
+    prereqs: [prob.ineq.chebyshev]
+    status: gap
+    covered_by: []
+    evidence: "No hits for `law_of_large|weak_law|strong_law` under `src/`."
+
+  - id: prob.limit.clt_lite
+    name: Central limit theorem — standardization step (lite)
+    statement: "for a sum S of n iid variables with mean μ, variance σ², the
+      standardized statistic z=(S−nμ)/√(nσ²) is approximately standard normal"
+    tier: core
+    why: >
+      Named scope item ("CLT lite"); the mechanical half of CLT that does not
+      require a normal density to exist.
+    prereqs: [prob.rv.variance]
+    status: partial
+    covered_by: ["53.6"]
+    evidence: >
+      rounded_closure_bandc.py:3105 `_b_53_6` — nμ, S−nμ, nσ², √(nσ²) each
+      their own `eval:` line, final `z=(S−nμ)/√(nσ²)` division. This is only
+      the STANDARDIZATION arithmetic, never followed by a normal-approximation
+      probability statement (`P(Z<z)≈Φ(z)`) — consistent with
+      `prob.dist.normal` being a gap, since there is no Φ to invoke.
+
+  # ---------------------------------------------------------------------
+  # Descriptive statistics and estimation
+  # ---------------------------------------------------------------------
+  - id: prob.stat.descriptive_statistics
+    name: Mean, median, mode, range of a finite list
+    statement: "mean=Σx/n; median=middle value(s) of sorted x; mode=most
+      frequent value(s); range=max−min"
+    tier: core
+    why: Named scope item; the basic five-number-summary vocabulary.
+    prereqs: []
+    status: covered
+    covered_by: ["31.10"]
+    evidence: >
+      probability_stats.py:407 `_s10` — sorts the list, computes all four
+      statistics as independent `eval:` lines, `check:` verifies
+      min≤median≤max.
+    notes: Quartiles/IQR are NOT part of this stage — see `prob.stat.quartiles_iqr`.
+
+  - id: prob.stat.quartiles_iqr
+    name: Quartiles and interquartile range
+    statement: "Q1, Q3 = lower/upper quartile of sorted data; IQR = Q3−Q1"
+    tier: core
+    why: >
+      Named scope item; the standard robust spread measure and outlier-
+      detection primitive, absent even though `prob.stat.descriptive_statistics`
+      already sorts the data every draw.
+    prereqs: [prob.stat.descriptive_statistics]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `quartile|IQR|interquartile` anywhere under `src/`. 31.10
+      sorts the values (`ordered = sorted(values)`) but only ever reads off
+      min/max/median/mode from that sorted list, never a quartile.
+
+  - id: prob.stat.z_score
+    name: Z-score / standardization of a single observation
+    statement: "z = (x−μ)/σ"
+    tier: core
+    why: Named scope item; direct prerequisite for CLT standardization and for
+      comparing observations across differently-scaled distributions.
+    prereqs: [prob.rv.variance]
+    status: covered
+    covered_by: ["31.11"]
+    evidence: >
+      probability_stats.py:435 `_s11` — x−μ its own `eval:` line before ÷σ;
+      edge lane (`σ=0`) answers "undefined" rather than dividing by zero.
+
+  - id: prob.stat.sampling_estimator_mean
+    name: Sample mean as a point estimator
+    statement: "x̄ = (Σxᵢ)/n, estimating the population mean from a finite sample"
+    tier: core
+    why: Named scope item ("sampling and estimators"); base estimator
+      construction underlying the confidence-interval and bias-variance atoms.
+    prereqs: [prob.rv.expectation_finite]
+    status: covered
+    covered_by: ["53.5"]
+    evidence: >
+      rounded_closure_bandc.py:3069 `_b_53_5` — Σ then ÷n each their own line,
+      then genuinely checks whether the computed x̄ falls inside a stated
+      margin interval, stating whichever comparison (≤≤, <, or >) ACTUALLY
+      holds rather than asserting a fixed relation (per the comment fixing a
+      prior defect where the false relation was asserted on 55% of draws).
+
+  - id: prob.stat.bias_variance_estimator
+    name: Bias-variance decomposition of an estimator (MSE=bias²+variance)
+    statement: "MSE(T) = Bias(T)² + Var(T), for an estimator T of parameter θ"
+    tier: competition
+    why: >
+      Named scope item; the central identity separating systematic error from
+      sampling noise, load-bearing for the ML-adjacent second consumer's
+      model-selection framing.
+    prereqs: [prob.rv.variance, prob.stat.sampling_estimator_mean]
+    status: covered
+    covered_by: ["78.4"]
+    evidence: >
+      verified_goal_breadth_c3.py:694 `_information78_data` (78.4 branch) —
+      E[T], E[T²], bias=E[T]−θ, var=E[T²]−E[T]², mse=var+bias² each computed
+      as distinct `checks` entries and independently re-verifiable by the
+      renderer (`verified_goal_steps_c3.py:493` `_bias_variance_mse`).
+
+  - id: prob.stat.confidence_interval
+    name: Confidence-interval endpoint arithmetic
+    statement: "CI = [center−margin, center+margin]"
+    tier: core
+    why: >
+      Named scope item ("confidence intervals lite"); the corpus is honest
+      about scope here — the `problem_type` string is literally
+      `confidence_interval_arithmetic`, not claiming a derived margin.
+    prereqs: []
+    status: covered
+    covered_by: ["31.12"]
+    evidence: >
+      probability_stats.py:473 `_s12` — lo/hi computed from a GIVEN center and
+      margin; `check:` verifies lo≤hi.
+    notes: >
+      Genuinely "arithmetic", not construction: the margin is a given input,
+      never derived as z*·SE/√n from a sample and a confidence level. Real CI
+      CONSTRUCTION (deriving the margin from data + a critical value) is not
+      in the corpus anywhere — worth a `prob.stat.confidence_interval_construction`
+      gap atom if this domain is ever deepened past "lite".
+
+  - id: prob.stat.hypothesis_testing
+    name: Hypothesis-test decision (p-value vs. significance level)
+    statement: "reject H0 iff p-value ≤ α"
+    tier: core
+    why: >
+      Named scope item ("hypothesis testing lite"); the mechanical decision
+      rule at the end of any hypothesis test.
+    prereqs: [prob.stat.confidence_interval]
+    status: partial
+    covered_by: ["31.13"]
+    evidence: >
+      probability_stats.py:496 `_s13` — the comparison p≤α is cleared of
+      denominators (`pn·ad ≤ an·pd`) and both cross-products computed as their
+      own line rather than comparing the fractions directly. But BOTH p-value
+      and α are handed to the stage as given fractions; no stage ever derives
+      a p-value from a test statistic and a null distribution — this is the
+      terminal decision rule only, honestly named "arithmetic" in its own
+      `problem_type`.
+
+  - id: prob.stat.regression_least_squares
+    name: Simple linear regression (slope + intercept) by least squares
+    statement: "fit y=mx+c minimizing Σ(y−mx−c)², solved via the normal
+      equations for BOTH m and c"
+    tier: core
+    why: >
+      Named scope item; the two-parameter fit is a strictly richer atom than
+      a single least-squares coefficient (see notes) and the standard
+      "line of best fit" competition/ML pattern.
+    prereqs: [prob.rv.covariance]
+    status: covered
+    covered_by: ["37.7"]
+    evidence: >
+      ml_math_bridge.py:386 `_b_linear_regression` — slope numerator,
+      intercept numerator, and shared denominator (all via the integer
+      identity n·Σxy−Σx·Σy etc.) each their own line, both final ratios
+      reduced on separate lines, `check:` clears denominators on the normal
+      equation Σy=mΣx+nc as an independent verification (fixing a documented
+      prior defect where the model free-ran a correct slope but a wrong
+      intercept 100% of the time on one holdout batch).
+    notes: >
+      **Distinct from `la.decomp.least_squares_normal_equations`**
+      (linear_algebra.yaml; 33.9/37.8/69.4) — that atom solves a single
+      coefficient x̂=(Aᵀb)/(AᵀA) for a ONE-column design matrix with NO
+      intercept; this atom solves a genuine 2-parameter (m,c) system via
+      Cramer's rule. Do not merge these ids or add 37.7 to the other atom's
+      `covered_by`.
+
+  # ---------------------------------------------------------------------
+  # Measure-theoretic probability bridge (band 80)
+  # ---------------------------------------------------------------------
+  - id: prob.measure.finite_additivity
+    name: Finite additivity of a measure
+    statement: "for disjoint A,B: μ(A∪B) = μ(A)+μ(B); in general
+      μ(A∪B)=μ(A)+μ(B)−μ(A∩B)"
+    tier: advanced
+    why: >
+      The measure-theoretic generalization of `prob.found.addition_rule`;
+      base axiom the rest of band 80 is built on.
+    prereqs: [prob.found.addition_rule]
+    status: covered
+    covered_by: ["80.1"]
+    evidence: >
+      verified_goal_breadth_c3.py:1090 `_measure80_data` (80.1 branch) — both
+      the disjoint-split and overlapping-pair cases are drawn (~50/50), and
+      μ(A∪B) is computed two ways (union of the underlying atom set vs. the
+      sum μ(A)+μ(B)) so the disjoint-only case is a genuine equality, not an
+      assumed one.
+
+  - id: prob.measure.simple_function_integral
+    name: Integral of a simple function against a finite measure
+    statement: "∫f dμ = Σ f(atom)·μ(atom) over the atoms of a finite measure space"
+    tier: advanced
+    why: Named scope item; the measure-theoretic definition of expectation
+      before normalizing by total mass.
+    prereqs: [prob.measure.finite_additivity]
+    status: covered
+    covered_by: ["80.2"]
+    evidence: >
+      verified_goal_breadth_c3.py:1111 `_measure80_data` (80.2 branch) — the
+      integral is Σf(atom)·μ(atom), NOT normalized to a probability (no
+      division by total mass), a genuinely distinct atom from
+      `prob.measure.expectation_as_integral` below.
+
+  - id: prob.measure.expectation_as_integral
+    name: Expectation as a normalized integral
+    statement: "E[X] = (∫X dμ) / μ(Ω)"
+    tier: advanced
+    why: >
+      Bridges the raw simple-function integral to a genuine probabilistic
+      expectation by normalizing against total mass.
+    prereqs: [prob.measure.simple_function_integral]
+    status: covered
+    covered_by: ["80.3"]
+    evidence: >
+      verified_goal_breadth_c3.py:1120 `_measure80_data` (80.3 branch) —
+      ∫X dμ and μ(Ω) each their own check field, E[X]=∫X dμ/μ(Ω) as the final
+      division.
+
+  - id: prob.measure.density_normalization
+    name: Normalizing a polynomial density (find c such that ∫c·g=1)
+    statement: "find c such that ∫_lo^hi c·g(x) dx = 1, and verify c·g≥0 on
+      [lo,hi] (the nonnegativity half of being a valid density)"
+    tier: advanced
+    why: >
+      Named scope item; the continuous analogue of normalizing a discrete pmf
+      to sum to 1, including the often-skipped nonnegativity requirement.
+    prereqs: [prob.measure.simple_function_integral]
+    status: covered
+    covered_by: ["80.5"]
+    evidence: >
+      verified_goal_breadth_c3.py:1151 `_measure80_data` (80.5 branch) — three
+      lanes genuinely exercised: zero-mass rejection (`no_c`, mass integrates
+      to exactly 0), nonnegativity-failure rejection (`no_density`, c
+      normalizes the mass but c·g<0 somewhere on the support — a documented
+      fix for a prior defect that reported a NEGATIVE probability 15/600
+      times), and the success case (c derived, then used to compute
+      P[a,b]=∫c·g on a sub-interval).
+
+  - id: prob.measure.change_of_variable_affine
+    name: Change of variable under an affine transformation Y=aX+b
+    statement: "if X has density fX and Y=aX+b, fY(y) = fX((y−b)/a)/|a|"
+    tier: advanced
+    why: >
+      Named scope item; the base case of the general change-of-variables
+      formula, with the Jacobian reducing to the constant 1/|a|.
+    prereqs: [prob.measure.density_normalization]
+    status: covered
+    covered_by: ["80.6"]
+    evidence: >
+      verified_goal_breadth_c3.py:1209 `_measure80_data` (80.6 branch) — the
+      composed polynomial fX((y−b)/a) is built via explicit `poly_mul`, then
+      divided by |a|; the transformed support (image interval, correctly
+      sorted for a<0) is derived, not asserted.
+    notes: >
+      Affine only. A general NONLINEAR change of variable (Y=g(X) for
+      non-affine g, requiring |g'(x)|) is not in the corpus — worth flagging
+      as a natural next atom if this band is deepened, but not adding it here
+      since nothing currently gestures at it (no partial/attempted case found).
+
+  - id: prob.measure.total_expectation_tower
+    name: Law of total expectation (tower property)
+    statement: "E[X] = Σᵢ P(part i)·E[X | part i], for a partition into parts"
+    tier: advanced
+    why: >
+      Named scope item; the expectation analogue of
+      `prob.cond.law_of_total_probability`, and (unlike that atom) genuinely
+      taught here as its own named goal rather than an unlabeled intermediate.
+    prereqs: [prob.cond.law_of_total_probability]
+    status: covered
+    covered_by: ["80.7"]
+    evidence: >
+      verified_goal_breadth_c3.py:1241 `_measure80_data` (80.7 branch) — each
+      part's P and E are listed, then Σ p·e computed as the total, all as
+      independent `checks` entries.
+
+  - id: prob.measure.probability_assembly
+    name: Multi-step measure→probability→expectation bundle (assembly)
+    statement: "chain finite_additivity → simple_integral → total_expectation
+      in one certified record"
+    tier: advanced
+    why: >
+      Named scope item (80.8, "Measure/Probability Assembly"); intended as
+      the capstone integration of the whole band-80 arc.
+    prereqs: [prob.measure.finite_additivity, prob.measure.simple_function_integral,
+      prob.measure.total_expectation_tower]
+    status: covered
+    covered_by: ["80.8"]
+    evidence: >
+      verified_goal_breadth_c3.py:1252 `_measure80_data` else-branch (80.8 is
+      NOT literal-string-greppable — it is the trailing `else` after the last
+      explicit `elif stage=="80.7"`, auto-registered via
+      `verified_goal_breadth.py::register_root`/`_specs_for_root` from
+      `curriculum/stages.py`'s `parent_stage==80` substages) — bundles 3
+      independently-recomputable checks (`finite_additivity`,
+      `simple_integral`, `total_expectation`) into one payload.
+    notes: >
+      **Important caveat, not a defect to fix**: per `verified_goal_breadth.py`
+      lines ~68-98, this and the sibling 78.9/71.10/72.10/etc. "Assembly"
+      stages are DELIBERATELY single-leaf (`certifies_leaf: "L_mea"`, ONE
+      payload) rather than a genuine multi-leaf C3 proof DAG — a prior attempt
+      to fake real multi-leaf C3 ceremony on this exact population failed
+      certification on 100% of samples and was reverted. The math in all 3
+      bundled checks is real and independently recomputed (hence `covered`,
+      not `title_only`), but do not mistake "3 checks in one payload" for "3
+      independently-gradeable proof steps" — it is honest-C2-with-3-checks.
+
+  # ---------------------------------------------------------------------
+  # Information theory
+  # ---------------------------------------------------------------------
+  - id: prob.info.entropy
+    name: Shannon entropy H(p) (dyadic/exact case)
+    statement: "H(p) = Σ pᵢ·(−log₂pᵢ), bits"
+    tier: core
+    why: >
+      Named scope item; base information-theoretic quantity, prerequisite for
+      cross-entropy, KL divergence, and mutual information.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["37.3", "78.1", "78.9"]
+    evidence: >
+      ml_math_bridge.py:206 `_b_entropy` — every pᵢ is drawn as an exact power
+      of two so `−log₂pᵢ` is an exact integer, each `pᵢ·(−log₂pᵢ)` product
+      shown before the sum; verified_goal_breadth_c3.py:626/820 (78.1/78.9)
+      reuse the same exact-dyadic entropy computation.
+
+  - id: prob.info.cross_entropy
+    name: Cross-entropy H(p,q)
+    statement: "H(p,q) = Σ pᵢ·(−log₂qᵢ), bits"
+    tier: core
+    why: Named scope item; the ML loss-function form of KL divergence plus
+      the entropy of the true distribution.
+    prereqs: [prob.info.entropy]
+    status: covered
+    covered_by: ["37.2", "78.1", "78.9"]
+    evidence: >
+      ml_math_bridge.py:161 `_b_cross_entropy` — dyadic-probability exact
+      case, `−log₂ p_label` computed via the exact power-of-2 identity, with
+      an edge lane rejecting a zero label-probability (undefined loss);
+      verified_goal_breadth_c3.py:626 (78.1) generalizes to an arbitrary p
+      over a dyadic q.
+
+  - id: prob.info.kl_divergence
+    name: Kullback-Leibler divergence D(p‖q)
+    statement: "D(p‖q) = Σ pᵢ·log₂(pᵢ/qᵢ), bits; infinite if supp(p)⊄supp(q)"
+    tier: core
+    why: Named scope item; the standard distributional-distance measure
+      underlying variational inference and model-fit comparisons.
+    prereqs: [prob.info.entropy, prob.info.cross_entropy]
+    status: covered
+    covered_by: ["37.4"]
+    evidence: >
+      ml_math_bridge.py:231 `_b_kl` — p,q drawn as INDEPENDENT complete dyadic
+      distributions (fixing a prior defect where q=shuffle(p) collapsed ~68%
+      of draws onto the constant D=0), each log₂(pᵢ/qᵢ) term computed then
+      summed on a separate line; edge lane exercises the undefined case
+      (qⱼ=0, pⱼ>0).
+    notes: >
+      78.1's third branch (`kl_support_gate`) computes only WHETHER D(p‖q) is
+      finite, not its value — see the `partial` note this creates no separate
+      atom for, since 37.4 already covers the full-value computation and 78.1
+      is a strictly weaker instance of the same underlying identity.
+
+  - id: prob.info.js_divergence
+    name: Jensen-Shannon divergence
+    statement: "JS(p,q) = ½D(p‖m) + ½D(q‖m), m=(p+q)/2 — a symmetrized,
+      always-finite KL variant"
+    tier: competition
+    why: >
+      Named scope item; the curriculum's own stage title (78.1,
+      "Entropy/CE/KL/JS") explicitly claims this atom.
+    prereqs: [prob.info.kl_divergence]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal_breadth_c3.py:622 `_information78_data` — the 78.1 branch
+      (line 626) implements exactly three cases (dyadic entropy,
+      cross-entropy, KL support-finiteness gate) and NO fourth case computes
+      a mixture distribution m=(p+q)/2 or a symmetrized divergence. Grepped
+      `jensen|_js_|\bjs\b` across `verified_goal_breadth_c3.py` and
+      `verified_goal_steps_c3.py`: zero hits. **Class B**: curriculum name for
+      78.1 promises JS; the builder never computes it.
+
+  - id: prob.info.mutual_information
+    name: Mutual information I(X;Y) (dyadic-ratio-exact part)
+    statement: "I(X;Y) = Σᵢⱼ P(i,j)·log₂(P(i,j)/(P_r(i)·P_c(j)))"
+    tier: competition
+    why: Named scope item; the information-theoretic measure of dependence
+      between two random variables, generalizing covariance/correlation to
+      the nonlinear case.
+    prereqs: [prob.rv.joint_marginal_distribution, prob.info.kl_divergence]
+    status: covered
+    covered_by: ["78.2"]
+    evidence: >
+      verified_goal_breadth_c3.py:658 `_information78_data` (78.2 branch),
+      renderer `verified_goal_steps_c3.py:379` `_mi_table_dyadic` — likelihood
+      ratios ρᵢⱼ computed per cell, only the dyadic-ratio cells contribute to
+      the certified answer (non-dyadic-ratio and zero-probability cells are
+      explicitly gated out with their own `gate:` line rather than silently
+      dropped), an honest partial-sum design disclosed in the trace itself.
+    notes: >
+      The certified `answer` is only the dyadic-exact PART of the true MI sum
+      (cells with an irrational log₂ ratio are excluded, not approximated) —
+      this is a deliberate exactness constraint of the whole file's design
+      philosophy (float bans), not a defect, but worth knowing before
+      comparing this atom's depth to a from-scratch MI implementation.
+
+  - id: prob.info.coding_bound_kraft
+    name: Kraft inequality / prefix-code coding bound
+    statement: "a uniquely decodable prefix code with lengths ℓᵢ exists iff
+      Σ 2^(−ℓᵢ) ≤ 1; entropy H(p) is a lower bound on expected code length"
+    tier: advanced
+    why: >
+      Named scope item ("coding/compression bounds lite"); the theorem that
+      gives entropy its operational (not just formulaic) meaning.
+    prereqs: [prob.info.entropy]
+    status: gap
+    covered_by: []
+    evidence: "No hits for `kraft|prefix.code|huffman|source_coding` under `src/`."
+
+  # ---------------------------------------------------------------------
+  # ML / statistical learning theory
+  # ---------------------------------------------------------------------
+  - id: prob.ml.softmax
+    name: Softmax normalization of logit weights
+    statement: "p = w / Σw, normalizing nonnegative weights to a probability
+      vector"
+    tier: core
+    why: >
+      The standard neural-network output layer for classification; base of
+      the ML-adjacent "logits → probabilities → loss" pipeline.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["37.1"]
+    evidence: >
+      ml_math_bridge.py:137 `_b_softmax` — raw per-component quotients shown
+      before the reduced form, `check:` verifies Σp=1.
+    notes: >
+      This is normalization of ALREADY-NONNEGATIVE integer weights, not the
+      full `exp(zᵢ)/Σexp(zⱼ)` softmax over real-valued logits (no exponential
+      is ever taken — same engine-limit root cause as `prob.dist.normal`).
+
+  - id: prob.ml.mle
+    name: Maximum likelihood estimation (discrete candidate set)
+    statement: "θ̂ = argmax_θ L(θ) = argmax_θ θᵏ(1−θ)ⁿ⁻ᵏ, over a stated finite
+      set of candidate θ values"
+    tier: core
+    why: Named scope item; the standard parameter-estimation principle.
+    prereqs: [prob.dist.bernoulli]
+    status: partial
+    covered_by: ["78.3", "78.9"]
+    evidence: >
+      verified_goal_breadth_c3.py:685 `_information78_data` (78.3 branch),
+      renderer `verified_goal_steps_c3.py:460` `_likelihood_compare` — every
+      candidate's likelihood put over one common denominator and compared as
+      integers ("never by an unexplained argmax", per the renderer's own
+      docstring). Restricted to a small DISCLOSED finite candidate set
+      (≤3-4 candidates); the general continuous-θ MLE (solving
+      dL/dθ=0 ⟹ θ̂=k/n via calculus) never appears — consistent with the
+      corpus having no continuous optimization/derivative machinery for a
+      likelihood function.
+
+  - id: prob.ml.regularized_risk
+    name: L2-regularized empirical risk, argmin over candidate models
+    statement: "argmin_m [loss(m) + λ·‖m‖²], over a stated finite set of
+      candidate models"
+    tier: competition
+    why: >
+      Named scope item; the standard regularized-loss selection principle
+      underlying ridge regression and weight decay.
+    prereqs: [prob.ml.softmax]
+    status: covered
+    covered_by: ["78.5"]
+    evidence: >
+      verified_goal_breadth_c3.py:716 `_information78_data` (78.5 branch) —
+      each candidate's objective loss+λ·norm² computed independently, argmin
+      taken over integers/exact fractions, resampled up to 30 times to
+      guarantee a UNIQUE minimizer (with a deterministic fallback) so the
+      answer is never an arbitrary tie-break.
+    notes: >
+      Discrete argmin over disclosed candidates, not continuous optimization
+      (no derivative set to zero) — same restriction pattern as `prob.ml.mle`.
+
+  - id: prob.ml.logistic_gradient
+    name: Logistic-regression logit and gradient-ratio computation
+    statement: "z = w·x + b (the pre-sigmoid logit); for L=cross-entropy loss,
+      ∂L/∂w₁ : ∂L/∂w₂ = x₁ : x₂ (the symbolic sigmoid residual cancels in the
+      ratio)"
+    tier: core
+    why: >
+      Named scope item; a genuinely clever exact-arithmetic route to a
+      gradient-DIRECTION fact without needing to evaluate σ(z) itself.
+    prereqs: [prob.ml.softmax]
+    status: partial
+    covered_by: ["78.6"]
+    evidence: >
+      verified_goal_breadth_c3.py:738 `_information78_data` (78.6 branch) —
+      z=w·x+b computed as an exact weighted sum; the gradient RATIO
+      x₁:x₂ (reduced via `\gcd`) is certified as `ratio_equal`, deliberately
+      avoiding ever evaluating σ(z) (which would require an exponential the
+      engine cannot represent exactly).
+    notes: >
+      **Never computes the actual gradient value** ∂L/∂wᵢ=(σ(z)−y)·xᵢ — only
+      the ratio between two components, which is a genuinely different
+      (weaker) atom. See `prob.ml.sigmoid_function` for the missing
+      ingredient this sidesteps.
+
+  - id: prob.ml.sigmoid_function
+    name: Sigmoid / logistic function evaluation
+    statement: "σ(z) = 1/(1+e^(−z))"
+    tier: core
+    why: >
+      THE activation function of logistic regression and the output
+      nonlinearity most ML-adjacent reasoning assumes exists; currently
+      entirely absent, which is why `prob.ml.logistic_gradient` has to be
+      built around avoiding it rather than using it.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Corpus-wide grep for `sigmoid|logistic_function|1/(1+exp)` across ALL of
+      `src/`: zero hits. Root cause shared with `prob.dist.normal`/
+      `prob.dist.exponential`/`prob.rv.mgf`: the exact-arithmetic engine has
+      no transcendental (`e^x`) representation anywhere in the codebase.
+
+  - id: prob.ml.calibration_brier
+    name: Brier score (calibration/proper scoring rule)
+    statement: "Brier = (1/n)Σ(pᵢ−yᵢ)², a proper scoring rule for probabilistic
+      forecasts"
+    tier: competition
+    why: Named scope item; the standard forecast-calibration metric.
+    prereqs: [prob.rv.expectation_finite]
+    status: covered
+    covered_by: ["78.7"]
+    evidence: >
+      verified_goal_breadth_c3.py:759 `_information78_data` (78.7 branch) —
+      full forecast (p,y) list disclosed in the question (fixing a prior
+      100%-verbatim-leak defect where `brier={value}` was both the surface AND
+      the answer), Brier computed as the mean squared residual over the
+      disclosed pairs.
+
+  - id: prob.ml.confusion_matrix_metrics
+    name: Classification metrics from a confusion matrix (accuracy, precision,
+      recall, F1)
+    statement: "accuracy=(tp+tn)/total; precision=tp/(tp+fp);
+      recall=tp/(tp+fn); F1=2tp/(2tp+fp+fn)"
+    tier: core
+    why: >
+      Not in the literal scope list but load-bearing for the ML-adjacent
+      second consumer — the standard classifier-evaluation vocabulary.
+    prereqs: [prob.found.finite_probability]
+    status: covered
+    covered_by: ["37.11"]
+    evidence: >
+      ml_math_bridge.py:555 `_b_confusion_metrics` — all four metrics each
+      their own `eval:` line; `check:` verifies F1 lies between precision and
+      recall (a real inequality, not a restated computation); edge lane
+      rejects when tp+fp=0 (precision undefined).
+
+  - id: prob.ml.vc_dimension
+    name: VC dimension (shattering, lite)
+    statement: "VC(H) = d iff some d points are shattered by H (all 2^d
+      labelings realizable) and NO d+1 points are shattered"
+    tier: advanced
+    why: >
+      Named scope item ("VC dimension lite"); the classical
+      capacity/complexity measure of a hypothesis class.
+    prereqs: [prob.ml.mle]
+    status: covered
+    covered_by: ["78.8"]
+    evidence: >
+      verified_goal_breadth_c3.py:810 `_information78_data` (78.8 branch) —
+      BOTH halves of the proof are constructed: the lower-bound witnesses
+      realize all 2^d labelings of d points (shatterable), and the
+      upper-bound half exhibits a labeling pattern on d+1 points that the
+      class structurally CANNOT realize (fixing a prior defect that hardcoded
+      the interval class and answered VC=2 on 200/200 draws regardless of the
+      drawn class).
+
+  - id: prob.ml.pac_bound
+    name: PAC learning / generalization bound (lite)
+    statement: "with probability ≥1−δ over a sample of size m, the
+      generalization gap is bounded by O(√((VC(H)+log(1/δ))/m))"
+    tier: advanced
+    why: >
+      Named scope item ("PAC/generalization bounds lite"); the theorem that
+      gives VC dimension (already covered) its operational meaning for
+      sample-complexity reasoning.
+    prereqs: [prob.ml.vc_dimension]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for `\bpac\b|generalization_bound|sample_complexity` anywhere
+      under `src/`. 78.8 computes VC dimension itself but never plugs it into
+      a sample-complexity or generalization-error bound.
+
+  - id: prob.stat.info_learning_assembly
+    name: Multi-step entropy→MLE assembly (78.9)
+    statement: "chain entropy_dyadic → cross_entropy_dyadic (identity check
+      H(p,p)=H(p)) → likelihood_compare in one certified record"
+    tier: advanced
+    why: >
+      Named scope item (78.9, "Info/Learning Assembly"); intended capstone of
+      the whole band-78 arc.
+    prereqs: [prob.info.entropy, prob.ml.mle]
+    status: covered
+    covered_by: ["78.9"]
+    evidence: >
+      verified_goal_breadth_c3.py:820 `_information78_data` else-branch (not
+      literal-string-greppable — same auto-registered trailing-`else`
+      mechanism as 80.8, see `prob.measure.probability_assembly`) — bundles 3
+      checks (entropy, a genuine self-cross-entropy identity H(p,p)=H(p) with
+      BOTH sides independently recomputed, and likelihood_compare).
+    notes: >
+      Same single-leaf-bundle caveat as `prob.measure.probability_assembly` —
+      real math, 3 checks, but `certifies_leaf: "L_inf"` is ONE payload, not a
+      genuine multi-leaf C3 DAG. See that atom's notes for the full context
+      (a prior attempt at real C3 ceremony on this exact stage population
+      failed certification on 100% of samples and was reverted).

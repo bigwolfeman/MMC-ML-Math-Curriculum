@@ -1,0 +1,69 @@
+enabled: false
+runner: scripts/run_stage1_milestone_eval.py
+# Transition benchmarks are never part of the training control path. Run the
+# standalone evaluators deliberately after checkpointing if they are needed.
+token_milestones: []
+final_milestone: 150000000
+output_root: outputs/stage1_transition_milestones
+model_config: scripts/eval_configs/d512_math_seed_4pre.py
+morph_root: ${oc.env:MORPH_ROOT,../MORPH}
+device: cuda
+precision: bf16
+
+# Intermediate probes are deliberately bounded so evaluation does not consume
+# more wall time than the 150M-token Stage 1 itself. The final milestone runs
+# the complete locked datasets.
+profiles:
+  intermediate:
+    ir_limit: 64
+    ir_max_new_tokens: 128
+    formal_limit: 64
+    formal_free_run_max_new_tokens: 192
+    general_limit: 128
+    general_max_new_tokens: 96
+  final:
+    ir_limit: null
+    ir_max_new_tokens: 320
+    formal_limit: null
+    formal_free_run_max_new_tokens: 400
+    general_limit: null
+    general_max_new_tokens: 160
+
+suites:
+  ir_ladder:
+    enabled: true
+    train_ir: data/ir/gsm8k_v2/gsm8k_ir.train.jsonl
+    eval_ir: data/ir/gsm8k_v2/gsm8k_ir.dev.jsonl
+    lanes:
+      - natural_question
+      - natural_facts
+      - natural_facts_relations
+      - natural_first_step
+      - formal_program
+    exact_length_batch_size: 16
+  formal_math:
+    enabled: true
+    eval_file: data/morph_shards/olympiad_math_2_10_v3/eval_holdout.jsonl
+    answer_given_max_new_tokens: 64
+  general:
+    enabled: true
+    which: gsm8k,arc
+    exact_length_batch_size: 16
+    hf_cache_dir: data/hf_eval_cache_v2
+
+wandb:
+  project: MORPH-Math
+  entity: null
+  group: morph-seed-d512-4pre-stage1-transition-v2
+  mode: online
+
+# Standalone-run fields. The training hook supplies both overrides.
+checkpoint: null
+milestone_tokens: null
+frozen_config: null
+
+hydra:
+  run:
+    dir: outputs/stage1_milestone_runner/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

@@ -1,0 +1,1688 @@
+domain: calculus
+version: 1
+maintainer_notes: >
+  Single-variable calculus, multivariable calculus, and the computational side of
+  real analysis. Neighbouring domains: discrete/combinatorial optimization (band 68,
+  Bellman/DP/minimax band 70) belong to a discrete-math or algorithms atom file, not
+  this one — skimmed only, not inventoried here. Abstract-algebra "Lagrange's
+  theorem" (|G/H|=|G|/|H|, rounded_closure_bandc.py) is NOT the calculus Lagrange
+  multiplier and is out of scope. Complex-methods band 73 (De Moivre, roots of
+  unity) is out of scope. ML-bridge band 37 and band 69's "ML Loss Geometry" stages
+  are cited here only where they are the ONLY evidence of a calculus technique
+  (e.g. chain rule) existing anywhere in the tree — this file is the calculus
+  manifest, not the ML-bridge domain's own inventory.
+
+  Measured against source (never stage titles) across bands 36, 52, 65-70, 71, 72,
+  77, 80, plus targeted greps of the entire generators/ tree and the shared
+  polynomial utility (utils/exact_polynomial.py, which does ONLY term-wise
+  power-rule differentiation/integration — no composition, no transcendental
+  functions anywhere in the codebase). Renderer files for the verified_goal_breadth
+  family were checked separately from their builders per the project's own
+  known headline defect (an emitted op with no renderer entry emits zero
+  derivation lines and silently reverts to a magic jump).
+
+  Five NEW title_only findings beyond the seed case (36.4, product rule only):
+  36.7 "Optimization on Interval" implements no calculus at all (brute-force
+  finite-candidate evaluation, no derivative); 71.6 "Limsup/Liminf Windows" and
+  72.7 "Uniform Continuity" are byte-identical dispatches to unrelated sibling
+  stages' code; 72.8 "Differentiable Implies Continuous" calls the exact same
+  function as 72.2 with a different weight and never computes a derivative.
+  See each atom's evidence for detail.
+
+atoms:
+  # ==========================================================================
+  # LIMITS
+  # ==========================================================================
+  - id: calc.limits.algebraic_simplification
+    name: Limit by algebraic simplification (factor-and-cancel)
+    statement: "lim_{x→a} (x−a)(x−b)/(x−a) = a−b, valid since x≠a near a"
+    tier: core
+    why: Foundational limit technique; gate for defining the derivative via difference quotients and for removable-discontinuity classification.
+    prereqs: []
+    status: partial
+    covered_by: ["36.2"]
+    evidence: >
+      calculus_foundations.py:122-139 `_b_limit` — draws a,b, factors x²−(a+b)x+ab
+      into (x−a)(x−b), cancels, substitutes x=a. Restricted to exactly this one
+      quadratic/(linear) shape; no other rational-function limit form (e.g.
+      radicals, higher-degree cancellation with multiplicity) exists anywhere.
+    notes: ""
+
+  - id: calc.limits.at_infinity_asymptotics
+    name: Limits at infinity / horizontal & vertical asymptotes
+    statement: "lim_{x→∞} p(x)/q(x) determined by comparing deg(p), deg(q)"
+    tier: core
+    why: A general assistant is asked about end behavior and asymptotes constantly; also gates rational-function graphing and big-O style reasoning.
+    prereqs: [calc.limits.algebraic_simplification]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `asymptot`, `infty`, `infinity` across all of src/olympiad_data/generators/*.py;
+      the only "asymptot" hit (verified_goal_breadth_c2.py:857, "asymptotically_stable")
+      is dynamical-systems fixed-point stability, unrelated to limit behavior at
+      infinity. No stage computes a limit as x→±∞ or classifies a vertical
+      asymptote anywhere in the tree.
+    notes: ""
+
+  - id: calc.limits.one_sided
+    name: One-sided limits (x→a⁻, x→a⁺)
+    statement: "lim_{x→a⁻} f(x) and lim_{x→a⁺} f(x), possibly unequal"
+    tier: core
+    why: Prerequisite for continuity classification and for piecewise-function reasoning generally.
+    prereqs: []
+    status: partial
+    covered_by: ["52.4", "72.2"]
+    evidence: >
+      rounded_closure_bandc.py:2672-2704 (52.4) and verified_goal_breadth_c1.py:234-256
+      (72.2, `_limit_vs_value_72`) both draw lim⁻ and lim⁺ as VALUES and compare
+      them to classify jump/removable/continuous. Neither stage ever COMPUTES a
+      one-sided limit from an explicit piecewise or rational expression — the
+      one-sided limit values are given data, not derived. The computation itself
+      is the gap; the comparison-of-given-limits use is covered.
+    notes: "Cross-reference calc.limits.continuity_classification, which is the only place one-sided limits appear at all."
+
+  - id: calc.limits.squeeze_theorem
+    name: Squeeze (sandwich) theorem
+    statement: "g(n)≤a_n≤h(n), lim g=lim h=L ⟹ lim a_n=L"
+    tier: competition
+    why: Standard technique for bounding oscillatory or awkward sequences/functions; frequent in Putnam-style sequence problems.
+    prereqs: []
+    status: partial
+    covered_by: ["71.3"]
+    evidence: >
+      verified_goal_breadth.py:150-157 + verified_goal_steps_c1.py:323-347 —
+      bounds |a_n|≤coef/n, solves the resulting inequality for N. This is the
+      SEQUENCE form of squeeze (bounding toward 0), fully derived. No CONTINUOUS
+      squeeze-theorem limit (e.g. lim x²sin(1/x)=0 via −x²≤x²sin(1/x)≤x²) exists
+      anywhere.
+    notes: ""
+
+  - id: calc.limits.lhopital
+    name: L'Hôpital's rule
+    statement: "if f(a)=g(a)=0 (or ±∞) and g′≠0 near a, lim f/g = lim f′/g′"
+    tier: competition
+    why: The single most commonly reached-for tool for indeterminate-form limits at competition and applied-math level; its total absence closes off an entire RL action for any 0/0 or ∞/∞ limit problem.
+    prereqs: [calc.diff.power_rule, calc.limits.indeterminate_form_classification]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `lhopital`, `l_hopital`, `LHopital`, `hopital` (case-insensitive)
+      across the entire generators/ tree — zero hits.
+    notes: ""
+
+  - id: calc.limits.indeterminate_form_classification
+    name: Indeterminate form classification (0/0, ∞/∞, 0·∞, ∞−∞, 1^∞, 0^0, ∞^0)
+    statement: "identify which of the seven indeterminate forms a limit expression reduces to before choosing a resolution technique"
+    tier: competition
+    why: Gate that decides WHICH technique (factor-cancel, L'Hôpital, log-trick) applies; without it a model can only pattern-match on surface form.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `indeterminate` across generators/ — zero hits. 36.2's factor-cancel
+      limit never states that the un-simplified expression was 0/0; the trace
+      goes straight to the factored form.
+    notes: ""
+
+  - id: calc.limits.continuity_classification
+    name: Continuity classification (continuous / removable / jump discontinuity)
+    statement: "compare lim_{x→a⁻}, lim_{x→a⁺}, f(a) to classify the point"
+    tier: core
+    why: Core diagnostic skill for any piecewise or rational function; a general assistant is asked "is this continuous at x=a" routinely.
+    prereqs: [calc.limits.one_sided]
+    status: partial
+    covered_by: ["52.4", "72.2"]
+    evidence: >
+      rounded_closure_bandc.py:2672-2704 (52.4) and verified_goal_breadth_c1.py:234-256
+      (72.2) both draw lim⁻/lim⁺/f(a) and branch on lL≠lR (jump) vs lL=lR
+      (continuous if f(a)=lL, else removable). Restricted to exactly 3 outcome
+      types; NO infinite/essential-discontinuity case (vertical asymptote at the
+      point) exists in either builder's case set.
+    notes: ""
+
+  - id: calc.limits.epsilon_delta_witness
+    name: Epsilon-delta continuity witness
+    statement: "∀ε>0 ∃δ>0: |x−a|<δ ⟹ |f(x)−f(a)|<ε, with δ produced explicitly"
+    tier: competition
+    why: The formal-rigor backbone of real analysis; load-bearing for any Putnam-style "prove f is continuous" problem.
+    prereqs: [calc.limits.continuity_classification]
+    status: partial
+    covered_by: ["36.12", "52.3", "72.1"]
+    evidence: >
+      calculus_foundations.py:340-356 (36.12, linear f=mx, δ=ε/|m|) and
+      rounded_closure_bandc.py:2635-2669 (52.3) are two INDEPENDENT hand-written
+      implementations of the identical linear-only technique (52.3 adds an m=0
+      edge case 36.12 excludes by construction) — a wrapper/duplication instance,
+      not a shared call. verified_goal_breadth_c1.py:202-231 (72.1) genuinely
+      extends to f(x)=x² (local quadratic bound |x²−a²|=|x−a||x+a|), but ONLY
+      for the pure square, not general ax²+bx+c. No cubic/transcendental
+      epsilon-delta witness exists anywhere.
+    notes: "36.12/52.3 duplication is a candidate for consolidation when this domain is implemented — flagged, not fixed, per scope discipline."
+
+  # ==========================================================================
+  # DIFFERENTIATION
+  # ==========================================================================
+  - id: calc.diff.difference_quotient
+    name: Difference quotient (derivative definition)
+    statement: "(p(x0+h)−p(x0))/h"
+    tier: core
+    why: The definitional gate every other differentiation atom rests on; without it, power/product/chain rule are just memorized formulas with no derivation.
+    prereqs: []
+    status: covered
+    covered_by: ["36.1"]
+    evidence: >
+      calculus_foundations.py:100-119 `_b_difference_quotient` — evaluates p at
+      x0+h and x0 term-by-term, divides by h, checks by back-multiplication.
+    notes: ""
+
+  - id: calc.diff.power_rule
+    name: Power rule for polynomial derivatives
+    statement: "d/dx x^n = n·x^(n−1), applied term-wise"
+    tier: core
+    why: The base case every higher differentiation atom (product, chain, quotient) composes with; also the shared utility (exact_polynomial.derivative) every polynomial-calculus stage in the tree calls.
+    prereqs: [calc.diff.difference_quotient]
+    status: covered
+    covered_by: ["36.3", "36.13"]
+    evidence: >
+      calculus_foundations.py:142-165 `_b_derivative_power` — differentiates each
+      nonzero term individually and checks by evaluation. Underlying shared
+      routine: utils/exact_polynomial.py:42-45 `derivative()`, term-wise power
+      rule ONLY — no product/chain/transcendental support exists in this utility,
+      which every stage 36.x/65.x/66.x/69.x polynomial derivative ultimately
+      calls.
+    notes: ""
+
+  - id: calc.diff.product_rule
+    name: Product rule
+    statement: "(fg)′ = f′g + fg′"
+    tier: core
+    why: One of the four combination rules needed for any non-trivial differentiation; gate for later quotient-rule derivation (fg⁻¹) and for the chain rule's structural cousin.
+    prereqs: [calc.diff.power_rule]
+    status: partial
+    covered_by: ["36.4"]
+    evidence: >
+      calculus_foundations.py:168-185 `_b_product` — route("product_rule"),
+      operands are two independently-sampled polynomials via `_rand_poly`
+      (degree ≤3 each). Restricted to polynomial×polynomial; no product
+      involving a transcendental factor (e.g. x·sin x) exists.
+    notes: ""
+
+  - id: calc.diff.quotient_rule
+    name: Quotient rule
+    statement: "(f/g)′ = (f′g − fg′)/g²"
+    tier: core
+    why: The remaining core combination rule; without it, differentiating any rational function (extremely common in olympiad and applied problems) requires an ungrounded shortcut.
+    prereqs: [calc.diff.product_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `quotient_rule`, `f/g`, "(f/g)′" across generators/ — zero hits.
+      36.4 implements only `route("product_rule")`; no sibling quotient-rule
+      builder exists anywhere in bands 36/65-70/71/72/77/80 or the ml_math_bridge
+      family.
+    notes: ""
+
+  - id: calc.diff.chain_rule
+    name: Chain rule (function composition)
+    statement: "(f∘g)′(x) = f′(g(x))·g′(x)"
+    tier: core
+    why: >
+      Gate for implicit differentiation, related rates, logarithmic
+      differentiation, u-substitution (its integral-side inverse), and every
+      composed-function derivative. Without it the differentiation action space
+      is closed under products only — this is the single most consequential gap
+      in the differentiation group.
+    prereqs: [calc.diff.power_rule]
+    status: title_only
+    covered_by: []
+    evidence: >
+      SEED CASE (verified 2026-07-26): calculus_foundations.py:168 `_b_product`
+      (stage 36.4, titled "Product and Chain Rule") emits ONLY
+      `route("product_rule")` on two polynomial operands — no composition, no
+      chain-rule route, anywhere in the file. The chain rule is not implemented
+      at stage 36.4 despite the title's explicit claim.
+      PARTIAL EVIDENCE ELSEWHERE: ml_math_bridge.py:499-523 `_b_loss_gradient`
+      (stage 37.9, correctly titled "Simple Loss Gradients", NOT title_only)
+      computes ∂L/∂w for L=(wx−y)² via `route("chain_rule")` — but the chain-rule
+      IDENTITY itself (`∂L/∂w=2(wx−y)·x`) is asserted as a `.rw()` line, not
+      decomposed into an outer-derivative-times-inner-derivative pair, and the
+      composition shape is fixed to exactly (linear)². No general
+      f(g(x))-with-arbitrary-polynomial-f-and-g composition exists anywhere.
+    notes: "This is the flagship title_only instance the task was built around — confirmed independently, not just carried forward from the brief."
+
+  - id: calc.diff.implicit_differentiation
+    name: Implicit differentiation
+    statement: "differentiate both sides of F(x,y)=0 treating y as y(x), solve for dy/dx"
+    tier: core
+    why: Standard technique for curves not expressible as y=f(x) (circles, conics); prerequisite for related rates.
+    prereqs: [calc.diff.chain_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `implicit` across generators/ — zero hits related to differentiation
+      (only unrelated uses of the English word in prose elsewhere, none in a
+      calculus builder).
+    notes: ""
+
+  - id: calc.diff.logarithmic_differentiation
+    name: Logarithmic differentiation
+    statement: "ln y = ln f(x) ⟹ y′/y = (ln f)′ ⟹ y′ = f(x)·(ln f(x))′, for products/powers/quotients of many factors"
+    tier: competition
+    why: Standard trick for x^x-type and long-product derivatives; common in olympiad calculus and analysis.
+    prereqs: [calc.diff.chain_rule, calc.diff.implicit_differentiation]
+    status: gap
+    covered_by: []
+    evidence: Grepped `logarithmic.diff|log_deriv` and scanned for any `ln` composed with a derivative step — zero hits anywhere in generators/.
+    notes: ""
+
+  - id: calc.diff.inverse_function_derivative
+    name: Derivative of an inverse function
+    statement: "(f⁻¹)′(y) = 1/f′(f⁻¹(y))"
+    tier: competition
+    why: Gate for arcsin/arccos/arctan derivatives and for any "given f, find (f⁻¹)′ at a point" problem.
+    prereqs: [calc.diff.chain_rule, calc.diff.implicit_differentiation]
+    status: gap
+    covered_by: []
+    evidence: Grepped `inverse.*deriv|arcsin.*deriv` and scanned trig/inverse-trig files for a derivative step — zero hits anywhere in generators/.
+    notes: ""
+
+  - id: calc.diff.transcendental_derivatives
+    name: Derivatives of sin, cos, exp, ln
+    statement: "d/dx sin x=cos x, d/dx e^x=e^x, d/dx ln x=1/x, etc."
+    tier: core
+    why: Every olympiad/frontier calculus problem beyond pure-polynomial toy cases needs at least one transcendental derivative; without this the entire differentiation action space is restricted to polynomials.
+    prereqs: [calc.diff.power_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      utils/exact_polynomial.py (the shared differentiation utility every
+      calculus/optimization stage calls) operates only on `Polynomial` tuples of
+      rational coefficients — no sin/cos/exp/ln representation exists anywhere in
+      the codebase's calculus machinery. Confirmed by grepping for any
+      derivative step containing `sin`, `cos`, `exp`, or `ln` — zero hits.
+    notes: ""
+
+  - id: calc.diff.second_derivative_concavity_inflection
+    name: Second derivative, concavity, and inflection (region of convexity)
+    statement: "f″(x)>0 ⟹ concave up on that interval; f″(x)=0 crossing a sign change ⟹ inflection"
+    tier: core
+    why: Core shape-of-a-function skill (concave up/down, where a cubic bends) needed for curve sketching, optimization verification, and inequality problems.
+    prereqs: [calc.diff.power_rule]
+    status: partial
+    covered_by: ["66.2"]
+    evidence: >
+      foundations_convex.py:1969-1985 (`_draw_quadratic`, cases
+      quadratic_convex_second_derivative / concave_quadratic_not_convex) shows
+      f′(x), f″(x), sign, verdict for a genuine 1-D quadratic — this IS a real
+      second-derivative test, just framed as a convexity gate rather than a
+      "concavity/inflection" question. foundations_convex.py:2059-2078
+      (`_draw_cubic_region`) is a genuine INFLECTION-POINT computation dressed
+      as a "convexity region" stage: derives f′(x) (quadratic), f″(x)=6ax+2b,
+      solves f″(x)=0 for the threshold, and reports the half-line where f″≥0 —
+      mathematically identical to finding the inflection point and stating which
+      side is concave-up. This atom is genuinely covered, just filed under band
+      66 "Convex Optimization" rather than band 36 "Calculus Foundations" where a
+      title-based scan would look for it.
+    notes: "Important cross-band finding: do not conclude 'concavity/inflection is a gap' from band 36 alone — check band 66."
+
+  - id: calc.diff.monotonicity_from_sign
+    name: Monotonicity from the sign of f′ (increasing/decreasing intervals)
+    statement: "f′(x)>0 on I ⟹ f increasing on I; f′(x)<0 ⟹ decreasing"
+    tier: core
+    why: The first-derivative test underlying every "find where f is increasing" question and every extremum classification.
+    prereqs: [calc.diff.power_rule]
+    status: partial
+    covered_by: ["36.6", "65.5"]
+    evidence: >
+      calculus_foundations.py:212-233 `_b_monotonicity` — derives p′(x), solves
+      p′=0 for the single split point, evaluates p′ on both sides to confirm the
+      sign change. Restricted to quadratic p (exactly one critical point); no
+      cubic-or-higher case with multiple sign-change intervals exists. 65.5
+      "Monotonicity Optimization" (foundations_convex.py) reuses the identical
+      technique for an optimization framing rather than adding new math.
+    notes: ""
+
+  - id: calc.diff.extremum_classification
+    name: Extremum classification via first/second derivative test at a critical point
+    statement: "at a critical point x*, classify local min/max/saddle from sign change of f′ or sign of f″(x*)"
+    tier: core
+    why: Combines monotonicity and concavity into the actual decision an assistant needs ("is this critical point a min or a max") — distinct from either atom alone because it requires comparing multiple critical points, which neither underlying atom currently exercises.
+    prereqs: [calc.diff.monotonicity_from_sign, calc.diff.second_derivative_concavity_inflection]
+    status: partial
+    covered_by: ["66.3"]
+    evidence: >
+      foundations_convex.py:2096-2191 `FirstOrderOptimality66_3` — solves
+      f′(x)=0 and classifies the result as a global min using the already-known
+      sign of f″ (a≥0 assumed structurally, not tested at multiple critical
+      points). No case anywhere presents a function with BOTH a local max and a
+      local min (e.g. a cubic) and asks the model to classify each via sign
+      change — the test exists in pieces (f″ sign in 66.2, f′=0 solve in 66.3)
+      but is never exercised against a multi-critical-point function.
+    notes: ""
+
+  - id: calc.diff.tangent_line
+    name: Tangent line at a point
+    statement: "y = f(x0) + f′(x0)(x − x0)"
+    tier: core
+    why: The most common practical use of a single derivative value; gate for linearization/differentials.
+    prereqs: [calc.diff.power_rule]
+    status: covered
+    covered_by: ["36.5"]
+    evidence: >
+      calculus_foundations.py:188-209 `_b_tangent` — evaluates p(x0), p′(x0),
+      forms the point-slope line, checks by back-substitution.
+    notes: ""
+
+  - id: calc.diff.linearization_approximation
+    name: Linear approximation / differentials for numeric estimation
+    statement: "f(a+Δx) ≈ f(a) + f′(a)·Δx, used to estimate a value rather than state an equation"
+    tier: core
+    why: Distinct USE of the same identity as tangent_line — estimating a hard-to-compute value (e.g. √17) rather than writing a line equation; a general assistant needs this for quick numerical-estimate requests.
+    prereqs: [calc.diff.tangent_line]
+    status: gap
+    covered_by: []
+    evidence: >
+      36.5 always asks for the tangent LINE (returned as a `y=mx+b` string), never
+      for an approximate numeric value at a nearby point. Grepped `linearization`
+      and `differential` across generators/ — no other hit.
+    notes: ""
+
+  - id: calc.diff.related_rates
+    name: Related rates
+    statement: "differentiate a geometric/physical relation F(x,y,...)=0 with respect to t, using implicit differentiation, to relate dx/dt and dy/dt"
+    tier: core
+    why: One of the most commonly requested applied-calculus skills (ladder problems, expanding balloon, shadow length); entirely dependent on implicit differentiation + chain rule, both gaps.
+    prereqs: [calc.diff.implicit_differentiation, calc.diff.chain_rule]
+    status: gap
+    covered_by: []
+    evidence: Grepped `related.rate` across generators/ — zero hits. Consistent with implicit differentiation and chain rule (its prerequisites) both being absent/title_only.
+    notes: ""
+
+  - id: calc.diff.nth_derivative_general
+    name: General n-th derivative (repeated differentiation, e.g. of e^x, 1/(1-x), or via Leibniz rule)
+    statement: "f^(n)(x) via repeated application of the power/product/chain rule, or a closed-form pattern"
+    tier: advanced
+    why: Needed for Taylor-series coefficient generation and for closed-form higher-derivative olympiad problems; frontier reach beyond the second derivative already covered elsewhere.
+    prereqs: [calc.diff.power_rule, calc.diff.second_derivative_concavity_inflection]
+    status: gap
+    covered_by: []
+    evidence: >
+      Only first and second derivatives (f′, f″) appear anywhere in the tree
+      (e.g. foundations_convex.py's convexity/optimality stages); no stage
+      computes a third derivative or a general f^(n) pattern.
+    notes: ""
+
+  # ==========================================================================
+  # MEAN-VALUE MACHINERY
+  # ==========================================================================
+  - id: calc.mvt.rolles_theorem
+    name: Rolle's theorem
+    statement: "f continuous on [a,b], differentiable on (a,b), f(a)=f(b) ⟹ ∃c∈(a,b): f′(c)=0"
+    tier: competition
+    why: The base case of the mean value theorem; standard existence-argument tool in Putnam-style analysis proofs.
+    prereqs: [calc.limits.continuity_classification, calc.diff.power_rule]
+    status: gap
+    covered_by: []
+    evidence: Grepped `rolle` (case-insensitive) across generators/ — zero hits.
+    notes: ""
+
+  - id: calc.mvt.mean_value_theorem
+    name: Mean value theorem
+    statement: "f continuous on [a,b], differentiable on (a,b) ⟹ ∃c: f′(c) = (f(b)−f(a))/(b−a)"
+    tier: competition
+    why: One of the most-cited theorems in real-analysis proof problems; gate for monotonicity proofs, inequality bounds, and Taylor remainder derivation.
+    prereqs: [calc.mvt.rolles_theorem]
+    status: gap
+    covered_by: []
+    evidence: Grepped `mean_value|MVT` across generators/ — zero hits (the only "mean" hits are unrelated statistics/arithmetic-mean stages, confirmed distinct topic).
+    notes: ""
+
+  - id: calc.mvt.cauchy_mvt
+    name: Cauchy mean value theorem
+    statement: "∃c∈(a,b): (f(b)−f(a))·g′(c) = (g(b)−g(a))·f′(c)"
+    tier: advanced
+    why: Underpins the standard proof of L'Hôpital's rule and appears in advanced Putnam/qualifying-exam analysis problems; frontier reach.
+    prereqs: [calc.mvt.mean_value_theorem]
+    status: gap
+    covered_by: []
+    evidence: Grepped `cauchy` across generators/ — only hit is Cauchy-Schwarz/Engel-form inequality (band 44, unrelated algebra topic) and the sequence "Cauchy witness" atom (71.5, a Cauchy-sequence ε-N witness, not the mean value theorem). No Cauchy MVT anywhere.
+    notes: ""
+
+  - id: calc.mvt.darboux_theorem
+    name: Darboux's theorem (intermediate value property of derivatives)
+    statement: "if f is differentiable on [a,b], f′ takes every value between f′(a) and f′(b), even if f′ is discontinuous"
+    tier: advanced
+    why: Frontier-reach real-analysis fact distinguishing derivatives from arbitrary functions; occasionally load-bearing in advanced olympiad/qualifying-exam problems.
+    prereqs: [calc.mvt.mean_value_theorem]
+    status: gap
+    covered_by: []
+    evidence: Grepped `darboux` across generators/ — zero hits.
+    notes: ""
+
+  # ==========================================================================
+  # INTEGRATION
+  # ==========================================================================
+  - id: calc.int.antiderivative_power_rule
+    name: Antiderivative via the power rule
+    statement: "∫x^n dx = x^(n+1)/(n+1) + C, applied term-wise"
+    tier: core
+    why: Base case for every other integration technique; inverse operation of calc.diff.power_rule.
+    prereqs: [calc.diff.power_rule]
+    status: covered
+    covered_by: ["36.8"]
+    evidence: >
+      calculus_foundations.py:257-269 `_b_antiderivative` — computes ∫p dx via
+      utils/exact_polynomial.py:48-49 `antiderivative()`, checks by
+      re-differentiating. Restricted to polynomials (same ceiling as the power
+      rule itself).
+    notes: ""
+
+  - id: calc.int.ftc_part1
+    name: Fundamental theorem of calculus, part 1 (derivative of an integral)
+    statement: "d/dx ∫_a^x f(t) dt = f(x)"
+    tier: core
+    why: The half of the FTC that connects differentiation back to accumulation functions; distinct atom from part 2 (evaluation), never exercised anywhere.
+    prereqs: [calc.diff.power_rule, calc.int.antiderivative_power_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      36.9 (`_b_definite_integral`) only ever evaluates F(b)−F(a) for numeric
+      a,b — no stage asks for d/dx of a variable-upper-limit integral. Grepped
+      broadly for this pattern — no hit.
+    notes: ""
+
+  - id: calc.int.ftc_definite
+    name: Fundamental theorem of calculus, part 2 (definite integral evaluation)
+    statement: "∫_a^b f(x) dx = F(b) − F(a), where F′=f"
+    tier: core
+    why: The everyday use of the FTC; gate for area/volume/expectation-as-integral computations elsewhere in the tree.
+    prereqs: [calc.int.antiderivative_power_rule]
+    status: covered
+    covered_by: ["36.9"]
+    evidence: >
+      calculus_foundations.py:272-292 `_b_definite_integral` — computes F(x),
+      F(b), F(a), subtracts, checks F′=p. Restricted to polynomials.
+    notes: ""
+
+  - id: calc.int.u_substitution
+    name: U-substitution
+    statement: "∫f(g(x))g′(x) dx = ∫f(u) du, u=g(x)"
+    tier: core
+    why: The integral-side inverse of the chain rule and the single most common technique for a non-trivial indefinite integral; its absence mirrors the chain-rule gap exactly.
+    prereqs: [calc.diff.chain_rule, calc.int.antiderivative_power_rule]
+    status: gap
+    covered_by: []
+    evidence: Grepped `u.sub|usub|substitution` across generators/ — zero hits tied to integration (the only "substitution" hits are unrelated algebraic substitution stages in other domains).
+    notes: "Direct consequence of chain_rule being title_only/partial — cannot teach the inverse operation of an operation that was never taught forward."
+
+  - id: calc.int.by_parts
+    name: Integration by parts
+    statement: "∫u dv = uv − ∫v du"
+    tier: core
+    why: The integral-side inverse of the product rule; needed for any x·e^x, x·ln x, or x·sin x style integral.
+    prereqs: [calc.diff.product_rule, calc.int.antiderivative_power_rule]
+    status: gap
+    covered_by: []
+    evidence: Grepped `by.parts|integration_by_parts` across generators/ — zero hits.
+    notes: ""
+
+  - id: calc.int.partial_fractions_integration
+    name: Partial fraction decomposition for integration
+    statement: "decompose a proper rational function into a sum of simple fractions before integrating each term"
+    tier: competition
+    why: Standard technique for integrating rational functions; distinct from the SERIES telescoping use of the same algebraic idea (see calc.series.telescoping), which is covered — this integral-specific application is not.
+    prereqs: [calc.int.antiderivative_power_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      verified_goal_steps.py:155-166 `_telescope_partial_sum` uses a
+      partial-fraction split ONLY to telescope a finite SERIES sum
+      (Σ1/(n(n+1))) — it never integrates a rational function. No
+      ∫dx/(x²−1)-style decomposition exists anywhere.
+    notes: ""
+
+  - id: calc.int.trig_substitution
+    name: Trigonometric substitution
+    statement: "substitute x=a sinθ, a tanθ, or a secθ to rationalize √(a²−x²), √(a²+x²), √(x²−a²)"
+    tier: competition
+    why: Standard technique for integrals with a square-root-of-quadratic integrand; frequent in Putnam-level integral evaluation.
+    prereqs: [calc.int.u_substitution]
+    status: gap
+    covered_by: []
+    evidence: Grepped `trig.sub` and scanned for √(quadratic) integrands paired with a sin/tan/sec substitution — zero hits anywhere.
+    notes: ""
+
+  - id: calc.int.improper_integrals
+    name: Improper integrals (infinite limits or unbounded integrand)
+    statement: "∫_a^∞ f(x)dx = lim_{b→∞} ∫_a^b f(x)dx, similarly for a vertical asymptote in [a,b]"
+    tier: competition
+    why: Gate for probability-density normalization over an infinite support and for convergence-of-integral arguments (integral test's own prerequisite).
+    prereqs: [calc.int.ftc_definite, calc.limits.at_infinity_asymptotics]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `improper` across generators/ — only hits are unrelated fraction
+      stages ("improper fraction" a/b with a>b, a different meaning of the
+      word). 80.5 density normalization always integrates over a finite [lo,hi]
+      window (verified_goal_breadth_c3.py:1151-1207) — no infinite-support
+      density exists.
+    notes: ""
+
+  - id: calc.int.symmetry_parity_tricks
+    name: Even/odd symmetry tricks for definite integrals
+    statement: "∫_{-a}^{a} f(x)dx = 0 if f odd, = 2∫_0^a f(x)dx if f even"
+    tier: competition
+    why: Fast, commonly tested simplification for symmetric-interval integrals; frequent AIME/Putnam shortcut.
+    prereqs: [calc.int.ftc_definite]
+    status: gap
+    covered_by: []
+    evidence: No stage anywhere restricts an interval to [-a,a] and exploits an even/odd integrand property; 36.9's a,b bounds are drawn independently with no symmetry structure.
+    notes: ""
+
+  - id: calc.int.area_between_curves
+    name: Area between two curves
+    statement: "∫_a^b (f(x) − g(x)) dx, where f≥g on [a,b]"
+    tier: core
+    why: The single most common applied use of a definite integral beyond "evaluate this integral"; a general assistant is asked for this constantly.
+    prereqs: [calc.int.ftc_definite]
+    status: gap
+    covered_by: []
+    evidence: 36.9 always integrates a single polynomial p(x), never a difference of two functions. No stage subtracts two functions before integrating.
+    notes: ""
+
+  - id: calc.int.volume_of_revolution
+    name: Volume of a solid of revolution (disk/washer/shell method)
+    statement: "V = π∫_a^b [f(x)]² dx (disk) or 2π∫_a^b x·f(x) dx (shell)"
+    tier: competition
+    why: Standard applied-calculus topic; frontier-adjacent for 3D reasoning problems.
+    prereqs: [calc.int.ftc_definite]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `revolution` — only hit is geometry/missing_topics.py, which is a
+      geometric-solids reference file unrelated to calculus (confirmed no
+      integral appears near the hit).
+    notes: ""
+
+  - id: calc.int.arc_length
+    name: Arc length of a curve
+    statement: "L = ∫_a^b √(1+[f′(x)]²) dx"
+    tier: competition
+    why: Standard applied-calculus topic combining differentiation and integration; distinct from the purely geometric arc-length atoms already in the geometry domain (circular-arc length), which involve no calculus.
+    prereqs: [calc.diff.power_rule, calc.int.ftc_definite]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `arc_length` — all hits (geometry/radian_bridge.py,
+      geometry/trig_bridge.py, geometry/extended_geometry.py,
+      geometry/curved_geometry_bridge.py, geometry/missing_topics.py) are the
+      geometry domain's circular-arc-length formula (s=rθ), not the calculus
+      arc-length integral. No calculus arc-length atom exists.
+    notes: "Out-of-scope hits belong to the geometry atom file, not this one — noted so the geometry inventory doesn't double-count them as a calculus atom either."
+
+  - id: calc.int.kings_rule_reflection
+    name: King's rule / reflection substitution for definite integrals
+    statement: "∫_a^b f(x)dx = ∫_a^b f(a+b−x)dx, often used to average the two forms"
+    tier: competition
+    why: Classic Putnam trick for integrals that are hard directly but symmetric under x→a+b−x reflection.
+    prereqs: [calc.int.ftc_definite, calc.int.u_substitution]
+    status: gap
+    covered_by: []
+    evidence: No stage anywhere performs a reflection substitution x→a+b−x on a definite integral; grepped for the pattern, zero hits.
+    notes: ""
+
+  - id: calc.int.f_over_f_plus_g
+    name: "∫f/(f+g) symmetry trick"
+    statement: "if ∫_a^b f(x)/(f(x)+g(x)) dx and ∫_a^b g(x)/(f(x)+g(x)) dx sum to (b−a), and f(x)=g(a+b−x), each equals (b−a)/2"
+    tier: competition
+    why: Named, frequently-taught Putnam-style integral trick; a distinct action from the general king's-rule reflection since it exploits a sum-to-one structure specifically.
+    prereqs: [calc.int.kings_rule_reflection]
+    status: gap
+    covered_by: []
+    evidence: No occurrence anywhere in the tree of this integral pattern.
+    notes: ""
+
+  - id: calc.int.feynman_differentiation_under_integral
+    name: Feynman's trick (differentiation under the integral sign)
+    statement: "introduce a parameter t into an integral, differentiate I(t)=∫f(x,t)dx with respect to t under the integral sign, solve the resulting ODE/integral in t"
+    tier: advanced
+    why: Frontier-reach technique for otherwise-intractable definite integrals; famous Putnam/physics tool, genuinely advanced.
+    prereqs: [calc.diff.power_rule, calc.int.ftc_definite]
+    status: gap
+    covered_by: []
+    evidence: No occurrence anywhere in the tree of a parameterized integral differentiated with respect to its parameter.
+    notes: ""
+
+  - id: calc.int.riemann_sum
+    name: Riemann sum (left/right/midpoint) as a definite-integral approximation
+    statement: "∫_a^b f(x)dx ≈ Σ f(x_i*)·Δx over a partition"
+    tier: core
+    why: Bridges discrete summation and continuous integration; conceptual gate for the definition of the definite integral itself.
+    prereqs: [calc.int.ftc_definite]
+    status: partial
+    covered_by: ["72.9"]
+    evidence: >
+      verified_goal_breadth_c1.py:392-421 `_riemann_72_9` + verified_goal_steps_c1.py:791-825
+      `_riemann_sum` — exact left/right/mid sum over 3-4 cells via Fraction
+      arithmetic, per-cell f·Δ shown, then totalled. Restricted to a single
+      fixed partition; no refinement-toward-the-limit argument and no
+      comparison against the exact FTC value from 36.9 anywhere.
+    notes: ""
+
+  # ==========================================================================
+  # SERIES
+  # ==========================================================================
+  - id: calc.series.finite_geometric_sum
+    name: Finite geometric series sum
+    statement: "Σ_{k=0}^{n-1} r^k = (1−r^n)/(1−r), r≠1"
+    tier: core
+    why: Base-case series formula, prerequisite for the infinite geometric series convergence gate.
+    prereqs: []
+    status: covered
+    covered_by: ["36.11", "52.6.2"]
+    evidence: >
+      calculus_foundations.py:316-337 `_b_geometric_series` (general ratio r) and
+      rounded_closure_bandc.py:2802-2825 `_b_52_6_2` (unit-fraction ratios only,
+      own independent derivation, own oracle family "finite_geometric_sum") are
+      two genuinely separate implementations of the same formula, not a
+      wrapper — 52.6.2 is real duplicated content, not a call-through.
+    notes: ""
+
+  - id: calc.series.geometric_convergence_gate
+    name: Infinite geometric series convergence (|r|<1 test and sum)
+    statement: "Σ_{k=0}^∞ r^k converges to a/(1−r) iff |r|<1; diverges otherwise"
+    tier: core
+    why: The single most commonly used infinite-series convergence fact; base case for the ratio test.
+    prereqs: [calc.series.finite_geometric_sum]
+    status: covered
+    covered_by: ["52.6.1"]
+    evidence: >
+      rounded_closure_bandc.py:2766-2799 `_b_52_6_1` — 25% diverge lane
+      (|r|≥1), else converge lane; gates on |r|<1, applies S=a/(1−r), checks by
+      back-substitution.
+    notes: ""
+
+  - id: calc.series.p_series_threshold
+    name: p-series convergence threshold
+    statement: "Σ 1/n^p converges iff p>1"
+    tier: core
+    why: Second most common named series test after geometric; gate for the comparison and limit-comparison tests.
+    prereqs: []
+    status: covered
+    covered_by: ["52.6.3"]
+    evidence: >
+      rounded_closure_bandc.py:2828-2869 `_b_52_6_3` — outcome-first balanced
+      draw, answer includes the derived margin (p−1) rather than just the
+      verdict, specifically to avoid a labelled-field leak (documented at
+      2844-2849); oracle recomputes both verdict and margin independently.
+    notes: ""
+
+  - id: calc.series.comparison_test
+    name: Direct comparison test for series
+    statement: "0≤a_n≤b_n and Σb_n converges ⟹ Σa_n converges; a_n≥b_n≥0 and Σb_n diverges ⟹ Σa_n diverges"
+    tier: core
+    why: Fundamental convergence-test technique; used constantly to reduce an unfamiliar series to a known one.
+    prereqs: [calc.series.p_series_threshold]
+    status: partial
+    covered_by: ["52.6.4"]
+    evidence: >
+      rounded_closure_bandc.py:2872-2905 `_b_52_6_4` — outcome-first draw over
+      {converges, diverges, inconclusive}, states a_n rel b_n, gates on Σb_n's
+      p-value. Restricted: b_n is always 1/n^s, s∈{1,2,3} — a small fixed
+      comparison bank, never an arbitrary known series (e.g. geometric b_n as
+      the comparator).
+    notes: ""
+
+  - id: calc.series.limit_comparison_test
+    name: Limit comparison test for series
+    statement: "lim a_n/b_n = L, 0<L<∞ ⟹ Σa_n and Σb_n share the same convergence behavior"
+    tier: competition
+    why: The more broadly applicable sibling of direct comparison (works when the inequality direction isn't clean); standard olympiad/Putnam series tool.
+    prereqs: [calc.series.comparison_test]
+    status: gap
+    covered_by: []
+    evidence: >
+      52.6.4 only ever performs a direct term-by-term inequality comparison
+      (a_n rel b_n); no stage computes lim a_n/b_n and reasons from the limit
+      value. Grepped `limit.comparison` — zero hits.
+    notes: ""
+
+  - id: calc.series.ratio_test
+    name: Ratio test for series convergence
+    statement: "L = lim |a_{n+1}/a_n|; L<1 converges, L>1 diverges, L=1 inconclusive"
+    tier: core
+    why: The most general-purpose series convergence test, especially for factorial/exponential series; gate for power-series radius of convergence.
+    prereqs: []
+    status: covered
+    covered_by: ["52.6"]
+    evidence: >
+      rounded_closure_bandc.py:2741-2763 `_b_52_6` (the PARENT stage "52.6
+      Series Test Atoms", not one of its numbered children) — a_n=c·p^n/r^n,
+      computes L=lim a_{n+1}/a_n=p/r, verdicts from L≶1. This is a real ratio
+      test, found only by reading the parent-stage builder directly; a
+      title-based scan of the numbered children (52.6.1-52.6.4) would miss it
+      entirely.
+    notes: "Found by the agent auditing band 52 as a bonus item outside the original checklist — flagging since it's genuinely covered but easy to miss."
+
+  - id: calc.series.root_test
+    name: Root test for series convergence
+    statement: "L = lim |a_n|^(1/n); L<1 converges, L>1 diverges, L=1 inconclusive"
+    tier: competition
+    why: Complements the ratio test for series where ratio test is inconclusive (e.g. series with n-th-power terms).
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: Grepped `root.test` and scanned rounded_closure_bandc.py's series-test builders (52.6, 52.6.1-4) in full — no n-th-root convergence test exists anywhere.
+    notes: ""
+
+  - id: calc.series.integral_test
+    name: Integral test for series convergence
+    statement: "for f positive, decreasing, continuous, Σf(n) converges iff ∫_1^∞ f(x)dx converges"
+    tier: competition
+    why: Connects the series and integral halves of this domain directly; standard justification for the p-series threshold itself.
+    prereqs: [calc.int.improper_integrals, calc.series.p_series_threshold]
+    status: gap
+    covered_by: []
+    evidence: Grepped `integral.test` — zero hits; consistent with improper integrals (its direct prerequisite) also being a gap.
+    notes: ""
+
+  - id: calc.series.alternating_series_test
+    name: Alternating series test (Leibniz test)
+    statement: "if a_n decreasing and a_n→0, Σ(−1)^n a_n converges"
+    tier: competition
+    why: The convergence TEST itself, distinct from the error-bound atom below which assumes convergence and computes a remainder.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      71.8's builder (verified_goal_breadth.py:222-230) hardcodes a single
+      decreasing-to-0 family (a_n=1/(a·n+b)) and never states/tests the Leibniz
+      conditions (monotone decrease + limit 0) as a gate before applying the
+      error bound — convergence is assumed by construction, not derived.
+    notes: ""
+
+  - id: calc.series.alternating_error_bound
+    name: Alternating series remainder (error) bound
+    statement: "|S − S_n| ≤ a_{n+1}, for a convergent alternating series"
+    tier: competition
+    why: Practical error-estimation tool once alternating convergence is established; used to bound truncation error in olympiad estimation problems.
+    prereqs: [calc.series.alternating_series_test]
+    status: partial
+    covered_by: ["71.8"]
+    evidence: >
+      verified_goal_breadth.py:222-230 + verified_goal_steps.py:169-185
+      `_alt_series_bound` — derives the bound term exactly for the reciprocal
+      family a_n=1/(a·n+b). Restricted to that one family; no general
+      alternating decreasing sequence.
+    notes: ""
+
+  - id: calc.series.telescoping
+    name: Telescoping series (partial-fraction collapse)
+    statement: "Σ (b_n − b_{n+1}) = b_1 − lim b_{n+1}, e.g. Σ1/(n(n+1)) = Σ(1/n − 1/(n+1))"
+    tier: core
+    why: Common and elegant technique for evaluating an infinite or finite sum by cancellation; frequent olympiad shortcut.
+    prereqs: [calc.series.finite_geometric_sum]
+    status: covered
+    covered_by: ["71.10"]
+    evidence: >
+      verified_goal_breadth.py:247-257 (`telescope_partial_sum`) +
+      verified_goal_steps.py:155-166 — full 1/n−1/(n+1) split, partial sum S_N,
+      and the tail-limit 1−S_N, all derived rather than asserted.
+    notes: ""
+
+  - id: calc.series.taylor_maclaurin_expansion
+    name: Taylor / Maclaurin series expansion
+    statement: "f(x) = Σ f^(n)(a)/n! · (x−a)^n"
+    tier: competition
+    why: Central tool connecting differentiation, series, and approximation; gate for the remainder-bound atom and for any "approximate f near a using its derivatives" problem.
+    prereqs: [calc.diff.nth_derivative_general]
+    status: gap
+    covered_by: []
+    evidence: Grepped `taylor|maclaurin` across the entire generators/ tree — zero hits.
+    notes: ""
+
+  - id: calc.series.taylor_remainder_bound
+    name: Taylor remainder (Lagrange error) bound
+    statement: "R_n(x) = f^(n+1)(c)/(n+1)! · (x−a)^(n+1), for some c between a and x"
+    tier: advanced
+    why: Frontier-reach error-control tool for truncated Taylor approximations; needed for rigorous approximation-quality arguments.
+    prereqs: [calc.series.taylor_maclaurin_expansion, calc.mvt.mean_value_theorem]
+    status: gap
+    covered_by: []
+    evidence: No occurrence anywhere; consistent with Taylor expansion itself (its direct prerequisite) being entirely absent.
+    notes: ""
+
+  - id: calc.series.power_series_radius_interval
+    name: Power series radius and interval of convergence
+    statement: "R = 1/lim|a_{n+1}/a_n| via the ratio test; check endpoints x=c±R separately for the interval"
+    tier: competition
+    why: Standard power-series analysis skill; connects the ratio test to series behavior over a whole interval rather than a single point.
+    prereqs: [calc.series.ratio_test]
+    status: partial
+    covered_by: ["71.9"]
+    evidence: >
+      verified_goal_breadth.py:232-245 + verified_goal_steps_c1.py:447-491
+      `_radius_geometric` — ratio-test derivation of R for three families
+      (Σ((x−c)/d)^n, /n, /n²), then endpoint substitution and verdict.
+      Restricted to these ratio-power families only; not a general power series
+      with an arbitrary coefficient sequence.
+    notes: ""
+
+  - id: calc.series.termwise_operations
+    name: Term-wise differentiation/integration of a power series
+    statement: "within its radius of convergence, Σa_n(x−c)^n may be differentiated or integrated term by term"
+    tier: advanced
+    why: Frontier-reach technique used to derive new series (e.g. arctan x, ln(1+x)) from a known geometric series; genuinely advanced but cheap to unlock once Taylor machinery exists.
+    prereqs: [calc.series.power_series_radius_interval, calc.diff.power_rule]
+    status: gap
+    covered_by: []
+    evidence: No stage differentiates or integrates a power series term by term anywhere in the tree.
+    notes: ""
+
+  # ==========================================================================
+  # MULTIVARIABLE CALCULUS
+  # ==========================================================================
+  - id: calc.mv.partial_derivative
+    name: Partial derivative (single-variable slice of a multivariable function)
+    statement: "∂f/∂x holds all other variables constant and differentiates with respect to x"
+    tier: core
+    why: The atomic building block every other multivariable-calculus atom (gradient, directional derivative, critical points, Hessian) is assembled from; its absence as a STANDALONE, labelled step means the gradient atoms below are never actually derived, only asserted.
+    prereqs: [calc.diff.power_rule]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `f_x=|f_y=|∂` across optimization/foundations_convex.py,
+      optimization/numerical_sequential.py, optimization/constrained_discrete.py
+      — the only first-partial-shaped lines found are SECOND partials
+      (`f_xx=2·(p)=hp, f_yy=2·(q)=hq, f_xy=0`, foundations_convex.py:2033, inside
+      the Hessian-eigenvalue builder for 66.2) — never a standalone first
+      partial derivative step shown on its own line anywhere.
+    notes: ""
+
+  - id: calc.mv.gradient_vector
+    name: Gradient vector (∇f assembled from partial derivatives)
+    statement: "∇f = (∂f/∂x, ∂f/∂y, ...)"
+    tier: core
+    why: Central multivariable-calculus object; gate for gradient descent, directional derivatives, and first-order optimality conditions.
+    prereqs: [calc.mv.partial_derivative]
+    status: partial
+    covered_by: ["69.1", "69.6"]
+    evidence: >
+      numerical_sequential.py:244-265 `_build_gradient_descent` (69.1) computes
+      `g_0=2a(x_0−h)` and applies x_1=x_0−η·g_0 — but this is a SCALAR gradient
+      for a fixed one-variable family f=a(x−h)², handed as a formula rather than
+      derived via a shown ∂f/∂x step; no case assembles a genuine 2-component
+      vector (∂f/∂x,∂f/∂y). The one place a derivative genuinely precedes its
+      use is numerical_sequential.py:729 (69.6 ridge regression):
+      "dL/dw=2(w−y)+2·λ·w=2(1+λ)w−2y" — real single-variable differentiation
+      shown before being applied to solve for w*, but still 1-D, not a
+      multivariable gradient.
+    notes: ""
+
+  - id: calc.mv.directional_derivative
+    name: Directional derivative
+    statement: "D_v f(x) = ∇f(x) · v/|v|"
+    tier: competition
+    why: Standard multivariable-calculus tool for rate-of-change-in-a-direction questions; direct consequence of the gradient dot product.
+    prereqs: [calc.mv.gradient_vector]
+    status: gap
+    covered_by: []
+    evidence: Grepped `directional` — zero hits anywhere in the tree.
+    notes: ""
+
+  - id: calc.mv.chain_rule_multivariable
+    name: Multivariable chain rule
+    statement: "dz/dt = ∂z/∂x · dx/dt + ∂z/∂y · dy/dt, for z=f(x(t),y(t))"
+    tier: competition
+    why: Generalizes the single-variable chain rule (itself title_only) to composed multivariable functions; needed for constrained-optimization Lagrangian derivations and multivariable related rates.
+    prereqs: [calc.diff.chain_rule, calc.mv.partial_derivative]
+    status: gap
+    covered_by: []
+    evidence: No stage composes a multivariable function with parametrized inputs x(t),y(t) and differentiates via the sum-of-partials rule; consistent with the single-variable chain rule being title_only/partial upstream.
+    notes: ""
+
+  - id: calc.mv.critical_point_multivariable
+    name: Unconstrained multivariable critical point (solve ∇f=0)
+    statement: "solve ∂f/∂x=0, ∂f/∂y=0 simultaneously for the stationary point(s) of f(x,y)"
+    tier: core
+    why: The 2-variable analogue of calc.diff.monotonicity_from_sign's critical point; needed for any "minimize f(x,y) with no constraint" question.
+    prereqs: [calc.mv.gradient_vector]
+    status: partial
+    covered_by: ["67.1"]
+    evidence: >
+      The only place a 2-variable stationarity system is genuinely SOLVED is
+      inside the CONSTRAINED Lagrange builder (constrained_discrete.py:352-402,
+      see calc.mv.lagrange_multipliers) — "x=y; x+y=c" is real algebra solving
+      the 2-equation system. There is no UNCONSTRAINED 2-variable case
+      (f(x,y) minimized freely, both partials set to zero with no constraint)
+      anywhere; 65.3's quadratic-vertex optimization solves a single-variable
+      vertex via the completing-the-square formula, not ∇f=0 on two variables.
+    notes: ""
+
+  - id: calc.mv.hessian_eigenvalue_test
+    name: Hessian matrix eigenvalue test (definiteness for convexity/extremum classification)
+    statement: "H=[[f_xx,f_xy],[f_xy,f_yy]]; eigenvalues via tr±√(tr²−4det)/2; both positive ⟹ local min / convex"
+    tier: competition
+    why: The multivariable analogue of the second-derivative test; gate for classifying 2-variable critical points and for verifying convexity of a 2-variable objective.
+    prereqs: [calc.mv.partial_derivative, calc.diff.second_derivative_concavity_inflection]
+    status: partial
+    covered_by: ["66.2", "69.3"]
+    evidence: >
+      foundations_convex.py:2009-2040 `_draw_diagonal` (66.2) computes
+      f_xx, f_yy explicitly, but f_xy=0 is ASSERTED, not derived — restricted to
+      diagonal Hessians only (no cross-term case in this builder). The genuine
+      OFF-DIAGONAL case exists, but only in a different stage with a different
+      purpose: numerical_sequential.py:424-499 `_build_conditioning`'s
+      `coupled_2x2` case (69.3, "Conditioning and Curvature") computes tr, det,
+      the discriminant, and both eigenvalues via the full characteristic
+      polynomial for a symmetric matrix with nonzero off-diagonal b, verified
+      against Vieta's formulas. The general technique exists in the codebase but
+      is never wired into the convexity/extremum-classification use (66.2)
+      where it belongs — it is used only for numerical conditioning (κ).
+    notes: ""
+
+  - id: calc.mv.lagrange_multipliers
+    name: Lagrange multipliers (equality-constrained optimization)
+    statement: "at a constrained extremum, ∇f = λ∇g for the constraint g(x,y)=0"
+    tier: competition
+    why: Central constrained-optimization technique; explicitly named in the curriculum's own stage title (67.1) and directly load-bearing for AIME/Putnam constrained-extremum problems.
+    prereqs: [calc.mv.critical_point_multivariable, calc.mv.chain_rule_multivariable]
+    status: partial
+    covered_by: ["67.1"]
+    evidence: >
+      constrained_discrete.py:352-402 `_b_67_1` (NOT foundations_convex.py —
+      confirmed by grepping the registered name against EXPECTED in
+      tests/generators/test_stage67_68_optimization.py). The stationarity
+      equations (e.g. "2x+lambda=0; 2y+lambda=0") are HARDCODED per fixed
+      objective family (x²+y², xy, x², plus a singular/LICQ-failure case) —
+      the partial-derivative step that would derive `2x+λ` from
+      `∂/∂x(x²+λ(x+y−c))` is never shown as its own line, it appears already
+      formed. However, the resulting system genuinely IS solved algebraically
+      ("x=y; x+y=c" — real 2-equation solve, not a pre-computed answer), and the
+      singular case exercises constraint-qualification (LICQ) failure honestly.
+      Every case is symmetric-in-x,y by construction (x=y always at the
+      optimum) — no asymmetric 2-variable system requiring a genuine linear
+      solve for λ exists.
+    notes: ""
+
+  - id: calc.mv.kkt_conditions
+    name: KKT conditions (inequality-constrained optimization)
+    statement: "stationarity ∇f=Σλᵢ∇gᵢ, primal feasibility gᵢ≤0, dual feasibility λᵢ≥0, complementary slackness λᵢgᵢ=0"
+    tier: advanced
+    why: Frontier-reach generalization of Lagrange multipliers to inequality constraints; foundational for any convex-optimization or economics-flavored frontier-math question.
+    prereqs: [calc.mv.lagrange_multipliers]
+    status: partial
+    covered_by: ["67.2"]
+    evidence: >
+      constrained_discrete.py:405-453 `_b_67_2` — all four KKT parts genuinely
+      appear labelled (primal feasibility, stationarity solved for λ, dual
+      feasibility λ≥0, complementary slackness λg=0) across 4 case families
+      (active/inactive bound, box constraints, infeasible box). Restricted to
+      single-variable box/interval constraints only (never a 2-variable
+      inequality system), and complementary slackness is structurally trivial
+      by construction — every case has either λ=0 (inactive) or g=0 (active)
+      exactly, so λ·g=0 is never a genuine nonzero×nonzero cancellation being
+      verified.
+    notes: ""
+
+  - id: calc.mv.double_iterated_integral
+    name: Double / iterated integral
+    statement: "∬_R f(x,y) dA = ∫_c^d ∫_a^b f(x,y) dx dy"
+    tier: competition
+    why: The 2-D generalization of the definite integral; needed for area/volume/probability computations over a 2-D region.
+    prereqs: [calc.int.ftc_definite, calc.mv.partial_derivative]
+    status: gap
+    covered_by: []
+    evidence: Grepped `double.integral|iterated` across generators/ — zero hits anywhere.
+    notes: ""
+
+  - id: calc.mv.change_of_variables_jacobian
+    name: Change of variables / Jacobian factor
+    statement: "for Y=aX+b, f_Y(y) = f_X((y−b)/a)·|1/a|; general 2-D case scales by |det J|"
+    tier: competition
+    why: Gate for transforming a probability density or an integral under a coordinate change; the 1-D linear case is covered, the general 2-D Jacobian-determinant case is not.
+    prereqs: [calc.mv.double_iterated_integral]
+    status: partial
+    covered_by: ["80.6"]
+    evidence: >
+      verified_goal_breadth_c3.py:1209-1239 + verified_goal_steps_c3.py:1192-1227
+      — composes f_X((y−b)/a) via explicit polynomial composition, divides by
+      |a|, computes the sorted image interval; genuine 1-D affine
+      change-of-variables derivation, orientation gate included. Restricted to a
+      1-D LINEAR map only (scalar Jacobian factor 1/|a|) — no general 2-variable
+      transformation with a true 2×2 Jacobian determinant (e.g. polar
+      coordinates) exists anywhere.
+    notes: ""
+
+  - id: calc.mv.polar_coordinates_integration
+    name: Polar-coordinate integration (dA = r dr dθ)
+    statement: "∬_R f(x,y) dA = ∬ f(r cosθ, r sinθ) r dr dθ"
+    tier: competition
+    why: Standard technique for circular/annular regions where Cartesian double integrals are awkward; the extra factor of r IS the Jacobian determinant for this specific 2-D change of variables.
+    prereqs: [calc.mv.change_of_variables_jacobian, calc.mv.double_iterated_integral]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `polar` — all hits (proof_machinery_b3b.py, verified_goal_steps_c2.py,
+      verified_goal_breadth_c2.py) are complex-number polar FORM
+      (r(cosθ+i sinθ), band 73/74 complex-methods territory), not a polar
+      double-integral change of variables. No dA=r dr dθ Jacobian anywhere.
+    notes: ""
+
+  # ==========================================================================
+  # REAL ANALYSIS: SEQUENCES AND FUNCTIONS (bands 52, 71, 72)
+  # ==========================================================================
+  - id: calc.seq.epsilon_n_witness
+    name: Sequence limit epsilon-N witness
+    statement: "∀ε>0 ∃N: n>N ⟹ |a_n − L| < ε, with N produced explicitly"
+    tier: competition
+    why: The formal definition of a sequence limit; gate for every other real-analysis convergence proof in this group.
+    prereqs: []
+    status: covered
+    covered_by: ["52.1", "71.2"]
+    evidence: >
+      rounded_closure_bandc.py:2557-2577 (52.1) — a_n=L+c/(n+s), N=c·e_den−s+1
+      derived line by line, falsified at N−1 to prove tightness; restricted to
+      this one hyperbolic-tail family. verified_goal_breadth.py:106-148 (71.2,
+      `_limit_witness_N`) — general a_n=(pn+q)/(rn+s), least N solved exactly
+      via Fraction arithmetic, full symbolic derivation in
+      verified_goal_steps.py:111-152 (combine over common denominator, cancel,
+      solve the linear inequality for N). 71.2 strictly generalizes 52.1's
+      family.
+    notes: ""
+
+  - id: calc.seq.monotone_bounded_convergence
+    name: Monotone convergence theorem (monotone + bounded ⟹ converges)
+    statement: "a monotone, bounded sequence converges; when the limit is directly computable it also equals that value"
+    tier: competition
+    why: One of the two central existence theorems for sequences (with Bolzano-Weierstrass/Cauchy completeness); needed whenever a limit's EXISTENCE must be argued without first knowing its value.
+    prereqs: [calc.diff.monotonicity_from_sign]
+    status: partial
+    covered_by: ["52.2", "71.1"]
+    evidence: >
+      rounded_closure_bandc.py:2588-2632 (52.2) and verified_goal_breadth.py:123-136
+      (71.1) both determine monotone direction from a sign computation and, for
+      71.1, evaluate a bound pair — but both restrict to rational-function-of-n
+      sequences whose limit is directly computable by algebra ("divide by n").
+      Neither produces a genuine boundedness CERTIFICATE used to conclude
+      convergence exists for a sequence whose limit is NOT directly computable
+      (e.g. a recursively-defined a_n=√(2+a_{n−1})) — the actual MCT use-case
+      (existence without a closed form) is never exercised.
+    notes: ""
+
+  - id: calc.seq.subsequence_divergence
+    name: Subsequence extraction and divergence-via-subsequence argument
+    statement: "if two subsequences of a_n converge to different limits, a_n itself diverges"
+    tier: competition
+    why: Standard divergence-proof technique; the sequence-level analogue of continuity's jump-discontinuity classification.
+    prereqs: [calc.seq.epsilon_n_witness]
+    status: covered
+    covered_by: ["71.4"]
+    evidence: >
+      verified_goal_breadth.py:159-184 + verified_goal_steps_c1.py:382-398
+      (`_subseq_limits_distinct`) — draws even/odd subsequence limits and a
+      distinct/equal flag, states both subsequential limits, their difference,
+      and the resulting divergence/convergence fact.
+    notes: ""
+
+  - id: calc.seq.cauchy_witness
+    name: Cauchy sequence witness
+    statement: "∀ε>0 ∃N: m,n>N ⟹ |a_n − a_m| < ε, with N produced explicitly"
+    tier: advanced
+    why: The completeness-of-ℝ argument (Cauchy ⟺ convergent) that lets convergence be established without knowing the limit; frontier-adjacent formal-analysis tool.
+    prereqs: [calc.seq.epsilon_n_witness]
+    status: covered
+    covered_by: ["71.5"]
+    evidence: >
+      verified_goal_breadth.py:186-192 + verified_goal_steps_c1.py:354-379 —
+      tail bound coef/(N+1)<ε, derives the N+1 threshold and confirms. NOTE:
+      the only OTHER "Cauchy" hits in the tree (rounded_closure.py:148,485-486;
+      rounded_closure_bandc.py:620-638, `_b_44_3`) are Cauchy-Schwarz/Engel-form
+      inequality, an unrelated band-44 algebra topic — confirmed not to be
+      confused with this atom.
+    notes: ""
+
+  - id: calc.seq.limsup_liminf
+    name: Limit superior / limit inferior of a sequence
+    statement: "limsup a_n = lim_{N→∞} sup_{n≥N} a_n; liminf analogously with inf — the eventual bound of the sequence's tail"
+    tier: advanced
+    why: Generalizes ordinary limits to sequences that oscillate without converging; needed for any rigorous bounding argument on a non-convergent sequence.
+    prereqs: [calc.seq.subsequence_divergence]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal_breadth.py:159 — `elif stage in {"71.4", "71.6"}:` dispatches
+      BOTH stage ids to the identical `subseq_limits_distinct` builder. Stage
+      71.6 is titled "Limsup/Liminf Windows" but implements zero limsup/liminf
+      math anywhere — it is a byte-identical rerun of 71.4's two-subsequence-
+      limit comparison. No sup-of-a-tail or inf-of-a-tail computation exists
+      anywhere in the codebase.
+    notes: "Second title_only finding of the class the task was built to surface — found via source diff, not by reading the title."
+
+  - id: calc.analysis.sup_inf_attainment
+    name: Supremum / infimum computation and attainment
+    statement: "for S=[lo,hi) etc., sup(S) and inf(S) are the endpoints; classify whether each is ATTAINED (endpoint in S) or only approached"
+    tier: competition
+    why: Formal-rigor distinction (attained max vs. unattained supremum) that trips up exactly the cases where naive "the answer is the biggest number" reasoning fails.
+    prereqs: []
+    status: partial
+    covered_by: ["52.5", "72.3"]
+    evidence: >
+      rounded_closure_bandc.py:2707-2738 (52.5) draws an interval with random
+      open/closed ends; the numeric sup/inf value is a claim-echo of a stated
+      endpoint (no "no smaller upper bound" proof argument), so the only
+      non-trivial content is the attained/approached classification from
+      bracket type. verified_goal_breadth_c1.py:265-280 (72.3) + renderer
+      verified_goal_steps_c1.py:592-615 (`_sup_inf_attain`) go further: the
+      not-attained case constructs an explicit approaching sequence x_k→endpoint
+      (`_approach_lines`) rather than just asserting non-attainment.
+    notes: ""
+
+  - id: calc.analysis.interval_compactness
+    name: Interval compactness (closed + bounded ⟺ compact)
+    statement: "a closed, bounded interval [lo,hi] ⊂ ℝ is compact (Heine-Borel, 1-D case)"
+    tier: advanced
+    why: Gate for the Extreme Value Theorem (EVT needs a compact domain) and general topology-lite reasoning; genuinely frontier-adjacent formalism.
+    prereqs: [calc.analysis.sup_inf_attainment]
+    status: partial
+    covered_by: ["72.4"]
+    evidence: >
+      verified_goal_breadth_c1.py:283-305 + verified_goal_steps_c1.py:618-657
+      (`_interval_compact_gate`) — proves I=[lo,hi] identity, or exhibits an
+      escaping witness sequence when not compact. Restricted: this is interval
+      arithmetic dressed as Heine-Borel — no open-cover argument, and no
+      general (non-interval) subset of ℝ is ever tested.
+    notes: ""
+
+  - id: calc.analysis.ivt_witness
+    name: Intermediate value theorem application
+    statement: "f continuous on [a,b], f(a)<t<f(b) (or vice versa) ⟹ ∃x∈(a,b): f(x)=t"
+    tier: core
+    why: One of the most commonly invoked existence theorems in olympiad and applied reasoning ("does a root exist between these two points"); a general assistant needs the concept even without a numeric witness.
+    prereqs: [calc.limits.continuity_classification]
+    status: partial
+    covered_by: ["72.5"]
+    evidence: >
+      verified_goal_breadth_c1.py:308-330 (`_ivt_72_5`) + verified_goal_steps_c1.py:660-710
+      (`_ivt_bracket`) — draws target t, computes the sign-change product,
+      states "fact: product≤0 ⇒ ∃x…: f(x)=t". EXISTENCE-only: no bisection is
+      ever run and no concrete root value is ever reported, unlike
+      calc.num.bisection_method which DOES produce a numeric witness for a
+      similar sign-change setup.
+    notes: ""
+
+  - id: calc.analysis.evt_witness
+    name: Extreme value theorem application (with witness)
+    statement: "f continuous on compact [a,b] ⟹ f attains both a max and a min on [a,b], at an explicit argmax/argmin"
+    tier: core
+    why: Formal justification for "this continuous function on a closed interval definitely has a max" plus, unlike the IVT atom here, an actual witness point is produced — directly useful for constrained-optimization verification.
+    prereqs: [calc.analysis.interval_compactness]
+    status: covered
+    covered_by: ["72.6"]
+    evidence: >
+      verified_goal_breadth_c1.py:352-379 (`_evt_72_6`) + verified_goal_steps_c1.py:732-788
+      (`_evt_gate`) — solves f′=0 exactly (linear/quadratic formula), evaluates
+      f at every critical point AND both endpoints, states the argmin/argmax
+      explicitly. Produces a genuine witness, unlike the sibling IVT atom.
+    notes: ""
+
+  - id: calc.analysis.uniform_continuity
+    name: Uniform continuity (a single δ working for every point, not just one)
+    statement: "∀ε>0 ∃δ>0 (independent of x): ∀x,x0, |x−x0|<δ ⟹ |f(x)−f(x0)|<ε"
+    tier: advanced
+    why: The formal distinction between pointwise and uniform continuity is a classic real-analysis trap (e.g. 1/x is continuous but not uniformly continuous on (0,1)) — exactly the kind of case a frontier-math model needs to reason about correctly rather than conflate with ordinary continuity.
+    prereqs: [calc.limits.epsilon_delta_witness]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal_breadth_c1.py:382-389 (`_uniform_72_7`) calls
+      `_eps_delta_linear(rng)` verbatim — byte-identical math to 72.1's linear
+      epsilon-delta branch, with no multi-base-point demonstration that would
+      actually distinguish uniform from pointwise continuity. The curriculum's
+      own stage description (stages.py:7728) promises a "1/x reject pair" —
+      the canonical example where uniform continuity FAILS — and it does not
+      exist anywhere in the builder, which takes only `rng` with no case
+      parameter to select it.
+    notes: "Third title_only finding: the curriculum's own doc-string promises the distinguishing case (1/x) and the code silently never implements it."
+
+  - id: calc.analysis.differentiable_implies_continuous
+    name: "Differentiability implies continuity (and the converse fails)"
+    statement: "if f is differentiable at a then f is continuous at a; the converse is false (e.g. |x| at 0)"
+    tier: core
+    why: Foundational logical relationship between the two central real-analysis properties; the converse-failure case (|x| at 0) is the standard example every calculus student needs to internalize.
+    prereqs: [calc.limits.continuity_classification, calc.diff.difference_quotient]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal_breadth_c1.py:522-523 calls `_limit_vs_value_72(rng,
+      continuous_weight=0.6)` — the IDENTICAL function used by 72.2 "Continuity
+      Classification", just a different outcome-weighting. No derivative is
+      computed anywhere in this stage, so it cannot be testing
+      differentiability at all, let alone the implication or its converse. The
+      curriculum's own stage description (stages.py:7729) promises a "|x|
+      converse reject" case — the canonical converse-fails example — and no
+      such case parameter exists in the function signature.
+    notes: "Fourth title_only finding: like 72.7, the curriculum's own doc-string names the exact missing case (|x| at 0) that was never wired in."
+
+  # ==========================================================================
+  # NUMERICAL AND APPROXIMATION METHODS
+  # ==========================================================================
+  - id: calc.num.rounding_sig_figs
+    name: Rounding to decimal places / significant figures
+    statement: "quantize a value to a given number of decimal places or sig figs using a real rounding rule (e.g. round-half-up), including carry across a magnitude boundary"
+    tier: core
+    why: Everyday numeric-hygiene skill for any applied calculation; gate for meaningful error-propagation reporting.
+    prereqs: []
+    status: covered
+    covered_by: ["77.1"]
+    evidence: >
+      verified_goal_breadth_c3.py:132-149 + verified_goal_steps_c2.py:699-743
+      `_round_half_up` — real Decimal-library quantize plus an independently
+      re-derived round-half-up implementation (floor+remainder-vs-half gate),
+      including a 9.995→10.00 carry-across-magnitude case.
+    notes: ""
+
+  - id: calc.num.error_propagation
+    name: Error propagation through a function (linearized)
+    statement: "|Δy| ≤ |f′(x)|·|Δx|, first-order propagation of an input uncertainty through f"
+    tier: core
+    why: Standard applied/experimental-science skill for estimating how measurement error compounds; directly built on the derivative-as-local-scale-factor idea.
+    prereqs: [calc.diff.difference_quotient]
+    status: partial
+    covered_by: ["77.2"]
+    evidence: >
+      verified_goal_breadth_c3.py:151-169 + verified_goal_steps_c2.py:746-767 —
+      forms |Δy|≤|f′|·|Δx| and a relative-error bound ρ=|Δy|/|f(x)|, with an
+      f(x)=0 undefined-ratio gate. Restricted: f′(x) and f(x) are free-drawn
+      constants, not derived by differentiating a concrete stated function — so
+      this is the propagation FORMULA applied to given numbers, not propagation
+      through a named operation. No sum/product uncertainty-combination rule
+      (e.g. σ_z²=σ_x²+σ_y² for z=x+y) exists anywhere.
+    notes: ""
+
+  - id: calc.num.bisection_method
+    name: Bisection method (interval-halving root search)
+    statement: "if f(lo)·f(hi)<0, the midpoint m=(lo+hi)/2 halves the bracket containing a root by sign"
+    tier: core
+    why: Simplest, most robust numerical root-finding method; a general assistant's go-to when an exact algebraic root isn't available.
+    prereqs: []
+    status: covered
+    covered_by: ["77.3", "77.8"]
+    evidence: >
+      verified_goal_breadth_c3.py:171-191 `_bisect_chain` + verified_goal_steps_c2.py:770-824
+      — real interval-halving chain on f=x²−c with sign checks at both
+      endpoints per halving step, plus a no-sign-change rejection branch.
+    notes: ""
+
+  - id: calc.num.newton_root_method
+    name: Newton's method for root-finding
+    statement: "x_{n+1} = x_n − f(x_n)/f′(x_n), iterated to approximate a root of f"
+    tier: core
+    why: Standard fast numerical root-finder; genuinely distinct atom from the optimization-Newton-step below despite sharing a name.
+    prereqs: [calc.diff.power_rule]
+    status: covered
+    covered_by: ["77.4", "77.8"]
+    evidence: >
+      verified_goal_breadth_c3.py:193-207 + verified_goal_steps_c2.py:826-849 —
+      f=x²−c, x1=x0−(x0²−c)/(2x0), i.e. genuinely f(x0)/f′(x0) on the function
+      being ROOTED (finding √c), plus a zero-derivative rejection at x0=0.
+      Confirmed NOT a duplicate of stage 69.2 (see calc.opt.newton_optimization_step):
+      69.2 differentiates an OBJECTIVE twice (first+second derivative, Hessian
+      analogue) to find a stationary point, never a root of a stated function.
+    notes: ""
+
+  - id: calc.num.trapezoid_midpoint_rule
+    name: Trapezoid and midpoint rule (numerical quadrature)
+    statement: "∫_a^b f(x)dx ≈ Σ (f(x_i)+f(x_{i+1}))/2 · Δx (trapezoid) or Σ f(midpoint_i)·Δx (midpoint)"
+    tier: core
+    why: Standard numerical-integration technique for functions without a closed-form antiderivative, or for teaching quadrature error.
+    prereqs: [calc.int.ftc_definite]
+    status: partial
+    covered_by: ["77.5", "77.8"]
+    evidence: >
+      verified_goal_breadth_c3.py:209-231 + verified_goal_steps_c2.py:851-899 —
+      composite trapezoid or midpoint rule on a real polynomial, n∈{1,2}, every
+      node fully evaluated and weighted. No link anywhere to 36.9's exact FTC
+      value — this stage never contrasts the approximation against the exact
+      antiderivative-based integral, so no error/convergence framing exists.
+    notes: ""
+
+  - id: calc.num.finite_differences
+    name: Finite difference approximation of a derivative
+    statement: "f′(x) ≈ (f(x+h)−f(x))/h (forward), (f(x)−f(x−h))/h (backward), or (f(x+h)−f(x−h))/2h (central)"
+    tier: core
+    why: The numerical-analysis counterpart of the difference-quotient definition; used whenever an exact derivative formula isn't available.
+    prereqs: [calc.diff.difference_quotient]
+    status: covered
+    covered_by: ["77.6"]
+    evidence: >
+      verified_goal_breadth_c3.py:233-253 + verified_goal_steps_c2.py:908-937 —
+      forward/backward/centered difference quotient on a real polynomial, h=0
+      undefined case included, correct formula stated then evaluated.
+    notes: ""
+
+  - id: calc.num.condition_number
+    name: Condition number of a function evaluation
+    statement: "κ = |x·f′(x)/f(x)|, the relative sensitivity of evaluating f at x"
+    tier: competition
+    why: Standard numerical-stability diagnostic distinguishing a well- from ill-conditioned computation; specialized enough to sit above core.
+    prereqs: [calc.diff.power_rule]
+    status: covered
+    covered_by: ["77.7", "77.8"]
+    evidence: >
+      verified_goal_breadth_c3.py:255-275 + verified_goal_steps_c2.py:939-970 —
+      forms x·f′ explicitly then divides by f(x); root case (f(x)=0) rejected
+      as undefined. This is the condition number of a SCALAR FUNCTION
+      EVALUATION, not a matrix condition number (no ‖A‖‖A⁻¹‖ anywhere).
+    notes: ""
+
+  # ==========================================================================
+  # MEASURE / INTEGRATION / PROBABILITY BRIDGE
+  # ==========================================================================
+  - id: calc.measure.finite_additivity
+    name: Finite measure additivity
+    statement: "μ(A∪B) = μ(A) + μ(B) for disjoint A,B; μ(A∪B) = μ(A)+μ(B)−μ(A∩B) otherwise"
+    tier: competition
+    why: The measure-theoretic axiom underlying every probability/expectation computation; frontier-adjacent formalization of "sizes add."
+    prereqs: []
+    status: covered
+    covered_by: ["80.1"]
+    evidence: >
+      verified_goal_breadth_c3.py:1090-1109 + verified_goal_steps_c3.py:1042-1071 —
+      computes μ(A), μ(B), A∩B, A∪B, μ(A∪B) independently, then gates on
+      equality (disjoint case) or the inclusion-exclusion shortfall
+      μ(A∩B) (overlapping case) — genuine derivation, not an asserted identity.
+    notes: ""
+
+  - id: calc.measure.simple_function_integral
+    name: Integral of a simple (step/indicator) function
+    statement: "∫f dμ = Σ f(aᵢ)·μ(aᵢ), for f constant on each atom aᵢ of the measure space"
+    tier: competition
+    why: The atomic building block of the Lebesgue-integral construction; bridges discrete weighted sums and continuous integration conceptually.
+    prereqs: [calc.measure.finite_additivity]
+    status: covered
+    covered_by: ["80.2"]
+    evidence: >
+      verified_goal_breadth_c3.py:1111-1118 + verified_goal_steps_c3.py:1074-1103 —
+      renders Σf(a)·μ(a) term by term as a genuine weighted sum.
+    notes: ""
+
+  - id: calc.measure.expectation_as_integral
+    name: Expected value as an integral/sum
+    statement: "E[X] = ∫x dP(x) = Σ x·p(x) (discrete) or ∫x f(x)dx (continuous)"
+    tier: core
+    why: Bread-and-butter probability/statistics skill any general assistant needs constantly; the discrete-weighted-average framing is common, the continuous-density framing less so.
+    prereqs: [calc.measure.simple_function_integral]
+    status: partial
+    covered_by: ["80.3"]
+    evidence: >
+      verified_goal_breadth_c3.py:1120-1130 + verified_goal_steps_c3.py:1092-1102 —
+      E=integral÷total_mass, with `rw: ∫f dμ=Σf(a)·μ(a)` STATED as a rewrite
+      rather than derived from a continuous integral. This is discrete
+      weighted-average arithmetic dressed in ∫ notation; no continuous-density
+      form of E[X] (an actual ∫x f(x)dx over a continuum) exists anywhere in
+      band 80.
+    notes: ""
+
+  - id: calc.measure.cdf_survival
+    name: CDF and survival function
+    statement: "F(t) = P(X≤t); survival S(t) = P(X>t) = 1−F(t)"
+    tier: core
+    why: Standard probability bookkeeping any general assistant needs; the calculus LINK (differentiate F to get a density, or integrate a density to get F) is a separate, uncovered atom.
+    prereqs: []
+    status: partial
+    covered_by: ["80.4"]
+    evidence: >
+      verified_goal_breadth_c3.py:1132-1149 + verified_goal_steps_c3.py:1106-1134 —
+      discrete support, F(t)=Σ_{x≤t}p, P(X>t), boundary-mass handling, gated
+      F(t)+P(X>t)=1. Purely discrete bookkeeping; no differentiation of F to a
+      density or integration of a density to F appears anywhere — disjoint from
+      80.5's continuous density.
+    notes: ""
+
+  - id: calc.measure.density_normalization
+    name: Probability density normalization via a definite integral
+    statement: "given g≥0 on [lo,hi], find c=1/∫_{lo}^{hi} g(x)dx so that c·g integrates to 1"
+    tier: core
+    why: The genuine continuous-calculus link in the measure/probability bridge — an actual definite integral used to solve for a normalizing constant, not algebra dressed as calculus.
+    prereqs: [calc.int.ftc_definite]
+    status: covered
+    covered_by: ["80.5"]
+    evidence: >
+      verified_goal_breadth_c3.py:1151-1207 (`_poly_integrate`, a real definite
+      integral of a polynomial) + verified_goal_steps_c3.py:1137-1189
+      (`_definite_integral` helper called with `show_rule=True`, showing the
+      antiderivative rule applied, not c=1/mass asserted) — includes a
+      nonnegativity check and a window-probability computation via a second
+      integral.
+    notes: ""
+
+  - id: calc.measure.total_expectation
+    name: Law of total expectation
+    statement: "E[X] = Σᵢ P(event_i)·E[X | event_i]"
+    tier: core
+    why: Standard conditioning tool for computing an expectation by cases; frequently needed in applied probability reasoning.
+    prereqs: [calc.measure.expectation_as_integral]
+    status: covered
+    covered_by: ["80.7"]
+    evidence: >
+      verified_goal_breadth_c3.py:1241-1250 + verified_goal_steps_c3.py:1230-1251 —
+      partition weights summing to 1, times conditional expectations, summed;
+      the rule is stated, Σpᵢ=1 is gated, products evaluated, then summed.
+    notes: ""
+
+  # ==========================================================================
+  # OPTIMIZATION (calculus-of-extrema arc, bands 65/66/69)
+  # ==========================================================================
+  - id: calc.opt.finite_candidate_optimization
+    name: Optimization over a finite candidate set (no derivative)
+    statement: "evaluate f at each of a given finite list of candidate points and take the max/min — a decision procedure, not a calculus technique"
+    tier: core
+    why: >
+      Legitimate baseline skill in its own right, but its EXISTENCE under an
+      honestly-scoped title (65.2) versus a misleadingly calculus-flavored one
+      (36.7) is exactly the title-vs-implementation gap this file exists to
+      surface — see the notes field.
+    prereqs: []
+    status: covered
+    covered_by: ["65.2"]
+    evidence: foundations_convex.py:991-1105 `FiniteCandidateOptimization65_2` — evaluates p at each of a drawn candidate list, takes max/min. Honestly titled; no calculus content claimed or needed.
+    notes: >
+      TITLE_ONLY FINDING (independent of the seed chain-rule case): stage 36.7
+      "Optimization on Interval" (calculus_foundations.py:236-254 `_b_optimization`)
+      implements EXACTLY this same finite-candidate-evaluation procedure — no
+      derivative is computed anywhere in that builder, despite the title
+      "Optimization on Interval" strongly implying continuous
+      critical-point-plus-boundary reasoning (which is what 65.4/66.3 actually
+      do). A title-based scan would read 36.7 as calculus optimization; it is
+      not. Flagged as calc.opt.finite_candidate_optimization's covered_by
+      excludes 36.7 deliberately — 36.7 belongs here evidentially but its own
+      title is the misleading one, not this atom's.
+
+  - id: calc.opt.quadratic_vertex_optimization
+    name: Quadratic vertex optimization (completing the square)
+    statement: "for f(x)=ax²+bx+c, the vertex x=−b/2a gives the min (a>0) or max (a<0); an ALGEBRAIC alternative to solving f′(x)=0"
+    tier: core
+    why: The most common closed-form optimization shortcut for a quadratic objective; algebraically equivalent to, but a distinct derivation path from, calc.diff.extremum_classification.
+    prereqs: []
+    status: covered
+    covered_by: ["65.3"]
+    evidence: >
+      foundations_convex.py:1106-1204 `QuadraticVertexOptimization65_3` — every
+      coefficient drawn, vertex formula AND the evaluation of f at the vertex
+      derived line by line (rebuilt 2026-07-25 specifically to stop handing a
+      pre-computed answer; see the class docstring). Includes an
+      interval-endpoint case (vertex outside the feasible domain) and a
+      degenerate a=0 linear case.
+    notes: ""
+
+  - id: calc.opt.boundary_vs_interior_extremum
+    name: Boundary-vs-interior extremum comparison on a closed interval
+    statement: "compare the critical point(s) inside [lo,hi] against f(lo) and f(hi) to find the true global extremum"
+    tier: core
+    why: The correct general procedure for constrained single-variable optimization; what stage 36.7's misleading title implies but does not implement.
+    prereqs: [calc.diff.monotonicity_from_sign]
+    status: covered
+    covered_by: ["65.4", "66.3"]
+    evidence: >
+      foundations_convex.py:1262-1406 (65.4) and :2079-2191 (66.3,
+      `_draw_boundary_no_stationary_min`) both genuinely solve f′(x)=0, check
+      whether the critical point lies inside the feasible interval, and fall
+      back to the interval endpoint when it does not.
+    notes: ""
+
+  - id: calc.opt.first_order_optimality_unconstrained
+    name: First-order optimality condition (∇f(x*)=0 for an unconstrained convex minimum)
+    statement: "for convex f, x* is a global minimizer iff f′(x*)=0 (or, if no stationary point lies in the domain, the domain boundary)"
+    tier: core
+    why: The formal statement connecting stationarity to global optimality once convexity is known — distinct from calc.diff.extremum_classification because it assumes global convexity up front rather than testing among several local extrema.
+    prereqs: [calc.diff.second_derivative_concavity_inflection]
+    status: covered
+    covered_by: ["66.3"]
+    evidence: >
+      foundations_convex.py:2096-2191 — 4 case families (stationary global min,
+      boundary-no-stationary, flat/constant, fraction-valued stationary point),
+      every case states f″≥0 before applying f′=0.
+    notes: ""
+
+  - id: calc.opt.convex_set_membership
+    name: Convex set membership test
+    statement: "check whether a point lies in an interval/halfspace/segment/box — a geometric feasibility test, not a calculus derivation"
+    tier: core
+    why: Baseline gate for any constrained-optimization feasibility question; geometric rather than calculus content, included for completeness of the optimization arc's action space.
+    prereqs: []
+    status: covered
+    covered_by: ["66.1"]
+    evidence: foundations_convex.py:604-646 — box membership, halfspace inequality check, and convex-combination (segment) test, all genuine coordinate arithmetic.
+    notes: ""
+
+  - id: calc.opt.convex_function_verification_beyond_hessian
+    name: Convexity verification via epigraph / Jensen's inequality / secant test
+    statement: "f convex iff its epigraph is a convex set, iff f(λx+(1−λ)y)≤λf(x)+(1−λ)f(y) for all λ∈[0,1]"
+    tier: advanced
+    why: The definitional (non-derivative) characterizations of convexity, needed when f is not twice-differentiable or when a Hessian-free argument is required; every convexity verdict in this tree currently routes through the second-derivative/Hessian test instead.
+    prereqs: [calc.opt.convex_set_membership]
+    status: gap
+    covered_by: []
+    evidence: Grepped `epigraph|jensen|secant` across foundations_convex.py, constrained_discrete.py, numerical_sequential.py — zero hits; every convexity verdict in the tree is decided via f″/Hessian sign (66.2), never the definitional inequality.
+    notes: ""
+
+  - id: calc.opt.subgradient
+    name: Subgradient of a non-differentiable convex function
+    statement: "at a kink of a convex f, the subdifferential ∂f(x) is the SET of slopes of supporting lines; 0∈∂f(x*) certifies a minimizer"
+    tier: competition
+    why: Extends first-order optimality to non-smooth convex functions (|x|, hinge loss, max of affine functions) — genuinely common in ML-adjacent and inequality-proof contexts.
+    prereqs: [calc.opt.first_order_optimality_unconstrained]
+    status: covered
+    covered_by: ["66.4"]
+    evidence: >
+      foundations_convex.py:2195-2303 `SubgradientLite66_4` — genuine SET
+      reasoning throughout: ∂f(0)=[-c,c] for c|x|, checked via 0∈[-c,c]; the
+      max-affine case even derives the interval as conv{-1,1} before collapsing
+      to [-1,1]. Not a scalar stand-in for the set.
+    notes: ""
+
+  - id: calc.opt.projection_onto_convex_set
+    name: Projection onto a convex set
+    statement: "the closest point in a convex set C to z, via a closed-form formula for intervals/boxes/lines/hyperplanes"
+    tier: competition
+    why: Standard convex-optimization primitive (projected gradient descent, distance-to-constraint-set problems).
+    prereqs: [calc.opt.convex_set_membership]
+    status: covered
+    covered_by: ["66.5"]
+    evidence: >
+      foundations_convex.py:2304-2445 — interval/box clamp, line projection
+      (t=(2+3)/2 style), and hyperplane projection using the real formula
+      p=z−((az−b)/(a·a))·a, all substituted with drawn numbers rather than
+      asserted.
+    notes: ""
+
+  - id: calc.opt.gradient_descent_update
+    name: Gradient descent update step
+    statement: "x_{n+1} = x_n − η·∇f(x_n)"
+    tier: core
+    why: The single most practically important optimization algorithm for a general assistant helping with ML/applied-math questions; mechanical application of the (partially covered) gradient atom.
+    prereqs: [calc.mv.gradient_vector]
+    status: partial
+    covered_by: ["69.1"]
+    evidence: >
+      numerical_sequential.py:244-265 `_build_gradient_descent` — computes
+      g_0=2a(x_0−h) for a fixed quadratic family and applies the update
+      mechanically; the gradient FORMULA is handed rather than derived via a
+      shown differentiation step.
+    notes: ""
+
+  - id: calc.opt.newton_optimization_step
+    name: Newton's method for optimization (uses first AND second derivative)
+    statement: "x_{n+1} = x_n − f′(x_n)/f″(x_n), converging to a stationary point of f (distinct from Newton's method for a ROOT of f itself)"
+    tier: competition
+    why: Second-order optimization method; genuinely distinct atom from calc.num.newton_root_method despite the shared name — confirmed by reading both builders.
+    prereqs: [calc.diff.second_derivative_concavity_inflection]
+    status: covered
+    covered_by: ["69.2"]
+    evidence: >
+      numerical_sequential.py:318-352 `_build_newton` — on a genuine cubic
+      f=ax³+px²+qx: g_0=3a·x_0²+2p·x_0+q (first derivative, substituted),
+      H_0=6a·x_0+2p (second derivative, substituted), x_1=x_0−g_0÷H_0, verified
+      by the independent identity H_0·(x_0−x_1)=g_0. Real symbolic
+      differentiation of a genuine function, not algebra-only.
+    notes: ""
+
+  - id: calc.opt.hessian_conditioning
+    name: Conditioning of a 2×2 Hessian (curvature-based condition number)
+    statement: "κ = λ_max/λ_min of the Hessian, computed from tr and det of a symmetric matrix (diagonal or coupled)"
+    tier: competition
+    why: Standard ML-optimization diagnostic (steepest-descent convergence rate depends on this ratio); this is the SAME eigenvalue machinery as calc.mv.hessian_eigenvalue_test, exercised here in its most general (off-diagonal-included) form.
+    prereqs: [calc.mv.hessian_eigenvalue_test]
+    status: covered
+    covered_by: ["69.3"]
+    evidence: >
+      numerical_sequential.py:424-499 `_build_conditioning` — the `coupled_2x2`
+      case genuinely uses a nonzero off-diagonal b and computes eigenvalues via
+      the full characteristic polynomial, not the diagonal shortcut used
+      elsewhere in the tree (66.2). See calc.mv.hessian_eigenvalue_test's
+      evidence for the cross-stage detail — this atom exists to make clear that
+      the general (non-diagonal) case IS present in the codebase, just isolated
+      to this stage rather than shared with the convexity-classification use.
+    notes: ""
+
+  - id: calc.opt.least_squares_normal_equations
+    name: Least squares via the normal equations
+    statement: "x̂ = (AᵀA)⁻¹Aᵀb, minimizing ‖Ax−b‖²"
+    tier: core
+    why: The foundational linear-regression/curve-fitting calculus result; extremely common applied-math request.
+    prereqs: [calc.mv.critical_point_multivariable]
+    status: covered
+    covered_by: ["69.4", "37.7", "37.8"]
+    evidence: >
+      numerical_sequential.py:550-589 `_build_least_squares` derives AᵀA=Σaᵢ²,
+      Aᵀb=Σaᵢbᵢ, x̂=(Aᵀb)/(AᵀA), verified via a scaled residual-orthogonality
+      check. ml_math_bridge.py:483-501 (37.8, matrix form) is the same
+      derivation for a single-column A. Full normal-equation derivation
+      throughout, not an asserted closed form.
+    notes: ""
+
+  - id: calc.opt.regularized_least_squares_closed_form
+    name: Regularized (ridge) least squares closed form
+    statement: "minimize (w−y)² + λw² by differentiating and solving dL/dw=0 for w*"
+    tier: competition
+    why: Extends least squares to the regularized case with a genuine derivative step shown before solving — the ONE place in the entire optimization arc where a gradient is derived rather than handed.
+    prereqs: [calc.opt.least_squares_normal_equations]
+    status: covered
+    covered_by: ["69.6"]
+    evidence: >
+      numerical_sequential.py:729 (`_build_ridge`) — "dL/dw=2(w−y)+2·λ·w
+      =2(1+λ)w−2y" shown as a genuine differentiation step, THEN solved for
+      w*=y/(1+λ). Notably the one gradient-descent-adjacent stage where the
+      derivative precedes its use rather than being handed as a formula (contrast
+      with 69.1, calc.mv.gradient_vector).
+    notes: ""
+
+maintainer_footer_note: >
+  Assembly/combinator stages (36.13, 65.6, 66.6, 67.6, 69.7, 71.10 top-level,
+  72.10, 77.8, 80.8) were deliberately NOT given their own atom entries — they
+  combine atoms already listed rather than introducing new technique, per the
+  granularity rule. Where an assembly stage genuinely re-derives (not just
+  re-asserts) a constituent atom with an independently-verified oracle leaf, it
+  is listed in that atom's covered_by (e.g. 36.13 for power_rule, 77.8 for the
+  three numerical-methods atoms it chains).

@@ -1,0 +1,1376 @@
+domain: functional_equations
+version: 1
+maintainer_notes: >
+  Scope: bands 14 (`generators/algebra/functional_equation_strategy.py` for
+  14.1-14.8; `generators/algebra/olympiad_expansion.py::_fe_9.._fe_16` for
+  14.9-14.16), 46/47 (`generators/rounded_closure_bandc.py::_b_46_*`/`_b_47_*`
+  via the `_bandc.build` dispatch), and 60 (`generators/verified_goal.py::_fe`
+  + renderer `generators/verified_goal_leaf_steps_fe.py`). Coverage measured
+  from source per the project rule (36.4 "Product and Chain Rule" precedent),
+  not from curriculum titles.
+
+  DEAD-CODE WARNING (same pattern as wave-1's linear_algebra 54.x note):
+  `rounded_closure.py::_build_fe_data` (lines 563-c.660, covering nominal
+  "46.1".."47.6") is UNREACHABLE for every stage in this inventory's scope.
+  `rounded_closure.py:2354 built = _bandc.build(self._spec.stage, rng)` is
+  checked FIRST and `_bandc.BUILDERS` (rounded_closure_bandc.py:4178-4179)
+  has an entry for every 46.x/47.x id, so `_bandc.build` always returns
+  non-None and the `_build_fe_data` fallback is never executed. Do not cite
+  `_build_fe_data` as evidence for any 46.x/47.x atom; only `_b_46_*`/`_b_47_*`
+  in `rounded_closure_bandc.py` are real.
+
+  Band 60 renderer check (per the CLAUDE.md headline defect: an op with no
+  renderer emits zero derivation lines): `verified_goal.py::_fe` emits exactly
+  five op names (`affine_mod`, `affine_compose2`, `odd_transport`,
+  `table_compose2`, `affine_fit`) and `verified_goal_leaf_steps_fe.py` renders
+  all five (lines 38/47/68/86/102). No unrendered-op defect in this band.
+
+  Band 14.9-14.16 context (memory note `stage14-answer-collapse`): these were
+  rebuilt 2026-07-19 so the 10x-weighted answer varies with (query, marker)
+  instead of being a constant proof-verdict string. That fix is real and
+  verified (each `_fe_9.._fe_16` computes a genuine, query-dependent value).
+  The UNFIXED residual flagged there ("structural trace frames still ~3") is
+  a separate, still-live defect this inventory confirms and generalizes: most
+  of 14.9-14.16 are not new atoms at all, they are 14.1-14.8's atoms replayed
+  under a richer-sounding title. See Class B below.
+
+  ============================================================
+  THREE DEFECT CLASSES -- ALL THREE FOUND, LOUDLY, IN THIS DOMAIN
+  ============================================================
+
+  CLASS A (curriculum name != generator's own label): NOT FOUND in this
+  domain. Every `_Spec`/`_STAGE14`/`_b_46_*`/`_b_47_*` comment and every
+  `verified_goal._specs()` title (`title=config.name`, verified_goal.py:899)
+  agrees with `curriculum/stages.py`'s `name` field for every stage checked.
+  Class A's absence here does not redeem the domain -- see Class B, which is
+  worse: the labels agree with each other and BOTH still overstate the math.
+
+  CLASS B (name and label agree, builder is narrower) -- the dominant defect
+  in this domain, found in EVERY one of the four bands:
+
+  - **14.9 "Substitution Dependency Graph"**: cue is literally
+    `dependency_between_P_nodes` (olympiad_expansion.py:1338) but `_fe_9`
+    (olympiad_expansion.py:891-912) is a single `x=0,y=q` substitution into
+    `f(x+y)=f(x)+cy` -- the identical shape as 14.1's `zero_reveals_constant`.
+    No graph, no nodes, no dependency edges anywhere in the trace or the code.
+  - **14.14 "Existence plus Uniqueness"**: cue `candidate_then_verify`
+    (olympiad_expansion.py:1343) but `_fe_14` (:1035-1055) only builds a
+    forcing CHAIN (`f(1),f(2),...,f(n)` each forced by the recurrence) with a
+    single `t.qed("each value forced...")` line -- no candidate is proposed
+    and no alternative is ruled out. Contrast with 14.8's own
+    `affine_degeneracy_branch` (functional_equation_strategy.py:797-846),
+    which genuinely branches unique/not_unique/inconsistent from 1 vs 2 vs 2
+    CONFLICTING data points. 14.14 is strictly narrower than the stage whose
+    strategy label it borrows (`prove_uniqueness`).
+  - **14.15 "Multi-Branch FE Parameters"**: cue `parameter_case_exhaustion`
+    (:1344) but `_fe_15` (:1058-1085) is a fixed 2-branch Collatz-style parity
+    split (`n/2` vs `3n+1`) with ZERO free parameters -- there is nothing to
+    exhaust. The genuine parameter-exhaustion atom lives at 47.5
+    (`_b_47_5`, counting `t` with `t^2≡1 (mod m)`), a different band entirely.
+  - **14.16 "FE Recognition with Distractors"**: cue
+    `first_substitution_rejects_bad_range` (:1345) but `_fe_16` (:1088-1125)
+    never rejects anything -- it always executes the single correct move
+    (`iterate_base` or `table_lookup`) and the question-visible distractor set
+    `{sub_zero, iterate_base, inverse}` is never pared down by an
+    explicit rejection step in the trace. "Recognition with distractors"
+    promises discrimination; the trace only ever shows the winning path.
+  - **46.1 "Substitution Node Graphs"**: `_b_46_1` (rounded_closure_bandc.py:
+    851-869) is a SINGLE composition `f(g(x))` -- a 2-node path, not a graph.
+  - **46.5 "Idempotent and Iteration Orbits"**: `_b_46_5` (:997-1021) computes
+    an iteration orbit until first repeat; idempotence (`f∘f=f`) is never
+    tested or even defined anywhere in the builder.
+  - **47.1/47.2 "Finite Additive/Multiplicative FE Classification"**: the
+    surface STATES the type outright (`"additive f on Z_m..."` /
+    `"multiplicative f on Z_m..."`, `_b_47_1`/`_b_47_2` at
+    rounded_closure_bandc.py:1061/1080) and the trace only evaluates at a
+    query -- no classification decision is ever made by the model. The real
+    classification/verification atom (decide whether a GIVEN table satisfies
+    a law, with a witness if not) lives at 47.6 (`_b_47_6`, :1202-1237),
+    which is never called "Classification" in the curriculum.
+  - **47.3 "Periodicity from Competing Substitutions"**: `_b_47_3`
+    (:1095-1134) hands the two periods `p,q` directly in the question surface
+    and asks for `\gcd(p,q)` -- a number-theory fact about two given
+    integers, not a derivation of periodicity FROM competing substitutions of
+    an actual functional equation (e.g. deriving period 2 from `f(x+1)=-f(x)`
+    by substituting twice). No FE is ever written down in this stage.
+  - **14.6 mislabeled `problem_type`**: the `fixed_point_orbit` problem_type
+    (functional_equation_strategy.py:686) dispatches to the EXACT SAME
+    iterate-until-repeat code as `iterate_finite_table` -- requesting
+    "fixed_point_orbit" does not guarantee (or even bias toward) an orbit of
+    length 1. It is a label with no corresponding code branch, a miniature
+    instance of Class C inside a single stage.
+
+  CLASS C (two+ stage IDs sharing one dispatch branch) -- the sharpest single
+  finding in this inventory, in band 60:
+
+  - **60.1 / 60.2.4 / 60.6 / 60.7 are FOUR curriculum topics dispatched to
+    ONE identical branch.** `verified_goal.py:330`:
+    `if stage in {"60.1", "60.2.4", "60.6", "60.7"}:` -- all four compute
+    `f(x0)=(a*x0+b) mod n` and nothing else. Their curriculum names are
+    "Domain and Codomain Legality", "Parameter Substitution Gate",
+    "FE Edge-Case Rejection", and "FE Algebraic Law Handoff" respectively.
+    NONE of the four claims is implemented: no domain/codomain check exists
+    anywhere in `_fe()`, no parameter is gated, `_CASE_TYPES` includes
+    `"reject"` (verified_goal.py:43) but the FE builder never branches on
+    `case` (only `_scale(case,rng)` uses it, and only to pick a magnitude --
+    verified_goal.py:203-206) so "reject" produces an ordinary computed value,
+    never a rejection, and no algebraic law (Cauchy/additive/multiplicative)
+    is ever invoked or handed off. Confirmed further: `_compose_question`
+    (verified_goal.py:652-655), the question-builder actually used by
+    `_VerifiedGoalBase.generate` (verified_goal.py:833), takes only
+    `built.surface` and `built.task` -- `title` never reaches the rendered
+    question at all for bands 58-62. The ONLY place these four stages differ
+    is the `family` string baked into the `given:` line
+    (`f"...family={family}..."`, verified_goal.py:818/836), e.g.
+    `functional_equation_60_1` vs `..._60_6` -- a routing tag, not a
+    different problem.
+  - **60.2 / 60.2.3 are a second pair on the same pattern.**
+    `verified_goal.py:336`: `if stage in {"60.2", "60.2.3"}:` -- both compute
+    `f(f(x0))` via `affine_compose2` and nothing else, under the names
+    "Substitution Dependency Graphs" (a graph claim, see Class B on 14.9/46.1
+    for the identical pattern) and "Composition Legality Gate" (a legality
+    claim; composing is never gated -- it always executes).
+
+  ============================================================
+  Verdict on candidate verification (explicitly asked for)
+  ============================================================
+  Verification of a proposed candidate against the ORIGINAL functional
+  equation exists, but only in two narrow, finite forms -- it is not a
+  general-purpose atom the corpus teaches once and reuses everywhere:
+  (1) `_fe_11` (olympiad_expansion.py:953-972) tests TWO fixed candidates
+  (`f(x)=sx`, `f(x)=cst`) against `f(x+y)=f(x)+f(y)` SYMBOLICALLY (the
+  surviving candidate's check is an algebraic identity, `s(x+y)=sx+sy`, not a
+  numeric spot-check) and rejects the other with an explicit contradiction
+  (`cst≠2cst`). This is the strongest instance found.
+  (2) `_b_47_6` (rounded_closure_bandc.py:1202-1237) brute-force verifies
+  `f(a+b)=f(a)+f(b)` over EVERY pair in a finite `Z_m` and rejects with an
+  explicit witness pair if any pair fails.
+  Neither generalizes past a fixed 2-candidate menu (1) or a finite domain
+  (2). There is no stage anywhere in 14/46/47/60 that takes an
+  ARBITRARY derived closed form (e.g. the `f(x)=cx` this same corpus derives
+  in 14.4/14.9) and re-substitutes it into the two-variable equation it came
+  from to CONFIRM the equation holds identically for symbolic x,y over an
+  infinite domain -- every "check:" line elsewhere in these bands re-derives
+  via a second numeric path (an independent recomputation) rather than
+  substituting the candidate back into the original relation. See
+  `fe.verify.candidate_satisfies_equation_symbolic` (partial) below.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Substitution atoms
+  # ---------------------------------------------------------------------
+  - id: fe.sub.zero
+    name: Substitute x=0 (or a=0) to isolate a base value
+    statement: "plugging x=0 (or one argument =0) into an FE collapses it to a
+      solvable equation for f(0)"
+    tier: core
+    why: >
+      The single most common opening move in FE problem-solving; gate for
+      every "find f(0)" stage and for f(0)-forced-nonzero branches.
+    prereqs: []
+    status: covered
+    covered_by: ["14.1", "14.5", "60.2.1"]
+    evidence: >
+      functional_equation_strategy.py:222 `t.sub(f"x=0 → 2f(0) = {_u(k)}")`
+      (14.1 integer_codomain_check); functional_equation_strategy.py:558
+      `t.sub(f"a=0, b=1 → f(1) = f(0)·f(1)")` (14.5 nonzero_f0_forced, sets
+      one argument to 0); verified_goal.py:343-347 `_fe` stage 60.2.1 forces
+      `x0=0` into the affine-mod rule as its own leaf.
+
+  - id: fe.sub.one
+    name: Substitute x=1 to obtain a generating value f(1)
+    statement: "f(1) is used as the generator of an integer- or rational-scaled
+      family, e.g. f(n)=n·f(1)"
+    tier: core
+    why: Base case for the induction step that produces f(n) from f(1) in the
+      additive/multiplicative Cauchy families.
+    prereqs: []
+    status: partial
+    covered_by: ["14.4"]
+    evidence: >
+      functional_equation_strategy.py:492-504 `_b` default branch of
+      `ParityAdditivityGenerator` -- `f(1)={c}` is always a GIVEN datum, never
+      derived by substituting x=1 into a two-variable relation; the induction
+      only runs FORWARD from the given f(1). No stage derives f(1) itself from
+      a two-variable FE the way f(0) is derived in 14.1.
+    notes: The value f(1) is always handed to the model as a given; deriving
+      it (e.g. from f(1)·f(1)=f(2)=known, solve for f(1)) never appears.
+
+  - id: fe.sub.negate_x
+    name: Substitute x→−x to expose parity (odd/even)
+    statement: "plugging −x into a symmetric relation and comparing to the
+      x-version reveals f is odd or even"
+    tier: competition
+    why: >
+      Textbook opening move for FEs stated on symmetric domains; the
+      DERIVATION of oddness, distinct from merely being told f is odd.
+    prereqs: [fe.sub.zero]
+    status: gap
+    covered_by: []
+    evidence: >
+      functional_equation_strategy.py:469-486 `odd_function_negation` and
+      verified_goal.py:348-354 (60.2.2 `odd_transport`) both take "f is odd"
+      as a GIVEN premise and only APPLY the consequence f(−x)=−f(x); neither
+      derives oddness by substituting x→−x into a bivariate equation such as
+      f(x+y)+f(x−y)=2f(x)f(y). No such derivation exists anywhere in bands
+      14/46/47/60.
+
+  - id: fe.sub.swap_xy
+    name: Swap x and y in a symmetric FE to generate a second equation
+    statement: "for F(x,y)=F(y,x)-shaped relations, substituting (y,x) yields a
+      second equation that can be combined with the original"
+    tier: competition
+    why: >
+      Classic move for solving simultaneous FE relations (e.g. subtracting
+      the swapped equation to isolate a term); a genuinely different
+      technique from comparing two DIFFERENT anchor points (14.2).
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for an x/y argument swap anywhere in
+      functional_equation_strategy.py, olympiad_expansion.py's `_fe_*`
+      functions, rounded_closure_bandc.py's `_b_46_*`/`_b_47_*`, or
+      verified_goal.py's `_fe`. 14.2's "compare_substitutions" name suggests
+      this but its actual content (two numeric anchors of an affine function)
+      is a different atom -- see `fe.sub.compare_two_anchors`.
+
+  - id: fe.sub.self_compose
+    name: Substitute x→f(x) (iterate the function into itself)
+    statement: "f(f(x)) as its own well-defined operation, distinct from
+      composing two different named functions"
+    tier: core
+    why: Gate for orbit/cycle reasoning and for closed-form iteration.
+    prereqs: []
+    status: covered
+    covered_by: ["14.12", "46.5", "46.6", "60.2", "60.2.3"]
+    evidence: >
+      olympiad_expansion.py:975-994 `_fe_12` computes `f(f(f(q)))` three
+      levels deep; rounded_closure_bandc.py:997-1021 `_b_46_5` iterates f from
+      a start value to first repeat; rounded_closure_bandc.py:1024-1050
+      `_b_46_6` iterates a permutation to its cycle; verified_goal.py:336-342
+      `_fe` (60.2/60.2.3) computes `f(f(x0))` via two chained `affine_mod`
+      applications, rendered by `verified_goal_leaf_steps_fe.py:47`
+      `_affine_compose2`.
+
+  - id: fe.sub.compare_two_anchors
+    name: Compare two known values of an affine/constant-step function
+    statement: "given f(a)=p, f(b)=q for a constant-first-difference f, the
+      step is (q−p)/(b−a), extendable to any target"
+    tier: core
+    why: >
+      Named scope item (14.2's own title); base technique for extrapolating
+      an affine function from two data points without ever assuming a
+      general FE form.
+    prereqs: []
+    status: covered
+    covered_by: ["14.2"]
+    evidence: >
+      functional_equation_strategy.py:272-295 `two_anchor_linear_value` --
+      step derived as `(fb−fa)/(b−a)`, then extrapolated to the target with an
+      independent cross-check from the OTHER anchor.
+    notes: >
+      Despite the stage name "Compare Two Substitutions", this compares two
+      DATA POINTS of one function, not two substitution instances of a
+      bivariate relation; see `fe.sub.swap_xy` (gap) for the latter, genuinely
+      absent technique.
+
+  - id: fe.sub.telescoping_chain
+    name: Telescoping sum from a first-difference recurrence
+    statement: "f(n)−f(0) = Σ(f(x+1)−f(x)) telescopes to n·δ for constant
+      first difference δ"
+    tier: core
+    why: Standard technique for closed-form recurrences; reused by the
+      induction step in Cauchy's additive equation.
+    prereqs: []
+    status: covered
+    covered_by: ["14.2", "14.14"]
+    evidence: >
+      functional_equation_strategy.py:318-337 (default branch of
+      `CompareSubstitutionsGenerator`) -- explicit Σ notation line then
+      evaluated sum; olympiad_expansion.py:1035-1055 `_fe_14` builds the same
+      chain one link at a time (`f(1)=f(0)+1`, ..., `f(n)=f(n−1)+1`).
+
+  - id: fe.sub.backward_recurrence
+    name: Invert a forward recurrence to evaluate at negative/prior indices
+    statement: "from f(x)−f(x−1)=δ, f(x−1)=f(x)−δ is legal for extending the
+      recurrence backward"
+    tier: competition
+    why: Tests that the model does not treat a stated recurrence as
+      one-directional only.
+    prereqs: [fe.sub.telescoping_chain]
+    status: covered
+    covered_by: ["14.2"]
+    evidence: >
+      functional_equation_strategy.py:297-316 `backward_shift_legality` --
+      `t.use("inverse_recurrence", ...)` names the legality of running the
+      recurrence backward before evaluating f(−n).
+
+  # ---------------------------------------------------------------------
+  # Injectivity / surjectivity / bijectivity
+  # ---------------------------------------------------------------------
+  - id: fe.prop.injective_use_algebraic
+    name: Use injectivity to solve f(a)=f(b) for an unknown
+    statement: "f injective + f(a)=f(b) ⟹ a=b, solved as a linear equation in
+      the unknown"
+    tier: core
+    why: Direct application of the injectivity DEFINITION to collapse an
+      equation, distinct from testing whether a given map is injective.
+    prereqs: []
+    status: covered
+    covered_by: ["14.3"]
+    evidence: >
+      functional_equation_strategy.py:406-428 (default branch of
+      `InjectiveSurjectiveGenerator`) -- `t.use("inj(f)", "f(a)=f(b) → a=b")`
+      then solves the resulting linear equation for x, with an independent
+      substitution check.
+
+  - id: fe.prop.injective_test_finite
+    name: Test injectivity of a finite map, with a collision witness
+    statement: "f:{0..n-1}→anything is injective iff |image(f)|=n; otherwise
+      exhibit indices a,b with f(a)=f(b)"
+    tier: core
+    why: >
+      The DECISION version of injectivity (as opposed to using it as an
+      assumption); needed for "is this candidate function even legal" gates.
+    prereqs: []
+    status: covered
+    covered_by: ["46.3"]
+    evidence: >
+      rounded_closure_bandc.py:924-963 `_b_46_3` -- compares `|set(f)|` to
+      `n`; on failure exhibits the FIRST colliding pair `f[a]=f[b]` found by a
+      linear scan, not merely asserted.
+    notes: Finite-domain only; no infinite-domain injectivity PROOF (e.g. "f
+      is strictly increasing ⟹ injective") appears anywhere in scope.
+
+  - id: fe.prop.surjective_test_finite
+    name: Test surjectivity of a finite map / find a missing value
+    statement: "f:{0..n-1}→{0..n-1} is surjective iff image(f)={0..n-1};
+      otherwise report a value with no preimage"
+    tier: core
+    why: Companion decision atom to injectivity testing; also the "complete
+      the table" variant used to teach onto-ness by absence.
+    prereqs: []
+    status: covered
+    covered_by: ["14.3", "14.10", "46.4"]
+    evidence: >
+      functional_equation_strategy.py:382-404 `surjective_missing_preimage`
+      (14.3) constructs range from the KNOWN entries and fills the missing
+      one; olympiad_expansion.py:915-950 `_fe_10` computes `ran(f)` then
+      gates whether the target is IN it before answering "no preimage";
+      rounded_closure_bandc.py:966-994 `_b_46_4` reports `#preimages` when
+      surjective or the first missing value when not.
+
+  - id: fe.prop.surjective_proof_construction
+    name: Prove surjectivity of a real- or integer-domain function by
+      exhibiting a preimage formula
+    statement: "for f(x)=ax+b (a≠0), every y has preimage x=(y−b)/a, proving
+      surjectivity onto R without checking a finite table"
+    tier: competition
+    why: >
+      The genuine olympiad-relevant construction (as opposed to scanning a
+      3-element finite table); needed to reason about surjectivity of the
+      linear/affine solution FAMILIES this same corpus derives elsewhere
+      (14.4, 14.8, 60.4).
+    prereqs: [fe.prop.surjective_test_finite]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every surjectivity instance found (14.3, 14.10, 46.4) is a finite
+      3-6 element table scan; none constructs an explicit preimage formula
+      for an infinite-domain function.
+
+  - id: fe.prop.bijective_finite
+    name: Bijectivity of a finite map (injective AND surjective at once)
+    statement: "on a finite set, f is bijective iff it is injective iff it is
+      surjective iff it is a permutation"
+    tier: core
+    why: >
+      Ties injectivity and surjectivity together as one fact rather than two
+      independently-tested properties; base of inverse-lookup reasoning.
+    prereqs: [fe.prop.injective_test_finite, fe.prop.surjective_test_finite]
+    status: covered
+    covered_by: ["14.3", "46.6"]
+    evidence: >
+      functional_equation_strategy.py:361-380 `bijective_inverse_lookup`
+      states bijectivity as a given and inverts a table lookup;
+      rounded_closure_bandc.py:1024-1050 `_b_46_6` derives bijectivity FROM
+      finiteness+injectivity (`|image|=n → bijection`) rather than asserting
+      it, then uses it to compute cycle length.
+
+  # ---------------------------------------------------------------------
+  # Parity, monotonicity, boundedness
+  # ---------------------------------------------------------------------
+  - id: fe.prop.parity_odd_even_apply
+    name: Apply a given odd/even law to evaluate f at a reflected point
+    statement: "f odd ⟹ f(−x)=−f(x); given f(v)=g, compute f(−v)=−g"
+    tier: core
+    why: Direct application atom; every parity stage in this scope is this
+      atom, not the derivation of parity (see `fe.sub.negate_x`, a gap).
+    prereqs: []
+    status: covered
+    covered_by: ["14.4", "60.2.2"]
+    evidence: >
+      functional_equation_strategy.py:469-486 `odd_function_negation`;
+      verified_goal.py:348-354 + verified_goal_leaf_steps_fe.py:68-83
+      `_odd_transport` (also derives f(0)=0 from oddness as a bonus line).
+
+  - id: fe.prop.monotonicity_from_equation
+    name: Derive monotonicity of f from structural properties of the equation
+    statement: "e.g. f(x+y)=f(x)+f(y) with f(x)>0 for x>0 forces f strictly
+      increasing"
+    tier: competition
+    why: >
+      Classic regularity-restoring lemma used to rule out pathological Cauchy
+      solutions (the standard bridge from "additive" to "linear" without
+      assuming continuity outright).
+    prereqs: [fe.cauchy.additive_integer]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for "monoton" (excluding sequence-limit stage 52.2, a different
+      domain) anywhere in functional_equation_strategy.py, the `_fe_9.._fe_16`
+      family, `_b_46_*`/`_b_47_*`, or `verified_goal.py::_fe`.
+
+  - id: fe.prop.boundedness_from_equation
+    name: Derive boundedness of f from the equation on an interval
+    statement: "boundedness on any interval of positive length + additivity
+      forces f linear (rules out pathological solutions)"
+    tier: advanced
+    why: The other classic regularity condition (alongside monotonicity)
+      used to force f(x)=cx from Cauchy's equation.
+    prereqs: [fe.cauchy.additive_integer]
+    status: gap
+    covered_by: []
+    evidence: "No hits for a boundedness-implies-linear argument anywhere in scope."
+
+  # ---------------------------------------------------------------------
+  # f(0) / f(1)
+  # ---------------------------------------------------------------------
+  - id: fe.find.f0_from_equation
+    name: Derive f(0) by substitution into a stated FE
+    statement: "e.g. f(x)+f(0)=x+k at x=0 gives 2f(0)=k, solved for f(0)"
+    tier: core
+    why: The single most heavily-drilled FE atom in the corpus; also the
+      integer-codomain existence gate (does an integer f(0) exist at all).
+    prereqs: [fe.sub.zero]
+    status: covered
+    covered_by: ["14.1"]
+    evidence: >
+      functional_equation_strategy.py:188-251 `PlugIdentityValuesGenerator` --
+      three lanes: real-valued always-solvable, integer-codomain existence
+      gate (rejects when 2∤k with a divisibility witness), and a
+      positive-domain legality check that f(1) is a LEGAL input before using it.
+
+  - id: fe.find.f1_from_equation
+    name: Derive f(1) by substitution into a stated FE (not as a given)
+    statement: "f(1) obtained as the SOLUTION of a substitution, the way f(0)
+      is solved in 14.1, rather than handed to the model as a starting datum"
+    tier: core
+    why: >
+      f(1) is the generator of every additive/multiplicative integer family
+      in this corpus (14.4, 14.5, 14.9, 47.1) yet is never itself derived --
+      an asymmetry with f(0), which is derived repeatedly.
+    prereqs: [fe.sub.one]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every occurrence of f(1) in scope (functional_equation_strategy.py:492,
+      547, 568; olympiad_expansion.py:892 `_fe_9`; rounded_closure_bandc.py:
+      1058 `_b_47_1`) is a GIVEN in the question surface, never solved for.
+
+  # ---------------------------------------------------------------------
+  # Cauchy's equation and named classical forms
+  # ---------------------------------------------------------------------
+  - id: fe.cauchy.additive_integer
+    name: Additive Cauchy equation on integers, f(n)=n·f(1)
+    statement: "f(a+b)=f(a)+f(b) on Z ⟹ f(n)=n·f(1) by induction"
+    tier: core
+    why: >
+      The integer-domain, always-well-posed instance of Cauchy's additive
+      equation; gate for the rational extension (a gap) and for the
+      real-Cauchy regularity discussion (also a gap).
+    prereqs: [fe.find.f0_from_equation]
+    status: covered
+    covered_by: ["14.4", "14.9", "14.14"]
+    evidence: >
+      functional_equation_strategy.py:488-504 (default branch of
+      `ParityAdditivityGenerator`) derives `f(n)=n·f(1)` by expanding n as
+      repeated 1s; olympiad_expansion.py:891-912 `_fe_9` is the generalized
+      form `f(x+y)=f(x)+cy`; olympiad_expansion.py:1035-1055 `_fe_14` is the
+      unit-step special case `f(x+1)=f(x)+1`.
+
+  - id: fe.cauchy.additive_rational_extension
+    name: Extend the additive Cauchy solution from Z to Q
+    statement: "from f additive on Z, f(p/q)=(p/q)f(1) by considering
+      q·f(p/q)=f(p)=p·f(1)"
+    tier: competition
+    why: >
+      The standard next step after the integer case (`fe.cauchy.
+      additive_integer`, covered); needed before any real-Cauchy regularity
+      argument makes sense.
+    prereqs: [fe.cauchy.additive_integer]
+    status: gap
+    covered_by: []
+    evidence: >
+      All additive-Cauchy instances in scope (14.4, 14.9, 14.14, 47.1) stay
+      on Z or Z_m; no stage extends to Q.
+
+  - id: fe.cauchy.multiplicative_exponential
+    name: Multiplicative Cauchy equation, f(n)=f(1)^n (exponential form)
+    statement: "f(a+b)=f(a)f(b) on N ⟹ f(n)=f(1)^n"
+    tier: core
+    why: >
+      Named scope item; the exponential-family solution of the
+      multiplicative Cauchy equation, including its degeneracy branches
+      (f(1)=0 forces f≡0; f(1)≠0 forces f(0)=1).
+    prereqs: [fe.cauchy.additive_integer]
+    status: covered
+    covered_by: ["14.5"]
+    evidence: >
+      functional_equation_strategy.py:565-587 (default branch of
+      `ConstrainedCauchyGenerator`) -- `f(n)=f(1)^n` derived via a
+      halving-exponent cross-check (`f(n)=f(⌊n/2⌋)·f(n−⌊n/2⌋)`), plus the
+      two degeneracy branches `zero_solution_degeneracy` (:529-545,
+      f(1)=0⟹f≡0) and `nonzero_f0_forced` (:547-563, f(1)≠0⟹f(0)=1).
+
+  - id: fe.cauchy.logarithmic
+    name: Logarithmic Cauchy equation on positive reals, f(xy)=f(x)+f(y)
+    statement: "f(xy)=f(x)+f(y) on R+ with f(2)=a ⟹ f(2^k)=k·a (the discrete
+      skeleton of f(x)=c·log_2(x))"
+    tier: competition
+    why: >
+      Named scope item; distinguishes the multiplicative-ARGUMENT Cauchy
+      equation from the additive-argument one (14.4) and from the
+      multiplicative-VALUE equation (14.5).
+    prereqs: [fe.sub.zero]
+    status: partial
+    covered_by: ["14.13"]
+    evidence: >
+      olympiad_expansion.py:997-1032 `_fe_13` -- derives f(4)=2f(2) and
+      f(8)=3f(2) by repeated doubling, and gates the domain (x>0) with a
+      genuine reject lane for non-positive queries (:999-1013). Restricted to
+      QUERIES AT POWERS OF 2 only (`q=2**k`, k∈{2,3}); the general closed form
+      f(x)=c·log_2(x) (or the connection to the logarithm function by name)
+      is never stated.
+
+  - id: fe.cauchy.regularity_condition_needed
+    name: Awareness that Cauchy's equation needs a regularity condition to
+      force linearity
+    statement: "without continuity/monotonicity/boundedness/measurability,
+      f(x+y)=f(x)+f(y) on R admits non-linear (Hamel-basis) solutions"
+    tier: advanced
+    why: >
+      The single most commonly tested olympiad SUBTLETY of Cauchy's
+      equation -- that "additive" and "linear" are NOT synonyms on R without
+      an extra hypothesis; a genuinely frontier-reach but classical fact.
+    prereqs: [fe.cauchy.additive_rational_extension]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for "measurable"/"Hamel"/"pathological"/"axiom of choice"
+      anywhere in scope. Every additive-Cauchy instance is on Z or a finite
+      Z_m, where the pathological-solution issue does not arise, so the
+      corpus never has an opportunity to teach the distinction, let alone
+      teaches it.
+
+  - id: fe.jensen.midpoint_convexity_equation
+    name: Jensen's functional equation, f((x+y)/2)=(f(x)+f(y))/2
+    statement: "midpoint-additivity; combined with continuity forces f
+      affine, the FE-family cousin of Cauchy's equation"
+    tier: advanced
+    why: Named in the task scope; a distinct classical FE family from plain
+      additive Cauchy.
+    prereqs: [fe.cauchy.additive_integer]
+    status: gap
+    covered_by: []
+    evidence: >
+      Only "Jensen" hits in the codebase are the INEQUALITY-Jensen
+      (midpoint-convexity GAP for a fixed convex function like x^2:
+      rounded_closure_bandc.py:646-664 `_b_44_4`, olympiad_expansion.py:
+      608-627) -- a different concept (bounding f(p)+f(q) vs f((p+q)/2) for a
+      KNOWN convex f) from Jensen's FUNCTIONAL EQUATION (solving for an
+      UNKNOWN f satisfying midpoint-additivity). The FE form is absent.
+
+  - id: fe.dalembert.cosine_equation
+    name: D'Alembert's functional equation, f(x+y)+f(x−y)=2f(x)f(y)
+    statement: "the functional equation satisfied by cosine (and cosh); a
+      classical named FE distinct from Cauchy's"
+    tier: advanced
+    why: Named in the task scope; the standard olympiad route to deriving
+      trigonometric identities from a functional equation.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: "No hits for 'dalembert' or the equation shape f(x+y)+f(x-y)=2f(x)f(y) anywhere in scope."
+
+  # ---------------------------------------------------------------------
+  # Fixed points, involutions, periodicity
+  # ---------------------------------------------------------------------
+  - id: fe.fixed.fixed_point_count
+    name: Count fixed points of a finite function
+    statement: "|{x : f(x)=x}| for a given finite map"
+    tier: core
+    why: Prerequisite for involution reasoning and orbit-length classification.
+    prereqs: []
+    status: covered
+    covered_by: ["46.2", "14.6"]
+    evidence: >
+      rounded_closure_bandc.py:872-921 `_b_46_2` counts fixed points of a
+      GENUINE random involution (built from randomly-stopped adjacent
+      transpositions, per the documented 2026-07-26 fix rationale at lines
+      873-898, replacing a closed-form-in-parity defect); 14.6's
+      `fixed_point_orbit` problem_type (functional_equation_strategy.py:686)
+      exists as a label but see the notes field -- it is not independently
+      implemented.
+    notes: >
+      14.6's `fixed_point_orbit` problem_type dispatches to the SAME code as
+      `iterate_finite_table` (functional_equation_strategy.py:658-687); no
+      code path is conditioned on this label, so requesting it does not bias
+      toward, or guarantee, an actual fixed point in the sampled instance.
+      This is a miniature Class-C-style label/code mismatch inside one stage;
+      46.2 is the only genuine, dedicated implementation of this atom.
+
+  - id: fe.fixed.involution
+    name: Verify f∘f=id (involution) and identify 2-cycles
+    statement: "f is an involution iff f(f(x))=x for all x; partitions the
+      domain into fixed points and 2-cycles"
+    tier: core
+    why: >
+      Named scope item; a genuinely different claim from mere fixed-point
+      counting (also verifies non-fixed elements pair up correctly).
+    prereqs: [fe.fixed.fixed_point_count]
+    status: covered
+    covered_by: ["46.2"]
+    evidence: >
+      rounded_closure_bandc.py:914-919 -- `t.eval(f"f(f(0))={perm[perm[0]]}=0
+      ✓")` verifies the involution property directly, then counts fixed
+      points and cross-checks `fixed+2·pairs=n`.
+
+  - id: fe.period.combine_given_periods_gcd
+    name: Combine two given periods into the forced smallest common period
+    statement: "if p and q are both periods of f, gcd(p,q) is also a period"
+    tier: competition
+    why: Named scope item ("periodicity"); a genuine, if narrow, number-
+      theoretic consequence of the periodicity DEFINITION.
+    prereqs: []
+    status: covered
+    covered_by: ["47.3"]
+    evidence: >
+      rounded_closure_bandc.py:1095-1134 `_b_47_3` -- `\gcd(p,q)` computed and
+      checked to divide both p and q; the coprime-multiplier construction
+      (documented at :1096-1105) specifically defeats the
+      "just take the smaller number" shortcut.
+
+  - id: fe.period.derive_from_substitution
+    name: Derive periodicity BY SUBSTITUTION from a stated functional equation
+    statement: "e.g. from f(x+a)=−f(x), substituting twice gives
+      f(x+2a)=f(x), so 2a is a period -- derived, not given"
+    tier: competition
+    why: >
+      The atom 47.3's own title ("Periodicity from Competing Substitutions")
+      promises; genuinely absent, and a different, harder skill than
+      combining two ALREADY-KNOWN periods via gcd.
+    prereqs: [fe.sub.self_compose]
+    status: title_only
+    covered_by: []
+    evidence: >
+      rounded_closure_bandc.py:1123 `surface = f"periods p={p}, q={q_}"` --
+      both candidate periods are handed directly to the model in the
+      question surface; no functional equation is ever written down for this
+      stage, so there is nothing to substitute into. See maintainer_notes
+      Class B for the full citation.
+
+  # ---------------------------------------------------------------------
+  # Iteration / composition
+  # ---------------------------------------------------------------------
+  - id: fe.iter.finite_table_iteration
+    name: Iterate a finite function k times, reducing by cycle length
+    statement: "f^k(x0) = f^(k mod L)(x0) where L is the orbit's cycle length"
+    tier: core
+    why: >
+      Named scope item ("iterated function/orbit reasoning"); the k-mod-L
+      reduction is itself a nontrivial, worth-teaching step (k up to 1000 in
+      this corpus).
+    prereqs: [fe.sub.self_compose]
+    status: covered
+    covered_by: ["14.6"]
+    evidence: >
+      functional_equation_strategy.py:658-687 -- orbit traced until repeat,
+      then `k mod L` computed and cross-checked against the division identity
+      `k = L·(k//L) + (k mod L)`.
+
+  - id: fe.iter.composition_two_functions
+    name: Compose two DIFFERENT finite functions, f(g(x))
+    statement: "evaluate the inner function first, then feed the result to
+      the outer function"
+    tier: core
+    why: >
+      Distinct atom from self-iteration (f(f(x))); needed for the general
+      composition-of-maps skill before associativity/graph structure make
+      sense.
+    prereqs: []
+    status: covered
+    covered_by: ["14.6", "46.1"]
+    evidence: >
+      functional_equation_strategy.py:633-656 `compose_two_tables` computes
+      `f(g(start))` from two independent finite tables;
+      rounded_closure_bandc.py:851-869 `_b_46_1` computes the same
+      composition on a randomized larger domain (n∈[3,6]).
+    notes: >
+      46.1 is titled "Substitution Node Graphs" but implements exactly this
+      2-node path, not a multi-node dependency graph -- see maintainer_notes
+      Class B and `fe.graph.substitution_dependency_structure` (title_only).
+
+  - id: fe.iter.self_iteration_closed_form
+    name: Iterate a self-map to a closed form / repeated orbit
+    statement: "f(f(f(x))) for a KNOWN recurrence rule, computed by applying
+      the rule n times in sequence"
+    tier: core
+    why: Base of the induction argument that upgrades a local recurrence
+      (f(x+1)=f(x)+1) to a global closed form.
+    prereqs: [fe.sub.self_compose]
+    status: covered
+    covered_by: ["14.12", "46.5"]
+    evidence: >
+      olympiad_expansion.py:975-994 `_fe_12` -- three explicit applications of
+      `f(x)=x+f(0)`; rounded_closure_bandc.py:997-1021 `_b_46_5` iterates an
+      arbitrary (non-permutation) finite map to its first repeat.
+
+  - id: fe.iter.cycle_length_permutation
+    name: Cycle length of a permutation under iteration
+    statement: "for f a bijection on a finite set, the orbit of any start
+      point returns to itself after exactly the cycle length"
+    tier: competition
+    why: >
+      Genuinely combines bijectivity (derived, not assumed) with iteration;
+      the load-bearing example of a >=2-leaf assembly in this domain.
+    prereqs: [fe.prop.bijective_finite, fe.iter.self_iteration_closed_form]
+    status: covered
+    covered_by: ["46.6"]
+    evidence: >
+      rounded_closure_bandc.py:1024-1050 `_b_46_6` -- derives bijectivity
+      from `|image|=n`, cites it as fact F1, then reports the cycle length of
+      the traced orbit, checked via `f^L(start)=start`.
+
+  - id: fe.iter.composition_associativity
+    name: Associativity of function composition, f∘(g∘h)=(f∘g)∘h
+    statement: "composition of functions is associative regardless of
+      grouping"
+    tier: advanced
+    why: >
+      Named in the task scope; the formal LAW underlying every multi-step
+      composition this corpus already exercises (14.6, 14.12, 46.1, 46.5,
+      46.6, 60.2) without ever stating it.
+    prereqs: [fe.iter.composition_two_functions]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for "associat" in any FE-adjacent generator file (the only
+      "associativity" hits in the whole codebase are group-theory/geometry,
+      `abstract_algebra/groups.py:240`, `proof_machinery_b3b.py:758` --
+      unrelated to functions/composition).
+
+  # ---------------------------------------------------------------------
+  # Branch / piecewise reasoning
+  # ---------------------------------------------------------------------
+  - id: fe.branch.piecewise_evaluate
+    name: Select and apply the correct branch of a piecewise-defined function
+    statement: "check which domain piece x belongs to, then apply only that
+      piece's rule"
+    tier: core
+    why: Base case for any FE defined by cases (parity, sign, domain interval).
+    prereqs: []
+    status: covered
+    covered_by: ["14.7"]
+    evidence: >
+      functional_equation_strategy.py:726-752 `piecewise_branch_value` --
+      `t.case(...)` names the branch selected before applying its rule.
+
+  - id: fe.branch.continuity_matching
+    name: Solve for an unknown parameter by matching piecewise branches at a
+      boundary
+    statement: "for f continuous at a, the left-branch value at a must equal
+      the right-branch value at a; solve the resulting equation for the
+      unknown"
+    tier: core
+    why: >
+      Genuine continuity-as-a-constraint atom (as opposed to continuity as an
+      unused hypothesis); the boundary point is variable, not hardcoded at 0
+      (documented fix, functional_equation_strategy.py:15).
+    prereqs: [fe.branch.piecewise_evaluate]
+    status: covered
+    covered_by: ["14.7"]
+    evidence: >
+      functional_equation_strategy.py:754-776
+      `piecewise_continuity_parameter` -- left value computed, then the
+      right-branch equation solved for `c`, checked by recomputing the right
+      side.
+
+  - id: fe.branch.domain_gap_reject
+    name: Reject evaluation at a point outside every declared domain piece
+    statement: "if x is in neither branch's stated domain, f(x) is undefined"
+    tier: core
+    why: >
+      Legality-checking atom: the model must recognize a request is
+      ILL-POSED rather than force an answer; complements
+      `fe.cauchy.logarithmic`'s positive-domain gate.
+    prereqs: [fe.branch.piecewise_evaluate]
+    status: covered
+    covered_by: ["14.7"]
+    evidence: >
+      functional_equation_strategy.py:712-724 `domain_gap_reject` -- gates
+      `0<0` and `0>0` both false, concludes "no branch contains 0", answers
+      "undefined".
+
+  - id: fe.branch.parity_branch_selection
+    name: Select a piecewise rule by the parity (even/odd) of the input
+    statement: "e.g. f(n)=n/2 if n even, f(n)=3n+1 if n odd (Collatz-style)"
+    tier: core
+    why: Distinguishes selection-by-VALUE-property (parity) from selection-by-
+      RANGE (fe.branch.piecewise_evaluate); a common contest device.
+    prereqs: [fe.branch.piecewise_evaluate]
+    status: covered
+    covered_by: ["14.15"]
+    evidence: >
+      olympiad_expansion.py:1058-1085 `_fe_15` -- branch chosen by
+      `n % 2`, applied twice (`f(f(start))`), each choice justified by a
+      `2∣`/`2∤` marker.
+    notes: >
+      Curriculum name is "Multi-Branch FE PARAMETERS" -- this atom has no
+      free parameter at all (fixed 2-way parity split); see
+      `fe.param.count_valid_parameters` (title_only against 14.15,
+      covered against 47.5) and maintainer_notes Class B.
+
+  # ---------------------------------------------------------------------
+  # Parameters, classification, contradiction
+  # ---------------------------------------------------------------------
+  - id: fe.param.count_valid_parameters
+    name: Count parameter values making a family of candidate FEs consistent
+    statement: "e.g. for f(x)=t·x, f(f(x))=x holds iff t²≡1 (mod m); count
+      the valid residues t"
+    tier: competition
+    why: >
+      Genuine parameter-space exhaustion -- the real content 14.15's title
+      promises and does not deliver (see notes on `fe.branch.
+      parity_branch_selection`).
+    prereqs: []
+    status: covered
+    covered_by: ["47.5"]
+    evidence: >
+      rounded_closure_bandc.py:1169-1199 `_b_47_5` -- derives the condition
+      `t²≡1 (mod m)` from `f(f(x))=t²x=x`, enumerates all valid residues, and
+      reports the count (weighted across a 2/4/8-count distribution to avoid
+      a 2-outcome guessability floor, per the documented fix at :1170-1176).
+    notes: >
+      14.15 ("Multi-Branch FE Parameters") is the curriculum stage that
+      SHOULD implement this atom by name but instead implements
+      `fe.branch.parity_branch_selection` with zero parameters -- flagged
+      title_only against 14.15 specifically in maintainer_notes Class B.
+
+  - id: fe.classify.stated_type_evaluate
+    name: Evaluate a function at a query given its algebraic TYPE outright
+    statement: "surface states 'additive f' or 'multiplicative f' directly;
+      the only remaining work is plugging in the query"
+    tier: core
+    why: >
+      What 47.1/47.2 actually teach -- a real but much weaker atom than
+      "classification" (deciding the type from evidence), which their
+      curriculum names claim.
+    prereqs: []
+    status: covered
+    covered_by: ["47.1", "47.2"]
+    evidence: >
+      rounded_closure_bandc.py:1056-1072 `_b_47_1` -- surface literally reads
+      `f"additive f on Z_{m}, f(1)=c={c}, query k={k}"`; rounded_closure_bandc.py:
+      1075-1092 `_b_47_2` -- surface reads `f"multiplicative f on Z_{m},
+      f(x)=x^e, ..."`. Both hand the classification to the model as a given.
+    notes: >
+      Curriculum names ("Finite Additive/Multiplicative FE Classification")
+      claim a classification decision the trace never makes -- see
+      `fe.classify.verify_and_reject` for where real classification/
+      verification actually lives (47.6). Flagged as Class B in
+      maintainer_notes.
+
+  - id: fe.classify.verify_and_reject
+    name: Verify a candidate table against a stated law over its ENTIRE
+      finite domain, rejecting with a witness pair if it fails
+    statement: "check f(a+b)≡f(a)+f(b) for every (a,b) in Z_m; if any pair
+      fails, report the smallest failing pair as a witness"
+    tier: core
+    why: >
+      This is the domain's actual, best-implemented instance of "verify a
+      candidate solves the FE" (see maintainer_notes verdict). Also the
+      real classification atom the 47.1/47.2 names should point to.
+    prereqs: [fe.classify.stated_type_evaluate]
+    status: covered
+    covered_by: ["47.6"]
+    evidence: >
+      rounded_closure_bandc.py:1202-1237 `_b_47_6` -- brute-force double loop
+      over all `(a,b)` pairs in `Z_m`, corrupts one table entry 75% of the
+      time (skewed so "valid" is not the modal answer, per the documented fix
+      at :1208-1211), reports either "valid" or `reject@a,b` with the exact
+      failing pair.
+
+  - id: fe.verify.candidate_satisfies_equation_symbolic
+    name: Verify a candidate closed form satisfies a functional equation as a
+      symbolic identity (not a numeric spot-check)
+    statement: "substitute the candidate f into F(x,y)=0 and confirm the
+      resulting expression is identically 0/true for ALL x,y, not just a
+      sampled instance"
+    tier: competition
+    why: >
+      The genuine "verification" step the task explicitly asked to check
+      for; distinguishes a sound proof step from a numeric plausibility check.
+    prereqs: []
+    status: partial
+    covered_by: ["14.11"]
+    evidence: >
+      olympiad_expansion.py:953-972 `_fe_11` -- tests f(x)=cst (rejected via
+      the symbolic identity `cst≠2cst`) and f(x)=sx (accepted via the
+      symbolic identity `s(x+y)=sx+sy`) against `f(x+y)=f(x)+f(y)`. The
+      accept/reject decision is made from an ALGEBRAIC identity, not a
+      numeric substitution.
+    notes: >
+      Restricted to a FIXED 2-candidate menu every draw (one linear, one
+      constant); no stage lets the model propose or verify an arbitrary
+      derived closed form. See maintainer_notes' verification verdict for
+      the full comparison against `fe.classify.verify_and_reject` (finite,
+      brute-force, the other half of "verification" coverage in this domain).
+
+  - id: fe.contradiction.two_substitution_paths
+    name: Detect an inconsistency between two substitution paths computing
+      the same value
+    statement: "if path A and path B both claim to determine f(t) but
+      disagree, the system is contradictory / no such f exists"
+    tier: competition
+    why: >
+      Named scope item; the FE-specific instance of "prove no solution
+      exists" (as opposed to "the solution is unique").
+    prereqs: []
+    status: covered
+    covered_by: ["47.4"]
+    evidence: >
+      rounded_closure_bandc.py:1137-1166 `_b_47_4` -- computes `f(t)` two
+      independent ways (`u1`, `u2`); majority lane (72%) makes them clash,
+      answering `contradiction@t` rather than a bare number (a documented fix
+      against a "last number wins" guessability defect at :1138-1143).
+
+  # ---------------------------------------------------------------------
+  # Existence / uniqueness
+  # ---------------------------------------------------------------------
+  - id: fe.exist.uniqueness_via_degeneracy_branches
+    name: Prove/refute uniqueness by branching on how much data is available
+      (0 data / 1 datum / 2 consistent data / 2 conflicting data)
+    statement: >
+      an affine function needs exactly 2 consistent data points to be
+      forced; 1 point leaves the slope free (not unique), and 2 conflicting
+      points are inconsistent (no solution)
+    tier: core
+    why: >
+      The strongest uniqueness argument in this domain -- genuinely branches
+      over the existence/uniqueness/non-existence trichotomy rather than
+      always landing on "yes, unique".
+    prereqs: [fe.sub.compare_two_anchors]
+    status: covered
+    covered_by: ["14.8"]
+    evidence: >
+      functional_equation_strategy.py:797-846 `affine_degeneracy_branch` --
+      three weighted lanes (`unique` 6, `not_unique` 1, `inconsistent` 1):
+      unique derives slope+value and cross-checks both data points;
+      not_unique gates "1 datum < 2 needed"; inconsistent gates
+      `f0≠fb` and concludes "no affine solution".
+
+  - id: fe.exist.forcing_chain_weak
+    name: Show each value is forced step-by-step by a base case + recurrence
+    statement: "f(0) given, f(x+1)=f(x)+1 given ⟹ f(1),f(2),...,f(n) each
+      forced in turn"
+    tier: core
+    why: >
+      What 14.14 ("Existence plus Uniqueness") actually implements -- a real
+      but much weaker claim than a genuine existence-then-uniqueness proof
+      (no alternative candidate is ever proposed or ruled out).
+    prereqs: [fe.sub.telescoping_chain]
+    status: partial
+    covered_by: ["14.14"]
+    evidence: >
+      olympiad_expansion.py:1035-1055 `_fe_14` -- chain of `f(i) =
+      f(i-1)+1 = value` lines followed by a single `t.qed("each value forced
+      ← base + recurrence")`. Per the memory note `stage14-answer-collapse`'s
+      own residual flag ("structural trace frames still ~3", shared-builder
+      templating), this is a genuine DEPTH limitation: the same 3-ish frame
+      shape recurs across 14.9-14.16 regardless of the title's claimed
+      content. Contrast with 14.8 (covered, above), which genuinely branches
+      the existence/uniqueness/non-existence trichotomy.
+
+  # ---------------------------------------------------------------------
+  # Finite-domain FE tables
+  # ---------------------------------------------------------------------
+  - id: fe.table.inverse_lookup
+    name: Invert a finite function table (solve f(x)=target for x)
+    statement: "for a finite bijective/injective table, find the unique x
+      with f(x)=target by scanning the table"
+    tier: core
+    why: Base finite-domain atom; prerequisite for composition and iteration
+      atoms that consume table lookups.
+    prereqs: []
+    status: covered
+    covered_by: ["14.6", "14.3"]
+    evidence: >
+      functional_equation_strategy.py:612-631 `inverse_table_lookup`;
+      functional_equation_strategy.py:361-380 `bijective_inverse_lookup`
+      (same lookup, framed via bijectivity).
+
+  - id: fe.table.affine_mod_evaluate
+    name: Evaluate an explicit affine-mod rule f(x)=(a·x+b) mod n at a point
+    statement: "single application of a stated closed-form rule, with the
+      mod-reduction shown as its own division-identity step"
+    tier: core
+    why: >
+      The single computational atom that band 60's FE family is actually
+      built from (see maintainer_notes Class C: 4 different curriculum
+      topics reduce to exactly this).
+    prereqs: []
+    status: covered
+    covered_by: ["60.1", "60.2.1", "60.2.4", "60.6", "60.7"]
+    evidence: >
+      verified_goal.py:330-335 `_fe` (four-way dispatch) +
+      verified_goal_leaf_steps_fe.py:38-44 `_affine_mod` renderer -- linear
+      combination, then mod-reduction via the division identity
+      `lin=n·q+r`, both as separate lines.
+    notes: >
+      See maintainer_notes Class C: 60.1 ("Domain and Codomain Legality"),
+      60.2.4 ("Parameter Substitution Gate"), 60.6 ("FE Edge-Case
+      Rejection"), and 60.7 ("FE Algebraic Law Handoff") are FOUR distinct
+      curriculum topics dispatched to this ONE code branch
+      (`verified_goal.py:330`). None of their four distinct claims is
+      implemented -- see the four `title_only` atoms below for each.
+
+  - id: fe.table.composition_finite
+    name: Compose two applications of a finite-table rule, f(f(x0))
+    statement: "look up f(x0), then look up f of that result"
+    tier: core
+    why: Finite/table-domain instance of `fe.sub.self_compose`.
+    prereqs: [fe.table.inverse_lookup]
+    status: covered
+    covered_by: ["60.3"]
+    evidence: >
+      verified_goal.py:355-364 `_fe` stage 60.3 + verified_goal_leaf_steps_fe.py:
+      86-99 `_table_compose2` -- two separate `eval:` lines, `f(x0)=y` then
+      `f(y)=z`.
+
+  - id: fe.table.linear_fit_from_two_points
+    name: Fit an affine rule f(x)=ax+b from two given (x,f(x)) points
+    statement: "a=⌊(y1−y0)/(x1−x0)⌋, b=y0−a·x0"
+    tier: core
+    why: >
+      Named scope item ("finding the closed form"); the mechanical
+      counterpart to 14.8's uniqueness ARGUMENT for the same data shape.
+    prereqs: []
+    status: covered
+    covered_by: ["14.8", "60.4"]
+    evidence: >
+      functional_equation_strategy.py:848-867 (default branch of
+      `ProveUniquenessGenerator`) -- slope then intercept, both their own
+      eval lines; verified_goal.py:365-374 `_fe` (60.4) +
+      verified_goal_leaf_steps_fe.py:102-122 `_affine_fit` -- same
+      construction, floor-division truncation rendered explicitly via ⌊⌋.
+    notes: >
+      Curriculum name for 60.4 is "Candidate Classification" -- fitting a,b
+      from two points is not a classification decision (nothing is being
+      classified/discriminated among candidates); see maintainer_notes.
+      Kept `covered` rather than `title_only` because the FITTING atom itself
+      (named in scope) is genuinely and correctly implemented; the mismatch
+      is with the STAGE NAME, not with whether this atom exists.
+
+  # ---------------------------------------------------------------------
+  # Polynomial ansatz / degree arguments
+  # ---------------------------------------------------------------------
+  - id: fe.poly.ansatz_degree_argument
+    name: Assume f is a polynomial and bound its degree from the equation's
+      structure
+    statement: "e.g. from f(x)²= f(x²) type constraints, compare degrees of
+      both sides to bound deg(f)"
+    tier: competition
+    why: >
+      Classic olympiad technique for FEs where no domain restriction forces a
+      simple closed form otherwise; complements the ad-hoc substitution
+      techniques that dominate this corpus.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for a degree-comparison argument on a polynomial ANSATZ for f
+      anywhere in functional_equation_strategy.py, the `_fe_9.._fe_16`
+      family, `_b_46_*`/`_b_47_*`, or `verified_goal.py::_fe`. Every closed
+      form derived in scope (affine, exponential, logarithmic-discrete) is
+      reached by direct substitution, never by assuming a general degree-n
+      polynomial and comparing coefficients of matching powers.
+
+  - id: fe.poly.compare_coefficients_in_equation
+    name: Substitute a polynomial/affine ansatz into the ORIGINAL equation
+      and equate coefficients of matching powers
+    statement: "e.g. assume f(x)=ax+b, substitute into F(x,y)=0, and solve
+      the resulting system for a,b by matching coefficients of x, y, xy, 1"
+    tier: competition
+    why: >
+      Distinct from `fe.table.linear_fit_from_two_points` (which fits a,b
+      from DATA POINTS, never touching the equation itself) -- this is
+      solving the FE directly via an ansatz, the technique 14.8/60.4's
+      approach conspicuously avoids.
+    prereqs: [fe.poly.ansatz_degree_argument]
+    status: gap
+    covered_by: []
+    evidence: >
+      Confirmed absent by inspecting every `a,b`-solving instance in scope
+      (14.8's `linear_function_unique`, 60.4's `affine_fit`): both solve from
+      two SAMPLE POINTS, never by re-substituting `f(x)=ax+b` back into a
+      two-variable functional equation and equating coefficients.
+
+  # ---------------------------------------------------------------------
+  # Induction (integers -> rationals)
+  # ---------------------------------------------------------------------
+  - id: fe.induct.integer_step
+    name: Prove f(n) is forced for all positive integers n by induction from
+      a base case and a recurrence
+    statement: "f(0) known, f(x+1)=g(f(x)) known ⟹ f(n) determined for every
+      n by induction"
+    tier: core
+    why: The mechanical backbone of `fe.cauchy.additive_integer` and
+      `fe.exist.forcing_chain_weak`.
+    prereqs: [fe.sub.telescoping_chain]
+    status: covered
+    covered_by: ["14.4", "14.14"]
+    evidence: >
+      functional_equation_strategy.py:488-504 (n·f(1) expansion);
+      olympiad_expansion.py:1035-1055 `_fe_14` (explicit link-by-link chain).
+
+  - id: fe.induct.extend_to_rationals
+    name: Extend an integer-forced value to rationals via the multiplicative
+      trick q·f(p/q)=f(p)
+    statement: "having forced f on Z, extend to Q by writing
+      f(p)=f(q·(p/q))=q·f(p/q) and solving for f(p/q)"
+    tier: competition
+    why: >
+      The named scope item ("induction on integers then extension to
+      rationals") -- the natural next step after `fe.induct.integer_step`
+      that this corpus never takes.
+    prereqs: [fe.induct.integer_step]
+    status: gap
+    covered_by: []
+    evidence: >
+      No stage in 14/46/47/60 ever evaluates f at a non-integer rational
+      argument; every additive/multiplicative Cauchy instance stays on Z or
+      a finite Z_m.
+
+  # ---------------------------------------------------------------------
+  # Legality / domain-codomain gates (the band-60 Class C cluster)
+  # ---------------------------------------------------------------------
+  - id: fe.domain.positive_reals_gate
+    name: Gate an FE substitution on the stated domain before evaluating
+    statement: "for f:(0,∞)→R, a query point must be checked positive before
+      the multiplicative-argument identity may be applied"
+    tier: core
+    why: >
+      Genuine domain-legality atom (as opposed to the four title_only claims
+      below); ties to `fe.branch.domain_gap_reject`'s piecewise version.
+    prereqs: [fe.branch.domain_gap_reject]
+    status: covered
+    covered_by: ["14.13"]
+    evidence: >
+      olympiad_expansion.py:999-1013 `_fe_13` reject lane -- explicit
+      `t.gate(f"{q}>0 ✗")` then `t.qed(...undefined)` for a non-positive
+      query point, before ever invoking the log-Cauchy identity.
+
+  - id: fe.domain.codomain_legality
+    name: Check that a stated/derived value actually lies in the declared
+      domain or codomain before accepting it
+    statement: "e.g. verify a solved f(0) is an INTEGER before accepting it
+      as valid for f:Z→Z"
+    tier: core
+    why: >
+      This is 60.1's own curriculum name ("Domain and Codomain Legality");
+      genuinely present ELSEWHERE in the corpus (14.1's integer-codomain
+      existence gate) but NOT in the stage that claims to teach it.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal.py:330-335 -- stage 60.1 dispatches to the SAME
+      unconditional `affine_mod` evaluation as 60.2.4/60.6/60.7 (see
+      `fe.table.affine_mod_evaluate` and maintainer_notes Class C); no
+      domain or codomain check of any kind occurs in this branch. The
+      genuine version of this atom lives at 14.1's integer-codomain lane
+      (functional_equation_strategy.py:210-233, `integer_codomain_check`),
+      which is NEVER labeled "domain/codomain legality" in the curriculum.
+
+  - id: fe.legality.parameter_substitution_gate
+    name: Gate whether a parameter value is legally substitutable before
+      using it
+    statement: "check preconditions on a parameter (e.g. nonzero, in-range)
+      before substituting it into the equation"
+    tier: competition
+    why: This is 60.2.4's own curriculum name ("Parameter Substitution Gate").
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal.py:330-335 -- 60.2.4 is in the same 4-way dispatch as
+      60.1/60.6/60.7 (see maintainer_notes Class C); no parameter gate of any
+      kind exists in this branch, or anywhere else in `verified_goal.py::_fe`.
+
+  - id: fe.legality.edge_case_rejection
+    name: Reject an FE instance at an edge case (e.g. undefined division,
+      degenerate domain) rather than force a numeric answer
+    statement: "recognize when the standard evaluation does not apply and
+      answer with an explicit rejection, not a computed value"
+    tier: core
+    why: >
+      This is 60.6's own curriculum name ("FE Edge-Case Rejection"); the
+      genuine version of this atom exists elsewhere in scope (14.1's
+      no-integer-solution lane, 14.7's domain-gap reject, 14.13's positive-
+      domain reject) but not in the stage that claims to teach it.
+    prereqs: [fe.branch.domain_gap_reject]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal.py:43 `_CASE_TYPES` includes `"reject"`, and 60.6's
+      `problem_types` legally include it (`_VerifiedGoalBase.problem_types`,
+      verified_goal.py:776-777), but inside `_fe()` the `case` argument is
+      used ONLY by `_scale(case, rng)` (verified_goal.py:203-206) to pick a
+      magnitude -- it never triggers a rejection branch. Requesting
+      `problem_type="reject"` on 60.6 still returns an ordinary computed
+      `affine_mod` value. Contrast with 14.1's `integer_codomain_check`
+      (functional_equation_strategy.py:229-233) or 14.7's
+      `domain_gap_reject` (:712-724), both genuine rejection lanes.
+
+  - id: fe.law.algebraic_handoff
+    name: Hand off a computed value to an established algebraic law (e.g.
+      invoke a previously-proven identity as a cited fact)
+    statement: "cite a proven algebraic law by name and apply it, rather than
+      re-deriving it from scratch"
+    tier: competition
+    why: This is 60.7's own curriculum name ("FE Algebraic Law Handoff").
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal.py:330-335 -- 60.7 is the fourth member of the same
+      4-way dispatch as 60.1/60.2.4/60.6 (maintainer_notes Class C); no law
+      is cited, invoked, or handed off in this branch. (Contrast with the
+      genuine citation mechanism used elsewhere in the corpus, e.g.
+      `t.use(...)`/`t.fact(...)`/`cites=` in `trace_dsl.py`, none of which
+      this branch calls.)
+
+  - id: fe.graph.substitution_dependency_structure
+    name: Represent multiple substitutions as named nodes with explicit
+      dependency edges between them
+    statement: "a genuine dependency graph: 2+ named substitution results,
+      with at least one result's derivation citing another by label"
+    tier: competition
+    why: >
+      This is both 14.9's cue (`dependency_between_P_nodes`) and 46.1's/
+      60.2's curriculum names ("Substitution Node/Dependency Graphs"); a
+      real multi-node graph structure would be a meaningfully richer atom
+      than a 2-node linear chain.
+    prereqs: [fe.sub.self_compose]
+    status: title_only
+    covered_by: []
+    evidence: >
+      olympiad_expansion.py:891-912 `_fe_9` is a single `x=0,y=q`
+      substitution (no graph at all); rounded_closure_bandc.py:851-869
+      `_b_46_1` and verified_goal.py:336-342 (60.2) are both exactly a
+      2-node linear PATH (`g` then `f`, or `f` then `f` again) -- neither
+      constructs 3+ named nodes or a branching dependency structure. The only
+      genuine multi-fact citation mechanism in this domain, `t.fact("F1",
+      ...)` + `cites=["F1"]` (used in 14.3's `surjective_missing_preimage`
+      and 46.6's `_b_46_6`), never appears alongside a 2nd or 3rd cited fact
+      -- always exactly one.
+
+  - id: fe.legality.composition_gate
+    name: Gate whether composing two functions is legal before doing so
+      (e.g. domain/codomain compatibility of f∘g)
+    statement: "check range(g) ⊆ domain(f) before asserting f(g(x)) is
+      defined"
+    tier: competition
+    why: This is 60.2.3's own curriculum name ("Composition Legality Gate").
+    prereqs: [fe.iter.composition_two_functions]
+    status: title_only
+    covered_by: []
+    evidence: >
+      verified_goal.py:336-342 -- 60.2.3 shares the exact same
+      `affine_compose2` branch as 60.2 ("Substitution Dependency Graphs");
+      composition is always executed unconditionally, no compatibility
+      check of any kind occurs.
+
+  - id: fe.recognition.distractor_rejection
+    name: Discriminate a correct next move from named distractor moves,
+      explicitly rejecting the wrong ones
+    statement: "given a menu of candidate first moves, name which is legal
+      and show WHY at least one distractor fails"
+    tier: competition
+    why: This is 14.16's own curriculum name ("FE Recognition with
+      Distractors") and cue (`first_substitution_rejects_bad_range`).
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      olympiad_expansion.py:1088-1125 `_fe_16` -- the question surface lists
+      a menu (`{sub_zero, iterate_base, inverse}` or `{table_lookup,
+      iterate_base, inverse}`) but the trace ALWAYS executes the single
+      correct move directly (`t.route("iterate_base")` or
+      `t.route("table_lookup")`) with no line anywhere rejecting a named
+      distractor or explaining why it fails. Contrast with 14.11's genuine
+      distractor rejection (`fe.verify.candidate_satisfies_equation_symbolic`,
+      partial) or 13.16's `theorem_recognition_mixed` cue elsewhere in the
+      corpus, which DOES reject a named distractor family.
+
+  # ---------------------------------------------------------------------
+  # Pathological solutions / functional inequalities
+  # ---------------------------------------------------------------------
+  - id: fe.pathological.nonregular_solution_awareness
+    name: Awareness that an FE can admit solutions other than the "nice"
+      closed form when no regularity condition is imposed
+    statement: >
+      e.g. Cauchy's equation on R without continuity/monotonicity/
+      boundedness/measurability has solutions other than f(x)=cx (built via a
+      Hamel basis, non-constructive)
+    tier: advanced
+    why: >
+      Named in the task scope; the conceptual companion to
+      `fe.cauchy.regularity_condition_needed` -- knowing pathological
+      solutions EXIST (an epistemic fact) even without constructing one.
+    prereqs: [fe.cauchy.regularity_condition_needed]
+    status: gap
+    covered_by: []
+    evidence: >
+      Same search as `fe.cauchy.regularity_condition_needed`: no mention of
+      non-uniqueness, pathological solutions, or any hedge on "additive
+      implies linear" anywhere in scope. Every additive-FE stage in 14/46/47
+      operates on Z or a finite Z_m, domains on which Cauchy's equation IS
+      always linear, so the corpus never even brushes against the real-line
+      subtlety this atom names.
+
+  - id: fe.ineq.functional_inequality
+    name: Functional inequality (e.g. f(x+y) ≤ f(x)+f(y), sub/super-
+      additivity) as its own object of study
+    statement: "an inequality between f applied to a combination of inputs
+      and a combination of f applied to the inputs separately"
+    tier: advanced
+    why: Named in the task scope; bridges the FE and inequality strands of
+      the curriculum, which the corpus otherwise keeps fully separate.
+    prereqs: [fe.cauchy.additive_integer]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hits for a sub/super-additive functional INEQUALITY (as opposed to
+      an equality) anywhere in functional_equation_strategy.py, the
+      `_fe_9.._fe_16` family, `_b_46_*`/`_b_47_*`, or `verified_goal.py::_fe`.
+    notes: >
+      Out-of-scope stage 22.10 is curriculum-named "Inequality + FE Mixed
+      Bound" and would be the natural home for this atom, but inspection of
+      its dispatch (`_stage22_leaf`, olympiad_expansion.py:1147-1178, stage
+      22.10 falls in `_STAGE22_GAP`) shows it computes the same generic
+      `(a-b)²` SOS gap as 22.1-22.5 -- no FE-derived bound of any kind. Not
+      cited as evidence since it is outside this inventory's assigned scope
+      and would not change the status anyway.

@@ -1,0 +1,910 @@
+[
+ {
+  "stage": "21.1",
+  "lane": "difference_mod_180",
+  "seed": 5,
+  "question": "Verify incidence/angle legality before you find the directed angle difference x. Facts: angle(l,m)=178°, angle(n,p)=89°.",
+  "guess": "89°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_line_angle_difference(n1, n2)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 178 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 89 * π / 180) : toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal - (o.oangle n p).toReal) = 89 * π / 180 := by\n  obtain ⟨-, z1, h3⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h1\n  obtain ⟨-, z2, h4⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h2\n  rw [toIcoMod_eq_iff, h3, h4]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, z1 - z2, ?_⟩\n  push_cast [zsmul_eq_mul]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 178 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 89 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal - (o.oangle n p).toReal) = v1 * π / 180) → v1 = 89 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 := K (0) (178 * π / 180) (178 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m2 := K (0) (89 * π / 180) (89 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ _ m1 m2).symm.trans (t o _ _ _ _ m1 m2)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 178 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 89 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal - (o.oangle n p).toReal) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "89"
+  ]
+ },
+ {
+  "stage": "21.1",
+  "lane": "difference_mod_180",
+  "seed": 38,
+  "question": "find the directed angle difference x; first verify angles mod 180. Data: angle(l,m)=90°, angle(n,p)=179°.",
+  "guess": "91°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('mod 180', q) => synth_line_angle_difference(n2, n3)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 90 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 179 * π / 180) : toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal - (o.oangle n p).toReal) = 91 * π / 180 := by\n  obtain ⟨-, z1, h3⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h1\n  obtain ⟨-, z2, h4⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h2\n  rw [toIcoMod_eq_iff, h3, h4]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, z1 - z2 - 1, ?_⟩\n  push_cast [zsmul_eq_mul]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 90 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 179 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal - (o.oangle n p).toReal) = v1 * π / 180) → v1 = 91 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 := K (0) (90 * π / 180) (90 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m2 := K (0) (179 * π / 180) (179 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ _ m1 m2).symm.trans (t o _ _ _ _ m1 m2)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 90 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 179 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal - (o.oangle n p).toReal) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "91"
+  ]
+ },
+ {
+  "stage": "21.1",
+  "lane": "sum_mod_180",
+  "seed": 1,
+  "question": "Construct the needed witness and find the directed angle sum x. Facts: angle(l,m)=120°, angle(n,p)=1°.",
+  "guess": "121°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_line_angle_sum(n1, n2)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 120 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 1 * π / 180) : toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal + (o.oangle n p).toReal) = 121 * π / 180 := by\n  obtain ⟨-, z1, h3⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h1\n  obtain ⟨-, z2, h4⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h2\n  rw [toIcoMod_eq_iff, h3, h4]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, z1 + z2, ?_⟩\n  push_cast [zsmul_eq_mul]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 120 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 1 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal + (o.oangle n p).toReal) = v1 * π / 180) → v1 = 121 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 := K (0) (120 * π / 180) (120 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m2 := K (0) (1 * π / 180) (1 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ _ m1 m2).symm.trans (t o _ _ _ _ m1 m2)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 120 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 1 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal + (o.oangle n p).toReal) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "121"
+  ]
+ },
+ {
+  "stage": "21.1",
+  "lane": "sum_mod_180",
+  "seed": 19,
+  "question": "find the directed angle sum x; first verify angles mod 180. Data: angle(l,m)=179°, angle(n,p)=91°.",
+  "guess": "90°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('mod 180', q) => synth_line_angle_sum(n2, n3)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 179 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 91 * π / 180) : toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal + (o.oangle n p).toReal) = 90 * π / 180 := by\n  obtain ⟨-, z1, h3⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h1\n  obtain ⟨-, z2, h4⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h2\n  rw [toIcoMod_eq_iff, h3, h4]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, z1 + z2 + 1, ?_⟩\n  push_cast [zsmul_eq_mul]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 179 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 91 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal + (o.oangle n p).toReal) = v1 * π / 180) → v1 = 90 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 := K (0) (179 * π / 180) (179 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m2 := K (0) (91 * π / 180) (91 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ _ m1 m2).symm.trans (t o _ _ _ _ m1 m2)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m n p : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l m).toReal = 179 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle n p).toReal = 91 * π / 180), toIcoMod Real.pi_pos 0 ((o.oangle l m).toReal + (o.oangle n p).toReal) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "90"
+  ]
+ },
+ {
+  "stage": "21.10",
+  "lane": "excenter_angle",
+  "seed": 1,
+  "question": "find the excenter angle; first verify angle bisectors defined. Data: angle(A)=178°.",
+  "guess": "1°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_excenter_angle(n1)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180) : ∠ (T.points 1) (T.excenter {0}) (T.points 2) = 1 * π / 180 := by\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  have h2 := T.oangle_excenter_singleton_eq_add_pi (i₁ := 0) (i₂ := 1) (i₃ := 2) (by decide +kernel) (by decide +kernel) (by decide +kernel)\n  have h3 := T.oangle_excenter_singleton_eq_add_pi (i₁ := 0) (i₂ := 2) (i₃ := 1) (by decide +kernel) (by decide +kernel) (by decide +kernel)\n  have h4 : T.points 0 ≠ T.points 1 := T.independent.injective.ne (by decide +kernel)\n  have h5 : T.points 0 ≠ T.points 2 := T.independent.injective.ne (by decide +kernel)\n  have h6 : T.points 1 ≠ T.points 2 := T.independent.injective.ne (by decide +kernel)\n  have h7 := (T.excenterExists_singleton 0).excenter_ne_point 1\n  have h8 := (T.excenterExists_singleton 0).excenter_ne_point 2\n  have h9 := EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi h6 h7 h8.symm\n  have h10 := EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi h6 h4 h5.symm\n  have h11 : (2 : ℤ) • ∡ (T.points 1) (T.excenter {0}) (T.points 2) = ∡ (T.points 1) (T.points 0) (T.points 2) + ↑π := by\n    linear_combination (norm := module) (2 : ℤ) • h9 - h10 - EuclideanGeometry.oangle_add h6.symm h7 h4 - EuclideanGeometry.oangle_add h5 h8 h6 + h3 + EuclideanGeometry.oangle_rev (T.points 0) (T.points 1) (T.excenter {0}) - h2 - EuclideanGeometry.oangle_rev (T.points 2) (T.points 1) (T.excenter {0})\n  have h12 := (T.sOppSide_excenter_singleton_point 0).oangle_sign_eq_neg (mem_affineSpan ℝ (by rw [Affine.Simplex.range_faceOpposite_points]; exact ⟨1, by decide +kernel, rfl⟩)) (mem_affineSpan ℝ (by rw [Affine.Simplex.range_faceOpposite_points]; exact ⟨2, by decide +kernel, rfl⟩))\n  have h13 : (∡ (T.points 1) (T.points 0) (T.points 2)).sign ≠ 0 := by\n    intro h14\n    rcases Real.Angle.sign_eq_zero_iff.1 h14 with h15 | h15\n    · rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h15, Real.Angle.toReal_zero, abs_zero] at h1\n      linarith [Real.pi_pos]\n    · rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h15, Real.Angle.toReal_pi, abs_of_pos Real.pi_pos] at h1\n      linarith [Real.pi_pos]\n  have h16 : ∀ ψ α : Real.Angle, (2 : ℤ) • ψ = α + ↑π → ψ.sign = -α.sign → α.sign ≠ 0 → |ψ.toReal| = π / 2 - |α.toReal| / 2 := by\n    intro ψ α k1 k2 k3\n    have k4 := Real.Angle.toReal_le_pi α\n    have k5 := Real.Angle.neg_pi_lt_toReal α\n    have k6 : α.toReal ≠ 0 := fun (k7 : α.toReal = 0) => k3 (by rw [← Real.Angle.coe_toReal α, k7]; simp)\n    have k7 : α.toReal ≠ π := fun (k8 : α.toReal = π) => k3 (by rw [← Real.Angle.coe_toReal α, k8]; simp)\n    rw [← Real.Angle.coe_toReal α, ← Real.Angle.coe_add, show α.toReal + π = (2 : ℤ) • ((α.toReal + π) / 2) by simp only [zsmul_eq_mul]; push_cast; ring, Real.Angle.coe_zsmul] at k1\n    rcases Real.Angle.two_zsmul_eq_iff.1 k1 with k8 | k8\n    · rcases lt_or_gt_of_ne k6 with k9 | k9\n      · rw [k8, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩, abs_of_pos (by linarith), abs_of_neg k9]\n        ring\n      · have k10 : ψ.sign = 1 := by\n          rw [k8]\n          apply Real.Angle.toReal_mem_Ioo_iff_sign_pos.1\n          rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]\n          exact ⟨by linarith, by linarith [lt_of_le_of_ne k4 k7]⟩\n        rw [k10, Real.Angle.toReal_mem_Ioo_iff_sign_pos.1 ⟨k9, lt_of_le_of_ne k4 k7⟩] at k2\n        exact absurd k2 (by decide +kernel)\n    · rw [← Real.Angle.coe_add, show (α.toReal + π) / 2 + π = (α.toReal - π) / 2 + 2 * π by ring, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero] at k8\n      rcases lt_or_gt_of_ne k6 with k9 | k9\n      · have k10 : ψ.sign = -1 := by\n          rw [k8]\n          apply Real.Angle.toReal_neg_iff_sign_neg.1\n          rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]\n          linarith\n        rw [k10, Real.Angle.toReal_neg_iff_sign_neg.1 k9] at k2\n        exact absurd k2 (by decide +kernel)\n      · rw [k8, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩, abs_of_neg (by linarith [lt_of_le_of_ne k4 k7]), abs_of_pos k9]\n        ring\n  rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h7.symm h8.symm, h16 _ _ h11 (by rw [h12, neg_neg]) h13, ← EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h1]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180), ∠ (T.points 1) (T.excenter {0}) (T.points 2) = v1 * π / 180) → v1 = 1 := by\n  intro v1 h\n  have h1 : ∀ x y r : ℝ, 0 < x → 0 < y → x + y < π → 0 < r → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ∠ B A C = x ∧ ∠ A B C = y ∧ ∠ A C B = π - x - y ∧ dist A B = r ∧ dist A C = r * Real.sin y / Real.sin (x + y) ∧ dist B C = r * Real.sin x / Real.sin (x + y) := by\n    have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n      intro x y r s h2 h3\n      rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      ring_nf\n    have h2 : ∀ x r : ℝ, 0 < r → ‖r • !₂[Real.cos x, Real.sin x]‖ = r := by\n      intro x r h3\n      rw [norm_smul, Real.norm_of_nonneg h3.le]\n      simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]\n    intro x y r h3 h4 h5 h11\n    have h6 := Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)\n    have h8 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h9 : (0 : EuclideanSpace ℝ (Fin 2)) -ᵥ r • !₂[Real.cos 0, Real.sin 0] = r • !₂[Real.cos π, Real.sin π] := by\n      ext i; fin_cases i <;> simp\n    have h10 : (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] -ᵥ r • !₂[Real.cos 0, Real.sin 0] = (r * Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i\n      · simp [Real.cos_pi_sub]; field_simp; rw [Real.sin_add]; ring\n      · simp [Real.sin_pi_sub]; field_simp\n    have h12 : dist (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) = r := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ h11]\n    have h13 : dist (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin y / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ (by positivity)]\n    have h14 : dist (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin x / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, ← vsub_eq_sub, h10, h2 _ _ (by positivity)]\n    have h15 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ r • !₂[Real.cos 0, Real.sin 0] := by\n      intro h\n      rw [← h, dist_self] at h12\n      linarith\n    have h16 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h13\n      have : 0 < r * Real.sin y / Real.sin (x + y) := by positivity\n      linarith\n    have h17 : r • !₂[Real.cos 0, Real.sin 0] ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h14\n      have : 0 < r * Real.sin x / Real.sin (x + y) := by positivity\n      linarith\n    have h18 : ∠ (r • !₂[Real.cos 0, Real.sin 0]) 0 ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = x := by\n      rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ h11 (by positivity), zero_sub, Real.cos_neg, Real.arccos_cos h3.le (by linarith)]\n    have h19 : ∠ (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = y := by\n      rw [EuclideanGeometry.angle, h9, h10, h1 _ _ _ _ h11 (by positivity), sub_sub_cancel, Real.arccos_cos h4.le (by linarith)]\n    refine ⟨0, r • !₂[Real.cos 0, Real.sin 0], (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], h15, h16, h17, h18, h19, ?_, h12, h13, h14⟩\n    linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) h15.symm, EuclideanGeometry.angle_comm (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (r • !₂[Real.cos 0, Real.sin 0]), EuclideanGeometry.angle_comm ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0])]\n  obtain ⟨A, B, C, k1, k2, -, k4, -⟩ := h1 (178 * π / 180) ((π - 178 * π / 180) / 2) 1 (by positivity) (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) one_pos\n  have k5 : AffineIndependent ℝ ![A, B, C] := by\n    rw [affineIndependent_iff_not_collinear_set, Set.insert_comm, EuclideanGeometry.collinear_iff_eq_or_eq_or_angle_eq_zero_or_angle_eq_pi]\n    rintro (k6 | k6 | k6 | k6)\n    · exact k1 k6.symm\n    · exact k2 k6.symm\n    · rw [k6] at k4; linarith [Real.pi_pos]\n    · rw [k6] at k4; linarith [Real.pi_pos]\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, k5⟩\n  have k6 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180 := k4\n  have m20 := (h T k6).symm.trans (t T k6)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180), ∠ (T.points 1) (T.excenter {0}) (T.points 2) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "21.10",
+  "lane": "excentral_supplement",
+  "seed": 9,
+  "question": "Close the theorem-precondition leaf for find the supplement of the excenter angle. Facts: angle(A)=178°.",
+  "guess": "179°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_excenter_supplement(n1)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180) : π - ∠ (T.points 1) (T.excenter {0}) (T.points 2) = 179 * π / 180 := by\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  have h2 := T.oangle_excenter_singleton_eq_add_pi (i₁ := 0) (i₂ := 1) (i₃ := 2) (by decide +kernel) (by decide +kernel) (by decide +kernel)\n  have h3 := T.oangle_excenter_singleton_eq_add_pi (i₁ := 0) (i₂ := 2) (i₃ := 1) (by decide +kernel) (by decide +kernel) (by decide +kernel)\n  have h4 : T.points 0 ≠ T.points 1 := T.independent.injective.ne (by decide +kernel)\n  have h5 : T.points 0 ≠ T.points 2 := T.independent.injective.ne (by decide +kernel)\n  have h6 : T.points 1 ≠ T.points 2 := T.independent.injective.ne (by decide +kernel)\n  have h7 := (T.excenterExists_singleton 0).excenter_ne_point 1\n  have h8 := (T.excenterExists_singleton 0).excenter_ne_point 2\n  have h9 := EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi h6 h7 h8.symm\n  have h10 := EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi h6 h4 h5.symm\n  have h11 : (2 : ℤ) • ∡ (T.points 1) (T.excenter {0}) (T.points 2) = ∡ (T.points 1) (T.points 0) (T.points 2) + ↑π := by\n    linear_combination (norm := module) (2 : ℤ) • h9 - h10 - EuclideanGeometry.oangle_add h6.symm h7 h4 - EuclideanGeometry.oangle_add h5 h8 h6 + h3 + EuclideanGeometry.oangle_rev (T.points 0) (T.points 1) (T.excenter {0}) - h2 - EuclideanGeometry.oangle_rev (T.points 2) (T.points 1) (T.excenter {0})\n  have h12 := (T.sOppSide_excenter_singleton_point 0).oangle_sign_eq_neg (mem_affineSpan ℝ (by rw [Affine.Simplex.range_faceOpposite_points]; exact ⟨1, by decide +kernel, rfl⟩)) (mem_affineSpan ℝ (by rw [Affine.Simplex.range_faceOpposite_points]; exact ⟨2, by decide +kernel, rfl⟩))\n  have h13 : (∡ (T.points 1) (T.points 0) (T.points 2)).sign ≠ 0 := by\n    intro h14\n    rcases Real.Angle.sign_eq_zero_iff.1 h14 with h15 | h15\n    · rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h15, Real.Angle.toReal_zero, abs_zero] at h1\n      linarith [Real.pi_pos]\n    · rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h15, Real.Angle.toReal_pi, abs_of_pos Real.pi_pos] at h1\n      linarith [Real.pi_pos]\n  have h16 : ∀ ψ α : Real.Angle, (2 : ℤ) • ψ = α + ↑π → ψ.sign = -α.sign → α.sign ≠ 0 → |ψ.toReal| = π / 2 - |α.toReal| / 2 := by\n    intro ψ α k1 k2 k3\n    have k4 := Real.Angle.toReal_le_pi α\n    have k5 := Real.Angle.neg_pi_lt_toReal α\n    have k6 : α.toReal ≠ 0 := fun (k7 : α.toReal = 0) => k3 (by rw [← Real.Angle.coe_toReal α, k7]; simp)\n    have k7 : α.toReal ≠ π := fun (k8 : α.toReal = π) => k3 (by rw [← Real.Angle.coe_toReal α, k8]; simp)\n    rw [← Real.Angle.coe_toReal α, ← Real.Angle.coe_add, show α.toReal + π = (2 : ℤ) • ((α.toReal + π) / 2) by simp only [zsmul_eq_mul]; push_cast; ring, Real.Angle.coe_zsmul] at k1\n    rcases Real.Angle.two_zsmul_eq_iff.1 k1 with k8 | k8\n    · rcases lt_or_gt_of_ne k6 with k9 | k9\n      · rw [k8, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩, abs_of_pos (by linarith), abs_of_neg k9]\n        ring\n      · have k10 : ψ.sign = 1 := by\n          rw [k8]\n          apply Real.Angle.toReal_mem_Ioo_iff_sign_pos.1\n          rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]\n          exact ⟨by linarith, by linarith [lt_of_le_of_ne k4 k7]⟩\n        rw [k10, Real.Angle.toReal_mem_Ioo_iff_sign_pos.1 ⟨k9, lt_of_le_of_ne k4 k7⟩] at k2\n        exact absurd k2 (by decide +kernel)\n    · rw [← Real.Angle.coe_add, show (α.toReal + π) / 2 + π = (α.toReal - π) / 2 + 2 * π by ring, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero] at k8\n      rcases lt_or_gt_of_ne k6 with k9 | k9\n      · have k10 : ψ.sign = -1 := by\n          rw [k8]\n          apply Real.Angle.toReal_neg_iff_sign_neg.1\n          rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]\n          linarith\n        rw [k10, Real.Angle.toReal_neg_iff_sign_neg.1 k9] at k2\n        exact absurd k2 (by decide +kernel)\n      · rw [k8, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩, abs_of_neg (by linarith [lt_of_le_of_ne k4 k7]), abs_of_pos k9]\n        ring\n  rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h7.symm h8.symm, h16 _ _ h11 (by rw [h12, neg_neg]) h13, ← EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h1]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180), π - ∠ (T.points 1) (T.excenter {0}) (T.points 2) = v1 * π / 180) → v1 = 179 := by\n  intro v1 h\n  have h1 : ∀ x y r : ℝ, 0 < x → 0 < y → x + y < π → 0 < r → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ∠ B A C = x ∧ ∠ A B C = y ∧ ∠ A C B = π - x - y ∧ dist A B = r ∧ dist A C = r * Real.sin y / Real.sin (x + y) ∧ dist B C = r * Real.sin x / Real.sin (x + y) := by\n    have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n      intro x y r s h2 h3\n      rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      ring_nf\n    have h2 : ∀ x r : ℝ, 0 < r → ‖r • !₂[Real.cos x, Real.sin x]‖ = r := by\n      intro x r h3\n      rw [norm_smul, Real.norm_of_nonneg h3.le]\n      simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]\n    intro x y r h3 h4 h5 h11\n    have h6 := Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)\n    have h8 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h9 : (0 : EuclideanSpace ℝ (Fin 2)) -ᵥ r • !₂[Real.cos 0, Real.sin 0] = r • !₂[Real.cos π, Real.sin π] := by\n      ext i; fin_cases i <;> simp\n    have h10 : (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] -ᵥ r • !₂[Real.cos 0, Real.sin 0] = (r * Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i\n      · simp [Real.cos_pi_sub]; field_simp; rw [Real.sin_add]; ring\n      · simp [Real.sin_pi_sub]; field_simp\n    have h12 : dist (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) = r := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ h11]\n    have h13 : dist (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin y / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ (by positivity)]\n    have h14 : dist (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin x / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, ← vsub_eq_sub, h10, h2 _ _ (by positivity)]\n    have h15 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ r • !₂[Real.cos 0, Real.sin 0] := by\n      intro h\n      rw [← h, dist_self] at h12\n      linarith\n    have h16 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h13\n      have : 0 < r * Real.sin y / Real.sin (x + y) := by positivity\n      linarith\n    have h17 : r • !₂[Real.cos 0, Real.sin 0] ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h14\n      have : 0 < r * Real.sin x / Real.sin (x + y) := by positivity\n      linarith\n    have h18 : ∠ (r • !₂[Real.cos 0, Real.sin 0]) 0 ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = x := by\n      rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ h11 (by positivity), zero_sub, Real.cos_neg, Real.arccos_cos h3.le (by linarith)]\n    have h19 : ∠ (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = y := by\n      rw [EuclideanGeometry.angle, h9, h10, h1 _ _ _ _ h11 (by positivity), sub_sub_cancel, Real.arccos_cos h4.le (by linarith)]\n    refine ⟨0, r • !₂[Real.cos 0, Real.sin 0], (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], h15, h16, h17, h18, h19, ?_, h12, h13, h14⟩\n    linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) h15.symm, EuclideanGeometry.angle_comm (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (r • !₂[Real.cos 0, Real.sin 0]), EuclideanGeometry.angle_comm ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0])]\n  obtain ⟨A, B, C, k1, k2, -, k4, -⟩ := h1 (178 * π / 180) ((π - 178 * π / 180) / 2) 1 (by positivity) (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) one_pos\n  have k5 : AffineIndependent ℝ ![A, B, C] := by\n    rw [affineIndependent_iff_not_collinear_set, Set.insert_comm, EuclideanGeometry.collinear_iff_eq_or_eq_or_angle_eq_zero_or_angle_eq_pi]\n    rintro (k6 | k6 | k6 | k6)\n    · exact k1 k6.symm\n    · exact k2 k6.symm\n    · rw [k6] at k4; linarith [Real.pi_pos]\n    · rw [k6] at k4; linarith [Real.pi_pos]\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, k5⟩\n  have k6 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180 := k4\n  have m20 := (h T k6).symm.trans (t T k6)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 178 * π / 180), π - ∠ (T.points 1) (T.excenter {0}) (T.points 2) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "179"
+  ]
+ },
+ {
+  "stage": "21.10",
+  "lane": "incenter_angle",
+  "seed": 2,
+  "question": "find angle BIC at the incenter; first verify angle bisectors defined. Data: angle(A)=2°.",
+  "guess": "91°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_incenter_angle(n1)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 2 * π / 180) : ∠ (T.points 1) T.incenter (T.points 2) = 91 * π / 180 := by\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  have h2 := T.oangle_incenter_eq (i₁ := 1) (i₂ := 2) (i₃ := 0) (by decide +kernel) (by decide +kernel) (by decide +kernel)\n  have h3 := T.oangle_incenter_eq (i₁ := 2) (i₂ := 0) (i₃ := 1) (by decide +kernel) (by decide +kernel) (by decide +kernel)\n  have h4 : T.points 0 ≠ T.points 1 := T.independent.injective.ne (by decide +kernel)\n  have h5 : T.points 0 ≠ T.points 2 := T.independent.injective.ne (by decide +kernel)\n  have h6 : T.points 1 ≠ T.points 2 := T.independent.injective.ne (by decide +kernel)\n  have h7 := T.incenter_ne_point 1\n  have h8 := T.incenter_ne_point 2\n  have h9 := EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi h6 h7 h8.symm\n  have h10 := EuclideanGeometry.oangle_add_oangle_add_oangle_eq_pi h6 h4 h5.symm\n  have h11 : (2 : ℤ) • ∡ (T.points 1) T.incenter (T.points 2) = ∡ (T.points 1) (T.points 0) (T.points 2) + ↑π := by\n    linear_combination (norm := module) (2 : ℤ) • h9 - h10 - (EuclideanGeometry.oangle_add h6.symm h7 h4 + h2) - (EuclideanGeometry.oangle_add h5 h8 h6 - h3)\n  have h12 := (T.sSameSide_incenter_point 0).oangle_sign_eq (mem_affineSpan ℝ (by rw [Affine.Simplex.range_faceOpposite_points]; exact ⟨1, by decide +kernel, rfl⟩)) (mem_affineSpan ℝ (by rw [Affine.Simplex.range_faceOpposite_points]; exact ⟨2, by decide +kernel, rfl⟩))\n  have h13 : (∡ (T.points 1) (T.points 0) (T.points 2)).sign ≠ 0 := by\n    intro h14\n    rcases Real.Angle.sign_eq_zero_iff.1 h14 with h15 | h15\n    · rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h15, Real.Angle.toReal_zero, abs_zero] at h1\n      linarith [Real.pi_pos]\n    · rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h15, Real.Angle.toReal_pi, abs_of_pos Real.pi_pos] at h1\n      linarith [Real.pi_pos]\n  have h16 : ∀ ψ α : Real.Angle, (2 : ℤ) • ψ = α + ↑π → ψ.sign = α.sign → α.sign ≠ 0 → |ψ.toReal| = |α.toReal| / 2 + π / 2 := by\n    intro ψ α k1 k2 k3\n    have k4 := Real.Angle.toReal_le_pi α\n    have k5 := Real.Angle.neg_pi_lt_toReal α\n    have k6 : α.toReal ≠ 0 := fun (k7 : α.toReal = 0) => k3 (by rw [← Real.Angle.coe_toReal α, k7]; simp)\n    have k7 : α.toReal ≠ π := fun (k8 : α.toReal = π) => k3 (by rw [← Real.Angle.coe_toReal α, k8]; simp)\n    rw [← Real.Angle.coe_toReal α, ← Real.Angle.coe_add, show α.toReal + π = (2 : ℤ) • ((α.toReal + π) / 2) by simp only [zsmul_eq_mul]; push_cast; ring, Real.Angle.coe_zsmul] at k1\n    rcases Real.Angle.two_zsmul_eq_iff.1 k1 with k8 | k8\n    · rcases lt_or_gt_of_ne k6 with k9 | k9\n      · have k10 : ψ.sign = 1 := by\n          rw [k8]\n          apply Real.Angle.toReal_mem_Ioo_iff_sign_pos.1\n          rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]\n          exact ⟨by linarith, by linarith⟩\n        rw [k10, Real.Angle.toReal_neg_iff_sign_neg.1 k9] at k2\n        exact absurd k2 (by decide +kernel)\n      · rw [k8, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩, abs_of_pos (by linarith), abs_of_pos k9]\n        ring\n    · rw [← Real.Angle.coe_add, show (α.toReal + π) / 2 + π = (α.toReal - π) / 2 + 2 * π by ring, Real.Angle.coe_add, Real.Angle.coe_two_pi, add_zero] at k8\n      rcases lt_or_gt_of_ne k6 with k9 | k9\n      · rw [k8, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩, abs_of_neg (by linarith), abs_of_neg k9]\n        ring\n      · have k10 : ψ.sign = -1 := by\n          rw [k8]\n          apply Real.Angle.toReal_neg_iff_sign_neg.1\n          rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, by linarith⟩]\n          linarith [lt_of_le_of_ne k4 k7]\n        rw [k10, Real.Angle.toReal_mem_Ioo_iff_sign_pos.1 ⟨k9, lt_of_le_of_ne k4 k7⟩] at k2\n        exact absurd k2 (by decide +kernel)\n  rw [EuclideanGeometry.angle_eq_abs_oangle_toReal h7.symm h8.symm, h16 _ _ h11 h12.symm h13, ← EuclideanGeometry.angle_eq_abs_oangle_toReal h4.symm h5.symm, h1]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 2 * π / 180), ∠ (T.points 1) T.incenter (T.points 2) = v1 * π / 180) → v1 = 91 := by\n  intro v1 h\n  have h1 : ∀ x y r : ℝ, 0 < x → 0 < y → x + y < π → 0 < r → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ∠ B A C = x ∧ ∠ A B C = y ∧ ∠ A C B = π - x - y ∧ dist A B = r ∧ dist A C = r * Real.sin y / Real.sin (x + y) ∧ dist B C = r * Real.sin x / Real.sin (x + y) := by\n    have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n      intro x y r s h2 h3\n      rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      ring_nf\n    have h2 : ∀ x r : ℝ, 0 < r → ‖r • !₂[Real.cos x, Real.sin x]‖ = r := by\n      intro x r h3\n      rw [norm_smul, Real.norm_of_nonneg h3.le]\n      simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]\n    intro x y r h3 h4 h5 h11\n    have h6 := Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)\n    have h8 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h9 : (0 : EuclideanSpace ℝ (Fin 2)) -ᵥ r • !₂[Real.cos 0, Real.sin 0] = r • !₂[Real.cos π, Real.sin π] := by\n      ext i; fin_cases i <;> simp\n    have h10 : (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] -ᵥ r • !₂[Real.cos 0, Real.sin 0] = (r * Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i\n      · simp [Real.cos_pi_sub]; field_simp; rw [Real.sin_add]; ring\n      · simp [Real.sin_pi_sub]; field_simp\n    have h12 : dist (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) = r := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ h11]\n    have h13 : dist (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin y / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ (by positivity)]\n    have h14 : dist (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin x / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, ← vsub_eq_sub, h10, h2 _ _ (by positivity)]\n    have h15 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ r • !₂[Real.cos 0, Real.sin 0] := by\n      intro h\n      rw [← h, dist_self] at h12\n      linarith\n    have h16 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h13\n      have : 0 < r * Real.sin y / Real.sin (x + y) := by positivity\n      linarith\n    have h17 : r • !₂[Real.cos 0, Real.sin 0] ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h14\n      have : 0 < r * Real.sin x / Real.sin (x + y) := by positivity\n      linarith\n    have h18 : ∠ (r • !₂[Real.cos 0, Real.sin 0]) 0 ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = x := by\n      rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ h11 (by positivity), zero_sub, Real.cos_neg, Real.arccos_cos h3.le (by linarith)]\n    have h19 : ∠ (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = y := by\n      rw [EuclideanGeometry.angle, h9, h10, h1 _ _ _ _ h11 (by positivity), sub_sub_cancel, Real.arccos_cos h4.le (by linarith)]\n    refine ⟨0, r • !₂[Real.cos 0, Real.sin 0], (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], h15, h16, h17, h18, h19, ?_, h12, h13, h14⟩\n    linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) h15.symm, EuclideanGeometry.angle_comm (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (r • !₂[Real.cos 0, Real.sin 0]), EuclideanGeometry.angle_comm ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0])]\n  obtain ⟨A, B, C, k1, k2, -, k4, -⟩ := h1 (2 * π / 180) ((π - 2 * π / 180) / 2) 1 (by positivity) (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]) one_pos\n  have k5 : AffineIndependent ℝ ![A, B, C] := by\n    rw [affineIndependent_iff_not_collinear_set, Set.insert_comm, EuclideanGeometry.collinear_iff_eq_or_eq_or_angle_eq_zero_or_angle_eq_pi]\n    rintro (k6 | k6 | k6 | k6)\n    · exact k1 k6.symm\n    · exact k2 k6.symm\n    · rw [k6] at k4; linarith [Real.pi_pos]\n    · rw [k6] at k4; linarith [Real.pi_pos]\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, k5⟩\n  have k6 : ∠ (T.points 1) (T.points 0) (T.points 2) = 2 * π / 180 := k4\n  have m20 := (h T k6).symm.trans (t T k6)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : ∠ (T.points 1) (T.points 0) (T.points 2) = 2 * π / 180), ∠ (T.points 1) T.incenter (T.points 2) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "91"
+  ]
+ },
+ {
+  "stage": "21.10",
+  "lane": "inradius_area",
+  "seed": 7,
+  "question": "compute the area from the inradius formula. Data: sides=(10,24,26), r=4, s=30.",
+  "guess": "120",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_inradius_area(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist (T.points 1) (T.points 2) = 10) (h2 : dist (T.points 2) (T.points 0) = 24) (h3 : dist (T.points 0) (T.points 1) = 26) (h4 : T.inradius = 4) : (dist (T.points 1) (T.points 2) + dist (T.points 2) (T.points 0) + dist (T.points 0) (T.points 1)) / 2 = 30 ∧ |o.areaForm (T.points 1 -ᵥ T.points 0) (T.points 2 -ᵥ T.points 0)| / 2 = 120 := by\n  have h5 : |o.areaForm (T.points 1 -ᵥ T.points 0) (T.points 2 -ᵥ T.points 0)| = T.inradius * (dist (T.points 1) (T.points 2) + dist (T.points 2) (T.points 0) + dist (T.points 0) (T.points 1)) := by\n    have j1 : ∀ P Q F I : EuclideanSpace ℝ (Fin 2), F ∈ line[ℝ, P, Q] → inner ℝ (Q -ᵥ P) (F -ᵥ I) = 0 → |o.areaForm (P -ᵥ I) (Q -ᵥ I)| = dist F I * dist P Q := by\n      intro P Q F I k1 k2\n      have k3 := AffineSubspace.vsub_mem_direction (left_mem_affineSpan_pair ℝ P Q) k1\n      rw [direction_affineSpan, vectorSpan_pair, Submodule.mem_span_singleton] at k3\n      obtain ⟨c, k4⟩ := k3\n      have k5 : o.areaForm (P -ᵥ Q) (Q -ᵥ P) = 0 := by\n        rw [← neg_vsub_eq_vsub_rev P Q, map_neg, o.areaForm_apply_self, neg_zero]\n      rw [show Q -ᵥ I = (Q -ᵥ P) + (P -ᵥ I) by rw [vsub_add_vsub_cancel], map_add, o.areaForm_apply_self, add_zero, show P -ᵥ I = c • (P -ᵥ Q) + (F -ᵥ I) by rw [k4, vsub_add_vsub_cancel], map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, k5, smul_zero, zero_add, o.abs_areaForm_of_orthogonal (by rw [real_inner_comm]; exact k2), dist_eq_norm_vsub, dist_comm P Q, dist_eq_norm_vsub]\n    have j2 : ∀ i₁ i₂ i₃ : Fin 3, i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠ i₃ → |o.areaForm (T.points i₂ -ᵥ T.incenter) (T.points i₃ -ᵥ T.incenter)| = T.inradius * dist (T.points i₂) (T.points i₃) := by\n      intro i₁ i₂ i₃ k1 k2 k3\n      have k4 := T.affineSpan_pair_eq_orthRadius_insphere k1 k2 k3\n      have k5 : T.points i₂ ∈ T.insphere.orthRadius (T.touchpoint ∅ i₁) := k4 ▸ left_mem_affineSpan_pair ℝ _ _\n      have k6 : T.points i₃ ∈ T.insphere.orthRadius (T.touchpoint ∅ i₁) := k4 ▸ right_mem_affineSpan_pair ℝ _ _\n      have k7 : T.insphere.center = T.incenter := rfl\n      rw [EuclideanGeometry.Sphere.mem_orthRadius_iff_inner_left, k7] at k5 k6\n      rw [j1 _ _ (T.touchpoint ∅ i₁) _ (k4 ▸ EuclideanGeometry.Sphere.self_mem_orthRadius _ _), dist_comm, T.dist_incenter]\n      rw [← vsub_sub_vsub_cancel_right _ _ (T.touchpoint ∅ i₁), inner_sub_left, k6, k5, sub_zero]\n    have j3 := T.excenterExists_empty.sum_excenterWeights_eq_one\n    have j4 : T.incenter -ᵥ T.points 0 = T.excenterWeights ∅ 1 • (T.points 1 -ᵥ T.points 0) + T.excenterWeights ∅ 2 • (T.points 2 -ᵥ T.points 0) := by\n      rw [Affine.Simplex.incenter_eq_affineCombination, Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one _ _ _ j3 (T.points 0), vadd_vsub, Finset.weightedVSubOfPoint_apply, Fin.sum_univ_three, vsub_self, smul_zero, zero_add]\n    rw [Fin.sum_univ_three] at j3\n    have j5 := j2 0 1 2 (by decide +kernel) (by decide +kernel) (by decide +kernel)\n    have j6 := j2 1 2 0 (by decide +kernel) (by decide +kernel) (by decide +kernel)\n    have j7 := j2 2 0 1 (by decide +kernel) (by decide +kernel) (by decide +kernel)\n    rw [← vsub_sub_vsub_cancel_right (T.points 1) T.incenter (T.points 0), ← vsub_sub_vsub_cancel_right (T.points 2) T.incenter (T.points 0), j4] at j5\n    rw [← vsub_sub_vsub_cancel_right (T.points 2) T.incenter (T.points 0), ← neg_vsub_eq_vsub_rev T.incenter (T.points 0), j4] at j6\n    rw [← vsub_sub_vsub_cancel_right (T.points 1) T.incenter (T.points 0), ← neg_vsub_eq_vsub_rev T.incenter (T.points 0), j4] at j7\n    have j8 := T.excenterWeights_empty_pos 0\n    have j9 := T.excenterWeights_empty_pos 1\n    have j10 := T.excenterWeights_empty_pos 2\n    generalize T.excenterWeights ∅ 0 = w0 at j3 j5 j6 j7 j8\n    generalize T.excenterWeights ∅ 1 = w1 at j3 j5 j6 j7 j9\n    generalize T.excenterWeights ∅ 2 = w2 at j3 j5 j6 j7 j10\n    generalize T.points 1 -ᵥ T.points 0 = x at j5 j6 j7 ⊢\n    generalize T.points 2 -ᵥ T.points 0 = y at j5 j6 j7 ⊢\n    have j11 : o.areaForm (x - (w1 • x + w2 • y)) (y - (w1 • x + w2 • y)) = w0 * o.areaForm x y := by\n      simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, o.areaForm_apply_self, smul_eq_mul]\n      rw [o.areaForm_swap y x]\n      linear_combination (-(o.areaForm x y)) * j3\n    have j12 : o.areaForm (y - (w1 • x + w2 • y)) (-(w1 • x + w2 • y)) = w1 * o.areaForm x y := by\n      simp only [map_add, map_sub, map_smul, map_neg, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, o.areaForm_apply_self, smul_eq_mul]\n      rw [o.areaForm_swap y x]\n      ring\n    have j13 : o.areaForm (-(w1 • x + w2 • y)) (x - (w1 • x + w2 • y)) = w2 * o.areaForm x y := by\n      simp only [map_add, map_sub, map_smul, map_neg, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.neg_apply, o.areaForm_apply_self, smul_eq_mul]\n      rw [o.areaForm_swap y x]\n      ring\n    rw [j11, abs_mul, abs_of_pos j8] at j5\n    rw [j12, abs_mul, abs_of_pos j9] at j6\n    rw [j13, abs_mul, abs_of_pos j10] at j7\n    linear_combination j5 + j6 + j7 - |o.areaForm x y| * j3\n  refine ⟨by norm_num [h1, h2, h3], ?_⟩\n  rw [h5, h1, h2, h3, h4]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist (T.points 1) (T.points 2) = 10) (h2 : dist (T.points 2) (T.points 0) = 24) (h3 : dist (T.points 0) (T.points 1) = 26) (h4 : T.inradius = 4), (dist (T.points 1) (T.points 2) + dist (T.points 2) (T.points 0) + dist (T.points 0) (T.points 1)) / 2 = 30 ∧ |o.areaForm (T.points 1 -ᵥ T.points 0) (T.points 2 -ᵥ T.points 0)| / 2 = v1) → v1 = 120 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  let o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation\n  have k1 : EuclideanGeometry.angle (!₂[24, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, 0] !₂[0, 10] = Real.pi / 2 := by\n    rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]\n    simp [PiLp.inner_apply, Fin.sum_univ_two]\n  have k2 : AffineIndependent ℝ ![(!₂[24, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 10], !₂[0, 0]] := by\n    rw [affineIndependent_iff_not_collinear_set, Set.pair_comm, EuclideanGeometry.collinear_iff_eq_or_eq_or_angle_eq_zero_or_angle_eq_pi]\n    rintro (k3 | k3 | k3 | k3)\n    · have k4 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) k3\n      norm_num at k4\n    · have k4 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) k3\n      norm_num at k4\n    · rw [k1] at k3; linarith [Real.pi_pos]\n    · rw [k1] at k3; linarith [Real.pi_pos]\n  let S : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, k2⟩\n  have k3 : dist (S.points 1) (S.points 2) = 10 := by\n    show dist (!₂[0, 10] : EuclideanSpace ℝ (Fin 2)) !₂[0, 0] = 10\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k4 : dist (S.points 2) (S.points 0) = 24 := by\n    show dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[24, 0] = 24\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k5 : dist (S.points 0) (S.points 1) = 26 := by\n    show dist (!₂[24, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, 10] = 26\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k6 : |o.areaForm (S.points 1 -ᵥ S.points 0) (S.points 2 -ᵥ S.points 0)| = 240 := by\n    show |o.areaForm ((!₂[0, 10] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[24, 0] : EuclideanSpace ℝ (Fin 2))) ((!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[24, 0] : EuclideanSpace ℝ (Fin 2)))| = 240\n    rw [show (!₂[0, 10] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[24, 0] : EuclideanSpace ℝ (Fin 2)) = ((!₂[0, 10] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) - ((!₂[24, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) from (vsub_sub_vsub_cancel_right _ _ _).symm, show (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[24, 0] : EuclideanSpace ℝ (Fin 2)) = -((!₂[24, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) from (neg_vsub_eq_vsub_rev _ _).symm, map_sub, map_neg, LinearMap.sub_apply, o.areaForm_apply_self, sub_zero, abs_neg, o.abs_areaForm_of_orthogonal (by simp [PiLp.inner_apply, Fin.sum_univ_two])]\n    simp only [vsub_eq_sub]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k0 : |o.areaForm (S.points 1 -ᵥ S.points 0) (S.points 2 -ᵥ S.points 0)| = S.inradius * (dist (S.points 1) (S.points 2) + dist (S.points 2) (S.points 0) + dist (S.points 0) (S.points 1)) := by\n    have j1 : ∀ P Q F I : EuclideanSpace ℝ (Fin 2), F ∈ line[ℝ, P, Q] → inner ℝ (Q -ᵥ P) (F -ᵥ I) = 0 → |o.areaForm (P -ᵥ I) (Q -ᵥ I)| = dist F I * dist P Q := by\n      intro P Q F I k1 k2\n      have k3 := AffineSubspace.vsub_mem_direction (left_mem_affineSpan_pair ℝ P Q) k1\n      rw [direction_affineSpan, vectorSpan_pair, Submodule.mem_span_singleton] at k3\n      obtain ⟨c, k4⟩ := k3\n      have k5 : o.areaForm (P -ᵥ Q) (Q -ᵥ P) = 0 := by\n        rw [← neg_vsub_eq_vsub_rev P Q, map_neg, o.areaForm_apply_self, neg_zero]\n      rw [show Q -ᵥ I = (Q -ᵥ P) + (P -ᵥ I) by rw [vsub_add_vsub_cancel], map_add, o.areaForm_apply_self, add_zero, show P -ᵥ I = c • (P -ᵥ Q) + (F -ᵥ I) by rw [k4, vsub_add_vsub_cancel], map_add, LinearMap.add_apply, map_smul, LinearMap.smul_apply, k5, smul_zero, zero_add, o.abs_areaForm_of_orthogonal (by rw [real_inner_comm]; exact k2), dist_eq_norm_vsub, dist_comm P Q, dist_eq_norm_vsub]\n    have j2 : ∀ i₁ i₂ i₃ : Fin 3, i₁ ≠ i₂ → i₁ ≠ i₃ → i₂ ≠ i₃ → |o.areaForm (S.points i₂ -ᵥ S.incenter) (S.points i₃ -ᵥ S.incenter)| = S.inradius * dist (S.points i₂) (S.points i₃) := by\n      intro i₁ i₂ i₃ k1 k2 k3\n      have k4 := S.affineSpan_pair_eq_orthRadius_insphere k1 k2 k3\n      have k5 : S.points i₂ ∈ S.insphere.orthRadius (S.touchpoint ∅ i₁) := k4 ▸ left_mem_affineSpan_pair ℝ _ _\n      have k6 : S.points i₃ ∈ S.insphere.orthRadius (S.touchpoint ∅ i₁) := k4 ▸ right_mem_affineSpan_pair ℝ _ _\n      have k7 : S.insphere.center = S.incenter := rfl\n      rw [EuclideanGeometry.Sphere.mem_orthRadius_iff_inner_left, k7] at k5 k6\n      rw [j1 _ _ (S.touchpoint ∅ i₁) _ (k4 ▸ EuclideanGeometry.Sphere.self_mem_orthRadius _ _), dist_comm, S.dist_incenter]\n      rw [← vsub_sub_vsub_cancel_right _ _ (S.touchpoint ∅ i₁), inner_sub_left, k6, k5, sub_zero]\n    have j3 := S.excenterExists_empty.sum_excenterWeights_eq_one\n    have j4 : S.incenter -ᵥ S.points 0 = S.excenterWeights ∅ 1 • (S.points 1 -ᵥ S.points 0) + S.excenterWeights ∅ 2 • (S.points 2 -ᵥ S.points 0) := by\n      rw [Affine.Simplex.incenter_eq_affineCombination, Finset.affineCombination_eq_weightedVSubOfPoint_vadd_of_sum_eq_one _ _ _ j3 (S.points 0), vadd_vsub, Finset.weightedVSubOfPoint_apply, Fin.sum_univ_three, vsub_self, smul_zero, zero_add]\n    rw [Fin.sum_univ_three] at j3\n    have j5 := j2 0 1 2 (by decide +kernel) (by decide +kernel) (by decide +kernel)\n    have j6 := j2 1 2 0 (by decide +kernel) (by decide +kernel) (by decide +kernel)\n    have j7 := j2 2 0 1 (by decide +kernel) (by decide +kernel) (by decide +kernel)\n    rw [← vsub_sub_vsub_cancel_right (S.points 1) S.incenter (S.points 0), ← vsub_sub_vsub_cancel_right (S.points 2) S.incenter (S.points 0), j4] at j5\n    rw [← vsub_sub_vsub_cancel_right (S.points 2) S.incenter (S.points 0), ← neg_vsub_eq_vsub_rev S.incenter (S.points 0), j4] at j6\n    rw [← vsub_sub_vsub_cancel_right (S.points 1) S.incenter (S.points 0), ← neg_vsub_eq_vsub_rev S.incenter (S.points 0), j4] at j7\n    have j8 := S.excenterWeights_empty_pos 0\n    have j9 := S.excenterWeights_empty_pos 1\n    have j10 := S.excenterWeights_empty_pos 2\n    generalize S.excenterWeights ∅ 0 = w0 at j3 j5 j6 j7 j8\n    generalize S.excenterWeights ∅ 1 = w1 at j3 j5 j6 j7 j9\n    generalize S.excenterWeights ∅ 2 = w2 at j3 j5 j6 j7 j10\n    generalize S.points 1 -ᵥ S.points 0 = x at j5 j6 j7 ⊢\n    generalize S.points 2 -ᵥ S.points 0 = y at j5 j6 j7 ⊢\n    have j11 : o.areaForm (x - (w1 • x + w2 • y)) (y - (w1 • x + w2 • y)) = w0 * o.areaForm x y := by\n      simp only [map_add, map_sub, map_smul, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, o.areaForm_apply_self, smul_eq_mul]\n      rw [o.areaForm_swap y x]\n      linear_combination (-(o.areaForm x y)) * j3\n    have j12 : o.areaForm (y - (w1 • x + w2 • y)) (-(w1 • x + w2 • y)) = w1 * o.areaForm x y := by\n      simp only [map_add, map_sub, map_smul, map_neg, LinearMap.add_apply, LinearMap.sub_apply, LinearMap.smul_apply, o.areaForm_apply_self, smul_eq_mul]\n      rw [o.areaForm_swap y x]\n      ring\n    have j13 : o.areaForm (-(w1 • x + w2 • y)) (x - (w1 • x + w2 • y)) = w2 * o.areaForm x y := by\n      simp only [map_add, map_sub, map_smul, map_neg, LinearMap.add_apply, LinearMap.smul_apply, LinearMap.neg_apply, o.areaForm_apply_self, smul_eq_mul]\n      rw [o.areaForm_swap y x]\n      ring\n    rw [j11, abs_mul, abs_of_pos j8] at j5\n    rw [j12, abs_mul, abs_of_pos j9] at j6\n    rw [j13, abs_mul, abs_of_pos j10] at j7\n    linear_combination j5 + j6 + j7 - |o.areaForm x y| * j3\n  have k7 : S.inradius = 4 := by\n    rw [k3, k4, k5, k6] at k0\n    linarith\n  have k8 := (h o S k3 k4 k5 k7).2\n  rw [k6] at k8\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist (T.points 1) (T.points 2) = 10) (h2 : dist (T.points 2) (T.points 0) = 24) (h3 : dist (T.points 0) (T.points 1) = 26) (h4 : T.inradius = 4), (dist (T.points 1) (T.points 2) + dist (T.points 2) (T.points 0) + dist (T.points 0) (T.points 1)) / 2 = 30 ∧ |o.areaForm (T.points 1 -ᵥ T.points 0) (T.points 2 -ᵥ T.points 0)| / 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "120"
+  ]
+ },
+ {
+  "stage": "21.11",
+  "lane": "circle_not_through_center_to_circle",
+  "seed": 5,
+  "question": "Choose a valid auxiliary construction to find the image radius of a circle avoiding the inversion center. Inputs: R=100, center distance=10, circle radius=5.",
+  "guess": "2,000/3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_inversion_circle_radius(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 10) : ∃ c : EuclideanSpace ℝ (Fin 2), EuclideanGeometry.inversion O 100 '' Metric.sphere Y 5 = Metric.sphere c (2000 / 3) := by\n  have h2 : ∀ (Z x : EuclideanSpace ℝ (Fin 2)) (a ρ K : ℝ), dist Z O = a → dist x Z = ρ → K * (a ^ 2 - ρ ^ 2) = 100 ^ 2 → dist (EuclideanGeometry.inversion O 100 x) (K • (Z -ᵥ O) +ᵥ O) = |K * ρ| := by\n    intro Z x a ρ K k1 k2 k3\n    have k4 : ‖x -ᵥ O - (Z -ᵥ O)‖ = ρ := by rw [vsub_sub_vsub_cancel_right, ← dist_eq_norm_vsub, k2]\n    have k5 : ‖Z -ᵥ O‖ = a := by rw [← dist_eq_norm_vsub, k1]\n    have k6 : ‖x -ᵥ O‖ = dist x O := (dist_eq_norm_vsub _ x O).symm\n    have k7 : dist x O ≠ 0 := by\n      intro k8\n      rw [dist_eq_zero] at k8\n      rw [k8, dist_comm, k1] at k2\n      rw [k2, sub_self, mul_zero] at k3\n      norm_num at k3\n    have k8 : inner ℝ (x -ᵥ O) (Z -ᵥ O) = (dist x O ^ 2 + a ^ 2 - ρ ^ 2) / 2 := by\n      rw [← k4, ← k5, ← k6, norm_sub_sq_real]\n      ring\n    rw [dist_eq_norm_vsub _ (EuclideanGeometry.inversion O 100 x), vsub_vadd_eq_vsub_sub, EuclideanGeometry.inversion_vsub_center, ← sq_eq_sq₀ (norm_nonneg _) (abs_nonneg _), sq_abs, norm_sub_sq_real, norm_smul, norm_smul, inner_smul_left, inner_smul_right, k8, k5, k6, Real.norm_eq_abs, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _)]\n    simp only [RCLike.conj_to_real]\n    rw [mul_pow, mul_pow, sq_abs]\n    field_simp\n    linear_combination (K * dist x O ^ 2 - (100 : ℝ) ^ 2) * k3\n  set K : ℝ := 100 ^ 2 / (10 ^ 2 - 5 ^ 2) with h3\n  refine ⟨K • (Y -ᵥ O) +ᵥ O, ?_⟩\n  ext y\n  constructor\n  · rintro ⟨x, h4, rfl⟩\n    rw [Metric.mem_sphere, h2 Y x 10 5 K h1 (Metric.mem_sphere.1 h4) (by rw [h3]; norm_num)]\n    norm_num [h3]\n  · intro h4\n    refine ⟨EuclideanGeometry.inversion O 100 y, ?_, EuclideanGeometry.inversion_inversion O (by norm_num) y⟩\n    have h5 : dist (K • (Y -ᵥ O) +ᵥ O) O = K * 10 := by\n      rw [dist_eq_norm_vsub _ _ O, vadd_vsub, norm_smul, ← dist_eq_norm_vsub, h1, Real.norm_eq_abs, abs_of_pos (by rw [h3]; norm_num)]\n    have h6 := h2 _ y (K * 10) (K * 5) K⁻¹ h5 (by rw [Metric.mem_sphere.1 h4, h3]; norm_num) (by rw [h3]; norm_num)\n    rw [vadd_vsub, smul_smul, inv_mul_cancel₀ (by rw [h3]; norm_num), one_smul, vsub_vadd] at h6\n    rw [Metric.mem_sphere, h6, ← mul_assoc, inv_mul_cancel₀ (by rw [h3]; norm_num)]\n    norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 10), ∃ c : EuclideanSpace ℝ (Fin 2), EuclideanGeometry.inversion O 100 '' Metric.sphere Y 5 = Metric.sphere c v1) → v1 = 2000 / 3 := by\n  intro v1 h\n  have k1 : dist (!₂[10, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 10 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  obtain ⟨c1, k2⟩ := h _ _ k1\n  obtain ⟨c2, k3⟩ := t _ _ k1\n  have k4 := k2.symm.trans k3\n  rcases lt_or_ge v1 0 with k5 | k5\n  · have k6 := (NormedSpace.sphere_nonempty (x := c2) (r := 2000 / 3)).2 (by norm_num)\n    rw [← k4, Metric.sphere_eq_empty_of_neg k5] at k6\n    exact absurd k6 Set.not_nonempty_empty\n  · have k6 := congrArg Metric.diam k4\n    rw [Metric.diam_sphere_eq _ k5, Metric.diam_sphere_eq _ (by norm_num)] at k6\n    linarith\ntheorem ht : type_of% (fun v1 => ∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 10), ∃ c : EuclideanSpace ℝ (Fin 2), EuclideanGeometry.inversion O 100 '' Metric.sphere Y 5 = Metric.sphere c v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(2000 / 3)"
+  ]
+ },
+ {
+  "stage": "21.11",
+  "lane": "circle_through_center_to_line",
+  "seed": 7,
+  "question": "Handle the boundary checks, then find the image line distance under inversion. Data: R=100, center distance=50.",
+  "guess": "100",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_inversion_circle_line_distance(n1, n2)",
+  "body": "import Mathlib\ntheorem t (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 50) : EuclideanGeometry.inversion O 100 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 100 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 100 Y) : Set (EuclideanSpace ℝ (Fin 2))) = 100 := by\n  have h2 : Y ≠ O := by\n    rintro rfl\n    rw [dist_self] at h1\n    norm_num at h1\n  have h3 : ∀ O Y : EuclideanSpace ℝ (Fin 2), Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = dist O Y / 2 := by\n    intro O Y\n    apply le_antisymm\n    · refine (Metric.infDist_le_dist_of_mem (AffineSubspace.midpoint_mem_perpBisector O Y)).trans (le_of_eq ?_)\n      rw [dist_left_midpoint]\n      norm_num\n      ring\n    · rw [Metric.le_infDist ⟨_, AffineSubspace.midpoint_mem_perpBisector O Y⟩]\n      intro p k1\n      have k2 := AffineSubspace.mem_perpBisector_iff_dist_eq.1 k1\n      linarith [dist_triangle O p Y, dist_comm p O]\n  refine ⟨EuclideanGeometry.image_inversion_sphere_dist_center (by norm_num) h2, ?_⟩\n  rw [h3, EuclideanGeometry.dist_center_inversion, dist_comm, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 50), EuclideanGeometry.inversion O 100 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 100 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 100 Y) : Set (EuclideanSpace ℝ (Fin 2))) = v1) → v1 = 100 := by\n  intro v1 h\n  have k1 : dist (!₂[50, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 50 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ k1).2.symm.trans (t _ _ k1).2\ntheorem ht : type_of% (fun v1 => ∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 50), EuclideanGeometry.inversion O 100 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 100 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 100 Y) : Set (EuclideanSpace ℝ (Fin 2))) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100"
+  ]
+ },
+ {
+  "stage": "21.11",
+  "lane": "line_to_circle",
+  "seed": 1,
+  "question": "Construct the needed witness and find the image circle radius under inversion. Facts: R=10, dist(O,l)=5.",
+  "guess": "10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_inversion_line_radius(n1, n2)",
+  "body": "import Mathlib\ntheorem t (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = 5) : EuclideanGeometry.inversion O 10 '' (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = Metric.sphere (EuclideanGeometry.inversion O 10 Y) 10 \\ {O} := by\n  have h2 : Y ≠ O := by\n    rintro rfl\n    rw [AffineSubspace.perpBisector_self, Metric.infDist_zero_of_mem (by simp)] at h1\n    norm_num at h1\n  have h3 : ∀ O Y : EuclideanSpace ℝ (Fin 2), Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = dist O Y / 2 := by\n    intro O Y\n    apply le_antisymm\n    · refine (Metric.infDist_le_dist_of_mem (AffineSubspace.midpoint_mem_perpBisector O Y)).trans (le_of_eq ?_)\n      rw [dist_left_midpoint]\n      norm_num\n      ring\n    · rw [Metric.le_infDist ⟨_, AffineSubspace.midpoint_mem_perpBisector O Y⟩]\n      intro p k1\n      have k2 := AffineSubspace.mem_perpBisector_iff_dist_eq.1 k1\n      linarith [dist_triangle O p Y, dist_comm p O]\n  have h4 : dist Y O = 10 := by linarith [h3 O Y, dist_comm O Y]\n  rw [EuclideanGeometry.image_inversion_perpBisector (by norm_num) h2, h4]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = 5), EuclideanGeometry.inversion O 10 '' (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = Metric.sphere (EuclideanGeometry.inversion O 10 Y) v1 \\ {O}) → v1 = 10 := by\n  intro v1 h\n  have k1 : ∀ O Y : EuclideanSpace ℝ (Fin 2), Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = dist O Y / 2 := by\n    intro O Y\n    apply le_antisymm\n    · refine (Metric.infDist_le_dist_of_mem (AffineSubspace.midpoint_mem_perpBisector O Y)).trans (le_of_eq ?_)\n      rw [dist_left_midpoint]\n      norm_num\n      ring\n    · rw [Metric.le_infDist ⟨_, AffineSubspace.midpoint_mem_perpBisector O Y⟩]\n      intro p k1\n      have k2 := AffineSubspace.mem_perpBisector_iff_dist_eq.1 k1\n      linarith [dist_triangle O p Y, dist_comm p O]\n  have k2 : Metric.infDist (0 : EuclideanSpace ℝ (Fin 2)) (AffineSubspace.perpBisector (0 : EuclideanSpace ℝ (Fin 2)) !₂[10, 0] : Set (EuclideanSpace ℝ (Fin 2))) = 5 := by\n    rw [k1]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k3 : EuclideanGeometry.inversion (0 : EuclideanSpace ℝ (Fin 2)) 10 !₂[10, 0] = !₂[10, 0] := by\n    rw [EuclideanGeometry.inversion_def]\n    simp only [vsub_eq_sub, sub_zero, vadd_eq_add, add_zero, dist_zero_right]\n    rw [show ‖(!₂[10, 0] : EuclideanSpace ℝ (Fin 2))‖ = 10 by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]]\n    ext i\n    fin_cases i <;> norm_num\n  have k4 : (!₂[20, 0] : EuclideanSpace ℝ (Fin 2)) ∈ Metric.sphere (EuclideanGeometry.inversion (0 : EuclideanSpace ℝ (Fin 2)) 10 !₂[10, 0]) (10 : ℝ) \\ {0} := by\n    rw [k3]\n    refine ⟨?_, ?_⟩\n    · rw [Metric.mem_sphere]\n      norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n    · intro k5\n      have k6 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) (Set.mem_singleton_iff.1 k5)\n      norm_num at k6\n  rw [← t _ _ k2, h _ _ k2, k3] at k4\n  have k5 := Metric.mem_sphere.1 k4.1\n  norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos] at k5\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = 5), EuclideanGeometry.inversion O 10 '' (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = Metric.sphere (EuclideanGeometry.inversion O 10 Y) v1 \\ {O}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "signed_external_center",
+  "seed": 5,
+  "question": "Verify incidence/angle legality before you find the composite homothety scale. Facts: k1=3/2, k2=−99/100.",
+  "guess": "−297/200",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+/\\d+, k2=−?\\d+/\\d+', q) => synth_homothety_ff(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (-99 / 100 : ℝ)).comp (AffineMap.homothety p (3 / 2 : ℝ))).linear = (-297 / 200 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (-99 / 100 : ℝ)).comp (AffineMap.homothety p (3 / 2 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = -297 / 200 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (-99 / 100 : ℝ)).comp (AffineMap.homothety p (3 / 2 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-297 / 200"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "signed_external_center",
+  "seed": 7,
+  "question": "find the composite homothety scale. Data: k1=−1, k2=1/2.",
+  "guess": "−1/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+, k2=−?\\d+/\\d+', q) => synth_homothety_if(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (-1 / 2 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = -1 / 2 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1 / 2"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "signed_external_center",
+  "seed": 24,
+  "question": "After the nondegenerate gate, find the composite homothety scale. Given k1=99/100, k2=−1.",
+  "guess": "−99/100",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+/\\d+, k2=−?\\d+\\.', q) => synth_homothety_fi(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (-1 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (-99 / 100 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (-1 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = -99 / 100 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (-1 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-99 / 100"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "signed_external_center",
+  "seed": 157,
+  "question": "find the composite homothety scale. Data: k1=−1, k2=−1.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+, k2=−?\\d+\\.', q) => synth_homothety_ii(n1, n2)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (-1 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (1 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (-1 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = 1 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (-1 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "two_step_chain",
+  "seed": 1,
+  "question": "Construct the needed witness and find the composite homothety scale. Facts: k1=99/100, k2=1/2.",
+  "guess": "99/200",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+/\\d+, k2=−?\\d+/\\d+', q) => synth_homothety_ff(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (99 / 200 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = 99 / 200 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "99 / 200"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "two_step_chain",
+  "seed": 3,
+  "question": "Close the theorem-precondition leaf for find the composite homothety scale. Facts: k1=99/100, k2=2.",
+  "guess": "99/50",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+/\\d+, k2=−?\\d+\\.', q) => synth_homothety_fi(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (2 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (99 / 50 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (2 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = 99 / 50 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (2 : ℝ)).comp (AffineMap.homothety p (99 / 100 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "99 / 50"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "two_step_chain",
+  "seed": 22,
+  "question": "Run the compact synthesis trace to find the composite homothety scale. Given k1=−1, k2=1/2.",
+  "guess": "−1/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+, k2=−?\\d+/\\d+', q) => synth_homothety_if(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (-1 / 2 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = -1 / 2 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (1 / 2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1 / 2"
+  ]
+ },
+ {
+  "stage": "21.12",
+  "lane": "two_step_chain",
+  "seed": 32,
+  "question": "Construct the needed witness and find the composite homothety scale. Facts: k1=−1, k2=2.",
+  "guess": "−2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search(r'k1=−?\\d+, k2=−?\\d+\\.', q) => synth_homothety_ii(n1, n2)",
+  "body": "import Mathlib\ntheorem t (p q : EuclideanSpace ℝ (Fin 2)) : ((AffineMap.homothety q (2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (-2 : ℝ) • LinearMap.id := by\n  rw [AffineMap.comp_linear, AffineMap.homothety_linear, AffineMap.homothety_linear, LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, smul_smul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) → v1 = -2 := by\n  intro v1 h\n  have k1 := congrArg (fun f : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) => f !₂[1, 0] 0) ((h 0 0).symm.trans (t 0 0))\n  simpa using k1\ntheorem ht : type_of% (fun v1 => ∀ (p q : EuclideanSpace ℝ (Fin 2)), ((AffineMap.homothety q (2 : ℝ)).comp (AffineMap.homothety p (-1 : ℝ))).linear = (v1 : ℝ) • LinearMap.id) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-2"
+  ]
+ },
+ {
+  "stage": "21.13",
+  "lane": "cevian_ratio",
+  "seed": 1,
+  "question": "Construct the needed witness and find AP/PD by mass points. Facts: masses A:B:C=1:1:1.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_mass_point_ratio(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (A B C P D : EuclideanSpace ℝ (Fin 2)) (h1 : ((1 : ℝ) + 1 + 1) • P = (1 : ℝ) • A + (1 : ℝ) • B + (1 : ℝ) • C) (h2 : ((1 : ℝ) + 1) • D = (1 : ℝ) • B + (1 : ℝ) • C) : P -ᵥ A = (2 : ℝ) • (D -ᵥ P) := by\n  rw [vsub_eq_sub, vsub_eq_sub]\n  linear_combination (norm := module) h1 - h2",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C P D : EuclideanSpace ℝ (Fin 2)) (h1 : ((1 : ℝ) + 1 + 1) • P = (1 : ℝ) • A + (1 : ℝ) • B + (1 : ℝ) • C) (h2 : ((1 : ℝ) + 1) • D = (1 : ℝ) • B + (1 : ℝ) • C), P -ᵥ A = (v1 : ℝ) • (D -ᵥ P)) → v1 = 2 := by\n  intro v1 h\n  have k1 : ((1 : ℝ) + 1 + 1) • (!₂[1 / 3, 1 / 3] : EuclideanSpace ℝ (Fin 2)) = (1 : ℝ) • (!₂[0, 1] : EuclideanSpace ℝ (Fin 2)) + (1 : ℝ) • (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) + (1 : ℝ) • (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) := by\n    ext i\n    fin_cases i <;> norm_num\n  have k2 : ((1 : ℝ) + 1) • (!₂[1 / 2, 0] : EuclideanSpace ℝ (Fin 2)) = (1 : ℝ) • (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) + (1 : ℝ) • (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) := by\n    ext i\n    fin_cases i <;> norm_num\n  have k3 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) ((h _ _ _ _ _ k1 k2).symm.trans (t _ _ _ _ _ k1 k2))\n  norm_num at k3\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A B C P D : EuclideanSpace ℝ (Fin 2)) (h1 : ((1 : ℝ) + 1 + 1) • P = (1 : ℝ) • A + (1 : ℝ) • B + (1 : ℝ) • C) (h2 : ((1 : ℝ) + 1) • D = (1 : ℝ) • B + (1 : ℝ) • C), P -ᵥ A = (v1 : ℝ) • (D -ᵥ P)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "21.13",
+  "lane": "signed_barycentric",
+  "seed": 7,
+  "question": "Point P=(0:3:−5) in barycentric coordinates lies on line BC. Find the signed ratio BP/PC.",
+  "guess": "−5/3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_barycentric_ratio(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (A B C P : EuclideanSpace ℝ (Fin 2)) (h1 : ((0 : ℝ) + 3 + -5) • P = (0 : ℝ) • A + (3 : ℝ) • B + (-5 : ℝ) • C) : P -ᵥ B = (-5 / 3 : ℝ) • (C -ᵥ P) := by\n  rw [vsub_eq_sub, vsub_eq_sub]\n  linear_combination (norm := module) (1 / 3 : ℝ) • h1",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C P : EuclideanSpace ℝ (Fin 2)) (h1 : ((0 : ℝ) + 3 + -5) • P = (0 : ℝ) • A + (3 : ℝ) • B + (-5 : ℝ) • C), P -ᵥ B = (v1 : ℝ) • (C -ᵥ P)) → v1 = -5 / 3 := by\n  intro v1 h\n  have k1 : ((0 : ℝ) + 3 + -5) • (!₂[5 / 2, 0] : EuclideanSpace ℝ (Fin 2)) = (0 : ℝ) • (!₂[0, 1] : EuclideanSpace ℝ (Fin 2)) + (3 : ℝ) • (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) + (-5 : ℝ) • (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) := by\n    ext i\n    fin_cases i <;> norm_num\n  have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) ((h _ _ _ _ k1).symm.trans (t _ _ _ _ k1))\n  norm_num at k2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A B C P : EuclideanSpace ℝ (Fin 2)) (h1 : ((0 : ℝ) + 3 + -5) • P = (0 : ℝ) • A + (3 : ℝ) • B + (-5 : ℝ) • C), P -ᵥ B = (v1 : ℝ) • (C -ᵥ P)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5 / 3"
+  ]
+ },
+ {
+  "stage": "21.14",
+  "lane": "rotation_image",
+  "seed": 5,
+  "question": "Verify incidence/angle legality before you rotate z by multiplying by i. Facts: z=9+10i.",
+  "guess": "(−10,9)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_quarter_turn(n1, n2)",
+  "body": "import Mathlib\ntheorem t (z : ℂ) (h1 : z = 9 + 10 * Complex.I) : (Complex.I * z).re = -10 ∧ (Complex.I * z).im = 9 := by\n  rw [h1]\n  constructor <;> simp",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (∀ (z : ℂ) (h1 : z = 9 + 10 * Complex.I), (Complex.I * z).re = v1 ∧ (Complex.I * z).im = v2) → v1 = -10 ∧ v2 = 9 := by\n  intro v1 v2 h\n  have k1 := h _ rfl\n  have k2 := t _ rfl\n  exact ⟨k1.1.symm.trans k2.1, k1.2.symm.trans k2.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (z : ℂ) (h1 : z = 9 + 10 * Complex.I), (Complex.I * z).re = v1 ∧ (Complex.I * z).im = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-10",
+   "9"
+  ]
+ },
+ {
+  "stage": "21.14",
+  "lane": "unit_circle_angle",
+  "seed": 1,
+  "question": "Points a and b lie on the unit circle with arg(a)=30° and arg(b)=150°. Find the directed central angle AOB.",
+  "guess": "120°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_central_angle(n1, n2)",
+  "body": "import Mathlib\nopen Real\ntheorem t (a b : ℂ) (h1 : a = Complex.exp (↑(30 * π / 180) * Complex.I)) (h2 : b = Complex.exp (↑(150 * π / 180) * Complex.I)) : toIcoMod Real.two_pi_pos 0 (Complex.arg (b / a)) = 120 * π / 180 := by\n  rw [h1, h2, ← Complex.exp_sub, ← sub_mul, ← Complex.ofReal_sub, Complex.arg_exp_mul_I]\n  obtain ⟨-, k, h3⟩ := (toIocMod_eq_iff Real.two_pi_pos (a := -π) (b := (150 * π / 180) - (30 * π / 180))).1 rfl\n  rw [toIcoMod_eq_iff]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, -k, ?_⟩\n  push_cast [zsmul_eq_mul] at h3 ⊢\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (a b : ℂ) (h1 : a = Complex.exp (↑(30 * π / 180) * Complex.I)) (h2 : b = Complex.exp (↑(150 * π / 180) * Complex.I)), toIcoMod Real.two_pi_pos 0 (Complex.arg (b / a)) = v1 * π / 180) → v1 = 120 := by\n  intro v1 h\n  have m20 := (h _ _ rfl rfl).symm.trans (t _ _ rfl rfl)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (a b : ℂ) (h1 : a = Complex.exp (↑(30 * π / 180) * Complex.I)) (h2 : b = Complex.exp (↑(150 * π / 180) * Complex.I)), toIcoMod Real.two_pi_pos 0 (Complex.arg (b / a)) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "120"
+  ]
+ },
+ {
+  "stage": "21.15",
+  "lane": "cyclic_then_tangent_angle",
+  "seed": 1,
+  "question": "find the opposite angle angle_C of the cyclic quadrilateral; first verify cyclic opposite-angle relation. Data: ABCD cyclic, angle_A=100°.",
+  "guess": "80",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "cyclic_a_to_c_deg(n1)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical ({A, B, C, D} : Set (EuclideanSpace ℝ (Fin 2)))) (h2 : line[ℝ, B, D].SOppSide A C) (h3 : ∠ D A B = 100 * π / 180) : ∠ B C D = 80 * π / 180 := by\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  have h4 : A ≠ B := fun h5 => h2.left_notMem (h5 ▸ left_mem_affineSpan_pair ℝ B D)\n  have h5 : A ≠ D := fun h6 => h2.left_notMem (h6 ▸ right_mem_affineSpan_pair ℝ B D)\n  have h6 : C ≠ B := fun h7 => h2.right_notMem (h7 ▸ left_mem_affineSpan_pair ℝ B D)\n  have h7 : C ≠ D := fun h8 => h2.right_notMem (h8 ▸ right_mem_affineSpan_pair ℝ B D)\n  have h8 : B ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_of_ne h4.symm] at h3\n    linarith [Real.pi_pos]\n  have h9 := (h1.subset (by intro p q0; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at q0 ⊢; tauto : ({B, A, C, D} : Set (EuclideanSpace ℝ (Fin 2))) ⊆ {A, B, C, D})).two_zsmul_oangle_eq h4 h5 h6 h7\n  have h10 := h2.oangle_sign_eq_neg (left_mem_affineSpan_pair ℝ B D) (right_mem_affineSpan_pair ℝ B D)\n  have h11 : (∡ B A D).sign ≠ 0 := by\n    rw [Ne, EuclideanGeometry.oangle_sign_eq_zero_iff_collinear]\n    exact fun h12 => h2.left_notMem (h12.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) h8)\n  have h12 : ∡ B C D = ∡ B A D + ↑π := by\n    rcases Real.Angle.two_zsmul_eq_iff.1 h9.symm with h13 | h13\n    · rw [h13] at h10\n      generalize (∡ B A D).sign = σ at h10 h11\n      exfalso\n      revert h10 h11\n      cases σ <;> decide +kernel\n    · exact h13\n  apply Real.injOn_cos ⟨EuclideanGeometry.angle_nonneg _ _ _, EuclideanGeometry.angle_le_pi _ _ _⟩ ⟨by positivity, by linarith [Real.pi_pos]⟩\n  rw [← EuclideanGeometry.cos_oangle_eq_cos_angle h6.symm h7.symm, h12, Real.Angle.cos_add_pi, EuclideanGeometry.cos_oangle_eq_cos_angle h4.symm h5.symm, EuclideanGeometry.angle_comm B A D, h3, ← Real.cos_pi_sub]\n  congr 1\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical ({A, B, C, D} : Set (EuclideanSpace ℝ (Fin 2)))) (h2 : line[ℝ, B, D].SOppSide A C) (h3 : ∠ D A B = 100 * π / 180), ∠ B C D = v1 * π / 180) → v1 = 80 := by\n  intro v1 h\n  have QA : ∀ x : ℝ, 0 < x → x < π → ∠ (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, Real.cos (x / 2) / Real.sin (x / 2)] !₂[-1, 0] = x := by\n    intro x q1 q2\n    have q3 : 0 < Real.sin (x / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)\n    have q4 := Real.sin_sq_add_cos_sq (x / 2)\n    have q5 : ∀ w : ℝ, w ^ 2 = 1 → ‖(!₂[w, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ !₂[0, Real.cos (x / 2) / Real.sin (x / 2)]‖ = 1 / Real.sin (x / 2) := by\n      intro w q6\n      rw [vsub_eq_sub, EuclideanSpace.norm_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)]\n      simp [Fin.sum_univ_two, sq_abs]\n      field_simp\n      nlinarith [q6]\n    rw [EuclideanGeometry.angle, InnerProductGeometry.angle, q5 1 (by norm_num), q5 (-1) (by norm_num)]\n    conv_rhs => rw [← Real.arccos_cos q1.le q2.le]\n    congr 1\n    simp [PiLp.inner_apply, Fin.sum_univ_two]\n    rw [show x = 2 * (x / 2) by ring, Real.cos_two_mul]\n    field_simp\n    nlinarith\n  have QC : ∀ x : ℝ, 0 < x → x < π → ∠ (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, -(Real.cos (x / 2) / Real.sin (x / 2))] !₂[1, 0] = x := by\n    intro x q1 q2\n    have q3 : 0 < Real.sin (x / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)\n    have q4 := Real.sin_sq_add_cos_sq (x / 2)\n    have q5 : ∀ w : ℝ, w ^ 2 = 1 → ‖(!₂[w, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ !₂[0, -(Real.cos (x / 2) / Real.sin (x / 2))]‖ = 1 / Real.sin (x / 2) := by\n      intro w q6\n      rw [vsub_eq_sub, EuclideanSpace.norm_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)]\n      simp [Fin.sum_univ_two, sq_abs]\n      field_simp\n      nlinarith [q6]\n    rw [EuclideanGeometry.angle, InnerProductGeometry.angle, q5 (-1) (by norm_num), q5 1 (by norm_num)]\n    conv_rhs => rw [← Real.arccos_cos q1.le q2.le]\n    congr 1\n    simp [PiLp.inner_apply, Fin.sum_univ_two]\n    rw [show x = 2 * (x / 2) by ring, Real.cos_two_mul]\n    field_simp\n    nlinarith\n  set y := Real.cos ((100 * π / 180) / 2) / Real.sin ((100 * π / 180) / 2) with gy\n  set z := Real.cos ((π - (100 * π / 180)) / 2) / Real.sin ((π - (100 * π / 180)) / 2) with gz\n  have p1 : 0 < Real.sin ((100 * π / 180) / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have p2 : 0 < Real.cos ((100 * π / 180) / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have p3 : 0 < y := div_pos p2 p1\n  have p6 : 0 < Real.sin ((π - (100 * π / 180)) / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have p7 : 0 < Real.cos ((π - (100 * π / 180)) / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have p5 : 0 < z := div_pos p7 p6\n  have p4 : y * z = 1 := by\n    rw [gy, gz, show (π - (100 * π / 180)) / 2 = π / 2 - (100 * π / 180) / 2 by ring, Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub]\n    rw [div_mul_div_comm, mul_comm (Real.cos _) (Real.sin _), div_self (mul_pos p1 p2).ne']\n  have g3 : (0 : EuclideanSpace ℝ (Fin 2)) ∈ line[ℝ, (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1, 0]] := by\n    convert AffineMap.lineMap_mem_affineSpan_pair (1 / 2 : ℝ) (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[1, 0] using 1\n    ext i\n    fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  have g4 : (!₂[0, y] : EuclideanSpace ℝ (Fin 2)) ∉ line[ℝ, (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1, 0]] := by\n    rw [mem_affineSpan_pair_iff_exists_lineMap_eq]\n    rintro ⟨r, g5⟩\n    have g6 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) g5\n    simp [AffineMap.lineMap_apply] at g6\n    linarith\n  have g2 : line[ℝ, (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1, 0]].SOppSide !₂[0, y] !₂[0, -z] := by\n    refine Sbtw.sOppSide_of_notMem_of_mem ⟨⟨y / (y + z), ⟨by positivity, by rw [div_le_one (by positivity)]; linarith⟩, ?_⟩, ?_, ?_⟩ g4 g3\n    · ext i\n      fin_cases i <;> simp [AffineMap.lineMap_apply]\n      field_simp\n      ring\n    · intro g7\n      have g8 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) g7\n      simp at g8\n      linarith\n    · intro g7\n      have g8 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) g7\n      simp at g8\n      linarith\n  have g9 : ∠ (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, y] !₂[-1, 0] = 100 * π / 180 := QA _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have g10 : ∠ (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, -z] !₂[1, 0] = (π - (100 * π / 180)) := QC _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have g1 : EuclideanGeometry.Cospherical ({!₂[0, y], !₂[-1, 0], !₂[0, -z], !₂[1, 0]} : Set (EuclideanSpace ℝ (Fin 2))) := by\n    refine ⟨!₂[0, (y - z) / 2], (y + z) / 2, ?_⟩\n    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n    rintro p (rfl | rfl | rfl | rfl) <;> rw [EuclideanSpace.dist_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)] <;> simp [Fin.sum_univ_two, Real.dist_eq, sq_abs] <;> nlinarith [p4]\n  have m20 := (h _ _ _ _ g1 g2 g9).symm.trans (t _ _ _ _ g1 g2 g9)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical ({A, B, C, D} : Set (EuclideanSpace ℝ (Fin 2)))) (h2 : line[ℝ, B, D].SOppSide A C) (h3 : ∠ D A B = 100 * π / 180), ∠ B C D = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "80"
+  ]
+ },
+ {
+  "stage": "21.15",
+  "lane": "parallel_then_cyclic_angle",
+  "seed": 5,
+  "question": "Close the theorem-precondition leaf for find the opposite angle angle_C of the cyclic quadrilateral. Facts: ABCD cyclic, angle_A=178°.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "cyclic_a_to_c_deg(n1)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical ({A, B, C, D} : Set (EuclideanSpace ℝ (Fin 2)))) (h2 : line[ℝ, B, D].SOppSide A C) (h3 : ∠ D A B = 178 * π / 180) : ∠ B C D = 2 * π / 180 := by\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  have h4 : A ≠ B := fun h5 => h2.left_notMem (h5 ▸ left_mem_affineSpan_pair ℝ B D)\n  have h5 : A ≠ D := fun h6 => h2.left_notMem (h6 ▸ right_mem_affineSpan_pair ℝ B D)\n  have h6 : C ≠ B := fun h7 => h2.right_notMem (h7 ▸ left_mem_affineSpan_pair ℝ B D)\n  have h7 : C ≠ D := fun h8 => h2.right_notMem (h8 ▸ right_mem_affineSpan_pair ℝ B D)\n  have h8 : B ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_of_ne h4.symm] at h3\n    linarith [Real.pi_pos]\n  have h9 := (h1.subset (by intro p q0; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at q0 ⊢; tauto : ({B, A, C, D} : Set (EuclideanSpace ℝ (Fin 2))) ⊆ {A, B, C, D})).two_zsmul_oangle_eq h4 h5 h6 h7\n  have h10 := h2.oangle_sign_eq_neg (left_mem_affineSpan_pair ℝ B D) (right_mem_affineSpan_pair ℝ B D)\n  have h11 : (∡ B A D).sign ≠ 0 := by\n    rw [Ne, EuclideanGeometry.oangle_sign_eq_zero_iff_collinear]\n    exact fun h12 => h2.left_notMem (h12.mem_affineSpan_of_mem_of_ne (by simp) (by simp) (by simp) h8)\n  have h12 : ∡ B C D = ∡ B A D + ↑π := by\n    rcases Real.Angle.two_zsmul_eq_iff.1 h9.symm with h13 | h13\n    · rw [h13] at h10\n      generalize (∡ B A D).sign = σ at h10 h11\n      exfalso\n      revert h10 h11\n      cases σ <;> decide +kernel\n    · exact h13\n  apply Real.injOn_cos ⟨EuclideanGeometry.angle_nonneg _ _ _, EuclideanGeometry.angle_le_pi _ _ _⟩ ⟨by positivity, by linarith [Real.pi_pos]⟩\n  rw [← EuclideanGeometry.cos_oangle_eq_cos_angle h6.symm h7.symm, h12, Real.Angle.cos_add_pi, EuclideanGeometry.cos_oangle_eq_cos_angle h4.symm h5.symm, EuclideanGeometry.angle_comm B A D, h3, ← Real.cos_pi_sub]\n  congr 1\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical ({A, B, C, D} : Set (EuclideanSpace ℝ (Fin 2)))) (h2 : line[ℝ, B, D].SOppSide A C) (h3 : ∠ D A B = 178 * π / 180), ∠ B C D = v1 * π / 180) → v1 = 2 := by\n  intro v1 h\n  have QA : ∀ x : ℝ, 0 < x → x < π → ∠ (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, Real.cos (x / 2) / Real.sin (x / 2)] !₂[-1, 0] = x := by\n    intro x q1 q2\n    have q3 : 0 < Real.sin (x / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)\n    have q4 := Real.sin_sq_add_cos_sq (x / 2)\n    have q5 : ∀ w : ℝ, w ^ 2 = 1 → ‖(!₂[w, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ !₂[0, Real.cos (x / 2) / Real.sin (x / 2)]‖ = 1 / Real.sin (x / 2) := by\n      intro w q6\n      rw [vsub_eq_sub, EuclideanSpace.norm_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)]\n      simp [Fin.sum_univ_two, sq_abs]\n      field_simp\n      nlinarith [q6]\n    rw [EuclideanGeometry.angle, InnerProductGeometry.angle, q5 1 (by norm_num), q5 (-1) (by norm_num)]\n    conv_rhs => rw [← Real.arccos_cos q1.le q2.le]\n    congr 1\n    simp [PiLp.inner_apply, Fin.sum_univ_two]\n    rw [show x = 2 * (x / 2) by ring, Real.cos_two_mul]\n    field_simp\n    nlinarith\n  have QC : ∀ x : ℝ, 0 < x → x < π → ∠ (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, -(Real.cos (x / 2) / Real.sin (x / 2))] !₂[1, 0] = x := by\n    intro x q1 q2\n    have q3 : 0 < Real.sin (x / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)\n    have q4 := Real.sin_sq_add_cos_sq (x / 2)\n    have q5 : ∀ w : ℝ, w ^ 2 = 1 → ‖(!₂[w, 0] : EuclideanSpace ℝ (Fin 2)) -ᵥ !₂[0, -(Real.cos (x / 2) / Real.sin (x / 2))]‖ = 1 / Real.sin (x / 2) := by\n      intro w q6\n      rw [vsub_eq_sub, EuclideanSpace.norm_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)]\n      simp [Fin.sum_univ_two, sq_abs]\n      field_simp\n      nlinarith [q6]\n    rw [EuclideanGeometry.angle, InnerProductGeometry.angle, q5 (-1) (by norm_num), q5 1 (by norm_num)]\n    conv_rhs => rw [← Real.arccos_cos q1.le q2.le]\n    congr 1\n    simp [PiLp.inner_apply, Fin.sum_univ_two]\n    rw [show x = 2 * (x / 2) by ring, Real.cos_two_mul]\n    field_simp\n    nlinarith\n  set y := Real.cos ((178 * π / 180) / 2) / Real.sin ((178 * π / 180) / 2) with gy\n  set z := Real.cos ((π - (178 * π / 180)) / 2) / Real.sin ((π - (178 * π / 180)) / 2) with gz\n  have p1 : 0 < Real.sin ((178 * π / 180) / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have p2 : 0 < Real.cos ((178 * π / 180) / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have p3 : 0 < y := div_pos p2 p1\n  have p6 : 0 < Real.sin ((π - (178 * π / 180)) / 2) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have p7 : 0 < Real.cos ((π - (178 * π / 180)) / 2) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have p5 : 0 < z := div_pos p7 p6\n  have p4 : y * z = 1 := by\n    rw [gy, gz, show (π - (178 * π / 180)) / 2 = π / 2 - (178 * π / 180) / 2 by ring, Real.cos_pi_div_two_sub, Real.sin_pi_div_two_sub]\n    rw [div_mul_div_comm, mul_comm (Real.cos _) (Real.sin _), div_self (mul_pos p1 p2).ne']\n  have g3 : (0 : EuclideanSpace ℝ (Fin 2)) ∈ line[ℝ, (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1, 0]] := by\n    convert AffineMap.lineMap_mem_affineSpan_pair (1 / 2 : ℝ) (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[1, 0] using 1\n    ext i\n    fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  have g4 : (!₂[0, y] : EuclideanSpace ℝ (Fin 2)) ∉ line[ℝ, (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1, 0]] := by\n    rw [mem_affineSpan_pair_iff_exists_lineMap_eq]\n    rintro ⟨r, g5⟩\n    have g6 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) g5\n    simp [AffineMap.lineMap_apply] at g6\n    linarith\n  have g2 : line[ℝ, (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1, 0]].SOppSide !₂[0, y] !₂[0, -z] := by\n    refine Sbtw.sOppSide_of_notMem_of_mem ⟨⟨y / (y + z), ⟨by positivity, by rw [div_le_one (by positivity)]; linarith⟩, ?_⟩, ?_, ?_⟩ g4 g3\n    · ext i\n      fin_cases i <;> simp [AffineMap.lineMap_apply]\n      field_simp\n      ring\n    · intro g7\n      have g8 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) g7\n      simp at g8\n      linarith\n    · intro g7\n      have g8 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) g7\n      simp at g8\n      linarith\n  have g9 : ∠ (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, y] !₂[-1, 0] = 178 * π / 180 := QA _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have g10 : ∠ (!₂[-1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, -z] !₂[1, 0] = (π - (178 * π / 180)) := QC _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have g1 : EuclideanGeometry.Cospherical ({!₂[0, y], !₂[-1, 0], !₂[0, -z], !₂[1, 0]} : Set (EuclideanSpace ℝ (Fin 2))) := by\n    refine ⟨!₂[0, (y - z) / 2], (y + z) / 2, ?_⟩\n    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n    rintro p (rfl | rfl | rfl | rfl) <;> rw [EuclideanSpace.dist_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by positivity)] <;> simp [Fin.sum_univ_two, Real.dist_eq, sq_abs] <;> nlinarith [p4]\n  have m20 := (h _ _ _ _ g1 g2 g9).symm.trans (t _ _ _ _ g1 g2 g9)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical ({A, B, C, D} : Set (EuclideanSpace ℝ (Fin 2)))) (h2 : line[ℝ, B, D].SOppSide A C) (h3 : ∠ D A B = 178 * π / 180), ∠ B C D = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "21.2",
+  "lane": "equal_angles",
+  "seed": 1,
+  "question": "prove A,B,C,D are cyclic and report central arc_AD=2*angle(ABD); first verify same-chord converse. Data: angle(ABD)=angle(ACD)=120°.",
+  "guess": "240°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_equal_angles_arc(n2)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : A ∈ s) (h2 : B ∈ s) (h3 : D ∈ s) (h4 : ∠ A B D = 120 * π / 180) (h5 : ∠ A C D = 120 * π / 180) (h6 : (o.oangle (A -ᵥ B) (D -ᵥ B)).sign = 1) (h7 : (o.oangle (A -ᵥ C) (D -ᵥ C)).sign = 1) : C ∈ s ∧ toIcoMod Real.two_pi_pos 0 (o.oangle (A -ᵥ s.center) (D -ᵥ s.center)).toReal = 240 * π / 180 := by\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨o⟩\n  have h8 : A ≠ B := by\n    intro k1\n    rw [k1, vsub_self, o.oangle_zero_left, Real.Angle.sign_zero] at h6\n    exact absurd h6 (by decide +kernel)\n  have h9 : D ≠ B := by\n    intro k1\n    rw [k1, vsub_self, o.oangle_zero_right, Real.Angle.sign_zero] at h6\n    exact absurd h6 (by decide +kernel)\n  have h10 : A ≠ D := by\n    intro k1\n    rw [k1, o.oangle_self, Real.Angle.sign_zero] at h6\n    exact absurd h6 (by decide +kernel)\n  have h11 : ∡ A B D = ∡ A C D := by\n    rw [EuclideanGeometry.oangle_eq_angle_of_sign_eq_one h6, EuclideanGeometry.oangle_eq_angle_of_sign_eq_one h7, h4, h5]\n  have h12 : ¬ Collinear ℝ {A, B, D} := fun (k1 : Collinear ℝ {A, B, D}) => absurd (h6.symm.trans (EuclideanGeometry.oangle_sign_eq_zero_iff_collinear.2 k1)) (by decide +kernel)\n  obtain ⟨c, r, h13⟩ := EuclideanGeometry.cospherical_of_two_zsmul_oangle_eq_of_not_collinear (congrArg ((2 : ℤ) • ·) h11) h12\n  refine ⟨?_, ?_⟩\n  · by_contra h14\n    have h15 : s ≠ ⟨c, r⟩ := fun (k1 : s = ⟨c, r⟩) => h14 (k1 ▸ EuclideanGeometry.mem_sphere.2 (h13 C (by simp)))\n    rcases EuclideanGeometry.eq_of_mem_sphere_of_mem_sphere_of_finrank_eq_two finrank_euclideanSpace_fin h15 h8 h1 h2 h3 (EuclideanGeometry.mem_sphere.2 (h13 A (by simp))) (EuclideanGeometry.mem_sphere.2 (h13 B (by simp))) (EuclideanGeometry.mem_sphere.2 (h13 D (by simp))) with h16 | h16\n    · exact h10 h16.symm\n    · exact h9 h16\n  · have h14 : o.oangle (A -ᵥ s.center) (D -ᵥ s.center) = ↑((2 : ℤ) • (120 * π / 180)) := by\n      rw [Real.Angle.coe_zsmul, ← h4, ← EuclideanGeometry.oangle_eq_angle_of_sign_eq_one h6]\n      exact EuclideanGeometry.Sphere.oangle_center_eq_two_zsmul_oangle h1 h2 h3 h8.symm h9.symm\n    rw [h14, toIcoMod_eq_iff]\n    obtain ⟨k, h15⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (Real.Angle.coe_toReal (↑((2 : ℤ) • (120 * π / 180)) : Real.Angle))\n    refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, k, ?_⟩\n    simp only [zsmul_eq_mul] at h15 ⊢\n    push_cast at h15 ⊢\n    linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : A ∈ s) (h2 : B ∈ s) (h3 : D ∈ s) (h4 : ∠ A B D = 120 * π / 180) (h5 : ∠ A C D = 120 * π / 180) (h6 : (o.oangle (A -ᵥ B) (D -ᵥ B)).sign = 1) (h7 : (o.oangle (A -ᵥ C) (D -ᵥ C)).sign = 1), C ∈ s ∧ toIcoMod Real.two_pi_pos 0 (o.oangle (A -ᵥ s.center) (D -ᵥ s.center)).toReal = v1 * π / 180) → v1 = 240 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  letI : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨o⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have k2 : ‖v‖ = 1 := by simp [v, EuclideanSpace.norm_eq]\n  have K1 : ∀ a b : ℝ, o.rotation (↑b) v - o.rotation (↑a) v = (2 * Real.sin ((b - a) / 2)) • o.rotation (↑((a + b) / 2 + π / 2)) v := by\n    intro a b\n    obtain ⟨m, d, rfl, rfl⟩ : ∃ m d : ℝ, a = m - d ∧ b = m + d := ⟨(a + b) / 2, (b - a) / 2, by ring, by ring⟩\n    rw [show (m + d - (m - d)) / 2 = d by ring, show (m - d + (m + d)) / 2 = m by ring]\n    simp only [o.rotation_apply, Real.Angle.cos_coe, Real.Angle.sin_coe, Real.cos_add, Real.cos_sub, Real.sin_add, Real.sin_sub, Real.cos_pi_div_two, Real.sin_pi_div_two]\n    module\n  have K2 : ∀ a b : ℝ, o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v) = ↑(b - a) := by\n    intro a b\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub]\n  have K3 : ∀ a : ℝ, o.rotation (↑a) v ∈ EuclideanGeometry.Sphere.mk (0 : EuclideanSpace ℝ (Fin 2)) 1 := by\n    intro a\n    rw [EuclideanGeometry.mem_sphere, dist_zero_right, LinearIsometryEquiv.norm_map, k2]\n  have K4 : ∀ a p r : ℝ, 0 < Real.sin ((p - a) / 2) → 0 < Real.sin ((r - a) / 2) → o.oangle (o.rotation (↑p) v -ᵥ o.rotation (↑a) v) (o.rotation (↑r) v -ᵥ o.rotation (↑a) v) = ↑((r - p) / 2) := by\n    intro a p r k3 k4\n    rw [vsub_eq_sub, vsub_eq_sub, K1, K1, o.oangle_smul_left_of_pos _ _ (by linarith), o.oangle_smul_right_of_pos _ _ (by linarith), K2]\n    congr 1\n    ring\n  have K5 : ∀ a b : ℝ, 0 < Real.sin ((b - a) / 2) → o.rotation (↑b) v ≠ o.rotation (↑a) v := by\n    intro a b k3 k4\n    have k5 := K1 a b\n    rw [k4, sub_self, eq_comm, smul_eq_zero] at k5\n    rcases k5 with k5 | k5\n    · linarith\n    · exact k1 ((LinearIsometryEquiv.map_eq_zero_iff _).1 k5)\n  have S : ∀ x : ℝ, 0 < x → x < π → 0 < Real.sin x := fun _ => Real.sin_pos_of_pos_of_lt_pi\n  have SG : ∀ x : ℝ, 0 < x → x < π → (↑x : Real.Angle).sign = 1 := by\n    intro x k3 k4\n    apply Real.Angle.toReal_mem_Ioo_iff_sign_pos.1\n    rw [Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩]\n    exact ⟨k3, k4⟩\n  have m1 := K3 0\n  have m2 := K3 (2 * (120 * π / 180) / 2 - π)\n  have m3 := K3 (2 * (120 * π / 180))\n  have m4 : ∠ (o.rotation (↑(0 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) / 2 - π : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) : ℝ)) v) = 120 * π / 180 := by\n    have k9 : ∡ (o.rotation (↑(0 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) / 2 - π : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) : ℝ)) v) = ↑((2 * (120 * π / 180) - 0) / 2) := K4 _ _ _ (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])) (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))\n    rw [EuclideanGeometry.angle_eq_abs_oangle_toReal (K5 (2 * (120 * π / 180) / 2 - π) 0 (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))) (K5 (2 * (120 * π / 180) / 2 - π) (2 * (120 * π / 180)) (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))), k9, Real.Angle.abs_toReal_coe_eq_self_iff.2 ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩]\n    ring\n  have m5 : ∠ (o.rotation (↑(0 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) / 4 - π / 2 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) : ℝ)) v) = 120 * π / 180 := by\n    have k9 : ∡ (o.rotation (↑(0 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) / 4 - π / 2 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) : ℝ)) v) = ↑((2 * (120 * π / 180) - 0) / 2) := K4 _ _ _ (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])) (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))\n    rw [EuclideanGeometry.angle_eq_abs_oangle_toReal (K5 (2 * (120 * π / 180) / 4 - π / 2) 0 (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))) (K5 (2 * (120 * π / 180) / 4 - π / 2) (2 * (120 * π / 180)) (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))), k9, Real.Angle.abs_toReal_coe_eq_self_iff.2 ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩]\n    ring\n  have m6 : (o.oangle (o.rotation (↑(0 : ℝ)) v -ᵥ o.rotation (↑(2 * (120 * π / 180) / 2 - π : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) : ℝ)) v -ᵥ o.rotation (↑(2 * (120 * π / 180) / 2 - π : ℝ)) v)).sign = 1 := by\n    rw [K4 _ _ _ (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])) (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))]\n    exact SG _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have m7 : (o.oangle (o.rotation (↑(0 : ℝ)) v -ᵥ o.rotation (↑(2 * (120 * π / 180) / 4 - π / 2 : ℝ)) v) (o.rotation (↑(2 * (120 * π / 180) : ℝ)) v -ᵥ o.rotation (↑(2 * (120 * π / 180) / 4 - π / 2 : ℝ)) v)).sign = 1 := by\n    rw [K4 _ _ _ (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])) (S _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos]))]\n    exact SG _ (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ _ _ m1 m2 m3 m4 m5 m6 m7).2.symm.trans (t o _ _ _ _ _ m1 m2 m3 m4 m5 m6 m7).2\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : A ∈ s) (h2 : B ∈ s) (h3 : D ∈ s) (h4 : ∠ A B D = 120 * π / 180) (h5 : ∠ A C D = 120 * π / 180) (h6 : (o.oangle (A -ᵥ B) (D -ᵥ B)).sign = 1) (h7 : (o.oangle (A -ᵥ C) (D -ᵥ C)).sign = 1), C ∈ s ∧ toIcoMod Real.two_pi_pos 0 (o.oangle (A -ᵥ s.center) (D -ᵥ s.center)).toReal = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "240"
+  ]
+ },
+ {
+  "stage": "21.2",
+  "lane": "equal_products",
+  "seed": 5,
+  "question": "Verify incidence/angle legality before you prove A,B,C,D are cyclic and report the common power PA*PB. Facts: PA=10, PB=10, PC=10, PD=10.",
+  "guess": "100",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_converse_power(n1, n2, n3, n4)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A P B = π) (h2 : ∠ C P D = π) (h3 : ¬ Collinear ℝ {A, P, C}) (h4 : dist A P = 10) (h5 : dist B P = 10) (h6 : dist C P = 10) (h7 : dist D P = 10) : EuclideanGeometry.Cospherical {A, B, C, D} ∧ dist A P * dist B P = 100 := by\n  refine ⟨EuclideanGeometry.cospherical_of_mul_dist_eq_mul_dist_of_angle_eq_pi (by norm_num [h4, h5, h6, h7]) h1 h2 h3, ?_⟩\n  norm_num [h4, h5]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A P B = π) (h2 : ∠ C P D = π) (h3 : ¬ Collinear ℝ {A, P, C}) (h4 : dist A P = 10) (h5 : dist B P = 10) (h6 : dist C P = 10) (h7 : dist D P = 10), EuclideanGeometry.Cospherical {A, B, C, D} ∧ dist A P * dist B P = v1) → v1 = 100 := by\n  intro v1 h\n  have k1 : ∠ (!₂[-10, 0] : EuclideanSpace ℝ (Fin 2)) 0 !₂[10, 0] = π := by\n    rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_eq_pi_iff]\n    refine ⟨by simp, -1, by norm_num, by ext i; fin_cases i <;> norm_num⟩\n  have k2 : ∠ (!₂[0, -10] : EuclideanSpace ℝ (Fin 2)) 0 !₂[0, 10] = π := by\n    rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_eq_pi_iff]\n    refine ⟨by simp, -1, by norm_num, by ext i; fin_cases i <;> norm_num⟩\n  have k3 : ¬ Collinear ℝ {(!₂[-10, 0] : EuclideanSpace ℝ (Fin 2)), 0, !₂[0, -10]} := by\n    have k8 : ∠ (!₂[-10, 0] : EuclideanSpace ℝ (Fin 2)) 0 !₂[0, -10] = π / 2 := by\n      rw [EuclideanGeometry.angle, ← InnerProductGeometry.inner_eq_zero_iff_angle_eq_pi_div_two]\n      simp [PiLp.inner_apply, Fin.sum_univ_two]\n    rw [EuclideanGeometry.collinear_iff_eq_or_eq_or_angle_eq_zero_or_angle_eq_pi]\n    rintro (k9 | k9 | k9 | k9)\n    · have k10 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) k9\n      norm_num at k10\n    · have k10 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) k9\n      norm_num at k10\n    · rw [k8] at k9; linarith [Real.pi_pos]\n    · rw [k8] at k9; linarith [Real.pi_pos]\n  have k4 : dist (!₂[-10, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 10 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k5 : dist (!₂[10, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 10 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k6 : dist (!₂[0, -10] : EuclideanSpace ℝ (Fin 2)) 0 = 10 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k7 : dist (!₂[0, 10] : EuclideanSpace ℝ (Fin 2)) 0 = 10 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ _ _ _ k1 k2 k3 k4 k5 k6 k7).2.symm.trans (t _ _ _ _ _ k1 k2 k3 k4 k5 k6 k7).2\ntheorem ht : type_of% (fun v1 => ∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : ∠ A P B = π) (h2 : ∠ C P D = π) (h3 : ¬ Collinear ℝ {A, P, C}) (h4 : dist A P = 10) (h5 : dist B P = 10) (h6 : dist C P = 10) (h7 : dist D P = 10), EuclideanGeometry.Cospherical {A, B, C, D} ∧ dist A P * dist B P = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100"
+  ]
+ },
+ {
+  "stage": "21.3",
+  "lane": "parallel_boundary",
+  "seed": 7,
+  "question": "Handle the boundary checks, then prove l parallel m and report the same-side interior angle 180-theta. Data: angle(l,t)=angle(m,t)=2°.",
+  "guess": "178°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_parallel_equal_angles(n2)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m t : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 2 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle m t).toReal = 2 * π / 180) : (2 : ℤ) • o.oangle l m = 0 ∧ toIcoMod Real.pi_pos 0 (o.oangle t m).toReal = 178 * π / 180 := by\n  have h3 : l ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_left, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h1\n    linarith [Real.pi_pos]\n  have h4 : t ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_right, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h1\n    linarith [Real.pi_pos]\n  have h5 : m ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_left, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h2\n    linarith [Real.pi_pos]\n  obtain ⟨-, z1, h6⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h1\n  obtain ⟨-, z2, h7⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h2\n  obtain ⟨k, h8⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (show ((o.oangle t m).toReal : Real.Angle) = ↑(-(o.oangle m t).toReal) by rw [Real.Angle.coe_neg, Real.Angle.coe_toReal, Real.Angle.coe_toReal, o.oangle_rev])\n  have h9 : (o.oangle t m).toReal = 178 * π / 180 + ((2 * k - z2 - 1 : ℤ) : ℝ) * π := by\n    push_cast [zsmul_eq_mul] at h7 ⊢\n    linear_combination h8 - h7\n  refine ⟨?_, ?_⟩\n  · rw [← o.oangle_add h3 h4 h5, ← Real.Angle.coe_toReal (o.oangle l t), ← Real.Angle.coe_toReal (o.oangle t m), h6, h9, ← Real.Angle.coe_add, ← Real.Angle.coe_zsmul, Real.Angle.coe_eq_zero_iff]\n    exact ⟨z1 + 2 * k - z2, by push_cast [zsmul_eq_mul]; ring⟩\n  · rw [toIcoMod_eq_iff, h9]\n    exact ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, 2 * k - z2 - 1, by push_cast [zsmul_eq_mul]; ring⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m t : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 2 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle m t).toReal = 2 * π / 180), (2 : ℤ) • o.oangle l m = 0 ∧ toIcoMod Real.pi_pos 0 (o.oangle t m).toReal = v1 * π / 180) → v1 = 178 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 := K (0) (2 * π / 180) (2 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ m1 m1).2.symm.trans (t o _ _ _ m1 m1).2\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m t : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 2 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle m t).toReal = 2 * π / 180), (2 : ℤ) • o.oangle l m = 0 ∧ toIcoMod Real.pi_pos 0 (o.oangle t m).toReal = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "178"
+  ]
+ },
+ {
+  "stage": "21.3",
+  "lane": "tangent_boundary",
+  "seed": 1,
+  "question": "prove PA is tangent from the secant boundary and report PA; first verify tangent-secant power. Data: PB=25, PC=100.",
+  "guess": "50",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_tangent_length_from_secant(n1, n2)",
+  "body": "import Mathlib\ntheorem t (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (P A B C : EuclideanSpace ℝ (Fin 2)) (h1 : B ∈ s) (h2 : C ∈ s) (h3 : P ∈ line[ℝ, B, C]) (h4 : s.IsTangentAt A line[ℝ, P, A]) (h5 : dist P B = 25) (h6 : dist P C = 100) : dist P A = 50 := by\n  have h7 := EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant h1 h2 h3 h4\n  rw [h5, h6] at h7\n  nlinarith [dist_nonneg (x := P) (y := A)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (P A B C : EuclideanSpace ℝ (Fin 2)) (h1 : B ∈ s) (h2 : C ∈ s) (h3 : P ∈ line[ℝ, B, C]) (h4 : s.IsTangentAt A line[ℝ, P, A]) (h5 : dist P B = 25) (h6 : dist P C = 100), dist P A = v1) → v1 = 50 := by\n  intro v1 h\n  have h1 : (!₂[25, 0] : EuclideanSpace ℝ (Fin 2)) ∈ (EuclideanGeometry.Sphere.mk (!₂[125 / 2, 50] : EuclideanSpace ℝ (Fin 2)) (125 / 2 : ℝ)) := by\n    rw [EuclideanGeometry.mem_sphere]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h2 : (!₂[100, 0] : EuclideanSpace ℝ (Fin 2)) ∈ (EuclideanGeometry.Sphere.mk (!₂[125 / 2, 50] : EuclideanSpace ℝ (Fin 2)) (125 / 2 : ℝ)) := by\n    rw [EuclideanGeometry.mem_sphere]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h3 : (0 : EuclideanSpace ℝ (Fin 2)) ∈ line[ℝ, !₂[25, 0], !₂[100, 0]] := by\n    convert AffineMap.lineMap_mem_affineSpan_pair (-1 / 3 : ℝ) (!₂[25, 0] : EuclideanSpace ℝ (Fin 2)) !₂[100, 0] using 1\n    ext i; fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  have h0 : (!₂[0, 50] : EuclideanSpace ℝ (Fin 2)) ∈ (EuclideanGeometry.Sphere.mk (!₂[125 / 2, 50] : EuclideanSpace ℝ (Fin 2)) (125 / 2 : ℝ)) := by\n    rw [EuclideanGeometry.mem_sphere]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h4 : (EuclideanGeometry.Sphere.mk (!₂[125 / 2, 50] : EuclideanSpace ℝ (Fin 2)) (125 / 2 : ℝ)).IsTangentAt !₂[0, 50] line[ℝ, 0, !₂[0, 50]] := by\n    rw [EuclideanGeometry.Sphere.isTangentAt_iff_dist_sq_eq_power h0, EuclideanGeometry.Sphere.power]\n    rw [EuclideanSpace.dist_eq, EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]\n    norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]\n  have h5 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[0, 50] = 50 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h6 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[25, 0] = 25 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h8 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[100, 0] = 100 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ _ _ _ h1 h2 h3 h4 h6 h8).symm.trans (t _ _ _ _ _ h1 h2 h3 h4 h6 h8)\ntheorem ht : type_of% (fun v1 => ∀ (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (P A B C : EuclideanSpace ℝ (Fin 2)) (h1 : B ∈ s) (h2 : C ∈ s) (h3 : P ∈ line[ℝ, B, C]) (h4 : s.IsTangentAt A line[ℝ, P, A]) (h5 : dist P B = 25) (h6 : dist P C = 100), dist P A = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "50"
+  ]
+ },
+ {
+  "stage": "21.4",
+  "lane": "point_on_circle",
+  "seed": 5,
+  "question": "Close the theorem-precondition leaf for construct a witness point X on the circle and report its radius R=diameter/2. Facts: diameter=2,000.",
+  "guess": "1,000",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_diameter_radius(n2)",
+  "body": "import Mathlib\ntheorem t (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (A B : EuclideanSpace ℝ (Fin 2)) (h1 : s.IsDiameter A B) (h2 : dist A B = 2000) : s.radius = 1000 := by\n  have h3 := h1.dist_left_right\n  rw [h2] at h3\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (A B : EuclideanSpace ℝ (Fin 2)) (h1 : s.IsDiameter A B) (h2 : dist A B = 2000), s.radius = v1) → v1 = 1000 := by\n  intro v1 h\n  have k1 : (EuclideanGeometry.Sphere.mk (midpoint ℝ (0 : EuclideanSpace ℝ (Fin 2)) !₂[2000, 0]) (1000 : ℝ)).IsDiameter 0 !₂[2000, 0] := by\n    refine EuclideanGeometry.Sphere.isDiameter_iff_left_mem_and_midpoint_eq_center.2 ⟨?_, rfl⟩\n    rw [EuclideanGeometry.mem_sphere]\n    show dist (0 : EuclideanSpace ℝ (Fin 2)) (midpoint ℝ (0 : EuclideanSpace ℝ (Fin 2)) !₂[2000, 0]) = (1000 : ℝ)\n    rw [dist_left_midpoint]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k2 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[2000, 0] = 2000 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ _ k1 k2).symm.trans (t _ _ _ k1 k2)\ntheorem ht : type_of% (fun v1 => ∀ (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (A B : EuclideanSpace ℝ (Fin 2)) (h1 : s.IsDiameter A B) (h2 : dist A B = 2000), s.radius = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1000"
+  ]
+ },
+ {
+  "stage": "21.4",
+  "lane": "point_on_line",
+  "seed": 1,
+  "question": "construct midpoint X of AB and report AX=AB/2; first verify line membership. Data: AB=202.",
+  "guess": "101",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_midpoint_half(n2)",
+  "body": "import Mathlib\ntheorem t (A B : EuclideanSpace ℝ (Fin 2)) (h1 : dist A B = 202) : dist A (midpoint ℝ A B) = 101 := by\n  rw [dist_left_midpoint, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B : EuclideanSpace ℝ (Fin 2)) (h1 : dist A B = 202), dist A (midpoint ℝ A B) = v1) → v1 = 101 := by\n  intro v1 h\n  have k1 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[202, 0] = 202 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ k1).symm.trans (t _ _ k1)\ntheorem ht : type_of% (fun v1 => ∀ (A B : EuclideanSpace ℝ (Fin 2)) (h1 : dist A B = 202), dist A (midpoint ℝ A B) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "101"
+  ]
+ },
+ {
+  "stage": "21.5",
+  "lane": "parallel_through_point",
+  "seed": 2,
+  "question": "construct through P a line m parallel to l and report the same-side interior angle; first verify copied corresponding angle. Data: angle(l,t)=1°.",
+  "guess": "179°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_parallel_supplement(n1)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m t : EuclideanSpace ℝ (Fin 2)) (h1 : m ≠ 0) (h2 : (2 : ℤ) • o.oangle l m = 0) (h3 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 1 * π / 180) : toIcoMod Real.pi_pos 0 (o.oangle t m).toReal = 179 * π / 180 := by\n  have h4 : l ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_left, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h3\n    linarith [Real.pi_pos]\n  have h5 : t ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_right, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h3\n    linarith [Real.pi_pos]\n  obtain ⟨-, z1, h6⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h3\n  rw [toIcoMod_eq_iff]\n  rcases Real.Angle.two_zsmul_eq_zero_iff.1 h2 with h7 | h7\n  · obtain ⟨k, h8⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (show ((o.oangle t m).toReal : Real.Angle) = ↑(-(o.oangle l t).toReal) by rw [Real.Angle.coe_toReal, Real.Angle.coe_neg, Real.Angle.coe_toReal, ← o.oangle_add h5 h4 h1, h7, add_zero, o.oangle_rev])\n    refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, 2 * k - z1 - 1, ?_⟩\n    push_cast [zsmul_eq_mul] at h6 ⊢\n    linear_combination h8 - h6\n  · obtain ⟨k, h8⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (show ((o.oangle t m).toReal : Real.Angle) = ↑(-(o.oangle l t).toReal + π) by rw [Real.Angle.coe_toReal, Real.Angle.coe_add, Real.Angle.coe_neg, Real.Angle.coe_toReal, ← o.oangle_add h5 h4 h1, h7, o.oangle_rev])\n    refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, 2 * k - z1, ?_⟩\n    push_cast [zsmul_eq_mul] at h6 ⊢\n    linear_combination h8 - h6",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m t : EuclideanSpace ℝ (Fin 2)) (h1 : m ≠ 0) (h2 : (2 : ℤ) • o.oangle l m = 0) (h3 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 1 * π / 180), toIcoMod Real.pi_pos 0 (o.oangle t m).toReal = v1 * π / 180) → v1 = 179 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 : o.rotation (↑(0 : ℝ)) v ≠ 0 := by simpa using k1\n  have m2 : (2 : ℤ) • o.oangle (o.rotation (↑(0 : ℝ)) v) (o.rotation (↑(0 : ℝ)) v) = 0 := by rw [o.oangle_self, smul_zero]\n  have m3 := K (0) (1 * π / 180) (1 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ m1 m2 m3).symm.trans (t o _ _ _ m1 m2 m3)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (l m t : EuclideanSpace ℝ (Fin 2)) (h1 : m ≠ 0) (h2 : (2 : ℤ) • o.oangle l m = 0) (h3 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 1 * π / 180), toIcoMod Real.pi_pos 0 (o.oangle t m).toReal = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "179"
+  ]
+ },
+ {
+  "stage": "21.5",
+  "lane": "perpendicular_foot",
+  "seed": 5,
+  "question": "Close the theorem-precondition leaf for construct the perpendicular foot H from P to l and report angle(PH,t). Facts: angle(PH,l)=90°, angle(l,t)=91°.",
+  "guess": "1°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_line_angle_chain(n1, n2)",
+  "body": "import Mathlib\nopen Real\ntheorem t [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (PH l t : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle PH l).toReal = 90 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 91 * π / 180) : toIcoMod Real.pi_pos 0 (o.oangle PH t).toReal = 1 * π / 180 := by\n  have h3 : PH ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_left, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h1\n    linarith [Real.pi_pos]\n  have h4 : l ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_right, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h1\n    linarith [Real.pi_pos]\n  have h5 : t ≠ 0 := by\n    intro h0\n    rw [h0, o.oangle_zero_right, Real.Angle.toReal_zero, (toIcoMod_eq_self Real.pi_pos).2 ⟨le_rfl, by simp [Real.pi_pos]⟩] at h2\n    linarith [Real.pi_pos]\n  obtain ⟨-, z1, h6⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h1\n  obtain ⟨-, z2, h7⟩ := (toIcoMod_eq_iff Real.pi_pos).1 h2\n  obtain ⟨k, h8⟩ := Real.Angle.angle_eq_iff_two_pi_dvd_sub.1 (show ((o.oangle PH t).toReal : Real.Angle) = ↑((o.oangle PH l).toReal + (o.oangle l t).toReal) by rw [Real.Angle.coe_add, Real.Angle.coe_toReal, Real.Angle.coe_toReal, Real.Angle.coe_toReal, o.oangle_add h3 h4 h5])\n  rw [toIcoMod_eq_iff]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, z1 + z2 + 2 * k + 1, ?_⟩\n  push_cast [zsmul_eq_mul] at h6 h7 ⊢\n  linear_combination h8 + h6 + h7",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (PH l t : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle PH l).toReal = 90 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 91 * π / 180), toIcoMod Real.pi_pos 0 (o.oangle PH t).toReal = v1 * π / 180) → v1 = 1 := by\n  intro v1 h\n  have i1 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨finrank_euclideanSpace_fin⟩\n  obtain ⟨o⟩ : Nonempty (Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) := ⟨(EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation⟩\n  set v : EuclideanSpace ℝ (Fin 2) := !₂[1, 0]\n  have k1 : v ≠ 0 := by\n    intro k\n    have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k\n    simp [v] at k2\n  have K : ∀ a b c : ℝ, b - a = c → 0 ≤ c → c < π → toIcoMod Real.pi_pos 0 (o.oangle (o.rotation (↑a) v) (o.rotation (↑b) v)).toReal = c := by\n    intro a b c k2 k3 k4\n    rw [o.oangle_rotation_left (by simpa using k1) (by simpa using k1), o.oangle_rotation_right k1 (by simpa using k1), o.oangle_self, zero_add, ← Real.Angle.coe_sub, k2, Real.Angle.toReal_coe_eq_self_iff.2 ⟨by linarith, k4.le⟩, toIcoMod_eq_self]\n    exact ⟨k3, by linarith⟩\n  have m1 := K (0) (90 * π / 180) (90 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m2 := K (90 * π / 180) (90 * π / 180 + 91 * π / 180) (91 * π / 180) (by ring) (by positivity) (by linarith [Real.pi_pos])\n  have m20 := (h o _ _ _ m1 m2).symm.trans (t o _ _ _ m1 m2)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ [Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2)] (o : Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)) (PH l t : EuclideanSpace ℝ (Fin 2)) (h1 : toIcoMod Real.pi_pos 0 (o.oangle PH l).toReal = 90 * π / 180) (h2 : toIcoMod Real.pi_pos 0 (o.oangle l t).toReal = 91 * π / 180), toIcoMod Real.pi_pos 0 (o.oangle PH t).toReal = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "21.6",
+  "lane": "angle_from_pairs",
+  "seed": 7,
+  "question": "In the complex plane, B−A=2·e^{i·30°} and D−C=3·e^{i·180°}. Find the angle of the spiral similarity that sends A to C and B to D.",
+  "guess": "150°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_spiral_angle(n1, n2, n3, n4)",
+  "body": "import Mathlib\nopen Real\ntheorem t (A B C D : ℂ) (h1 : B - A = 2 * Complex.exp (↑(30 * π / 180) * Complex.I)) (h2 : D - C = 3 * Complex.exp (↑(180 * π / 180) * Complex.I)) : toIcoMod Real.two_pi_pos 0 (Complex.arg ((D - C) / (B - A))) = 150 * π / 180 := by\n  rw [h1, h2, mul_div_mul_comm, ← Complex.exp_sub, ← sub_mul, ← Complex.ofReal_sub, show (3 : ℂ) / 2 = ((3 / 2 : ℝ) : ℂ) by push_cast; ring, Complex.arg_real_mul _ (by norm_num), Complex.arg_exp_mul_I]\n  obtain ⟨-, k, h3⟩ := (toIocMod_eq_iff Real.two_pi_pos (a := -π) (b := (180 * π / 180) - (30 * π / 180))).1 rfl\n  rw [toIcoMod_eq_iff]\n  refine ⟨⟨by positivity, by linarith [Real.pi_pos]⟩, -k, ?_⟩\n  push_cast [zsmul_eq_mul] at h3 ⊢\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D : ℂ) (h1 : B - A = 2 * Complex.exp (↑(30 * π / 180) * Complex.I)) (h2 : D - C = 3 * Complex.exp (↑(180 * π / 180) * Complex.I)), toIcoMod Real.two_pi_pos 0 (Complex.arg ((D - C) / (B - A))) = v1 * π / 180) → v1 = 150 := by\n  intro v1 h\n  have k1 : (2 * Complex.exp (↑(30 * π / 180) * Complex.I)) - 0 = 2 * Complex.exp (↑(30 * π / 180) * Complex.I) := sub_zero _\n  have k2 : (3 * Complex.exp (↑(180 * π / 180) * Complex.I)) - 0 = 3 * Complex.exp (↑(180 * π / 180) * Complex.I) := sub_zero _\n  have m20 := (h _ _ _ _ k1 k2).symm.trans (t _ _ _ _ k1 k2)\n  exact mul_right_cancel₀ Real.pi_ne_zero (by linarith)\ntheorem ht : type_of% (fun v1 => ∀ (A B C D : ℂ) (h1 : B - A = 2 * Complex.exp (↑(30 * π / 180) * Complex.I)) (h2 : D - C = 3 * Complex.exp (↑(180 * π / 180) * Complex.I)), toIcoMod Real.two_pi_pos 0 (Complex.arg ((D - C) / (B - A))) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "150"
+  ]
+ },
+ {
+  "stage": "21.6",
+  "lane": "scale_from_sides",
+  "seed": 1,
+  "question": "find the spiral similarity scale; first verify corresponding segment identification. Data: AB=101, CD=101.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_similarity_scale(n1, n2)",
+  "body": "import Mathlib\ntheorem t (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) (k : ℝ) (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : ∀ x y : EuclideanSpace ℝ (Fin 2), dist (f x) (f y) = k * dist x y) (h2 : f A = C) (h3 : f B = D) (h4 : dist A B = 101) (h5 : dist C D = 101) : k = 1 := by\n  have h6 := h1 A B\n  rw [h2, h3, h4, h5] at h6\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) (k : ℝ) (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : ∀ x y : EuclideanSpace ℝ (Fin 2), dist (f x) (f y) = k * dist x y) (h2 : f A = C) (h3 : f B = D) (h4 : dist A B = 101) (h5 : dist C D = 101), k = v1) → v1 = 1 := by\n  intro v1 h\n  have k1 : ∀ x y : EuclideanSpace ℝ (Fin 2), dist ((1 : ℝ) • x) ((1 : ℝ) • y) = 1 * dist x y := by\n    intro x y\n    rw [dist_smul₀, Real.norm_of_nonneg (by norm_num)]\n  have k2 : dist (0 : EuclideanSpace ℝ (Fin 2)) (EuclideanSpace.single 0 101) = 101 := by simp\n  have k3 : dist ((1 : ℝ) • (0 : EuclideanSpace ℝ (Fin 2))) ((1 : ℝ) • EuclideanSpace.single 0 101) = 101 := by\n    rw [k1, k2]\n    norm_num\n  exact (h _ _ _ _ _ _ k1 rfl rfl k2 k3).symm.trans (t _ _ _ _ _ _ k1 rfl rfl k2 k3)\ntheorem ht : type_of% (fun v1 => ∀ (f : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) (k : ℝ) (A B C D : EuclideanSpace ℝ (Fin 2)) (h1 : ∀ x y : EuclideanSpace ℝ (Fin 2), dist (f x) (f y) = k * dist x y) (h2 : f A = C) (h3 : f B = D) (h4 : dist A B = 101) (h5 : dist C D = 101), k = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "21.8",
+  "lane": "anti_simson_projection",
+  "seed": 5,
+  "question": "Verify incidence/angle legality before you construct the directed pedal feet on the Simson line and report foot X. Facts: A=(0,0), B=(4,0), C=(0,6), P=(4,6).",
+  "guess": "(16/13,54/13)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_perpendicular_foot(n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t : (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 6]] !₂[4, 6] : EuclideanSpace ℝ (Fin 2)) = !₂[16 / 13, 54 / 13] := by\n  rw [EuclideanGeometry.coe_orthogonalProjection_eq_iff_mem, direction_affineSpan, vectorSpan_pair, Submodule.mem_orthogonal_singleton_iff_inner_right]\n  refine ⟨?_, ?_⟩\n  · convert AffineMap.lineMap_mem_affineSpan_pair (9 / 13 : ℝ) (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, 6] using 1\n    ext i\n    fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  · norm_num [PiLp.inner_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), ((EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 6]] !₂[4, 6] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) → v1 = 16 / 13 ∧ v2 = 54 / 13 := by\n  intro v1 v2 h\n  have k1 := h.symm.trans t\n  exact ⟨by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k1, by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) k1⟩\ntheorem ht : type_of% (fun v1 v2 => (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 6]] !₂[4, 6] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16 / 13",
+   "54 / 13"
+  ]
+ },
+ {
+  "stage": "21.8",
+  "lane": "directed_feet_order",
+  "seed": 9,
+  "question": "Construct the needed witness and track the directed foot order, project P onto BC, and report foot X. Facts: A=(0,0), B=(4,0), C=(0,6), P=(4,6).",
+  "guess": "(16/13,54/13)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_perpendicular_foot(n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t : (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 6]] !₂[4, 6] : EuclideanSpace ℝ (Fin 2)) = !₂[16 / 13, 54 / 13] := by\n  rw [EuclideanGeometry.coe_orthogonalProjection_eq_iff_mem, direction_affineSpan, vectorSpan_pair, Submodule.mem_orthogonal_singleton_iff_inner_right]\n  refine ⟨?_, ?_⟩\n  · convert AffineMap.lineMap_mem_affineSpan_pair (9 / 13 : ℝ) (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, 6] using 1\n    ext i\n    fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  · norm_num [PiLp.inner_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), ((EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 6]] !₂[4, 6] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) → v1 = 16 / 13 ∧ v2 = 54 / 13 := by\n  intro v1 v2 h\n  have k1 := h.symm.trans t\n  exact ⟨by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k1, by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) k1⟩\ntheorem ht : type_of% (fun v1 v2 => (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 6]] !₂[4, 6] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16 / 13",
+   "54 / 13"
+  ]
+ },
+ {
+  "stage": "21.8",
+  "lane": "pedal_collinearity_boundary",
+  "seed": 1,
+  "question": "Construct the needed witness and construct the pedal feet, project P onto BC, and report foot X. Facts: A=(0,0), B=(2,0), C=(0,1), P=(2,1).",
+  "guess": "(8/5,1/5)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_perpendicular_foot(n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t : (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[2, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 1]] !₂[2, 1] : EuclideanSpace ℝ (Fin 2)) = !₂[8 / 5, 1 / 5] := by\n  rw [EuclideanGeometry.coe_orthogonalProjection_eq_iff_mem, direction_affineSpan, vectorSpan_pair, Submodule.mem_orthogonal_singleton_iff_inner_right]\n  refine ⟨?_, ?_⟩\n  · convert AffineMap.lineMap_mem_affineSpan_pair (1 / 5 : ℝ) (!₂[2, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, 1] using 1\n    ext i\n    fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  · norm_num [PiLp.inner_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), ((EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[2, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 1]] !₂[2, 1] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) → v1 = 8 / 5 ∧ v2 = 1 / 5 := by\n  intro v1 v2 h\n  have k1 := h.symm.trans t\n  exact ⟨by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k1, by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) k1⟩\ntheorem ht : type_of% (fun v1 v2 => (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[2, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 1]] !₂[2, 1] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8 / 5",
+   "1 / 5"
+  ]
+ },
+ {
+  "stage": "21.8",
+  "lane": "simson_line",
+  "seed": 2,
+  "question": "construct the pedal feet, project P onto BC, and report foot X; first verify P on circumcircle. Data: A=(0,0), B=(4,0), C=(0,2), P=(4,2).",
+  "guess": "(16/5,2/5)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_perpendicular_foot(n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t : (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 2]] !₂[4, 2] : EuclideanSpace ℝ (Fin 2)) = !₂[16 / 5, 2 / 5] := by\n  rw [EuclideanGeometry.coe_orthogonalProjection_eq_iff_mem, direction_affineSpan, vectorSpan_pair, Submodule.mem_orthogonal_singleton_iff_inner_right]\n  refine ⟨?_, ?_⟩\n  · convert AffineMap.lineMap_mem_affineSpan_pair (1 / 5 : ℝ) (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)) !₂[0, 2] using 1\n    ext i\n    fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  · norm_num [PiLp.inner_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), ((EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 2]] !₂[4, 2] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) → v1 = 16 / 5 ∧ v2 = 2 / 5 := by\n  intro v1 v2 h\n  have k1 := h.symm.trans t\n  exact ⟨by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) k1, by simpa using congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) k1⟩\ntheorem ht : type_of% (fun v1 v2 => (EuclideanGeometry.orthogonalProjection line[ℝ, (!₂[4, 0] : EuclideanSpace ℝ (Fin 2)), !₂[0, 2]] !₂[4, 2] : EuclideanSpace ℝ (Fin 2)) = !₂[v1, v2]) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16 / 5",
+   "2 / 5"
+  ]
+ },
+ {
+  "stage": "21.9",
+  "lane": "centroid_segment",
+  "seed": 9,
+  "question": "Close the theorem-precondition leaf for find GH from the Euler-line centroid ratio. Facts: OG=101.",
+  "guess": "202",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_euler_gh_from_og(n1)",
+  "body": "import Mathlib\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 101) : dist (Finset.univ.centroid ℝ T.points) T.orthocenter = 202 := by\n  have h2 : ∀ x y : EuclideanSpace ℝ (Fin 2), (3 : ℝ) • (x -ᵥ y) + (y -ᵥ x) = (2 : ℝ) • (x -ᵥ y) := fun (x y : EuclideanSpace ℝ (Fin 2)) => by\n    rw [← neg_vsub_eq_vsub_rev]\n    module\n  rw [Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, dist_comm, dist_eq_norm_vsub, vadd_vsub_assoc, h2, norm_smul, ← dist_eq_norm_vsub, dist_comm, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 101), dist (Finset.univ.centroid ℝ T.points) T.orthocenter = v1) → v1 = 202 := by\n  intro v1 h\n  have w1 : AffineIndependent ℝ ![(!₂[0, 0] : EuclideanSpace ℝ (Fin 2)), !₂[1818 / 5, 0], !₂[0, 2424 / 5]] := by\n    rw [affineIndependent_iff_not_collinear_set, collinear_iff_of_mem (p₀ := (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) (by simp)]\n    rintro ⟨w, hw⟩\n    obtain ⟨r1, hr1⟩ := hw !₂[1818 / 5, 0] (by simp)\n    obtain ⟨r2, hr2⟩ := hw !₂[0, 2424 / 5] (by simp)\n    have e1 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr1\n    have e2 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr1\n    have e3 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr2\n    have e4 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr2\n    simp at e1 e2 e3 e4\n    rcases e2 with e2 | e2 <;> simp_all\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, w1⟩\n  have w2 : T.circumcenter = !₂[909 / 5, 1212 / 5] := by\n    refine (T.eq_circumcenter_of_dist_eq (r := 303) ?_ ?_).symm\n    · rw [(w1.affineSpan_eq_top_iff_card_eq_finrank_add_one).2 (by simp)]\n      exact AffineSubspace.mem_top _ _ _\n    · intro i\n      fin_cases i <;> norm_num [T, EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have w3 : Finset.univ.centroid ℝ T.points = !₂[606 / 5, 808 / 5] := by\n    ext i\n    fin_cases i <;> simp [T, Finset.centerMass, Fin.sum_univ_three] <;> norm_num\n  have w4 : T.orthocenter = !₂[0, 0] := by\n    rw [Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, w2, w3]\n    ext i\n    fin_cases i <;> simp <;> norm_num\n  have w5 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 101 := by\n    rw [w2, w3]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h T w5).symm.trans (t T w5)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 101), dist (Finset.univ.centroid ℝ T.points) T.orthocenter = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "202"
+  ]
+ },
+ {
+  "stage": "21.9",
+  "lane": "euler_line_ratio",
+  "seed": 2,
+  "question": "find OH on the Euler line; first verify Euler line ratio. Data: OG=2.",
+  "guess": "6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_euler_oh_from_og(n1)",
+  "body": "import Mathlib\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 2) : dist T.circumcenter T.orthocenter = 6 := by\n  rw [Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, dist_comm, dist_vadd_left, norm_smul, ← dist_eq_norm_vsub', h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 2), dist T.circumcenter T.orthocenter = v1) → v1 = 6 := by\n  intro v1 h\n  have w1 : AffineIndependent ℝ ![(!₂[0, 0] : EuclideanSpace ℝ (Fin 2)), !₂[36 / 5, 0], !₂[0, 48 / 5]] := by\n    rw [affineIndependent_iff_not_collinear_set, collinear_iff_of_mem (p₀ := (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) (by simp)]\n    rintro ⟨w, hw⟩\n    obtain ⟨r1, hr1⟩ := hw !₂[36 / 5, 0] (by simp)\n    obtain ⟨r2, hr2⟩ := hw !₂[0, 48 / 5] (by simp)\n    have e1 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr1\n    have e2 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr1\n    have e3 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr2\n    have e4 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr2\n    simp at e1 e2 e3 e4\n    rcases e2 with e2 | e2 <;> simp_all\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, w1⟩\n  have w2 : T.circumcenter = !₂[18 / 5, 24 / 5] := by\n    refine (T.eq_circumcenter_of_dist_eq (r := 6) ?_ ?_).symm\n    · rw [(w1.affineSpan_eq_top_iff_card_eq_finrank_add_one).2 (by simp)]\n      exact AffineSubspace.mem_top _ _ _\n    · intro i\n      fin_cases i <;> norm_num [T, EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have w3 : Finset.univ.centroid ℝ T.points = !₂[12 / 5, 16 / 5] := by\n    ext i\n    fin_cases i <;> simp [T, Finset.centerMass, Fin.sum_univ_three] <;> norm_num\n  have w4 : T.orthocenter = !₂[0, 0] := by\n    rw [Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, w2, w3]\n    ext i\n    fin_cases i <;> simp <;> norm_num\n  have w5 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 2 := by\n    rw [w2, w3]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h T w5).symm.trans (t T w5)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter (Finset.univ.centroid ℝ T.points) = 2), dist T.circumcenter T.orthocenter = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "6"
+  ]
+ },
+ {
+  "stage": "21.9",
+  "lane": "nine_point_radius",
+  "seed": 1,
+  "question": "find the nine-point circle radius; first verify orthocenter and circumcenter defined. Data: circumradius R=101.",
+  "guess": "101/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_nine_point_radius(n1)",
+  "body": "import Mathlib\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : T.circumradius = 101) : T.ninePointCircle.radius = 101 / 2 := by\n  rw [Affine.Simplex.ninePointCircle_radius, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : T.circumradius = 101), T.ninePointCircle.radius = v1) → v1 = 101 / 2 := by\n  intro v1 h\n  have w1 : AffineIndependent ℝ ![(!₂[0, 0] : EuclideanSpace ℝ (Fin 2)), !₂[606 / 5, 0], !₂[0, 808 / 5]] := by\n    rw [affineIndependent_iff_not_collinear_set, collinear_iff_of_mem (p₀ := (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) (by simp)]\n    rintro ⟨w, hw⟩\n    obtain ⟨r1, hr1⟩ := hw !₂[606 / 5, 0] (by simp)\n    obtain ⟨r2, hr2⟩ := hw !₂[0, 808 / 5] (by simp)\n    have e1 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr1\n    have e2 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr1\n    have e3 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr2\n    have e4 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr2\n    simp at e1 e2 e3 e4\n    rcases e2 with e2 | e2 <;> simp_all\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, w1⟩\n  have w2 : T.circumcenter = !₂[303 / 5, 404 / 5] := by\n    refine (T.eq_circumcenter_of_dist_eq (r := 101) ?_ ?_).symm\n    · rw [(w1.affineSpan_eq_top_iff_card_eq_finrank_add_one).2 (by simp)]\n      exact AffineSubspace.mem_top _ _ _\n    · intro i\n      fin_cases i <;> norm_num [T, EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have w3 : Finset.univ.centroid ℝ T.points = !₂[202 / 5, 808 / 15] := by\n    ext i\n    fin_cases i <;> simp [T, Finset.centerMass, Fin.sum_univ_three] <;> norm_num\n  have w4 : T.orthocenter = !₂[0, 0] := by\n    rw [Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, w2, w3]\n    ext i\n    fin_cases i <;> simp <;> norm_num\n  have w5 : T.circumradius = 101 := by\n    rw [← T.dist_circumcenter_eq_circumradius 0, w2]\n    norm_num [T, EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h T w5).symm.trans (t T w5)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : T.circumradius = 101), T.ninePointCircle.radius = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "101 / 2"
+  ]
+ },
+ {
+  "stage": "21.9",
+  "lane": "orthocenter_midpoint",
+  "seed": 5,
+  "question": "Close the theorem-precondition leaf for find the Euler-line midpoint distance ON. Facts: OH=2,000.",
+  "guess": "1,000",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_euler_on_from_oh(n1)",
+  "body": "import Mathlib\ntheorem t (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter T.orthocenter = 2000) : dist T.circumcenter (midpoint ℝ T.circumcenter T.orthocenter) = 1000 := by\n  rw [dist_left_midpoint, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter T.orthocenter = 2000), dist T.circumcenter (midpoint ℝ T.circumcenter T.orthocenter) = v1) → v1 = 1000 := by\n  intro v1 h\n  have w1 : AffineIndependent ℝ ![(!₂[0, 0] : EuclideanSpace ℝ (Fin 2)), !₂[2400, 0], !₂[0, 3200]] := by\n    rw [affineIndependent_iff_not_collinear_set, collinear_iff_of_mem (p₀ := (!₂[0, 0] : EuclideanSpace ℝ (Fin 2))) (by simp)]\n    rintro ⟨w, hw⟩\n    obtain ⟨r1, hr1⟩ := hw !₂[2400, 0] (by simp)\n    obtain ⟨r2, hr2⟩ := hw !₂[0, 3200] (by simp)\n    have e1 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr1\n    have e2 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr1\n    have e3 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hr2\n    have e4 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hr2\n    simp at e1 e2 e3 e4\n    rcases e2 with e2 | e2 <;> simp_all\n  set T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2)) := ⟨_, w1⟩\n  have w2 : T.circumcenter = !₂[1200, 1600] := by\n    refine (T.eq_circumcenter_of_dist_eq (r := 2000) ?_ ?_).symm\n    · rw [(w1.affineSpan_eq_top_iff_card_eq_finrank_add_one).2 (by simp)]\n      exact AffineSubspace.mem_top _ _ _\n    · intro i\n      fin_cases i <;> norm_num [T, EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have w3 : Finset.univ.centroid ℝ T.points = !₂[800, 3200 / 3] := by\n    ext i\n    fin_cases i <;> simp [T, Finset.centerMass, Fin.sum_univ_three] <;> norm_num\n  have w4 : T.orthocenter = !₂[0, 0] := by\n    rw [Affine.Triangle.orthocenter_eq_smul_vsub_vadd_circumcenter, w2, w3]\n    ext i\n    fin_cases i <;> simp <;> norm_num\n  have w5 : dist T.circumcenter T.orthocenter = 2000 := by\n    rw [w2, w4]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h T w5).symm.trans (t T w5)\ntheorem ht : type_of% (fun v1 => ∀ (T : Affine.Triangle ℝ (EuclideanSpace ℝ (Fin 2))) (h1 : dist T.circumcenter T.orthocenter = 2000), dist T.circumcenter (midpoint ℝ T.circumcenter T.orthocenter) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1000"
+  ]
+ }
+]

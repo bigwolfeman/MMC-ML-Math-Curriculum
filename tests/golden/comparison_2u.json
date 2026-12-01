@@ -1,0 +1,3077 @@
+{
+  "generator_name": "comparison_2u",
+  "generated_at": "2026-12-01T02:09:03.655878+00:00",
+  "python_version": "3.11.14",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $75 \\geq 43$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$75$ vs $43$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$75 > 43$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[75 \u2265 43] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $25 \\gt 73$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$25$ vs $73$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$25 < 73$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[25 > 73] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $96 < 95$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$96$ vs $95$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$96 > 95$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[96 < 95] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $87 > 70$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$87$ vs $70$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$87 > 70$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[87 > 70] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $21 \\gt 29$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$21$ vs $29$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$21 < 29$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[21 > 29] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $69 = 69$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$69$ vs $69$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$69 = 69$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[69 = 69] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $10 == 14$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$10$ vs $14$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$10 < 14$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[10 = 14] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $78 <= 19$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$78$ vs $19$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$78 > 19$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[78 \u2264 19] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $15 > 34$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$15$ vs $34$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$15 < 34$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[15 > 34] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $96 >= 33$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$96$ vs $33$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$96 > 33$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[96 \u2265 33] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $36 == 36$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$36$ vs $36$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$36 = 36$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[36 = 36] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $85 >= 75$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$85$ vs $75$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$85 > 75$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[85 \u2265 75] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $58 \\geq 56$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$58$ vs $56$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 > 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$58 > 56$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[58 \u2265 56] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $95 <= 93$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$95$ vs $93$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$95 > 93$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[95 \u2264 93] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $42 \\lt 47$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$42$ vs $47$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$42 < 47$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[42 < 47] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $39 > 40$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$39$ vs $40$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$39 < 40$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[39 > 40] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $67 <= 39$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$67$ vs $39$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$67 > 39$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[67 \u2264 39] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $47 == 46$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$47$ vs $46$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 > 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$47 > 46$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[47 = 46] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $40 \\gt 38$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$40$ vs $38$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$40 > 38$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[40 > 38] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $60 \\neq 61$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$60$ vs $61$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 < 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$60 < 61$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[60 \u2260 61] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $96 \u2260 91$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$96$ vs $91$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$96 > 91$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[96 \u2260 91] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $71 \\gt 37$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$71$ vs $37$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$71 > 37$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[71 > 37] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $99 \\gt 97$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$99$ vs $97$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$99 > 97$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[99 > 97] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $49 <= 85$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$49$ vs $85$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$49 < 85$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[49 \u2264 85] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $34 != 31$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$34$ vs $31$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$34 > 31$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[34 \u2260 31] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $91 \\geq 49$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$91$ vs $49$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$91 > 49$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[91 \u2265 49] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $79 \\neq 86$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$79$ vs $86$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$79 < 86$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[79 \u2260 86] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $19 != 35$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$19$ vs $35$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$19 < 35$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[19 \u2260 35] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $91 \\lt 26$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$91$ vs $26$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$91 > 26$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[91 < 26] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $75 == 75$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$75$ vs $75$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$75 = 75$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[75 = 75] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $16 = 42$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$16$ vs $42$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$16 < 42$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[16 = 42] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $15 < 97$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$15$ vs $97$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$15 < 97$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[15 < 97] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $40 < 99$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$40$ vs $99$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$40 < 99$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[40 < 99] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $71 = 71$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$71$ vs $71$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$71 = 71$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[71 = 71] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $13 == 13$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$13$ vs $13$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$13 = 13$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[13 = 13] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $29 == 29$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$29$ vs $29$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$29 = 29$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[29 = 29] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $20 <= 20$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$20$ vs $20$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$0 = 0$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$20 = 20$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[20 \u2264 20] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $66 != 77$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$66$ vs $77$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$66 < 77$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[66 \u2260 77] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $99 \u2260 56$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$99$ vs $56$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$99 > 56$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[99 \u2260 56] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $38 > 60$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$38$ vs $60$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$38 < 60$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[38 > 60] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $46 >= 95$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$46$ vs $95$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$46 < 95$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[46 \u2265 95] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $83 \\geq 85$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$83$ vs $85$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$83 < 85$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[83 \u2265 85] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $38 != 36$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$38$ vs $36$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 > 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$38 > 36$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[38 \u2260 36] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $57 < 95$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$57$ vs $95$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$57 < 95$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[57 < 95] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $38 \u2265 58$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$38$ vs $58$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$38 < 58$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[38 \u2265 58] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $53 \\leq 48$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$53$ vs $48$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$53 > 48$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[53 \u2264 48] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $84 < 78$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$84$ vs $78$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$84 > 78$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[84 < 78] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $42 \\leq 42$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$42$ vs $42$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$42 = 42$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[42 \u2264 42] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $65 = 65$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$65$ vs $65$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$65 = 65$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[65 = 65] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $80 < 75$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$80$ vs $75$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$80 > 75$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[80 < 75] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $98 \\geq 70$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$98$ vs $70$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$98 > 70$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[98 \u2265 70] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $80 \\gt 39$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$80$ vs $39$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$80 > 39$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[80 > 39] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $62 \u2264 62$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$62$ vs $62$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$62 = 62$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[62 \u2264 62] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $74 == 71$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$74$ vs $71$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 = 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$74 > 71$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[74 = 71] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $58 \\gt 72$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$58$ vs $72$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$58 < 72$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[58 > 72] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $48 \\lt 20$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$48$ vs $20$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$48 > 20$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[48 < 20] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $39 = 39$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$39$ vs $39$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$39 = 39$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[39 = 39] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $75 \\lt 51$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$75$ vs $51$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$75 > 51$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[75 < 51] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $34 == 34$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$34$ vs $34$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$34 = 34$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[34 = 34] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $27 > 28$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$27$ vs $28$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$27 < 28$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[27 > 28] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $41 \\leq 39$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$41$ vs $39$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$41 > 39$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[41 \u2264 39] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $47 \u2265 48$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$47$ vs $48$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$47 < 48$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[47 \u2265 48] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $49 == 49$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$49$ vs $49$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$49 = 49$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[49 = 49] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $21 \u2265 94$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$21$ vs $94$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$21 < 94$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[21 \u2265 94] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $36 >= 36$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$36$ vs $36$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$36 = 36$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[36 \u2265 36] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $68 \\geq 70$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$68$ vs $70$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$68 < 70$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[68 \u2265 70] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $47 < 42$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$47$ vs $42$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 = 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$7 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$47 > 42$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[47 < 42] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $63 \\lt 64$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$63$ vs $64$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$63 < 64$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[63 < 64] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $70 != 65$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$70$ vs $65$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$70 > 65$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[70 \u2260 65] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $88 != 87$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$88$ vs $87$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 = 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$88 > 87$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[88 \u2260 87] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $27 < 51$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$27$ vs $51$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$27 < 51$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[27 < 51] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $35 \u2264 29$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$35$ vs $29$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$35 > 29$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[35 \u2264 29] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $99 \\lt 79$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$99$ vs $79$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$99 > 79$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[99 < 79] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $69 \u2264 69$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$69$ vs $69$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$9 = 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$69 = 69$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[69 \u2264 69] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $26 = 25$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$26$ vs $25$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$26 > 25$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[26 = 25] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $75 \\geq 96$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$75$ vs $96$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$75 < 96$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[75 \u2265 96] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $16 \u2264 48$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$16$ vs $48$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$16 < 48$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[16 \u2264 48] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $26 <= 24$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$26$ vs $24$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$26 > 24$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[26 \u2264 24] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $14 \\gt 13$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$14$ vs $13$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$4 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$14 > 13$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[14 > 13] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $98 > 41$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$98$ vs $41$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$98 > 41$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[98 > 41] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $78 \u2264 56$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$78$ vs $56$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$78 > 56$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[78 \u2264 56] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $12 == 71$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$12$ vs $71$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$12 < 71$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[12 = 71] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $97 > 31$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$97$ vs $31$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$97 > 31$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[97 > 31] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $58 >= 26$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$58$ vs $26$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$58 > 26$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[58 \u2265 26] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $10 \\neq 76$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$10$ vs $76$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$10 < 76$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[10 \u2260 76] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $38 \\gt 34$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$38$ vs $34$",
+            "operation": "align"
+          },
+          {
+            "content": "$3 = 3$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$8 > 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$38 > 34$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[38 > 34] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $18 \\lt 74$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$18$ vs $74$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 7$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$18 < 74$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[18 < 74] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $52 \\gt 92$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$52$ vs $92$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 < 9$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$52 < 92$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[52 > 92] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $90 >= 11$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$90$ vs $11$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$90 > 11$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[90 \u2265 11] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $18 \\lt 54$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$18$ vs $54$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 < 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$18 < 54$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[18 < 54] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $91 \\gt 55$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$91$ vs $55$",
+            "operation": "align"
+          },
+          {
+            "content": "$9 > 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$91 > 55$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[91 > 55] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $66 \\lt 68$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$66$ vs $68$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$6 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$66 < 68$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[66 < 68] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $76 \u2265 82$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$76$ vs $82$",
+            "operation": "align"
+          },
+          {
+            "content": "$7 < 8$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$76 < 82$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[76 \u2265 82] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $55 \\geq 21$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$55$ vs $21$",
+            "operation": "align"
+          },
+          {
+            "content": "$5 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$55 > 21$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[55 \u2265 21] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $65 == 65$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$65$ vs $65$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 = 6$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$5 = 5$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$65 = 65$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[65 = 65] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $13 = 12$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$13$ vs $12$",
+            "operation": "align"
+          },
+          {
+            "content": "$1 = 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$3 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$13 > 12$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[13 = 12] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $22 <= 24$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$22$ vs $24$",
+            "operation": "align"
+          },
+          {
+            "content": "$2 = 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$2 < 4$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$22 < 24$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[22 \u2264 24] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $83 > 12$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$83$ vs $12$",
+            "operation": "align"
+          },
+          {
+            "content": "$8 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$83 > 12$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[83 > 12] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $63 \\leq 17$? Answer one if true, zero if false.",
+        "answer": "0",
+        "numeric_answer": 0.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$63$ vs $17$",
+            "operation": "align"
+          },
+          {
+            "content": "$6 > 1$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$63 > 17$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[63 \u2264 17] = 0$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPARE_QUERY}} $41 \\geq 27$? Answer one if true, zero if false.",
+        "answer": "1",
+        "numeric_answer": 1.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$41$ vs $27$",
+            "operation": "align"
+          },
+          {
+            "content": "$4 > 2$",
+            "operation": "compare_digit"
+          },
+          {
+            "content": "$41 > 27$",
+            "operation": "compare"
+          },
+          {
+            "content": "$[41 \u2265 27] = 1$",
+            "operation": "result"
+          }
+        ]
+      }
+    }
+  ]
+}

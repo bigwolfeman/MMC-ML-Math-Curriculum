@@ -1,0 +1,208 @@
+[
+ {
+  "stage": "30.1",
+  "lane": "imo_lite_algebra_proof",
+  "seed": 1,
+  "op": "affine_pair_sum",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Build the two affine proof leaves and sum them for f(x)=38x+0, p=6, q=18.",
+  "holes": [
+   "912"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 38 * x + 0) : f 6 + f 18 = 912 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 38 * x + 0), f 6 + f 18 = v1) → v1 = 912 := by\n  intro v1 h\n  exact (h (fun x : ℤ => 38 * x + 0) fun (x : ℤ) => rfl).symm.trans (t (fun x : ℤ => 38 * x + 0) fun (x : ℤ) => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 38 * x + 0), f 6 + f 18 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "912"
+  ]
+ },
+ {
+  "stage": "30.1",
+  "lane": "imo_lite_algebra_proof",
+  "seed": 2,
+  "op": "affine_pair_sum",
+  "refs": [
+   "n3",
+   "n4",
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Verify the core proof object before accepting f(25)+f(12) for f(x)=7x+5.",
+  "holes": [
+   "269"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 7 * x + 5) : f 25 + f 12 = 269 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 7 * x + 5), f 25 + f 12 = v1) → v1 = 269 := by\n  intro v1 h\n  exact (h (fun x : ℤ => 7 * x + 5) fun (x : ℤ) => rfl).symm.trans (t (fun x : ℤ => 7 * x + 5) fun (x : ℤ) => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 7 * x + 5), f 25 + f 12 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "269"
+  ]
+ },
+ {
+  "stage": "30.2",
+  "lane": "imo_lite_inequality_proof",
+  "seed": 1,
+  "op": "square_sum_identity",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Certify the equality case in IMO-Lite Inequality. Assemble a^2+b^2 = (a-b)^2 + 2ab with a=1, b=1.",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : (1 : ℤ) ^ 2 + 1 ^ 2 = 2 ∧ ((1 : ℤ) - 1) ^ 2 + 2 * 1 * 1 = 2 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((1 : ℤ) ^ 2 + 1 ^ 2 = v1 ∧ ((1 : ℤ) - 1) ^ 2 + 2 * 1 * 1 = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (1 : ℤ) ^ 2 + 1 ^ 2 = v1 ∧ ((1 : ℤ) - 1) ^ 2 + 2 * 1 * 1 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "30.3",
+  "lane": "imo_lite_fe_proof",
+  "seed": 1,
+  "op": "affine_finite_image",
+  "refs": [
+   "n1",
+   "n2",
+   "d1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "IMO-Lite Functional Equation: recompute the finite-domain image of f(x)=2x+3 over domain=(0,1). Use the two-point finite domain.",
+  "holes": [
+   "{3, 5}"
+  ],
+  "body": "import Mathlib\ntheorem t : Finset.image (fun x : ℕ => 2 * x + 3) {0, 1} = {3, 5} := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : Finset ℕ), (Finset.image (fun x : ℕ => 2 * x + 3) {0, 1} = v1) → v1 = {3, 5} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Finset.image (fun x : ℕ => 2 * x + 3) {0, 1} = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{3, 5}"
+  ]
+ },
+ {
+  "stage": "30.4",
+  "lane": "imo_lite_geometry_proof",
+  "seed": 1,
+  "op": "squared_distance_sum",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Use IMO-Lite Geometry to verify the axis-aligned vector. Assemble AB^2+AC^2 for A=(0,0), B=(38,0), C=(18,0).",
+  "holes": [
+   "1768"
+  ],
+  "body": "import Mathlib\ntheorem t (A : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) : dist A !₂[38, 0] ^ 2 + dist A !₂[18, 0] ^ 2 = 1768 := by\n  subst h1\n  simp only [EuclideanSpace.dist_eq, Real.sq_sqrt (Finset.sum_nonneg fun _ _ => sq_nonneg _)]\n  norm_num [Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]), dist A !₂[38, 0] ^ 2 + dist A !₂[18, 0] ^ 2 = v1) → v1 = 1768 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (A : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]), dist A !₂[38, 0] ^ 2 + dist A !₂[18, 0] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1768"
+  ]
+ },
+ {
+  "stage": "30.6",
+  "lane": "imo_lite_combinatorics_proof",
+  "seed": 1,
+  "op": "regular_complement_choose",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Certify the cycle-graph count in IMO-Lite Combinatorics. Assemble C(V,2) from the regular graph and its complement for vertices=6, degree=2.",
+  "holes": [
+   "15"
+  ],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 2) : G.edgeFinset.card + Gᶜ.edgeFinset.card = Nat.choose 6 2 ∧ Nat.choose 6 2 = 15 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  have h3 := Gᶜ.sum_degrees_eq_twice_card_edges\n  rw [Finset.sum_congr rfl fun (x : Fin 6) _ => h1.degree_eq x] at h2\n  rw [Finset.sum_congr rfl fun (x : Fin 6) _ => h1.compl.degree_eq x] at h3\n  simp at h2 h3\n  rw [Nat.choose_two_right]\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 2), G.edgeFinset.card + Gᶜ.edgeFinset.card = Nat.choose 6 2 ∧ Nat.choose 6 2 = v1) → v1 = 15 := by\n  intro v1 h\n  have h1 : (SimpleGraph.cycleGraph 6).IsRegularOfDegree 2 := fun x => SimpleGraph.cycleGraph_degree_three_le\n  exact (h _ h1).2.symm.trans (t _ h1).2\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 6)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 2), G.edgeFinset.card + Gᶜ.edgeFinset.card = Nat.choose 6 2 ∧ Nat.choose 6 2 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15"
+  ]
+ },
+ {
+  "stage": "30.6",
+  "lane": "imo_lite_combinatorics_proof",
+  "seed": 5,
+  "op": "regular_complement_choose",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Check the degree-one regular graph before accepting IMO-Lite Combinatorics. Assemble C(V,2) from the regular graph and its complement for vertices=100, degree=1.",
+  "holes": [
+   "4950"
+  ],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 100)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 1) : G.edgeFinset.card + Gᶜ.edgeFinset.card = Nat.choose 100 2 ∧ Nat.choose 100 2 = 4950 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  have h3 := Gᶜ.sum_degrees_eq_twice_card_edges\n  rw [Finset.sum_congr rfl fun (x : Fin 100) _ => h1.degree_eq x] at h2\n  rw [Finset.sum_congr rfl fun (x : Fin 100) _ => h1.compl.degree_eq x] at h3\n  simp at h2 h3\n  rw [Nat.choose_two_right]\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 100)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 1), G.edgeFinset.card + Gᶜ.edgeFinset.card = Nat.choose 100 2 ∧ Nat.choose 100 2 = v1) → v1 = 4950 := by\n  intro v1 h\n  let G : SimpleGraph (Fin 100) := SimpleGraph.fromRel fun (i j : Fin 100) => ((j : ℕ) + 100 - i) % 100 ∈ ({50} : Finset ℕ)\n  have h1 : G.IsRegularOfDegree 1 := by\n    intro x\n    decide +revert\n  exact (h G h1).2.symm.trans (t G h1).2\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 100)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 1), G.edgeFinset.card + Gᶜ.edgeFinset.card = Nat.choose 100 2 ∧ Nat.choose 100 2 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4950"
+  ]
+ }
+]

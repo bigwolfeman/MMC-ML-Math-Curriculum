@@ -1,0 +1,20 @@
+input_jsonl: data/ir/gsm8k_v3/gsm8k_ir.train.jsonl
+output_jsonl: data/stage1_build/gsm8k_teacher_paraphrases_v3.train.jsonl
+manifest: data/stage1_build/gsm8k_teacher_paraphrases_v3.manifest.json
+teacher_model: meta-llama/Llama-3.2-3B-Instruct
+batch_size: 24
+candidates_per_record: 3
+max_new_tokens: 128
+temperature: 0.7
+top_p: 0.9
+seed: 20260710
+max_records: null
+resume_from_index: 0
+# Lowered from 0.80 on 2026-08-11. The 0.80 floor was set against an admission
+# standard that was anchors-only; the gate now also requires the question's
+# number multiset to match the source exactly and rejects any candidate whose
+# scaffold survived cleaning, which alone refuses ~1,100 candidates. A measured
+# 72.9% under the strict gate is healthy, not a malfunction. 0.60 still catches
+# the failure this floor exists for -- a broken teacher scores near zero.
+min_acceptance_rate: 0.60
+semantic_equivalence_oracle: false

@@ -1,0 +1,2509 @@
+{
+  "generator_name": "division_substage_2d",
+  "generated_at": "2026-02-10T01:20:34.949300+00:00",
+  "python_version": "3.14.2",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $16 \u00f7 8$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$16 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 2 = 16$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 \\div 3$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$18 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 6 = 18$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9 \u00f7 3$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 3 = 9$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $28 / 4$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$28 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 7 = 28$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 / 6$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$18 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 3 = 18$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $42 / 6$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$42 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 7 = 42$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 \u00f7 3$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 9 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $32 / 4$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$32 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 8 = 32$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $56 \\div 7$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$56 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 8 = 56$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $42 \\div 7$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$42 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 6 = 42$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $16 \u00f7 2$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$16 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 8 = 16$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $81 / 9$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$81 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 9 = 81$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $42 \\div 6$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$42 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 7 = 42$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 / 6$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 4 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $30 / 5$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$30 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 6 = 30$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $4 \\div 2$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$4 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 2 = 4$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $81 \u00f7 9$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$81 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 9 = 81$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $48 \u00f7 8$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$48 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 6 = 48$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 \u00f7 3$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 9 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6 / 2$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 3 = 6$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 / 4$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 6 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $64 / 8$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$64 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 8 = 64$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $10 / 5$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$10 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 2 = 10$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6 / 3$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 2 = 6$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $32 \\div 8$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$32 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 4 = 32$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $10 \u00f7 2$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$10 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 5 = 10$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $25 \u00f7 5$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$25 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 5 = 25$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 \u00f7 9$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$54 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 6 = 54$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $16 \\div 4$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$16 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 4 = 16$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $21 / 3$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$21 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 7 = 21$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 / 6$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 2 = 12$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 \u00f7 9$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 3 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $20 \u00f7 5$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$20 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 4 = 20$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $20 \u00f7 4$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$20 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 5 = 20$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $14 \\div 7$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$14 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 2 = 14$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $28 / 7$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$28 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 4 = 28$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $4 \u00f7 2$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$4 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 2 = 4$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6 / 3$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 2 = 6$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $64 / 8$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$64 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 8 = 64$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $48 \\div 6$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$48 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 8 = 48$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $10 \u00f7 2$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$10 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 5 = 10$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $35 \\div 7$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$35 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 5 = 35$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6 / 3$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 2 = 6$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 \u00f7 6$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 4 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 \u00f7 3$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 4 = 12$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $72 \u00f7 8$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$72 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 9 = 72$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $16 / 8$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$16 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 2 = 16$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 / 3$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 8 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $28 / 7$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$28 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 4 = 28$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $56 \\div 7$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$56 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 8 = 56$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $42 / 6$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$42 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 7 = 42$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $20 \\div 4$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$20 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 5 = 20$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 \u00f7 2$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$18 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 9 = 18$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $45 / 5$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$45 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 9 = 45$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 \u00f7 9$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$54 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 6 = 54$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $20 / 5$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$20 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 4 = 20$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 / 2$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$18 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 9 = 18$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $14 \\div 7$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$14 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 2 = 14$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $25 / 5$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$25 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 5 = 25$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 \\div 3$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 9 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 \u00f7 6$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 4 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $20 \u00f7 4$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$20 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 5 = 20$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 \\div 4$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 3 = 12$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 \u00f7 9$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$54 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 6 = 54$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 / 3$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 8 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $36 / 6$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$36 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 6 = 36$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $48 \\div 6$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$48 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 8 = 48$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 \u00f7 3$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 8 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 / 9$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 3 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6 \\div 2$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 3 = 6$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 \u00f7 6$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$54 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 9 = 54$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 \\div 2$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 6 = 12$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $28 / 4$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$28 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 7 = 28$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 / 3$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 9 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $21 \\div 3$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$21 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 7 = 21$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $72 \\div 8$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$72 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 9 = 72$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $72 \\div 9$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$72 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 8 = 72$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $35 \\div 7$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$35 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 5 = 35$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 / 3$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$18 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 6 = 18$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $63 / 9$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$63 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 7 = 63$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $64 \u00f7 8$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$64 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 8 = 64$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $63 / 9$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$63 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 7 = 63$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 \\div 9$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$54 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 6 = 54$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 \\div 9$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$9 \u00d7 3 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 \u00f7 6$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 2 = 12$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $21 \\div 3$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$21 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 7 = 21$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $14 \\div 7$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$14 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 2 = 14$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $15 \u00f7 5$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$15 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 3 = 15$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $35 \\div 5$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$35 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$5 \u00d7 7 = 35$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 \u00f7 6$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$24 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 4 = 24$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $27 / 3$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$27 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$3 \u00d7 9 = 27$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $16 \u00f7 4$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$16 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 4 = 16$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 / 6$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$18 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$6 \u00d7 3 = 18$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $21 \\div 7$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$21 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 3 = 21$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 \u00f7 4$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 3 = 12$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $36 \\div 4$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$36 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$4 \u00d7 9 = 36$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $56 \\div 7$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$56 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$7 \u00d7 8 = 56$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $56 \\div 8$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$56 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 7 = 56$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $14 \u00f7 2$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$14 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$2 \u00d7 7 = 14$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $40 / 8$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$40 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$8 \u00d7 5 = 40$",
+            "operation": "factor"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    }
+  ]
+}

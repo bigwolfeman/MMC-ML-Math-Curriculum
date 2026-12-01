@@ -1,0 +1,310 @@
+[
+ {
+  "stage": "19.10",
+  "lane": "core",
+  "seed": 1,
+  "op": "affine_value_data",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Verify the declared dependencies (f(x)=74x+10; target=75), then assemble the checked affine leaf.",
+  "holes": [
+   "5560"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 74 * x + 10) : f 75 = 5560 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 74 * x + 10), f 75 = v1) → v1 = 5560 := by\n  intro v1 h\n  exact (h (fun x => 74 * x + 10) fun x => rfl).symm.trans (t (fun x => 74 * x + 10) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 74 * x + 10), f 75 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5560"
+  ]
+ },
+ {
+  "stage": "19.18",
+  "lane": "core",
+  "seed": 1,
+  "op": "affine_value_data",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Confirm the validator leaf (f(x)=5,179x+517; target=220), then assemble the checked large arithmetic leaf.",
+  "holes": [
+   "1139897"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 5179 * x + 517) : f 220 = 1139897 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 5179 * x + 517), f 220 = v1) → v1 = 1139897 := by\n  intro v1 h\n  exact (h (fun x => 5179 * x + 517) fun x => rfl).symm.trans (t (fun x => 5179 * x + 517) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 5179 * x + 517), f 220 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1139897"
+  ]
+ },
+ {
+  "stage": "19.4",
+  "lane": "small_set_subset_assembly",
+  "seed": 1,
+  "op": "subsets_with_element_one",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "How many subsets of an 11-element set contain element 1?",
+  "holes": [
+   "1024"
+  ],
+  "body": "import Mathlib\ntheorem t (S : Finset ℕ) (h1 : S.card = 11) (h2 : 1 ∈ S) : (S.powerset.filter (fun T : Finset ℕ => 1 ∈ T)).card = 1024 := by\n  have h3 := Finset.card_filter_add_card_filter_not (s := S.powerset) (fun T : Finset ℕ => 1 ∈ T)\n  have h4 : S.powerset.filter (fun T : Finset ℕ => 1 ∉ T) = (S.erase 1).powerset := by\n    ext T\n    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_erase]\n  rw [h4, Finset.card_powerset, Finset.card_powerset, Finset.card_erase_of_mem h2, h1] at h3\n  norm_num at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (S : Finset ℕ) (h1 : S.card = 11) (h2 : 1 ∈ S), (S.powerset.filter (fun T : Finset ℕ => 1 ∈ T)).card = v1) → v1 = 1024 := by\n  intro v1 h\n  exact (h (Finset.Icc 1 11) (by simp) (by simp)).symm.trans (t (Finset.Icc 1 11) (by simp) (by simp))\ntheorem ht : type_of% (fun v1 => ∀ (S : Finset ℕ) (h1 : S.card = 11) (h2 : 1 ∈ S), (S.powerset.filter (fun T : Finset ℕ => 1 ∈ T)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1024"
+  ]
+ },
+ {
+  "stage": "19.4",
+  "lane": "large_set_subset_assembly",
+  "seed": 7,
+  "op": "subsets_with_marked_element",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "From a set of size 20, how many subsets contain a given element?",
+  "holes": [
+   "524288"
+  ],
+  "body": "import Mathlib\ntheorem t (α : Type) [DecidableEq α] (S : Finset α) (a : α) (h1 : S.card = 20) (h2 : a ∈ S) : (S.powerset.filter (fun T : Finset α => a ∈ T)).card = 524288 := by\n  have h3 := Finset.card_filter_add_card_filter_not (s := S.powerset) (fun T : Finset α => a ∈ T)\n  have h4 : S.powerset.filter (fun T : Finset α => a ∉ T) = (S.erase a).powerset := by\n    ext T\n    simp only [Finset.mem_filter, Finset.mem_powerset, Finset.subset_erase]\n  rw [h4, Finset.card_powerset, Finset.card_powerset, Finset.card_erase_of_mem h2, h1] at h3\n  norm_num at h3\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (α : Type) [DecidableEq α] (S : Finset α) (a : α) (h1 : S.card = 20) (h2 : a ∈ S), (S.powerset.filter (fun T : Finset α => a ∈ T)).card = v1) → v1 = 524288 := by\n  intro v1 h\n  exact (h ℕ (Finset.range 20) 0 (by simp) (by simp)).symm.trans (t ℕ (Finset.range 20) 0 (by simp) (by simp))\ntheorem ht : type_of% (fun v1 => ∀ (α : Type) [DecidableEq α] (S : Finset α) (a : α) (h1 : S.card = 20) (h2 : a ∈ S), (S.powerset.filter (fun T : Finset α => a ∈ T)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "524288"
+  ]
+ },
+ {
+  "stage": "19.7",
+  "lane": "mod3_residue_contradiction",
+  "seed": 1,
+  "op": "square_residue_assembled",
+  "refs": [
+   "v1",
+   "n3",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "contradiction assembled",
+  "question": "Using residues mod 3, determine whether $x^2\\equiv 2$ is solvable.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ x : ZMod 3, x ^ 2 = 2 := by\n  decide +kernel",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "19.7",
+  "lane": "square_residue_contradiction_proof",
+  "seed": 2,
+  "op": "square_residue_assembled",
+  "refs": [
+   "v1",
+   "n3",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "solvable assembled",
+  "question": "Using residues mod 3, determine whether $x^2\\equiv 0$ is solvable.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ x : ZMod 3, x ^ 2 = 0 := by\n  decide +kernel",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "19.7",
+  "lane": "mod3_residue_contradiction",
+  "seed": 4,
+  "op": "square_residue_assembled",
+  "refs": [
+   "v1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "solvable assembled",
+  "question": "Decide the solvability of $x^2\\equiv 1\\ (\\mathrm{mod}\\ 3)$: witness or contradiction.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ x : ZMod 3, x ^ 2 = 1 := by\n  decide +kernel",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "19.7",
+  "lane": "mod4_residue_contradiction",
+  "seed": 5,
+  "op": "square_residue_assembled",
+  "refs": [
+   "v1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "contradiction assembled",
+  "question": "Decide the solvability of $x^2\\equiv 2\\ (\\mathrm{mod}\\ 4)$: witness or contradiction.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ x : ZMod 4, x ^ 2 = 2 := by\n  decide +kernel",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "19.5",
+  "lane": "geometry_crt_handoff",
+  "seed": 1,
+  "op": "distance_crt_sum",
+  "refs": [
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n11"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Assemble $AB^2$ from $A=(0, 0)$, $B=(10, 4)$ and the merged residue of $x\\equiv 3$ (mod 5), $x\\equiv 1$ (mod 3); report $AB^2+(x\\bmod 15)$.",
+  "holes": [
+   "129"
+  ],
+  "body": "import Mathlib\ntheorem t : ∀ x : ℕ, x % 5 = 3 ∧ x % 3 = 1 → dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[10, 4] ^ 2 + ((x % 15 : ℕ) : ℝ) = 129 := by\n  intro x h1\n  have h2 : x % 15 = 13 := by omega\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity), h2]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ x : ℕ, x % 5 = 3 ∧ x % 3 = 1 → dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[10, 4] ^ 2 + ((x % 15 : ℕ) : ℝ) = v1) → v1 = 129 := by\n  intro v1 h\n  exact (h 13 (by norm_num)).symm.trans (t 13 (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ x : ℕ, x % 5 = 3 ∧ x % 3 = 1 → dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[10, 4] ^ 2 + ((x % 15 : ℕ) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "129"
+  ]
+ },
+ {
+  "stage": "19.8",
+  "lane": "small_state_parity_invariant",
+  "seed": 1,
+  "op": "even_step_reachability",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "reachable",
+  "question": "Moves change a counter by even amounts. From 1, is 7 reachable? Decide from parity.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => Even (m - n)) 1 7 := by\n  exact Relation.ReflTransGen.single ⟨3, by norm_num⟩",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "R"
+  ]
+ },
+ {
+  "stage": "19.8",
+  "lane": "parity_invariant_proof",
+  "seed": 2,
+  "op": "even_step_reachability",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "unreachable",
+  "question": "Every step changes the value by an even amount. Starting at 2, is 3 attainable?",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ Relation.ReflTransGen (fun n m : ℤ => Even (m - n)) 2 3 := by\n  intro h1\n  have h2 : ∀ n : ℤ, Relation.ReflTransGen (fun n m : ℤ => Even (m - n)) 2 n → n % 2 = 0 := by\n    intro n h3\n    induction h3 with\n    | refl => norm_num\n    | tail _ h4 h5 =>\n      obtain ⟨k, h6⟩ := h4\n      omega\n  exact absurd (h2 3 h1) (by norm_num)",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "19.8",
+  "lane": "large_state_parity_invariant",
+  "seed": 5,
+  "op": "even_step_reachability",
+  "refs": [
+   "n2",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "reachable",
+  "question": "Decide reachability of 201 from 101 when all moves are even.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : Relation.ReflTransGen (fun n m : ℤ => Even (m - n)) 101 201 := by\n  exact Relation.ReflTransGen.single ⟨50, by norm_num⟩",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "R"
+  ]
+ }
+]

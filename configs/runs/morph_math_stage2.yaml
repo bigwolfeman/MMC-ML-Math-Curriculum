@@ -1,0 +1,83 @@
+# MORPH-Math — Stage 2 only (full arithmetic, 2.1-2.21). Graduation 3-in-a-row.
+# Routes to the MORPH-Math WandB project (long run). CompactTokenizer v1 covers
+# all of stage 2 (verified, no OOV). Assembled from stage2_full (IDs validated).
+name: "morph_math_stage2"
+description: "MORPH-Math Stage 2 (arithmetic) — graduation 3-in-a-row, project MORPH-Math"
+
+wandb:
+  project: "MORPH-Math"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 3
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-4   # morph_seed design LR (was 3.0e-3 = 10x too high). See morph_math.yaml.
+eval_every: 600
+
+stages:
+  - stage_id: '2.1'
+    description: 'Addition: 1-2 digit numbers'
+  - stage_id: '2.2'
+    description: 'Subtraction: 1-2 digit numbers'
+  - stage_id: '2.3'
+    description: 'Multiplication: 1x1 and 2x1 digit'
+  - stage_id: '2.4'
+    description: 'Division: 1-2 digit divisors'
+  - stage_id: '2.5'
+    description: 'Modulus: remainder operations'
+  - stage_id: '2.6'
+    description: 'Addition: 3-digit numbers'
+  - stage_id: '2.7'
+    description: 'Subtraction: 3-digit numbers'
+  - stage_id: '2.8'
+    description: 'Addition: 4-digit numbers'
+  - stage_id: '2.9'
+    description: 'Subtraction: 4-digit numbers'
+  - stage_id: 2.10.1
+    description: 'Multiplication: 3x1 digit (### * #)'
+    completion:
+      mode: loss
+      loss_threshold: 0.003
+      timeout_steps: 50000
+  - stage_id: 2.10.2
+    description: 'Multiplication: 3x2 digit (### * ##)'
+    completion:
+      mode: loss
+      loss_threshold: 0.003
+      timeout_steps: 75000
+  - stage_id: 2.10.3
+    description: 'Multiplication: 3x3 digit (### * ###)'
+  - stage_id: '2.11'
+    description: 'Division: 3-digit divisors'
+  - stage_id: '2.12'
+    description: 'Multiplication: 4-digit numbers'
+  - stage_id: '2.13'
+    description: 'Division: 4-digit divisors'
+  - stage_id: '2.14'
+    description: 'Mixed operations: combined arithmetic'
+  - stage_id: '2.15'
+    description: 'Comparison: basic ordering and inequalities'
+  - stage_id: '2.16'
+    description: 'Comparison: multi-digit numbers'
+  - stage_id: '2.17'
+    description: 'Comparison: complex expressions'
+  - stage_id: '2.18'
+    description: 'Comparison: advanced inequalities'
+  - stage_id: '2.19'
+    description: 'Negative numbers: addition and subtraction'
+  - stage_id: '2.20'
+    description: 'Negative numbers: multiplication and division'
+  - stage_id: '2.21'
+    description: 'Negative numbers: comparisons'

@@ -1,0 +1,6 @@
+inputs:
+  - data/ir/gsm8k_v3/gsm8k_ir.train.jsonl
+  - data/stage1_build/gsm8k_teacher_paraphrases_v3.train.jsonl
+output_jsonl: data/stage1_build/gsm8k_paraphrase_pairs_v3.train.jsonl
+manifest: data/stage1_build/gsm8k_paraphrase_pairs_v3.manifest.json
+certification_required: true

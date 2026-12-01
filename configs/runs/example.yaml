@@ -1,0 +1,71 @@
+name: arithmetic_v1
+description: Full arithmetic curriculum from stage 2.1 through 2.10
+
+# Training mode: "mixed" trains all stages together, "sequential" trains one at a time
+mode: mixed
+
+# Stages to never include in lookback/review batches (global)
+exclude_from_lookback:
+  - "1"   # Format-only stage - learned once, applied everywhere
+  - "0"   # Baseline stage
+
+default_completion:
+  mode: aime_accuracy
+  consecutive_perfect_evals: 3
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: interval
+  interval_steps: 5000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 0.5
+
+stages:
+  - stage_id: "2.1"
+    description: "Two-digit addition with single-digit results"
+    difficulty: 0.3
+
+  - stage_id: "2.2"
+    description: "Two-digit addition with carrying"
+    difficulty: 0.5
+
+  - stage_id: "2.3"
+    description: "Two-digit subtraction without borrowing"
+    difficulty: 0.3
+
+  - stage_id: "2.4"
+    description: "Two-digit subtraction with borrowing"
+    difficulty: 0.5
+    completion:
+      mode: aime_accuracy
+      consecutive_perfect_evals: 5  # Harder, require more evals
+
+  - stage_id: "2.5"
+    description: "Modulus operations"
+    exclude_from_lookback: true  # Per-stage exclusion (adds to global)
+    checkpoint:
+      mode: on_complete  # Only save at end
+
+  - stage_id: "2.6"
+    description: "Three-digit subtraction"
+
+  - stage_id: "2.7"
+    description: "Simple multiplication (single digit)"
+    difficulty: 0.4
+
+  - stage_id: "2.8"
+    description: "Two-digit by single-digit multiplication"
+
+  - stage_id: "2.9"
+    description: "Simple division (exact)"
+
+  - stage_id: "2.10"
+    description: "Division with remainders"
+    difficulty: 0.7
+
+# Training overrides (optional)
+batch_size: 32
+learning_rate: 0.0001
+eval_every: 100

@@ -1,0 +1,12 @@
+{
+  "expected_status": "refuted",
+  "kind": "modular_branch_exhaustive",
+  "payload": {
+    "modulus": 4,
+    "residues": [
+      0,
+      1,
+      2
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+# MORPH-Math smoke/test run — short, for verifying the pipeline end-to-end on a
+# dev console. Routes to the MORPH-Math-Test WandB project. NOT a real curriculum.
+name: "morph_math_test"
+description: "MORPH-Math smoke test: a few early stages, fast steps-mode completion"
+
+wandb:
+  project: "MORPH-Math-Test"
+
+# Fast completion so smoke runs finish quickly.
+default_completion:
+  mode: "steps"
+  max_steps: 200
+  timeout_steps: 400
+
+default_checkpoint:
+  mode: "on_complete"
+  save_optimizer: false
+  save_curriculum: true
+
+default_difficulty: 0.5
+mode: "sequential"
+exclude_from_lookback: ["1"]
+
+batch_size: 16
+learning_rate: 3.0e-3
+eval_every: 100
+
+stages:
+  - stage_id: "2.1"
+    description: "Smoke: addition"
+  - stage_id: "2.2"
+    description: "Smoke: subtraction"
+  - stage_id: "2.6"
+    description: "Smoke: 3-digit addition"

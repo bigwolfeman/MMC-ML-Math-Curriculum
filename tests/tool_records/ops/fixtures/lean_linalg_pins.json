@@ -1,0 +1,1183 @@
+[
+ {
+  "stage": "33.1",
+  "lane": "stage33_linear_independence",
+  "seed": 2,
+  "question": "Work the exact case. Are the vectors c1, c2 linearly independent? Data: c1=[−5,−4], c2=[20,16].",
+  "guess": "no,k=−4",
+  "kind": "value",
+  "outcome": "no,k=$0",
+  "op_line": "independence_witness(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![20, 16]) : ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (-4 : ℚ) • c1 := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, by ext i; fin_cases i <;> norm_num⟩\n  rw [LinearIndependent.pair_iff] at h3\n  have h4 := h3 (-4) (-1) (by ext i; fin_cases i <;> norm_num)\n  norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![20, 16]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) → v1 = -4 := by\n  intro v1 h\n  have h3 := congrFun ((h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2) 0\n  norm_num at h3\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![20, 16]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) = (ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ), ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![20, 16]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) := by\n  rintro ⟨v1, h3⟩\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![20, 16]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "-4"
+  ]
+ },
+ {
+  "stage": "33.1",
+  "lane": "stage33_linear_independence",
+  "seed": 6,
+  "question": "Solve this linear Independence. Values: c1=[−4,2], c2=[−5,−5].",
+  "guess": "yes,det=30",
+  "kind": "value",
+  "outcome": "yes,det=$0",
+  "op_line": "independence_witness(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]) : LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = 30 := by\n  subst h1 h2\n  refine ⟨?_, by norm_num [Matrix.det_fin_two_of]⟩\n  rw [LinearIndependent.pair_iff]\n  intro s u h3\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  constructor <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) → v1 = 30 := by\n  intro v1 h\n  exact (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) = (ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ), ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) := by\n  rintro ⟨v1, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "30"
+  ]
+ },
+ {
+  "stage": "33.1",
+  "lane": "stage33_linear_independence_edge",
+  "seed": 1,
+  "question": "Compute exactly. Are the vectors c1, c2 linearly independent? Inputs: c1=[−4,−1], c2=[−20,−5].",
+  "guess": "no,k=5",
+  "kind": "value",
+  "outcome": "no,k=$0",
+  "op_line": "independence_witness(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-20, -5]) : ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (5 : ℚ) • c1 := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, by ext i; fin_cases i <;> norm_num⟩\n  rw [LinearIndependent.pair_iff] at h3\n  have h4 := h3 5 (-1) (by ext i; fin_cases i <;> norm_num)\n  norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-20, -5]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) → v1 = 5 := by\n  intro v1 h\n  have h3 := congrFun ((h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2) 0\n  norm_num at h3\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-20, -5]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) = (ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ), ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-20, -5]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) := by\n  rintro ⟨v1, h3⟩\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-20, -5]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "5"
+  ]
+ },
+ {
+  "stage": "33.1",
+  "lane": "stage33_linear_independence_edge",
+  "seed": 14,
+  "question": "Work the exact case. Are the vectors c1, c2 linearly independent? Data: c1=[5,3], c2=[−1,−1].",
+  "guess": "yes,det=−2",
+  "kind": "value",
+  "outcome": "yes,det=$0",
+  "op_line": "independence_witness(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]) : LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = -2 := by\n  subst h1 h2\n  refine ⟨?_, by norm_num [Matrix.det_fin_two_of]⟩\n  rw [LinearIndependent.pair_iff]\n  intro s u h3\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  constructor <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) → v1 = -2 := by\n  intro v1 h\n  exact (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]), LinearIndependent ℚ ![c1, c2] ∧ (Matrix.of ![c1, c2]).det = v1) = (ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ), ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) := by\n  rintro ⟨v1, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 => ∀ (c1 c2 : Fin 2 → ℚ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]), ¬ LinearIndependent ℚ ![c1, c2] ∧ c2 = (v1 : ℚ) • c1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "-2"
+  ]
+ },
+ {
+  "stage": "33.10",
+  "lane": "stage33_quadratic_form",
+  "seed": 2,
+  "question": "Work the exact case. Compute the quadratic form xᵀAx. Data: A=[[−5,−4],[−4,−4]], x=[1,−2].",
+  "guess": "−5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quadratic_form_value(d1, d2)",
+  "body": "import Mathlib\ntheorem t (x : Fin 2 → ℤ) (h1 : x = ![1, -2]) : x ⬝ᵥ (!![-5, -4; -4, -4] : Matrix (Fin 2) (Fin 2) ℤ).mulVec x = -5 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (x : Fin 2 → ℤ) (h1 : x = ![1, -2]), x ⬝ᵥ (!![-5, -4; -4, -4] : Matrix (Fin 2) (Fin 2) ℤ).mulVec x = v1) → v1 = -5 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (x : Fin 2 → ℤ) (h1 : x = ![1, -2]), x ⬝ᵥ (!![-5, -4; -4, -4] : Matrix (Fin 2) (Fin 2) ℤ).mulVec x = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5"
+  ]
+ },
+ {
+  "stage": "33.10",
+  "lane": "stage33_quadratic_form_edge",
+  "seed": 1,
+  "question": "Compute exactly. Compute the quadratic form xᵀAx. Inputs: A=[[−4,−1],[−1,−4]], x=[3,3].",
+  "guess": "−90",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "quadratic_form_value(d1, d2)",
+  "body": "import Mathlib\ntheorem t (x : Fin 2 → ℤ) (h1 : x = ![3, 3]) : x ⬝ᵥ (!![-4, -1; -1, -4] : Matrix (Fin 2) (Fin 2) ℤ).mulVec x = -90 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (x : Fin 2 → ℤ) (h1 : x = ![3, 3]), x ⬝ᵥ (!![-4, -1; -1, -4] : Matrix (Fin 2) (Fin 2) ℤ).mulVec x = v1) → v1 = -90 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (x : Fin 2 → ℤ) (h1 : x = ![3, 3]), x ⬝ᵥ (!![-4, -1; -1, -4] : Matrix (Fin 2) (Fin 2) ℤ).mulVec x = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-90"
+  ]
+ },
+ {
+  "stage": "33.11",
+  "lane": "stage33_positive_definite",
+  "seed": 2,
+  "question": "Task (positive Definiteness): Is A positive definite? (symmetric 2×2) Setup: A=[[−4,−3],[−3,−3]].",
+  "guess": "no,m=(−4,3)",
+  "kind": "value",
+  "outcome": "no,m=($0,$1)",
+  "op_line": "positive_definite_minors(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, -3; -3, -3]) : ¬ A.PosDef ∧ A 0 0 = -4 ∧ A.det = 3 := by\n  subst h1\n  refine ⟨fun h2 => ?_, by norm_num, by norm_num [Matrix.det_fin_two_of]⟩\n  have h3 := h2.dotProduct_mulVec_pos (x := ![1, 0]) (by intro h4; have h5 := congrFun h4 0; norm_num at h5)\n  norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, -3; -3, -3]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) → v1 = -4 ∧ v2 = 3 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).2.1.symm.trans (t _ rfl).2.1, (h _ rfl).2.2.symm.trans (t _ rfl).2.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, -3; -3, -3]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, -3; -3, -3]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (t _ rfl).1 (h2 _ rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, -3; -3, -3]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "-4",
+   "3"
+  ]
+ },
+ {
+  "stage": "33.11",
+  "lane": "stage33_positive_definite",
+  "seed": 4,
+  "question": "Positive Definiteness. Is A positive definite? (symmetric 2×2) Given A=[[4,0],[0,2]].",
+  "guess": "yes,m=(4,8)",
+  "kind": "value",
+  "outcome": "yes,m=($0,$1)",
+  "op_line": "positive_definite_minors(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 0; 0, 2]) : A.PosDef ∧ A 0 0 = 4 ∧ A.det = 8 := by\n  subst h1\n  refine ⟨Matrix.posDef_iff_dotProduct_mulVec.2 ⟨Matrix.IsHermitian.ext fun (i j : Fin 2) => ?_, fun (x : Fin 2 → ℚ) h2 => ?_⟩, by norm_num, by norm_num [Matrix.det_fin_two_of]⟩\n  · fin_cases i <;> fin_cases j <;> rfl\n  · have h3 : x 0 ≠ 0 ∨ x 1 ≠ 0 := by\n      by_contra h3\n      simp only [not_or, not_not] at h3\n      exact h2 (by ext i; fin_cases i <;> simp [h3])\n    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n    rcases h3 with h3 | h3 <;> nlinarith [sq_nonneg (4 * x 0 + 0 * x 1), sq_nonneg (0 * x 0 + 2 * x 1), sq_pos_of_ne_zero h3]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 0; 0, 2]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) → v1 = 4 ∧ v2 = 8 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).2.1.symm.trans (t _ rfl).2.1, (h _ rfl).2.2.symm.trans (t _ rfl).2.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 0; 0, 2]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 0; 0, 2]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 (t _ rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 0; 0, 2]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "A",
+   "4",
+   "8"
+  ]
+ },
+ {
+  "stage": "33.11",
+  "lane": "stage33_positive_definite_edge",
+  "seed": 1,
+  "question": "Compute exactly. Is A positive definite? (symmetric 2×2) Inputs: A=[[−3,0],[0,−3]].",
+  "guess": "no,m=(−3,9)",
+  "kind": "value",
+  "outcome": "no,m=($0,$1)",
+  "op_line": "positive_definite_minors(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-3, 0; 0, -3]) : ¬ A.PosDef ∧ A 0 0 = -3 ∧ A.det = 9 := by\n  subst h1\n  refine ⟨fun h2 => ?_, by norm_num, by norm_num [Matrix.det_fin_two_of]⟩\n  have h3 := h2.dotProduct_mulVec_pos (x := ![1, 0]) (by intro h4; have h5 := congrFun h4 0; norm_num at h5)\n  norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-3, 0; 0, -3]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) → v1 = -3 ∧ v2 = 9 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).2.1.symm.trans (t _ rfl).2.1, (h _ rfl).2.2.symm.trans (t _ rfl).2.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-3, 0; 0, -3]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-3, 0; 0, -3]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (t _ rfl).1 (h2 _ rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-3, 0; 0, -3]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "-3",
+   "9"
+  ]
+ },
+ {
+  "stage": "33.11",
+  "lane": "stage33_positive_definite_edge",
+  "seed": 28,
+  "question": "Is A positive definite? (symmetric 2×2) Here A=[[6,1],[1,2]].",
+  "guess": "yes,m=(6,11)",
+  "kind": "value",
+  "outcome": "yes,m=($0,$1)",
+  "op_line": "positive_definite_minors(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, 1; 1, 2]) : A.PosDef ∧ A 0 0 = 6 ∧ A.det = 11 := by\n  subst h1\n  refine ⟨Matrix.posDef_iff_dotProduct_mulVec.2 ⟨Matrix.IsHermitian.ext fun (i j : Fin 2) => ?_, fun (x : Fin 2 → ℚ) h2 => ?_⟩, by norm_num, by norm_num [Matrix.det_fin_two_of]⟩\n  · fin_cases i <;> fin_cases j <;> rfl\n  · have h3 : x 0 ≠ 0 ∨ x 1 ≠ 0 := by\n      by_contra h3\n      simp only [not_or, not_not] at h3\n      exact h2 (by ext i; fin_cases i <;> simp [h3])\n    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n    rcases h3 with h3 | h3 <;> nlinarith [sq_nonneg (6 * x 0 + x 1), sq_nonneg (x 0 + 2 * x 1), sq_pos_of_ne_zero h3]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, 1; 1, 2]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) → v1 = 6 ∧ v2 = 11 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).2.1.symm.trans (t _ rfl).2.1, (h _ rfl).2.2.symm.trans (t _ rfl).2.2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, 1; 1, 2]), A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, 1; 1, 2]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 (t _ rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, 1; 1, 2]), ¬ A.PosDef ∧ A 0 0 = v1 ∧ A.det = v2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "A",
+   "6",
+   "11"
+  ]
+ },
+ {
+  "stage": "33.12",
+  "lane": "stage33_concept_assembly",
+  "seed": 2,
+  "question": "Find the rank of A and the eigenvalues of A. Data: A=[[−4,0],[4,0]].",
+  "guess": "rank=1, eig={−4, 0}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "rank_and_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, 0; 4, 0]) : A.rank = 1 ∧ spectrum ℚ A = {-4, 0} := by\n  subst h1\n  refine ⟨?_, ?_⟩\n  · refine le_antisymm ((congrArg Matrix.rank ?_).trans_le (Matrix.rank_vecMulVec_le ![1, -1] ![-4, 0])) ((Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (by norm_num [Matrix.det_unique]))).symm.trans_le (Matrix.rank_submatrix_le _ ![0] ![0]))\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.vecMulVec]\n  · have h1 : (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ).trace = -4 := by norm_num [Matrix.trace_fin_two]\n    have h2 : (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ).det = 0 := by norm_num [Matrix.det_fin_two_of]\n    ext x\n    rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n    simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n    constructor\n    · intro h3\n      have h4 : (x + 4) * x = 0 := by linear_combination h3\n      rcases mul_eq_zero.1 h4 with h5 | h5\n      · left\n        linarith\n      · right\n        linarith\n    · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : Set ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, 0; 4, 0]), A.rank = v1 ∧ spectrum ℚ A = v2) → v1 = 1 ∧ v2 = {-4, 0} := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-4, 0; 4, 0]), A.rank = v1 ∧ spectrum ℚ A = v2) = (ℕ → (Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1",
+   "{-4, 0}"
+  ]
+ },
+ {
+  "stage": "33.12",
+  "lane": "stage33_concept_assembly_edge",
+  "seed": 1,
+  "question": "Find the rank of A and the eigenvalues of A. Data: A=[[2,1],[1,2]].",
+  "guess": "rank=2, eig={1, 3}",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "rank_and_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, 1; 1, 2]) : A.rank = 2 ∧ spectrum ℚ A = {1, 3} := by\n  subst h1\n  refine ⟨?_, ?_⟩\n  · exact Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (by norm_num [Matrix.det_fin_two]))\n  · have h1 : (!![2, 1; 1, 2] : Matrix (Fin 2) (Fin 2) ℚ).trace = 4 := by norm_num [Matrix.trace_fin_two]\n    have h2 : (!![2, 1; 1, 2] : Matrix (Fin 2) (Fin 2) ℚ).det = 3 := by norm_num [Matrix.det_fin_two_of]\n    ext x\n    rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n    simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n    constructor\n    · intro h3\n      have h4 : (x - 1) * (x - 3) = 0 := by linear_combination h3\n      rcases mul_eq_zero.1 h4 with h5 | h5\n      · left\n        linarith\n      · right\n        linarith\n    · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : Set ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, 1; 1, 2]), A.rank = v1 ∧ spectrum ℚ A = v2) → v1 = 2 ∧ v2 = {1, 3} := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, 1; 1, 2]), A.rank = v1 ∧ spectrum ℚ A = v2) = (ℕ → (Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2",
+   "{1, 3}"
+  ]
+ },
+ {
+  "stage": "33.13",
+  "lane": "stage33_symmetric_eigenvalues",
+  "seed": 2,
+  "question": "Symmetric Eigenvalues (Correlation Form). Find the eigenvalues of A. Given A=[[1,1/2],[1/2,1]].",
+  "guess": "1/2,3/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "matrix_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t : spectrum ℚ (!![1, 1 / 2; 1 / 2, 1] : Matrix (Fin 2) (Fin 2) ℚ) = {1 / 2, 3 / 2} := by\n  have h1 : (!![1, 1 / 2; 1 / 2, 1] : Matrix (Fin 2) (Fin 2) ℚ).trace = 2 := by norm_num [Matrix.trace_fin_two]\n  have h2 : (!![1, 1 / 2; 1 / 2, 1] : Matrix (Fin 2) (Fin 2) ℚ).det = 3 / 4 := by norm_num [Matrix.det_fin_two_of]\n  ext x\n  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n  simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h3\n    have h4 : (x - 1 / 2) * (x - 3 / 2) = 0 := by linear_combination h3\n    rcases mul_eq_zero.1 h4 with h5 | h5\n    · left\n      linarith\n    · right\n      linarith\n  · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℚ), (spectrum ℚ (!![1, 1 / 2; 1 / 2, 1] : Matrix (Fin 2) (Fin 2) ℚ) = v1) → v1 = {1 / 2, 3 / 2} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => spectrum ℚ (!![1, 1 / 2; 1 / 2, 1] : Matrix (Fin 2) (Fin 2) ℚ) = v1) = ((Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1 / 2, 3 / 2}"
+  ]
+ },
+ {
+  "stage": "33.14",
+  "lane": "stage33_rational_eigenvalues",
+  "seed": 2,
+  "question": "Rational Eigenvalues in [0,1]. Find the eigenvalues of A. Given A=[[−1,1],[−2,2]].",
+  "guess": "0,1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "matrix_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t : spectrum ℚ (!![-1, 1; -2, 2] : Matrix (Fin 2) (Fin 2) ℚ) = {0, 1} := by\n  have h1 : (!![-1, 1; -2, 2] : Matrix (Fin 2) (Fin 2) ℚ).trace = 1 := by norm_num [Matrix.trace_fin_two]\n  have h2 : (!![-1, 1; -2, 2] : Matrix (Fin 2) (Fin 2) ℚ).det = 0 := by norm_num [Matrix.det_fin_two_of]\n  ext x\n  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n  simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h3\n    have h4 : x * (x - 1) = 0 := by linear_combination h3\n    rcases mul_eq_zero.1 h4 with h5 | h5\n    · left\n      linarith\n    · right\n      linarith\n  · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℚ), (spectrum ℚ (!![-1, 1; -2, 2] : Matrix (Fin 2) (Fin 2) ℚ) = v1) → v1 = {0, 1} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => spectrum ℚ (!![-1, 1; -2, 2] : Matrix (Fin 2) (Fin 2) ℚ) = v1) = ((Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 1}"
+  ]
+ },
+ {
+  "stage": "33.14",
+  "lane": "stage33_rational_eigenvalues_edge",
+  "seed": 1,
+  "question": "Rational Eigenvalues in [0,1]. Find the eigenvalues of A. Given A=[[2,−2],[1,−1]].",
+  "guess": "0,1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "matrix_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t : spectrum ℚ (!![2, -2; 1, -1] : Matrix (Fin 2) (Fin 2) ℚ) = {0, 1} := by\n  have h1 : (!![2, -2; 1, -1] : Matrix (Fin 2) (Fin 2) ℚ).trace = 1 := by norm_num [Matrix.trace_fin_two]\n  have h2 : (!![2, -2; 1, -1] : Matrix (Fin 2) (Fin 2) ℚ).det = 0 := by norm_num [Matrix.det_fin_two_of]\n  ext x\n  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n  simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h3\n    have h4 : x * (x - 1) = 0 := by linear_combination h3\n    rcases mul_eq_zero.1 h4 with h5 | h5\n    · left\n      linarith\n    · right\n      linarith\n  · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℚ), (spectrum ℚ (!![2, -2; 1, -1] : Matrix (Fin 2) (Fin 2) ℚ) = v1) → v1 = {0, 1} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => spectrum ℚ (!![2, -2; 1, -1] : Matrix (Fin 2) (Fin 2) ℚ) = v1) = ((Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 1}"
+  ]
+ },
+ {
+  "stage": "33.2",
+  "lane": "stage33_basis_dimension",
+  "seed": 2,
+  "question": "Solve this basis and Dimension. Values: c1=[−5,−4], c2=[−15,−12].",
+  "guess": "not_basis,dim=1",
+  "kind": "verdict",
+  "outcome": "not_basis,dim=1",
+  "op_line": "basis_dimension(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![-15, -12]) : ¬ LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 1 := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, ?_⟩\n  · rw [LinearIndependent.pair_iff] at h3\n    have h4 := h3 3 (-1) (by ext i; fin_cases i <;> norm_num)\n    norm_num at h4\n  · rw [Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union,\n      Submodule.span_insert_eq_span (Submodule.mem_span_singleton.2 ⟨1 / 3, by ext i; fin_cases i <;> norm_num⟩)]\n    exact finrank_span_singleton (by intro h4; have h5 := congrFun h4 0; norm_num at h5)",
+  "checks": "theorem r1 : ¬ (∀ (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![-5, -4]) (h2 : c2 = ![-15, -12]), LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 2) := by\n  intro h3\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "33.2",
+  "lane": "stage33_basis_dimension",
+  "seed": 6,
+  "question": "Solve this basis and Dimension. Values: c1=[−4,2], c2=[−5,−5].",
+  "guess": "basis,dim=2",
+  "kind": "verdict",
+  "outcome": "basis,dim=2",
+  "op_line": "basis_dimension(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]) : LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 2 := by\n  subst h1 h2\n  have h3 : LinearIndependent ℝ ![(![-4, 2] : Fin 2 → ℝ), ![-5, -5]] := by\n    rw [LinearIndependent.pair_iff]\n    intro s u h3\n    have h4 := congrFun h3 0\n    have h5 := congrFun h3 1\n    simp at h4 h5\n    constructor <;> linarith\n  exact ⟨h3, by rw [finrank_span_eq_card h3]; simp⟩",
+  "checks": "theorem r1 : ¬ (∀ (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![-4, 2]) (h2 : c2 = ![-5, -5]), ¬ LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 1) := by\n  intro h3\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "L"
+  ]
+ },
+ {
+  "stage": "33.2",
+  "lane": "stage33_basis_dimension_edge",
+  "seed": 1,
+  "question": "Compute exactly. Do c1, c2 form a basis of R²? Give the dimension of their span. Inputs: c1=[−4,−1], c2=[−12,−3].",
+  "guess": "not_basis,dim=1",
+  "kind": "verdict",
+  "outcome": "not_basis,dim=1",
+  "op_line": "basis_dimension(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-12, -3]) : ¬ LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 1 := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, ?_⟩\n  · rw [LinearIndependent.pair_iff] at h3\n    have h4 := h3 3 (-1) (by ext i; fin_cases i <;> norm_num)\n    norm_num at h4\n  · rw [Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, Set.union_empty, Set.singleton_union,\n      Submodule.span_insert_eq_span (Submodule.mem_span_singleton.2 ⟨1 / 3, by ext i; fin_cases i <;> norm_num⟩)]\n    exact finrank_span_singleton (by intro h4; have h5 := congrFun h4 0; norm_num at h5)",
+  "checks": "theorem r1 : ¬ (∀ (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![-4, -1]) (h2 : c2 = ![-12, -3]), LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 2) := by\n  intro h3\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "33.2",
+  "lane": "stage33_basis_dimension_edge",
+  "seed": 14,
+  "question": "Work the exact case. Do c1, c2 form a basis of R²? Give the dimension of their span. Data: c1=[5,3], c2=[−1,−1].",
+  "guess": "basis,dim=2",
+  "kind": "verdict",
+  "outcome": "basis,dim=2",
+  "op_line": "basis_dimension(d1, d2)",
+  "body": "import Mathlib\ntheorem t (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]) : LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 2 := by\n  subst h1 h2\n  have h3 : LinearIndependent ℝ ![(![5, 3] : Fin 2 → ℝ), ![-1, -1]] := by\n    rw [LinearIndependent.pair_iff]\n    intro s u h3\n    have h4 := congrFun h3 0\n    have h5 := congrFun h3 1\n    simp at h4 h5\n    constructor <;> linarith\n  exact ⟨h3, by rw [finrank_span_eq_card h3]; simp⟩",
+  "checks": "theorem r1 : ¬ (∀ (c1 c2 : Fin 2 → ℝ) (h1 : c1 = ![5, 3]) (h2 : c2 = ![-1, -1]), ¬ LinearIndependent ℝ ![c1, c2] ∧ Module.finrank ℝ (Submodule.span ℝ (Set.range ![c1, c2])) = 1) := by\n  intro h3\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "L"
+  ]
+ },
+ {
+  "stage": "33.3",
+  "lane": "stage33_change_basis",
+  "seed": 2,
+  "question": "Work the exact case. Find the coordinates of x in the basis given by the columns of B. Data: B=[[−8,−7],[−7,2]], x=[16,14].",
+  "guess": "[−2,0]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "basis_coordinates(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℚ).mulVec ![-2, 0] = ![16, 14] := by\n  ext i\n  fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℚ), ((!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℚ).mulVec v1 = ![16, 14]) → v1 = ![-2, 0] := by\n  intro v1 h\n  have h1 := congrFun h 0\n  have h2 := congrFun h 1\n  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h1 h2\n  ext i\n  fin_cases i <;> simp <;> linarith\ntheorem ht : type_of% (fun v1 => (!![-8, -7; -7, 2] : Matrix (Fin 2) (Fin 2) ℚ).mulVec v1 = ![16, 14]) = ((Fin 2 → ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![-2, 0]"
+  ]
+ },
+ {
+  "stage": "33.3",
+  "lane": "stage33_change_basis_edge",
+  "seed": 1,
+  "question": "Find the coordinates of x in the basis given by the columns of B. Use the stated data: B=[[−7,−1],[−6,6]], x=[−24,0].",
+  "guess": "[3,3]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "basis_coordinates(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℚ).mulVec ![3, 3] = ![-24, 0] := by\n  ext i\n  fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℚ), ((!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℚ).mulVec v1 = ![-24, 0]) → v1 = ![3, 3] := by\n  intro v1 h\n  have h1 := congrFun h 0\n  have h2 := congrFun h 1\n  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h1 h2\n  ext i\n  fin_cases i <;> simp <;> linarith\ntheorem ht : type_of% (fun v1 => (!![-7, -1; -6, 6] : Matrix (Fin 2) (Fin 2) ℚ).mulVec v1 = ![-24, 0]) = ((Fin 2 → ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![3, 3]"
+  ]
+ },
+ {
+  "stage": "33.4",
+  "lane": "stage33_eigenvalues",
+  "seed": 2,
+  "question": "Task (eigenvalues): Find the eigenvalues of A. Setup: A=[[−4,0],[4,0]].",
+  "guess": "−4,0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "matrix_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t : spectrum ℚ (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ) = {-4, 0} := by\n  have h1 : (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ).trace = -4 := by norm_num [Matrix.trace_fin_two]\n  have h2 : (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ).det = 0 := by norm_num [Matrix.det_fin_two_of]\n  ext x\n  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n  simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h3\n    have h4 : (x + 4) * x = 0 := by linear_combination h3\n    rcases mul_eq_zero.1 h4 with h5 | h5\n    · left\n      linarith\n    · right\n      linarith\n  · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℚ), (spectrum ℚ (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ) = v1) → v1 = {-4, 0} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => spectrum ℚ (!![-4, 0; 4, 0] : Matrix (Fin 2) (Fin 2) ℚ) = v1) = ((Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{-4, 0}"
+  ]
+ },
+ {
+  "stage": "33.4",
+  "lane": "stage33_eigenvalues_edge",
+  "seed": 1,
+  "question": "Find the eigenvalues of A. Here A=[[1,4],[0,6]].",
+  "guess": "1,6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "matrix_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t : spectrum ℚ (!![1, 4; 0, 6] : Matrix (Fin 2) (Fin 2) ℚ) = {1, 6} := by\n  have h1 : (!![1, 4; 0, 6] : Matrix (Fin 2) (Fin 2) ℚ).trace = 7 := by norm_num [Matrix.trace_fin_two]\n  have h2 : (!![1, 4; 0, 6] : Matrix (Fin 2) (Fin 2) ℚ).det = 6 := by norm_num [Matrix.det_fin_two_of]\n  ext x\n  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n  simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h3\n    have h4 : (x - 1) * (x - 6) = 0 := by linear_combination h3\n    rcases mul_eq_zero.1 h4 with h5 | h5\n    · left\n      linarith\n    · right\n      linarith\n  · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℚ), (spectrum ℚ (!![1, 4; 0, 6] : Matrix (Fin 2) (Fin 2) ℚ) = v1) → v1 = {1, 6} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => spectrum ℚ (!![1, 4; 0, 6] : Matrix (Fin 2) (Fin 2) ℚ) = v1) = ((Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 6}"
+  ]
+ },
+ {
+  "stage": "33.5",
+  "lane": "stage33_eigenvector",
+  "seed": 2,
+  "question": "Compute exactly. Is v an eigenvector of A for eigenvalue λ? Inputs: A=[[−4,0],[4,0]], λ=0, v=[0,4].",
+  "guess": "yes,Av=[0,0]",
+  "kind": "value",
+  "outcome": "yes,Av=[$0,$1]",
+  "op_line": "eigenvector_check(d1, n5, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![-4, 0; 4, 0]) (h2 : v = ![0, 4]) : Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v = ![0, 0] := by\n  subst h1 h2\n  refine ⟨Module.End.hasEigenvector_iff.2 ⟨?_, ?_⟩, ?_⟩\n  · rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]\n    ext i\n    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n  · intro h3\n    have h4 := congrFun h3 1\n    norm_num at h4\n  · ext i\n    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![-4, 0; 4, 0]) (h2 : v = ![0, 4]), Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v = ![v1, v2]) → v1 = 0 ∧ v2 = 0 := by\n  intro v1 v2 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  refine ⟨?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![-4, 0; 4, 0]) (h2 : v = ![0, 4]), Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![-4, 0; 4, 0]) (h2 : v = ![0, 4]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v - (0 : ℚ) • v = ![v1, v2]) := by\n  rintro ⟨v1, v2, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![-4, 0; 4, 0]) (h2 : v = ![0, 4]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v - (0 : ℚ) • v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "M",
+   "0",
+   "0"
+  ]
+ },
+ {
+  "stage": "33.5",
+  "lane": "stage33_eigenvector",
+  "seed": 3,
+  "question": "Compute exactly. Is v an eigenvector of A for eigenvalue λ? Inputs: A=[[3,−6],[1,−2]], λ=0, v=[−3,−5].",
+  "guess": "no,r=[21,7]",
+  "kind": "value",
+  "outcome": "no,r=[$0,$1]",
+  "op_line": "eigenvector_check(d1, n5, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![3, -6; 1, -2]) (h2 : v = ![-3, -5]) : ¬ Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v - (0 : ℚ) • v = ![21, 7] := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, ?_⟩\n  · have h4 := Module.End.mem_eigenspace_iff.1 (Module.End.hasEigenvector_iff.1 h3).1\n    rw [Matrix.toLin'_apply] at h4\n    have h5 := congrFun h4 0\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h5\n  · ext i\n    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![3, -6; 1, -2]) (h2 : v = ![-3, -5]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v - (0 : ℚ) • v = ![v1, v2]) → v1 = 21 ∧ v2 = 7 := by\n  intro v1 v2 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  refine ⟨?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![3, -6; 1, -2]) (h2 : v = ![-3, -5]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v - (0 : ℚ) • v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![3, -6; 1, -2]) (h2 : v = ![-3, -5]), Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v = ![v1, v2]) := by\n  rintro ⟨v1, v2, h3⟩\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![3, -6; 1, -2]) (h2 : v = ![-3, -5]), Module.End.HasEigenvector (Matrix.toLin' A) 0 v ∧ A.mulVec v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "21",
+   "7"
+  ]
+ },
+ {
+  "stage": "33.5",
+  "lane": "stage33_eigenvector_edge",
+  "seed": 1,
+  "question": "Is v an eigenvector of A for eigenvalue λ? Use the stated data: A=[[1,4],[0,6]], λ=1, v=[5,−2].",
+  "guess": "no,r=[−8,−10]",
+  "kind": "value",
+  "outcome": "no,r=[$0,$1]",
+  "op_line": "eigenvector_check(d1, n5, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![1, 4; 0, 6]) (h2 : v = ![5, -2]) : ¬ Module.End.HasEigenvector (Matrix.toLin' A) 1 v ∧ A.mulVec v - (1 : ℚ) • v = ![-8, -10] := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, ?_⟩\n  · have h4 := Module.End.mem_eigenspace_iff.1 (Module.End.hasEigenvector_iff.1 h3).1\n    rw [Matrix.toLin'_apply] at h4\n    have h5 := congrFun h4 0\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h5\n  · ext i\n    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![1, 4; 0, 6]) (h2 : v = ![5, -2]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) 1 v ∧ A.mulVec v - (1 : ℚ) • v = ![v1, v2]) → v1 = -8 ∧ v2 = -10 := by\n  intro v1 v2 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  refine ⟨?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![1, 4; 0, 6]) (h2 : v = ![5, -2]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) 1 v ∧ A.mulVec v - (1 : ℚ) • v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![1, 4; 0, 6]) (h2 : v = ![5, -2]), Module.End.HasEigenvector (Matrix.toLin' A) 1 v ∧ A.mulVec v = ![v1, v2]) := by\n  rintro ⟨v1, v2, h3⟩\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![1, 4; 0, 6]) (h2 : v = ![5, -2]), Module.End.HasEigenvector (Matrix.toLin' A) 1 v ∧ A.mulVec v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "-8",
+   "-10"
+  ]
+ },
+ {
+  "stage": "33.5",
+  "lane": "stage33_eigenvector_edge",
+  "seed": 57,
+  "question": "Degenerate eigenvectors and Eigenspaces: Is v an eigenvector of A for eigenvalue λ? Data: A=[[0,4],[0,−6]], λ=−6, v=[4,−6].",
+  "guess": "yes,Av=[−24,36]",
+  "kind": "value",
+  "outcome": "yes,Av=[$0,$1]",
+  "op_line": "eigenvector_check(d1, n5, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![0, 4; 0, -6]) (h2 : v = ![4, -6]) : Module.End.HasEigenvector (Matrix.toLin' A) (-6) v ∧ A.mulVec v = ![-24, 36] := by\n  subst h1 h2\n  refine ⟨Module.End.hasEigenvector_iff.2 ⟨?_, ?_⟩, ?_⟩\n  · rw [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]\n    ext i\n    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n  · intro h3\n    have h4 := congrFun h3 0\n    norm_num at h4\n  · ext i\n    fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![0, 4; 0, -6]) (h2 : v = ![4, -6]), Module.End.HasEigenvector (Matrix.toLin' A) (-6) v ∧ A.mulVec v = ![v1, v2]) → v1 = -24 ∧ v2 = 36 := by\n  intro v1 v2 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  refine ⟨?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![0, 4; 0, -6]) (h2 : v = ![4, -6]), Module.End.HasEigenvector (Matrix.toLin' A) (-6) v ∧ A.mulVec v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ), ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![0, 4; 0, -6]) (h2 : v = ![4, -6]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) (-6) v ∧ A.mulVec v + (6 : ℚ) • v = ![v1, v2]) := by\n  rintro ⟨v1, v2, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (v : Fin 2 → ℚ) (h1 : A = !![0, 4; 0, -6]) (h2 : v = ![4, -6]), ¬ Module.End.HasEigenvector (Matrix.toLin' A) (-6) v ∧ A.mulVec v + (6 : ℚ) • v = ![v1, v2]) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "M",
+   "-24",
+   "36"
+  ]
+ },
+ {
+  "stage": "33.6",
+  "lane": "stage33_diagonalization",
+  "seed": 2,
+  "question": "Verify the claimed diagonalization A=PDP⁻¹. Data: A=[[6,−2],[6,−2]], P=[[4,1],[4,3]], D=[[4,0],[0,0]].",
+  "guess": "yes,AP=[[16,0],[16,0]]",
+  "kind": "value",
+  "outcome": "yes,AP=[[$0,$1],[$2,$3]]",
+  "op_line": "diagonalization_check(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, -2; 6, -2]) (h2 : P = !![4, 1; 4, 3]) : A = P * !![4, 0; 0, 0] * P⁻¹ ∧ A * P = !![16, 0; 16, 0] := by\n  have h3 : IsUnit P.det := by\n    rw [h2]\n    norm_num [Matrix.det_fin_two_of]\n  have h4 : A * P = P * !![4, 0; 0, 0] := by\n    rw [h1, h2]\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]\n  refine ⟨?_, ?_⟩\n  · rw [← h4, Matrix.mul_nonsing_inv_cancel_right _ _ h3]\n  · subst h1 h2\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), (∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, -2; 6, -2]) (h2 : P = !![4, 1; 4, 3]), A = P * !![4, 0; 0, 0] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) → v1 = 16 ∧ v2 = 0 ∧ v3 = 16 ∧ v4 = 0 := by\n  intro v1 v2 v3 v4 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun (congrFun h3 0) 0\n  have h5 := congrFun (congrFun h3 0) 1\n  have h6 := congrFun (congrFun h3 1) 0\n  have h7 := congrFun (congrFun h3 1) 1\n  simp at h4 h5 h6 h7\n  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, -2; 6, -2]) (h2 : P = !![4, 1; 4, 3]), A = P * !![4, 0; 0, 0] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, -2; 6, -2]) (h2 : P = !![4, 1; 4, 3]), ¬A = P * !![4, 0; 0, 0] * P⁻¹ ∧ A * P - P * !![4, 0; 0, 0] = !![v1, v2; v3, v4]) := by\n  rintro ⟨v1, v2, v3, v4, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![6, -2; 6, -2]) (h2 : P = !![4, 1; 4, 3]), ¬A = P * !![4, 0; 0, 0] * P⁻¹ ∧ A * P - P * !![4, 0; 0, 0] = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "A",
+   "16",
+   "0",
+   "16",
+   "0"
+  ]
+ },
+ {
+  "stage": "33.6",
+  "lane": "stage33_diagonalization",
+  "seed": 6,
+  "question": "Verify the claimed diagonalization A=PDP⁻¹. Use the stated data: A=[[1,0],[−3,−3]], P=[[4,0],[−3,2]], D=[[−3,0],[0,1]].",
+  "guess": "no,R=[[16,0],[−12,−8]]",
+  "kind": "value",
+  "outcome": "no,R=[[$0,$1],[$2,$3]]",
+  "op_line": "diagonalization_check(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 0; -3, -3]) (h2 : P = !![4, 0; -3, 2]) : ¬A = P * !![-3, 0; 0, 1] * P⁻¹ ∧ A * P - P * !![-3, 0; 0, 1] = !![16, 0; -12, -8] := by\n  have h4 : IsUnit P.det := by\n    rw [h2]\n    norm_num [Matrix.det_fin_two_of]\n  refine ⟨fun h5 => ?_, ?_⟩\n  · have h6 : A * P = P * !![-3, 0; 0, 1] := by rw [h5, Matrix.nonsing_inv_mul_cancel_right _ _ h4]\n    have h7 := congrFun (congrFun h6 0) 0\n    rw [h1, h2] at h7\n    norm_num [Matrix.mul_apply, Fin.sum_univ_two] at h7\n  · subst h1 h2\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), (∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 0; -3, -3]) (h2 : P = !![4, 0; -3, 2]), ¬A = P * !![-3, 0; 0, 1] * P⁻¹ ∧ A * P - P * !![-3, 0; 0, 1] = !![v1, v2; v3, v4]) → v1 = 16 ∧ v2 = 0 ∧ v3 = -12 ∧ v4 = -8 := by\n  intro v1 v2 v3 v4 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun (congrFun h3 0) 0\n  have h5 := congrFun (congrFun h3 0) 1\n  have h6 := congrFun (congrFun h3 1) 0\n  have h7 := congrFun (congrFun h3 1) 1\n  simp at h4 h5 h6 h7\n  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 0; -3, -3]) (h2 : P = !![4, 0; -3, 2]), ¬A = P * !![-3, 0; 0, 1] * P⁻¹ ∧ A * P - P * !![-3, 0; 0, 1] = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 0; -3, -3]) (h2 : P = !![4, 0; -3, 2]), A = P * !![-3, 0; 0, 1] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) := by\n  rintro ⟨v1, v2, v3, v4, h5⟩\n  exact (t _ _ rfl rfl).1 (h5 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 0; -3, -3]) (h2 : P = !![4, 0; -3, 2]), A = P * !![-3, 0; 0, 1] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "16",
+   "0",
+   "-12",
+   "-8"
+  ]
+ },
+ {
+  "stage": "33.6",
+  "lane": "stage33_diagonalization_edge",
+  "seed": 1,
+  "question": "Verify the claimed diagonalization A=PDP⁻¹. Data: A=[[−10,−4],[18,8]], P=[[2,−1],[−3,3]], D=[[2,0],[0,−4]].",
+  "guess": "no,R=[[−12,−6],[18,18]]",
+  "kind": "value",
+  "outcome": "no,R=[[$0,$1],[$2,$3]]",
+  "op_line": "diagonalization_check(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-10, -4; 18, 8]) (h2 : P = !![2, -1; -3, 3]) : ¬A = P * !![2, 0; 0, -4] * P⁻¹ ∧ A * P - P * !![2, 0; 0, -4] = !![-12, -6; 18, 18] := by\n  have h4 : IsUnit P.det := by\n    rw [h2]\n    norm_num [Matrix.det_fin_two_of]\n  refine ⟨fun h5 => ?_, ?_⟩\n  · have h6 : A * P = P * !![2, 0; 0, -4] := by rw [h5, Matrix.nonsing_inv_mul_cancel_right _ _ h4]\n    have h7 := congrFun (congrFun h6 0) 0\n    rw [h1, h2] at h7\n    norm_num [Matrix.mul_apply, Fin.sum_univ_two] at h7\n  · subst h1 h2\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), (∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-10, -4; 18, 8]) (h2 : P = !![2, -1; -3, 3]), ¬A = P * !![2, 0; 0, -4] * P⁻¹ ∧ A * P - P * !![2, 0; 0, -4] = !![v1, v2; v3, v4]) → v1 = -12 ∧ v2 = -6 ∧ v3 = 18 ∧ v4 = 18 := by\n  intro v1 v2 v3 v4 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun (congrFun h3 0) 0\n  have h5 := congrFun (congrFun h3 0) 1\n  have h6 := congrFun (congrFun h3 1) 0\n  have h7 := congrFun (congrFun h3 1) 1\n  simp at h4 h5 h6 h7\n  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-10, -4; 18, 8]) (h2 : P = !![2, -1; -3, 3]), ¬A = P * !![2, 0; 0, -4] * P⁻¹ ∧ A * P - P * !![2, 0; 0, -4] = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-10, -4; 18, 8]) (h2 : P = !![2, -1; -3, 3]), A = P * !![2, 0; 0, -4] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) := by\n  rintro ⟨v1, v2, v3, v4, h5⟩\n  exact (t _ _ rfl rfl).1 (h5 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-10, -4; 18, 8]) (h2 : P = !![2, -1; -3, 3]), A = P * !![2, 0; 0, -4] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "-12",
+   "-6",
+   "18",
+   "18"
+  ]
+ },
+ {
+  "stage": "33.6",
+  "lane": "stage33_diagonalization_edge",
+  "seed": 28,
+  "question": "Verify the claimed diagonalization A=PDP⁻¹. Here A=[[2,−4],[−1,−1]], P=[[−2,4],[−2,−1]], D=[[−2,0],[0,3]].",
+  "guess": "yes,AP=[[4,12],[4,−3]]",
+  "kind": "value",
+  "outcome": "yes,AP=[[$0,$1],[$2,$3]]",
+  "op_line": "diagonalization_check(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -1, -1]) (h2 : P = !![-2, 4; -2, -1]) : A = P * !![-2, 0; 0, 3] * P⁻¹ ∧ A * P = !![4, 12; 4, -3] := by\n  have h3 : IsUnit P.det := by\n    rw [h2]\n    norm_num [Matrix.det_fin_two_of]\n  have h4 : A * P = P * !![-2, 0; 0, 3] := by\n    rw [h1, h2]\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]\n  refine ⟨?_, ?_⟩\n  · rw [← h4, Matrix.mul_nonsing_inv_cancel_right _ _ h3]\n  · subst h1 h2\n    ext i j\n    fin_cases i <;> fin_cases j <;> norm_num [Matrix.mul_apply, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), (∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -1, -1]) (h2 : P = !![-2, 4; -2, -1]), A = P * !![-2, 0; 0, 3] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) → v1 = 4 ∧ v2 = 12 ∧ v3 = 4 ∧ v4 = -3 := by\n  intro v1 v2 v3 v4 h\n  have h3 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have h4 := congrFun (congrFun h3 0) 0\n  have h5 := congrFun (congrFun h3 0) 1\n  have h6 := congrFun (congrFun h3 1) 0\n  have h7 := congrFun (congrFun h3 1) 1\n  simp at h4 h5 h6 h7\n  refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith\ntheorem ht : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -1, -1]) (h2 : P = !![-2, 4; -2, -1]), A = P * !![-2, 0; 0, 3] * P⁻¹ ∧ A * P = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -1, -1]) (h2 : P = !![-2, 4; -2, -1]), ¬A = P * !![-2, 0; 0, 3] * P⁻¹ ∧ A * P - P * !![-2, 0; 0, 3] = !![v1, v2; v3, v4]) := by\n  rintro ⟨v1, v2, v3, v4, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 v2 v3 v4 => ∀ (A P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -1, -1]) (h2 : P = !![-2, 4; -2, -1]), ¬A = P * !![-2, 0; 0, 3] * P⁻¹ ∧ A * P - P * !![-2, 0; 0, 3] = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "A",
+   "4",
+   "12",
+   "4",
+   "-3"
+  ]
+ },
+ {
+  "stage": "33.7",
+  "lane": "stage33_projection",
+  "seed": 3,
+  "question": "Compute exactly. Compute the orthogonal projection of v onto u. Inputs: u=[3,−3], v=[0,4].",
+  "guess": "[−2,2]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "vector_projection(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[3, -3] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[0, 4]) = ![-2, 2] := by\n  rw [Submodule.starProjection_singleton, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]\n  ext i\n  fin_cases i <;> norm_num [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℝ), ((EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[3, -3] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[0, 4]) = v1) → v1 = ![-2, 2] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[3, -3] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[0, 4]) = v1) = ((Fin 2 → ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![-2, 2]"
+  ]
+ },
+ {
+  "stage": "33.7",
+  "lane": "stage33_projection_edge",
+  "seed": 1,
+  "question": "Compute exactly. Compute the orthogonal projection of v onto u. Inputs: u=[−4,−1], v=[−4,2].",
+  "guess": "[−56/17,−14/17]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "vector_projection(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[-4, -1] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[-4, 2]) = ![-56 / 17, -14 / 17] := by\n  rw [Submodule.starProjection_singleton, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]\n  ext i\n  fin_cases i <;> norm_num [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℝ), ((EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[-4, -1] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[-4, 2]) = v1) → v1 = ![-56 / 17, -14 / 17] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[-4, -1] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[-4, 2]) = v1) = ((Fin 2 → ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![-56 / 17, -14 / 17]"
+  ]
+ },
+ {
+  "stage": "33.8",
+  "lane": "stage33_gram_schmidt",
+  "seed": 3,
+  "question": "Compute exactly. Orthogonalize v2 against u1 (Gram-Schmidt). Inputs: u1=[3,−3], v2=[0,4].",
+  "guess": "[[3,−3],[2,2]]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "gram_schmidt_pair(d1, d2)",
+  "body": "import Mathlib\ntheorem t : Matrix.of (fun i : Fin 2 => (EuclideanSpace.equiv (Fin 2) ℝ) (InnerProductSpace.gramSchmidt ℝ ![(!₂[3, -3] : EuclideanSpace ℝ (Fin 2)), !₂[0, 4]] i)) = !![3, -3; 2, 2] := by\n  have h1 : InnerProductSpace.gramSchmidt ℝ ![(!₂[3, -3] : EuclideanSpace ℝ (Fin 2)), !₂[0, 4]] 0 = !₂[3, -3] := InnerProductSpace.gramSchmidt_bot ℝ _\n  have h2 := InnerProductSpace.gramSchmidt_def ℝ ![(!₂[3, -3] : EuclideanSpace ℝ (Fin 2)), !₂[0, 4]] 1\n  rw [show Finset.Iio (1 : Fin 2) = {0} by decide +kernel, Finset.sum_singleton, h1, Submodule.starProjection_singleton, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)] at h2\n  ext i j\n  fin_cases i <;> fin_cases j <;> norm_num [h1, h2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Matrix (Fin 2) (Fin 2) ℝ), (Matrix.of (fun i : Fin 2 => (EuclideanSpace.equiv (Fin 2) ℝ) (InnerProductSpace.gramSchmidt ℝ ![(!₂[3, -3] : EuclideanSpace ℝ (Fin 2)), !₂[0, 4]] i)) = v1) → v1 = !![3, -3; 2, 2] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Matrix.of (fun i : Fin 2 => (EuclideanSpace.equiv (Fin 2) ℝ) (InnerProductSpace.gramSchmidt ℝ ![(!₂[3, -3] : EuclideanSpace ℝ (Fin 2)), !₂[0, 4]] i)) = v1) = ((Matrix (Fin 2) (Fin 2) ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "!![3, -3; 2, 2]"
+  ]
+ },
+ {
+  "stage": "33.8",
+  "lane": "stage33_gram_schmidt_edge",
+  "seed": 1,
+  "question": "Compute exactly. Orthogonalize v2 against u1 (Gram-Schmidt). Inputs: u1=[−4,−1], v2=[−4,2].",
+  "guess": "[[−4,−1],[−12/17,48/17]]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "gram_schmidt_pair(d1, d2)",
+  "body": "import Mathlib\ntheorem t : Matrix.of (fun i : Fin 2 => (EuclideanSpace.equiv (Fin 2) ℝ) (InnerProductSpace.gramSchmidt ℝ ![(!₂[-4, -1] : EuclideanSpace ℝ (Fin 2)), !₂[-4, 2]] i)) = !![-4, -1; -12 / 17, 48 / 17] := by\n  have h1 : InnerProductSpace.gramSchmidt ℝ ![(!₂[-4, -1] : EuclideanSpace ℝ (Fin 2)), !₂[-4, 2]] 0 = !₂[-4, -1] := InnerProductSpace.gramSchmidt_bot ℝ _\n  have h2 := InnerProductSpace.gramSchmidt_def ℝ ![(!₂[-4, -1] : EuclideanSpace ℝ (Fin 2)), !₂[-4, 2]] 1\n  rw [show Finset.Iio (1 : Fin 2) = {0} by decide +kernel, Finset.sum_singleton, h1, Submodule.starProjection_singleton, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)] at h2\n  ext i j\n  fin_cases i <;> fin_cases j <;> norm_num [h1, h2, EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Matrix (Fin 2) (Fin 2) ℝ), (Matrix.of (fun i : Fin 2 => (EuclideanSpace.equiv (Fin 2) ℝ) (InnerProductSpace.gramSchmidt ℝ ![(!₂[-4, -1] : EuclideanSpace ℝ (Fin 2)), !₂[-4, 2]] i)) = v1) → v1 = !![-4, -1; -12 / 17, 48 / 17] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Matrix.of (fun i : Fin 2 => (EuclideanSpace.equiv (Fin 2) ℝ) (InnerProductSpace.gramSchmidt ℝ ![(!₂[-4, -1] : EuclideanSpace ℝ (Fin 2)), !₂[-4, 2]] i)) = v1) = ((Matrix (Fin 2) (Fin 2) ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "!![-4, -1; -12 / 17, 48 / 17]"
+  ]
+ },
+ {
+  "stage": "33.9",
+  "lane": "stage33_least_squares",
+  "seed": 2,
+  "question": "Work the exact case. Solve the least-squares normal equations for x̂. Data: A=[[1],[1],[1]], b=[1,−2,6].",
+  "guess": "5/3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 1; 1]) : (A.transpose * A).mulVec ![5 / 3] = A.transpose.mulVec ![1, -2, 6] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 1; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![1, -2, 6]) → v1 = 5 / 3 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 1; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![1, -2, 6]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5 / 3"
+  ]
+ },
+ {
+  "stage": "33.9",
+  "lane": "stage33_least_squares_edge",
+  "seed": 1,
+  "question": "Solve the least-squares normal equations for x̂. Use the stated data: A=[[1],[3],[1]], b=[3,3,3].",
+  "guess": "15/11",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 3; 1]) : (A.transpose * A).mulVec ![15 / 11] = A.transpose.mulVec ![3, 3, 3] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 3; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![3, 3, 3]) → v1 = 15 / 11 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 3; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![3, 3, 3]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15 / 11"
+  ]
+ },
+ {
+  "stage": "37.2",
+  "lane": "stage37_cross_entropy",
+  "seed": 2,
+  "question": "Compute the cross-entropy −log₂ of the label probability. Data: p=(1/16,1/4,1/8,1/2,1/16), label=4.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 11 => cross_entropy_bits(d1, n11)",
+  "body": "import Mathlib\ntheorem t : -Real.logb 2 ((![1 / 16, 1 / 4, 1 / 8, 1 / 2, 1 / 16] : Fin 5 → ℝ) 4) = 4 := by\n  show -Real.logb 2 (1 / 16) = 4\n  rw [show (1 / 16 : ℝ) = (2 ^ 4)⁻¹ by norm_num, Real.logb_inv, Real.logb_pow, Real.logb_self_eq_one one_lt_two]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (-Real.logb 2 ((![1 / 16, 1 / 4, 1 / 8, 1 / 2, 1 / 16] : Fin 5 → ℝ) 4) = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => -Real.logb 2 ((![1 / 16, 1 / 4, 1 / 8, 1 / 2, 1 / 16] : Fin 5 → ℝ) 4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "37.2",
+  "lane": "stage37_cross_entropy",
+  "seed": 5,
+  "question": "Compute the cross-entropy −log₂ of the label probability. Here p=(1/4,1/16,1/4,1/4,1/16,1/16,1/16), label=4.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 15 => cross_entropy_bits(d1, n15)",
+  "body": "import Mathlib\ntheorem t : -Real.logb 2 ((![1 / 4, 1 / 16, 1 / 4, 1 / 4, 1 / 16, 1 / 16, 1 / 16] : Fin 7 → ℝ) 4) = 4 := by\n  show -Real.logb 2 (1 / 16) = 4\n  rw [show (1 / 16 : ℝ) = (2 ^ 4)⁻¹ by norm_num, Real.logb_inv, Real.logb_pow, Real.logb_self_eq_one one_lt_two]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (-Real.logb 2 ((![1 / 4, 1 / 16, 1 / 4, 1 / 4, 1 / 16, 1 / 16, 1 / 16] : Fin 7 → ℝ) 4) = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => -Real.logb 2 ((![1 / 4, 1 / 16, 1 / 4, 1 / 4, 1 / 16, 1 / 16, 1 / 16] : Fin 7 → ℝ) 4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "37.2",
+  "lane": "stage37_cross_entropy",
+  "seed": 7,
+  "question": "Compute the cross-entropy −log₂ of the label probability. Use the stated data: p=(1/16,1/16,1/2,1/16,1/16,1/4), label=3.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 13 => cross_entropy_bits(d1, n13)",
+  "body": "import Mathlib\ntheorem t : -Real.logb 2 ((![1 / 16, 1 / 16, 1 / 2, 1 / 16, 1 / 16, 1 / 4] : Fin 6 → ℝ) 3) = 4 := by\n  show -Real.logb 2 (1 / 16) = 4\n  rw [show (1 / 16 : ℝ) = (2 ^ 4)⁻¹ by norm_num, Real.logb_inv, Real.logb_pow, Real.logb_self_eq_one one_lt_two]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (-Real.logb 2 ((![1 / 16, 1 / 16, 1 / 2, 1 / 16, 1 / 16, 1 / 4] : Fin 6 → ℝ) 3) = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => -Real.logb 2 ((![1 / 16, 1 / 16, 1 / 2, 1 / 16, 1 / 16, 1 / 4] : Fin 6 → ℝ) 3) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "37.2",
+  "lane": "stage37_cross_entropy",
+  "seed": 8,
+  "question": "Compute exactly. Compute the cross-entropy −log₂ of the label probability. Inputs: p=(1/8,1/64,1/64,1/4,1/16,1/4,1/4,1/32), label=6.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 17 => cross_entropy_bits(d1, n17)",
+  "body": "import Mathlib\ntheorem t : -Real.logb 2 ((![1 / 8, 1 / 64, 1 / 64, 1 / 4, 1 / 16, 1 / 4, 1 / 4, 1 / 32] : Fin 8 → ℝ) 6) = 2 := by\n  show -Real.logb 2 (1 / 4) = 2\n  rw [show (1 / 4 : ℝ) = (2 ^ 2)⁻¹ by norm_num, Real.logb_inv, Real.logb_pow, Real.logb_self_eq_one one_lt_two]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (-Real.logb 2 ((![1 / 8, 1 / 64, 1 / 64, 1 / 4, 1 / 16, 1 / 4, 1 / 4, 1 / 32] : Fin 8 → ℝ) 6) = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => -Real.logb 2 ((![1 / 8, 1 / 64, 1 / 64, 1 / 4, 1 / 16, 1 / 4, 1 / 4, 1 / 32] : Fin 8 → ℝ) 6) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "37.2",
+  "lane": "stage37_cross_entropy",
+  "seed": 12,
+  "question": "Compute the cross-entropy −log₂ of the label probability. Here p=(1/32,1/4,1/8,1/4,1/8,1/32,1/32,1/8,1/32), label=5.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 19 => cross_entropy_bits(d1, n19)",
+  "body": "import Mathlib\ntheorem t : -Real.logb 2 ((![1 / 32, 1 / 4, 1 / 8, 1 / 4, 1 / 8, 1 / 32, 1 / 32, 1 / 8, 1 / 32] : Fin 9 → ℝ) 5) = 5 := by\n  show -Real.logb 2 (1 / 32) = 5\n  rw [show (1 / 32 : ℝ) = (2 ^ 5)⁻¹ by norm_num, Real.logb_inv, Real.logb_pow, Real.logb_self_eq_one one_lt_two]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (-Real.logb 2 ((![1 / 32, 1 / 4, 1 / 8, 1 / 4, 1 / 8, 1 / 32, 1 / 32, 1 / 8, 1 / 32] : Fin 9 → ℝ) 5) = v1) → v1 = 5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => -Real.logb 2 ((![1 / 32, 1 / 4, 1 / 8, 1 / 4, 1 / 8, 1 / 32, 1 / 32, 1 / 8, 1 / 32] : Fin 9 → ℝ) 5) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "37.3",
+  "lane": "stage37_entropy",
+  "seed": 2,
+  "question": "Entropy. Compute the entropy H(p) in bits. Given p=(1/2,1/2).",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "entropy_bits(d1)",
+  "body": "import Mathlib\ntheorem t (p : Fin 2 → ℝ) (h1 : p = ![1 / 2, 1 / 2]) : -∑ i, p i * Real.logb 2 (p i) = 1 := by\n  subst h1\n  have h2 : ∀ k : ℕ, Real.logb 2 (2 ^ k) = k := fun (k : ℕ) => by\n    rw [Real.logb_pow, Real.logb_self_eq_one one_lt_two, mul_one]\n  have h3 : ∀ k : ℕ, Real.logb 2 ((2 ^ k)⁻¹) = -k := fun (k : ℕ) => by\n    rw [Real.logb_inv, h2]\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]\n  rw [show (1 / 2 : ℝ) = (2 ^ 1)⁻¹ by norm_num]\n  simp only [h3]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : Fin 2 → ℝ) (h1 : p = ![1 / 2, 1 / 2]), -∑ i, p i * Real.logb 2 (p i) = v1) → v1 = 1 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : Fin 2 → ℝ) (h1 : p = ![1 / 2, 1 / 2]), -∑ i, p i * Real.logb 2 (p i) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "37.3",
+  "lane": "stage37_entropy_edge",
+  "seed": 1,
+  "question": "Entropy. Compute the entropy H(p) in bits. Given p=(1/2,1/2).",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "entropy_bits(d1)",
+  "body": "import Mathlib\ntheorem t (p : Fin 2 → ℝ) (h1 : p = ![1 / 2, 1 / 2]) : -∑ i, p i * Real.logb 2 (p i) = 1 := by\n  subst h1\n  have h2 : ∀ k : ℕ, Real.logb 2 (2 ^ k) = k := fun (k : ℕ) => by\n    rw [Real.logb_pow, Real.logb_self_eq_one one_lt_two, mul_one]\n  have h3 : ∀ k : ℕ, Real.logb 2 ((2 ^ k)⁻¹) = -k := fun (k : ℕ) => by\n    rw [Real.logb_inv, h2]\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]\n  rw [show (1 / 2 : ℝ) = (2 ^ 1)⁻¹ by norm_num]\n  simp only [h3]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : Fin 2 → ℝ) (h1 : p = ![1 / 2, 1 / 2]), -∑ i, p i * Real.logb 2 (p i) = v1) → v1 = 1 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : Fin 2 → ℝ) (h1 : p = ![1 / 2, 1 / 2]), -∑ i, p i * Real.logb 2 (p i) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "37.4",
+  "lane": "stage37_kl_divergence",
+  "seed": 2,
+  "question": "Work the exact case. Compute the KL divergence D(p‖q) in bits. Data: p=(1/4,1/4,1/2), q=(1/4,1/4,1/2).",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "kl_divergence_bits(d1, d2)",
+  "body": "import Mathlib\ntheorem t (p : Fin 3 → ℝ) (h1 : p = ![1 / 4, 1 / 4, 1 / 2]) : ∑ i, p i * Real.logb 2 (p i / (![1 / 4, 1 / 4, 1 / 2] : Fin 3 → ℝ) i) = 0 := by\n  subst h1\n  have h2 : ∀ k : ℕ, Real.logb 2 (2 ^ k) = k := fun (k : ℕ) => by\n    rw [Real.logb_pow, Real.logb_self_eq_one one_lt_two, mul_one]\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]\n  rw [show (1 / 4 / (1 / 4) : ℝ) = 2 ^ 0 by norm_num, show (1 / 2 / (1 / 2) : ℝ) = 2 ^ 0 by norm_num]\n  simp only [h2]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : Fin 3 → ℝ) (h1 : p = ![1 / 4, 1 / 4, 1 / 2]), ∑ i, p i * Real.logb 2 (p i / (![1 / 4, 1 / 4, 1 / 2] : Fin 3 → ℝ) i) = v1) → v1 = 0 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : Fin 3 → ℝ) (h1 : p = ![1 / 4, 1 / 4, 1 / 2]), ∑ i, p i * Real.logb 2 (p i / (![1 / 4, 1 / 4, 1 / 2] : Fin 3 → ℝ) i) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "37.5",
+  "lane": "stage37_covariance_matrix",
+  "seed": 3,
+  "question": "Covariance Matrix. Compute the 2×2 covariance matrix (÷n). Given data=[[3,−3],[0,4],[2,5]], n=3.",
+  "guess": "[[14/9,−3],[−3,38/3]]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "covariance_matrix(d1, n9)",
+  "body": "import Mathlib\ntheorem t (data : Matrix (Fin 3) (Fin 2) ℚ) (μ : Fin 2 → ℚ) (h1 : data = !![3, -3; 0, 4; 2, 5]) (h2 : μ = (1 / 3 : ℚ) • ∑ k, data k) : (1 / 3 : ℚ) • ∑ k, Matrix.vecMulVec (data k - μ) (data k - μ) = !![14 / 9, -3; -3, 38 / 3] := by\n  subst h1 h2\n  ext i j\n  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, Matrix.vecMulVec] <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Matrix (Fin 2) (Fin 2) ℚ), (∀ (data : Matrix (Fin 3) (Fin 2) ℚ) (μ : Fin 2 → ℚ) (h1 : data = !![3, -3; 0, 4; 2, 5]) (h2 : μ = (1 / 3 : ℚ) • ∑ k, data k), (1 / 3 : ℚ) • ∑ k, Matrix.vecMulVec (data k - μ) (data k - μ) = v1) → v1 = !![14 / 9, -3; -3, 38 / 3] := by\n  intro v1 h\n  exact (h _ _ rfl rfl).symm.trans (t _ _ rfl rfl)\ntheorem ht : type_of% (fun v1 => ∀ (data : Matrix (Fin 3) (Fin 2) ℚ) (μ : Fin 2 → ℚ) (h1 : data = !![3, -3; 0, 4; 2, 5]) (h2 : μ = (1 / 3 : ℚ) • ∑ k, data k), (1 / 3 : ℚ) • ∑ k, Matrix.vecMulVec (data k - μ) (data k - μ) = v1) = ((Matrix (Fin 2) (Fin 2) ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "!![14 / 9, -3; -3, 38 / 3]"
+  ]
+ },
+ {
+  "stage": "37.5",
+  "lane": "stage37_covariance_matrix_edge",
+  "seed": 1,
+  "question": "Compute exactly. Compute the 2×2 covariance matrix (÷n). Inputs: data=[[8,7],[7,−4],[−1,−4]], n=3.",
+  "guess": "[[146/9,110/9],[110/9,242/9]]",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "covariance_matrix(d1, n9)",
+  "body": "import Mathlib\ntheorem t (data : Matrix (Fin 3) (Fin 2) ℚ) (μ : Fin 2 → ℚ) (h1 : data = !![8, 7; 7, -4; -1, -4]) (h2 : μ = (1 / 3 : ℚ) • ∑ k, data k) : (1 / 3 : ℚ) • ∑ k, Matrix.vecMulVec (data k - μ) (data k - μ) = !![146 / 9, 110 / 9; 110 / 9, 242 / 9] := by\n  subst h1 h2\n  ext i j\n  fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three, Matrix.vecMulVec] <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Matrix (Fin 2) (Fin 2) ℚ), (∀ (data : Matrix (Fin 3) (Fin 2) ℚ) (μ : Fin 2 → ℚ) (h1 : data = !![8, 7; 7, -4; -1, -4]) (h2 : μ = (1 / 3 : ℚ) • ∑ k, data k), (1 / 3 : ℚ) • ∑ k, Matrix.vecMulVec (data k - μ) (data k - μ) = v1) → v1 = !![146 / 9, 110 / 9; 110 / 9, 242 / 9] := by\n  intro v1 h\n  exact (h _ _ rfl rfl).symm.trans (t _ _ rfl rfl)\ntheorem ht : type_of% (fun v1 => ∀ (data : Matrix (Fin 3) (Fin 2) ℚ) (μ : Fin 2 → ℚ) (h1 : data = !![8, 7; 7, -4; -1, -4]) (h2 : μ = (1 / 3 : ℚ) • ∑ k, data k), (1 / 3 : ℚ) • ∑ k, Matrix.vecMulVec (data k - μ) (data k - μ) = v1) = ((Matrix (Fin 2) (Fin 2) ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "!![146 / 9, 110 / 9; 110 / 9, 242 / 9]"
+  ]
+ },
+ {
+  "stage": "37.7",
+  "lane": "stage37_linear_regression",
+  "seed": 2,
+  "question": "Fit y=mx+c by least squares. Data: xs=[−2,0,1,6], ys=[−1,4,−2,4], n=4.",
+  "guess": "slope=71/139,intercept=85/139",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 9 => least_squares_line(d1, d2, n9)",
+  "body": "import Mathlib\ntheorem t (xs ys : Fin 4 → ℚ) (h1 : xs = ![-2, 0, 1, 6]) (h2 : ys = ![-1, 4, -2, 4]) : ∀ m c : ℚ, ∑ i, (ys i - (71 / 139 * xs i + 85 / 139)) ^ 2 ≤ ∑ i, (ys i - (m * xs i + c)) ^ 2 := by\n  subst h1 h2\n  intro m c\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]\n  nlinarith [sq_nonneg ((m - (71 / 139)) * (-2) + (c - (85 / 139))), sq_nonneg ((m - (71 / 139)) * 0 + (c - (85 / 139))), sq_nonneg ((m - (71 / 139)) * 1 + (c - (85 / 139))), sq_nonneg ((m - (71 / 139)) * 6 + (c - (85 / 139)))]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (xs ys : Fin 4 → ℚ) (h1 : xs = ![-2, 0, 1, 6]) (h2 : ys = ![-1, 4, -2, 4]), ∀ m c : ℚ, ∑ i, (ys i - (v1 * xs i + v2)) ^ 2 ≤ ∑ i, (ys i - (m * xs i + c)) ^ 2) → v1 = 71 / 139 ∧ v2 = 85 / 139 := by\n  intro v1 v2 h\n  have h3 := h _ _ rfl rfl (71 / 139) (85 / 139)\n  have h4 := t _ _ rfl rfl v1 v2\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero] at h3 h4\n  have h5 : ((v1 - (71 / 139)) * (-2) + (v2 - (85 / 139))) ^ 2 = 0 := by\n    nlinarith [sq_nonneg ((v1 - (71 / 139)) * (-2) + (v2 - (85 / 139))), sq_nonneg ((v1 - (71 / 139)) * 0 + (v2 - (85 / 139))), sq_nonneg ((v1 - (71 / 139)) * 1 + (v2 - (85 / 139))), sq_nonneg ((v1 - (71 / 139)) * 6 + (v2 - (85 / 139)))]\n  have h6 : ((v1 - (71 / 139)) * 0 + (v2 - (85 / 139))) ^ 2 = 0 := by\n    nlinarith [sq_nonneg ((v1 - (71 / 139)) * (-2) + (v2 - (85 / 139))), sq_nonneg ((v1 - (71 / 139)) * 0 + (v2 - (85 / 139))), sq_nonneg ((v1 - (71 / 139)) * 1 + (v2 - (85 / 139))), sq_nonneg ((v1 - (71 / 139)) * 6 + (v2 - (85 / 139)))]\n  have h7 := pow_eq_zero_iff two_ne_zero |>.1 h5\n  have h8 := pow_eq_zero_iff two_ne_zero |>.1 h6\n  constructor <;> linarith\ntheorem ht : type_of% (fun v1 v2 => ∀ (xs ys : Fin 4 → ℚ) (h1 : xs = ![-2, 0, 1, 6]) (h2 : ys = ![-1, 4, -2, 4]), ∀ m c : ℚ, ∑ i, (ys i - (v1 * xs i + v2)) ^ 2 ≤ ∑ i, (ys i - (m * xs i + c)) ^ 2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "71 / 139",
+   "85 / 139"
+  ]
+ },
+ {
+  "stage": "37.7",
+  "lane": "stage37_linear_regression",
+  "seed": 3,
+  "question": "Linear Regression One Variable. Fit y=mx+c by least squares. Given xs=[−2,1,4], ys=[4,2,5], n=3.",
+  "guess": "slope=1/6,intercept=7/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 7 => least_squares_line(d1, d2, n7)",
+  "body": "import Mathlib\ntheorem t (xs ys : Fin 3 → ℚ) (h1 : xs = ![-2, 1, 4]) (h2 : ys = ![4, 2, 5]) : ∀ m c : ℚ, ∑ i, (ys i - (1 / 6 * xs i + 7 / 2)) ^ 2 ≤ ∑ i, (ys i - (m * xs i + c)) ^ 2 := by\n  subst h1 h2\n  intro m c\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero]\n  nlinarith [sq_nonneg ((m - (1 / 6)) * (-2) + (c - (7 / 2))), sq_nonneg ((m - (1 / 6)) * 1 + (c - (7 / 2))), sq_nonneg ((m - (1 / 6)) * 4 + (c - (7 / 2)))]",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (xs ys : Fin 3 → ℚ) (h1 : xs = ![-2, 1, 4]) (h2 : ys = ![4, 2, 5]), ∀ m c : ℚ, ∑ i, (ys i - (v1 * xs i + v2)) ^ 2 ≤ ∑ i, (ys i - (m * xs i + c)) ^ 2) → v1 = 1 / 6 ∧ v2 = 7 / 2 := by\n  intro v1 v2 h\n  have h3 := h _ _ rfl rfl (1 / 6) (7 / 2)\n  have h4 := t _ _ rfl rfl v1 v2\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, add_zero] at h3 h4\n  have h5 : ((v1 - (1 / 6)) * (-2) + (v2 - (7 / 2))) ^ 2 = 0 := by\n    nlinarith [sq_nonneg ((v1 - (1 / 6)) * (-2) + (v2 - (7 / 2))), sq_nonneg ((v1 - (1 / 6)) * 1 + (v2 - (7 / 2))), sq_nonneg ((v1 - (1 / 6)) * 4 + (v2 - (7 / 2)))]\n  have h6 : ((v1 - (1 / 6)) * 1 + (v2 - (7 / 2))) ^ 2 = 0 := by\n    nlinarith [sq_nonneg ((v1 - (1 / 6)) * (-2) + (v2 - (7 / 2))), sq_nonneg ((v1 - (1 / 6)) * 1 + (v2 - (7 / 2))), sq_nonneg ((v1 - (1 / 6)) * 4 + (v2 - (7 / 2)))]\n  have h7 := pow_eq_zero_iff two_ne_zero |>.1 h5\n  have h8 := pow_eq_zero_iff two_ne_zero |>.1 h6\n  constructor <;> linarith\ntheorem ht : type_of% (fun v1 v2 => ∀ (xs ys : Fin 3 → ℚ) (h1 : xs = ![-2, 1, 4]) (h2 : ys = ![4, 2, 5]), ∀ m c : ℚ, ∑ i, (ys i - (v1 * xs i + v2)) ^ 2 ≤ ∑ i, (ys i - (m * xs i + c)) ^ 2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1 / 6",
+   "7 / 2"
+  ]
+ },
+ {
+  "stage": "37.8",
+  "lane": "stage37_least_squares_matrix",
+  "seed": 2,
+  "question": "Work the exact case. Solve the least-squares normal equations (matrix form). Data: A=[[1],[1],[1]], b=[1,−2,6].",
+  "guess": "5/3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 1; 1]) : (A.transpose * A).mulVec ![5 / 3] = A.transpose.mulVec ![1, -2, 6] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 1; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![1, -2, 6]) → v1 = 5 / 3 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 1; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![1, -2, 6]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5 / 3"
+  ]
+ },
+ {
+  "stage": "37.8",
+  "lane": "stage37_least_squares_matrix_edge",
+  "seed": 1,
+  "question": "Solve the least-squares normal equations (matrix form). Use the stated data: A=[[1],[3],[1]], b=[3,3,3].",
+  "guess": "15/11",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "normal_equation_solution(d1, d2)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 3; 1]) : (A.transpose * A).mulVec ![15 / 11] = A.transpose.mulVec ![3, 3, 3] := by\n  subst h1\n  ext i\n  fin_cases i\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 3; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![3, 3, 3]) → v1 = 15 / 11 := by\n  intro v1 h\n  have h2 := congrFun ((h _ rfl).trans (t _ rfl).symm) 0\n  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.mul_apply, Matrix.transpose_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_succ, Matrix.empty_val', Matrix.cons_val_fin_one, add_zero] at h2\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (A : Matrix (Fin 3) (Fin 1) ℚ) (h1 : A = !![1; 3; 1]), (A.transpose * A).mulVec ![v1] = A.transpose.mulVec ![3, 3, 3]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15 / 11"
+  ]
+ },
+ {
+  "stage": "37.9",
+  "lane": "stage37_loss_gradient",
+  "seed": 2,
+  "question": "Task (simple Loss Gradients): Compute ∂L/∂w for L=(wx−y)² (chain rule). Setup: w=−4, x=1, y=−3, L=(wx−y)².",
+  "guess": "−2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "squared_loss_derivative(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : deriv (fun w : ℝ => (w * 1 + 3) ^ 2) (-4) = -2 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (deriv (fun w : ℝ => (w * 1 + 3) ^ 2) (-4) = v1) → v1 = -2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => deriv (fun w : ℝ => (w * 1 + 3) ^ 2) (-4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-2"
+  ]
+ },
+ {
+  "stage": "37.9",
+  "lane": "stage37_loss_gradient_edge",
+  "seed": 1,
+  "question": "Compute exactly. Compute ∂L/∂w for L=(wx−y)² (chain rule). Inputs: w=−3, x=3, y=−3, L=(wx−y)².",
+  "guess": "−36",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "squared_loss_derivative(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : deriv (fun w : ℝ => (w * 3 + 3) ^ 2) (-3) = -36 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (deriv (fun w : ℝ => (w * 3 + 3) ^ 2) (-3) = v1) → v1 = -36 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => deriv (fun w : ℝ => (w * 3 + 3) ^ 2) (-3) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-36"
+  ]
+ }
+]

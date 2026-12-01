@@ -1,0 +1,172 @@
+[
+ {
+  "stage": "28.1",
+  "lane": "edge",
+  "seed": 1,
+  "op": "affine_value_data",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Verify the declared dependencies (f(x)=100,000x+1; target=100,001), then recompute the checked affine-value leaf.",
+  "holes": [
+   "10000100001"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 100000 * x + 1) : f 100001 = 10000100001 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 100000 * x + 1), f 100001 = v1) → v1 = 10000100001 := by\n  intro v1 h\n  exact (h (fun x => 100000 * x + 1) fun x => rfl).symm.trans (t (fun x => 100000 * x + 1) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 100000 * x + 1), f 100001 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10000100001"
+  ]
+ },
+ {
+  "stage": "28.13",
+  "lane": "edge",
+  "seed": 8,
+  "op": "triangle_area2",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Give the area2 nondegeneracy witness that repairs the theorem, completing Proof Repair / Missing Lemma Leaf. Data: cyclic=true; A=(0,0), B=(10,0), C=(0,10).",
+  "holes": [
+   "100"
+  ],
+  "body": "import Mathlib\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : B = !₂[10, 0]) (h3 : C = !₂[0, 10]) : |(B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0)| = 100 ∧ (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 := by\n  subst h1 h2 h3\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : B = !₂[10, 0]) (h3 : C = !₂[0, 10]), |(B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0)| = v1 ∧ (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0) → v1 = 100 := by\n  intro v1 h\n  exact (h _ _ _ rfl rfl rfl).1.symm.trans (t _ _ _ rfl rfl rfl).1\ntheorem ht : type_of% (fun v1 => ∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : B = !₂[10, 0]) (h3 : C = !₂[0, 10]), |(B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0)| = v1 ∧ (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100"
+  ]
+ },
+ {
+  "stage": "28.9",
+  "lane": "edge",
+  "seed": 1,
+  "op": "joint_residue_period",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Record the exhaustive-case proof state for lane=edge over mod 2, mod 5; report lcm(2,5).",
+  "holes": [
+   "10"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | 0 < v ∧ ∀ n : ℕ, (n + v) % 2 = n % 2 ∧ (n + v) % 5 = n % 5} 10 := by\n  refine ⟨⟨by norm_num, fun (n : ℕ) => by omega⟩, fun (v : ℕ) h1 => ?_⟩\n  obtain ⟨h2, h3⟩ := h1\n  have h4 := h3 0\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | 0 < v ∧ ∀ n : ℕ, (n + v) % 2 = n % 2 ∧ (n + v) % 5 = n % 5} v1) → v1 = 10 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | 0 < v ∧ ∀ n : ℕ, (n + v) % 2 = n % 2 ∧ (n + v) % 5 = n % 5} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "28.6",
+  "lane": "case",
+  "seed": 16,
+  "op": "regular_graph_edge_count",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Combinatorics Proof Leaf: a simple 4-regular graph has 7 vertices; how many edges does it have?",
+  "holes": [
+   "14"
+  ],
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 7)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 4) : G.edgeFinset.card = 14 := by\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  rw [Finset.sum_congr rfl fun (x : Fin 7) _ => h1.degree_eq x] at h2\n  simp at h2\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 7)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 4), G.edgeFinset.card = v1) → v1 = 14 := by\n  intro v1 h\n  let G : SimpleGraph (Fin 7) := SimpleGraph.fromRel fun (i j : Fin 7) => ((j : ℕ) + 7 - i) % 7 ∈ ({1, 2} : Finset ℕ)\n  have h1 : G.IsRegularOfDegree 4 := by\n    intro x\n    decide +revert\n  exact (h G h1).symm.trans (t G h1)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 7)) [DecidableRel G.Adj] (h1 : G.IsRegularOfDegree 4), G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "14"
+  ]
+ },
+ {
+  "stage": "28.10",
+  "lane": "case",
+  "seed": 7,
+  "op": "square_value_count_refutation",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Contradiction Heavy Proof: x is an integer. Refute $x^2\\equiv 2\\pmod{5}$ and count the distinct values of $x^2$ modulo 5.",
+  "holes": [
+   "3"
+  ],
+  "body": "import Mathlib\ntheorem t : ((Finset.range 5).image (fun n : ℕ => n ^ 2 % 5)).card = 3 ∧ ∀ x : ZMod 5, x ^ 2 ≠ 2 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.range 5).image (fun n : ℕ => n ^ 2 % 5)).card = v1 ∧ ∀ x : ZMod 5, x ^ 2 ≠ 2) → v1 = 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => ((Finset.range 5).image (fun n : ℕ => n ^ 2 % 5)).card = v1 ∧ ∀ x : ZMod 5, x ^ 2 ≠ 2) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "28.11",
+  "lane": "case",
+  "seed": 16,
+  "op": "line_inversion_radius",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Construction Proof Leaf: the inversion with centre O=(0, 0) and radius R=8 maps the line l: x=1, at distance 1 from O, onto a circle through O; give its radius.",
+  "holes": [
+   "32"
+  ],
+  "body": "import Mathlib\ntheorem t : ∀ p : EuclideanSpace ℝ (Fin 2), p 0 = 1 → dist (EuclideanGeometry.inversion 0 8 p) !₂[32, 0] = 32 := by\n  intro p h1\n  have h2 : ‖p‖ ^ 2 = 1 + p 1 ^ 2 := by\n    rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity), Fin.sum_univ_two, h1]\n    norm_num\n  have h3 : 0 < ‖p‖ ^ 2 := by rw [h2]; positivity\n  rw [EuclideanGeometry.inversion, dist_zero_right, EuclideanSpace.dist_eq, Real.sqrt_eq_iff_mul_self_eq (by positivity) (by norm_num), Fin.sum_univ_two]\n  simp only [vsub_eq_sub, sub_zero, vadd_eq_add, add_zero, PiLp.smul_apply, smul_eq_mul, Real.dist_eq, sq_abs, h1, div_pow]\n  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, h2]\n  field_simp\n  ring",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ p : EuclideanSpace ℝ (Fin 2), p 0 = 1 → dist (EuclideanGeometry.inversion 0 8 p) !₂[v1, 0] = v1) → v1 = 32 := by\n  intro v1 h\n  have h1 := h !₂[1, 0] (by simp)\n  rw [EuclideanGeometry.inversion, dist_zero_right, EuclideanSpace.dist_eq] at h1\n  simp [Fin.sum_univ_two, EuclideanSpace.norm_eq] at h1\n  have h2 : 0 ≤ v1 := h1 ▸ abs_nonneg _\n  rcases (abs_eq h2).1 h1 with h3 | h3 <;> nlinarith\ntheorem ht : type_of% (fun v1 => ∀ p : EuclideanSpace ℝ (Fin 2), p 0 = 1 → dist (EuclideanGeometry.inversion 0 8 p) !₂[v1, 0] = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "32"
+  ]
+ }
+]

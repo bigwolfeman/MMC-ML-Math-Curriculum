@@ -1,0 +1,1834 @@
+[
+ {
+  "stage": "63.1",
+  "lane": "degree_to_radian",
+  "seed": 1,
+  "question": "Convert $315°$ to rad.",
+  "guess": "7π/4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "degrees_to_radians(n1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : 315 * π / 180 = 7 * π / 4 := by\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (315 * π / 180 = v1) → v1 = 7 * π / 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => 315 * π / 180 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "7 * π / 4"
+  ]
+ },
+ {
+  "stage": "63.1",
+  "lane": "radian_to_degree",
+  "seed": 5,
+  "question": "Given $t=−π/3$ rad, calculate the angle in degrees.",
+  "guess": "−60°",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "radians_to_degrees_m(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : -π / 3 * 180 / π = -60 := by\n  rw [div_eq_iff Real.pi_ne_zero]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (-π / 3 * 180 / π = v1) → v1 = -60 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => -π / 3 * 180 / π = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-60"
+  ]
+ },
+ {
+  "stage": "63.2",
+  "lane": "negative_wrap",
+  "seed": 7,
+  "question": "Determine the coterminal angle $u∈[0,2π)$ for $t=−77π/12$.",
+  "guess": "19π/12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('coterminal angle \\\\$u∈', q) => coterminal_m(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : toIcoMod Real.two_pi_pos 0 (-77 * π / 12) = 19 * π / 12 := by\n  rw [toIcoMod_eq_iff]\n  exact ⟨⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, -4, by ring⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (toIcoMod Real.two_pi_pos 0 (-77 * π / 12) = v1) → v1 = 19 * π / 12 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => toIcoMod Real.two_pi_pos 0 (-77 * π / 12) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "19 * π / 12"
+  ]
+ },
+ {
+  "stage": "63.2",
+  "lane": "negative_wrap",
+  "seed": 11,
+  "question": "Reduce $t=−π/12$ to its coterminal angle $u$ in $[0,2π)$.",
+  "guess": "23π/12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "coterminal_m(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : toIcoMod Real.two_pi_pos 0 (-π / 12) = 23 * π / 12 := by\n  rw [toIcoMod_eq_iff]\n  exact ⟨⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, -1, by ring⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (toIcoMod Real.two_pi_pos 0 (-π / 12) = v1) → v1 = 23 * π / 12 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => toIcoMod Real.two_pi_pos 0 (-π / 12) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "23 * π / 12"
+  ]
+ },
+ {
+  "stage": "63.2",
+  "lane": "positive_wrap",
+  "seed": 1,
+  "question": "Determine the coterminal angle $u∈[0,2π)$ for $t=37π/6$.",
+  "guess": "π/6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('coterminal angle \\\\$u∈', q) => coterminal_m(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : toIcoMod Real.two_pi_pos 0 (37 * π / 6) = π / 6 := by\n  rw [toIcoMod_eq_iff]\n  exact ⟨⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, 3, by ring⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (toIcoMod Real.two_pi_pos 0 (37 * π / 6) = v1) → v1 = π / 6 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => toIcoMod Real.two_pi_pos 0 (37 * π / 6) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "π / 6"
+  ]
+ },
+ {
+  "stage": "63.2",
+  "lane": "positive_wrap",
+  "seed": 2,
+  "question": "Reduce $t=11π/2$ to its coterminal angle $u$ in $[0,2π)$.",
+  "guess": "3π/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "coterminal_m(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : toIcoMod Real.two_pi_pos 0 (11 * π / 2) = 3 * π / 2 := by\n  rw [toIcoMod_eq_iff]\n  exact ⟨⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, 2, by ring⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (toIcoMod Real.two_pi_pos 0 (11 * π / 2) = v1) → v1 = 3 * π / 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => toIcoMod Real.two_pi_pos 0 (11 * π / 2) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3 * π / 2"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "axis_coordinate",
+  "seed": 2,
+  "question": "Compute the unit-circle coordinate $(cos t,sin t)$ at $t=0$.",
+  "guess": "(1,0)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "unit_circle_point(m2)",
+  "body": "import Mathlib\ntheorem t : Real.cos 0 = 1 ∧ Real.sin 0 = 0 := by\n  constructor\n  · rw [Real.cos_zero]\n  · rw [Real.sin_zero]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Real.cos 0 = v1 ∧ Real.sin 0 = v2) → v1 = 1 ∧ v2 = 0 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => Real.cos 0 = v1 ∧ Real.sin 0 = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "axis_coordinate",
+  "seed": 14,
+  "question": "At angle $t=π$, determine the point $(cos t,sin t)$ on the unit circle.",
+  "guess": "(−1,0)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^At angle', q) => unit_circle_point(m1)",
+  "body": "import Mathlib\ntheorem t : Real.cos Real.pi = -1 ∧ Real.sin Real.pi = 0 := by\n  constructor\n  · rw [Real.cos_pi]\n  · rw [Real.sin_pi]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Real.cos Real.pi = v1 ∧ Real.sin Real.pi = v2) → v1 = -1 ∧ v2 = 0 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => Real.cos Real.pi = v1 ∧ Real.sin Real.pi = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "first_quadrant",
+  "seed": 1,
+  "question": "Determine the unit-circle coordinate $(cos t,sin t)$ at $t=π/6$.",
+  "guess": "(√3/2,1/2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "unit_circle_point(m2)",
+  "body": "import Mathlib\ntheorem t : Real.cos (Real.pi / 6) = √3 / 2 ∧ Real.sin (Real.pi / 6) = 1 / 2 := by\n  constructor\n  · rw [Real.cos_pi_div_six]\n  · rw [Real.sin_pi_div_six]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Real.cos (Real.pi / 6) = v1 ∧ Real.sin (Real.pi / 6) = v2) → v1 = √3 / 2 ∧ v2 = 1 / 2 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => Real.cos (Real.pi / 6) = v1 ∧ Real.sin (Real.pi / 6) = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "√3 / 2",
+   "1 / 2"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "first_quadrant",
+  "seed": 3,
+  "question": "At angle $t=−7π/4$, work out the point $(cos t,sin t)$ on the unit circle.",
+  "guess": "(√2/2,√2/2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^At angle', q) => unit_circle_point(m1)",
+  "body": "import Mathlib\ntheorem t : Real.cos (-7 * Real.pi / 4) = √2 / 2 ∧ Real.sin (-7 * Real.pi / 4) = √2 / 2 := by\n  constructor\n  · rw [show -7 * Real.pi / 4 = -(2 * Real.pi - Real.pi / 4) by ring, Real.cos_neg, Real.cos_two_pi_sub, Real.cos_pi_div_four]\n  · rw [show -7 * Real.pi / 4 = -(2 * Real.pi - Real.pi / 4) by ring, Real.sin_neg, Real.sin_two_pi_sub, Real.sin_pi_div_four]\n    ring",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Real.cos (-7 * Real.pi / 4) = v1 ∧ Real.sin (-7 * Real.pi / 4) = v2) → v1 = √2 / 2 ∧ v2 = √2 / 2 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => Real.cos (-7 * Real.pi / 4) = v1 ∧ Real.sin (-7 * Real.pi / 4) = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "√2 / 2",
+   "√2 / 2"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "quadrant_signs",
+  "seed": 5,
+  "question": "At angle $t=−π/3$, calculate the point $(cos t,sin t)$ on the unit circle.",
+  "guess": "(1/2,−√3/2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^At angle', q) => unit_circle_point(m1)",
+  "body": "import Mathlib\ntheorem t : Real.cos (-Real.pi / 3) = 1 / 2 ∧ Real.sin (-Real.pi / 3) = -√3 / 2 := by\n  constructor\n  · rw [show -Real.pi / 3 = -(Real.pi / 3) by ring, Real.cos_neg, Real.cos_pi_div_three]\n  · rw [show -Real.pi / 3 = -(Real.pi / 3) by ring, Real.sin_neg, Real.sin_pi_div_three]\n    ring",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Real.cos (-Real.pi / 3) = v1 ∧ Real.sin (-Real.pi / 3) = v2) → v1 = 1 / 2 ∧ v2 = -√3 / 2 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => Real.cos (-Real.pi / 3) = v1 ∧ Real.sin (-Real.pi / 3) = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1 / 2",
+   "-√3 / 2"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "quadrant_signs",
+  "seed": 7,
+  "question": "Obtain $(cos t,sin t)$ for $t=7π/6$.",
+  "guess": "(−√3/2,−1/2)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "unit_circle_point(m2)",
+  "body": "import Mathlib\ntheorem t : Real.cos (7 * Real.pi / 6) = -√3 / 2 ∧ Real.sin (7 * Real.pi / 6) = -1 / 2 := by\n  constructor\n  · rw [show 7 * Real.pi / 6 = Real.pi / 6 + Real.pi by ring, Real.cos_add_pi, Real.cos_pi_div_six]\n    ring\n  · rw [show 7 * Real.pi / 6 = Real.pi / 6 + Real.pi by ring, Real.sin_add_pi, Real.sin_pi_div_six]\n    ring",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Real.cos (7 * Real.pi / 6) = v1 ∧ Real.sin (7 * Real.pi / 6) = v2) → v1 = -√3 / 2 ∧ v2 = -1 / 2 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => Real.cos (7 * Real.pi / 6) = v1 ∧ Real.sin (7 * Real.pi / 6) = v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-√3 / 2",
+   "-1 / 2"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "tangent_exact",
+  "seed": 9,
+  "question": "At angle $t=5π/6$, compute $tan t$.",
+  "guess": "−√3/3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^At angle', q) => tan_value_m(m1)",
+  "body": "import Mathlib\ntheorem t : Real.tan (5 * Real.pi / 6) = -√3 / 3 := by\n  rw [show 5 * Real.pi / 6 = Real.pi - Real.pi / 6 by ring, Real.tan_pi_sub, Real.tan_pi_div_six]\n  field_simp\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.tan (5 * Real.pi / 6) = v1) → v1 = -√3 / 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Real.tan (5 * Real.pi / 6) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-√3 / 3"
+  ]
+ },
+ {
+  "stage": "63.5",
+  "lane": "tangent_exact",
+  "seed": 12,
+  "question": "Compute $tan t$ for $t=5π/3$.",
+  "guess": "−√3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "tan_value_m(m2)",
+  "body": "import Mathlib\ntheorem t : Real.tan (5 * Real.pi / 3) = -√3 := by\n  rw [show 5 * Real.pi / 3 = Real.pi - Real.pi / 3 + Real.pi by ring, Real.tan_add_pi, Real.tan_pi_sub, Real.tan_pi_div_three]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.tan (5 * Real.pi / 3) = v1) → v1 = -√3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Real.tan (5 * Real.pi / 3) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-√3"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 5,
+  "question": "For $t=π$, find ref angle and signs.",
+  "guess": "0; (− 0)",
+  "kind": "value",
+  "outcome": "$0; (− 0)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos π| = 0 ∧ Real.cos π < 0 ∧ Real.sin π = 0 := by\n  have h1 : Real.cos π = -1 := by\n    rw [Real.cos_pi]\n  have h2 : Real.sin π = 0 := by\n    rw [Real.sin_pi]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π = 0) → v1 = 0 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π = 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ 0 < Real.sin π) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ 0 < Real.sin π) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ 0 < Real.sin π) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ 0 < Real.sin π) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ Real.sin π < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ Real.sin π < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ 0 < Real.sin π) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ 0 < Real.sin π) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "0",
+   "R",
+   "<",
+   "R",
+   "="
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 17,
+  "question": "Find the reference angle and the signs of $(cos t,sin t)$ for $t=π$.",
+  "guess": "0; (− 0)",
+  "kind": "value",
+  "outcome": "$0; (− 0)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos π| = 0 ∧ Real.cos π < 0 ∧ Real.sin π = 0 := by\n  have h1 : Real.cos π = -1 := by\n    rw [Real.cos_pi]\n  have h2 : Real.sin π = 0 := by\n    rw [Real.sin_pi]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π = 0) → v1 = 0 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π = 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ 0 < Real.sin π) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ 0 < Real.sin π) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ 0 < Real.cos π ∧ Real.sin π < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ 0 < Real.sin π) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ 0 < Real.sin π) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ Real.sin π < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π = 0 ∧ Real.sin π < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ 0 < Real.sin π) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ 0 < Real.sin π) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos π| = v1 ∧ Real.cos π < 0 ∧ Real.sin π < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "0",
+   "R",
+   "<",
+   "R",
+   "="
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 35,
+  "question": "For $t=5π/2$, work out ref angle and signs.",
+  "guess": "π/2; (0 +)",
+  "kind": "value",
+  "outcome": "$0; (0 +)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (5 * π / 2)| = π / 2 ∧ Real.cos (5 * π / 2) = 0 ∧ 0 < Real.sin (5 * π / 2) := by\n  have h1 : Real.cos (5 * π / 2) = 0 := by\n    rw [show 5 * π / 2 = π / 2 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_pi_div_two]\n  have h2 : Real.sin (5 * π / 2) = 1 := by\n    rw [show 5 * π / 2 = π / 2 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_pi_div_two]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ 0 < Real.sin (5 * π / 2)) → v1 = π / 2 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ 0 < Real.sin (5 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ 0 < Real.sin (5 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ 0 < Real.sin (5 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ Real.sin (5 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ Real.sin (5 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ 0 < Real.sin (5 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ 0 < Real.sin (5 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 2",
+   "R",
+   "=",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 48,
+  "question": "Give the reference angle and the signs of $(cos t,sin t)$ for $t=5π/2$.",
+  "guess": "π/2; (0 +)",
+  "kind": "value",
+  "outcome": "$0; (0 +)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (5 * π / 2)| = π / 2 ∧ Real.cos (5 * π / 2) = 0 ∧ 0 < Real.sin (5 * π / 2) := by\n  have h1 : Real.cos (5 * π / 2) = 0 := by\n    rw [show 5 * π / 2 = π / 2 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_pi_div_two]\n  have h2 : Real.sin (5 * π / 2) = 1 := by\n    rw [show 5 * π / 2 = π / 2 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_pi_div_two]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ 0 < Real.sin (5 * π / 2)) → v1 = π / 2 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ 0 < Real.sin (5 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ 0 < Real.sin (5 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ 0 < Real.sin (5 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ 0 < Real.cos (5 * π / 2) ∧ Real.sin (5 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ Real.sin (5 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) = 0 ∧ Real.sin (5 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ 0 < Real.sin (5 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ 0 < Real.sin (5 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 2)| = v1 ∧ Real.cos (5 * π / 2) < 0 ∧ Real.sin (5 * π / 2) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 2",
+   "R",
+   "=",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 58,
+  "question": "For $t=2π$, determine ref angle and signs.",
+  "guess": "0; (+ 0)",
+  "kind": "value",
+  "outcome": "$0; (+ 0)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (2 * π)| = 0 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) = 0 := by\n  have h1 : Real.cos (2 * π) = 1 := by\n    rw [show 2 * π = 0 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_zero]\n  have h2 : Real.sin (2 * π) = 0 := by\n    rw [show 2 * π = 0 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_zero]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) = 0) → v1 = 0 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) = 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ 0 < Real.sin (2 * π)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ 0 < Real.sin (2 * π)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) < 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ 0 < Real.sin (2 * π)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ 0 < Real.sin (2 * π)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ Real.sin (2 * π) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ Real.sin (2 * π) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ 0 < Real.sin (2 * π)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ 0 < Real.sin (2 * π)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "0",
+   "0",
+   "R",
+   "="
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 81,
+  "question": "Determine the reference angle and the signs of $(cos t,sin t)$ for $t=3π/2$.",
+  "guess": "π/2; (0 −)",
+  "kind": "value",
+  "outcome": "$0; (0 −)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (3 * π / 2)| = π / 2 ∧ Real.cos (3 * π / 2) = 0 ∧ Real.sin (3 * π / 2) < 0 := by\n  have h1 : Real.cos (3 * π / 2) = 0 := by\n    rw [show 3 * π / 2 = -(π / 2) + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_neg, Real.cos_pi_div_two]\n  have h2 : Real.sin (3 * π / 2) = -1 := by\n    rw [show 3 * π / 2 = -(π / 2) + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_neg, Real.sin_pi_div_two]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ Real.sin (3 * π / 2) < 0) → v1 = π / 2 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ Real.sin (3 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ 0 < Real.sin (3 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ 0 < Real.sin (3 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ 0 < Real.sin (3 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ 0 < Real.sin (3 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ 0 < Real.sin (3 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ 0 < Real.sin (3 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 2",
+   "R",
+   "=",
+   "R"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 130,
+  "question": "At $t=3π/2$, determine the reference angle and the quadrant signs.",
+  "guess": "π/2; (0 −)",
+  "kind": "value",
+  "outcome": "$0; (0 −)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (3 * π / 2)| = π / 2 ∧ Real.cos (3 * π / 2) = 0 ∧ Real.sin (3 * π / 2) < 0 := by\n  have h1 : Real.cos (3 * π / 2) = 0 := by\n    rw [show 3 * π / 2 = -(π / 2) + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_neg, Real.cos_pi_div_two]\n  have h2 : Real.sin (3 * π / 2) = -1 := by\n    rw [show 3 * π / 2 = -(π / 2) + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_neg, Real.sin_pi_div_two]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ Real.sin (3 * π / 2) < 0) → v1 = π / 2 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ Real.sin (3 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ 0 < Real.sin (3 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ 0 < Real.sin (3 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ 0 < Real.cos (3 * π / 2) ∧ Real.sin (3 * π / 2) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ 0 < Real.sin (3 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) = 0 ∧ 0 < Real.sin (3 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ 0 < Real.sin (3 * π / 2)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ 0 < Real.sin (3 * π / 2)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (3 * π / 2)| = v1 ∧ Real.cos (3 * π / 2) < 0 ∧ Real.sin (3 * π / 2) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 2",
+   "R",
+   "=",
+   "R"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "axis_angle",
+  "seed": 229,
+  "question": "Calculate the reference angle and the signs of $(cos t,sin t)$ for $t=2π$.",
+  "guess": "0; (+ 0)",
+  "kind": "value",
+  "outcome": "$0; (+ 0)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (2 * π)| = 0 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) = 0 := by\n  have h1 : Real.cos (2 * π) = 1 := by\n    rw [show 2 * π = 0 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_zero]\n  have h2 : Real.sin (2 * π) = 0 := by\n    rw [show 2 * π = 0 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_zero]\n  rw [h1, h2]\n  norm_num [Real.arccos_zero, Real.arccos_one]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) = 0) → v1 = 0 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) = 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ 0 < Real.sin (2 * π)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ 0 < Real.sin (2 * π)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ 0 < Real.cos (2 * π) ∧ Real.sin (2 * π) < 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ 0 < Real.sin (2 * π)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ 0 < Real.sin (2 * π)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ Real.sin (2 * π) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) = 0 ∧ Real.sin (2 * π) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ 0 < Real.sin (2 * π)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ 0 < Real.sin (2 * π)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π)| = v1 ∧ Real.cos (2 * π) < 0 ∧ Real.sin (2 * π) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "0",
+   "0",
+   "R",
+   "="
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 19,
+  "question": "Obtain the reference angle and the signs of $(cos t,sin t)$ for $t=−14π/3$.",
+  "guess": "π/3; (− −)",
+  "kind": "value",
+  "outcome": "$0; (− −)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-14 * π / 3)| = π / 3 ∧ Real.cos (-14 * π / 3) < 0 ∧ Real.sin (-14 * π / 3) < 0 := by\n  have h1 : Real.cos (-14 * π / 3) = -Real.cos (π / 3) := by\n    rw [show -14 * π / 3 = π / 3 + π + (-3 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_add_pi]\n  have h2 : Real.sin (-14 * π / 3) = -Real.sin (π / 3) := by\n    rw [show -14 * π / 3 = π / 3 + π + (-3 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_add_pi]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) < 0 ∧ Real.sin (-14 * π / 3) < 0) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) < 0 ∧ Real.sin (-14 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ 0 < Real.cos (-14 * π / 3) ∧ 0 < Real.sin (-14 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ 0 < Real.cos (-14 * π / 3) ∧ 0 < Real.sin (-14 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ 0 < Real.cos (-14 * π / 3) ∧ Real.sin (-14 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ 0 < Real.cos (-14 * π / 3) ∧ Real.sin (-14 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ 0 < Real.cos (-14 * π / 3) ∧ Real.sin (-14 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ 0 < Real.cos (-14 * π / 3) ∧ Real.sin (-14 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) = 0 ∧ 0 < Real.sin (-14 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) = 0 ∧ 0 < Real.sin (-14 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) = 0 ∧ Real.sin (-14 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) = 0 ∧ Real.sin (-14 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) < 0 ∧ 0 < Real.sin (-14 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) < 0 ∧ 0 < Real.sin (-14 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) < 0 ∧ Real.sin (-14 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-14 * π / 3)| = v1 ∧ Real.cos (-14 * π / 3) < 0 ∧ Real.sin (-14 * π / 3) = 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "R",
+   "<",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 20,
+  "question": "Determine the reference angle and the signs of $(cos t,sin t)$ for $t=−4π/3$.",
+  "guess": "π/3; (− +)",
+  "kind": "value",
+  "outcome": "$0; (− +)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-4 * π / 3)| = π / 3 ∧ Real.cos (-4 * π / 3) < 0 ∧ 0 < Real.sin (-4 * π / 3) := by\n  have h1 : Real.cos (-4 * π / 3) = -Real.cos (π / 3) := by\n    rw [show -4 * π / 3 = π - π / 3 + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_pi_sub]\n  have h2 : Real.sin (-4 * π / 3) = Real.sin (π / 3) := by\n    rw [show -4 * π / 3 = π - π / 3 + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_pi_sub]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) < 0 ∧ 0 < Real.sin (-4 * π / 3)) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) < 0 ∧ 0 < Real.sin (-4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ 0 < Real.cos (-4 * π / 3) ∧ 0 < Real.sin (-4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ 0 < Real.cos (-4 * π / 3) ∧ 0 < Real.sin (-4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ 0 < Real.cos (-4 * π / 3) ∧ Real.sin (-4 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ 0 < Real.cos (-4 * π / 3) ∧ Real.sin (-4 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ 0 < Real.cos (-4 * π / 3) ∧ Real.sin (-4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ 0 < Real.cos (-4 * π / 3) ∧ Real.sin (-4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) = 0 ∧ 0 < Real.sin (-4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) = 0 ∧ 0 < Real.sin (-4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) = 0 ∧ Real.sin (-4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) = 0 ∧ Real.sin (-4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) < 0 ∧ Real.sin (-4 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) < 0 ∧ Real.sin (-4 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) < 0 ∧ Real.sin (-4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-4 * π / 3)| = v1 ∧ Real.cos (-4 * π / 3) < 0 ∧ Real.sin (-4 * π / 3) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "R",
+   "<",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 24,
+  "question": "For $t=−43π/8$, determine ref angle and signs.",
+  "guess": "3π/8; (− +)",
+  "kind": "value",
+  "outcome": "$0; (− +)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-43 * π / 8)| = 3 * π / 8 ∧ Real.cos (-43 * π / 8) < 0 ∧ 0 < Real.sin (-43 * π / 8) := by\n  have h1 : Real.cos (-43 * π / 8) = -Real.cos (3 * π / 8) := by\n    rw [show -43 * π / 8 = π - 3 * π / 8 + (-3 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_pi_sub]\n  have h2 : Real.sin (-43 * π / 8) = Real.sin (3 * π / 8) := by\n    rw [show -43 * π / 8 = π - 3 * π / 8 + (-3 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_pi_sub]\n  have h3 : 0 < Real.cos (3 * π / 8) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (3 * π / 8) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) < 0 ∧ 0 < Real.sin (-43 * π / 8)) → v1 = 3 * π / 8 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) < 0 ∧ 0 < Real.sin (-43 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ 0 < Real.cos (-43 * π / 8) ∧ 0 < Real.sin (-43 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ 0 < Real.cos (-43 * π / 8) ∧ 0 < Real.sin (-43 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ 0 < Real.cos (-43 * π / 8) ∧ Real.sin (-43 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ 0 < Real.cos (-43 * π / 8) ∧ Real.sin (-43 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ 0 < Real.cos (-43 * π / 8) ∧ Real.sin (-43 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ 0 < Real.cos (-43 * π / 8) ∧ Real.sin (-43 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) = 0 ∧ 0 < Real.sin (-43 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) = 0 ∧ 0 < Real.sin (-43 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) = 0 ∧ Real.sin (-43 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) = 0 ∧ Real.sin (-43 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) < 0 ∧ Real.sin (-43 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) < 0 ∧ Real.sin (-43 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) < 0 ∧ Real.sin (-43 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-43 * π / 8)| = v1 ∧ Real.cos (-43 * π / 8) < 0 ∧ Real.sin (-43 * π / 8) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "3 * π / 8",
+   "R",
+   "<",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 37,
+  "question": "At $t=−23π/12$, calculate the reference angle and the quadrant signs.",
+  "guess": "π/12; (+ +)",
+  "kind": "value",
+  "outcome": "$0; (+ +)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-23 * π / 12)| = π / 12 ∧ 0 < Real.cos (-23 * π / 12) ∧ 0 < Real.sin (-23 * π / 12) := by\n  have h1 : Real.cos (-23 * π / 12) = Real.cos (π / 12) := by\n    rw [show -23 * π / 12 = π / 12 + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi]\n  have h2 : Real.sin (-23 * π / 12) = Real.sin (π / 12) := by\n    rw [show -23 * π / 12 = π / 12 + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi]\n  have h3 : 0 < Real.cos (π / 12) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 12) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ 0 < Real.cos (-23 * π / 12) ∧ 0 < Real.sin (-23 * π / 12)) → v1 = π / 12 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ 0 < Real.cos (-23 * π / 12) ∧ 0 < Real.sin (-23 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ 0 < Real.cos (-23 * π / 12) ∧ Real.sin (-23 * π / 12) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ 0 < Real.cos (-23 * π / 12) ∧ Real.sin (-23 * π / 12) = 0) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ 0 < Real.cos (-23 * π / 12) ∧ Real.sin (-23 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ 0 < Real.cos (-23 * π / 12) ∧ Real.sin (-23 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) = 0 ∧ 0 < Real.sin (-23 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) = 0 ∧ 0 < Real.sin (-23 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) = 0 ∧ Real.sin (-23 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) = 0 ∧ Real.sin (-23 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) < 0 ∧ 0 < Real.sin (-23 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) < 0 ∧ 0 < Real.sin (-23 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) < 0 ∧ Real.sin (-23 * π / 12) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) < 0 ∧ Real.sin (-23 * π / 12) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) < 0 ∧ Real.sin (-23 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-23 * π / 12)| = v1 ∧ Real.cos (-23 * π / 12) < 0 ∧ Real.sin (-23 * π / 12) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 12",
+   "0",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 38,
+  "question": "Find the reference angle and the signs of $(cos t,sin t)$ for $t=−3π/8$.",
+  "guess": "3π/8; (+ −)",
+  "kind": "value",
+  "outcome": "$0; (+ −)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-3 * π / 8)| = 3 * π / 8 ∧ 0 < Real.cos (-3 * π / 8) ∧ Real.sin (-3 * π / 8) < 0 := by\n  have h1 : Real.cos (-3 * π / 8) = Real.cos (3 * π / 8) := by\n    rw [show -3 * π / 8 = -(3 * π / 8) by ring, Real.cos_neg]\n  have h2 : Real.sin (-3 * π / 8) = -Real.sin (3 * π / 8) := by\n    rw [show -3 * π / 8 = -(3 * π / 8) by ring, Real.sin_neg]\n  have h3 : 0 < Real.cos (3 * π / 8) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (3 * π / 8) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ 0 < Real.cos (-3 * π / 8) ∧ Real.sin (-3 * π / 8) < 0) → v1 = 3 * π / 8 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ 0 < Real.cos (-3 * π / 8) ∧ Real.sin (-3 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ 0 < Real.cos (-3 * π / 8) ∧ 0 < Real.sin (-3 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ 0 < Real.cos (-3 * π / 8) ∧ 0 < Real.sin (-3 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ 0 < Real.cos (-3 * π / 8) ∧ Real.sin (-3 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ 0 < Real.cos (-3 * π / 8) ∧ Real.sin (-3 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) = 0 ∧ 0 < Real.sin (-3 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) = 0 ∧ 0 < Real.sin (-3 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) = 0 ∧ Real.sin (-3 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) = 0 ∧ Real.sin (-3 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) < 0 ∧ 0 < Real.sin (-3 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) < 0 ∧ 0 < Real.sin (-3 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) < 0 ∧ Real.sin (-3 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) < 0 ∧ Real.sin (-3 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) < 0 ∧ Real.sin (-3 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-3 * π / 8)| = v1 ∧ Real.cos (-3 * π / 8) < 0 ∧ Real.sin (-3 * π / 8) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "3 * π / 8",
+   "0",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 42,
+  "question": "At $t=−π/3$, find the reference angle and the quadrant signs.",
+  "guess": "π/3; (+ −)",
+  "kind": "value",
+  "outcome": "$0; (+ −)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-π / 3)| = π / 3 ∧ 0 < Real.cos (-π / 3) ∧ Real.sin (-π / 3) < 0 := by\n  have h1 : Real.cos (-π / 3) = Real.cos (π / 3) := by\n    rw [show -π / 3 = -(π / 3) by ring, Real.cos_neg]\n  have h2 : Real.sin (-π / 3) = -Real.sin (π / 3) := by\n    rw [show -π / 3 = -(π / 3) by ring, Real.sin_neg]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-π / 3)| = v1 ∧ 0 < Real.cos (-π / 3) ∧ Real.sin (-π / 3) < 0) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ 0 < Real.cos (-π / 3) ∧ Real.sin (-π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ 0 < Real.cos (-π / 3) ∧ 0 < Real.sin (-π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ 0 < Real.cos (-π / 3) ∧ 0 < Real.sin (-π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ 0 < Real.cos (-π / 3) ∧ Real.sin (-π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ 0 < Real.cos (-π / 3) ∧ Real.sin (-π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) = 0 ∧ 0 < Real.sin (-π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) = 0 ∧ 0 < Real.sin (-π / 3)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) = 0 ∧ Real.sin (-π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) = 0 ∧ Real.sin (-π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) < 0 ∧ 0 < Real.sin (-π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) < 0 ∧ 0 < Real.sin (-π / 3)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) < 0 ∧ Real.sin (-π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) < 0 ∧ Real.sin (-π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) < 0 ∧ Real.sin (-π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-π / 3)| = v1 ∧ Real.cos (-π / 3) < 0 ∧ Real.sin (-π / 3) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "0",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 68,
+  "question": "Obtain the reference angle and the signs of $(cos t,sin t)$ for $t=−13π/8$.",
+  "guess": "3π/8; (+ +)",
+  "kind": "value",
+  "outcome": "$0; (+ +)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-13 * π / 8)| = 3 * π / 8 ∧ 0 < Real.cos (-13 * π / 8) ∧ 0 < Real.sin (-13 * π / 8) := by\n  have h1 : Real.cos (-13 * π / 8) = Real.cos (3 * π / 8) := by\n    rw [show -13 * π / 8 = 3 * π / 8 + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi]\n  have h2 : Real.sin (-13 * π / 8) = Real.sin (3 * π / 8) := by\n    rw [show -13 * π / 8 = 3 * π / 8 + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi]\n  have h3 : 0 < Real.cos (3 * π / 8) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (3 * π / 8) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ 0 < Real.cos (-13 * π / 8) ∧ 0 < Real.sin (-13 * π / 8)) → v1 = 3 * π / 8 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ 0 < Real.cos (-13 * π / 8) ∧ 0 < Real.sin (-13 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ 0 < Real.cos (-13 * π / 8) ∧ Real.sin (-13 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ 0 < Real.cos (-13 * π / 8) ∧ Real.sin (-13 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ 0 < Real.cos (-13 * π / 8) ∧ Real.sin (-13 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ 0 < Real.cos (-13 * π / 8) ∧ Real.sin (-13 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) = 0 ∧ 0 < Real.sin (-13 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) = 0 ∧ 0 < Real.sin (-13 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) = 0 ∧ Real.sin (-13 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) = 0 ∧ Real.sin (-13 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) < 0 ∧ 0 < Real.sin (-13 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) < 0 ∧ 0 < Real.sin (-13 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) < 0 ∧ Real.sin (-13 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) < 0 ∧ Real.sin (-13 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) < 0 ∧ Real.sin (-13 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-13 * π / 8)| = v1 ∧ Real.cos (-13 * π / 8) < 0 ∧ Real.sin (-13 * π / 8) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "3 * π / 8",
+   "0",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "negative_angle",
+  "seed": 116,
+  "question": "At $t=−7π/12$, find the reference angle and the quadrant signs.",
+  "guess": "5π/12; (− −)",
+  "kind": "value",
+  "outcome": "$0; (− −)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (-7 * π / 12)| = 5 * π / 12 ∧ Real.cos (-7 * π / 12) < 0 ∧ Real.sin (-7 * π / 12) < 0 := by\n  have h1 : Real.cos (-7 * π / 12) = -Real.cos (5 * π / 12) := by\n    rw [show -7 * π / 12 = 5 * π / 12 + π + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_add_pi]\n  have h2 : Real.sin (-7 * π / 12) = -Real.sin (5 * π / 12) := by\n    rw [show -7 * π / 12 = 5 * π / 12 + π + (-1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_add_pi]\n  have h3 : 0 < Real.cos (5 * π / 12) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (5 * π / 12) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) < 0 ∧ Real.sin (-7 * π / 12) < 0) → v1 = 5 * π / 12 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) < 0 ∧ Real.sin (-7 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ 0 < Real.cos (-7 * π / 12) ∧ 0 < Real.sin (-7 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ 0 < Real.cos (-7 * π / 12) ∧ 0 < Real.sin (-7 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ 0 < Real.cos (-7 * π / 12) ∧ Real.sin (-7 * π / 12) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ 0 < Real.cos (-7 * π / 12) ∧ Real.sin (-7 * π / 12) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ 0 < Real.cos (-7 * π / 12) ∧ Real.sin (-7 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ 0 < Real.cos (-7 * π / 12) ∧ Real.sin (-7 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) = 0 ∧ 0 < Real.sin (-7 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) = 0 ∧ 0 < Real.sin (-7 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) = 0 ∧ Real.sin (-7 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) = 0 ∧ Real.sin (-7 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) < 0 ∧ 0 < Real.sin (-7 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) < 0 ∧ 0 < Real.sin (-7 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) < 0 ∧ Real.sin (-7 * π / 12) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (-7 * π / 12)| = v1 ∧ Real.cos (-7 * π / 12) < 0 ∧ Real.sin (-7 * π / 12) = 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "5 * π / 12",
+   "R",
+   "<",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_i",
+  "seed": 2,
+  "question": "Give the reference angle and the signs of $(cos t,sin t)$ for $t=25π/12$.",
+  "guess": "π/12; (+ +)",
+  "kind": "value",
+  "outcome": "$0; (+ +)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (25 * π / 12)| = π / 12 ∧ 0 < Real.cos (25 * π / 12) ∧ 0 < Real.sin (25 * π / 12) := by\n  have h1 : Real.cos (25 * π / 12) = Real.cos (π / 12) := by\n    rw [show 25 * π / 12 = π / 12 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi]\n  have h2 : Real.sin (25 * π / 12) = Real.sin (π / 12) := by\n    rw [show 25 * π / 12 = π / 12 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi]\n  have h3 : 0 < Real.cos (π / 12) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 12) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ 0 < Real.cos (25 * π / 12) ∧ 0 < Real.sin (25 * π / 12)) → v1 = π / 12 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ 0 < Real.cos (25 * π / 12) ∧ 0 < Real.sin (25 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ 0 < Real.cos (25 * π / 12) ∧ Real.sin (25 * π / 12) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ 0 < Real.cos (25 * π / 12) ∧ Real.sin (25 * π / 12) = 0) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ 0 < Real.cos (25 * π / 12) ∧ Real.sin (25 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ 0 < Real.cos (25 * π / 12) ∧ Real.sin (25 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) = 0 ∧ 0 < Real.sin (25 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) = 0 ∧ 0 < Real.sin (25 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) = 0 ∧ Real.sin (25 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) = 0 ∧ Real.sin (25 * π / 12) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) < 0 ∧ 0 < Real.sin (25 * π / 12)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) < 0 ∧ 0 < Real.sin (25 * π / 12)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) < 0 ∧ Real.sin (25 * π / 12) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) < 0 ∧ Real.sin (25 * π / 12) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) < 0 ∧ Real.sin (25 * π / 12) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (25 * π / 12)| = v1 ∧ Real.cos (25 * π / 12) < 0 ∧ Real.sin (25 * π / 12) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 12",
+   "0",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_i",
+  "seed": 28,
+  "question": "At $t=13π/6$, compute the reference angle and the quadrant signs.",
+  "guess": "π/6; (+ +)",
+  "kind": "value",
+  "outcome": "$0; (+ +)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (13 * π / 6)| = π / 6 ∧ 0 < Real.cos (13 * π / 6) ∧ 0 < Real.sin (13 * π / 6) := by\n  have h1 : Real.cos (13 * π / 6) = Real.cos (π / 6) := by\n    rw [show 13 * π / 6 = π / 6 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi]\n  have h2 : Real.sin (13 * π / 6) = Real.sin (π / 6) := by\n    rw [show 13 * π / 6 = π / 6 + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi]\n  have h3 : 0 < Real.cos (π / 6) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 6) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ 0 < Real.cos (13 * π / 6) ∧ 0 < Real.sin (13 * π / 6)) → v1 = π / 6 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ 0 < Real.cos (13 * π / 6) ∧ 0 < Real.sin (13 * π / 6)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ 0 < Real.cos (13 * π / 6) ∧ Real.sin (13 * π / 6) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ 0 < Real.cos (13 * π / 6) ∧ Real.sin (13 * π / 6) = 0) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ 0 < Real.cos (13 * π / 6) ∧ Real.sin (13 * π / 6) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ 0 < Real.cos (13 * π / 6) ∧ Real.sin (13 * π / 6) < 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) = 0 ∧ 0 < Real.sin (13 * π / 6)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) = 0 ∧ 0 < Real.sin (13 * π / 6)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) = 0 ∧ Real.sin (13 * π / 6) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) = 0 ∧ Real.sin (13 * π / 6) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) < 0 ∧ 0 < Real.sin (13 * π / 6)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) < 0 ∧ 0 < Real.sin (13 * π / 6)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) < 0 ∧ Real.sin (13 * π / 6) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) < 0 ∧ Real.sin (13 * π / 6) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) < 0 ∧ Real.sin (13 * π / 6) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (13 * π / 6)| = v1 ∧ Real.cos (13 * π / 6) < 0 ∧ Real.sin (13 * π / 6) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 6",
+   "0",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_ii",
+  "seed": 1,
+  "question": "At $t=5π/8$, give the reference angle and the quadrant signs.",
+  "guess": "3π/8; (− +)",
+  "kind": "value",
+  "outcome": "$0; (− +)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (5 * π / 8)| = 3 * π / 8 ∧ Real.cos (5 * π / 8) < 0 ∧ 0 < Real.sin (5 * π / 8) := by\n  have h1 : Real.cos (5 * π / 8) = -Real.cos (3 * π / 8) := by\n    rw [show 5 * π / 8 = π - 3 * π / 8 by ring, Real.cos_pi_sub]\n  have h2 : Real.sin (5 * π / 8) = Real.sin (3 * π / 8) := by\n    rw [show 5 * π / 8 = π - 3 * π / 8 by ring, Real.sin_pi_sub]\n  have h3 : 0 < Real.cos (3 * π / 8) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (3 * π / 8) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) < 0 ∧ 0 < Real.sin (5 * π / 8)) → v1 = 3 * π / 8 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) < 0 ∧ 0 < Real.sin (5 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ 0 < Real.cos (5 * π / 8) ∧ 0 < Real.sin (5 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ 0 < Real.cos (5 * π / 8) ∧ 0 < Real.sin (5 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ 0 < Real.cos (5 * π / 8) ∧ Real.sin (5 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ 0 < Real.cos (5 * π / 8) ∧ Real.sin (5 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ 0 < Real.cos (5 * π / 8) ∧ Real.sin (5 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ 0 < Real.cos (5 * π / 8) ∧ Real.sin (5 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) = 0 ∧ 0 < Real.sin (5 * π / 8)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) = 0 ∧ 0 < Real.sin (5 * π / 8)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) = 0 ∧ Real.sin (5 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) = 0 ∧ Real.sin (5 * π / 8) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) < 0 ∧ Real.sin (5 * π / 8) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) < 0 ∧ Real.sin (5 * π / 8) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) < 0 ∧ Real.sin (5 * π / 8) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 8)| = v1 ∧ Real.cos (5 * π / 8) < 0 ∧ Real.sin (5 * π / 8) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "3 * π / 8",
+   "R",
+   "<",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_ii",
+  "seed": 15,
+  "question": "Give the reference angle and the signs of $(cos t,sin t)$ for $t=2π/3$.",
+  "guess": "π/3; (− +)",
+  "kind": "value",
+  "outcome": "$0; (− +)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (2 * π / 3)| = π / 3 ∧ Real.cos (2 * π / 3) < 0 ∧ 0 < Real.sin (2 * π / 3) := by\n  have h1 : Real.cos (2 * π / 3) = -Real.cos (π / 3) := by\n    rw [show 2 * π / 3 = π - π / 3 by ring, Real.cos_pi_sub]\n  have h2 : Real.sin (2 * π / 3) = Real.sin (π / 3) := by\n    rw [show 2 * π / 3 = π - π / 3 by ring, Real.sin_pi_sub]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) < 0 ∧ 0 < Real.sin (2 * π / 3)) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) < 0 ∧ 0 < Real.sin (2 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ 0 < Real.cos (2 * π / 3) ∧ 0 < Real.sin (2 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ 0 < Real.cos (2 * π / 3) ∧ 0 < Real.sin (2 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ 0 < Real.cos (2 * π / 3) ∧ Real.sin (2 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ 0 < Real.cos (2 * π / 3) ∧ Real.sin (2 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ 0 < Real.cos (2 * π / 3) ∧ Real.sin (2 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ 0 < Real.cos (2 * π / 3) ∧ Real.sin (2 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) = 0 ∧ 0 < Real.sin (2 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) = 0 ∧ 0 < Real.sin (2 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) = 0 ∧ Real.sin (2 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) = 0 ∧ Real.sin (2 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) < 0 ∧ Real.sin (2 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) < 0 ∧ Real.sin (2 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) < 0 ∧ Real.sin (2 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (2 * π / 3)| = v1 ∧ Real.cos (2 * π / 3) < 0 ∧ Real.sin (2 * π / 3) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "R",
+   "<",
+   "0"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_iii",
+  "seed": 7,
+  "question": "Find the reference angle and the signs of $(cos t,sin t)$ for $t=4π/3$.",
+  "guess": "π/3; (− −)",
+  "kind": "value",
+  "outcome": "$0; (− −)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (4 * π / 3)| = π / 3 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) < 0 := by\n  have h1 : Real.cos (4 * π / 3) = -Real.cos (π / 3) := by\n    rw [show 4 * π / 3 = π / 3 + π by ring, Real.cos_add_pi]\n  have h2 : Real.sin (4 * π / 3) = -Real.sin (π / 3) := by\n    rw [show 4 * π / 3 = π / 3 + π by ring, Real.sin_add_pi]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) < 0) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ 0 < Real.sin (4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ 0 < Real.sin (4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ 0 < Real.sin (4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ 0 < Real.sin (4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ Real.sin (4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ Real.sin (4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ 0 < Real.sin (4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ 0 < Real.sin (4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) = 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "R",
+   "<",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_iii",
+  "seed": 13,
+  "question": "For $t=4π/3$, compute ref angle and signs.",
+  "guess": "π/3; (− −)",
+  "kind": "value",
+  "outcome": "$0; (− −)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (4 * π / 3)| = π / 3 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) < 0 := by\n  have h1 : Real.cos (4 * π / 3) = -Real.cos (π / 3) := by\n    rw [show 4 * π / 3 = π / 3 + π by ring, Real.cos_add_pi]\n  have h2 : Real.sin (4 * π / 3) = -Real.sin (π / 3) := by\n    rw [show 4 * π / 3 = π / 3 + π by ring, Real.sin_add_pi]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_neg, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) < 0) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ 0 < Real.sin (4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ 0 < Real.sin (4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ 0 < Real.cos (4 * π / 3) ∧ Real.sin (4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ 0 < Real.sin (4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ 0 < Real.sin (4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ Real.sin (4 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) = 0 ∧ Real.sin (4 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ 0 < Real.sin (4 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ 0 < Real.sin (4 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (4 * π / 3)| = v1 ∧ Real.cos (4 * π / 3) < 0 ∧ Real.sin (4 * π / 3) = 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "R",
+   "<",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_iv",
+  "seed": 9,
+  "question": "Determine the reference angle and the signs of $(cos t,sin t)$ for $t=5π/3$.",
+  "guess": "π/3; (+ −)",
+  "kind": "value",
+  "outcome": "$0; (+ −)",
+  "op_line": "search('signs of \\\\$\\\\(cos', q) => reference_angle_signs(m2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (5 * π / 3)| = π / 3 ∧ 0 < Real.cos (5 * π / 3) ∧ Real.sin (5 * π / 3) < 0 := by\n  have h1 : Real.cos (5 * π / 3) = Real.cos (π / 3) := by\n    rw [show 5 * π / 3 = -(π / 3) + (1 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_neg]\n  have h2 : Real.sin (5 * π / 3) = -Real.sin (π / 3) := by\n    rw [show 5 * π / 3 = -(π / 3) + (1 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_neg]\n  have h3 : 0 < Real.cos (π / 3) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 3) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ 0 < Real.cos (5 * π / 3) ∧ Real.sin (5 * π / 3) < 0) → v1 = π / 3 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ 0 < Real.cos (5 * π / 3) ∧ Real.sin (5 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ 0 < Real.cos (5 * π / 3) ∧ 0 < Real.sin (5 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ 0 < Real.cos (5 * π / 3) ∧ 0 < Real.sin (5 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ 0 < Real.cos (5 * π / 3) ∧ Real.sin (5 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ 0 < Real.cos (5 * π / 3) ∧ Real.sin (5 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) = 0 ∧ 0 < Real.sin (5 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) = 0 ∧ 0 < Real.sin (5 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) = 0 ∧ Real.sin (5 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) = 0 ∧ Real.sin (5 * π / 3) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) < 0 ∧ 0 < Real.sin (5 * π / 3)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) < 0 ∧ 0 < Real.sin (5 * π / 3)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) < 0 ∧ Real.sin (5 * π / 3) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) < 0 ∧ Real.sin (5 * π / 3) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) < 0 ∧ Real.sin (5 * π / 3) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (5 * π / 3)| = v1 ∧ Real.cos (5 * π / 3) < 0 ∧ Real.sin (5 * π / 3) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 3",
+   "0",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "63.6",
+  "lane": "quadrant_iv",
+  "seed": 11,
+  "question": "For $t=15π/4$, work out ref angle and signs.",
+  "guess": "π/4; (+ −)",
+  "kind": "value",
+  "outcome": "$0; (+ −)",
+  "op_line": "reference_angle_signs(m1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : Real.arccos |Real.cos (15 * π / 4)| = π / 4 ∧ 0 < Real.cos (15 * π / 4) ∧ Real.sin (15 * π / 4) < 0 := by\n  have h1 : Real.cos (15 * π / 4) = Real.cos (π / 4) := by\n    rw [show 15 * π / 4 = -(π / 4) + (2 : ℤ) * (2 * π) by push_cast; ring, Real.cos_add_int_mul_two_pi, Real.cos_neg]\n  have h2 : Real.sin (15 * π / 4) = -Real.sin (π / 4) := by\n    rw [show 15 * π / 4 = -(π / 4) + (2 : ℤ) * (2 * π) by push_cast; ring, Real.sin_add_int_mul_two_pi, Real.sin_neg]\n  have h3 : 0 < Real.cos (π / 4) := Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩\n  have h4 : 0 < Real.sin (π / 4) := Real.sin_pos_of_pos_of_lt_pi (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])\n  refine ⟨?_, by linarith, by linarith⟩\n  rw [h1, abs_of_pos h3, Real.arccos_cos (by linarith [Real.pi_pos]) (by linarith [Real.pi_pos])]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ 0 < Real.cos (15 * π / 4) ∧ Real.sin (15 * π / 4) < 0) → v1 = π / 4 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ 0 < Real.cos (15 * π / 4) ∧ Real.sin (15 * π / 4) < 0) = (ℝ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ 0 < Real.cos (15 * π / 4) ∧ 0 < Real.sin (15 * π / 4)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ 0 < Real.cos (15 * π / 4) ∧ 0 < Real.sin (15 * π / 4)) = (ℝ → Prop) := rfl\ntheorem rv2 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ 0 < Real.cos (15 * π / 4) ∧ Real.sin (15 * π / 4) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv2 : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ 0 < Real.cos (15 * π / 4) ∧ Real.sin (15 * π / 4) = 0) = (ℝ → Prop) := rfl\ntheorem rv3 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) = 0 ∧ 0 < Real.sin (15 * π / 4)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv3 : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) = 0 ∧ 0 < Real.sin (15 * π / 4)) = (ℝ → Prop) := rfl\ntheorem rv4 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) = 0 ∧ Real.sin (15 * π / 4) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv4 : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) = 0 ∧ Real.sin (15 * π / 4) < 0) = (ℝ → Prop) := rfl\ntheorem rv5 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) < 0 ∧ 0 < Real.sin (15 * π / 4)) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv5 : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) < 0 ∧ 0 < Real.sin (15 * π / 4)) = (ℝ → Prop) := rfl\ntheorem rv6 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) < 0 ∧ Real.sin (15 * π / 4) = 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv6 : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) < 0 ∧ Real.sin (15 * π / 4) = 0) = (ℝ → Prop) := rfl\ntheorem rv7 : ¬ (∃ (v1 : ℝ), Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) < 0 ∧ Real.sin (15 * π / 4) < 0) := by\n  rintro ⟨v1, k1, k2, k3⟩\n  linarith [t.2.1, t.2.2]\ntheorem htrv7 : type_of% (fun v1 => Real.arccos |Real.cos (15 * π / 4)| = v1 ∧ Real.cos (15 * π / 4) < 0 ∧ Real.sin (15 * π / 4) < 0) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv",
+   "rv2",
+   "htrv2",
+   "rv3",
+   "htrv3",
+   "rv4",
+   "htrv4",
+   "rv5",
+   "htrv5",
+   "rv6",
+   "htrv6",
+   "rv7",
+   "htrv7"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "π / 4",
+   "0",
+   "R",
+   "<"
+  ]
+ },
+ {
+  "stage": "64.1",
+  "lane": "incidence_value",
+  "seed": 2,
+  "question": "Evaluate the incidence value $l(P)$ for $P=[1:−2:0]$, $l=(−4,−3,−3)$.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "incidence_value(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : ![(-4 : ℤ), -3, -3] ⬝ᵥ ![1, -2, 0] = 2 := by\n  simp [dotProduct, Fin.sum_univ_three]",
+  "checks": "theorem u : ∀ (v1 : ℤ), (![(-4 : ℤ), -3, -3] ⬝ᵥ ![1, -2, 0] = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ![(-4 : ℤ), -3, -3] ⬝ᵥ ![1, -2, 0] = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "64.1",
+  "lane": "point_equivalence",
+  "seed": 14,
+  "question": "Find truth value of $[6:9:6]~[2:3:2]$.",
+  "guess": "true",
+  "kind": "verdict",
+  "outcome": "true",
+  "op_line": "projective_equivalent(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : ∃ k : ℚ, k ≠ 0 ∧ ![(6 : ℚ), 9, 6] = k • ![2, 3, 2] := by\n  refine ⟨3, by norm_num, ?_⟩\n  ext i\n  fin_cases i <;> norm_num",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "64.1",
+  "lane": "point_equivalence",
+  "seed": 28,
+  "question": "Find truth value of $[−8:3:3]~[−2:1:1]$.",
+  "guess": "false",
+  "kind": "verdict",
+  "outcome": "false",
+  "op_line": "projective_equivalent(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : ¬ (∃ k : ℚ, k ≠ 0 ∧ ![(-8 : ℚ), 3, 3] = k • ![-2, 1, 1]) := by\n  rintro ⟨k, h2, h3⟩\n  have h4 : (-8 : ℚ) = k * (-2) := by simpa using congrFun h3 0\n  have h5 : (3 : ℚ) = k * 1 := by simpa using congrFun h3 1\n  have h6 : (3 : ℚ) = k * 1 := by simpa using congrFun h3 2\n  linarith",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "64.1",
+  "lane": "scale_factor",
+  "seed": 5,
+  "question": "Find $k$ with $P=kQ$ for $P=[−5:−20:20]$, $Q=[1:4:−4]$.",
+  "guess": "−5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "projective_scale(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : ![(-5 : ℚ), -20, 20] = (-5 : ℚ) • ![1, 4, -4] := by\n  ext i\n  fin_cases i <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (![(-5 : ℚ), -20, 20] = (v1 : ℚ) • ![1, 4, -4]) → v1 = -5 := by\n  intro v1 h3\n  have h4 : (-5 : ℚ) = v1 * 1 := by simpa using congrFun h3 0\n  linarith\ntheorem ht : type_of% (fun v1 => ![(-5 : ℚ), -20, 20] = (v1 : ℚ) • ![1, 4, -4]) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5"
+  ]
+ },
+ {
+  "stage": "64.11",
+  "lane": "cone_section_area",
+  "seed": 9,
+  "question": "Cut $x²+y²=z²$ by plane $z=5$. Find area.",
+  "guess": "25π",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "cone_section_area(n1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : MeasureTheory.volume {p : EuclideanSpace ℝ (Fin 2) | p 0 ^ 2 + p 1 ^ 2 ≤ 5 ^ 2} = ENNReal.ofReal (25 * π) := by\n  have h1 : {p : EuclideanSpace ℝ (Fin 2) | p 0 ^ 2 + p 1 ^ 2 ≤ 5 ^ 2} = Metric.closedBall 0 5 := by\n    ext p\n    simp only [Set.mem_setOf_eq, Metric.mem_closedBall, dist_zero_right, EuclideanSpace.norm_eq, Fin.sum_univ_two,\n      Real.norm_eq_abs, sq_abs]\n    rw [Real.sqrt_le_left (by norm_num)]\n  rw [h1, EuclideanSpace.volume_closedBall_fin_two, ← ENNReal.ofReal_pow (by norm_num), ← ENNReal.ofReal_mul (by positivity)]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (MeasureTheory.volume {p : EuclideanSpace ℝ (Fin 2) | p 0 ^ 2 + p 1 ^ 2 ≤ 5 ^ 2} = ENNReal.ofReal v1) → v1 = 25 * π := by\n  intro v1 h\n  have h1 := h.symm.trans t\n  have h2 : 0 ≤ v1 := by\n    by_contra h3\n    rw [ENNReal.ofReal_of_nonpos (le_of_lt (not_le.1 h3))] at h1\n    have h4 : (0 : ℝ) < 25 * π := by positivity\n    exact absurd h1.symm (by simpa using h4)\n  exact (ENNReal.ofReal_eq_ofReal_iff h2 (by positivity)).1 h1\ntheorem ht : type_of% (fun v1 => MeasureTheory.volume {p : EuclideanSpace ℝ (Fin 2) | p 0 ^ 2 + p 1 ^ 2 ≤ 5 ^ 2} = ENNReal.ofReal v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(25 * π)"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "angle_similarity",
+  "seed": 9,
+  "question": "$A=[[30,−16],[16,30]]$ fixes angles. Find its length ratio $k$.",
+  "guess": "34",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "similarity_ratio(d1)",
+  "body": "import Mathlib\ntheorem t : ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(30 : ℝ), -16; 16, 30] x‖ = 34 * ‖x‖ := by\n  intro x\n  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, ← Real.sqrt_sq (show (0 : ℝ) ≤ 34 by norm_num), ← Real.sqrt_mul (by norm_num)]\n  congr 1\n  simp only [Matrix.toEuclideanLin, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(30 : ℝ), -16; 16, 30] x‖ = v1 * ‖x‖) → v1 = 34 := by\n  intro v1 h\n  have h1 := (h (EuclideanSpace.single 0 1)).symm.trans (t (EuclideanSpace.single 0 1))\n  simpa using h1\ntheorem ht : type_of% (fun v1 => ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(30 : ℝ), -16; 16, 30] x‖ = v1 * ‖x‖) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "34"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "area_scale_affine",
+  "seed": 19,
+  "question": "For $A=[[−6,6],[2,−5]]$, compute $|det(A)|$.",
+  "guess": "18",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('compute \\\\$\\\\|det\\\\(A\\\\)\\\\|\\\\$', q) => abs_det(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : |Matrix.det !![(-6 : ℝ), 6; 2, -5]| = 18 := by\n  rw [Matrix.det_fin_two_of]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (|Matrix.det !![(-6 : ℝ), 6; 2, -5]| = v1) → v1 = 18 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => |Matrix.det !![(-6 : ℝ), 6; 2, -5]| = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "18"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "area_scale_affine",
+  "seed": 20,
+  "question": "$area'=|det(A)|area$ with $A=[[−2,4],[4,−5]]$. Compute the factor.",
+  "guess": "6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "area_scale_factor(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume (Matrix.toLin' !![(-2 : ℝ), 4; 4, -5] '' s) = ENNReal.ofReal 6 * MeasureTheory.volume s := by\n  intro s\n  rw [MeasureTheory.Measure.addHaar_image_linearMap, LinearMap.det_toLin', Matrix.det_fin_two_of]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume (Matrix.toLin' !![(-2 : ℝ), 4; 4, -5] '' s) = ENNReal.ofReal v1 * MeasureTheory.volume s) → v1 = 6 := by\n  intro v1 h\n  have h3 : MeasureTheory.volume (Set.Icc (0 : Fin 2 → ℝ) 1) = 1 := by\n    rw [Real.volume_Icc_pi]\n    norm_num\n  have h4 := (h (Set.Icc 0 1)).symm.trans (t (Set.Icc 0 1))\n  rw [h3, mul_one, mul_one] at h4\n  have h5 : 0 ≤ v1 := by\n    by_contra h6\n    rw [ENNReal.ofReal_of_nonpos (le_of_lt (not_le.1 h6))] at h4\n    norm_num at h4\n  exact (ENNReal.ofReal_eq_ofReal_iff h5 (by norm_num)).1 h4\ntheorem ht : type_of% (fun v1 => ∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume (Matrix.toLin' !![(-2 : ℝ), 4; 4, -5] '' s) = ENNReal.ofReal v1 * MeasureTheory.volume s) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "6"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "distance_euclidean",
+  "seed": 7,
+  "question": "Use $AᵀA$ to name the family of $A=[[0,4],[−6,−5]]$.",
+  "guess": "affine",
+  "kind": "verdict",
+  "outcome": "affine",
+  "op_line": "length_family(d1)",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ k : ℝ, ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(0 : ℝ), 4; -6, -5] x‖ = k * ‖x‖ := by\n  rintro ⟨k, h1⟩\n  have h2 := congrArg (· ^ 2) (h1 !₂[1, 0])\n  have h3 := congrArg (· ^ 2) (h1 !₂[0, 1])\n  have h4 := congrArg (· ^ 2) (h1 !₂[1, 1])\n  simp only [mul_pow, EuclideanSpace.norm_sq_eq, Matrix.toEuclideanLin, Matrix.toLpLin_toLp, Matrix.toLin'_apply, Matrix.mulVec_cons, Matrix.mulVec_empty, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Real.norm_eq_abs, sq_abs] at h2 h3 h4\n  norm_num at h2 h3 h4\n  linarith",
+  "checks": "theorem r1 : ¬ (∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(0 : ℝ), 4; -6, -5] x‖ = ‖x‖) := by\n  intro h1\n  exact t ⟨1, fun x => by rw [one_mul, h1 x]⟩\ntheorem r2 : ¬ (∃ k : ℝ, k ≠ 1 ∧ ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(0 : ℝ), 4; -6, -5] x‖ = k * ‖x‖) := by\n  rintro ⟨k, h1, h2⟩\n  exact t ⟨k, h2⟩",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "distance_euclidean",
+  "seed": 13,
+  "question": "Use $AᵀA$ to name the family of $A=[[−1,0],[0,1]]$.",
+  "guess": "Euclidean",
+  "kind": "verdict",
+  "outcome": "Euclidean",
+  "op_line": "length_family(d1)",
+  "body": "import Mathlib\ntheorem t : ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(-1 : ℝ), 0; 0, 1] x‖ = ‖x‖ := by\n  intro x\n  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]\n  congr 1\n  simp only [Matrix.toEuclideanLin, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]\n  ring",
+  "checks": "theorem r1 : ¬ (¬ ∃ k : ℝ, ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(-1 : ℝ), 0; 0, 1] x‖ = k * ‖x‖) := by\n  intro h1\n  exact h1 ⟨1, fun x => by rw [one_mul, t x]⟩\ntheorem r2 : ¬ (∃ k : ℝ, k ≠ 1 ∧ ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(-1 : ℝ), 0; 0, 1] x‖ = k * ‖x‖) := by\n  rintro ⟨k, h1, h2⟩\n  have h3 := (h2 (EuclideanSpace.single 0 1)).symm.trans (t (EuclideanSpace.single 0 1))\n  simp at h3\n  exact h1 h3",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∀"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "distance_euclidean",
+  "seed": 16,
+  "question": "$A=[[8,−15],[15,8]]$. Classify it by what it does to $dist(P,Q)$.",
+  "guess": "similarity",
+  "kind": "verdict",
+  "outcome": "similarity",
+  "op_line": "length_family(d1)",
+  "body": "import Mathlib\ntheorem t : ∃ k : ℝ, k ≠ 1 ∧ ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(8 : ℝ), -15; 15, 8] x‖ = k * ‖x‖ := by\n  refine ⟨17, by norm_num, fun x => ?_⟩\n  rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq, ← Real.sqrt_sq (show (0 : ℝ) ≤ 17 by norm_num), ← Real.sqrt_mul (by norm_num)]\n  congr 1\n  simp only [Matrix.toEuclideanLin, Matrix.ofLp_toLpLin, Matrix.toLin'_apply, Matrix.mulVec, dotProduct, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, Real.norm_eq_abs, sq_abs]\n  ring",
+  "checks": "theorem r1 : ¬ (∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(8 : ℝ), -15; 15, 8] x‖ = ‖x‖) := by\n  intro h1\n  obtain ⟨k, h2, h3⟩ := t\n  have h4 := (h3 (EuclideanSpace.single 0 1)).symm.trans (h1 (EuclideanSpace.single 0 1))\n  simp at h4\n  exact h2 h4\ntheorem r2 : ¬ (¬ ∃ k : ℝ, ∀ x : EuclideanSpace ℝ (Fin 2), ‖Matrix.toEuclideanLin !![(8 : ℝ), -15; 15, 8] x‖ = k * ‖x‖) := by\n  intro h1\n  obtain ⟨k, h2, h3⟩ := t\n  exact h1 ⟨k, h3⟩",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "64.12",
+  "lane": "general_circle_mobius",
+  "seed": 5,
+  "question": "For $m(z)=(−2z+5)/(−z+6)$, compute the image of $5$.",
+  "guess": "−5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "map_value(m1, m2)",
+  "body": "import Mathlib\ntheorem t : ((-2 : ℚ) * 5 + 5) / (-5 + 6) = -5 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (((-2 : ℚ) * 5 + 5) / (-5 + 6) = v1) → v1 = -5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((-2 : ℚ) * 5 + 5) / (-5 + 6) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5"
+  ]
+ },
+ {
+  "stage": "64.13",
+  "lane": "cone_section_volume",
+  "seed": 5,
+  "question": "$x²+y²=z²$ is cut at $z=9$; find $V$ from $z=0$ to $z=9$.",
+  "guess": "243π",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "cone_volume(n1)",
+  "body": "import Mathlib\nopen Real\ntheorem t : MeasureTheory.volume {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.2 0 ^ 2 + p.2 1 ^ 2 ≤ p.1 ^ 2 ∧ 0 ≤ p.1 ∧ p.1 ≤ 9} = ENNReal.ofReal (243 * π) := by\n  have h1 : {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.2 0 ^ 2 + p.2 1 ^ 2 ≤ p.1 ^ 2 ∧ 0 ≤ p.1 ∧ p.1 ≤ 9} = {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.1 ∈ Set.Icc 0 9 ∧ p.2 ∈ Metric.closedBall 0 p.1} := by\n    ext ⟨z, q⟩\n    simp only [Set.mem_setOf_eq, Set.mem_Icc, Metric.mem_closedBall, dist_zero_right]\n    constructor\n    · rintro ⟨h2, h3, h4⟩\n      refine ⟨⟨h3, h4⟩, ?_⟩\n      rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_le_left h3]\n      simpa [sq_abs] using h2\n    · rintro ⟨⟨h3, h4⟩, h2⟩\n      rw [EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_le_left h3] at h2\n      exact ⟨by simpa [sq_abs] using h2, h3, h4⟩\n  rw [h1, MeasureTheory.Measure.volume_eq_prod, MeasureTheory.Measure.prod_apply]\n  · have h2 : ∀ z : ℝ, MeasureTheory.volume ((fun q : EuclideanSpace ℝ (Fin 2) => (z, q)) ⁻¹' {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.1 ∈ Set.Icc 0 9 ∧ p.2 ∈ Metric.closedBall 0 p.1}) =\n        (Set.Icc (0 : ℝ) 9).indicator (fun z : ℝ => ENNReal.ofReal (π * z ^ 2)) z := by\n      intro z\n      by_cases h3 : z ∈ Set.Icc (0 : ℝ) 9\n      · rw [Set.indicator_of_mem h3]\n        have h4 : (fun q : EuclideanSpace ℝ (Fin 2) => (z, q)) ⁻¹' {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.1 ∈ Set.Icc 0 9 ∧ p.2 ∈ Metric.closedBall 0 p.1} = Metric.closedBall 0 z := by\n          ext q\n          simp [h3.1, h3.2]\n        rw [h4, EuclideanSpace.volume_closedBall_fin_two, ← ENNReal.ofReal_pow h3.1,\n          ← ENNReal.ofReal_mul (by positivity), mul_comm]\n      · rw [Set.indicator_of_notMem h3]\n        have h4 : (fun q : EuclideanSpace ℝ (Fin 2) => (z, q)) ⁻¹' {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.1 ∈ Set.Icc 0 9 ∧ p.2 ∈ Metric.closedBall 0 p.1} = ∅ := by\n          ext q\n          simp only [Set.mem_preimage, Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]\n          intro h5\n          exact absurd h5 h3\n        rw [h4, MeasureTheory.measure_empty]\n    simp_rw [h2]\n    rw [MeasureTheory.lintegral_indicator measurableSet_Icc, ← MeasureTheory.ofReal_integral_eq_lintegral_ofReal]\n    · congr 1\n      rw [MeasureTheory.integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le (by norm_num),\n        intervalIntegral.integral_const_mul, integral_pow]\n      ring\n    · exact (continuous_const.mul (continuous_pow 2)).integrableOn_Icc\n    · exact Filter.Eventually.of_forall (fun z : ℝ => by positivity)\n  · exact (measurable_fst measurableSet_Icc).inter (measurableSet_le (measurable_snd.dist measurable_const) measurable_fst)",
+  "checks": "theorem u : ∀ (v1 : ℝ), (MeasureTheory.volume {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.2 0 ^ 2 + p.2 1 ^ 2 ≤ p.1 ^ 2 ∧ 0 ≤ p.1 ∧ p.1 ≤ 9} = ENNReal.ofReal v1) → v1 = 243 * π := by\n  intro v1 h\n  have h1 := h.symm.trans t\n  have h2 : 0 ≤ v1 := by\n    by_contra h3\n    rw [ENNReal.ofReal_of_nonpos (le_of_lt (not_le.1 h3))] at h1\n    have h4 : (0 : ℝ) < 243 * π := by positivity\n    exact absurd h1.symm (by simpa using h4)\n  exact (ENNReal.ofReal_eq_ofReal_iff h2 (by positivity)).1 h1\ntheorem ht : type_of% (fun v1 => MeasureTheory.volume {p : ℝ × EuclideanSpace ℝ (Fin 2) | p.2 0 ^ 2 + p.2 1 ^ 2 ≤ p.1 ^ 2 ∧ 0 ≤ p.1 ∧ p.1 ≤ 9} = ENNReal.ofReal v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(243 * π)"
+  ]
+ },
+ {
+  "stage": "64.4",
+  "lane": "angle_gate",
+  "seed": 6,
+  "question": "Check the right angle between $u=(1,1)$ and $v=(−1,1)$ under $A=(0,−4;−4,−2)$: give $T(u)·T(v)$.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^Check the right angle', q) => image_dot(n5, n6, n7, n8, n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : Matrix.mulVec !![(0 : ℤ), -4; -4, -2] ![1, 1] ⬝ᵥ Matrix.mulVec !![(0 : ℤ), -4; -4, -2] ![-1, 1] = 4 := by\n  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℤ), (Matrix.mulVec !![(0 : ℤ), -4; -4, -2] ![1, 1] ⬝ᵥ Matrix.mulVec !![(0 : ℤ), -4; -4, -2] ![-1, 1] = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Matrix.mulVec !![(0 : ℤ), -4; -4, -2] ![1, 1] ⬝ᵥ Matrix.mulVec !![(0 : ℤ), -4; -4, -2] ![-1, 1] = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "64.4",
+  "lane": "angle_gate",
+  "seed": 19,
+  "question": "Compute the image dot product $T(u)·T(v)$ for $A=(−1,2;−2,−1)$, $u=(1,3)$, $v=(−3,1)$.",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "image_dot(n1, n2, n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t : Matrix.mulVec !![(-1 : ℤ), 2; -2, -1] ![1, 3] ⬝ᵥ Matrix.mulVec !![(-1 : ℤ), 2; -2, -1] ![-3, 1] = 0 := by\n  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : ℤ), (Matrix.mulVec !![(-1 : ℤ), 2; -2, -1] ![1, 3] ⬝ᵥ Matrix.mulVec !![(-1 : ℤ), 2; -2, -1] ![-3, 1] = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Matrix.mulVec !![(-1 : ℤ), 2; -2, -1] ![1, 3] ⬝ᵥ Matrix.mulVec !![(-1 : ℤ), 2; -2, -1] ![-3, 1] = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "64.4",
+  "lane": "area_scale",
+  "seed": 5,
+  "question": "Matrix $A=(5,−1;6,5)$ maps a region of area $35$. Find the image area.",
+  "guess": "1085",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "image_area(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : ∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume s = 35 → (MeasureTheory.volume (Matrix.toLin' !![(5 : ℝ), -1; 6, 5] '' s)).toReal = 1085 := by\n  intro s h1\n  rw [MeasureTheory.Measure.addHaar_image_linearMap, h1, LinearMap.det_toLin', Matrix.det_fin_two_of]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume s = 35 → (MeasureTheory.volume (Matrix.toLin' !![(5 : ℝ), -1; 6, 5] '' s)).toReal = v1) → v1 = 1085 := by\n  intro v1 h\n  have h3 : MeasureTheory.volume (Set.Icc (0 : Fin 2 → ℝ) ![35, 1]) = 35 := by\n    rw [Real.volume_Icc_pi]\n    norm_num [Fin.prod_univ_two]\n  rw [← h _ h3, t _ h3]\ntheorem ht : type_of% (fun v1 => ∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume s = 35 → (MeasureTheory.volume (Matrix.toLin' !![(5 : ℝ), -1; 6, 5] '' s)).toReal = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1085"
+  ]
+ },
+ {
+  "stage": "64.4",
+  "lane": "area_scale",
+  "seed": 9,
+  "question": "$area=2$ and the transform matrix is $(−1,−2;−4,−4)$. Compute $area'$.",
+  "guess": "8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^\\\\$area=', q) => image_area(n2, n3, n4, n5, n1)",
+  "body": "import Mathlib\ntheorem t : ∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume s = 2 → (MeasureTheory.volume (Matrix.toLin' !![(-1 : ℝ), -2; -4, -4] '' s)).toReal = 8 := by\n  intro s h1\n  rw [MeasureTheory.Measure.addHaar_image_linearMap, h1, LinearMap.det_toLin', Matrix.det_fin_two_of]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume s = 2 → (MeasureTheory.volume (Matrix.toLin' !![(-1 : ℝ), -2; -4, -4] '' s)).toReal = v1) → v1 = 8 := by\n  intro v1 h\n  have h3 : MeasureTheory.volume (Set.Icc (0 : Fin 2 → ℝ) ![2, 1]) = 2 := by\n    rw [Real.volume_Icc_pi]\n    norm_num [Fin.prod_univ_two]\n  rw [← h _ h3, t _ h3]\ntheorem ht : type_of% (fun v1 => ∀ s : Set (Fin 2 → ℝ), MeasureTheory.volume s = 2 → (MeasureTheory.volume (Matrix.toLin' !![(-1 : ℝ), -2; -4, -4] '' s)).toReal = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "stage": "64.4",
+  "lane": "invertible_gate",
+  "seed": 2,
+  "question": "Is $A=(−5,−4;−4,0)$ invertible as an affine linear part?",
+  "guess": "true",
+  "kind": "verdict",
+  "outcome": "true",
+  "op_line": "invertible_matrix_verdict(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : IsUnit (!![-5, -4; -4, 0] : Matrix (Fin 2) (Fin 2) ℝ) := by\n  rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_fin_two_of, isUnit_iff_ne_zero]\n  norm_num",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ },
+ {
+  "stage": "64.4",
+  "lane": "invertible_gate",
+  "seed": 15,
+  "question": "Is $A=(−5,−3;−15,−9)$ invertible as an affine linear part?",
+  "guess": "false",
+  "kind": "verdict",
+  "outcome": "false",
+  "op_line": "invertible_matrix_verdict(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ¬ IsUnit (!![-5, -3; -15, -9] : Matrix (Fin 2) (Fin 2) ℝ) := by\n  rw [Matrix.isUnit_iff_isUnit_det, Matrix.det_fin_two_of, isUnit_iff_ne_zero]\n  norm_num",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "64.5",
+  "lane": "circle_image_line",
+  "seed": 5,
+  "question": "Under inversion with $R=13$, find the image of the circle through $O$ whose center is $(6,0)$.",
+  "guess": "x=169/12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "synth_inversion_circle_line_distance(n1, n2)",
+  "body": "import Mathlib\ntheorem t (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 6) : EuclideanGeometry.inversion O 13 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) = 169 / 12 := by\n  have h2 : Y ≠ O := by\n    rintro rfl\n    rw [dist_self] at h1\n    norm_num at h1\n  have h3 : ∀ O Y : EuclideanSpace ℝ (Fin 2), Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = dist O Y / 2 := by\n    intro O Y\n    apply le_antisymm\n    · refine (Metric.infDist_le_dist_of_mem (AffineSubspace.midpoint_mem_perpBisector O Y)).trans (le_of_eq ?_)\n      rw [dist_left_midpoint]\n      norm_num\n      ring\n    · rw [Metric.le_infDist ⟨_, AffineSubspace.midpoint_mem_perpBisector O Y⟩]\n      intro p k1\n      have k2 := AffineSubspace.mem_perpBisector_iff_dist_eq.1 k1\n      linarith [dist_triangle O p Y, dist_comm p O]\n  refine ⟨EuclideanGeometry.image_inversion_sphere_dist_center (by norm_num) h2, ?_⟩\n  rw [h3, EuclideanGeometry.dist_center_inversion, dist_comm, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 6), EuclideanGeometry.inversion O 13 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) = v1) → v1 = 169 / 12 := by\n  intro v1 h\n  have k1 : dist (!₂[6, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 6 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ k1).2.symm.trans (t _ _ k1).2\ntheorem ht : type_of% (fun v1 => ∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 6), EuclideanGeometry.inversion O 13 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "169 / 12"
+  ]
+ },
+ {
+  "stage": "64.5",
+  "lane": "circle_image_line",
+  "seed": 27,
+  "question": "For $R=13$, find the image of the circle of radius $5$ centered at $(5,0)$, which passes through $O$.",
+  "guess": "x=169/10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('circle of radius', q) => synth_inversion_circle_line_distance(n1, n3)",
+  "body": "import Mathlib\ntheorem t (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 5) : EuclideanGeometry.inversion O 13 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) = 169 / 10 := by\n  have h2 : Y ≠ O := by\n    rintro rfl\n    rw [dist_self] at h1\n    norm_num at h1\n  have h3 : ∀ O Y : EuclideanSpace ℝ (Fin 2), Metric.infDist O (AffineSubspace.perpBisector O Y : Set (EuclideanSpace ℝ (Fin 2))) = dist O Y / 2 := by\n    intro O Y\n    apply le_antisymm\n    · refine (Metric.infDist_le_dist_of_mem (AffineSubspace.midpoint_mem_perpBisector O Y)).trans (le_of_eq ?_)\n      rw [dist_left_midpoint]\n      norm_num\n      ring\n    · rw [Metric.le_infDist ⟨_, AffineSubspace.midpoint_mem_perpBisector O Y⟩]\n      intro p k1\n      have k2 := AffineSubspace.mem_perpBisector_iff_dist_eq.1 k1\n      linarith [dist_triangle O p Y, dist_comm p O]\n  refine ⟨EuclideanGeometry.image_inversion_sphere_dist_center (by norm_num) h2, ?_⟩\n  rw [h3, EuclideanGeometry.dist_center_inversion, dist_comm, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 5), EuclideanGeometry.inversion O 13 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) = v1) → v1 = 169 / 10 := by\n  intro v1 h\n  have k1 : dist (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 5 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ k1).2.symm.trans (t _ _ k1).2\ntheorem ht : type_of% (fun v1 => ∀ (O Y : EuclideanSpace ℝ (Fin 2)) (h1 : dist Y O = 5), EuclideanGeometry.inversion O 13 '' Metric.sphere Y (dist Y O) = insert O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) ∧ Metric.infDist O (AffineSubspace.perpBisector O (EuclideanGeometry.inversion O 13 Y) : Set (EuclideanSpace ℝ (Fin 2))) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "169 / 10"
+  ]
+ },
+ {
+  "stage": "64.5",
+  "lane": "point_inversion",
+  "seed": 1,
+  "question": "$R=15$, $OP=5$. Find $OP'$ under inversion.",
+  "guess": "45",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "inversion_image_distance(n1, n2)",
+  "body": "import Mathlib\ntheorem t (O P : EuclideanSpace ℝ (Fin 2)) (h1 : dist O P = 5) : dist O (EuclideanGeometry.inversion O 15 P) = 45 := by\n  rw [EuclideanGeometry.dist_center_inversion, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O P : EuclideanSpace ℝ (Fin 2)) (h1 : dist O P = 5), dist O (EuclideanGeometry.inversion O 15 P) = v1) → v1 = 45 := by\n  intro v1 h\n  have k1 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[5, 0] = 5 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ k1).symm.trans (t _ _ k1)\ntheorem ht : type_of% (fun v1 => ∀ (O P : EuclideanSpace ℝ (Fin 2)) (h1 : dist O P = 5), dist O (EuclideanGeometry.inversion O 15 P) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "45"
+  ]
+ },
+ {
+  "stage": "64.5",
+  "lane": "radius_from_distances",
+  "seed": 11,
+  "question": "$OP=50$ and $OP'=2$ are inverse in a circle about $O$. Find $R$.",
+  "guess": "10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "inversion_radius(n1, n2)",
+  "body": "import Mathlib\ntheorem t (O P : EuclideanSpace ℝ (Fin 2)) (R : ℝ) (h1 : 0 < R) (h2 : dist O P = 50) (h3 : dist O (EuclideanGeometry.inversion O R P) = 2) : R = 10 := by\n  rw [EuclideanGeometry.dist_center_inversion, h2] at h3\n  have h4 : R ^ 2 = 10 ^ 2 := by linarith\n  exact (pow_left_inj₀ h1.le (by norm_num) two_ne_zero).1 h4",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O P : EuclideanSpace ℝ (Fin 2)) (R : ℝ) (h1 : 0 < R) (h2 : dist O P = 50) (h3 : dist O (EuclideanGeometry.inversion O R P) = 2), R = v1) → v1 = 10 := by\n  intro v1 h\n  have k1 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[50, 0] = 50 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have k2 : dist (0 : EuclideanSpace ℝ (Fin 2)) (EuclideanGeometry.inversion 0 (10 : ℝ) !₂[50, 0]) = 2 := by\n    rw [EuclideanGeometry.dist_center_inversion, k1]\n    norm_num\n  exact (h _ _ _ (by norm_num) k1 k2).symm.trans (t _ _ _ (by norm_num) k1 k2)\ntheorem ht : type_of% (fun v1 => ∀ (O P : EuclideanSpace ℝ (Fin 2)) (R : ℝ) (h1 : 0 < R) (h2 : dist O P = 50) (h3 : dist O (EuclideanGeometry.inversion O R P) = 2), R = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "64.6",
+  "lane": "evaluate_finite",
+  "seed": 1,
+  "question": "Evaluate $w=(−4z−1)/(−4z+2)$ for $z=6$.",
+  "guess": "25/22",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "eval_at_rational(m1, m2)",
+  "body": "import Mathlib\ntheorem t : ((-4 : ℚ) * 6 - 1) / (-4 * 6 + 2) = 25 / 22 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (((-4 : ℚ) * 6 - 1) / (-4 * 6 + 2) = v1) → v1 = 25 / 22 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((-4 : ℚ) * 6 - 1) / (-4 * 6 + 2) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25 / 22"
+  ]
+ },
+ {
+  "stage": "64.6",
+  "lane": "evaluate_finite",
+  "seed": 13,
+  "question": "Find $w$ when $w=(5z+5)/(−3z+5)$ and $z=−3$.",
+  "guess": "−5/7",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^Find \\\\$w\\\\$ when', q) => eval_at_rational(m2, m3)",
+  "body": "import Mathlib\ntheorem t : ((5 : ℚ) * -3 + 5) / (-3 * -3 + 5) = -5 / 7 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (((5 : ℚ) * -3 + 5) / (-3 * -3 + 5) = v1) → v1 = -5 / 7 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((5 : ℚ) * -3 + 5) / (-3 * -3 + 5) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5 / 7"
+  ]
+ },
+ {
+  "stage": "64.6",
+  "lane": "pole_point",
+  "seed": 7,
+  "question": "Find the pole of $w=(−4z)/(4z−6)$.",
+  "guess": "3/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mobius_pole(m1)",
+  "body": "import Mathlib\ntheorem t : {z : ℝ | 4 * z - 6 = 0 ∧ -4 * z ≠ 0} = {3 / 2} := by\n  ext z\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · rintro ⟨h1, h2⟩\n    linarith\n  · rintro rfl\n    norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ({z : ℝ | 4 * z - 6 = 0 ∧ -4 * z ≠ 0} = {v1}) → v1 = 3 / 2 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {z : ℝ | 4 * z - 6 = 0 ∧ -4 * z ≠ 0} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3 / 2"
+  ]
+ },
+ {
+  "stage": "64.6",
+  "lane": "pole_point",
+  "seed": 11,
+  "question": "Solve $den=0$ for $w=(2z+6)/(z+1)$.",
+  "guess": "−1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^Solve \\\\$den=0\\\\$', q) => mobius_pole(m2)",
+  "body": "import Mathlib\ntheorem t : {z : ℝ | z + 1 = 0 ∧ 2 * z + 6 ≠ 0} = {-1} := by\n  ext z\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · rintro ⟨h1, h2⟩\n    linarith\n  · rintro rfl\n    norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), ({z : ℝ | z + 1 = 0 ∧ 2 * z + 6 ≠ 0} = {v1}) → v1 = -1 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {z : ℝ | z + 1 = 0 ∧ 2 * z + 6 ≠ 0} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1"
+  ]
+ },
+ {
+  "stage": "64.8",
+  "lane": "disk_boundary_reject",
+  "seed": 2,
+  "question": "Check $D$ membership for $P=(1/2,2/3)$.",
+  "guess": "true",
+  "kind": "verdict",
+  "outcome": "true",
+  "op_line": "unit_disk_verdict(d1)",
+  "body": "import Mathlib\ntheorem t : !₂[(1 : ℝ) / 2, 2 / 3] ∈ Metric.ball 0 1 := by\n  rw [mem_ball_zero_iff, EuclideanSpace.norm_eq, Real.sqrt_lt' (by norm_num)]\n  norm_num [Fin.sum_univ_two]",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "!"
+  ]
+ },
+ {
+  "stage": "64.8",
+  "lane": "disk_boundary_reject",
+  "seed": 19,
+  "question": "Evaluate $x²+y²<1$ for $P=(−20/39,−16/13)$.",
+  "guess": "false",
+  "kind": "verdict",
+  "outcome": "false",
+  "op_line": "unit_disk_verdict(d1)",
+  "body": "import Mathlib\ntheorem t : ¬ !₂[(-20 : ℝ) / 39, -16 / 13] ∈ Metric.ball 0 1 := by\n  rw [mem_ball_zero_iff, not_lt, EuclideanSpace.norm_eq, Real.le_sqrt (by norm_num) (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "64.8",
+  "lane": "upper_half_plane_distance",
+  "seed": 5,
+  "question": "Use $H$ formula for $z1=42i$, $z2=6i$.",
+  "guess": "ln(7)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "half_plane_distance(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Real.exp (dist (UpperHalfPlane.mk (42 * Complex.I) (by simp)) (UpperHalfPlane.mk (6 * Complex.I) (by simp))) = 7 := by\n  rw [UpperHalfPlane.dist_of_re_eq (by simp), Real.dist_eq, ← Real.log_div (by simp) (by simp)]\n  simp only [UpperHalfPlane.im, Complex.mul_im, Complex.I_re, Complex.I_im]\n  norm_num\n  rw [abs_of_pos (Real.log_pos (by norm_num)), Real.exp_log (by norm_num)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (Real.exp (dist (UpperHalfPlane.mk (42 * Complex.I) (by simp)) (UpperHalfPlane.mk (6 * Complex.I) (by simp))) = v1) → v1 = 7 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Real.exp (dist (UpperHalfPlane.mk (42 * Complex.I) (by simp)) (UpperHalfPlane.mk (6 * Complex.I) (by simp))) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "7"
+  ]
+ }
+]

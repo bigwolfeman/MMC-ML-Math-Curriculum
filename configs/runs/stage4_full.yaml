@@ -1,0 +1,145 @@
+name: "stage4_full"
+description: "Complete Stage 4 decimals curriculum: place value through negative decimal PEMDAS"
+
+# Default completion criteria
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+# Default checkpoint strategy
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+# Default difficulty
+default_difficulty: 1
+
+# Training mode
+mode: "mixed"
+
+# Global lookback exclusions (formatting stage is noise for decimals)
+exclude_from_lookback: ["1"]
+
+# Training parameter overrides
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+# Complete Stage 4 sequence (4.1 through 4.11.3)
+stages:
+  # Phase 0: Place Value & Conversion
+  - stage_id: "4.1"
+    description: "Decimal place value identification (1-3dp, up to 9999.999)"
+
+  - stage_id: "4.2"
+    description: "Fraction to decimal conversion (terminating fractions)"
+
+  - stage_id: "4.3"
+    description: "Decimal to fraction conversion (GCD simplification)"
+
+  # Phase 1: All Ops at 1-2 Integer Digits, 1dp
+  - stage_id: "4.4.1"
+    description: "Decimal addition (1-2 int digits, 1dp)"
+
+  - stage_id: "4.4.2"
+    description: "Decimal subtraction (1-2 int digits, 1dp)"
+
+  - stage_id: "4.4.3"
+    description: "Decimal × integer (1-2 int digits)"
+
+  - stage_id: "4.4.4"
+    description: "Decimal × decimal (1-2 int digits, 1dp×1dp)"
+
+  - stage_id: "4.4.5"
+    description: "Decimal ÷ integer (1-2 int digits)"
+
+  - stage_id: "4.4.6"
+    description: "Decimal ÷ decimal (1-2 int digits, 1dp)"
+
+  # Phase 2: Scale to 2dp (1-2 integer digits)
+  - stage_id: "4.5.1"
+    description: "Decimal addition (1-2 int digits, 2dp)"
+
+  - stage_id: "4.5.2"
+    description: "Decimal subtraction (1-2 int digits, 2dp)"
+
+  - stage_id: "4.5.3"
+    description: "Decimal multiplication (1-2 int digits, 2dp×1dp)"
+
+  - stage_id: "4.5.4"
+    description: "Decimal multiplication (1-2 int digits, 2dp×2dp)"
+
+  - stage_id: "4.5.5"
+    description: "Decimal division (1-2 int digits, 2dp divisor)"
+
+  # Phase 3: Scale to 3 Integer Digits (1-2dp)
+  - stage_id: "4.6.1"
+    description: "Decimal addition (3 int digits, 1-2dp)"
+
+  - stage_id: "4.6.2"
+    description: "Decimal subtraction (3 int digits, 1-2dp)"
+
+  - stage_id: "4.6.3"
+    description: "Decimal multiplication (3 int × 1-2 int, 1-2dp)"
+
+  - stage_id: "4.6.4"
+    description: "Decimal division (3 int ÷ 1-2 int, 1-2dp)"
+
+  # Phase 4: Scale to 4 Integer Digits (1-3dp)
+  - stage_id: "4.7.1"
+    description: "Decimal addition (4 int digits, 1-3dp)"
+
+  - stage_id: "4.7.2"
+    description: "Decimal subtraction (4 int digits, 1-3dp)"
+
+  - stage_id: "4.7.3"
+    description: "Decimal multiplication (4 int × 1-2 int, 1-3dp)"
+
+  - stage_id: "4.7.4"
+    description: "Decimal division (4 int digits, 1-3dp)"
+
+  # Phase 5: Mixed Shapes (cross-scale generalization)
+  - stage_id: "4.8.1"
+    description: "Mixed shape decimal addition/subtraction"
+
+  - stage_id: "4.8.2"
+    description: "Mixed shape decimal multiplication"
+
+  - stage_id: "4.8.3"
+    description: "Mixed shape decimal division"
+
+  # Phase 6: Comparison
+  - stage_id: "4.9.1"
+    description: "Decimal comparison (1-2 int digits, 1-2dp)"
+
+  - stage_id: "4.9.2"
+    description: "Decimal comparison (3-4 int digits, 1-3dp)"
+
+  # Phase 7: Mixed Ops & PEMDAS
+  - stage_id: "4.10.1"
+    description: "Mixed add/sub chain (2-op decimal)"
+
+  - stage_id: "4.10.2"
+    description: "Mixed all ops (2-op decimal)"
+
+  - stage_id: "4.10.3"
+    description: "PEMDAS: multiplication before addition (decimals)"
+
+  - stage_id: "4.10.4"
+    description: "PEMDAS: parentheses override precedence (decimals)"
+
+  - stage_id: "4.10.5"
+    description: "PEMDAS: full 3-op order of operations (decimals)"
+
+  # Phase 8: Negative Decimals
+  - stage_id: "4.11.1"
+    description: "Negative decimal addition/subtraction"
+
+  - stage_id: "4.11.2"
+    description: "Negative decimal multiplication/division"
+
+  - stage_id: "4.11.3"
+    description: "Negative decimal PEMDAS"

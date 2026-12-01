@@ -1,0 +1,20 @@
+schema_version: 1
+name: reflect_retry_stage5
+rollout:
+  id: reflect_retry_reward_v1
+loss:
+  id: grpo_reflection_credit_v1
+telemetry:
+  id: basic_rollout_health_v1
+source:
+  kind: stage_bundle
+  sample_stages:
+    - "5.1.1"
+    - "5.1.2"
+  eval_stages:
+    - "5.1.1"
+  difficulty: 1.0
+  seed: 5001
+  require_certification: true
+  certification_policy: olympiad_certified
+  use_z3: false

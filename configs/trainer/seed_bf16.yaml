@@ -1,0 +1,89 @@
+precision: bf16
+gradient_dtype: fp32
+forcing: teacher
+batch_size: 64
+# Loss weight of the answer tokens of a DSL record (<|A|> content, or the
+# \boxed{} content under data.record_format.mode=think_boxed). 5.0 is the
+# trainer default this config always ran with, now declared.
+answer_weight: 5.0
+# Answer weight of a tool-channel record: the <tool_response> content (Lean:
+# the value in the statement). Spec 03 R-7 (maintainer 2026-09-30) overturns Spec 02
+# C-08: it follows the DSL answer weight.
+tool_answer_weight: ${.answer_weight}
+seq_len: 512
+# Token-budget batching (src/olympiad_data/datasets/batching.py). Off keeps
+# fixed batches of batch_size. On, each training batch obeys
+# B * T_padded <= max_tokens, where T_padded is the batch max length rounded up
+# to length_quantum (256 = the MORPH seed's own pad multiple, so the budget
+# counts what the model computes). batch_size is then not used for training
+# batches. Agent Note:
+# .agents/notes/proposed/architecture/2026-09-26-dynamic-token-budget-batching.md
+dynamic_batching:
+  enabled: false
+  max_tokens: 32768
+  window_records: 4096
+  length_quantum: 256
+  max_batch_size: null
+  batch_size_multiple: 1
+  min_fill: 0.5
+gradient_accumulation: 1
+gradient_checkpointing: false
+max_steps: 1000000
+learning_rate: 3.0e-4
+warmup_steps: 1000
+lr_schedule: cosine
+min_lr_ratio: 0.1
+weight_decay: 0.01
+max_grad_norm: 1.0
+optimizer:
+  # Canonical Olympiad optimizer. The 4:0:0 AdEMAMix run drove
+  # teacher-forced loss down while certified free-run arithmetic regressed;
+  # the prior 4:0:4 curriculum run mastered the same fraction stages with
+  # AdamW. Keep math training on the conservative optimizer.
+  name: adamw
+  beta1: 0.9
+  beta2: 0.999
+  eps: 1.0e-8
+# Checkpoint optimizer state is part of the exact-resume contract. Switching
+# optimizer families requires an explicit `trainer.resume_optimizer_policy=fresh`.
+resume_optimizer_policy: strict
+data_workers: 1
+prefetch_count: 4
+pin_memory: true
+log_every: 10
+save_every: 10000
+# Bound periodic checkpoint growth without sacrificing frequent power-loss
+# recovery. Named graduation, timeout, token, and final checkpoints are kept.
+checkpoint_keep_last: 5
+checkpoint_keep_every_steps: 100000
+sample_every: 0
+eval_every: 100
+curriculum_holdout_batch_size: 25
+curriculum_holdout_max_gen_tokens: 512
+curriculum_holdout_seed_offset: 1592650257
+# Tool-channel evaluation (Spec 02 §8.1, C-13; Spec 03 T-211;
+# src/olympiad_data/training/tool_eval.py). At every eval_every window of a run
+# with a tool pool, greedy generation from up to tool_eval_rows_per_stage
+# held-out Python rows of each eval member (split key % holdout_modulus == 0,
+# `tool_variants.is_heldout_row`), programs run on one PyExecutor for the run; logs tool/exec_acc,
+# tool/pred_acc, tool/answer_acc, tool/malformed, tool/eval_rows (overall and
+# per stage). Logged only, never a graduation input. A run without a tool pool
+# ignores these keys; a tags-mode run with a pool must set enabled false.
+tool_eval_enabled: true
+tool_eval_rows_per_stage: 128
+# Generation cap. The trainer refuses a window whose longest held-out gold
+# record needs more new tokens, so the cap never cuts a correct answer.
+tool_eval_max_new_tokens: 512
+tool_eval_batch_size: 64
+# 2 workers: the workstation UPS trips under GPU + CPU load. 10 s is the
+# admission timeout (pyexec.TIMEOUT_S) the gold responses were computed under.
+tool_eval_executor_workers: 2
+tool_eval_executor_timeout_s: 10.0
+# Spec 03 R-1: the host that kernel-checks generated Lean programs (the 3070,
+# lean_batch.run_batch). Empty: held-out Lean rows are not scored and are
+# counted as tool/skipped_lean.
+tool_eval_lean_host: ""
+# A kernel-verdict cache directory (lean_batch.VerdictCache; admission's
+# `--cache <dir>/lean` holds the verdicts of every admitted body): a body
+# checked before is not sent to the kernel again. Empty: one cache per window.
+tool_eval_lean_cache: ""

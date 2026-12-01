@@ -1,0 +1,82 @@
+name: "stage17_24_proof_bundled"
+description: "Stages 17-28 proof curriculum bundled by SGS family: strategy recognition, formal atoms, mixed assembly, the 24-27 ATOMS/REFUTE/DESCENT/GEO proof-machinery band, and stage 28 IMO-style multi-lemma assembly (formerly 24)"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "bundle.17.first_move_recognition"
+    description: "First-move recognition across major olympiad domains"
+    sample_stages: ["17.1", "17.2", "17.3", "17.4", "17.5", "17.6", "17.7", "17.8", "17.9", "17.10", "17.11", "17.12", "17.13", "17.14", "17.15"]
+    eval_stages: ["17.1", "17.2", "17.3", "17.4", "17.5", "17.6", "17.7", "17.8", "17.9", "17.10", "17.11", "17.12", "17.13", "17.14", "17.15"]
+
+  - stage_id: "bundle.18.formal_atoms"
+    description: "Formal proof atoms, local verification, and skeleton branches"
+    sample_stages: ["18.1", "18.2", "18.3", "18.4", "18.5", "18.6", "18.7", "18.8", "18.9", "18.10", "18.11", "18.12", "18.13", "18.14", "18.15", "18.16"]
+    eval_stages: ["18.1", "18.2", "18.3", "18.4", "18.5", "18.6", "18.7", "18.8", "18.9", "18.10", "18.11", "18.12", "18.13", "18.14", "18.15", "18.16"]
+
+  - stage_id: "bundle.19.mixed_assembly"
+    description: "Mixed AIME and olympiad lemma assembly"
+    sample_stages: ["19.1", "19.2", "19.3", "19.4", "19.5", "19.6", "19.7", "19.8", "19.9", "19.10", "19.11", "19.12", "19.13", "19.14", "19.15", "19.16", "19.17", "19.18"]
+    eval_stages: ["19.1", "19.2", "19.3", "19.4", "19.5", "19.6", "19.7", "19.8", "19.9", "19.10", "19.11", "19.12", "19.13", "19.14", "19.15", "19.16", "19.17", "19.18"]
+
+  - stage_id: "bundle.20.combinatorics_proof"
+    description: "Combinatorics strategy proofs and multi-lemma assembly"
+    sample_stages: ["20.1", "20.2", "20.3", "20.4", "20.5", "20.6", "20.7", "20.8", "20.9", "20.10", "20.11", "20.12", "20.13", "20.14", "20.15"]
+    eval_stages: ["20.1", "20.2", "20.3", "20.4", "20.5", "20.6", "20.7", "20.8", "20.9", "20.10", "20.11", "20.12", "20.13", "20.14", "20.15"]
+
+  - stage_id: "bundle.21.geometry_proof"
+    description: "Geometry proof strategy and auxiliary construction assembly"
+    sample_stages: ["21.1", "21.2", "21.3", "21.4", "21.5", "21.6", "21.7", "21.8", "21.9", "21.10", "21.11", "21.12", "21.13", "21.14", "21.15"]
+    eval_stages: ["21.1", "21.2", "21.3", "21.4", "21.5", "21.6", "21.7", "21.8", "21.9", "21.10", "21.11", "21.12", "21.13", "21.14", "21.15"]
+
+  - stage_id: "bundle.22.algebra_inequality_fe_proof"
+    description: "Algebra, inequality, and functional-equation proof strategies"
+    sample_stages: ["22.1", "22.2", "22.3", "22.4", "22.5", "22.6", "22.7", "22.8", "22.9", "22.10", "22.11", "22.12"]
+    eval_stages: ["22.1", "22.2", "22.3", "22.4", "22.5", "22.6", "22.7", "22.8", "22.9", "22.10", "22.11", "22.12"]
+
+  - stage_id: "bundle.23.number_theory_proof"
+    description: "Number theory proof strategy and multi-lemma assembly"
+    sample_stages: ["23.1", "23.2", "23.3", "23.4", "23.5", "23.6", "23.7", "23.8", "23.9", "23.10", "23.11", "23.12"]
+    eval_stages: ["23.1", "23.2", "23.3", "23.4", "23.5", "23.6", "23.7", "23.8", "23.9", "23.10", "23.11", "23.12"]
+
+  - stage_id: "bundle.24.atoms"
+    description: "ATOMS: formal proof-state atoms (normalize/theorem-precondition/case-assembly surfaces); absorbs stage-57 statement-decomposition, rewrite-chain, case-split, precondition-matching, and normal-form skills"
+    sample_stages: ["24.1", "24.2", "24.3", "24.4", "24.5", "24.6", "24.7", "24.8", "24.9", "24.10", "24.11", "24.12", "24.13", "24.14", "24.15"]
+    eval_stages: ["24.1", "24.2", "24.3", "24.4", "24.5", "24.6", "24.7", "24.8", "24.9", "24.10", "24.11", "24.12", "24.13", "24.14", "24.15"]
+
+  - stage_id: "bundle.25.refute"
+    description: "REFUTE: contradiction / refutation leaves and typed counterexample rejection (absorbs stage-57 counterexample-rejection skill)"
+    sample_stages: ["25.1", "25.2", "25.3", "25.4", "25.5", "25.6", "25.7", "25.8", "25.9", "25.10", "25.11", "25.12", "25.13", "25.14", "25.15"]
+    eval_stages: ["25.1", "25.2", "25.3", "25.4", "25.5", "25.6", "25.7", "25.8", "25.9", "25.10", "25.11", "25.12", "25.13", "25.14", "25.15"]
+
+  - stage_id: "bundle.26.descent"
+    description: "DESCENT: descent / infinite-process proofs and induction skeletons (absorbs stage-57 induction-skeleton skill)"
+    sample_stages: ["26.1", "26.2", "26.3", "26.4", "26.5", "26.6", "26.7", "26.8", "26.9", "26.10", "26.11", "26.12", "26.13", "26.14"]
+    eval_stages: ["26.1", "26.2", "26.3", "26.4", "26.5", "26.6", "26.7", "26.8", "26.9", "26.10", "26.11", "26.12", "26.13", "26.14"]
+
+  - stage_id: "bundle.27.geo"
+    description: "GEO: geometry predicate leaves and synthetic proof surfaces (27.11/27.12 intentionally absent)"
+    sample_stages: ["27.1", "27.2", "27.3", "27.4", "27.5", "27.6", "27.7", "27.8", "27.9", "27.10", "27.13", "27.14", "27.15"]
+    eval_stages: ["27.1", "27.2", "27.3", "27.4", "27.5", "27.6", "27.7", "27.8", "27.9", "27.10", "27.13", "27.14", "27.15"]
+
+  - stage_id: "bundle.28.formal_bridge"
+    description: "Formalization-ready proof bridge and IMO-lite full traces (stage 28, formerly 24)"
+    sample_stages: ["28.1", "28.2", "28.3", "28.4", "28.5", "28.6", "28.7", "28.8", "28.9", "28.10", "28.11", "28.12", "28.13", "28.14", "28.15"]
+    eval_stages: ["28.1", "28.2", "28.3", "28.4", "28.5", "28.6", "28.7", "28.8", "28.9", "28.10", "28.11", "28.12", "28.13", "28.14", "28.15"]

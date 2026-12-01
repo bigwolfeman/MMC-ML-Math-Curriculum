@@ -1,0 +1,2509 @@
+{
+  "generator_name": "addition_4digit_2h",
+  "generated_at": "2026-02-10T01:20:34.957644+00:00",
+  "python_version": "3.14.2",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7890 + 1$?",
+        "answer": "7,891",
+        "numeric_answer": 7891.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7890 + 1$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7891$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2033 + 361$?",
+        "answer": "2,394",
+        "numeric_answer": 2394.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2033 + 361$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2394$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2500 + 2390$?",
+        "answer": "4,890",
+        "numeric_answer": 4890.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2500 + 2390$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4890$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $233 + 9916$?",
+        "answer": "10,149",
+        "numeric_answer": 10149.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$233 + 9916$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 10149$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $205 + 5969$?",
+        "answer": "6,174",
+        "numeric_answer": 6174.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$205 + 5969$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6174$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6874 + 98$?",
+        "answer": "6,972",
+        "numeric_answer": 6972.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6874 + 98$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6972$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5286 + 8946$?",
+        "answer": "14,232",
+        "numeric_answer": 14232.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5286 + 8946$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14232$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $60 + 3471$?",
+        "answer": "3,531",
+        "numeric_answer": 3531.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$60 + 3471$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3531$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $484 + 7068$?",
+        "answer": "7,552",
+        "numeric_answer": 7552.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$484 + 7068$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7552$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5 + 7116$?",
+        "answer": "7,121",
+        "numeric_answer": 7121.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5 + 7116$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7121$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8026 + 8906$?",
+        "answer": "16,932",
+        "numeric_answer": 16932.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8026 + 8906$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:10010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 16932$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8 + 8629$?",
+        "answer": "8,637",
+        "numeric_answer": 8637.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8 + 8629$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8637$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9 + 5407$?",
+        "answer": "5,416",
+        "numeric_answer": 5416.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9 + 5407$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5416$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5763 + 97$?",
+        "answer": "5,860",
+        "numeric_answer": 5860.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5763 + 97$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5860$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5045 + 9636$?",
+        "answer": "14,681",
+        "numeric_answer": 14681.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5045 + 9636$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:10010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14681$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $633 + 1190$?",
+        "answer": "1,823",
+        "numeric_answer": 1823.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$633 + 1190$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1823$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $71 + 8687$?",
+        "answer": "8,758",
+        "numeric_answer": 8758.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$71 + 8687$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8758$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5971 + 6$?",
+        "answer": "5,977",
+        "numeric_answer": 5977.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5971 + 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5977$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3012 + 777$?",
+        "answer": "3,789",
+        "numeric_answer": 3789.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3012 + 777$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3789$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9527 + 2977$?",
+        "answer": "12,504",
+        "numeric_answer": 12504.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9527 + 2977$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 12504$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5257 + 790$?",
+        "answer": "6,047",
+        "numeric_answer": 6047.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5257 + 790$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6047$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7848 + 806$?",
+        "answer": "8,654",
+        "numeric_answer": 8654.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7848 + 806$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8654$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $4975 + 124$?",
+        "answer": "5,099",
+        "numeric_answer": 5099.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$4975 + 124$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5099$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2368 + 12$?",
+        "answer": "2,380",
+        "numeric_answer": 2380.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2368 + 12$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2380$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3991 + 4$?",
+        "answer": "3,995",
+        "numeric_answer": 3995.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3991 + 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3995$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1251 + 4$?",
+        "answer": "1,255",
+        "numeric_answer": 1255.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1251 + 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1255$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $542 + 4361$?",
+        "answer": "4,903",
+        "numeric_answer": 4903.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$542 + 4361$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4903$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5 + 5541$?",
+        "answer": "5,546",
+        "numeric_answer": 5546.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5 + 5541$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5546$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9940 + 3143$?",
+        "answer": "13,083",
+        "numeric_answer": 13083.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9940 + 3143$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 13083$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5728 + 6666$?",
+        "answer": "12,394",
+        "numeric_answer": 12394.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5728 + 6666$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 12394$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1492 + 89$?",
+        "answer": "1,581",
+        "numeric_answer": 1581.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1492 + 89$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1581$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8693 + 2841$?",
+        "answer": "11,534",
+        "numeric_answer": 11534.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8693 + 2841$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 11534$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3369 + 4499$?",
+        "answer": "7,868",
+        "numeric_answer": 7868.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3369 + 4499$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7868$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $4821 + 936$?",
+        "answer": "5,757",
+        "numeric_answer": 5757.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$4821 + 936$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5757$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $39 + 1453$?",
+        "answer": "1,492",
+        "numeric_answer": 1492.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$39 + 1453$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1492$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $53 + 3158$?",
+        "answer": "3,211",
+        "numeric_answer": 3211.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$53 + 3158$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3211$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $12 + 1956$?",
+        "answer": "1,968",
+        "numeric_answer": 1968.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$12 + 1956$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1968$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1580 + 9438$?",
+        "answer": "11,018",
+        "numeric_answer": 11018.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1580 + 9438$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 11018$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8029 + 2$?",
+        "answer": "8,031",
+        "numeric_answer": 8031.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8029 + 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8031$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $494 + 5254$?",
+        "answer": "5,748",
+        "numeric_answer": 5748.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$494 + 5254$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5748$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1 + 9584$?",
+        "answer": "9,585",
+        "numeric_answer": 9585.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1 + 9584$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9585$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6443 + 4$?",
+        "answer": "6,447",
+        "numeric_answer": 6447.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6443 + 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6447$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5506 + 1409$?",
+        "answer": "6,915",
+        "numeric_answer": 6915.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5506 + 1409$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6915$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5687 + 3358$?",
+        "answer": "9,045",
+        "numeric_answer": 9045.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5687 + 3358$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9045$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9520 + 9$?",
+        "answer": "9,529",
+        "numeric_answer": 9529.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9520 + 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9529$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7843 + 72$?",
+        "answer": "7,915",
+        "numeric_answer": 7915.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7843 + 72$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7915$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1654 + 7553$?",
+        "answer": "9,207",
+        "numeric_answer": 9207.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1654 + 7553$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9207$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $65 + 2024$?",
+        "answer": "2,089",
+        "numeric_answer": 2089.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$65 + 2024$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2089$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $81 + 3160$?",
+        "answer": "3,241",
+        "numeric_answer": 3241.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$81 + 3160$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3241$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7770 + 6641$?",
+        "answer": "14,411",
+        "numeric_answer": 14411.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7770 + 6641$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14411$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6 + 5360$?",
+        "answer": "5,366",
+        "numeric_answer": 5366.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6 + 5360$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5366$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $665 + 9228$?",
+        "answer": "9,893",
+        "numeric_answer": 9893.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$665 + 9228$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9893$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1893 + 75$?",
+        "answer": "1,968",
+        "numeric_answer": 1968.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1893 + 75$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1968$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $614 + 8479$?",
+        "answer": "9,093",
+        "numeric_answer": 9093.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$614 + 8479$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9093$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8191 + 669$?",
+        "answer": "8,860",
+        "numeric_answer": 8860.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8191 + 669$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8860$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3457 + 4215$?",
+        "answer": "7,672",
+        "numeric_answer": 7672.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3457 + 4215$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7672$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8760 + 9573$?",
+        "answer": "18,333",
+        "numeric_answer": 18333.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8760 + 9573$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 18333$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7025 + 1316$?",
+        "answer": "8,341",
+        "numeric_answer": 8341.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7025 + 1316$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8341$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $856 + 4370$?",
+        "answer": "5,226",
+        "numeric_answer": 5226.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$856 + 4370$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5226$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $766 + 2386$?",
+        "answer": "3,152",
+        "numeric_answer": 3152.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$766 + 2386$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3152$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5643 + 83$?",
+        "answer": "5,726",
+        "numeric_answer": 5726.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5643 + 83$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5726$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9 + 3977$?",
+        "answer": "3,986",
+        "numeric_answer": 3986.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9 + 3977$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3986$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2067 + 934$?",
+        "answer": "3,001",
+        "numeric_answer": 3001.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2067 + 934$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3001$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5 + 8278$?",
+        "answer": "8,283",
+        "numeric_answer": 8283.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5 + 8278$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8283$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7 + 3045$?",
+        "answer": "3,052",
+        "numeric_answer": 3052.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7 + 3045$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3052$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $5732 + 5$?",
+        "answer": "5,737",
+        "numeric_answer": 5737.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$5732 + 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5737$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8120 + 6111$?",
+        "answer": "14,231",
+        "numeric_answer": 14231.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8120 + 6111$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:10000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14231$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7690 + 2902$?",
+        "answer": "10,592",
+        "numeric_answer": 10592.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7690 + 2902$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 10592$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2 + 9204$?",
+        "answer": "9,206",
+        "numeric_answer": 9206.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2 + 9204$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9206$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2570 + 3734$?",
+        "answer": "6,304",
+        "numeric_answer": 6304.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2570 + 3734$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6304$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8527 + 5818$?",
+        "answer": "14,345",
+        "numeric_answer": 14345.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8527 + 5818$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:11010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14345$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $89 + 9330$?",
+        "answer": "9,419",
+        "numeric_answer": 9419.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$89 + 9330$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9419$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6635 + 4051$?",
+        "answer": "10,686",
+        "numeric_answer": 10686.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6635 + 4051$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:10000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 10686$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3002 + 74$?",
+        "answer": "3,076",
+        "numeric_answer": 3076.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3002 + 74$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3076$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2976 + 6230$?",
+        "answer": "9,206",
+        "numeric_answer": 9206.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2976 + 6230$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9206$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8 + 8153$?",
+        "answer": "8,161",
+        "numeric_answer": 8161.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8 + 8153$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8161$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $59 + 8590$?",
+        "answer": "8,649",
+        "numeric_answer": 8649.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$59 + 8590$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8649$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6339 + 35$?",
+        "answer": "6,374",
+        "numeric_answer": 6374.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6339 + 35$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6374$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $407 + 2573$?",
+        "answer": "2,980",
+        "numeric_answer": 2980.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$407 + 2573$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2980$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $8168 + 457$?",
+        "answer": "8,625",
+        "numeric_answer": 8625.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$8168 + 457$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8625$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7454 + 79$?",
+        "answer": "7,533",
+        "numeric_answer": 7533.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7454 + 79$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7533$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9 + 6539$?",
+        "answer": "6,548",
+        "numeric_answer": 6548.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9 + 6539$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6548$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9026 + 617$?",
+        "answer": "9,643",
+        "numeric_answer": 9643.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9026 + 617$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9643$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2 + 8535$?",
+        "answer": "8,537",
+        "numeric_answer": 8537.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2 + 8535$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8537$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1611 + 72$?",
+        "answer": "1,683",
+        "numeric_answer": 1683.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1611 + 72$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1683$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $428 + 2754$?",
+        "answer": "3,182",
+        "numeric_answer": 3182.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$428 + 2754$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3182$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $6201 + 1196$?",
+        "answer": "7,397",
+        "numeric_answer": 7397.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$6201 + 1196$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7397$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $4099 + 996$?",
+        "answer": "5,095",
+        "numeric_answer": 5095.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$4099 + 996$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5095$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $4104 + 6$?",
+        "answer": "4,110",
+        "numeric_answer": 4110.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$4104 + 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4110$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3303 + 5240$?",
+        "answer": "8,543",
+        "numeric_answer": 8543.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3303 + 5240$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8543$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $592 + 2518$?",
+        "answer": "3,110",
+        "numeric_answer": 3110.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$592 + 2518$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3110$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3643 + 3824$?",
+        "answer": "7,467",
+        "numeric_answer": 7467.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3643 + 3824$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7467$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9457 + 9$?",
+        "answer": "9,466",
+        "numeric_answer": 9466.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9457 + 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9466$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2 + 6788$?",
+        "answer": "6,790",
+        "numeric_answer": 6790.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2 + 6788$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6790$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $3033 + 943$?",
+        "answer": "3,976",
+        "numeric_answer": 3976.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$3033 + 943$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3976$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $9093 + 129$?",
+        "answer": "9,222",
+        "numeric_answer": 9222.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$9093 + 129$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9222$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $96 + 6155$?",
+        "answer": "6,251",
+        "numeric_answer": 6251.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$96 + 6155$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6251$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $925 + 8028$?",
+        "answer": "8,953",
+        "numeric_answer": 8953.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$925 + 8028$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8953$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $55 + 1705$?",
+        "answer": "1,760",
+        "numeric_answer": 1760.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$55 + 1705$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1760$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $7238 + 4$?",
+        "answer": "7,242",
+        "numeric_answer": 7242.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$7238 + 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 7242$",
+            "operation": "compute"
+          }
+        ]
+      }
+    }
+  ]
+}

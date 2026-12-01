@@ -1,0 +1,648 @@
+[
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 1,
+  "question": "Bijection and inverse maps — Return f⁻¹ at the query, or a collision witness. With f=[2,3,1,0,4] on \\{0..4\\}, query k=3.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "$0",
+  "op_line": "len(n) == 7 => inverse_or_collision(d1, n7)",
+  "body": "import Mathlib\ntheorem t (f : Fin 5 → Fin 5) (h1 : f = ![2, 3, 1, 0, 4]) : Function.Bijective f ∧ ∀ i : Fin 5, f i = 3 ↔ i.val = 1 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 5 → Fin 5) (h1 : f = ![2, 3, 1, 0, 4]), Function.Bijective f ∧ ∀ i : Fin 5, f i = 3 ↔ i.val = v1) → v1 = 1 := by\n  intro v1 h\n  have h2 := ((h _ rfl).2 1).1 (((t _ rfl).2 1).2 rfl)\n  exact h2.symm.trans rfl\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![2, 3, 1, 0, 4]), Function.Bijective f ∧ ∀ i : Fin 5, f i = 3 ↔ i.val = v1) = (ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), ∀ (f : Fin 5 → Fin 5) (h1 : f = ![2, 3, 1, 0, 4]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 5, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 ⟨1, t _ rfl⟩\ntheorem htrv : type_of% (fun v1 v2 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![2, 3, 1, 0, 4]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 5, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "F",
+   "1"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 2,
+  "question": "Task (bijection and Inverse Maps): Return f⁻¹ at the query, or a collision witness. Inputs: f=[2,1,3,0] on \\{0..3\\}, query k=2.",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "$0",
+  "op_line": "len(n) == 6 => inverse_or_collision(d1, n6)",
+  "body": "import Mathlib\ntheorem t (f : Fin 4 → Fin 4) (h1 : f = ![2, 1, 3, 0]) : Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = 0 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 1, 3, 0]), Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v1) → v1 = 0 := by\n  intro v1 h\n  have h2 := ((h _ rfl).2 0).1 (((t _ rfl).2 0).2 rfl)\n  exact h2.symm.trans rfl\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 1, 3, 0]), Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v1) = (ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 1, 3, 0]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 4, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 ⟨0, t _ rfl⟩\ntheorem htrv : type_of% (fun v1 v2 => ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 1, 3, 0]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 4, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "F",
+   "0"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 5,
+  "question": "Bijection and Inverse Maps. Return f⁻¹ at the query, or a collision witness. Given f=[4,3,1,0,2,5] on \\{0..5\\}, query k=1.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "$0",
+  "op_line": "len(n) == 8 => inverse_or_collision(d1, n8)",
+  "body": "import Mathlib\ntheorem t (f : Fin 6 → Fin 6) (h1 : f = ![4, 3, 1, 0, 2, 5]) : Function.Bijective f ∧ ∀ i : Fin 6, f i = 1 ↔ i.val = 2 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 6 → Fin 6) (h1 : f = ![4, 3, 1, 0, 2, 5]), Function.Bijective f ∧ ∀ i : Fin 6, f i = 1 ↔ i.val = v1) → v1 = 2 := by\n  intro v1 h\n  have h2 := ((h _ rfl).2 2).1 (((t _ rfl).2 2).2 rfl)\n  exact h2.symm.trans rfl\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 6 → Fin 6) (h1 : f = ![4, 3, 1, 0, 2, 5]), Function.Bijective f ∧ ∀ i : Fin 6, f i = 1 ↔ i.val = v1) = (ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), ∀ (f : Fin 6 → Fin 6) (h1 : f = ![4, 3, 1, 0, 2, 5]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 6, f i = 1 ↔ i.val = v) ∧ ∀ i j : Fin 6, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 ⟨2, t _ rfl⟩\ntheorem htrv : type_of% (fun v1 v2 => ∀ (f : Fin 6 → Fin 6) (h1 : f = ![4, 3, 1, 0, 2, 5]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 6, f i = 1 ↔ i.val = v) ∧ ∀ i j : Fin 6, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "F",
+   "2"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 6,
+  "question": "Return f⁻¹ at the query, or a collision witness. Use the stated data: f=[2,0,3,3] on \\{0..3\\}, query k=2.",
+  "guess": "not_bijection@2,3",
+  "kind": "value",
+  "outcome": "not_bijection@$0,$1",
+  "op_line": "len(n) == 6 => inverse_or_collision(d1, n6)",
+  "body": "import Mathlib\ntheorem t (f : Fin 4 → Fin 4) (h1 : f = ![2, 0, 3, 3]) : ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 4, i < j → (f i = f j ↔ i.val = 2 ∧ j.val = 3) := by\n  subst h1\n  refine ⟨?_, by decide +kernel⟩\n  rintro ⟨-, h2, -⟩\n  exact absurd h2.1 (by decide +kernel)",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 0, 3, 3]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 4, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) → v1 = 2 ∧ v2 = 3 := by\n  intro v1 v2 h\n  have h2 := ((h _ rfl).2 2 3 (by decide +kernel)).1 (((t _ rfl).2 2 3 (by decide +kernel)).2 ⟨rfl, rfl⟩)\n  exact ⟨h2.1.symm.trans rfl, h2.2.symm.trans rfl⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 0, 3, 3]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 4, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 0, 3, 3]), Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v1) := by\n  rintro ⟨v1, h2⟩\n  exact (t _ rfl).1 ⟨v1, h2 _ rfl⟩\ntheorem htrv : type_of% (fun v1 => ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 0, 3, 3]), Function.Bijective f ∧ ∀ i : Fin 4, f i = 2 ↔ i.val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 9,
+  "question": "Bijection and Inverse Maps. Return f⁻¹ at the query, or a collision witness. Given f=[3,6,0,1,5,2,4] on \\{0..6\\}, query k=3.",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "$0",
+  "op_line": "len(n) == 9 => inverse_or_collision(d1, n9)",
+  "body": "import Mathlib\ntheorem t (f : Fin 7 → Fin 7) (h1 : f = ![3, 6, 0, 1, 5, 2, 4]) : Function.Bijective f ∧ ∀ i : Fin 7, f i = 3 ↔ i.val = 0 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 6, 0, 1, 5, 2, 4]), Function.Bijective f ∧ ∀ i : Fin 7, f i = 3 ↔ i.val = v1) → v1 = 0 := by\n  intro v1 h\n  have h2 := ((h _ rfl).2 0).1 (((t _ rfl).2 0).2 rfl)\n  exact h2.symm.trans rfl\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 6, 0, 1, 5, 2, 4]), Function.Bijective f ∧ ∀ i : Fin 7, f i = 3 ↔ i.val = v1) = (ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), ∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 6, 0, 1, 5, 2, 4]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 7, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 7, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 ⟨0, t _ rfl⟩\ntheorem htrv : type_of% (fun v1 v2 => ∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 6, 0, 1, 5, 2, 4]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 7, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 7, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "F",
+   "0"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 12,
+  "question": "Bijection and inverse maps — Return f⁻¹ at the query, or a collision witness. With f=[3,1,0,0,4,5,2] on \\{0..6\\}, query k=2.",
+  "guess": "not_bijection@2,3",
+  "kind": "value",
+  "outcome": "not_bijection@$0,$1",
+  "op_line": "len(n) == 9 => inverse_or_collision(d1, n9)",
+  "body": "import Mathlib\ntheorem t (f : Fin 7 → Fin 7) (h1 : f = ![3, 1, 0, 0, 4, 5, 2]) : ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 7, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 7, i < j → (f i = f j ↔ i.val = 2 ∧ j.val = 3) := by\n  subst h1\n  refine ⟨?_, by decide +kernel⟩\n  rintro ⟨-, h2, -⟩\n  exact absurd h2.1 (by decide +kernel)",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 1, 0, 0, 4, 5, 2]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 7, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 7, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) → v1 = 2 ∧ v2 = 3 := by\n  intro v1 v2 h\n  have h2 := ((h _ rfl).2 2 3 (by decide +kernel)).1 (((t _ rfl).2 2 3 (by decide +kernel)).2 ⟨rfl, rfl⟩)\n  exact ⟨h2.1.symm.trans rfl, h2.2.symm.trans rfl⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 1, 0, 0, 4, 5, 2]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 7, f i = 2 ↔ i.val = v) ∧ ∀ i j : Fin 7, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 1, 0, 0, 4, 5, 2]), Function.Bijective f ∧ ∀ i : Fin 7, f i = 2 ↔ i.val = v1) := by\n  rintro ⟨v1, h2⟩\n  exact (t _ rfl).1 ⟨v1, h2 _ rfl⟩\ntheorem htrv : type_of% (fun v1 => ∀ (f : Fin 7 → Fin 7) (h1 : f = ![3, 1, 0, 0, 4, 5, 2]), Function.Bijective f ∧ ∀ i : Fin 7, f i = 2 ↔ i.val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "2",
+   "3"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 15,
+  "question": "Bijection and Inverse Maps. Return f⁻¹ at the query, or a collision witness. Given f=[1,2,2,4,0] on \\{0..4\\}, query k=1.",
+  "guess": "not_bijection@1,2",
+  "kind": "value",
+  "outcome": "not_bijection@$0,$1",
+  "op_line": "len(n) == 7 => inverse_or_collision(d1, n7)",
+  "body": "import Mathlib\ntheorem t (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 2, 4, 0]) : ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 5, f i = 1 ↔ i.val = v) ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = 1 ∧ j.val = 2) := by\n  subst h1\n  refine ⟨?_, by decide +kernel⟩\n  rintro ⟨-, h2, -⟩\n  exact absurd h2.1 (by decide +kernel)",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 2, 4, 0]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 5, f i = 1 ↔ i.val = v) ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) → v1 = 1 ∧ v2 = 2 := by\n  intro v1 v2 h\n  have h2 := ((h _ rfl).2 1 2 (by decide +kernel)).1 (((t _ rfl).2 1 2 (by decide +kernel)).2 ⟨rfl, rfl⟩)\n  exact ⟨h2.1.symm.trans rfl, h2.2.symm.trans rfl⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 2, 4, 0]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 5, f i = 1 ↔ i.val = v) ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 2, 4, 0]), Function.Bijective f ∧ ∀ i : Fin 5, f i = 1 ↔ i.val = v1) := by\n  rintro ⟨v1, h2⟩\n  exact (t _ rfl).1 ⟨v1, h2 _ rfl⟩\ntheorem htrv : type_of% (fun v1 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 2, 4, 0]), Function.Bijective f ∧ ∀ i : Fin 5, f i = 1 ↔ i.val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "1",
+   "2"
+  ]
+ },
+ {
+  "stage": "41.1",
+  "lane": "rounded_closure_41_1",
+  "seed": 52,
+  "question": "Work the exact case. Return f⁻¹ at the query, or a collision witness. Setup: f=[5,2,1,3,4,2] on \\{0..5\\}, query k=3.",
+  "guess": "not_bijection@1,5",
+  "kind": "value",
+  "outcome": "not_bijection@$0,$1",
+  "op_line": "len(n) == 8 => inverse_or_collision(d1, n8)",
+  "body": "import Mathlib\ntheorem t (f : Fin 6 → Fin 6) (h1 : f = ![5, 2, 1, 3, 4, 2]) : ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 6, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 6, i < j → (f i = f j ↔ i.val = 1 ∧ j.val = 5) := by\n  subst h1\n  refine ⟨?_, by decide +kernel⟩\n  rintro ⟨-, h2, -⟩\n  exact absurd h2.1 (by decide +kernel)",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (f : Fin 6 → Fin 6) (h1 : f = ![5, 2, 1, 3, 4, 2]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 6, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 6, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) → v1 = 1 ∧ v2 = 5 := by\n  intro v1 v2 h\n  have h2 := ((h _ rfl).2 1 5 (by decide +kernel)).1 (((t _ rfl).2 1 5 (by decide +kernel)).2 ⟨rfl, rfl⟩)\n  exact ⟨h2.1.symm.trans rfl, h2.2.symm.trans rfl⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : Fin 6 → Fin 6) (h1 : f = ![5, 2, 1, 3, 4, 2]), ¬ (∃ v : ℕ, Function.Bijective f ∧ ∀ i : Fin 6, f i = 3 ↔ i.val = v) ∧ ∀ i j : Fin 6, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : Fin 6 → Fin 6) (h1 : f = ![5, 2, 1, 3, 4, 2]), Function.Bijective f ∧ ∀ i : Fin 6, f i = 3 ↔ i.val = v1) := by\n  rintro ⟨v1, h2⟩\n  exact (t _ rfl).1 ⟨v1, h2 _ rfl⟩\ntheorem htrv : type_of% (fun v1 => ∀ (f : Fin 6 → Fin 6) (h1 : f = ![5, 2, 1, 3, 4, 2]), Function.Bijective f ∧ ∀ i : Fin 6, f i = 3 ↔ i.val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "1",
+   "5"
+  ]
+ },
+ {
+  "stage": "41.3",
+  "lane": "rounded_closure_41_3",
+  "seed": 1,
+  "question": "Encoding and decoding maps — Count the admissible strings. With alphabet a=3, length L=2, adjacent≠.",
+  "guess": "6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('adjacent≠', q) => adjacent_distinct_strings(n1, n2)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter fun s : Fin 2 → Fin 3 => ∀ i j : Fin 2, i.val + 1 = j.val → s i ≠ s j).card = 6 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter fun s : Fin 2 → Fin 3 => ∀ i j : Fin 2, i.val + 1 = j.val → s i ≠ s j).card = v1) → v1 = 6 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter fun s : Fin 2 → Fin 3 => ∀ i j : Fin 2, i.val + 1 = j.val → s i ≠ s j).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "6"
+  ]
+ },
+ {
+  "stage": "41.3",
+  "lane": "rounded_closure_41_3",
+  "seed": 3,
+  "question": "Encoding and decoding maps — Count the admissible strings. With alphabet a=3, length L=3.",
+  "guess": "27",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "string_count(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Fintype.card (Fin 3 → Fin 3) = 27 := by\n  simp",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Fintype.card (Fin 3 → Fin 3) = v1) → v1 = 27 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Fintype.card (Fin 3 → Fin 3) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "27"
+  ]
+ },
+ {
+  "stage": "41.6",
+  "lane": "rounded_closure_41_6",
+  "seed": 1,
+  "question": "Combinatorial Modeling Assembly. Derive n, then count balanced brackets with n pairs. Given a=5, b=1; brackets n=a+b+1.",
+  "guess": "429",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "dyck_word_count_sum(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : Fintype.card {p : DyckWord // p.semilength = 5 + 1 + 1} = 429 := by\n  rw [DyckWord.card_dyckWord_semilength_eq_catalan, catalan_eq_centralBinom_div]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Fintype.card {p : DyckWord // p.semilength = 5 + 1 + 1} = v1) → v1 = 429 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Fintype.card {p : DyckWord // p.semilength = 5 + 1 + 1} = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "429"
+  ]
+ },
+ {
+  "stage": "42.1",
+  "lane": "rounded_closure_42_1",
+  "seed": 1,
+  "question": "Incidence Double Counting. Count incidences (ones) in the 0/1 matrix from its row sums. Given row_degrees=[1,3].",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "incidence_ones_count(n1, n2, d1)",
+  "body": "import Mathlib\ntheorem t (c : ℕ) (M : Matrix (Fin 2) (Fin c) ℕ) (h1 : ∀ (i : Fin 2) (j : Fin c), M i j = 0 ∨ M i j = 1) (h2 : ∀ i : Fin 2, ∑ j, M i j = ![1, 3] i) : (Finset.univ.filter fun p : Fin 2 × Fin c => M p.1 p.2 = 1).card = 4 := by\n  rw [Finset.card_filter, Fintype.sum_prod_type]\n  have h3 : ∀ (i : Fin 2) (j : Fin c), (if M i j = 1 then 1 else 0) = M i j := fun (i : Fin 2) (j : Fin c) => by\n    rcases h1 i j with h4 | h4 <;> simp [h4]\n  simp [h3, h2, Fin.sum_univ_succ]",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (c : ℕ) (M : Matrix (Fin 2) (Fin c) ℕ) (h1 : ∀ (i : Fin 2) (j : Fin c), M i j = 0 ∨ M i j = 1) (h2 : ∀ i : Fin 2, ∑ j, M i j = ![1, 3] i), (Finset.univ.filter fun p : Fin 2 × Fin c => M p.1 p.2 = 1).card = v1) → v1 = 4 := by\n  intro v1 h\n  have h1 := h 3 (Matrix.of fun (i : Fin 2) (j : Fin 3) => if j.val < ![1, 3] i then 1 else 0) (by decide +kernel) (by decide +kernel)\n  have h2 := t 3 (Matrix.of fun (i : Fin 2) (j : Fin 3) => if j.val < ![1, 3] i then 1 else 0) (by decide +kernel) (by decide +kernel)\n  exact h1.symm.trans h2\ntheorem ht : type_of% (fun v1 => ∀ (c : ℕ) (M : Matrix (Fin 2) (Fin c) ℕ) (h1 : ∀ (i : Fin 2) (j : Fin c), M i j = 0 ∨ M i j = 1) (h2 : ∀ i : Fin 2, ∑ j, M i j = ![1, 3] i), (Finset.univ.filter fun p : Fin 2 × Fin c => M p.1 p.2 = 1).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "42.3",
+  "lane": "rounded_closure_42_3",
+  "seed": 1,
+  "question": "Pigeonhole with Residues and Intervals. Some box holds at least how many objects? Given objects=10, boxes=4.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pigeonhole_guaranteed_load(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsGreatest {v : ℕ | ∀ f : Fin 4 → ℕ, ∑ i : Fin 4, f i = 10 → ∃ i : Fin 4, v ≤ f i} 3 := by\n  refine ⟨fun (f : Fin 4 → ℕ) h1 => ?_, fun (v : ℕ) h2 => ?_⟩\n  · by_contra! h3\n    have h4 := Finset.sum_le_sum (fun (i : Fin 4) (_ : i ∈ Finset.univ) => Nat.succ_le_of_lt (h3 i))\n    simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, Nat.succ_eq_add_one] at h4\n    omega\n  · obtain ⟨i, h5⟩ := h2 (fun i : Fin 4 => (10 + i.val) / 4) (by decide +kernel)\n    omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsGreatest {v : ℕ | ∀ f : Fin 4 → ℕ, ∑ i : Fin 4, f i = 10 → ∃ i : Fin 4, v ≤ f i} v1) → v1 = 3 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsGreatest {v : ℕ | ∀ f : Fin 4 → ℕ, ∑ i : Fin 4, f i = 10 → ∃ i : Fin 4, v ≤ f i} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "42.5",
+  "lane": "rounded_closure_42_5",
+  "seed": 1,
+  "question": "Expectation Witness Arguments. Give the least value that is at least the average. Given values=[10,2,5].",
+  "guess": "10",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "least_at_least_average(d1)",
+  "body": "import Mathlib\ntheorem t : IsLeast {x ∈ ({10, 2, 5} : Set ℚ) | (10 + 2 + 5) / 3 ≤ x} 10 := by\n  refine ⟨by norm_num, ?_⟩\n  rintro x ⟨rfl | rfl | rfl, h1⟩ <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℚ), (IsLeast {x ∈ ({10, 2, 5} : Set ℚ) | (10 + 2 + 5) / 3 ≤ x} v1) → v1 = 10 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {x ∈ ({10, 2, 5} : Set ℚ) | (10 + 2 + 5) / 3 ≤ x} v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "42.6",
+  "lane": "rounded_closure_42_6",
+  "seed": 1,
+  "question": "Extremal Construction Assembly. Maximum edges of a triangle-free graph on n vertices. Given n=37 vertices, triangle-free.",
+  "guess": "342",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "triangle_free_max_edges(n1)",
+  "body": "import Mathlib\ntheorem t : SimpleGraph.extremalNumber 37 (⊤ : SimpleGraph (Fin 3)) = 342 := by\n  rw [SimpleGraph.extremalNumber_top, SimpleGraph.card_edgeFinset_turanGraph]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (SimpleGraph.extremalNumber 37 (⊤ : SimpleGraph (Fin 3)) = v1) → v1 = 342 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => SimpleGraph.extremalNumber 37 (⊤ : SimpleGraph (Fin 3)) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "342"
+  ]
+ },
+ {
+  "stage": "43.2",
+  "lane": "rounded_closure_43_2",
+  "seed": 1,
+  "question": "Task (recurrence from Denominator): Compute the recurrence term a_k. Inputs: a_0=0, a_1=3, a_n=a_{n−1}+a_{n−2}; find a_5.",
+  "guess": "15",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "recurrence_term(n1, n2, n3, n4, n5, n6, n7)",
+  "body": "import Mathlib\ntheorem t (a : ℕ → ℕ) (h1 : a 0 = 0) (h2 : a 1 = 3) (h3 : ∀ n : ℕ, 2 ≤ n → a n = a (n - 1) + a (n - 2)) : a 5 = 15 := by\n  have h4 := h3 2 (by norm_num)\n  have h5 := h3 3 (by norm_num)\n  have h6 := h3 4 (by norm_num)\n  have h7 := h3 5 (by norm_num)\n  simp only [Nat.reduceSub] at h4 h5 h6 h7\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (a : ℕ → ℕ) (h1 : a 0 = 0) (h2 : a 1 = 3) (h3 : ∀ n : ℕ, 2 ≤ n → a n = a (n - 1) + a (n - 2)), a 5 = v1) → v1 = 15 := by\n  intro v1 h\n  have hr : ∀ n : ℕ, 2 ≤ n → (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (0, 3) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) n = (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (0, 3) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) (n - 1) + (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (0, 3) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) (n - 2) := by\n    intro n h2\n    obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 2 := ⟨n - 2, by omega⟩\n    show _ = _\n    rw [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]\n    exact Nat.add_comm _ _\n  exact (h (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (0, 3) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) rfl rfl hr).symm.trans (t (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (0, 3) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) rfl rfl hr)\ntheorem ht : type_of% (fun v1 => ∀ (a : ℕ → ℕ) (h1 : a 0 = 0) (h2 : a 1 = 3) (h3 : ∀ n : ℕ, 2 ≤ n → a n = a (n - 1) + a (n - 2)), a 5 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15"
+  ]
+ },
+ {
+  "stage": "43.3",
+  "lane": "rounded_closure_43_3",
+  "seed": 1,
+  "question": "Catalan and Ballot Extraction. Compute C_n by the ballot subtraction identity. Given n=11 (ballot form C_n=\\binom{2n}{n}−\\binom{2n}{n+1}).",
+  "guess": "58786",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "catalan_ballot(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : Nat.choose (2 * 11) 11 - Nat.choose (2 * 11) (11 + 1) = catalan 11 ∧ catalan 11 = 58786 := by\n  rw [catalan_eq_centralBinom_div]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.choose (2 * 11) 11 - Nat.choose (2 * 11) (11 + 1) = catalan 11 ∧ catalan 11 = v1) → v1 = 58786 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => Nat.choose (2 * 11) 11 - Nat.choose (2 * 11) (11 + 1) = catalan 11 ∧ catalan 11 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "58786"
+  ]
+ },
+ {
+  "stage": "43.6",
+  "lane": "rounded_closure_43_6",
+  "seed": 1,
+  "question": "Generating Function Assembly. Unroll the recurrence, then count balanced brackets with a_5 pairs. Given a_0=1, a_1=1, a_n=a_{n−1}+a_{n−2}; brackets n=a_5.",
+  "guess": "1430",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "dyck_word_count_recurrence(n1, n2, n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t (a : ℕ → ℕ) (h1 : a 0 = 1) (h2 : a 1 = 1) (h3 : ∀ n : ℕ, 2 ≤ n → a n = a (n - 1) + a (n - 2)) : Fintype.card {p : DyckWord // p.semilength = a 5} = 1430 := by\n  have h4 := h3 2 (by norm_num)\n  have h5 := h3 3 (by norm_num)\n  have h6 := h3 4 (by norm_num)\n  have h7 := h3 5 (by norm_num)\n  simp only [Nat.reduceSub] at h4 h5 h6 h7\n  have h8 : a 5 = 8 := by omega\n  rw [h8, DyckWord.card_dyckWord_semilength_eq_catalan, catalan_eq_centralBinom_div]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (a : ℕ → ℕ) (h1 : a 0 = 1) (h2 : a 1 = 1) (h3 : ∀ n : ℕ, 2 ≤ n → a n = a (n - 1) + a (n - 2)), Fintype.card {p : DyckWord // p.semilength = a 5} = v1) → v1 = 1430 := by\n  intro v1 h\n  have hr : ∀ n : ℕ, 2 ≤ n → (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (1, 1) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) n = (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (1, 1) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) (n - 1) + (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (1, 1) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) (n - 2) := by\n    intro n h2\n    obtain ⟨m, rfl⟩ : ∃ m : ℕ, n = m + 2 := ⟨n - 2, by omega⟩\n    show _ = _\n    rw [show m + 2 - 1 = m + 1 by omega, show m + 2 - 2 = m by omega]\n    exact Nat.add_comm _ _\n  exact (h (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (1, 1) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) rfl rfl hr).symm.trans (t (fun m : ℕ => (Nat.rec (motive := fun _ : ℕ => ℕ × ℕ) (1, 1) (fun (_ : ℕ) (p : ℕ × ℕ) => (p.2, p.1 + p.2)) m).1) rfl rfl hr)\ntheorem ht : type_of% (fun v1 => ∀ (a : ℕ → ℕ) (h1 : a 0 = 1) (h2 : a 1 = 1) (h3 : ∀ n : ℕ, 2 ≤ n → a n = a (n - 1) + a (n - 2)), Fintype.card {p : DyckWord // p.semilength = a 5} = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1430"
+  ]
+ },
+ {
+  "stage": "44.1",
+  "lane": "rounded_closure_44_1",
+  "seed": 1,
+  "question": "Inequality Normalization Choices. Normalize by the total and give the largest share. Given weights=[2,5].",
+  "guess": "5/7",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "largest_normalized_share(d1)",
+  "body": "import Mathlib\ntheorem t (w : Fin 2 → ℚ) (h1 : w = ![2, 5]) : IsGreatest {v : ℚ | ∃ i : Fin 2, v = w i / ∑ j, w j} (5 / 7) := by\n  subst h1\n  refine ⟨⟨⟨1, by norm_num⟩, by norm_num [Fin.sum_univ_succ]⟩, ?_⟩\n  rintro x ⟨i, rfl⟩\n  fin_cases i <;> norm_num [Fin.sum_univ_succ]",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (w : Fin 2 → ℚ) (h1 : w = ![2, 5]), IsGreatest {v : ℚ | ∃ i : Fin 2, v = w i / ∑ j, w j} v1) → v1 = 5 / 7 := by\n  intro v1 h\n  exact (h _ rfl).unique (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (w : Fin 2 → ℚ) (h1 : w = ![2, 5]), IsGreatest {v : ℚ | ∃ i : Fin 2, v = w i / ∑ j, w j} v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(5 / 7)"
+  ]
+ },
+ {
+  "stage": "44.2",
+  "lane": "rounded_closure_44_2",
+  "seed": 1,
+  "question": "Task (aM-GM Legality and Equality): Compare (a+b)² with 4ab and give the gap. Inputs: a=3, b=2.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "sum_square_amgm_gap(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ((3 : ℤ) + 2) ^ 2 - 4 * 3 * 2 = 1 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (((3 : ℤ) + 2) ^ 2 - 4 * 3 * 2 = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((3 : ℤ) + 2) ^ 2 - 4 * 3 * 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "44.3",
+  "lane": "rounded_closure_44_3",
+  "seed": 1,
+  "question": "Cauchy and Engel Form. Give the Engel-form gap a²/x+b²/y−(a+b)²/(x+y). Given a=2, b=5, x=1, y=3.",
+  "guess": "1/12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "engel_gap(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : (2 : ℚ) ^ 2 / 1 + 5 ^ 2 / 3 - (2 + 5) ^ 2 / (1 + 3) = 1 / 12 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), ((2 : ℚ) ^ 2 / 1 + 5 ^ 2 / 3 - (2 + 5) ^ 2 / (1 + 3) = v1) → v1 = 1 / 12 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (2 : ℚ) ^ 2 / 1 + 5 ^ 2 / 3 - (2 + 5) ^ 2 / (1 + 3) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1 / 12"
+  ]
+ },
+ {
+  "stage": "44.4",
+  "lane": "rounded_closure_44_4",
+  "seed": 1,
+  "question": "Task (jensen and Tangent Preconditions): Give the Jensen gap for the convex square. Inputs: convex f(t)=t², a=−3, b=−4.",
+  "guess": "1/4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "jensen_square_gap(n1, n2)",
+  "body": "import Mathlib\ntheorem t (f : ℚ → ℚ) (h1 : ∀ t : ℚ, f t = t ^ 2) : (f (-3) + f (-4)) / 2 - f ((-3 + (-4)) / 2) = 1 / 4 := by\n  norm_num [h1]",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (f : ℚ → ℚ) (h1 : ∀ t : ℚ, f t = t ^ 2), (f (-3) + f (-4)) / 2 - f ((-3 + (-4)) / 2) = v1) → v1 = 1 / 4 := by\n  intro v1 h\n  exact (h (fun x : ℚ => x ^ 2) fun (x : ℚ) => rfl).symm.trans (t (fun x : ℚ => x ^ 2) fun (x : ℚ) => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℚ → ℚ) (h1 : ∀ t : ℚ, f t = t ^ 2), (f (-3) + f (-4)) / 2 - f ((-3 + (-4)) / 2) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1 / 4"
+  ]
+ },
+ {
+  "stage": "44.5",
+  "lane": "rounded_closure_44_5",
+  "seed": 1,
+  "question": "Task (sign-Aware Denominator Gates): Multiply a<b by m and give the resulting inequality. Inputs: a=−4, b=1 (a<b), multiplier m=−4.",
+  "guess": "16>−4",
+  "kind": "value",
+  "outcome": "$0>$1",
+  "op_line": "scaled_inequality(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (-4 : ℤ) * (-4) = 16 ∧ (1 : ℤ) * (-4) = -4 ∧ 16 > -4 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), ((-4 : ℤ) * (-4) = v1 ∧ (1 : ℤ) * (-4) = v2 ∧ v1 > v2) → v1 = 16 ∧ v2 = -4 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.1.symm.trans t.2.1⟩\ntheorem ht : type_of% (fun v1 v2 => (-4 : ℤ) * (-4) = v1 ∧ (1 : ℤ) * (-4) = v2 ∧ v1 > v2) = (ℤ → ℤ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℤ) (v2 : ℤ), (-4 : ℤ) * (-4) = v1 ∧ (1 : ℤ) * (-4) = v2 ∧ v1 < v2) := by\n  rintro ⟨v1, v2, h1, h2, h3⟩\n  omega\ntheorem htrv : type_of% (fun v1 v2 => (-4 : ℤ) * (-4) = v1 ∧ (1 : ℤ) * (-4) = v2 ∧ v1 < v2) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "16",
+   "-4",
+   ">"
+  ]
+ },
+ {
+  "stage": "44.5",
+  "lane": "rounded_closure_44_5",
+  "seed": 3,
+  "question": "Work the exact case. Multiply a<b by m and give the resulting inequality. Setup: a=−3, b=2 (a<b), multiplier m=3.",
+  "guess": "−9<6",
+  "kind": "value",
+  "outcome": "$0<$1",
+  "op_line": "scaled_inequality(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (-3 : ℤ) * 3 = -9 ∧ (2 : ℤ) * 3 = 6 ∧ -9 < 6 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), ((-3 : ℤ) * 3 = v1 ∧ (2 : ℤ) * 3 = v2 ∧ v1 < v2) → v1 = -9 ∧ v2 = 6 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.1.symm.trans t.2.1⟩\ntheorem ht : type_of% (fun v1 v2 => (-3 : ℤ) * 3 = v1 ∧ (2 : ℤ) * 3 = v2 ∧ v1 < v2) = (ℤ → ℤ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℤ) (v2 : ℤ), (-3 : ℤ) * 3 = v1 ∧ (2 : ℤ) * 3 = v2 ∧ v1 > v2) := by\n  rintro ⟨v1, v2, h1, h2, h3⟩\n  omega\ntheorem htrv : type_of% (fun v1 v2 => (-3 : ℤ) * 3 = v1 ∧ (2 : ℤ) * 3 = v2 ∧ v1 > v2) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "-9",
+   "6",
+   "<"
+  ]
+ },
+ {
+  "stage": "45.1",
+  "lane": "rounded_closure_45_1",
+  "seed": 1,
+  "question": "Equality Ledger First. Minimize a²+b² under the fixed sum (equality case). Given a+b=36, minimize a²+b².",
+  "guess": "648",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "fixed_sum_square_min(n1)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ a b : ℝ, a + b = 36 ∧ v = a ^ 2 + b ^ 2} 648 := by\n  refine ⟨⟨36 / 2, 36 / 2, by norm_num⟩, ?_⟩\n  rintro v ⟨a, b, h1, rfl⟩\n  nlinarith [sq_nonneg (a - b)]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ a b : ℝ, a + b = 36 ∧ v = a ^ 2 + b ^ 2} v1) → v1 = 648 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ a b : ℝ, a + b = 36 ∧ v = a ^ 2 + b ^ 2} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "648"
+  ]
+ },
+ {
+  "stage": "45.2",
+  "lane": "rounded_closure_45_2",
+  "seed": 1,
+  "question": "uvw and pqr Symmetric Reductions. Compute a²+b² from the symmetric data p,q. Given p=a+b=−4, q=ab=1.",
+  "guess": "14",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "sum_product_square_sum(n1, n2)",
+  "body": "import Mathlib\ntheorem t (a b : ℝ) (h1 : a + b = -4) (h2 : a * b = 1) : a ^ 2 + b ^ 2 = 14 := by\n  have h3 : a ^ 2 + b ^ 2 = (a + b) ^ 2 - 2 * (a * b) := by ring\n  rw [h3, h1, h2]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (a b : ℝ) (h1 : a + b = -4) (h2 : a * b = 1), a ^ 2 + b ^ 2 = v1) → v1 = 14 := by\n  intro v1 h\n  have h1 := Real.sq_sqrt (show (0 : ℝ) ≤ 12 by norm_num)\n  have h2 : ((-4 + √12) / 2) + ((-4 - √12) / 2) = -4 := by ring\n  have h3 : ((-4 + √12) / 2) * ((-4 - √12) / 2) = 1 := by linear_combination -h1 / 4\n  exact (h _ _ h2 h3).symm.trans (t _ _ h2 h3)\ntheorem ht : type_of% (fun v1 => ∀ (a b : ℝ) (h1 : a + b = -4) (h2 : a * b = 1), a ^ 2 + b ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "14"
+  ]
+ },
+ {
+  "stage": "45.3",
+  "lane": "rounded_closure_45_3",
+  "seed": 1,
+  "question": "Task (smoothing Pair Moves): Sum-fixed smoothing to the equal pair: give the drop in Σ squares. Inputs: before=(4,6), after=(5,5).",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "smoothing_square_drop(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (4 : ℤ) ^ 2 + 6 ^ 2 - (5 ^ 2 + 5 ^ 2) = 2 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((4 : ℤ) ^ 2 + 6 ^ 2 - (5 ^ 2 + 5 ^ 2) = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (4 : ℤ) ^ 2 + 6 ^ 2 - (5 ^ 2 + 5 ^ 2) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "45.5",
+  "lane": "rounded_closure_45_5",
+  "seed": 1,
+  "question": "Rearrangement and ordering — Compute the sorted-order and reversed-order dot products. With a=(1, 3, 5), b=(1, 4, 5).",
+  "guess": "same=38;rev=22",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "paired_dot_products(d1, d2)",
+  "body": "import Mathlib\ntheorem t (a b : Fin 3 → ℤ) (h1 : a = ![1, 3, 5]) (h2 : b = ![1, 4, 5]) : ∑ i, a i * b i = 38 ∧ ∑ i, a i * b (Fin.rev i) = 22 := by\n  subst h1 h2\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), (∀ (a b : Fin 3 → ℤ) (h1 : a = ![1, 3, 5]) (h2 : b = ![1, 4, 5]), ∑ i, a i * b i = v1 ∧ ∑ i, a i * b (Fin.rev i) = v2) → v1 = 38 ∧ v2 = 22 := by\n  intro v1 v2 h\n  exact ⟨(h _ _ rfl rfl).1.symm.trans (t _ _ rfl rfl).1, (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (a b : Fin 3 → ℤ) (h1 : a = ![1, 3, 5]) (h2 : b = ![1, 4, 5]), ∑ i, a i * b i = v1 ∧ ∑ i, a i * b (Fin.rev i) = v2) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "38",
+   "22"
+  ]
+ },
+ {
+  "stage": "45.6",
+  "lane": "rounded_closure_45_6",
+  "seed": 1,
+  "question": "Inequality Proof Assembly II. Assemble the AM-GM gap a²+b²−2ab from p,q. Given p=a+b=−4, q=ab=1.",
+  "guess": "12",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "sum_product_square_gap(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (a b : ℝ) (h1 : a + b = -4) (h2 : a * b = 1) : a ^ 2 + b ^ 2 - 2 * a * b = 12 := by\n  have h3 : a ^ 2 + b ^ 2 - 2 * a * b = (a + b) ^ 2 - 4 * (a * b) := by ring\n  rw [h3, h1, h2]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (a b : ℝ) (h1 : a + b = -4) (h2 : a * b = 1), a ^ 2 + b ^ 2 - 2 * a * b = v1) → v1 = 12 := by\n  intro v1 h\n  have h1 := Real.sq_sqrt (show (0 : ℝ) ≤ 12 by norm_num)\n  have h2 : ((-4 + √12) / 2) + ((-4 - √12) / 2) = -4 := by ring\n  have h3 : ((-4 + √12) / 2) * ((-4 - √12) / 2) = 1 := by linear_combination -h1 / 4\n  exact (h _ _ h2 h3).symm.trans (t _ _ h2 h3)\ntheorem ht : type_of% (fun v1 => ∀ (a b : ℝ) (h1 : a + b = -4) (h2 : a * b = 1), a ^ 2 + b ^ 2 - 2 * a * b = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "12"
+  ]
+ }
+]

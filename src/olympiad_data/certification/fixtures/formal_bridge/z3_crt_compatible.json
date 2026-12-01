@@ -1,0 +1,16 @@
+{
+  "expected_status": "verified",
+  "kind": "crt_compatibility",
+  "payload": {
+    "congruences": [
+      [
+        1,
+        6
+      ],
+      [
+        7,
+        10
+      ]
+    ]
+  }
+}

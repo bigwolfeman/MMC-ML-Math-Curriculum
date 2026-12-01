@@ -1,0 +1,530 @@
+# MORPH-Math curriculum — single continuous file, stages 2.1 -> 10.9.
+# Foundational block (arithmetic -> circle geometry) for the MORPH seed.
+# Graduation loosened to 3 consecutive perfect evals (was 6). Higher stages
+# (11+ .. 40) will be appended as the generator build-out lands.
+# Assembled from the shipped stage2_full..stage10_full configs (IDs pre-validated).
+name: "morph_math"
+description: "MORPH-Math foundational curriculum: stages 2.1-10.9, graduation 3-in-a-row"
+
+# WandB project for long runs (config-driven; --wandb-project CLI still overrides).
+wandb:
+  project: "MORPH-Math"
+
+# Graduation: 3 consecutive perfect evals (loosened from 6 for MORPH).
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 3
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+# Training-param overrides (match the source stage configs).
+batch_size: 32
+learning_rate: 3.0e-4   # morph_seed design LR. Was 3.0e-3 (carried from blueberry
+                        # stage configs) = 10x too high → confident-wrong carry vector
+                        # + post-warmup AIME crash. Run-config LR overrides model cfg.
+eval_every: 600
+
+stages:
+  - stage_id: '2.1'
+    description: 'Addition: 1-2 digit numbers'
+  - stage_id: '2.2'
+    description: 'Subtraction: 1-2 digit numbers'
+  - stage_id: '2.3'
+    description: 'Multiplication: 1x1 and 2x1 digit'
+  - stage_id: '2.4'
+    description: 'Division: 1-2 digit divisors'
+  - stage_id: '2.5'
+    description: 'Modulus: remainder operations'
+  - stage_id: '2.6'
+    description: 'Addition: 3-digit numbers'
+  - stage_id: '2.7'
+    description: 'Subtraction: 3-digit numbers'
+  - stage_id: '2.8'
+    description: 'Addition: 4-digit numbers'
+  - stage_id: '2.9'
+    description: 'Subtraction: 4-digit numbers'
+  - stage_id: 2.10.1
+    description: 'Multiplication: 3x1 digit (### * #)'
+    completion:
+      mode: loss
+      loss_threshold: 0.003
+      timeout_steps: 50000
+  - stage_id: 2.10.2
+    description: 'Multiplication: 3x2 digit (### * ##)'
+    completion:
+      mode: loss
+      loss_threshold: 0.003
+      timeout_steps: 75000
+  - stage_id: 2.10.3
+    description: 'Multiplication: 3x3 digit (### * ###)'
+  - stage_id: '2.11'
+    description: 'Division: 3-digit divisors'
+  - stage_id: '2.12'
+    description: 'Multiplication: 4-digit numbers'
+  - stage_id: '2.13'
+    description: 'Division: 4-digit divisors'
+  - stage_id: '2.14'
+    description: 'Mixed operations: combined arithmetic'
+  - stage_id: '2.15'
+    description: 'Comparison: basic ordering and inequalities'
+  - stage_id: '2.16'
+    description: 'Comparison: multi-digit numbers'
+  - stage_id: '2.17'
+    description: 'Comparison: complex expressions'
+  - stage_id: '2.18'
+    description: 'Comparison: advanced inequalities'
+  - stage_id: '2.19'
+    description: 'Negative numbers: addition and subtraction'
+  - stage_id: '2.20'
+    description: 'Negative numbers: multiplication and division'
+  - stage_id: '2.21'
+    description: 'Negative numbers: comparisons'
+  - stage_id: 3.1.1
+    description: 'Simplification: 2-digit numerators/denominators'
+  - stage_id: 3.1.2
+    description: 'Simplification: 3-digit numerators/denominators'
+  - stage_id: 3.1.3
+    description: 'Simplification: 4-digit numerators/denominators'
+  - stage_id: '3.2'
+    description: Same denominator addition/subtraction
+  - stage_id: '3.3'
+    description: Different denominator addition/subtraction (LCD)
+  - stage_id: '3.4'
+    description: Fraction multiplication
+  - stage_id: '3.5'
+    description: Fraction division (flip and multiply)
+  - stage_id: '3.6'
+    description: Mixed number addition/subtraction
+  - stage_id: 3.7.1
+    description: Mixed number multiplication/division
+  - stage_id: 3.7.2
+    description: 'Transition: small 2-digit denominators (10-20)'
+  - stage_id: '3.8'
+    description: 2-digit denominator addition/subtraction (10-99)
+  - stage_id: '3.9'
+    description: 2-digit denominator multiplication/division (10-99)
+  - stage_id: 3.10.1
+    description: 3-digit denom add/sub, 1-digit numerators (#/###)
+  - stage_id: 3.10.2
+    description: 3-digit denom add/sub, 2-digit numerators (##/###)
+  - stage_id: 3.10.3
+    description: 3-digit denom add/sub, 3-digit numerators (###/###)
+  - stage_id: 3.11.1
+    description: "Mixed denom mul/div bridge (one 2-digit \xD7 one 3-digit denom)"
+  - stage_id: 3.11.2
+    description: 3-digit denom mul/div, 1-digit numerators
+  - stage_id: 3.11.3
+    description: 3-digit denom mul/div, 2-digit numerators
+  - stage_id: 3.11.4
+    description: 3-digit denom mul/div, 3-digit numerators
+  - stage_id: '3.12'
+    description: Fraction comparison (cross-multiplication)
+  - stage_id: 3.13.1
+    description: 'Multi-step fractions: 2-op add/sub only'
+  - stage_id: 3.13.2
+    description: 'Multi-step fractions: 2-op mixed (PEMDAS introduced)'
+  - stage_id: 3.13.3
+    description: 'Multi-step fractions: 3-op all operations'
+  - stage_id: 3.13.4
+    description: 'Multi-step fractions: 3-4 ops with parentheses'
+  - stage_id: '3.14'
+    description: Fraction to decimal conversion
+  - stage_id: 3.15.1
+    description: Negative fraction addition/subtraction
+  - stage_id: 3.15.2
+    description: Negative fraction multiplication/division (sign rules)
+  - stage_id: 3.15.3.1
+    description: Negative fraction mixed ops (2-op, small denoms)
+  - stage_id: 3.15.3.2
+    description: Negative fraction mixed ops (2-op, larger denoms)
+  - stage_id: 3.15.3.3
+    description: Negative fraction mixed ops (3-op)
+  - stage_id: 3.15.4
+    description: Negative fraction comparison
+  - stage_id: '4.1'
+    description: Decimal place value identification (1-3dp, up to 9999.999)
+  - stage_id: '4.2'
+    description: Fraction to decimal conversion (terminating fractions)
+  - stage_id: '4.3'
+    description: Decimal to fraction conversion (GCD simplification)
+  - stage_id: 4.4.1
+    description: Decimal addition (1-2 int digits, 1dp)
+  - stage_id: 4.4.2
+    description: Decimal subtraction (1-2 int digits, 1dp)
+  - stage_id: 4.4.3
+    description: "Decimal \xD7 integer (1-2 int digits)"
+  - stage_id: 4.4.4
+    description: "Decimal \xD7 decimal (1-2 int digits, 1dp\xD71dp)"
+  - stage_id: 4.4.5
+    description: "Decimal \xF7 integer (1-2 int digits)"
+  - stage_id: 4.4.6
+    description: "Decimal \xF7 decimal (1-2 int digits, 1dp)"
+  - stage_id: 4.5.1
+    description: Decimal addition (1-2 int digits, 2dp)
+  - stage_id: 4.5.2
+    description: Decimal subtraction (1-2 int digits, 2dp)
+  - stage_id: 4.5.3
+    description: "Decimal multiplication (1-2 int digits, 2dp\xD71dp)"
+  - stage_id: 4.5.4
+    description: "Decimal multiplication (1-2 int digits, 2dp\xD72dp)"
+  - stage_id: 4.5.5
+    description: Decimal division (1-2 int digits, 2dp divisor)
+  - stage_id: 4.6.1
+    description: Decimal addition (3 int digits, 1-2dp)
+  - stage_id: 4.6.2
+    description: Decimal subtraction (3 int digits, 1-2dp)
+  - stage_id: 4.6.3
+    description: "Decimal multiplication (3 int \xD7 1-2 int, 1-2dp)"
+  - stage_id: 4.6.4
+    description: "Decimal division (3 int \xF7 1-2 int, 1-2dp)"
+  - stage_id: 4.7.1
+    description: Decimal addition (4 int digits, 1-3dp)
+  - stage_id: 4.7.2
+    description: Decimal subtraction (4 int digits, 1-3dp)
+  - stage_id: 4.7.3
+    description: "Decimal multiplication (4 int \xD7 1-2 int, 1-3dp)"
+  - stage_id: 4.7.4
+    description: Decimal division (4 int digits, 1-3dp)
+  - stage_id: 4.8.1
+    description: Mixed shape decimal addition/subtraction
+  - stage_id: 4.8.2
+    description: Mixed shape decimal multiplication
+  - stage_id: 4.8.3
+    description: Mixed shape decimal division
+  - stage_id: 4.9.1
+    description: Decimal comparison (1-2 int digits, 1-2dp)
+  - stage_id: 4.9.2
+    description: Decimal comparison (3-4 int digits, 1-3dp)
+  - stage_id: 4.10.1
+    description: Mixed add/sub chain (2-op decimal)
+  - stage_id: 4.10.2
+    description: Mixed all ops (2-op decimal)
+  - stage_id: 4.10.3
+    description: 'PEMDAS: multiplication before addition (decimals)'
+  - stage_id: 4.10.4
+    description: 'PEMDAS: parentheses override precedence (decimals)'
+  - stage_id: 4.10.5
+    description: 'PEMDAS: full 3-op order of operations (decimals)'
+  - stage_id: 4.11.1
+    description: Negative decimal addition/subtraction
+  - stage_id: 4.11.2
+    description: Negative decimal multiplication/division
+  - stage_id: 4.11.3
+    description: Negative decimal PEMDAS
+  - stage_id: 5.1.1
+    description: Evaluate ax+b given x; small values, 1-2 digit results
+  - stage_id: 5.1.2
+    description: Evaluate ax+b given x; large values, 3-4 digit results
+  - stage_id: 5.1.3
+    description: "Evaluate ax\xB2+bx+c given x; small coefficients, 1-3 digit results"
+  - stage_id: 5.1.4
+    description: "Evaluate ax\xB2+bx+c given x; larger coefficients, 4-5 digit results"
+  - stage_id: 5.2.1
+    description: "Solve x\xB1a=b; 1-3 digit solutions, negatives included"
+  - stage_id: 5.2.2
+    description: "Solve x\xB1a=b; 4-5 digit solutions, negatives included"
+  - stage_id: 5.2.3
+    description: "Solve ax=b or x\xF7a=b; 1-3 digit solutions, negatives included"
+  - stage_id: 5.2.4
+    description: "Solve ax=b or x\xF7a=b; 4-5 digit solutions, negatives included"
+  - stage_id: 5.3.1
+    description: "Solve ax\xB1b=c; 1-3 digit solutions"
+  - stage_id: 5.3.2
+    description: "Solve ax\xB1b=c; 4-5 digit solutions"
+  - stage_id: 5.4.1
+    description: Solve ax+b=cx+d; 1-3 digit solutions
+  - stage_id: 5.4.2
+    description: Solve ax+b=cx+d; 4-5 digit solutions
+  - stage_id: 5.5.1
+    description: Solve a(x+b)=c; 1-3 digit solutions
+  - stage_id: 5.5.2
+    description: Solve a(x+b)=c; 4-5 digit solutions
+  - stage_id: 5.6.1
+    description: Solve a(x+b)+e=f; 1-3 digit solutions
+  - stage_id: 5.6.2
+    description: Solve a(x+b)+e=f; 4-6 digit solutions
+  - stage_id: 5.6.3
+    description: Solve a(x+b)+c(x+d)=e; 1-3 digit solutions
+  - stage_id: 5.6.4
+    description: Solve a(x+b)+c(x+d)=e; 4-6 digit solutions
+  - stage_id: 5.7.1
+    description: Solve (a/b)x+c=d with fraction coefficients; 1-3 digit solutions
+  - stage_id: 5.7.2
+    description: Solve a.bx+c=d with decimal coefficients; integer reduction; 1-3 digit
+      solutions
+  - stage_id: 5.8.1
+    description: 'Literal add/sub: a+b=c, solve for any variable'
+  - stage_id: 5.8.2
+    description: 'Literal mul/div: ab=c or a/b=c, solve for any variable'
+  - stage_id: 5.8.3
+    description: 'Literal two-step: ab+c=d, solve for any variable'
+  - stage_id: 5.8.4
+    description: 'Literal denominator: a/b+c=d, solve for b (target in denom)'
+  - stage_id: 5.8.5
+    description: 'Literal distribution: a(b+c)=d, solve for any variable'
+  - stage_id: 5.9.1
+    description: Geometry formula substitution (A=lw, P=2l+2w, V=lwh)
+  - stage_id: 5.9.2
+    description: Physics formula substitution (F=ma, d=vt, W=Fd)
+  - stage_id: 5.9.3
+    description: "Formulas with constants (\u03C0, \u212F, \u03C6, g, \u221A2, \u221A\
+      3)"
+  - stage_id: 5.9.4
+    description: "Multi-step formula evaluation (KE=\xBDmv\xB2, PE=mgh, z-score)"
+  - stage_id: 5.10.1
+    description: "Slope from two points: m=(y\u2082\u2212y\u2081)/(x\u2082\u2212x\u2081\
+      )"
+  - stage_id: 5.10.2
+    description: "Convert standard form to slope-intercept: ax+by=c \u2192 y=mx+b"
+  - stage_id: 5.10.3
+    description: Write line equation from point and slope
+  - stage_id: 5.10.4
+    description: Determine parallel, perpendicular, or neither
+  - stage_id: 5.11.1
+    description: 'Function evaluation: f(x)=ax+b, find f(c)'
+  - stage_id: 5.11.2
+    description: 'Multi-variable functions: f(x,y)=ax+by+c'
+  - stage_id: 5.11.3
+    description: 'Domain restrictions: division by zero, sqrt constraints'
+  - stage_id: 6.1.1
+    description: Combine linear like terms, 1-digit coefficients
+  - stage_id: 6.1.2
+    description: Combine quadratic+ like terms, 1-digit coefficients
+  - stage_id: 6.1.3
+    description: Add and subtract polynomials, 1-digit coefficients
+  - stage_id: 6.1.4
+    description: Multiply monomial by polynomial
+  - stage_id: 6.1.5
+    description: Polynomial operations with 2-3 digit coefficients, up to 5-digit results
+  - stage_id: 6.2.1
+    description: FOIL (x+a)(x+b) with 1-digit constants
+  - stage_id: 6.2.2
+    description: FOIL with negative constants
+  - stage_id: 6.2.3
+    description: FOIL (ax+b)(cx+d) with small coefficients
+  - stage_id: 6.2.4
+    description: "(a+b)\xB2, (a-b)\xB2, (a+b)(a-b) difference of squares"
+  - stage_id: 6.2.5
+    description: FOIL with 2-digit coefficients, up to 5-digit results
+  - stage_id: 6.3.1
+    description: Factor out greatest common factor
+  - stage_id: 6.3.2
+    description: "Factor x\xB2+bx+c with positive factors"
+  - stage_id: 6.3.3
+    description: "Factor x\xB2+bx+c with mixed-sign factors"
+  - stage_id: 6.3.4
+    description: "Factor ax\xB2+bx+c with a>1, factor by grouping"
+  - stage_id: 6.3.5
+    description: "Difference of squares x\xB2-a\xB2, perfect square trinomials"
+  - stage_id: 6.3.6
+    description: "Factor a\xB3\xB1b\xB3 using cube formulas"
+  - stage_id: 6.3.7
+    description: "Complete the square: x\xB2+bx+c=0, leading coefficient 1"
+  - stage_id: 6.3.8
+    description: "Complete the square: ax\xB2+bx+c=0, leading coefficient >1"
+  - stage_id: 6.4.1
+    description: Divide polynomial by monomial
+  - stage_id: 6.4.2
+    description: Divide degree 2-3 polynomial by linear factor
+  - stage_id: 6.4.3
+    description: Divide degree 3-4 polynomial by linear factor
+  - stage_id: 6.5.1
+    description: "Solve x\xB2+bx+c=0 by factoring"
+  - stage_id: 6.5.2
+    description: "Solve ax\xB2+bx+c=0 by factoring, a>1"
+  - stage_id: 6.5.3
+    description: Quadratic formula with perfect square discriminant
+  - stage_id: 6.5.4
+    description: "Quadratic formula with irrational roots (symbolic \u221A answer)"
+  - stage_id: 6.5.5
+    description: Quadratic equations with 2-digit coefficients
+  - stage_id: 6.6.1
+    description: "2\xD72 systems via substitution, one equation pre-solved"
+  - stage_id: 6.6.2
+    description: "2\xD72 systems via elimination, coefficients align"
+  - stage_id: 6.6.3
+    description: "General 2\xD72 systems, may need equation multiplication"
+  - stage_id: 6.6.4
+    description: "2\xD72 systems with 2-digit coefficients, up to 5-digit solutions"
+  - stage_id: 6.7.1
+    description: Simplify rational expressions by factoring and canceling
+  - stage_id: 6.7.2
+    description: Multiply and divide rational expressions
+  - stage_id: 6.7.3
+    description: Add/subtract rational expressions with same denominator
+  - stage_id: 6.7.4
+    description: Add/subtract rational expressions with different denominators
+  - stage_id: 6.8.1
+    description: "Solve \u221A(ax+b)=c type equations"
+  - stage_id: 6.8.2
+    description: Solve a/x=b and a/(x+c)=b type equations
+  - stage_id: 6.8.3
+    description: Solve a/x + b = c type rational equations
+  - stage_id: 6.9.1
+    description: Product and quotient rules for exponents
+  - stage_id: 6.9.2
+    description: Power rule, zero exponent, negative exponents
+  - stage_id: 6.9.3
+    description: Mixed exponent simplification with multiple rules
+  - stage_id: 6.9.4
+    description: Numeric exponentiation with 4-6 digit results
+  - stage_id: 6.10.1
+    description: Evaluate log_b(x) by converting to exponential form
+  - stage_id: 6.10.2
+    description: Product, quotient, power rules for logarithms
+  - stage_id: 6.10.3
+    description: Solve logarithmic equations for x
+  - stage_id: 6.10.4
+    description: Solve b^x=n with integer exponent solutions
+  - stage_id: 6.10.5
+    description: Solve b^x=c requiring logarithm answer
+  - stage_id: 6.10.6
+    description: "Solve \u212F^(kx)=c using natural logarithm"
+  - stage_id: 6.11.1
+    description: "Arithmetic with \u03C0: combine, multiply, area formulas"
+  - stage_id: 6.11.2
+    description: "Simplify \u221An to a\u221Ab form"
+  - stage_id: 6.11.3
+    description: Add/multiply radical expressions
+  - stage_id: 6.11.4
+    description: "Rationalize 1/\u221Aa and b/\u221Aa denominators"
+  - stage_id: 6.12.1
+    description: Solve linear inequalities with sign flip on negative division
+  - stage_id: 6.12.2
+    description: Solve |ax+b|=c with two cases
+  - stage_id: 6.12.3
+    description: Solve |ax+b|<c and |ax+b|>c type inequalities
+  - stage_id: 6.12.4
+    description: 'Compound inequality AND: a < bx+c < d'
+  - stage_id: 6.12.5
+    description: 'Compound inequality OR: bx+c < a OR bx+c > d'
+  - stage_id: 6.13.1
+    description: 'Target on both sides: ab+c=db+e, factor and solve'
+  - stage_id: 6.13.2
+    description: "With square roots: a\xB2=bc, ab\xB2=c"
+  - stage_id: 6.13.3
+    description: "Multi-step chains: (ab+c)/d=e, a(b+c)\u2212d=e"
+  - stage_id: 6.13.4
+    description: "Real formula rearrangement via sym_engine (V=\u03C0r\xB2h, KE=\xBD\
+      mv\xB2, etc.)"
+  - stage_id: 6.14.1
+    description: Evaluate f(g(x)) with linear functions
+  - stage_id: 6.14.2
+    description: "Find inverse of linear function: f\u207B\xB9(x)"
+  - stage_id: 6.14.3
+    description: "Find inverse of rational function: f\u207B\xB9(x) for (x+a)/(x+b)"
+  - stage_id: 6.15.1
+    description: 'Arithmetic sequences: nth term, common difference'
+  - stage_id: 6.15.2
+    description: "Arithmetic series: S\u2099=n(a\u2081+a\u2099)/2"
+  - stage_id: 6.15.3
+    description: 'Geometric sequences: nth term, common ratio'
+  - stage_id: 6.15.4
+    description: "Geometric series: S\u2099=a\u2081(1\u2212r\u207F)/(1\u2212r)"
+  - stage_id: 6.16.1
+    description: Evaluate piecewise function at given x
+  - stage_id: 6.16.2
+    description: Solve f(x)=k for piecewise functions across branches
+  - stage_id: 6.17.1
+    description: 'Quadratic features: vertex, axis, range, intercepts'
+  - stage_id: 6.17.2
+    description: 'Function transformations: transformed points and parameters'
+  - stage_id: 6.17.3
+    description: 'Rational function features: asymptotes, holes, domain restrictions'
+  - stage_id: 6.18.1
+    description: Quadratic inequalities by critical points and sign intervals
+  - stage_id: 6.18.2
+    description: Rational inequalities with undefined points and interval signs
+  - stage_id: 6.19.1
+    description: Discriminant parameter cases for root-count conditions
+  - stage_id: 6.19.2
+    description: Vieta root transformations and quadratic construction
+  - stage_id: 6.20.1
+    description: Verify, complete, or simplify algebraic identities
+  - stage_id: 6.21.1
+    description: 'Equation modeling: mixture, rate, work, age, distance'
+  - stage_id: 6.21.2
+    description: Exponential growth/decay modeling with larger values
+  - stage_id: 6.22.1
+    description: Scientific notation arithmetic with normalized traces
+  - stage_id: 6.22.2
+    description: Significant figures and decimal-place rounding
+  - stage_id: 6.22.3
+    description: Five-digit by three-digit formula evaluation with explicit multiplication
+  - stage_id: 6.22.4
+    description: Three-digit quadratic evaluation with explicit squaring
+  - stage_id: 6.22.5
+    description: Six-digit linear solutions with explicit exact division
+  - stage_id: '7.1'
+    description: Strategic substitution in disguised equations
+  - stage_id: '7.2'
+    description: Hidden factorization and identity exposure
+  - stage_id: '7.3'
+    description: Symmetric expressions from sum/product invariants
+  - stage_id: '7.4'
+    description: Vieta root transformations
+  - stage_id: '7.5'
+    description: Bounding inequalities via nonnegative forms and intervals
+  - stage_id: '7.6'
+    description: Parameter case splits around zero and discriminant boundaries
+  - stage_id: '7.7'
+    description: Simple functional equations from substitution and invariants
+  - stage_id: '8.1'
+    description: Residue class and parity case tables
+  - stage_id: '8.2'
+    description: Modular contradiction proofs
+  - stage_id: '8.3'
+    description: Euclidean gcd structure and invariants
+  - stage_id: '8.4'
+    description: Prime valuations and exponent constraints
+  - stage_id: '8.5'
+    description: Divisibility constraints converted to factor/parameter conditions
+  - stage_id: '8.6'
+    description: Linear Diophantine families and no-solution gates
+  - stage_id: '8.7'
+    description: Pythagorean parametrization with gcd/parity constraints
+  - stage_id: '9.1'
+    description: Triangle angle sums and exterior-angle traces
+  - stage_id: '9.2'
+    description: Parallel-line angle chasing
+  - stage_id: '9.3'
+    description: Isosceles angle constraints
+  - stage_id: '9.4'
+    description: Right-triangle altitude/projection relations
+  - stage_id: '9.5'
+    description: Similar-triangle side ratios
+  - stage_id: '9.6'
+    description: Area ratios from common heights
+  - stage_id: '9.7'
+    description: Special right-triangle side ratios
+  - stage_id: '9.8'
+    description: Heron exact-area traces
+  - stage_id: '9.9'
+    description: Angle-bisector side split ratios
+  - stage_id: '10.1'
+    description: Inscribed angle and arc relations
+  - stage_id: '10.2'
+    description: Cyclic quadrilateral opposite angles
+  - stage_id: '10.3'
+    description: Tangent-chord angle relations
+  - stage_id: '10.4'
+    description: Intersecting chord power equations
+  - stage_id: '10.5'
+    description: Secant-tangent power equations
+  - stage_id: '10.6'
+    description: Equal tangent lengths
+  - stage_id: '10.7'
+    description: Equal-power/radical-axis equations
+  - stage_id: '10.8'
+    description: External secant-tangent arc-difference angles
+  - stage_id: '10.9'
+    description: Circle equations and line-circle intersections

@@ -1,0 +1,933 @@
+domain: optimization_and_algorithms
+version: 1
+maintainer_notes: >
+  Scope: bands 55 (Discrete Algorithms and Invariants, `rounded_closure_bandc.py`
+  `_b_55_*` dispatched via `rounded_closure.py`'s `_bandc.build` -- confirmed
+  LIVE, not the linear_algebra.yaml-documented dead-fallback pattern: `build()`
+  returns non-None for every 55.x id and the legacy `_build_data` elif-chain at
+  rounded_closure.py:1901 is genuinely unreachable for these ids), 65-70
+  (Optimization Foundations through Dynamic/Sequential Optimization,
+  `generators/optimization/{foundations_convex,constrained_discrete,
+  numerical_sequential}.py`), 74/75/77 (Discrete Math/Algorithms I, Automata,
+  Numerical Methods -- all three in the `verified_goal_breadth_c2.py` /
+  `_c3.py` dispatch family with renderers registered in
+  `verified_goal_steps_c1.py` / `_c2.py`).
+
+  ## Cross-domain overlap (do not duplicate; cross-referenced here, not re-listed)
+
+  **calculus.yaml already owns nearly every calculus-flavored atom in bands
+  65-70 and 77.** Confirmed by reading its full `calc.opt.*`/`calc.mv.*`/
+  `calc.num.*` sections: `calc.opt.finite_candidate_optimization` (65.2),
+  `calc.opt.quadratic_vertex_optimization` (65.3),
+  `calc.opt.boundary_vs_interior_extremum` (65.4, 66.3),
+  `calc.opt.first_order_optimality_unconstrained` (66.3),
+  `calc.opt.convex_set_membership` (66.1),
+  `calc.opt.convex_function_verification_beyond_hessian` (gap),
+  `calc.opt.subgradient` (66.4), `calc.opt.projection_onto_convex_set` (66.5),
+  `calc.mv.lagrange_multipliers` (67.1), `calc.mv.kkt_conditions` (67.2),
+  `calc.opt.gradient_descent_update` (69.1), `calc.opt.newton_optimization_step`
+  (69.2), `calc.opt.hessian_conditioning` / `calc.mv.hessian_eigenvalue_test`
+  (69.3, 66.2), `calc.opt.least_squares_normal_equations` (69.4, 37.7, 37.8),
+  `calc.opt.regularized_least_squares_closed_form` (69.6 RIDGE branch only --
+  see `opt.ml.l1_soft_thresholding` below for the LASSO branch calculus.yaml
+  did not cite), `calc.num.rounding_sig_figs` (77.1), `calc.num.error_propagation`
+  (77.2), `calc.num.bisection_method` (77.3), `calc.num.newton_root_method`
+  (77.4), `calc.num.trapezoid_midpoint_rule` (77.5), `calc.num.finite_differences`
+  (77.6), `calc.num.condition_number` (77.7). None of these are repeated below.
+
+  **discrete_algebra.yaml already owns all of band 75's automata/boolean atoms**
+  under `da.auto.*`: `da.auto.dfa_simulation` (35.12, 75.1),
+  `da.auto.nfa_subset_construction` (75.2), `da.auto.regex_to_dfa` (75.3),
+  a CFG-derivation atom (75.4), `da.auto.boolean_circuit_eval` (75.5, 75.8),
+  `da.auto.cnf_sat_tseitin` (75.6), `da.auto.resolution_inference` (75.7). It
+  also owns `da.gf.characteristic_root_linear_recurrence` (74.8). This file
+  therefore contributes ONLY the band-75 atoms that are genuine gaps nowhere
+  in the corpus: pumping lemma, regular-language closure properties, general
+  CFG parsing, and Turing/decidability. Verified by reading
+  `verified_goal_breadth_c2.py:525-725` (`_automata75_data`) line by line and
+  grepping `pumping|turing|decidab|halting|closure.*regular` across every
+  generator file -- zero hits for all four.
+
+  ## Class A/B/C hunt (per SCHEMA/task) -- result: clean in this scope, unlike band 40
+
+  **Class A (curriculum name != generator's own label): NONE found, and mostly
+  structurally impossible here.** Bands 55/74/75/77 pull their title directly
+  from `curriculum.stages.SUBSTAGE_CONFIGS[stage].name` at generation time
+  (`rounded_closure.py:2357` `_bandc.spin(q_core, surface, self._spec.title,
+  rng)` where `_specs()` at :2414-2418 builds `_Spec.title` FROM
+  `SUBSTAGE_CONFIGS`; `verified_goal_breadth.py:344,368-369` does the same for
+  the c1-c4 family) -- there is no independent label to diverge from. Bands
+  65-70 (`foundations_convex.py`, `constrained_discrete.py`,
+  `numerical_sequential.py`) DO carry independently hardcoded titles/class
+  names (the exact pattern that produced band 40's Class A cluster), so these
+  were diffed by hand against `curriculum/stages.py` name-for-name across all
+  36 stages 65.1-70.6: every one matches (up to expected paraphrase, e.g.
+  generator "DP Optimization" vs curriculum "Dynamic Programming Optimization").
+  Zero mismatches.
+
+  **Class B (title honest, builder narrower): one worth flagging.** Stage 70.5
+  "Minimax Optimization" has a `prune_bound` case
+  (`numerical_sequential.py:1246-1247,1271-1276`) that computes and LABELS
+  alpha/beta bound values (`alpha={lval}; beta_R<={rval}`) but never actually
+  skips evaluating any branch -- both children of both subtrees are always
+  fully evaluated regardless of the bound. A case named `prune_bound` that
+  never prunes is a name that overclaims relative to its own content (not the
+  stage title, which stays generic). See `opt.game.minimax_tree_evaluation`
+  below; alpha-beta pruning itself is filed as a separate GAP
+  (`algo.game.alpha_beta_pruning`) since no branch is ever skipped anywhere in
+  the tree. Also: 68.1 "Greedy Choice Gates" case `weight_independence`
+  (`constrained_discrete.py:758-776`) is pure brute-force
+  `itertools.combinations` enumeration with zero greedy-choice content --
+  3 of its 4 cases are genuinely greedy-flavored (real earliest-finish-time
+  greedy, or greedy-vs-optimal brute-force comparison), this one case is not.
+  Noted in `algo.greedy.execution_and_verification`'s evidence, not spun out
+  as its own defect since the STAGE title is still honestly non-specific.
+
+  **Class C (two stage ids, one dispatch branch): NONE found.** Read
+  `_discrete74_data` (`verified_goal_breadth_c2.py:185-458`), `_automata75_data`
+  (`:525-725`), and the 77.x dispatcher in `verified_goal_breadth_c3.py:128-275`
+  line by line -- every stage is its own exact `if stage == "X.Y"` branch, no
+  `elif stage in {"A","B"}` collision pattern (contrast with the SAME file
+  family's `verified_goal_breadth.py:159` `{"71.4","71.6"}` collision, one band
+  outside this scope). `rounded_closure_bandc.py`'s `build()` dispatch dict
+  (:4194-4195) is likewise one function per stage id for all of 55.1-55.6.
+
+  ## Known-deferred defect re-checked: 68.6 max_cut (CLAUDE.md line, NOT reproduced)
+
+  CLAUDE.md's "known correctness bugs" section states `constrained_discrete.py:797`
+  hardcodes `best_mask=010` while `:799` emits computed `011`. The CURRENT file's
+  `max_cut` branch is at line 1185-1226, not 797/799, and contains no hardcoded
+  mask anywhere (grepped `"010"` across the whole file -- zero hits): `best_mask
+  = min(argmax)` is computed from `scored_masks`, which is itself built by
+  iterating every one of the `2^3` masks and summing real cut weights. Per
+  scope rules this file does NOT fix anything, but the documented defect could
+  not be reproduced against the code as it stands today -- flagged for the maintainer to
+  reconcile the stale doc entry (either it was fixed by an intervening commit
+  without updating CLAUDE.md, or the line numbers refer to a different
+  historical revision). `opt.ip.combinatorial_enumeration` below is marked
+  `covered`, not `partial`, on this basis -- reconsider if the discrepancy
+  resolves the other way.
+
+  ## Band 55 vs band 74: parallel, not duplicate
+
+  55.1-55.6 (`rounded_closure_bandc.py`, "Discrete Algorithms and Invariants")
+  and 74.1-74.9 (`verified_goal_breadth_c2.py`, "Discrete Math and Algorithms
+  I") teach the SAME six topics (recurrence induction, BFS/DFS, topological
+  order, shortest path, DP, finite automata) under different stage ids with
+  independently-implemented builders and distinct trace-DSL styles (band 55
+  uses the `Trace(...).given().goal().route()` prose-DSL; band 74 uses the
+  `checks`/`op`-driven verified-goal record). This LOOKS like Class C
+  (same content, two ids) but is not: there is no shared dispatch branch, the
+  instances are drawn independently, and 74.x is consistently the larger/richer
+  instance (74.2 draws directed-or-undirected graphs with a disconnected-island
+  case; 74.4 runs real Dijkstra via a priority queue and detects unreachable
+  targets; 74.5 is real Kruskal with a cycle-rejection witness, absent from 55
+  entirely). Treated as a genuine curriculum-progression pair (55 = intro, 74 =
+  breadth-arc rerun at higher instance complexity) and cited jointly per atom
+  below, consistent with how 65.4/66.3 and 68.2/74.4 are already handled.
+
+  ## Naming convention
+
+  `opt.*` = optimization-specific (LP/duality, RL/Bellman, ML loss surfaces not
+  already claimed by calculus.yaml, game trees). `algo.*` = algorithms/discrete
+  structures/automata/numerical-methods gaps not already claimed by
+  discrete_algebra.yaml or calculus.yaml.
+
+atoms:
+  # ==========================================================================
+  # OPTIMIZATION FOUNDATIONS (band 65 -- non-calculus-domain atoms only)
+  # ==========================================================================
+  - id: opt.found.objective_domain_feasibility_gate
+    name: Objective/domain feasibility gate (implicit domain restrictions before optimizing)
+    statement: "before optimizing f over D, exclude points where f is undefined (poles, negative radicands) or D is empty/open-without-boundary"
+    tier: core
+    why: The prerequisite gate for every other optimization atom in this file — an assistant that immediately differentiates or enumerates without first checking domain validity produces wrong or undefined answers on 1/(x-p), sqrt(x), and open-interval cases.
+    prereqs: []
+    status: covered
+    covered_by: ["65.1"]
+    evidence: >
+      foundations_convex.py:895-987 `ObjectiveDomainGates65_1` — four genuinely
+      distinct gate families: reciprocal pole exclusion (x≠p for f=1/(x−p)),
+      empty-domain-after-gate rejection, sqrt domain (x≥0) intersected with a
+      finite candidate set, and open-interval sup-without-max (attained vs
+      approached, echoing calc.analysis.sup_inf_attainment in calculus.yaml).
+      Every case draws fresh random poles/domains, not a fixed constant.
+    notes: ""
+
+  - id: opt.found.monotonicity_extremum
+    name: Endpoint extremum via pure monotonicity (no critical point exists)
+    statement: "if f is strictly increasing (f'>0) or decreasing (f'<0) on all of [lo,hi] with no interior critical point, the extremum is forced to an endpoint by sign alone"
+    tier: core
+    why: >
+      A genuinely distinct trace shape from calc.opt.boundary_vs_interior_extremum
+      (calculus.yaml, 65.4/66.3): that atom solves f'(x)=0 and compares against
+      endpoints; this one never solves anything because no stationary point
+      exists — the sign of f' alone forces the endpoint. Conflating the two
+      would hide that the "always solve f'=0 first" habit is wrong on affine
+      objectives.
+    prereqs: [calc.diff.monotonicity_from_sign]
+    status: covered
+    covered_by: ["65.5"]
+    evidence: >
+      foundations_convex.py:1423-1497 `MonotonicityOptimization65_5` — affine
+      f(x)=mx+b, states f'(x)=m with its sign, concludes inc/dec/const on D,
+      selects the endpoint, then EVALUATES f there line by line
+      (`_affine_eval_lines`, not a debuted value). Includes a constant-function
+      (every point minimizes) case and an open-interval sup-not-attained case.
+    notes: ""
+
+  # ==========================================================================
+  # CONSTRAINED OPTIMIZATION AND DUALITY (band 67 -- LP-specific atoms only;
+  # Lagrange/KKT are calc.mv.lagrange_multipliers / calc.mv.kkt_conditions
+  # in calculus.yaml, not repeated here)
+  # ==========================================================================
+  - id: opt.lp.vertex_enumeration
+    name: Linear-program optimum via vertex enumeration (fundamental theorem of LP)
+    statement: "for a bounded polytope feasible region, the optimum of a linear objective is attained at a vertex; enumerate every pairwise constraint-line intersection, keep the feasible ones, evaluate the objective at each"
+    tier: competition
+    why: The fundamental theorem of linear programming, and the direct computational route to solving small LPs by hand without simplex machinery.
+    prereqs: []
+    status: covered
+    covered_by: ["67.3"]
+    evidence: >
+      constrained_discrete.py:61-87 `_lp_vertices`/`_best_lp` — genuinely
+      intersects every pair of constraint lines via Cramer's-rule-style
+      determinant solve (`_line_intersection`), filters by feasibility against
+      EVERY constraint, then evaluates c·v at each surviving vertex and takes
+      max/min — not a hardcoded vertex list. `_b_67_3`
+      (constrained_discrete.py:456-502) exercises 4 cases: unique max, a
+      tied edge (two vertices share the optimum), an infeasible 1-D polytope,
+      and an unbounded-ray case where no finite vertex exists.
+    notes: ""
+
+  - id: opt.lp.weak_duality_bound
+    name: LP weak duality bound (dual-feasible certificate bounds the primal optimum)
+    statement: "for any dual-feasible y, c^T x <= b^T y for every primal-feasible x — a HANDED dual point certifies an upper (max) or lower (min) bound without solving the primal"
+    tier: competition
+    why: The core certificate-of-optimality idea in LP — verifiable in one line once the dual point is given, and the standard proof technique for bounding an LP's value without enumerating its feasible region.
+    prereqs: [opt.lp.vertex_enumeration]
+    status: partial
+    covered_by: ["67.4"]
+    evidence: >
+      constrained_discrete.py:505-560 `_b_67_4` — genuinely checks dual
+      feasibility (u,v>=0 and the dual constraints), computes c^T x and b^T y
+      independently, and verifies c^T x <= b^T y. RESTRICTED: the dual point
+      (u,v) is CONSTRUCTED by formula to satisfy the constraints
+      (`u=c2+rand`, `v=max(0,c1-u)+rand`) rather than derived by solving the
+      dual LP itself — this is "verify a handed certificate," not "find the
+      dual optimum." No simplex/dual-simplex derivation exists anywhere (see
+      opt.lp.simplex_tableau_pivot, a gap).
+    notes: ""
+
+  - id: opt.lp.strong_duality_certificate
+    name: LP strong duality (zero-gap certificate at a jointly optimal primal/dual pair)
+    statement: "at optimality, c^T x* = b^T y* — primal and dual optimal values coincide (zero duality gap), verifiable by exhibiting BOTH optimal points and checking their objective values agree"
+    tier: competition
+    why: The central existence theorem connecting an LP to its dual; the AIME/Putnam-relevant payoff of duality (an upper bound that is provably tight, not just an upper bound).
+    prereqs: [opt.lp.weak_duality_bound]
+    status: partial
+    covered_by: ["67.5"]
+    evidence: >
+      constrained_discrete.py:563-611 `_b_67_5` — states primal-feasible x and
+      dual-feasible y, computes c^T x and b^T y independently, checks they are
+      equal (gap=0). Includes a degenerate-face case (multiple primal optima
+      share one dual certificate) and a trivial zero-objective case.
+      RESTRICTED identically to opt.lp.weak_duality_bound: both x* and y* are
+      handed/constructed, never derived from a genuine dual-LP solve.
+    notes: ""
+
+  - id: opt.lp.simplex_tableau_pivot
+    name: Simplex method (tableau construction and pivoting)
+    statement: "maintain a simplex tableau; repeatedly pivot on a column with negative reduced cost until no improving pivot exists, reading the optimum off the final tableau"
+    tier: advanced
+    why: The standard general-purpose LP algorithm; everything currently taught (67.3-67.5) either enumerates vertices directly or verifies a handed certificate — neither scales past 2 variables the way simplex does, and neither is the algorithm a general assistant would actually run for a larger LP.
+    prereqs: [opt.lp.vertex_enumeration]
+    status: gap
+    covered_by: []
+    evidence: Grepped `simplex|tableau|pivot` across every generator file; the only `pivot` hits are Gaussian-elimination pivots in `linear_algebra.py` (row reduction) and a CNF resolution "pivot variable" in `verified_goal_breadth_c2.py` — neither is an LP simplex tableau.
+    notes: ""
+
+  # ==========================================================================
+  # DISCRETE AND COMBINATORIAL OPTIMIZATION (band 68)
+  # ==========================================================================
+  - id: algo.greedy.execution_and_verification
+    name: Greedy algorithm execution, with brute-force verification of (sub)optimality
+    statement: "run a greedy choice rule (earliest finish time, largest coin first) and separately verify — by exhaustive comparison — whether the greedy output is actually optimal"
+    tier: core
+    why: Interval scheduling's greedy-by-earliest-finish-time is a load-bearing, provably-optimal greedy algorithm every general assistant needs; the coin-system counterexample is the standard first lesson that greedy is not universally safe, which is just as important as the safe cases.
+    prereqs: []
+    status: partial
+    covered_by: ["68.1"]
+    evidence: >
+      constrained_discrete.py:676-776 `_b_68_1` — `interval_schedule`: real
+      earliest-finish-time greedy selection with an explicit accept/reject
+      line per candidate. `coin_counterexample`: coins (1,3,4) — runs the
+      greedy chain AND a full brute-force enumeration over all (a,b,c) counts,
+      shows greedy_count != optimum. `canonical_coin`: coins (1,5,10) — same
+      dual computation, this time greedy=optimum. RESTRICTED: the 4th case,
+      `weight_independence` (:758-776, unit-time task scheduling under a slot
+      cap), is PURE brute-force `itertools.combinations` enumeration with no
+      greedy rule applied at all — 1 of 4 cases under the "Greedy Choice
+      Gates" title contains zero greedy content (see maintainer_notes Class B).
+    notes: "None of the 4 cases constructs a formal inductive proof that the greedy choice is safe — see algo.greedy.exchange_argument_proof, a gap."
+
+  - id: algo.greedy.exchange_argument_proof
+    name: Exchange argument (formal proof that a greedy choice is safe)
+    statement: "given any optimal solution not matching the greedy choice, swap in the greedy choice without increasing cost / decreasing value — proving greedy-stays-ahead by induction, rather than checking it empirically on one instance"
+    tier: competition
+    why: The actual proof TECHNIQUE behind why interval scheduling / MST / Huffman coding greedy algorithms are correct — distinct from and stronger than running the algorithm and brute-force-checking the answer on a specific instance (which is all 68.1 and 68.3 currently do).
+    prereqs: [algo.greedy.execution_and_verification]
+    status: gap
+    covered_by: []
+    evidence: >
+      No stage constructs a general "suppose S* is optimal and does not
+      contain the greedy choice; swap and show no loss" argument. 68.3's MST
+      builder (`_kruskal_ledger`) rejects a cycle-closing edge by exhibiting
+      the cycle and its max weight (a genuine instance-level cut/cycle-property
+      argument — see algo.graph.mst_kruskal_exchange), which is adjacent but is
+      instance-specific verification, not the general inductive exchange
+      argument.
+    notes: ""
+
+  - id: algo.graph.dijkstra_shortest_path
+    name: Dijkstra's algorithm (shortest path with nonnegative edge weights)
+    statement: "maintain tentative distances d(v); repeatedly relax the frontier via a priority order, finalizing the minimum-distance unfinalized vertex each round"
+    tier: core
+    why: The single most commonly needed shortest-path algorithm; a general assistant helping with routing/scheduling/graph questions needs this by default.
+    prereqs: []
+    status: covered
+    covered_by: ["55.4", "68.2", "74.4", "74.10"]
+    evidence: >
+      constrained_discrete.py:779-803 (68.2 `dijkstra_nonnegative`) — relaxes
+      d(A),d(B),d(T) in order via min() over competing routes, on a genuine
+      4-node weighted graph, verified against exhaustive simple-path
+      enumeration (`_simple_paths`). verified_goal_breadth_c2.py:97-132
+      `_dijkstra_compute` (74.4/74.10) — REAL priority-queue (heapq) Dijkstra,
+      one relaxation-event line per edge via the `dijkstra_table` renderer
+      (verified_goal_steps_c1.py:1446-1480), including an unreachable-target
+      "inf" case. 55.4 (rounded_closure_bandc.py:3784-3802) is the same
+      relaxation idea on a smaller, hand-unrolled 4-node graph (no priority
+      queue shown, but the same min-of-competing-routes recurrence).
+    notes: "68.2's negative_edge_no_cycle/negative_cycle cases are a distinct atom, algo.graph.bellman_ford_negative_edges — not folded in here since Dijkstra's algorithm is specifically WRONG in the presence of negative edges and the trace correctly switches technique."
+
+  - id: algo.graph.bellman_ford_negative_edges
+    name: Bellman-Ford relaxation (shortest path with negative edges, negative-cycle detection)
+    statement: "relax every edge |V|-1 times; if any edge still relaxes on pass |V|, a negative-weight cycle reachable from the source exists and 'shortest path' is undefined"
+    tier: competition
+    why: Standard generalization of Dijkstra once negative weights are allowed, and the standard negative-cycle DETECTION technique — a genuinely different algorithm from Dijkstra, not a parameter variant of it.
+    prereqs: [algo.graph.dijkstra_shortest_path]
+    status: covered
+    covered_by: ["68.2"]
+    evidence: >
+      constrained_discrete.py:804-846 `_b_68_2` `negative_edge_no_cycle` — two
+      genuine Bellman-Ford relaxation passes shown (`BF pass1`/`BF pass2: no
+      change`), asserted against `_has_negative_cycle`. `negative_cycle` case —
+      exhibits an explicit 2-cycle A-B-A with negative total weight, states
+      "shortest=undefined". Both branches independently verified via
+      `_has_negative_cycle`/`_simple_paths` helpers, not asserted.
+    notes: ""
+
+  - id: algo.graph.bfs_reachability
+    name: Breadth-first search (level-by-level reachability)
+    statement: "expand the frontier one edge-layer at a time from a source; a vertex is reachable iff it appears in some layer"
+    tier: core
+    why: The standard graph-traversal primitive; foundation for shortest-path-in-unweighted-graphs, connected-components, and bipartiteness checks.
+    prereqs: []
+    status: covered
+    covered_by: ["55.2", "74.2"]
+    evidence: >
+      rounded_closure_bandc.py:3698-3731 `_b_55_2` — computes and states each
+      BFS layer explicitly (`level0=...`, `level1=...`), then the reachable
+      set and its size. verified_goal_breadth_c2.py:70-96 `_bfs_compute`
+      (74.2) — same frontier-expansion algorithm on directed-OR-undirected
+      graphs of up to 6 vertices, including a deliberately disconnected extra
+      component (2-vertex island) to exercise the "not everything is
+      reachable" gate; rendered via `bfs_frontiers`
+      (verified_goal_steps_c1.py:1308-1346).
+    notes: ""
+
+  - id: algo.graph.topological_sort_kahn
+    name: Topological sort via Kahn's algorithm (with cycle detection)
+    statement: "repeatedly remove a zero-indegree vertex and decrement its neighbors' indegree; if the process stalls before all vertices are removed, the graph has a cycle"
+    tier: core
+    why: Standard dependency-ordering algorithm (build systems, course prerequisites, task scheduling); the stall-detects-a-cycle property is the standard cycle-detection technique for directed graphs.
+    prereqs: []
+    status: covered
+    covered_by: ["55.3", "74.3"]
+    evidence: >
+      rounded_closure_bandc.py:3734-3781 `_b_55_3` — genuine Kahn's algorithm
+      with a deterministic min-index tie-break (states indegree vector, then
+      the derived order OR a stall-gate proving a cycle:
+      `|order|=k<n=|V|, #{v: indeg(v)=0}=0`). verified_goal_breadth_c2.py:227-266
+      (74.3) — same algorithm via a min-heap for the canonical
+      lexicographically-smallest valid order (the code comment documents an
+      earlier bug: the old answer was a hidden random permutation, hence
+      non-unique — now fixed to the canonical Kahn order), plus a genuine
+      cycle case built from a k-cycle.
+    notes: ""
+
+  - id: algo.graph.mst_kruskal_exchange
+    name: Minimum spanning tree via Kruskal's algorithm, with the cycle-property exchange witness
+    statement: "sort edges by weight ascending; add an edge unless it closes a cycle (union-find); a rejected edge is justified by exhibiting the cycle it would close and showing it is the (a) maximum-weight edge on that cycle"
+    tier: core
+    why: Standard MST algorithm, and the one place in this whole file where a REAL instance-level exchange/cut-property argument is shown (not just brute-force verification) — the rejected-edge-is-cycle-max witness IS the correctness proof for that specific edge.
+    prereqs: [algo.greedy.execution_and_verification]
+    status: covered
+    covered_by: ["68.3", "74.5"]
+    evidence: >
+      constrained_discrete.py:857-916 `_b_68_3`/`_kruskal_ledger` — real
+      union-find Kruskal, 4 cases: unique MST, a tie needing the tie-break
+      rule, a disconnected graph (no spanning tree exists), and an explicit
+      cycle-property case that states the triangle's 3 edges, the cycle, the
+      max-weight edge, and the resulting tree by set-subtraction.
+      verified_goal_breadth_c2.py:295-317 (74.5, `mst_weight` op, rendered at
+      verified_goal_steps_c1.py:1481-1546) — independently reruns Kruskal via
+      union-find in the RENDERER (not trusting the generator's claimed tree),
+      and separately renders a cycle-rejection witness
+      (`max w(C)={peak}, w(rejected)={weight}>=peak`) when present. This is
+      the strongest verification pattern in the whole file: the renderer
+      recomputes from scratch rather than echoing the generator's claim.
+    notes: ""
+
+  - id: algo.graph.bipartite_matching_halls_theorem
+    name: Maximum bipartite matching, with Hall's marriage theorem as the no-perfect-matching witness
+    statement: "a perfect matching exists iff every subset S of the left side has |N(S)| >= |S|; a violating S (with |N(S)| < |S|) certifies impossibility"
+    tier: competition
+    why: Hall's theorem is the standard existence criterion for bipartite matchings and a recurring olympiad combinatorics tool (systems of distinct representatives); genuinely present here, not just matching-exists/matching-doesn't as a black box.
+    prereqs: []
+    status: partial
+    covered_by: ["68.4"]
+    evidence: >
+      constrained_discrete.py:944-980 `_b_68_4` `perfect_matching`/
+      `impossible_perfect` — `_max_bipartite_matching` computes the true
+      maximum matching size; `_bijection_ledger` independently ENUMERATES
+      every possible left-to-right bijection and checks each edge, cross-
+      verifying the matching. The impossible case explicitly computes
+      N(left)={...}; |N|<{|left|} — a genuine Hall's-theorem violation
+      witness, not an asserted "no matching exists." RESTRICTED to |left|<=2:
+      the matching algorithm itself is brute-force bijection enumeration
+      (factorial time), not an augmenting-path algorithm — does not
+      demonstrate the algorithm that scales.
+    notes: ""
+
+  - id: algo.graph.assignment_problem_brute_force
+    name: Assignment problem (minimum-cost perfect matching on a complete bipartite graph)
+    statement: "given an n x n cost matrix, find the permutation minimizing total assigned cost"
+    tier: competition
+    why: Standard combinatorial-optimization problem (task-to-worker assignment); the correct target algorithm (Hungarian, O(n^3)) is not what is taught, but the problem itself and brute-force-with-tie-detection is genuine content.
+    prereqs: [algo.graph.bipartite_matching_halls_theorem]
+    status: partial
+    covered_by: ["68.4"]
+    evidence: >
+      constrained_discrete.py:944-951,981-994 `_b_68_4` `assignment_3x3`/
+      default case — `_assignment_ledger` enumerates all 3!=6 permutations,
+      computes each total cost, and reports argmin (including a ties>1 case
+      constructed via a linear relation among the 4 costs). RESTRICTED: brute
+      permutation enumeration, not the Hungarian algorithm — does not scale
+      and does not demonstrate the actual named algorithm.
+    notes: ""
+
+  - id: opt.ip.combinatorial_enumeration
+    name: Integer/binary programming via exhaustive feasible-vector enumeration
+    statement: "for a small binary or bounded-integer decision vector, enumerate every feasible assignment, evaluate the objective at each, and take the best — including the LP-relaxation integrality-gap case"
+    tier: competition
+    why: >
+      Standard small-scale integer-programming technique, and the one place in
+      this file's scope that explicitly demonstrates the LP-relaxation
+      integrality gap (LP optimum strictly better than the true IP optimum) —
+      a genuinely important olympiad-and-ML-adjacent concept (why rounding an
+      LP solution can be wrong).
+    prereqs: [opt.lp.vertex_enumeration]
+    status: covered
+    covered_by: ["68.5", "68.6"]
+    evidence: >
+      constrained_discrete.py:997-1250 `_b_68_5` — `binary_knapsack`: full
+      2^n enumeration of 0/1 vectors with per-vector weight/value lines and an
+      infeasibility gate. `set_cover`: enumerates covering subsets by
+      increasing size until one covers the universe. `lp_relaxation_gap`:
+      computes BOTH the true binary IP optimum (by enumeration) AND the LP
+      relaxation bound (via the fractional vertex x+y<=bound), then reports
+      LP-IP as a nonzero gap — a genuine, independently-derived integrality
+      gap, not an asserted fact. `_b_68_6` `max_cut`/`tsp_cycle` (:1157-1226)
+      are the same brute-force-enumeration idea applied to graph-cut and
+      Hamiltonian-cycle optimization (2^n and (n-1)! respectively). See
+      maintainer_notes for the CLAUDE.md-documented max_cut hardcode NOT being
+      reproducible in the current file.
+    notes: ""
+
+  - id: algo.graph.vertex_cover_matching_bound
+    name: Vertex-cover / matching sandwich bound (tau >= matching size, tau <= any cover size)
+    statement: "for any graph, the minimum vertex cover size tau satisfies |M| <= tau <= |S| for any matching M and any cover S — a combinatorial weak-duality-style bound"
+    tier: competition
+    why: The combinatorics analogue of LP weak duality (a lower bound from a matching, an upper bound from a cover, sandwiching the true value) — genuinely reusable proof pattern for bounding a combinatorial optimum without computing it exactly.
+    prereqs: [algo.graph.bipartite_matching_halls_theorem]
+    status: covered
+    covered_by: ["68.6"]
+    evidence: >
+      constrained_discrete.py:1121-1156 `_b_68_6` `vertex_cover_matching_bound`
+      — greedily builds a matching M edge by edge (rejecting edges that clash
+      with already-matched vertices), states tau>=|M|, exhibits a genuine
+      minimum cover S found by increasing-size brute force, checks every edge
+      hits S, states tau<=|S|, and on a path graph the two bounds coincide
+      (tight sandwich).
+    notes: ""
+
+  - id: algo.set.exact_cover_infeasibility
+    name: Exact cover infeasibility witness (an uncovered element proves no exact cover exists)
+    statement: "if some universe element is not in the union of any candidate subset family, no exact (or even ordinary) cover using only that family exists"
+    tier: competition
+    why: The simplest possible impossibility certificate for a covering problem — directly useful for eliminating an infeasible combinatorial-optimization instance before searching.
+    prereqs: []
+    status: covered
+    covered_by: ["68.6"]
+    evidence: >
+      constrained_discrete.py:1227-1250 `_b_68_6` default branch — constructs
+      a universe element deliberately excluded from every candidate set's
+      union, states the union, and exhibits the missing element(s) explicitly
+      as the infeasibility witness.
+    notes: ""
+
+  # ==========================================================================
+  # NUMERICAL OPTIMIZATION AND ML LOSS GEOMETRY (band 69 -- non-calculus-domain
+  # atoms only)
+  # ==========================================================================
+  - id: opt.ml.logistic_cross_entropy_loss
+    name: Logistic loss gradient and binary cross-entropy (in bits)
+    statement: "grad=(p-y)*x for logistic regression's linear score; CE=-log2(p_y) where p_y is the model's assigned probability to the true label y"
+    tier: core
+    why: The single most common loss surface in applied ML classification; a general assistant fielding logistic-regression or binary-classifier questions needs both the gradient and the cross-entropy value, plus the log(0) degeneracy.
+    prereqs: []
+    status: covered
+    covered_by: ["69.5"]
+    evidence: >
+      numerical_sequential.py:644-676 `_build_logistic` — computes p_y (the
+      probability mass on the true label), the gradient (p-y)*x, and CE via an
+      exact power-of-2 bit count (`while probe != 1: probe *= 2; bits += 1`),
+      then independently re-verifies via `2^(-CE)=p_y` — a genuine second
+      arithmetic route, not a restated value. Includes a p_y=0 rejection
+      (log(0) undefined) case.
+    notes: ""
+
+  - id: opt.ml.l1_soft_thresholding
+    name: L1-regularized (lasso) closed form via soft-thresholding
+    statement: "for L=1/2(w-z)^2 + lambda|w|, the minimizer is w*=sign(z)*max(|z|-lambda,0) — the soft-thresholding operator"
+    tier: competition
+    why: >
+      Distinct closed-form technique from calc.opt.regularized_least_squares_closed_form
+      (calculus.yaml, which cites only the RIDGE/L2 branch of this same stage):
+      L1 regularization's optimum is a genuine subgradient-stationarity
+      argument (0 must lie in the subdifferential when w*=0), not a smooth
+      derivative solve — a different atom, not a duplicate.
+    prereqs: [calc.opt.subgradient]
+    status: covered
+    covered_by: ["69.6"]
+    evidence: >
+      numerical_sequential.py:740-769 `_build_soft_threshold` — computes
+      |z|-lambda, and on the w*=0 branch explicitly verifies the subgradient
+      condition |z|<=lambda (0 is optimal because it lies in the
+      subdifferential ball), while on the nonzero branch derives
+      w*=sgn(z)*(|z|-lambda) and re-verifies stationarity of the smooth+
+      subgradient system at w*. Genuinely distinct math from the ridge branch
+      cited by calculus.yaml's calc.opt.regularized_least_squares_closed_form.
+    notes: ""
+
+  - id: opt.num.sgd_minibatch_noise
+    name: Stochastic gradient descent (minibatch gradient estimate in place of the full gradient)
+    statement: "x_{n+1} = x_n - eta * g_hat(x_n), where g_hat is a NOISY estimate of the true gradient from a random subsample, not the exact gradient"
+    tier: core
+    why: The default optimizer for any real ML training question a general assistant will be asked about; gradient_descent_update (calculus.yaml, 69.1) is the deterministic full-batch version and never introduces a stochastic/noisy gradient estimate anywhere.
+    prereqs: [calc.opt.gradient_descent_update]
+    status: gap
+    covered_by: []
+    evidence: Grepped `stochastic|minibatch|\\bsgd\\b` across every generator file — zero hits. Every gradient-descent-flavored stage (69.1, 69.6, 69.7) uses the exact, deterministic gradient formula.
+    notes: ""
+
+  - id: opt.num.line_search
+    name: Line search (choosing a step size along a descent direction)
+    statement: "given a descent direction d, choose step size eta minimizing (or sufficiently decreasing, e.g. via Armijo/backtracking) f(x+eta*d) along that direction"
+    tier: competition
+    why: Standard companion technique to gradient descent for choosing a non-fixed step size; every gradient/Newton step in this corpus uses a FIXED, pre-specified eta with no search procedure.
+    prereqs: [calc.opt.gradient_descent_update]
+    status: gap
+    covered_by: []
+    evidence: Grepped `line.search|armijo|wolfe.condition|backtrack` across every generator file — zero hits.
+    notes: ""
+
+  - id: opt.num.momentum_update
+    name: Momentum / heavy-ball gradient update
+    statement: "v_{n+1} = beta*v_n + grad(x_n); x_{n+1} = x_n - eta*v_{n+1} — an exponentially-weighted running average of past gradients accelerates descent along consistent directions"
+    tier: competition
+    why: Standard acceleration technique (and the direct ancestor of Adam/RMSprop) for any ML-optimization-adjacent question; entirely absent — every gradient step here is a single vanilla update with no velocity/momentum term.
+    prereqs: [calc.opt.gradient_descent_update]
+    status: gap
+    covered_by: []
+    evidence: Grepped `momentum|nesterov|velocity.*grad` across every generator file — zero hits.
+    notes: ""
+
+  - id: opt.num.gradient_descent_convergence_rate
+    name: Convergence rate argument for gradient descent (linear rate under strong convexity / condition-number dependence)
+    statement: "for a strongly-convex, L-smooth objective with condition number kappa, gradient descent's error contracts geometrically per step at a rate depending on kappa — badly-conditioned problems (large kappa) converge slowly"
+    tier: advanced
+    why: >
+      The theoretical payoff that makes calc.opt.hessian_conditioning /
+      calc.opt.gradient_descent_update matter TOGETHER: the corpus computes
+      the condition number kappa (69.3) and runs one gradient step (69.1) but
+      never connects the two into a convergence-RATE argument (how many
+      iterations until error < epsilon, as a function of kappa).
+    prereqs: [calc.opt.gradient_descent_update, calc.opt.hessian_conditioning]
+    status: gap
+    covered_by: []
+    evidence: Grepped `convergence.rate|linear.convergence|geometric.rate|contraction.*grad` across every generator file — zero hits; 69.1 and 69.3 remain two independently-drawn instances (a step, and a curvature diagnosis) that are never composed into a rate bound.
+    notes: ""
+
+  # ==========================================================================
+  # DYNAMIC AND SEQUENTIAL OPTIMIZATION (band 70)
+  # ==========================================================================
+  - id: opt.rl.bellman_optimality_selection
+    name: Bellman optimality action selection (argmax/argmin over given state-action values)
+    statement: "V*(s) = max_a Q(s,a) (or min for a cost formulation); the optimal action(s) are argmax_a Q(s,a)"
+    tier: core
+    why: The action-selection half of the Bellman optimality equation — given Q-values, picking the best action(s), including the tie case where multiple actions are co-optimal.
+    prereqs: []
+    status: partial
+    covered_by: ["70.1"]
+    evidence: >
+      numerical_sequential.py:895-923 `_build_bellman` — genuine max/min over
+      a 2-action Q dict, states argmax/argmin as a SET (handling ties), and
+      independently re-verifies the winner dominates the loser
+      (`best-other <=/>= 0`). RESTRICTED: Q(a), Q(b) are HANDED constants —
+      this atom is pure action-selection given the values, not the backup
+      that PRODUCES them (see opt.rl.bellman_expectation_backup for that).
+    notes: ""
+
+  - id: opt.rl.bellman_expectation_backup
+    name: Bellman expectation backup (V_pi = r + gamma * E[V_next] under a stochastic transition)
+    statement: "V_pi(s) = r(s) + gamma * sum_s' P(s'|s) * V_pi(s'), the Bellman expectation equation for a fixed policy, using an actual probability-weighted expectation over successor states"
+    tier: competition
+    why: The genuine recurrence that PRODUCES a value function under a fixed policy — distinct from and prerequisite to opt.rl.bellman_optimality_selection's max-over-actions step, and the only place in this file a real probability-weighted expectation (not a uniform average) drives an RL-flavored computation.
+    prereqs: [opt.rl.bellman_optimality_selection]
+    status: covered
+    covered_by: ["70.2"]
+    evidence: >
+      numerical_sequential.py:957-1006 `_build_policy_evaluation` — draws a
+      transition distribution as integer counts over a common denominator,
+      GATES on the probabilities actually summing to 1 (a genuine
+      "invalid_probability" rejection case), computes E[V_next] via TWO
+      independent arithmetic routes (integer-numerator route AND per-term
+      fraction route) that must agree, then applies V=r+gamma*E[V_next].
+    notes: ""
+
+  - id: opt.rl.policy_improvement_theorem
+    name: Policy improvement theorem (a greedy policy w.r.t. Q is at least as good, with a computed advantage)
+    statement: "for pi_new(s) = argmax_a Q(s,a), the improvement advantage A = max_a Q(s,a) - Q(s,pi_old) is always >= 0 — the policy improvement theorem's nonnegativity, made concrete via a computed number rather than asserted"
+    tier: competition
+    why: The theorem that justifies policy iteration's monotonic improvement — genuinely computes the advantage as a NUMBER (not just a yes/no "policy improved" label), including the A=0 degenerate case where the incumbent was already optimal.
+    prereqs: [opt.rl.bellman_optimality_selection]
+    status: covered
+    covered_by: ["70.3"]
+    evidence: >
+      numerical_sequential.py:1081-1101 `_build_policy_improvement` —
+      V_pi=Q(pi_old), max Q and its argmax set, an explicit per-action
+      dominance check (`Q(winner)-Q(name)>=0` for every non-winning action),
+      and the advantage A=maxQ-V_pi as a genuine computed value (design
+      comment at :1070-1076 explicitly records this was rebuilt from a
+      "which of two numbers is bigger" stage with an undisclosed incumbent
+      into the present computed-advantage form).
+    notes: ""
+
+  - id: algo.dp.counting_recursion
+    name: "Dynamic programming for COUNTING (sum-recurrence: ways/paths, not best value)"
+    statement: "define a subproblem count C(state); express C via a SUM over predecessor states/choices (C(s) = sum over valid predecessors); fill bottom-up from a base case"
+    tier: core
+    why: The counting-DP recurrence shape (ways to make change, lattice paths, ordered compositions) is a distinct recurrence structure from optimization DP (sum vs max/min) and one of the most common "count the ways" olympiad/CS patterns.
+    prereqs: [algo.recur.closed_form_induction]
+    status: covered
+    covered_by: ["55.5", "55.5.1", "55.5.2", "74.7"]
+    evidence: >
+      rounded_closure_bandc.py:3805-3882 — 55.5 (ordered step compositions,
+      Fibonacci-shaped sum recurrence, table shown in full), 55.5.1 (unbounded
+      coin-change ways, `dp[s]+=dp[s-c]` per coin, every coin's full row
+      shown), 55.5.2 (grid-path counting with one blocked cell, every row
+      shown). verified_goal_breadth_c2.py:361-382 (74.7 `grid_paths` branch,
+      `dp_table_2d` op) — same lattice-path counting recurrence at larger
+      instance size, independently re-derived by the renderer
+      (verified_goal_steps_c1.py:1684-1715), including a blocked-cell gate.
+    notes: ""
+
+  - id: algo.dp.optimization_recursion
+    name: "Dynamic programming for OPTIMIZATION (max/min-recurrence: best value, not count)"
+    statement: "define a subproblem optimum V(state); express V via a MAX or MIN over predecessor states/choices (V(s) = max/min over choices of value(choice) + V(predecessor)); fill bottom-up from a base case"
+    tier: core
+    why: The single most common DP pattern in applied algorithms (0/1 knapsack, edit distance, LCS) — a general assistant is asked to write or explain this recurrence constantly; distinct recurrence SHAPE from the counting variant above (max/min vs sum).
+    prereqs: [algo.recur.closed_form_induction]
+    status: covered
+    covered_by: ["55.5.3", "55.5.4", "70.4", "74.6", "74.7"]
+    evidence: >
+      rounded_closure_bandc.py:3884-3954 — 55.5.3 (bounded 0/1 knapsack,
+      `dp[s]=max(dp[s],dp[s-w]+v)`, every item's full row shown), 55.5.4 (LCS
+      length via the standard match/max(left,up) recurrence, EVERY draw
+      construction-guaranteed to hit a target length by embedding a common
+      subsequence — genuinely verified via `assert L == target` against a
+      real DP run, not merely claimed). numerical_sequential.py:1155-1180
+      (70.4) — real 2-item 0/1 knapsack via the F(i,c) recursion, including
+      the take-vs-skip comparison shown explicitly.
+      verified_goal_breadth_c2.py:319-391 (74.6 edit distance, 74.7
+      `knapsack01`/`lcs` branches) — same recurrence family at larger
+      instance size; renderer (verified_goal_steps_c1.py:1616-1715)
+      independently reruns the DP from scratch rather than trusting the
+      generator's claimed table.
+    notes: "68.5's binary_knapsack is DELIBERATELY not cited here — it is brute-force 2^n enumeration, not a bottom-up DP table; see opt.ip.combinatorial_enumeration."
+
+  - id: opt.game.minimax_tree_evaluation
+    name: Minimax evaluation of a depth-2 game tree
+    statement: "at MIN nodes take the minimum of children; at the MAX root take the maximum of the MIN-node values — the standard adversarial two-player value backup"
+    tier: competition
+    why: Standard game-theory technique for adversarial two-player combinatorial games, directly relevant to olympiad game-theory problems (Nim-adjacent, strategy-stealing-adjacent arguments) and to general game-AI questions.
+    prereqs: []
+    status: partial
+    covered_by: ["70.5"]
+    evidence: >
+      numerical_sequential.py:1221-1248 `_build_minimax` — genuine min over
+      each child list, then max at the root, with tie handling (argmax as a
+      SET) and a negative-payoff case. RESTRICTED (see maintainer_notes Class
+      B finding): the `prune_bound` case labels alpha/beta bound VALUES
+      (`alpha={lval}; beta_R<={rval}`) but never skips evaluating any branch —
+      both full subtrees are always evaluated regardless of the bound, so
+      no actual pruning is ever demonstrated despite the case name.
+    notes: ""
+
+  - id: algo.game.alpha_beta_pruning
+    name: Alpha-beta pruning (skip evaluating a branch once a bound proves it cannot affect the result)
+    statement: "while evaluating a MIN node under a known alpha bound from an ancestor MAX node, if a child's value already falls at or below alpha, stop evaluating the remaining children — they cannot change the outcome"
+    tier: advanced
+    why: The standard efficiency technique layered on minimax; opt.game.minimax_tree_evaluation's `prune_bound` case labels alpha/beta VALUES but never actually skips evaluating a branch, so the pruning behavior itself — the reason alpha-beta exists — is never demonstrated anywhere in the corpus.
+    prereqs: [opt.game.minimax_tree_evaluation]
+    status: gap
+    covered_by: []
+    evidence: >
+      numerical_sequential.py:1231-1232 — the ONLY alpha/beta-labeled lines in
+      the entire tree — states bound values as a fact, never as a reason to
+      skip evaluating a subsequent child. No branch is ever left unevaluated
+      in any minimax case.
+    notes: ""
+
+  # ==========================================================================
+  # DISCRETE ALGORITHMS -- CROSS-CUTTING (bands 55/74, not algorithm-specific;
+  # see algo.graph.*/algo.dp.* above for the per-algorithm atoms)
+  # ==========================================================================
+  - id: algo.recur.closed_form_induction
+    name: Verifying a recurrence's closed-form solution via induction (base case + inductive step)
+    statement: "given a_{n+1}=f(a_n) and a proposed closed form A(n), verify A(0) matches the base case and that f(A(n))=A(n+1) — the induction that certifies the closed form actually solves the recurrence"
+    tier: core
+    why: >
+      Distinct from the abstract proof-technique atoms da.proof.induction_weak
+      (discrete_algebra.yaml, 34.16) — that atom proves a general statement
+      P(n); this one is the specific, extremely common APPLICATION of
+      induction to certify that a proposed closed-form formula actually
+      matches a given recurrence, with concrete numbers at every step.
+    prereqs: []
+    status: covered
+    covered_by: ["55.1", "74.1"]
+    evidence: >
+      rounded_closure_bandc.py:3679-3695 `_b_55_1` — triangular-number closed
+      form T(n)=n(n+1)/2, states the base case T(1)=1, the inductive step
+      T(k+1)=T(k)+(k+1), evaluates T(n) numerically, and independently
+      re-verifies via T(n)-T(n-1)=n. verified_goal_breadth_c2.py:186-206
+      (74.1, `induction_affine_recurrence` op) — general affine recurrence
+      x_{n+1}=a*x_n+b, derives the closed form's two constants (A,B) from a
+      and b algebraically (handling both a=1 and a!=1), then REPLAYS the
+      recurrence numerically for several steps as an independent check that
+      the closed form and the raw recurrence agree.
+    notes: ""
+
+  - id: algo.complexity.big_o_witness
+    name: Big-O membership via an explicit witness constant pair (c, n0)
+    statement: "p(n) is O(n^k) iff there exist constants c>0, n0 such that |p(n)| <= c*n^k for all n>=n0 — produce the actual (c,n0) pair and verify the inequality at n0, rather than asserting membership"
+    tier: core
+    why: The formal definition of asymptotic complexity, made concrete with an actual witness pair rather than hand-waved — the standard way a general assistant should justify a Big-O claim rather than merely stating it.
+    prereqs: []
+    status: covered
+    covered_by: ["74.9"]
+    evidence: >
+      verified_goal_breadth_c2.py:419-436 (`bigO_witness` op, rendered at
+      verified_goal_steps_c1.py:1769-1812) — for a genuine polynomial p(n),
+      derives c=sum(|coefficients|) and n0=1, states the domination gate
+      n^k<=n^deg for n>=1, then numerically verifies p(n0)<=c*n0^deg at the
+      witness point. Also includes a NEGATIVE case: n^lhs is proven NOT in
+      O(n^rhs) via the degree-gap ratio n^(lhs-rhs)->infinity.
+    notes: ""
+
+  - id: algo.complexity.master_theorem
+    name: Master theorem for divide-and-conquer recurrences
+    statement: "for T(n) = a*T(n/b) + f(n), compare f(n) against n^(log_b a) to determine whether T(n) is Theta(n^(log_b a)), Theta(n^(log_b a) log n), or Theta(f(n))"
+    tier: advanced
+    why: The standard tool for analyzing divide-and-conquer algorithm running times (mergesort, binary search, Strassen); da.gf.characteristic_root_linear_recurrence (discrete_algebra.yaml, 74.8) solves LINEAR recurrences a_{n+2}=c1*a_{n+1}+c2*a_n by characteristic roots — a completely different recurrence shape from the divide-and-conquer T(n)=aT(n/b)+f(n) form, and neither this nor any other stage teaches the latter.
+    prereqs: [algo.complexity.big_o_witness]
+    status: gap
+    covered_by: []
+    evidence: Grepped `master.theorem|T(n/2)|T(n/b)` across every generator file — zero hits; 74.8's `char_root_recurrence` is confirmed (by reading both the builder and da.gf.characteristic_root_linear_recurrence's evidence in discrete_algebra.yaml) to solve additive-index linear recurrences, not divide-and-conquer ones.
+    notes: ""
+
+  - id: algo.complexity.amortized_analysis
+    name: Amortized analysis (aggregate/accounting/potential method)
+    statement: "bound the AVERAGE cost per operation over a worst-case SEQUENCE of operations, even when individual operations vary wildly in cost (e.g. dynamic array doubling: most pushes are O(1), occasional pushes are O(n), amortized O(1))"
+    tier: advanced
+    why: Standard technique for analyzing data structures whose worst-case-per-operation bound is misleadingly pessimistic (dynamic arrays, union-find with path compression — the LATTER of which is literally used, unexamined, inside algo.graph.mst_kruskal_exchange's `find`/union-find implementation).
+    prereqs: [algo.complexity.big_o_witness]
+    status: gap
+    covered_by: []
+    evidence: Grepped `amortiz` across every generator file — zero hits anywhere in the tree.
+    notes: "The union-find structure used inside constrained_discrete.py's Kruskal builder (path-compressing `find`) is a canonical amortized-analysis example that is used but never analyzed as such."
+
+  - id: algo.correctness.loop_invariant_argument
+    name: Loop invariant argument (initialization, maintenance, termination) as a named, reusable proof pattern
+    statement: "to prove a loop correct: (1) the invariant holds before the first iteration, (2) if it holds before an iteration it holds after, (3) when the loop ends the invariant plus the exit condition implies the desired result"
+    tier: core
+    why: >
+      The general-purpose CS proof pattern that BFS/topological-sort/Dijkstra/
+      Kruskal all implicitly rely on (frontier-is-correct-distance,
+      indegree-tracks-removed-edges, relaxed-distance-is-a-valid-upper-bound,
+      union-find-tracks-connected-components) but none of the covered stages
+      EXTRACTS or NAMES as its own 3-part argument — each algorithm's
+      correctness is shown by running it and checking the output, never by
+      stating the invariant explicitly.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `invariant` across every generator file in scope — the only
+      hit is `proof_machinery_descent_geo.py:380`'s domino-tiling coloring
+      invariant (a combinatorics parity argument, out of this domain's
+      scope, not a loop invariant). No BFS/Dijkstra/Kruskal/topo-sort builder
+      states its invariant as a labelled `invariant:` line distinct from
+      just running the algorithm.
+    notes: "26.5 Monovariant Termination (proof_machinery.py, Number Theory domain, out of this file's scope) is the closest existing analogue — a genuine well-founded-descent termination argument, just for a number-theoretic process rather than framed as a general loop invariant."
+
+  - id: algo.search.binary_search_invariant
+    name: "Binary search (and its loop invariant: the target, if present, always lies in [lo,hi])"
+    statement: "maintain [lo,hi] such that the target (if present) is guaranteed to lie in this range; each comparison against the midpoint halves the range while preserving the invariant"
+    tier: core
+    why: One of the most fundamental and frequently-needed algorithms for any general assistant (searching sorted data, root-bracketing, parameter tuning) — its absence is a genuine hole given that calc.num.bisection_method (calculus.yaml, 77.3) teaches the numerically-continuous analogue (interval-halving on a sign change) but the discrete array-search version, and its invariant, appears nowhere.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: Grepped `binary.search|binary_search` across every generator file — zero hits anywhere in the tree. calc.num.bisection_method (77.3) is confirmed to be the continuous root-bracketing sibling, not this atom.
+    notes: ""
+
+  # ==========================================================================
+  # AUTOMATA/FORMAL LANGUAGES (band 75) -- genuine gaps only; DFA/NFA/regex/
+  # CFG-derivation/circuits/CNF-SAT/resolution are ALL already claimed by
+  # discrete_algebra.yaml's da.auto.* atoms (see maintainer_notes)
+  # ==========================================================================
+  - id: algo.automata.pumping_lemma
+    name: Pumping lemma for regular languages
+    statement: "every regular language L has a pumping length p such that any string in L of length >=p can be split w=xyz with |xy|<=p, |y|>=1, and xy^i z in L for all i>=0 — used to PROVE a language is NOT regular by exhibiting a string that cannot be pumped"
+    tier: advanced
+    why: "The standard non-regularity proof technique (e.g. proving {a^n b^n : n>=0} is not regular) — genuinely important given 75.4 already teaches a^n b^n as a CONTEXT-FREE grammar derivation but never proves the complementary fact that it is NOT regular, which is the pumping lemma's textbook first example."
+    prereqs: [da.auto.dfa_simulation]
+    status: gap
+    covered_by: []
+    evidence: Grepped `pumping` across the entire `src/olympiad_data` tree (not just generators) — zero hits anywhere.
+    notes: "75.4's a^n b^n grammar (discrete_algebra.yaml's CFG atom) is the textbook language that the pumping lemma proves is non-regular; the corpus teaches one half of that classic pairing and not the other."
+
+  - id: algo.automata.regular_language_closure_properties
+    name: Closure properties of regular languages (union, intersection, complement, concatenation, Kleene star)
+    statement: "the regular languages are closed under union, intersection, complement, concatenation, and Kleene star — each provable by an explicit product-construction or complementation of the DFA/NFA"
+    tier: advanced
+    why: Standard toolkit for reasoning about regular languages compositionally (e.g. "is the intersection of these two regular languages regular?") rather than one-DFA-at-a-time; a natural next step given da.auto.dfa_simulation and da.auto.nfa_subset_construction already exist as building blocks.
+    prereqs: [da.auto.dfa_simulation, da.auto.nfa_subset_construction]
+    status: gap
+    covered_by: []
+    evidence: Grepped `closure.*regular|regular.*closure` and manually scanned every stage in `_automata75_data` (verified_goal_breadth_c2.py:525-725) — no product-construction, complementation, or any two-automaton combination appears; every case operates on a single automaton/pattern.
+    notes: ""
+
+  - id: algo.automata.general_cfg_parsing
+    name: General context-free grammar parsing (e.g. CYK / recursive descent, beyond a single fixed grammar)
+    statement: "given an arbitrary context-free grammar in a standard form (e.g. Chomsky normal form) and a string, decide membership via a general parsing algorithm — not a special-cased derivability check for one fixed grammar"
+    tier: advanced
+    why: da.auto.cfg atom (discrete_algebra.yaml, 75.4) only ever exercises ONE fixed grammar (S->aSb|ab, the a^n b^n language) with hand-coded reject reasons (count/order/bad_char) baked into the generator — a general assistant needs the parsing ALGORITHM (works for any grammar handed to it), not one grammar's derivability check reimplemented as Python conditionals.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      verified_goal_breadth_c2.py:611-638 confirms `_automata75_data`'s
+      75.4 branch only ever constructs the single a^n b^n grammar family
+      (`branch = rng.choice(["derive","count","order","bad_char"])` — all four
+      branches operate on the SAME fixed production S->aSb|ab); no CYK table,
+      no arbitrary-grammar input, and no general parsing procedure exists
+      anywhere in the tree.
+    notes: ""
+
+  - id: algo.automata.turing_machine_decidability
+    name: Turing machines and decidability (halting problem, decidable vs undecidable)
+    statement: "a Turing machine models unrestricted computation via a read/write tape and state transitions; the halting problem (does TM M halt on input w?) is provably undecidable — no algorithm decides it for all (M,w)"
+    tier: advanced
+    why: The frontier-most formal-computation atom in this cluster — foundational for reasoning about the LIMITS of algorithmic solvability (a general assistant should be able to recognize when a question is asking about an undecidable problem, e.g. general program-equivalence or general halting).
+    prereqs: [da.auto.dfa_simulation]
+    status: gap
+    covered_by: []
+    evidence: Grepped `turing|decidab|halting` across the entire `src/olympiad_data` tree — the only "decidable" hit is `proof_machinery_b3a.py:170,1009`'s "Proof of Negation, Decidable Bottom", an unrelated number-theory proof-machinery label, not a Turing-machine/decidability atom.
+    notes: ""
+
+  # ==========================================================================
+  # NUMERICAL AND APPROXIMATION METHODS (band 77) -- genuine gaps only; the
+  # 7 numbered substages are ALL already claimed by calculus.yaml's calc.num.*
+  # atoms (see maintainer_notes)
+  # ==========================================================================
+  - id: algo.num.interpolation
+    name: Polynomial interpolation (Lagrange form / Newton divided differences)
+    statement: "given n+1 (x,y) points, construct the unique degree-<=n polynomial passing through all of them, via the Lagrange basis-polynomial sum or Newton's divided-difference table"
+    tier: core
+    why: >
+      Standard numerical-methods technique (curve-fitting through exact
+      points, as opposed to calc.opt.least_squares_normal_equations'
+      approximate best-fit) — a real gap given the consolidated findings
+      document that `utils/exact_polynomial.py` already has a clean
+      exact-arithmetic polynomial layer (evaluate/derivative/antiderivative)
+      that interpolation would sit naturally alongside.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: Grepped `lagrange.interp|newton.*interp|interpolation|divided.differ` across every generator file — the only "interpolation" hit is an unrelated code comment in `word_problems.py:439` about grounding a fact, not numerical interpolation.
+    notes: ""
+
+  - id: algo.num.fixed_point_iteration
+    name: Fixed-point iteration (x_{n+1} = g(x_n) converging to a root of x = g(x))
+    statement: "if g is a contraction near a fixed point x* (|g'(x*)|<1), the iteration x_{n+1}=g(x_n) converges to x*; convergence rate is linear with ratio |g'(x*)|"
+    tier: core
+    why: Standard alternative to calc.num.newton_root_method/calc.num.bisection_method (calculus.yaml, 77.3/77.4) for numerical root-finding — the corpus's only "fixed point" hits are an unrelated recurrence-solving stage (76.3, out of this domain's scope) and combinatorics fixed-point-counting stages (Burnside/involutions), never this numerical-methods sense.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `fixed.point|contraction` across every generator file. Hits are:
+      `verified_goal_breadth_c2.py:833` (76.3 "Recurrence Fixed Points",
+      solving an affine recurrence's algebraic fixed point — band 76, outside
+      this file's scope 55/65-70/74/75/77, and about a discrete recurrence's
+      equilibrium value, not an iterative numerical root-finding SCHEME) and
+      several Burnside/involution fixed-point-COUNTING stages (bands 41/43/46,
+      combinatorics, unrelated). No x_{n+1}=g(x_n) contraction-mapping
+      iteration exists anywhere.
+    notes: ""
+
+  - id: algo.num.iteration_convergence_order
+    name: Order of convergence for an iterative numerical scheme (linear vs quadratic)
+    statement: "an iteration converges with order p if |e_{n+1}| ~ C*|e_n|^p; Newton's method is order 2 (quadratic) near a simple root, bisection and fixed-point iteration are order 1 (linear)"
+    tier: advanced
+    why: The standard way to compare numerical root-finding methods' efficiency (why Newton beats bisection asymptotically) — every numerical-methods stage in band 77 runs exactly ONE or TWO iterations of its method and stops, never analyzing how the error shrinks across iterations or naming a convergence order.
+    prereqs: [calc.num.newton_root_method, calc.num.bisection_method]
+    status: gap
+    covered_by: []
+    evidence: Grepped `convergence.rate|linear.convergence|quadratic.convergence|order.of.convergence` across every generator file — zero hits; confirmed by reading 77.3/77.4's builders directly (verified_goal_breadth_c3.py:171-207) that each runs a single interval-halving or Newton step and stops.
+    notes: ""
+
+maintainer_footer_note: >
+  Assembly/combinator stages (65.6, 66.6, 67.6, 68.6's vertex-cover/exact-cover
+  cases plus its own IP-enumeration cases already cited above, 69.7, 70.6,
+  74.10, 75.8, 77.8) were given their own atom entries ONLY where they compute
+  genuinely new content not reducible to a listed atom (68.6's
+  vertex_cover_matching_bound and exact_cover_infeasibility both qualify and
+  are listed above; 69.7/70.6/65.6/66.6/67.6/74.10/75.8/77.8 are pure
+  recombinations of already-listed atoms and were deliberately NOT given
+  separate entries, per the same convention calculus.yaml's footer
+  establishes).

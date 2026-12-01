@@ -1,0 +1,56 @@
+name: "stage2_phase1"
+description: "Stage 2 Phase 1: Basic arithmetic operations (addition through modulus)"
+
+# Default completion criteria - can be overridden per-stage
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 3
+  timeout_steps: 50000
+
+# Default checkpoint strategy
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 5000
+  save_optimizer: true
+  save_curriculum: true
+
+# Default difficulty
+default_difficulty: 0.5
+
+# Training mode: "mixed" (all stages together) or "sequential" (one at a time)
+mode: "mixed"
+
+# Global lookback exclusions (Stage 1 is format-only)
+exclude_from_lookback: ["1"]
+
+# Training parameter overrides
+batch_size: 32
+learning_rate: 1.0e-4
+eval_every: 500
+
+# Stage sequence (2.1 through 2.5)
+stages:
+  # 2.1: Basic addition (1-2 digits)
+  - stage_id: "2.1"
+    description: "Basic addition: 1-2 digit numbers with carrying"
+    difficulty: 0.3
+
+  # 2.2: Basic subtraction (1-2 digits)
+  - stage_id: "2.2"
+    description: "Basic subtraction: 1-2 digit numbers with borrowing"
+    difficulty: 0.3
+
+  # 2.3: Basic multiplication (1-2 digits)
+  - stage_id: "2.3"
+    description: "Basic multiplication: 1-2 digit numbers"
+    difficulty: 0.4
+
+  # 2.4: Basic division (1-2 digits)
+  - stage_id: "2.4"
+    description: "Basic division: 1-2 digit divisors with remainders"
+    difficulty: 0.4
+
+  # 2.5: Modulus operations
+  - stage_id: "2.5"
+    description: "Modulus: understanding remainder operations"
+    difficulty: 0.5

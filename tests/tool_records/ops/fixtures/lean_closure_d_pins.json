@@ -1,0 +1,880 @@
+[
+ {
+  "stage": "53.2",
+  "lane": "rounded_closure_53_2",
+  "seed": 1,
+  "question": "Independence versus Disjointness. Classify A,B: independent, disjoint, or dependent. Given |Ω|=8, |A|=2, |B|=4, |A∩B|=1.",
+  "guess": "independent",
+  "kind": "verdict",
+  "outcome": "independent",
+  "branch": "",
+  "op_line": "events_independence(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∀ A B : Finset (Fin 8), A.card = 2 → B.card = 4 → (A ∩ B).card = 1 → ProbabilityTheory.IndepSet (A : Set (Fin 8)) (B : Set (Fin 8)) (ProbabilityTheory.uniformOn Set.univ) := by\n  intro A B h1 h2 h3\n  rw [ProbabilityTheory.indepSet_iff_measure_inter_eq_mul A.measurableSet B.measurableSet _, ← Finset.coe_inter, ← Finset.coe_univ, ProbabilityTheory.uniformOn_apply_finset, ProbabilityTheory.uniformOn_apply_finset, ProbabilityTheory.uniformOn_apply_finset]\n  simp only [Finset.univ_inter, h1, h2, h3, Finset.card_univ, Fintype.card_fin]\n  rw [← ENNReal.toReal_eq_toReal_iff' (ENNReal.div_ne_top (by norm_num) (by norm_num)) (ENNReal.mul_ne_top (ENNReal.div_ne_top (by norm_num) (by norm_num)) (ENNReal.div_ne_top (by norm_num) (by norm_num)))]\n  simp only [ENNReal.toReal_mul, ENNReal.toReal_div, ENNReal.toReal_natCast]\n  norm_num",
+  "checks": "theorem r1 : ¬ (∀ A B : Finset (Fin 8), A.card = 2 → B.card = 4 → (A ∩ B).card = 1 → ¬ ProbabilityTheory.IndepSet (A : Set (Fin 8)) (B : Set (Fin 8)) (ProbabilityTheory.uniformOn Set.univ)) := by\n  intro h1\n  obtain ⟨A, B, h2, h3, h4⟩ : ∃ A B : Finset (Fin 8), A.card = 2 ∧ B.card = 4 ∧ (A ∩ B).card = 1 := ⟨Finset.univ.filter (fun x : Fin 8 => x.val < 2), Finset.univ.filter (fun x : Fin 8 => 1 ≤ x.val ∧ x.val < 5), by decide, by decide, by decide⟩\n  exact (h1 A B h2 h3 h4) (t A B h2 h3 h4)",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "P"
+  ]
+ },
+ {
+  "stage": "53.2",
+  "lane": "rounded_closure_53_2",
+  "seed": 7,
+  "question": "Independence versus Disjointness. Classify A,B: independent, disjoint, or dependent. Given |Ω|=11, |A|=8, |B|=2, |A∩B|=1.",
+  "guess": "dependent",
+  "kind": "verdict",
+  "outcome": "dependent",
+  "branch": "",
+  "op_line": "events_independence(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∀ A B : Finset (Fin 11), A.card = 8 → B.card = 2 → (A ∩ B).card = 1 → ¬ ProbabilityTheory.IndepSet (A : Set (Fin 11)) (B : Set (Fin 11)) (ProbabilityTheory.uniformOn Set.univ) := by\n  intro A B h1 h2 h3 h4\n  have h5 := (ProbabilityTheory.indepSet_iff_measure_inter_eq_mul A.measurableSet B.measurableSet _).1 h4\n  rw [← Finset.coe_inter, ← Finset.coe_univ, ProbabilityTheory.uniformOn_apply_finset, ProbabilityTheory.uniformOn_apply_finset, ProbabilityTheory.uniformOn_apply_finset] at h5\n  simp only [Finset.univ_inter, h1, h2, h3, Finset.card_univ, Fintype.card_fin] at h5\n  have h6 := congrArg ENNReal.toReal h5\n  rw [ENNReal.toReal_mul] at h6\n  simp only [ENNReal.toReal_div, ENNReal.toReal_natCast] at h6\n  norm_num at h6",
+  "checks": "theorem r1 : ¬ (∀ A B : Finset (Fin 11), A.card = 8 → B.card = 2 → (A ∩ B).card = 1 → ProbabilityTheory.IndepSet (A : Set (Fin 11)) (B : Set (Fin 11)) (ProbabilityTheory.uniformOn Set.univ)) := by\n  intro h1\n  obtain ⟨A, B, h2, h3, h4⟩ : ∃ A B : Finset (Fin 11), A.card = 8 ∧ B.card = 2 ∧ (A ∩ B).card = 1 := ⟨Finset.univ.filter (fun x : Fin 11 => x.val < 8), Finset.univ.filter (fun x : Fin 11 => 7 ≤ x.val ∧ x.val < 9), by decide, by decide, by decide⟩\n  exact (t A B h2 h3 h4) (h1 A B h2 h3 h4)",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "53.3",
+  "lane": "rounded_closure_53_3",
+  "seed": 1,
+  "question": "Variance Covariance Assembly. Compute the population variance as an exact fraction. Given data=[9,1,4], n=3.",
+  "guess": "98/9",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "len(n) == 4 => variance_definition(d1, n4)",
+  "body": "import Mathlib\ntheorem t (x : Fin 3 → ℚ) (h1 : x = ![9, 1, 4]) : (∑ i, (x i - (∑ j, x j) / 3) ^ 2) / 3 = 98 / 9 := by\n  subst h1\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (x : Fin 3 → ℚ) (h1 : x = ![9, 1, 4]), (∑ i, (x i - (∑ j, x j) / 3) ^ 2) / 3 = v1) → v1 = 98 / 9 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (x : Fin 3 → ℚ) (h1 : x = ![9, 1, 4]), (∑ i, (x i - (∑ j, x j) / 3) ^ 2) / 3 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "98 / 9"
+  ]
+ },
+ {
+  "stage": "53.3",
+  "lane": "rounded_closure_53_3",
+  "seed": 5,
+  "question": "Compute the population variance as an exact fraction. Here data=[5,8,0,7], n=4.",
+  "guess": "19/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "len(n) == 5 => variance_definition(d1, n5)",
+  "body": "import Mathlib\ntheorem t (x : Fin 4 → ℚ) (h1 : x = ![5, 8, 0, 7]) : (∑ i, (x i - (∑ j, x j) / 4) ^ 2) / 4 = 19 / 2 := by\n  subst h1\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (x : Fin 4 → ℚ) (h1 : x = ![5, 8, 0, 7]), (∑ i, (x i - (∑ j, x j) / 4) ^ 2) / 4 = v1) → v1 = 19 / 2 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (x : Fin 4 → ℚ) (h1 : x = ![5, 8, 0, 7]), (∑ i, (x i - (∑ j, x j) / 4) ^ 2) / 4 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "19 / 2"
+  ]
+ },
+ {
+  "stage": "53.4",
+  "lane": "rounded_closure_53_4",
+  "seed": 1,
+  "question": "Distribution support boundaries — Give the binomial point probability, or 0 outside support. With X~Bin(4,1/4), k=3.",
+  "guess": "3/64",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "k<=n",
+  "op_line": "binomial_point_mass(n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t (p : unitInterval) (h1 : (p : ℝ) = 1 / 4) : (ProbabilityTheory.binomial 4 p).real {3} = 3 / 64 := by\n  rw [ProbabilityTheory.binomial_real_singleton, h1]\n  norm_num [Nat.choose]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : unitInterval) (h1 : (p : ℝ) = 1 / 4), (ProbabilityTheory.binomial 4 p).real {3} = v1) → v1 = 3 / 64 := by\n  intro v1 h\n  exact (h ⟨1 / 4, by norm_num, by norm_num⟩ rfl).symm.trans (t ⟨1 / 4, by norm_num, by norm_num⟩ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : unitInterval) (h1 : (p : ℝ) = 1 / 4), (ProbabilityTheory.binomial 4 p).real {3} = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3 / 64"
+  ]
+ },
+ {
+  "stage": "53.4",
+  "lane": "rounded_closure_53_4",
+  "seed": 3,
+  "question": "Distribution support boundaries — Give the binomial point probability, or 0 outside support. With X~Bin(4,3/4), k=7.",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "k>n",
+  "op_line": "binomial_point_mass(n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t (p : unitInterval) (h1 : (p : ℝ) = 3 / 4) : (ProbabilityTheory.binomial 4 p).real {7} = 0 := by\n  rw [ProbabilityTheory.binomial_real_singleton, Nat.choose_eq_zero_of_lt (by norm_num), h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (p : unitInterval) (h1 : (p : ℝ) = 3 / 4), (ProbabilityTheory.binomial 4 p).real {7} = v1) → v1 = 0 := by\n  intro v1 h\n  exact (h ⟨3 / 4, by norm_num, by norm_num⟩ rfl).symm.trans (t ⟨3 / 4, by norm_num, by norm_num⟩ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (p : unitInterval) (h1 : (p : ℝ) = 3 / 4), (ProbabilityTheory.binomial 4 p).real {7} = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "54.1",
+  "lane": "rounded_closure_54_1",
+  "seed": 1,
+  "question": "Rank Nullity Proof Atom. Give the rank and nullity of A. Given A=[[3,3,3],[−9,−9,−9],[−3,−3,−3]].",
+  "guess": "1,2",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "rank 1",
+  "op_line": "rank_and_nullity(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![3, 3, 3; -9, -9, -9; -3, -3, -3]) : A.rank = 1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = 2 := by\n  refine (fun h2 => ⟨h2, ?_⟩) ?_\n  · exact le_antisymm ((congrArg Matrix.rank (show A = Matrix.vecMulVec ![1, -3, -1] ![3, 3, 3] by subst h1; decide +kernel)).trans_le (Matrix.rank_vecMulVec_le _ _)) ((Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (by subst h1; decide +kernel : (A.submatrix ![0] ![0]).det ≠ 0)))).symm.trans_le (Matrix.rank_submatrix_le _ ![0] ![0]))\n  · rw [← Nat.add_left_cancel_iff, LinearMap.finrank_range_add_finrank_ker, ← Matrix.rank, h2]\n    simp",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![3, 3, 3; -9, -9, -9; -3, -3, -3]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) → v1 = 1 ∧ v2 = 2 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![3, 3, 3; -9, -9, -9; -3, -3, -3]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1",
+   "2"
+  ]
+ },
+ {
+  "stage": "54.1",
+  "lane": "rounded_closure_54_1",
+  "seed": 2,
+  "question": "Task (rank Nullity Proof Atom): Give the rank and nullity of A. Inputs: A=[[3,−3,−3],[−3,−1,3],[−2,2,3]].",
+  "guess": "3,0",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "rank 3",
+  "op_line": "rank_and_nullity(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![3, -3, -3; -3, -1, 3; -2, 2, 3]) : A.rank = 3 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = 0 := by\n  refine (fun h2 => ⟨h2, ?_⟩) ?_\n  · rw [Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (by subst h1; decide +kernel : (A).det ≠ 0))), Fintype.card_fin]\n  · rw [← Nat.add_left_cancel_iff, LinearMap.finrank_range_add_finrank_ker, ← Matrix.rank, h2]\n    simp",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![3, -3, -3; -3, -1, 3; -2, 2, 3]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) → v1 = 3 ∧ v2 = 0 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![3, -3, -3; -3, -1, 3; -2, 2, 3]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3",
+   "0"
+  ]
+ },
+ {
+  "stage": "54.1",
+  "lane": "rounded_closure_54_1",
+  "seed": 5,
+  "question": "Rank nullity proof atom — Give the rank and nullity of A. With A=[[2,−1,3],[2,3,2],[0,−8,2]].",
+  "guess": "2,1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "rank 2",
+  "op_line": "rank_and_nullity(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![2, -1, 3; 2, 3, 2; 0, -8, 2]) : A.rank = 2 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = 1 := by\n  refine (fun h2 => ⟨h2, ?_⟩) ?_\n  · exact le_antisymm ((congrArg Matrix.rank (show A = (!![1, 0; 0, 1; 2, -2] : Matrix (Fin 3) (Fin 2) ℚ) * (!![2, -1, 3; 2, 3, 2] : Matrix (Fin 2) (Fin 3) ℚ) by subst h1; decide +kernel)).trans_le ((Matrix.rank_mul_le_left _ _).trans (Matrix.rank_le_width _))) ((Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 (by subst h1; decide +kernel : (A.submatrix ![0, 1] ![0, 1]).det ≠ 0)))).symm.trans_le (Matrix.rank_submatrix_le _ ![0, 1] ![0, 1]))\n  · rw [← Nat.add_left_cancel_iff, LinearMap.finrank_range_add_finrank_ker, ← Matrix.rank, h2]\n    simp",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![2, -1, 3; 2, 3, 2; 0, -8, 2]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) → v1 = 2 ∧ v2 = 1 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![2, -1, 3; 2, 3, 2; 0, -8, 2]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2",
+   "1"
+  ]
+ },
+ {
+  "stage": "54.1",
+  "lane": "rounded_closure_54_1",
+  "seed": 31,
+  "question": "Rank Nullity Proof Atom. Give the rank and nullity of A. Given A=[[0,0,0],[0,0,0],[0,0,0]].",
+  "guess": "0,3",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "rank 0",
+  "op_line": "rank_and_nullity(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![0, 0, 0; 0, 0, 0; 0, 0, 0]) : A.rank = 0 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = 3 := by\n  refine (fun h2 => ⟨h2, ?_⟩) ?_\n  · exact (congrArg Matrix.rank (show A = 0 by subst h1; decide +kernel)).trans Matrix.rank_zero\n  · rw [← Nat.add_left_cancel_iff, LinearMap.finrank_range_add_finrank_ker, ← Matrix.rank, h2]\n    simp",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![0, 0, 0; 0, 0, 0; 0, 0, 0]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) → v1 = 0 ∧ v2 = 3 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 3) (Fin 3) ℚ) (h1 : A = !![0, 0, 0; 0, 0, 0; 0, 0, 0]), A.rank = v1 ∧ Module.finrank ℚ (LinearMap.ker A.mulVecLin) = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0",
+   "3"
+  ]
+ },
+ {
+  "stage": "54.2.1",
+  "lane": "rounded_closure_54_2_1",
+  "seed": 1,
+  "question": "Task (diagonal Matrix Eigenbasis): Compute the eigenvalues of A. Inputs: A=[[−12,8],[−16,12]].",
+  "guess": "−4,4",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "matrix_eigenvalues(d1)",
+  "body": "import Mathlib\ntheorem t : spectrum ℚ (!![-12, 8; -16, 12] : Matrix (Fin 2) (Fin 2) ℚ) = {-4, 4} := by\n  have h1 : (!![-12, 8; -16, 12] : Matrix (Fin 2) (Fin 2) ℚ).trace = 0 := by norm_num [Matrix.trace_fin_two]\n  have h2 : (!![-12, 8; -16, 12] : Matrix (Fin 2) (Fin 2) ℚ).det = -16 := by norm_num [Matrix.det_fin_two_of]\n  ext x\n  rw [Matrix.mem_spectrum_iff_isRoot_charpoly, Matrix.charpoly_fin_two, h1, h2]\n  simp only [Polynomial.IsRoot.def, Polynomial.eval_add, Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X, Polynomial.eval_C, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h3\n    have h4 : (x + 4) * (x - 4) = 0 := by linear_combination h3\n    rcases mul_eq_zero.1 h4 with h5 | h5\n    · left\n      linarith\n    · right\n      linarith\n  · rintro (h3 | h3) <;> subst h3 <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℚ), (spectrum ℚ (!![-12, 8; -16, 12] : Matrix (Fin 2) (Fin 2) ℚ) = v1) → v1 = {-4, 4} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => spectrum ℚ (!![-12, 8; -16, 12] : Matrix (Fin 2) (Fin 2) ℚ) = v1) = ((Set ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{-4, 4}"
+  ]
+ },
+ {
+  "stage": "54.2.3",
+  "lane": "rounded_closure_54_2_3",
+  "seed": 1,
+  "question": "Task (pDP Inverse Reconstruction): Compute A=P·D·P⁻¹ and give its entries. Inputs: P=[[1,1],[0,1]], D=[[5,0],[0,1]].",
+  "guess": "5,−4,0,1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "similarity_product(d1, d2)",
+  "body": "import Mathlib\ntheorem t (P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : P = !![1, 1; 0, 1]) : P * !![5, 0; 0, 1] * P⁻¹ = !![5, -4; 0, 1] := by\n  subst h1\n  rw [Matrix.inv_eq_right_inv (B := !![1, -1; 0, 1]) (by decide +kernel)]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ) (v3 : ℚ) (v4 : ℚ), (∀ (P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : P = !![1, 1; 0, 1]), P * !![5, 0; 0, 1] * P⁻¹ = !![v1, v2; v3, v4]) → v1 = 5 ∧ v2 = -4 ∧ v3 = 0 ∧ v4 = 1 := by\n  intro v1 v2 v3 v4 h\n  have h3 := (h _ rfl).symm.trans (t _ rfl)\n  have h4 := congrFun (congrFun h3 0) 0\n  have h5 := congrFun (congrFun h3 0) 1\n  have h6 := congrFun (congrFun h3 1) 0\n  have h7 := congrFun (congrFun h3 1) 1\n  simp at h4 h5 h6 h7\n  exact ⟨h4, h5, h6, h7⟩\ntheorem ht : type_of% (fun v1 v2 v3 v4 => ∀ (P : Matrix (Fin 2) (Fin 2) ℚ) (h1 : P = !![1, 1; 0, 1]), P * !![5, 0; 0, 1] * P⁻¹ = !![v1, v2; v3, v4]) = (ℚ → ℚ → ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5",
+   "-4",
+   "0",
+   "1"
+  ]
+ },
+ {
+  "stage": "54.2.5",
+  "lane": "rounded_closure_54_2_5",
+  "seed": 1,
+  "question": "Task (nondiagonalizable Block): Give the top row of the Jordan block raised to the k-th power. Inputs: A=[[2,1],[0,2]], k=4.",
+  "guess": "16;32",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "k=4",
+  "op_line": "jordan_power_top_row(d1, n5)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![2, 1; 0, 2]) : (A ^ 4) 0 0 = 16 ∧ (A ^ 4) 0 1 = 32 := by\n  subst h1\n  norm_num [pow_succ, Matrix.mul_fin_two]",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), (∀ (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![2, 1; 0, 2]), (A ^ 4) 0 0 = v1 ∧ (A ^ 4) 0 1 = v2) → v1 = 16 ∧ v2 = 32 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![2, 1; 0, 2]), (A ^ 4) 0 0 = v1 ∧ (A ^ 4) 0 1 = v2) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16",
+   "32"
+  ]
+ },
+ {
+  "stage": "54.2.5",
+  "lane": "rounded_closure_54_2_5",
+  "seed": 2,
+  "question": "Nondiagonalizable Block. Give the top row of the Jordan block raised to the k-th power. Given A=[[7,1],[0,7]], k=2.",
+  "guess": "49;14",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "k=2",
+  "op_line": "jordan_power_top_row(d1, n5)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![7, 1; 0, 7]) : (A ^ 2) 0 0 = 49 ∧ (A ^ 2) 0 1 = 14 := by\n  subst h1\n  norm_num [pow_succ, Matrix.mul_fin_two]",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), (∀ (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![7, 1; 0, 7]), (A ^ 2) 0 0 = v1 ∧ (A ^ 2) 0 1 = v2) → v1 = 49 ∧ v2 = 14 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![7, 1; 0, 7]), (A ^ 2) 0 0 = v1 ∧ (A ^ 2) 0 1 = v2) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "49",
+   "14"
+  ]
+ },
+ {
+  "stage": "54.2.5",
+  "lane": "rounded_closure_54_2_5",
+  "seed": 4,
+  "question": "Compute exactly. Give the top row of the Jordan block raised to the k-th power. Values: A=[[2,1],[0,2]], k=3.",
+  "guess": "8;12",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "k=3",
+  "op_line": "jordan_power_top_row(d1, n5)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![2, 1; 0, 2]) : (A ^ 3) 0 0 = 8 ∧ (A ^ 3) 0 1 = 12 := by\n  subst h1\n  norm_num [pow_succ, Matrix.mul_fin_two]",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), (∀ (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![2, 1; 0, 2]), (A ^ 3) 0 0 = v1 ∧ (A ^ 3) 0 1 = v2) → v1 = 8 ∧ v2 = 12 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl).1.symm.trans (t _ rfl).1, (h _ rfl).2.symm.trans (t _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (A : Matrix (Fin 2) (Fin 2) ℤ) (h1 : A = !![2, 1; 0, 2]), (A ^ 3) 0 0 = v1 ∧ (A ^ 3) 0 1 = v2) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8",
+   "12"
+  ]
+ },
+ {
+  "stage": "54.3",
+  "lane": "rounded_closure_54_3",
+  "seed": 1,
+  "question": "Projection orthogonality proof — Project v onto u and give the projection vector. With u=(−2,−3), v=(−1,−4).",
+  "guess": "−28/13,−42/13",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "vector_projection(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[-2, -3] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[-1, -4]) = ![-28 / 13, -42 / 13] := by\n  rw [Submodule.starProjection_singleton, EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity)]\n  ext i\n  fin_cases i <;> norm_num [EuclideanSpace.inner_eq_star_dotProduct, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℝ), ((EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[-2, -3] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[-1, -4]) = v1) → v1 = ![-28 / 13, -42 / 13] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (EuclideanSpace.equiv (Fin 2) ℝ) ((ℝ ∙ (!₂[-2, -3] : EuclideanSpace ℝ (Fin 2))).starProjection !₂[-1, -4]) = v1) = ((Fin 2 → ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![-28 / 13, -42 / 13]"
+  ]
+ },
+ {
+  "stage": "54.4",
+  "lane": "rounded_closure_54_4",
+  "seed": 1,
+  "question": "Compute exactly. Classify the definiteness of the symmetric matrix. Values: A=[[4,3],[3,4]].",
+  "guess": "positive_definite",
+  "kind": "verdict",
+  "outcome": "positive_definite",
+  "branch": "",
+  "op_line": "definiteness_class(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 3; 3, 4]) : A.PosDef ∧ ¬ (-A).PosSemidef := by\n  subst h1\n  refine ⟨?_, fun h2 => ?_⟩\n  · refine Matrix.posDef_iff_dotProduct_mulVec.2 ⟨Matrix.IsHermitian.ext fun (i j : Fin 2) => ?_, fun (x : Fin 2 → ℚ) h2 => ?_⟩\n    · fin_cases i <;> fin_cases j <;> rfl\n    · have h3 : x 0 ≠ 0 ∨ x 1 ≠ 0 := by\n        by_contra h3\n        simp only [not_or, not_not] at h3\n        exact h2 (by ext i; fin_cases i <;> simp [h3])\n      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n      rcases h3 with h3 | h3 <;> nlinarith [sq_nonneg (4 * x 0 + 3 * x 1), sq_nonneg (3 * x 0 + 4 * x 1), sq_pos_of_ne_zero h3]\n  · have h3 := h2.dotProduct_mulVec_nonneg ![1, 0]\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3",
+  "checks": "theorem r1 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 3; 3, 4]), ¬ A.PosSemidef ∧ ¬ (-A).PosSemidef) := by\n  intro h2\n  exact (h2 _ rfl).1 (t _ rfl).1.posSemidef\ntheorem r2 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 3; 3, 4]), ¬ A.PosSemidef ∧ (-A).PosDef) := by\n  intro h2\n  exact (h2 _ rfl).1 (t _ rfl).1.posSemidef\ntheorem r3 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![4, 3; 3, 4]), (A.PosSemidef ∨ (-A).PosSemidef) ∧ ¬ A.PosDef ∧ ¬ (-A).PosDef) := by\n  intro h2\n  exact (h2 _ rfl).2.1 (t _ rfl).1",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "A"
+  ]
+ },
+ {
+  "stage": "54.4",
+  "lane": "rounded_closure_54_4",
+  "seed": 2,
+  "question": "Classify the definiteness of the symmetric matrix. Use the stated data: A=[[1,1],[1,1]].",
+  "guess": "semidefinite",
+  "kind": "verdict",
+  "outcome": "semidefinite",
+  "branch": "",
+  "op_line": "definiteness_class(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 1; 1, 1]) : (A.PosSemidef ∨ (-A).PosSemidef) ∧ ¬ A.PosDef ∧ ¬ (-A).PosDef := by\n  subst h1\n  refine ⟨Or.inl (Matrix.posSemidef_iff_dotProduct_mulVec.2 ⟨Matrix.IsHermitian.ext fun (i j : Fin 2) => ?_, fun (x : Fin 2 → ℚ) => ?_⟩), fun h2 => ?_, fun h2 => ?_⟩\n  · fin_cases i <;> fin_cases j <;> rfl\n  · simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n    nlinarith [sq_nonneg (x 0 + x 1)]\n  · have h3 := h2.dotProduct_mulVec_pos (x := ![-1, 1]) (by intro h4; have h5 := congrFun h4 0; norm_num at h5)\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3\n  · have h3 := h2.diag_pos (i := 0)\n    norm_num at h3",
+  "checks": "theorem r1 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 1; 1, 1]), ¬ A.PosSemidef ∧ ¬ (-A).PosSemidef) := by\n  intro h2\n  rcases (t _ rfl).1 with h3 | h3\n  · exact (h2 _ rfl).1 h3\n  · exact (h2 _ rfl).2 h3\ntheorem r2 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 1; 1, 1]), ¬ A.PosSemidef ∧ (-A).PosDef) := by\n  intro h2\n  exact (t _ rfl).2.2 (h2 _ rfl).2\ntheorem r3 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![1, 1; 1, 1]), A.PosDef ∧ ¬ (-A).PosSemidef) := by\n  intro h2\n  exact (t _ rfl).2.1 (h2 _ rfl).1",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "("
+  ]
+ },
+ {
+  "stage": "54.4",
+  "lane": "rounded_closure_54_4",
+  "seed": 5,
+  "question": "Work the exact case. Classify the definiteness of the symmetric matrix. Setup: A=[[2,−4],[−4,1]].",
+  "guess": "indefinite",
+  "kind": "verdict",
+  "outcome": "indefinite",
+  "branch": "",
+  "op_line": "definiteness_class(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -4, 1]) : ¬ A.PosSemidef ∧ ¬ (-A).PosSemidef := by\n  subst h1\n  refine ⟨fun h2 => ?_, fun h2 => ?_⟩\n  · have h3 := h2.dotProduct_mulVec_nonneg ![4, 2]\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3\n  · have h3 := h2.dotProduct_mulVec_nonneg ![1, 0]\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3",
+  "checks": "theorem r1 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -4, 1]), ¬ A.PosSemidef ∧ (-A).PosDef) := by\n  intro h2\n  exact (t _ rfl).2 (h2 _ rfl).2.posSemidef\ntheorem r2 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -4, 1]), A.PosDef ∧ ¬ (-A).PosSemidef) := by\n  intro h2\n  exact (t _ rfl).1 (h2 _ rfl).1.posSemidef\ntheorem r3 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -4, 1]), (A.PosSemidef ∨ (-A).PosSemidef) ∧ ¬ A.PosDef ∧ ¬ (-A).PosDef) := by\n  intro h2\n  rcases (h2 _ rfl).1 with h3 | h3\n  · exact (t _ rfl).1 h3\n  · exact (t _ rfl).2 h3",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬",
+   "¬"
+  ]
+ },
+ {
+  "stage": "54.4",
+  "lane": "rounded_closure_54_4",
+  "seed": 7,
+  "question": "Definiteness and Quadratic Forms. Classify the definiteness of the symmetric matrix. Given A=[[−5,−4],[−4,−4]].",
+  "guess": "negative_definite",
+  "kind": "verdict",
+  "outcome": "negative_definite",
+  "branch": "",
+  "op_line": "definiteness_class(d1)",
+  "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-5, -4; -4, -4]) : ¬ A.PosSemidef ∧ (-A).PosDef := by\n  subst h1\n  refine ⟨fun h2 => ?_, ?_⟩\n  · have h3 := h2.dotProduct_mulVec_nonneg ![1, 0]\n    norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h3\n  · refine Matrix.posDef_iff_dotProduct_mulVec.2 ⟨Matrix.IsHermitian.ext fun (i j : Fin 2) => ?_, fun (x : Fin 2 → ℚ) h2 => ?_⟩\n    · fin_cases i <;> fin_cases j <;> rfl\n    · have h3 : x 0 ≠ 0 ∨ x 1 ≠ 0 := by\n        by_contra h3\n        simp only [not_or, not_not] at h3\n        exact h2 (by ext i; fin_cases i <;> simp [h3])\n      simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two]\n      rcases h3 with h3 | h3 <;> nlinarith [sq_nonneg (-5 * x 0 - 4 * x 1), sq_nonneg (-4 * x 0 - 4 * x 1), sq_pos_of_ne_zero h3]",
+  "checks": "theorem r1 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-5, -4; -4, -4]), ¬ A.PosSemidef ∧ ¬ (-A).PosSemidef) := by\n  intro h2\n  exact (h2 _ rfl).2 (t _ rfl).2.posSemidef\ntheorem r2 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-5, -4; -4, -4]), A.PosDef ∧ ¬ (-A).PosSemidef) := by\n  intro h2\n  exact (t _ rfl).1 (h2 _ rfl).1.posSemidef\ntheorem r3 : ¬ (∀ (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![-5, -4; -4, -4]), (A.PosSemidef ∨ (-A).PosSemidef) ∧ ¬ A.PosDef ∧ ¬ (-A).PosDef) := by\n  intro h2\n  exact (h2 _ rfl).2.2 (t _ rfl).2",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬",
+   "("
+  ]
+ },
+ {
+  "stage": "54.5",
+  "lane": "rounded_closure_54_5",
+  "seed": 1,
+  "question": "Change of basis proof atom — Map the coordinate vector through B. With B=[[−2,−3],[0,−3]], coords=(2,2).",
+  "guess": "−10,−6",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "matrix_mul_vec(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (!![-2, -3; 0, -3] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![2, 2] = ![-10, -6] := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℤ), ((!![-2, -3; 0, -3] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![2, 2] = v1) → v1 = ![-10, -6] := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-2, -3; 0, -3] : Matrix (Fin 2) (Fin 2) ℤ).mulVec ![2, 2] = v1) = ((Fin 2 → ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![-10, -6]"
+  ]
+ },
+ {
+  "stage": "54.6",
+  "lane": "rounded_closure_54_6",
+  "seed": 1,
+  "question": "Matrix Factorization Lite. Solve L·y=b by forward substitution. Given L=[[1,0],[−2,1]], b=(3,6).",
+  "guess": "3,12",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "basis_coordinates(d1, d2)",
+  "body": "import Mathlib\ntheorem t : (!![1, 0; -2, 1] : Matrix (Fin 2) (Fin 2) ℚ).mulVec ![3, 12] = ![3, 6] := by\n  ext i\n  fin_cases i <;> norm_num [Matrix.mulVec, dotProduct, Fin.sum_univ_two]",
+  "checks": "theorem u : ∀ (v1 : Fin 2 → ℚ), ((!![1, 0; -2, 1] : Matrix (Fin 2) (Fin 2) ℚ).mulVec v1 = ![3, 6]) → v1 = ![3, 12] := by\n  intro v1 h\n  have h1 := congrFun h 0\n  have h2 := congrFun h 1\n  simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] at h1 h2\n  ext i\n  fin_cases i <;> simp <;> linarith\ntheorem ht : type_of% (fun v1 => (!![1, 0; -2, 1] : Matrix (Fin 2) (Fin 2) ℚ).mulVec v1 = ![3, 6]) = ((Fin 2 → ℚ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "![3, 12]"
+  ]
+ },
+ {
+  "stage": "55.1",
+  "lane": "rounded_closure_55_1",
+  "seed": 1,
+  "question": "Recurrence Induction Proofs. Compute the triangular sum via the induction identity. Given T(k)=k(k+1)/2, n=72.",
+  "guess": "2628",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "triangular_sum(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (∀ m : ℕ, ∑ k ∈ Finset.Icc 1 m, k = m * (m + 1) / 2) ∧ ∑ k ∈ Finset.Icc (1 : ℕ) 72, k = 2628 := by\n  have h1 : ∀ m : ℕ, (∑ k ∈ Finset.Icc 1 m, k) * 2 = m * (m + 1) := by\n    intro m\n    induction m with\n    | zero => rfl\n    | succ m ih =>\n      rw [Finset.sum_Icc_succ_top (by omega), add_mul, ih]\n      ring\n  have h2 : ∀ m : ℕ, ∑ k ∈ Finset.Icc 1 m, k = m * (m + 1) / 2 :=\n    fun m : ℕ => (Nat.div_eq_of_eq_mul_left two_pos (h1 m).symm).symm\n  exact ⟨h2, (h2 72).trans (by norm_num)⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((∀ m : ℕ, ∑ k ∈ Finset.Icc 1 m, k = m * (m + 1) / 2) ∧ ∑ k ∈ Finset.Icc (1 : ℕ) 72, k = v1) → v1 = 2628 := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => (∀ m : ℕ, ∑ k ∈ Finset.Icc 1 m, k = m * (m + 1) / 2) ∧ ∑ k ∈ Finset.Icc (1 : ℕ) 72, k = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2628"
+  ]
+ },
+ {
+  "stage": "55.5.1",
+  "lane": "rounded_closure_55_5_1",
+  "seed": 1,
+  "question": "Coin Change DP. Count unordered ways to make the target from the coins. Given coins=\\{1,4,6\\}, target=28.",
+  "guess": "24",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "len(n) == 4 => coin_change_ways(d1, n4)",
+  "body": "import Mathlib\ntheorem t : ((Finset.range (28 + 1) ×ˢ Finset.range (28 / 4 + 1) ×ˢ Finset.range (28 / 6 + 1)).filter fun x : ℕ × ℕ × ℕ => x.1 + 4 * x.2.1 + 6 * x.2.2 = 28).card = 24 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (((Finset.range (28 + 1) ×ˢ Finset.range (28 / 4 + 1) ×ˢ Finset.range (28 / 6 + 1)).filter fun x : ℕ × ℕ × ℕ => x.1 + 4 * x.2.1 + 6 * x.2.2 = 28).card = v1) → v1 = 24 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.range (28 + 1) ×ˢ Finset.range (28 / 4 + 1) ×ˢ Finset.range (28 / 6 + 1)).filter fun x : ℕ × ℕ × ℕ => x.1 + 4 * x.2.1 + 6 * x.2.2 = 28).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "24"
+  ]
+ },
+ {
+  "stage": "55.5.1",
+  "lane": "rounded_closure_55_5_1",
+  "seed": 3,
+  "question": "Work the exact case. Count unordered ways to make the target from the coins. Setup: coins=\\{1,7\\}, target=29.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "len(n) == 3 => coin_change_ways(d1, n3)",
+  "body": "import Mathlib\ntheorem t : ((Finset.range (29 + 1) ×ˢ Finset.range (29 / 7 + 1)).filter fun x : ℕ × ℕ => x.1 + 7 * x.2 = 29).card = 5 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (((Finset.range (29 + 1) ×ˢ Finset.range (29 / 7 + 1)).filter fun x : ℕ × ℕ => x.1 + 7 * x.2 = 29).card = v1) → v1 = 5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.range (29 + 1) ×ˢ Finset.range (29 / 7 + 1)).filter fun x : ℕ × ℕ => x.1 + 7 * x.2 = 29).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "55.5.2",
+  "lane": "rounded_closure_55_5_2",
+  "seed": 1,
+  "question": "Grid path dp — Count monotone lattice paths avoiding the blocked cell. With grid 3×3 from (0,0) to (2,2), block=(2,1).",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "grid_paths_avoiding(n1, n2, n3, n4, n5, n6, n7, n8)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun f : Fin (2 + 2) → Bool => (Finset.univ.filter (fun i : Fin (2 + 2) => f i = true)).card = 2 ∧ (Finset.univ.filter (fun i : Fin (2 + 2) => i.val < 2 + 1 ∧ f i = true)).card ≠ 2)).card = 3 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun f : Fin (2 + 2) → Bool => (Finset.univ.filter (fun i : Fin (2 + 2) => f i = true)).card = 2 ∧ (Finset.univ.filter (fun i : Fin (2 + 2) => i.val < 2 + 1 ∧ f i = true)).card ≠ 2)).card = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun f : Fin (2 + 2) → Bool => (Finset.univ.filter (fun i : Fin (2 + 2) => f i = true)).card = 2 ∧ (Finset.univ.filter (fun i : Fin (2 + 2) => i.val < 2 + 1 ∧ f i = true)).card ≠ 2)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "56.1",
+  "lane": "rounded_closure_56_1",
+  "seed": 1,
+  "question": "Compute exactly. Give the orbit size via orbit-stabilizer. Values: G=Z_6, X=Z_6, g·x=x+g·3 mod 6, point=3.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "orbit_size_translation(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.image fun g : Fin 6 => (3 + g.val * 3) % 6).card = 2 ∧ (Finset.univ.image fun g : Fin 6 => (3 + g.val * 3) % 6).card * (Finset.univ.filter fun g : Fin 6 => (3 + g.val * 3) % 6 = 3).card = 6 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.image fun g : Fin 6 => (3 + g.val * 3) % 6).card = v1 ∧ (Finset.univ.image fun g : Fin 6 => (3 + g.val * 3) % 6).card * (Finset.univ.filter fun g : Fin 6 => (3 + g.val * 3) % 6 = 3).card = 6) → v1 = 2 := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (Finset.univ.image fun g : Fin 6 => (3 + g.val * 3) % 6).card = v1 ∧ (Finset.univ.image fun g : Fin 6 => (3 + g.val * 3) % 6).card * (Finset.univ.filter fun g : Fin 6 => (3 + g.val * 3) % 6 = 3).card = 6) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "56.2",
+  "lane": "rounded_closure_56_2",
+  "seed": 1,
+  "question": "Sylow-Lite Divisibility. List the admissible Sylow counts n_p. Given |G|=22=2^1·11, p=2.",
+  "guess": "1,11",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "2 counts",
+  "op_line": "sylow_admissible_counts(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (22 : ℕ) = 2 ^ 1 * 11 ∧ (Nat.divisors 11).filter (fun x : ℕ => x % 2 = 1) = {1, 11} := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((22 : ℕ) = 2 ^ 1 * 11 ∧ (Nat.divisors 11).filter (fun x : ℕ => x % 2 = 1) = v1) → v1 = {1, 11} := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => (22 : ℕ) = 2 ^ 1 * 11 ∧ (Nat.divisors 11).filter (fun x : ℕ => x % 2 = 1) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 11}"
+  ]
+ },
+ {
+  "stage": "56.2",
+  "lane": "rounded_closure_56_2",
+  "seed": 7,
+  "question": "List the admissible Sylow counts n_p. Data: |G|=33=3^1·11, p=3.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "1 counts",
+  "op_line": "sylow_admissible_counts(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (33 : ℕ) = 3 ^ 1 * 11 ∧ (Nat.divisors 11).filter (fun x : ℕ => x % 3 = 1) = {1} := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((33 : ℕ) = 3 ^ 1 * 11 ∧ (Nat.divisors 11).filter (fun x : ℕ => x % 3 = 1) = v1) → v1 = {1} := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => (33 : ℕ) = 3 ^ 1 * 11 ∧ (Nat.divisors 11).filter (fun x : ℕ => x % 3 = 1) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1}"
+  ]
+ },
+ {
+  "stage": "56.2",
+  "lane": "rounded_closure_56_2",
+  "seed": 8,
+  "question": "Work the exact case. List the admissible Sylow counts n_p. Setup: |G|=60=2^2·15, p=2.",
+  "guess": "1,3,5,15",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "4 counts",
+  "op_line": "sylow_admissible_counts(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (60 : ℕ) = 2 ^ 2 * 15 ∧ (Nat.divisors 15).filter (fun x : ℕ => x % 2 = 1) = {1, 3, 5, 15} := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((60 : ℕ) = 2 ^ 2 * 15 ∧ (Nat.divisors 15).filter (fun x : ℕ => x % 2 = 1) = v1) → v1 = {1, 3, 5, 15} := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => (60 : ℕ) = 2 ^ 2 * 15 ∧ (Nat.divisors 15).filter (fun x : ℕ => x % 2 = 1) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 3, 5, 15}"
+  ]
+ },
+ {
+  "stage": "56.2",
+  "lane": "rounded_closure_56_2",
+  "seed": 51,
+  "question": "List the admissible Sylow counts n_p. Here |G|=18=2^1·9, p=2.",
+  "guess": "1,3,9",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "3 counts",
+  "op_line": "sylow_admissible_counts(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (18 : ℕ) = 2 ^ 1 * 9 ∧ (Nat.divisors 9).filter (fun x : ℕ => x % 2 = 1) = {1, 3, 9} := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), ((18 : ℕ) = 2 ^ 1 * 9 ∧ (Nat.divisors 9).filter (fun x : ℕ => x % 2 = 1) = v1) → v1 = {1, 3, 9} := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => (18 : ℕ) = 2 ^ 1 * 9 ∧ (Nat.divisors 9).filter (fun x : ℕ => x % 2 = 1) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1, 3, 9}"
+  ]
+ },
+ {
+  "stage": "56.3",
+  "lane": "rounded_closure_56_3",
+  "seed": 1,
+  "question": "Task (product and Quotient Groups II): Give the order of the quotient group G/H. Inputs: G=Z_8, H=⟨4⟩.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "nontrivial",
+  "op_line": "zmod_quotient_cyclic(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Nat.card (ZMod 8 ⧸ AddSubgroup.zmultiples (4 : ZMod 8)) = 4 := by\n  have h2 := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup (AddSubgroup.zmultiples (4 : ZMod 8))\n  rw [Nat.card_zmod, Nat.card_zmultiples, (addOrderOf_eq_iff (n := 2) (by norm_num)).2 ⟨by decide +kernel, by decide +kernel⟩] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.card (ZMod 8 ⧸ AddSubgroup.zmultiples (4 : ZMod 8)) = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Nat.card (ZMod 8 ⧸ AddSubgroup.zmultiples (4 : ZMod 8)) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "56.3",
+  "lane": "rounded_closure_56_3",
+  "seed": 2,
+  "question": "Task (product and Quotient Groups II): Give the order of the quotient group G/H. Inputs: G=Z_6, H=⟨5⟩.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "trivial",
+  "op_line": "zmod_quotient_cyclic(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Nat.card (ZMod 6 ⧸ AddSubgroup.zmultiples (5 : ZMod 6)) = 1 := by\n  have h2 := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup (AddSubgroup.zmultiples (5 : ZMod 6))\n  rw [Nat.card_zmod, Nat.card_zmultiples, (addOrderOf_eq_iff (n := 6) (by norm_num)).2 ⟨by decide +kernel, by decide +kernel⟩] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Nat.card (ZMod 6 ⧸ AddSubgroup.zmultiples (5 : ZMod 6)) = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Nat.card (ZMod 6 ⧸ AddSubgroup.zmultiples (5 : ZMod 6)) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "56.4",
+  "lane": "rounded_closure_56_4",
+  "seed": 1,
+  "question": "Ideals and quotient rings ii — Multiply the representatives in the quotient ring. With R=Z_8, ideal=(4), a=3, b=3.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "",
+  "op_line": "quotient_ring_product(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : Ideal.Quotient.mk (Ideal.span {(4 : ZMod 8)}) (3 * 3) = Ideal.Quotient.mk (Ideal.span {(4 : ZMod 8)}) ((1 : ℕ) : ZMod 8) ∧ (1 : ℕ) < 4 := by\n  exact ⟨Ideal.Quotient.eq.2 (Ideal.mem_span_singleton.2 ⟨2, by decide +kernel⟩), by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (Ideal.Quotient.mk (Ideal.span {(4 : ZMod 8)}) (3 * 3) = Ideal.Quotient.mk (Ideal.span {(4 : ZMod 8)}) ((v1 : ℕ) : ZMod 8) ∧ (v1 : ℕ) < 4) → v1 = 1 := by\n  intro v1 h\n  have h2 := Ideal.mem_span_singleton.1 (Ideal.Quotient.eq.1 (h.1.symm.trans t.1))\n  have h3 := h.2\n  interval_cases v1 <;> revert h2 <;> decide +kernel\ntheorem ht : type_of% (fun v1 => Ideal.Quotient.mk (Ideal.span {(4 : ZMod 8)}) (3 * 3) = Ideal.Quotient.mk (Ideal.span {(4 : ZMod 8)}) ((v1 : ℕ) : ZMod 8) ∧ (v1 : ℕ) < 4) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "56.5",
+  "lane": "rounded_closure_56_5",
+  "seed": 1,
+  "question": "Toy field extensions — Multiply and reduce in the toy field extension. With F_3[x]/(x²+1), a=2x+0, b=1x+0.",
+  "guess": "0,1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "reduce_mod_char",
+  "op_line": "quadratic_quotient_product(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) ((2 * Polynomial.X + 0) * (1 * Polynomial.X + 0)) = AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) (Polynomial.C ((0 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((1 : ℕ) : ZMod 3)) ∧ (0 : ℕ) < 3 ∧ (1 : ℕ) < 3 := by\n  refine ⟨AdjoinRoot.mk_eq_mk.2 ⟨2, ?_⟩, by decide +kernel, by decide +kernel⟩\n  simp only [Nat.cast_zero, Nat.cast_one, map_zero, map_one]\n  ring_nf\n  reduce_mod_char",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) ((2 * Polynomial.X + 0) * (1 * Polynomial.X + 0)) = AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) (Polynomial.C ((v1 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((v2 : ℕ) : ZMod 3)) ∧ (v1 : ℕ) < 3 ∧ (v2 : ℕ) < 3) → v1 = 0 ∧ v2 = 1 := by\n  intro v1 v2 h\n  haveI := Fact.mk (by norm_num : Nat.Prime 3)\n  have h2 := AdjoinRoot.mk_eq_mk.1 (h.1.symm.trans t.1)\n  have h3 : Polynomial.C ((v1 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((v2 : ℕ) : ZMod 3) - (Polynomial.C ((0 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((1 : ℕ) : ZMod 3)) = 0 := by\n    refine Polynomial.eq_zero_of_dvd_of_degree_lt h2 ?_\n    rw [show (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)).degree = 2 by compute_degree!]\n    exact (Polynomial.degree_le_of_natDegree_le (n := 1) (by compute_degree!)).trans_lt (by decide)\n  have h4 := congrArg (Polynomial.coeff · 1) h3\n  have h5 := congrArg (Polynomial.coeff · 0) h3\n  simp only [Polynomial.coeff_sub, Polynomial.coeff_add, Polynomial.coeff_C, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, Polynomial.coeff_X_zero] at h4 h5\n  norm_num at h4 h5\n  have h6 : ((v1 : ℕ) : ZMod 3) = ((0 : ℕ) : ZMod 3) := by linear_combination h4\n  have h7 : ((v2 : ℕ) : ZMod 3) = ((1 : ℕ) : ZMod 3) := by linear_combination h5\n  rw [ZMod.natCast_eq_natCast_iff'] at h6 h7\n  omega\ntheorem ht : type_of% (fun v1 v2 => AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) ((2 * Polynomial.X + 0) * (1 * Polynomial.X + 0)) = AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) (Polynomial.C ((v1 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((v2 : ℕ) : ZMod 3)) ∧ (v1 : ℕ) < 3 ∧ (v2 : ℕ) < 3) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0",
+   "1"
+  ]
+ },
+ {
+  "stage": "56.5",
+  "lane": "rounded_closure_56_5",
+  "seed": 18,
+  "question": "Multiply and reduce in the toy field extension. Here F_3[x]/(x²+1), a=0x+2, b=1x+1.",
+  "guess": "2,2",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "ring",
+  "op_line": "quadratic_quotient_product(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) ((0 * Polynomial.X + 2) * (1 * Polynomial.X + 1)) = AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) (Polynomial.C ((2 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((2 : ℕ) : ZMod 3)) ∧ (2 : ℕ) < 3 ∧ (2 : ℕ) < 3 := by\n  refine ⟨AdjoinRoot.mk_eq_mk.2 ⟨0, ?_⟩, by decide +kernel, by decide +kernel⟩\n  simp only [Nat.cast_ofNat, map_ofNat]\n  ring",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) ((0 * Polynomial.X + 2) * (1 * Polynomial.X + 1)) = AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) (Polynomial.C ((v1 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((v2 : ℕ) : ZMod 3)) ∧ (v1 : ℕ) < 3 ∧ (v2 : ℕ) < 3) → v1 = 2 ∧ v2 = 2 := by\n  intro v1 v2 h\n  haveI := Fact.mk (by norm_num : Nat.Prime 3)\n  have h2 := AdjoinRoot.mk_eq_mk.1 (h.1.symm.trans t.1)\n  have h3 : Polynomial.C ((v1 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((v2 : ℕ) : ZMod 3) - (Polynomial.C ((2 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((2 : ℕ) : ZMod 3)) = 0 := by\n    refine Polynomial.eq_zero_of_dvd_of_degree_lt h2 ?_\n    rw [show (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)).degree = 2 by compute_degree!]\n    exact (Polynomial.degree_le_of_natDegree_le (n := 1) (by compute_degree!)).trans_lt (by decide)\n  have h4 := congrArg (Polynomial.coeff · 1) h3\n  have h5 := congrArg (Polynomial.coeff · 0) h3\n  simp only [Polynomial.coeff_sub, Polynomial.coeff_add, Polynomial.coeff_C, Polynomial.coeff_C_mul, Polynomial.coeff_X_one, Polynomial.coeff_X_zero] at h4 h5\n  norm_num at h4 h5\n  have h6 : ((v1 : ℕ) : ZMod 3) = ((2 : ℕ) : ZMod 3) := by linear_combination h4\n  have h7 : ((v2 : ℕ) : ZMod 3) = ((2 : ℕ) : ZMod 3) := by linear_combination h5\n  rw [ZMod.natCast_eq_natCast_iff'] at h6 h7\n  omega\ntheorem ht : type_of% (fun v1 v2 => AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) ((0 * Polynomial.X + 2) * (1 * Polynomial.X + 1)) = AdjoinRoot.mk (Polynomial.X ^ 2 + 1 : Polynomial (ZMod 3)) (Polynomial.C ((v1 : ℕ) : ZMod 3) * Polynomial.X + Polynomial.C ((v2 : ℕ) : ZMod 3)) ∧ (v1 : ℕ) < 3 ∧ (v2 : ℕ) < 3) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2",
+   "2"
+  ]
+ },
+ {
+  "stage": "56.6",
+  "lane": "rounded_closure_56_6",
+  "seed": 1,
+  "question": "Task (polynomial Ring Irreducibility II): Find the roots over F_p, or declare irreducible. Inputs: f(x)=x²+1, p=5.",
+  "guess": "2,3",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "2 roots",
+  "op_line": "roots_or_irreducible(n1, n2)",
+  "body": "import Mathlib\ntheorem t : ¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 5)) ∧ (Finset.range 5).filter (fun x : ℕ => (x : ZMod 5) ^ 2 + 1 = 0) = {2, 3} := by\n  have h2 : (2 : ZMod 5) ^ 2 + 1 = 0 := by decide +kernel\n  refine ⟨fun h3 => ?_, by decide +kernel⟩\n  have h4 : Fact (Nat.Prime 5) := ⟨by norm_num⟩\n  have h5 := Polynomial.degree_eq_one_of_irreducible_of_root h3 (x := 2) (by simpa [Polynomial.IsRoot.def] using h2)\n  rw [Polynomial.degree_X_pow_add_C (by norm_num)] at h5\n  norm_num at h5",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), (¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 5)) ∧ (Finset.range 5).filter (fun x : ℕ => (x : ZMod 5) ^ 2 + 1 = 0) = v1) → v1 = {2, 3} := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => ¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 5)) ∧ (Finset.range 5).filter (fun x : ℕ => (x : ZMod 5) ^ 2 + 1 = 0) = v1) = ((Finset ℕ) → Prop) := rfl\ntheorem r1 : ¬ (Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 5))) := by\n  exact t.1",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "¬",
+   "{2, 3}"
+  ]
+ },
+ {
+  "stage": "56.6",
+  "lane": "rounded_closure_56_6",
+  "seed": 2,
+  "question": "Polynomial Ring Irreducibility II. Find the roots over F_p, or declare irreducible. Given f(x)=x²+1, p=2.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "branch": "1 roots",
+  "op_line": "roots_or_irreducible(n1, n2)",
+  "body": "import Mathlib\ntheorem t : ¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 2)) ∧ (Finset.range 2).filter (fun x : ℕ => (x : ZMod 2) ^ 2 + 1 = 0) = {1} := by\n  have h2 : (1 : ZMod 2) ^ 2 + 1 = 0 := by decide +kernel\n  refine ⟨fun h3 => ?_, by decide +kernel⟩\n  have h4 : Fact (Nat.Prime 2) := ⟨by norm_num⟩\n  have h5 := Polynomial.degree_eq_one_of_irreducible_of_root h3 (x := 1) (by simpa [Polynomial.IsRoot.def] using h2)\n  rw [Polynomial.degree_X_pow_add_C (by norm_num)] at h5\n  norm_num at h5",
+  "checks": "theorem u : ∀ (v1 : Finset ℕ), (¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 2)) ∧ (Finset.range 2).filter (fun x : ℕ => (x : ZMod 2) ^ 2 + 1 = 0) = v1) → v1 = {1} := by\n  intro v1 h\n  exact h.2.symm.trans t.2\ntheorem ht : type_of% (fun v1 => ¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 2)) ∧ (Finset.range 2).filter (fun x : ℕ => (x : ZMod 2) ^ 2 + 1 = 0) = v1) = ((Finset ℕ) → Prop) := rfl\ntheorem r1 : ¬ (Irreducible (Polynomial.X ^ 2 + Polynomial.C 1 : Polynomial (ZMod 2))) := by\n  exact t.1",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "¬",
+   "{1}"
+  ]
+ },
+ {
+  "stage": "56.6",
+  "lane": "rounded_closure_56_6",
+  "seed": 12,
+  "question": "Find the roots over F_p, or declare irreducible. Use the stated data: f(x)=x²+9, p=19.",
+  "guess": "irreducible",
+  "kind": "verdict",
+  "outcome": "irreducible",
+  "branch": "",
+  "op_line": "roots_or_irreducible(n1, n2)",
+  "body": "import Mathlib\ntheorem t : Irreducible (Polynomial.X ^ 2 + Polynomial.C 9 : Polynomial (ZMod 19)) := by\n  have h2 : ∀ x : ZMod 19, x ^ 2 + 9 ≠ 0 := by decide +kernel\n  have h3 : Fact (Nat.Prime 19) := ⟨by norm_num⟩\n  apply Polynomial.irreducible_of_degree_le_three_of_not_isRoot\n  · rw [Polynomial.natDegree_X_pow_add_C]\n    norm_num\n  · intro x\n    simpa [Polynomial.IsRoot.def] using h2 x",
+  "checks": "theorem rv : ¬ (∃ (v1 : Finset ℕ), ¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 9 : Polynomial (ZMod 19)) ∧ (Finset.range 19).filter (fun x : ℕ => (x : ZMod 19) ^ 2 + 9 = 0) = v1) := by\n  rintro ⟨v1, h2, h3⟩\n  exact h2 t\ntheorem htrv : type_of% (fun v1 => ¬ Irreducible (Polynomial.X ^ 2 + Polynomial.C 9 : Polynomial (ZMod 19)) ∧ (Finset.range 19).filter (fun x : ℕ => (x : ZMod 19) ^ 2 + 9 = 0) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "I"
+  ]
+ }
+]

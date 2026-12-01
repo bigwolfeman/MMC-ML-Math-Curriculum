@@ -1,0 +1,79 @@
+tokenizer: bigcode/starcoder2-15b
+# Record format (src/olympiad_data/core/record_format.py). `tags` is the
+# <|S|>/<|k|>/<|A|> record this run trains. `think_boxed` is the SmolLM2 record:
+# trace lines in think_open/think_close without step numbers, the answer in
+# answer_wrapper, then the base tokenizer's own EOS; tool records use
+# tool_open/tool_close. The four token strings are added to the tokenizer and
+# their ids are written to <checkpoint_dir>/record_format_manifest.json.
+record_format:
+  mode: tags
+  think_open: <think>
+  think_close: </think>
+  tool_open: <tool_call>
+  tool_close: </tool_call>
+  answer_wrapper: '\boxed{}'
+vocab_size: 49169
+seq_len: 512
+seed: 20260710
+stage1_full_vocab: true
+stage1_weight: 1.0
+# Stage 1 is a bounded initialization curriculum. Once it graduates, the
+# Olympiad schedule is pure formal math; no language/bridge source persists.
+post_stage1_weight: 0.0
+children:
+  - name: olympiad_formal_preview
+    role: formal_math
+    path: data/stage1_mix/olympiad_formal_preview
+    seed: 1100
+    stage1_weight: 35.0
+    post_stage1_weight: 0.0
+  - name: semantic_compiler
+    role: alignment
+    path: data/stage1_mix/semantic_compiler
+    seed: 1101
+    stage1_weight: 17.1
+    post_stage1_weight: 4.25
+  - name: wp_ir_positive_control
+    role: alignment_control
+    path: data/morph_shards/wp_ir_views_v1/wp_ir_views
+    seed: 1102
+    stage1_weight: 0.9
+    post_stage1_weight: 0.25
+  - name: paraphrase_invariance
+    # Teacher paraphrases preserve extracted anchors and compile to certified
+    # IR, but free-form semantic equivalence is not independently proven.
+    role: language_augmentation
+    path: data/stage1_mix/paraphrase_invariance
+    seed: 1103
+    stage1_weight: 8.0
+    post_stage1_weight: 2.0
+  - name: counterfactual_sensitivity
+    role: alignment
+    path: data/stage1_mix/counterfactual_sensitivity
+    seed: 1104
+    stage1_weight: 8.0
+    post_stage1_weight: 2.0
+  - name: direct_explanation
+    role: alignment
+    path: data/stage1_mix/direct_explanation
+    seed: 1105
+    stage1_weight: 6.0
+    post_stage1_weight: 1.5
+  - name: finemath
+    role: educational_math
+    path: data/pretrain_mix/finemath
+    seed: 1106
+    stage1_weight: 7.5
+    post_stage1_weight: 2.5
+  - name: mathpile_textbooks
+    role: educational_math
+    path: data/pretrain_mix/mathpile_textbooks
+    seed: 1107
+    stage1_weight: 7.5
+    post_stage1_weight: 2.5
+  - name: fineweb_edu
+    role: educational_prose
+    path: data/pretrain_mix/fineweb_edu
+    seed: 1108
+    stage1_weight: 10.0
+    post_stage1_weight: 0.0

@@ -1,0 +1,1174 @@
+[
+ {
+  "stage": "12.1",
+  "lane": "hidden_difference_square",
+  "seed": 5,
+  "tool": "lean",
+  "question": "Solve $x^2-10x-11=0$ by writing it as a difference of squares.",
+  "guess": "{−1,11}",
+  "op_line": "root_set_by_square(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 2 - 10 * x - 11 = 0} = {-1, 11} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x - 5 - 6) * (x - 5 + 6) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3\n    · right; linarith\n    · left; linarith\n  · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 2 - 10 * x - 11 = 0} = v1) → v1 = {-1, 11} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 2 - 10 * x - 11 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.1",
+  "lane": "hidden_factorization",
+  "seed": 1,
+  "tool": "lean",
+  "question": "Solve $x^2-18x+72=0$ by factoring.",
+  "guess": "{6,12}",
+  "op_line": "real_root_set(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 2 - 18 * x + 72 = 0} = {6, 12} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x - 6) * (x - 12) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3\n    · left; linarith\n    · right; linarith\n  · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 2 - 18 * x + 72 = 0} = v1) → v1 = {6, 12} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 2 - 18 * x + 72 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.10",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "Divide $P(x)=3x²-4x-8$ by $x+4$ and give the remainder.",
+  "guess": "56",
+  "op_line": "remainder_by_linear(m1, m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : Polynomial.modByMonic (3 * Polynomial.X ^ 2 - 4 * Polynomial.X - 8 : Polynomial ℤ) (Polynomial.X + Polynomial.C 4) = Polynomial.C 56 := by\n  rw [show (Polynomial.X + Polynomial.C 4 : Polynomial ℤ) = Polynomial.X - Polynomial.C (-4) by rw [Polynomial.C_neg]; ring, Polynomial.modByMonic_X_sub_C_eq_C_eval]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (Polynomial.modByMonic (3 * Polynomial.X ^ 2 - 4 * Polynomial.X - 8 : Polynomial ℤ) (Polynomial.X + Polynomial.C 4) = Polynomial.C v1) → v1 = 56 := by\n  intro v1 h\n  exact Polynomial.C_injective (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => Polynomial.modByMonic (3 * Polynomial.X ^ 2 - 4 * Polynomial.X - 8 : Polynomial ℤ) (Polynomial.X + Polynomial.C 4) = Polynomial.C v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.10",
+  "lane": "alternate",
+  "seed": 24,
+  "tool": "lean",
+  "question": "Let $P(x)=-4x²-6x-7$. Find the remainder when $P(x)$ is divided by $x+3$.",
+  "guess": "−25",
+  "op_line": "search('^Let', q) => remainder_by_linear(m1, m3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : Polynomial.modByMonic (-4 * Polynomial.X ^ 2 - 6 * Polynomial.X - 7 : Polynomial ℤ) (Polynomial.X + Polynomial.C 3) = Polynomial.C (-25) := by\n  rw [show (Polynomial.X + Polynomial.C 3 : Polynomial ℤ) = Polynomial.X - Polynomial.C (-3) by rw [Polynomial.C_neg]; ring, Polynomial.modByMonic_X_sub_C_eq_C_eval]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (Polynomial.modByMonic (-4 * Polynomial.X ^ 2 - 6 * Polynomial.X - 7 : Polynomial ℤ) (Polynomial.X + Polynomial.C 3) = Polynomial.C v1) → v1 = -25 := by\n  intro v1 h\n  exact Polynomial.C_injective (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => Polynomial.modByMonic (-4 * Polynomial.X ^ 2 - 6 * Polynomial.X - 7 : Polynomial ℤ) (Polynomial.X + Polynomial.C 3) = Polynomial.C v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.11",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "Determine the root type of $5x²-5x-4=0$.",
+  "guess": "two_real",
+  "op_line": "quadratic_root_type(m1)",
+  "outcome": "two_real",
+  "body": "import Mathlib\ntheorem t : ∃ x y : ℝ, x ≠ y ∧ 5 * x ^ 2 - 5 * x - 4 = 0 ∧ 5 * y ^ 2 - 5 * y - 4 = 0 := by\n  have h1 : √105 ^ 2 = 105 := Real.sq_sqrt (by norm_num)\n  have h2 : 0 < √105 := Real.sqrt_pos.2 (by norm_num)\n  refine ⟨1 / 2 + √105 / 10, 1 / 2 - √105 / 10, ?_, ?_, ?_⟩\n  · intro h3\n    linarith\n  · linear_combination 1 / 20 * h1\n  · linear_combination 1 / 20 * h1",
+  "checks": "theorem r1 : ¬ (∀ x : ℝ, 5 * x ^ 2 - 5 * x - 4 ≠ 0) := by\n  intro h1\n  obtain ⟨x, y, h2, h3, h4⟩ := t\n  exact h1 x h3\ntheorem r2 : ¬ (∃! x : ℝ, 5 * x ^ 2 - 5 * x - 4 = 0) := by\n  rintro ⟨z, h1, h2⟩\n  obtain ⟨x, y, h3, h4, h5⟩ := t\n  exact h3 ((h2 x h4).trans (h2 y h5).symm)",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ]
+ },
+ {
+  "stage": "12.11",
+  "lane": "alternate",
+  "seed": 11,
+  "tool": "lean",
+  "question": "How many real roots does $-3x²-4x-9=0$ have (two_real / repeated / no_real / linear)?",
+  "guess": "no_real",
+  "op_line": "quadratic_root_type(m1)",
+  "outcome": "no_real",
+  "body": "import Mathlib\ntheorem t : ∀ x : ℝ, -3 * x ^ 2 - 4 * x - 9 ≠ 0 := by\n  intro x h1\n  have h2 : (-6 * x - 4) ^ 2 = -92 := by linear_combination -12 * h1\n  linarith [sq_nonneg (-6 * x - 4)]",
+  "checks": "theorem r1 : ¬ (∃! x : ℝ, -3 * x ^ 2 - 4 * x - 9 = 0) := by\n  rintro ⟨z, h1, h2⟩\n  exact t z h1\ntheorem r2 : ¬ (∃ x y : ℝ, x ≠ y ∧ -3 * x ^ 2 - 4 * x - 9 = 0 ∧ -3 * y ^ 2 - 4 * y - 9 = 0) := by\n  rintro ⟨x, y, h1, h2, h3⟩\n  exact t x h2",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ]
+ },
+ {
+  "stage": "12.11",
+  "lane": "alternate",
+  "seed": 12,
+  "tool": "lean",
+  "question": "How many real roots does $-4x²+40x-100=0$ have (two_real / repeated / no_real / linear)?",
+  "guess": "repeated",
+  "op_line": "quadratic_root_type(m1)",
+  "outcome": "repeated",
+  "body": "import Mathlib\ntheorem t : ∃! x : ℝ, -4 * x ^ 2 + 40 * x - 100 = 0 := by\n  refine ⟨5, by norm_num, fun (y : ℝ) h1 => ?_⟩\n  have h2 : (y - 5) ^ 2 = 0 := by linear_combination -1 / 4 * h1\n  have h3 : y - 5 = 0 := pow_eq_zero_iff two_ne_zero |>.1 h2\n  linarith",
+  "checks": "theorem r1 : ¬ (∀ x : ℝ, -4 * x ^ 2 + 40 * x - 100 ≠ 0) := by\n  intro h1\n  obtain ⟨z, h2, h3⟩ := t\n  exact h1 z h2\ntheorem r2 : ¬ (∃ x y : ℝ, x ≠ y ∧ -4 * x ^ 2 + 40 * x - 100 = 0 ∧ -4 * y ^ 2 + 40 * y - 100 = 0) := by\n  rintro ⟨x, y, h1, h2, h3⟩\n  obtain ⟨z, h4, h5⟩ := t\n  exact h1 ((h5 x h2).trans (h5 y h3).symm)",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ]
+ },
+ {
+  "stage": "12.12",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "A monic quadratic with real coefficients has root $z=8+6i$. Find its linear coefficient.",
+  "guess": "−16",
+  "op_line": "search('linear', q) => conjugate_linear_coefficient(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (b c : ℝ) (h1 : (8 + 6 * Complex.I) ^ 2 + b * (8 + 6 * Complex.I) + c = 0) : b = -16 := by\n  have h2 := congrArg Complex.im h1\n  simp [sq] at h2\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (b c : ℝ) (h1 : (8 + 6 * Complex.I) ^ 2 + b * (8 + 6 * Complex.I) + c = 0), b = v1) → v1 = -16 := by\n  intro v1 h\n  have h2 : (8 + 6 * Complex.I) ^ 2 + ((-16 : ℝ) : ℂ) * (8 + 6 * Complex.I) + ((100 : ℝ) : ℂ) = 0 := by\n    apply Complex.ext <;> norm_num [sq]\n  exact (h _ _ h2).symm.trans (t _ _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (b c : ℝ) (h1 : (8 + 6 * Complex.I) ^ 2 + b * (8 + 6 * Complex.I) + c = 0), b = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.12",
+  "lane": "alternate",
+  "seed": 12,
+  "tool": "lean",
+  "question": "Given a monic real-coefficient quadratic with root $z=-4+11i$, find the value P(1).",
+  "guess": "146",
+  "op_line": "conjugate_value_at(m1, n3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (b c : ℝ) (h1 : (-4 + 11 * Complex.I) ^ 2 + b * (-4 + 11 * Complex.I) + c = 0) : 1 ^ 2 + b * 1 + c = 146 := by\n  have h2 := congrArg Complex.re h1\n  have h3 := congrArg Complex.im h1\n  simp [sq] at h2 h3\n  norm_num\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (b c : ℝ) (h1 : (-4 + 11 * Complex.I) ^ 2 + b * (-4 + 11 * Complex.I) + c = 0), 1 ^ 2 + b * 1 + c = v1) → v1 = 146 := by\n  intro v1 h\n  have h2 : (-4 + 11 * Complex.I) ^ 2 + ((8 : ℝ) : ℂ) * (-4 + 11 * Complex.I) + ((137 : ℝ) : ℂ) = 0 := by\n    apply Complex.ext <;> norm_num [sq]\n  exact (h _ _ h2).symm.trans (t _ _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (b c : ℝ) (h1 : (-4 + 11 * Complex.I) ^ 2 + b * (-4 + 11 * Complex.I) + c = 0), 1 ^ 2 + b * 1 + c = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.12",
+  "lane": "alternate",
+  "seed": 24,
+  "tool": "lean",
+  "question": "A monic quadratic with real coefficients has root $z=7+3i$. Find its constant coefficient.",
+  "guess": "58",
+  "op_line": "search('constant', q) => conjugate_constant_coefficient(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (b c : ℝ) (h1 : (7 + 3 * Complex.I) ^ 2 + b * (7 + 3 * Complex.I) + c = 0) : c = 58 := by\n  have h2 := congrArg Complex.re h1\n  have h3 := congrArg Complex.im h1\n  simp [sq] at h2 h3\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (b c : ℝ) (h1 : (7 + 3 * Complex.I) ^ 2 + b * (7 + 3 * Complex.I) + c = 0), c = v1) → v1 = 58 := by\n  intro v1 h\n  have h2 : (7 + 3 * Complex.I) ^ 2 + ((-14 : ℝ) : ℂ) * (7 + 3 * Complex.I) + ((58 : ℝ) : ℂ) = 0 := by\n    apply Complex.ext <;> norm_num [sq]\n  exact (h _ _ h2).symm.trans (t _ _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (b c : ℝ) (h1 : (7 + 3 * Complex.I) ^ 2 + b * (7 + 3 * Complex.I) + c = 0), c = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.12",
+  "lane": "alternate",
+  "seed": 41,
+  "tool": "lean",
+  "question": "The monic real quadratic $P$ has root $z=-2+4i$. Compute its constant coefficient.",
+  "guess": "20",
+  "op_line": "search('\\\\$P\\\\$.*constant', q) => conjugate_constant_coefficient(m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (b c : ℝ) (h1 : (-2 + 4 * Complex.I) ^ 2 + b * (-2 + 4 * Complex.I) + c = 0) : c = 20 := by\n  have h2 := congrArg Complex.re h1\n  have h3 := congrArg Complex.im h1\n  simp [sq] at h2 h3\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (b c : ℝ) (h1 : (-2 + 4 * Complex.I) ^ 2 + b * (-2 + 4 * Complex.I) + c = 0), c = v1) → v1 = 20 := by\n  intro v1 h\n  have h2 : (-2 + 4 * Complex.I) ^ 2 + ((4 : ℝ) : ℂ) * (-2 + 4 * Complex.I) + ((20 : ℝ) : ℂ) = 0 := by\n    apply Complex.ext <;> norm_num [sq]\n  exact (h _ _ h2).symm.trans (t _ _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (b c : ℝ) (h1 : (-2 + 4 * Complex.I) ^ 2 + b * (-2 + 4 * Complex.I) + c = 0), c = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.12",
+  "lane": "alternate",
+  "seed": 63,
+  "tool": "lean",
+  "question": "The monic real quadratic $P$ has root $z=3+5i$. Compute its linear coefficient.",
+  "guess": "−6",
+  "op_line": "search('\\\\$P\\\\$.*linear', q) => conjugate_linear_coefficient(m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (b c : ℝ) (h1 : (3 + 5 * Complex.I) ^ 2 + b * (3 + 5 * Complex.I) + c = 0) : b = -6 := by\n  have h2 := congrArg Complex.im h1\n  simp [sq] at h2\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (b c : ℝ) (h1 : (3 + 5 * Complex.I) ^ 2 + b * (3 + 5 * Complex.I) + c = 0), b = v1) → v1 = -6 := by\n  intro v1 h\n  have h2 : (3 + 5 * Complex.I) ^ 2 + ((-6 : ℝ) : ℂ) * (3 + 5 * Complex.I) + ((34 : ℝ) : ℂ) = 0 := by\n    apply Complex.ext <;> norm_num [sq]\n  exact (h _ _ h2).symm.trans (t _ _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (b c : ℝ) (h1 : (3 + 5 * Complex.I) ^ 2 + b * (3 + 5 * Complex.I) + c = 0), b = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.12",
+  "lane": "alternate",
+  "seed": 64,
+  "tool": "lean",
+  "question": "The monic real quadratic $P$ has root $z=-9+11i$. Compute its value P(1).",
+  "guess": "221",
+  "op_line": "search('\\\\$P\\\\$', q) => conjugate_value_at(m2, n3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (b c : ℝ) (h1 : (-9 + 11 * Complex.I) ^ 2 + b * (-9 + 11 * Complex.I) + c = 0) : 1 ^ 2 + b * 1 + c = 221 := by\n  have h2 := congrArg Complex.re h1\n  have h3 := congrArg Complex.im h1\n  simp [sq] at h2 h3\n  norm_num\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (b c : ℝ) (h1 : (-9 + 11 * Complex.I) ^ 2 + b * (-9 + 11 * Complex.I) + c = 0), 1 ^ 2 + b * 1 + c = v1) → v1 = 221 := by\n  intro v1 h\n  have h2 : (-9 + 11 * Complex.I) ^ 2 + ((18 : ℝ) : ℂ) * (-9 + 11 * Complex.I) + ((202 : ℝ) : ℂ) = 0 := by\n    apply Complex.ext <;> norm_num [sq]\n  exact (h _ _ h2).symm.trans (t _ _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (b c : ℝ) (h1 : (-9 + 11 * Complex.I) ^ 2 + b * (-9 + 11 * Complex.I) + c = 0), 1 ^ 2 + b * 1 + c = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.13",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "$u_0=58$ and $u_{k+1}=u_k-1$. Compute $u_{7}$.",
+  "guess": "51",
+  "op_line": "search('u_k-', q) => arithmetic_recurrence_sub(n2, n4, n5)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (u : ℕ → ℤ) (h1 : u 0 = 58) (h2 : ∀ k : ℕ, u (k + 1) = u k - 1) : u 7 = 51 := by\n  have h3 : ∀ k : ℕ, u k = 58 - k := by\n    intro k\n    induction k with\n    | zero => simp [h1]\n    | succ k ih => rw [h2, ih]; push_cast; ring\n  rw [h3]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (u : ℕ → ℤ) (h1 : u 0 = 58) (h2 : ∀ k : ℕ, u (k + 1) = u k - 1), u 7 = v1) → v1 = 51 := by\n  intro v1 h\n  exact (h (fun (k : ℕ) => 58 - (k : ℤ)) (by norm_num) fun (k : ℕ) => by push_cast; ring).symm.trans (t (fun (k : ℕ) => 58 - (k : ℤ)) (by norm_num) fun (k : ℕ) => by push_cast; ring)\ntheorem ht : type_of% (fun v1 => ∀ (u : ℕ → ℤ) (h1 : u 0 = 58) (h2 : ∀ k : ℕ, u (k + 1) = u k - 1), u 7 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.13",
+  "lane": "alternate",
+  "seed": 11,
+  "tool": "lean",
+  "question": "Given $u_0=45$, $u_{k+1}=u_k+3$, evaluate $u_{10}$.",
+  "guess": "75",
+  "op_line": "arithmetic_recurrence_add(n2, n4, n5)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (u : ℕ → ℤ) (h1 : u 0 = 45) (h2 : ∀ k : ℕ, u (k + 1) = u k + 3) : u 10 = 75 := by\n  have h3 : ∀ k : ℕ, u k = 45 + 3 * k := by\n    intro k\n    induction k with\n    | zero => simp [h1]\n    | succ k ih => rw [h2, ih]; push_cast; ring\n  rw [h3]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (u : ℕ → ℤ) (h1 : u 0 = 45) (h2 : ∀ k : ℕ, u (k + 1) = u k + 3), u 10 = v1) → v1 = 75 := by\n  intro v1 h\n  exact (h (fun (k : ℕ) => 45 + 3 * (k : ℤ)) (by norm_num) fun (k : ℕ) => by push_cast; ring).symm.trans (t (fun (k : ℕ) => 45 + 3 * (k : ℤ)) (by norm_num) fun (k : ℕ) => by push_cast; ring)\ntheorem ht : type_of% (fun v1 => ∀ (u : ℕ → ℤ) (h1 : u 0 = 45) (h2 : ∀ k : ℕ, u (k + 1) = u k + 3), u 10 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.14",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "For which $m$ does $3t^2+m-1=0$ have root $t=-4$?",
+  "guess": "−47",
+  "op_line": "parameter_from_root(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {m : ℝ | 3 * (-4) ^ 2 + m - 1 = 0} = {-47} := by\n  ext m\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor <;> intro h1 <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), ({m : ℝ | 3 * (-4) ^ 2 + m - 1 = 0} = {v1}) → v1 = -47 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {m : ℝ | 3 * (-4) ^ 2 + m - 1 = 0} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.14",
+  "lane": "alternate",
+  "seed": 11,
+  "tool": "lean",
+  "question": "Determine $m$ if $t=2$ solves $9t^2+m+11=0$.",
+  "guess": "−47",
+  "op_line": "search('^Determine', q) => parameter_from_root(m1, m3, m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {m : ℝ | 9 * 2 ^ 2 + m + 11 = 0} = {-47} := by\n  ext m\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor <;> intro h1 <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), ({m : ℝ | 9 * 2 ^ 2 + m + 11 = 0} = {v1}) → v1 = -47 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {m : ℝ | 9 * 2 ^ 2 + m + 11 = 0} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.15",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "Moves change $x$ by $+2$ or $-2$. Starting at $19$, what is the minimum number of moves to reach $-3$?",
+  "guess": "11",
+  "op_line": "search('^Moves', q) => least_moves(n1, n3, n4)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (19 : ℤ) + 2 * p - 2 * q = -3} 11 := by\n  refine ⟨⟨0, 11, rfl, by norm_num⟩, ?_⟩\n  rintro v ⟨p, q, rfl, h1⟩\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (19 : ℤ) + 2 * p - 2 * q = -3} v1) → v1 = 11 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (19 : ℤ) + 2 * p - 2 * q = -3} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.15",
+  "lane": "alternate",
+  "seed": 11,
+  "tool": "lean",
+  "question": "Using steps of $\\pm2$, how few moves take $15$ to $35$?",
+  "guess": "10",
+  "op_line": "least_moves(n1, n2, n3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (15 : ℤ) + 2 * p - 2 * q = 35} 10 := by\n  refine ⟨⟨10, 0, rfl, by norm_num⟩, ?_⟩\n  rintro v ⟨p, q, rfl, h1⟩\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (15 : ℤ) + 2 * p - 2 * q = 35} v1) → v1 = 10 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (15 : ℤ) + 2 * p - 2 * q = 35} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.15",
+  "lane": "alternate",
+  "seed": 64,
+  "tool": "lean",
+  "question": "From $-13$, reach $-19$ using $\\pm2$ steps in the fewest moves.",
+  "guess": "3",
+  "op_line": "search('^From', q) => least_moves(n3, n1, n2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (-13 : ℤ) + 2 * p - 2 * q = -19} 3 := by\n  refine ⟨⟨0, 3, rfl, by norm_num⟩, ?_⟩\n  rintro v ⟨p, q, rfl, h1⟩\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (-13 : ℤ) + 2 * p - 2 * q = -19} v1) → v1 = 3 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | ∃ p q : ℕ, p + q = v ∧ (-13 : ℤ) + 2 * p - 2 * q = -19} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.16",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "Real numbers $r,s$ satisfy $r+s=2$ and $rs=-3$. Compute $r^4+s^4$.",
+  "guess": "82",
+  "op_line": "search('^Real numbers', q) => symmetric_from_sum_product(m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (r s : ℝ) (h1 : r + s = 2) (h2 : r * s = -3) : r ^ 4 + s ^ 4 = 82 := by\n  rw [show r ^ 4 + s ^ 4 = (r + s) ^ 4 - 4 * (r + s) ^ 2 * (r * s) + 2 * (r * s) ^ 2 by ring, h1, h2]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (r s : ℝ) (h1 : r + s = 2) (h2 : r * s = -3), r ^ 4 + s ^ 4 = v1) → v1 = 82 := by\n  intro v1 h\n  exact (h 3 (-1) (by norm_num) (by norm_num)).symm.trans (t 3 (-1) (by norm_num) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (r s : ℝ) (h1 : r + s = 2) (h2 : r * s = -3), r ^ 4 + s ^ 4 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.16",
+  "lane": "alternate",
+  "seed": 11,
+  "tool": "lean",
+  "question": "If $r+s=15$ and $rs=54$, find $r^4+s^4$.",
+  "guess": "7,857",
+  "op_line": "symmetric_from_sum_product(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (r s : ℝ) (h1 : r + s = 15) (h2 : r * s = 54) : r ^ 4 + s ^ 4 = 7857 := by\n  rw [show r ^ 4 + s ^ 4 = (r + s) ^ 4 - 4 * (r + s) ^ 2 * (r * s) + 2 * (r * s) ^ 2 by ring, h1, h2]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (r s : ℝ) (h1 : r + s = 15) (h2 : r * s = 54), r ^ 4 + s ^ 4 = v1) → v1 = 7857 := by\n  intro v1 h\n  exact (h 9 6 (by norm_num) (by norm_num)).symm.trans (t 9 6 (by norm_num) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (r s : ℝ) (h1 : r + s = 15) (h2 : r * s = 54), r ^ 4 + s ^ 4 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.2",
+  "lane": "biquadratic_domain_filter",
+  "seed": 5,
+  "tool": "lean",
+  "question": "Find all real roots of $x^4-5x^2-36=0$.",
+  "guess": "{−3,3}",
+  "op_line": "real_root_set(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 4 - 5 * x ^ 2 - 36 = 0} = {-3, 3} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x + 3) * ((x - 3) * (x ^ 2 + 4)) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3 | h3\n    · left; linarith\n    · right; linarith\n    · exfalso; nlinarith [sq_nonneg (2 * x)]\n  · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 4 - 5 * x ^ 2 - 36 = 0} = v1) → v1 = {-3, 3} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 4 - 5 * x ^ 2 - 36 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.2",
+  "lane": "biquadratic_domain_filter",
+  "seed": 6,
+  "tool": "lean",
+  "question": "Use $u=x^2$ to solve $x^4+x^2-2=0$ (include the domain audit).",
+  "guess": "{−1,1}",
+  "op_line": "search('^Use', q) => real_root_set(m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 4 + x ^ 2 - 2 = 0} = {-1, 1} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x + 1) * ((x - 1) * (x ^ 2 + 2)) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3 | h3\n    · left; linarith\n    · right; linarith\n    · exfalso; nlinarith [sq_nonneg (2 * x)]\n  · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 4 + x ^ 2 - 2 = 0} = v1) → v1 = {-1, 1} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 4 + x ^ 2 - 2 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.2",
+  "lane": "shift_substitution",
+  "seed": 7,
+  "tool": "lean",
+  "question": "Complete the square via $u=x-4$ and solve $x^2-8x=0$.",
+  "guess": "{0,8}",
+  "op_line": "root_set_by_shift(m1, m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 2 - 8 * x = 0} = {0, 8} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x - 4 - 4) * (x - 4 + 4) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3\n    · right; linarith\n    · left; linarith\n  · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 2 - 8 * x = 0} = v1) → v1 = {0, 8} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 2 - 8 * x = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.2",
+  "lane": "shift_substitution",
+  "seed": 9,
+  "tool": "lean",
+  "question": "Solve $x^2+8x+7=0$ by the shift substitution $u=x+4$.",
+  "guess": "{−7,−1}",
+  "op_line": "search('^Solve', q) => root_set_by_shift(m2, m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 2 + 8 * x + 7 = 0} = {-7, -1} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x + 4 - 3) * (x + 4 + 3) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3\n    · right; linarith\n    · left; linarith\n  · rintro (rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 2 + 8 * x + 7 = 0} = v1) → v1 = {-7, -1} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 2 + 8 * x + 7 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.3",
+  "lane": "shifted_product",
+  "seed": 1,
+  "tool": "lean",
+  "question": "Let $\\alpha,\\beta$ be the roots of $x^2+12x+35=0$. Find $(α-1)(β-1)$.",
+  "guess": "48",
+  "op_line": "vieta_shifted_product(m2, m3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (α β : ℝ) (h1 : ∀ x : ℝ, x ^ 2 + 12 * x + 35 = (x - α) * (x - β)) : (α - 1) * (β - 1) = 48 := by\n  linear_combination -h1 1",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (α β : ℝ) (h1 : ∀ x : ℝ, x ^ 2 + 12 * x + 35 = (x - α) * (x - β)), (α - 1) * (β - 1) = v1) → v1 = 48 := by\n  intro v1 h\n  exact (h (-7) (-5) fun (x : ℝ) => by ring).symm.trans (t (-7) (-5) fun (x : ℝ) => by ring)\ntheorem ht : type_of% (fun v1 => ∀ (α β : ℝ) (h1 : ∀ x : ℝ, x ^ 2 + 12 * x + 35 = (x - α) * (x - β)), (α - 1) * (β - 1) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.4",
+  "lane": "cubic_sum",
+  "seed": 1,
+  "tool": "lean",
+  "question": "If $x+y=-2$, $xy=-15$, find $x^3+y^3$.",
+  "guess": "−98",
+  "op_line": "symmetric_from_sum_product(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (x y : ℝ) (h1 : x + y = -2) (h2 : x * y = -15) : x ^ 3 + y ^ 3 = -98 := by\n  rw [show x ^ 3 + y ^ 3 = (x + y) ^ 3 - 3 * (x + y) * (x * y) by ring, h1, h2]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (x y : ℝ) (h1 : x + y = -2) (h2 : x * y = -15), x ^ 3 + y ^ 3 = v1) → v1 = -98 := by\n  intro v1 h\n  exact (h 3 (-5) (by norm_num) (by norm_num)).symm.trans (t 3 (-5) (by norm_num) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (x y : ℝ) (h1 : x + y = -2) (h2 : x * y = -15), x ^ 3 + y ^ 3 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.6",
+  "lane": "radical_denominator",
+  "seed": 1,
+  "tool": "lean",
+  "question": "Simplify $\\frac{8}{\\sqrt{5}+\\sqrt{3}}$ by multiplying by the conjugate.",
+  "guess": "4(√5−√3)",
+  "op_line": "rationalize_conjugate(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : 8 / (√5 + √3) = -4 * √3 + 4 * √5 := by\n  have h1 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)\n  have h2 : √3 ^ 2 = 3 := Real.sq_sqrt (by norm_num)\n  rw [div_eq_iff (by positivity)]\n  linear_combination -4 * h1 + 4 * h2",
+  "checks": "theorem u : ∀ (v1 : ℝ), (8 / (√5 + √3) = v1) → v1 = -4 * √3 + 4 * √5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => 8 / (√5 + √3) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.7",
+  "lane": "factor_theorem_chain",
+  "seed": 5,
+  "tool": "lean",
+  "question": "For $P(x)=x^3+5x^2-x-5$, determine its integer roots.",
+  "guess": "{−5,−1,1}",
+  "op_line": "integer_root_set(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : {x : ℤ | x ^ 3 + 5 * x ^ 2 - x - 5 = 0} = {-5, -1, 1} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x + 5) * ((x + 1) * (x - 1)) = 0 := by linear_combination h1\n    simp only [mul_eq_zero] at h2\n    rcases h2 with h3 | h3 | h3\n    · left; linarith\n    · right; left; linarith\n    · right; right; linarith\n  · rintro (rfl | rfl | rfl) <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : Set ℤ), ({x : ℤ | x ^ 3 + 5 * x ^ 2 - x - 5 = 0} = v1) → v1 = {-5, -1, 1} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℤ | x ^ 3 + 5 * x ^ 2 - x - 5 = 0} = v1) = ((Set ℤ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.7",
+  "lane": "root_multiplicity_taxonomy",
+  "seed": 7,
+  "tool": "lean",
+  "question": "Classify the integer roots and multiplicities of $P(x)=x^3+3x^2-4$.",
+  "guess": "−2 multiplicity 2; 1 multiplicity 1",
+  "op_line": "root_multiplicities(m1)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (Polynomial.X ^ 3 + 3 * Polynomial.X ^ 2 - 4 : Polynomial ℤ).roots = {-2, -2, 1} := by\n  have h1 : (Polynomial.X ^ 3 + 3 * Polynomial.X ^ 2 - 4 : Polynomial ℤ) = (({-2, -2, 1} : Multiset ℤ).map fun (a : ℤ) => Polynomial.X - Polynomial.C a).prod := by\n    simp\n    ring\n  rw [h1, Polynomial.roots_multiset_prod_X_sub_C]",
+  "checks": "theorem u : ∀ (v1 : ℤ) (v2 : ℤ), ((Polynomial.X ^ 3 + 3 * Polynomial.X ^ 2 - 4 : Polynomial ℤ).roots = {v1, v1, v2}) → v1 = -2 ∧ v2 = 1 := by\n  intro v1 v2 h\n  have h1 : ({v1, v1, v2} : Multiset ℤ) = {-2, -2, 1} := h.symm.trans t\n  have h2 : v1 ∈ ({-2, -2, 1} : Multiset ℤ) := h1 ▸ by simp\n  have h3 : v2 ∈ ({-2, -2, 1} : Multiset ℤ) := h1 ▸ by simp\n  simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at h2 h3\n  rcases h2 with rfl | rfl | rfl <;> rcases h3 with rfl | rfl | rfl <;> first | exact ⟨rfl, rfl⟩ | (revert h1; decide)\ntheorem ht : type_of% (fun v1 v2 => (Polynomial.X ^ 3 + 3 * Polynomial.X ^ 2 - 4 : Polynomial ℤ).roots = {v1, v1, v2}) = (ℤ → ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.8",
+  "lane": "reciprocal_cube",
+  "seed": 5,
+  "tool": "lean",
+  "question": "Do not solve for $x$; derive $x^3+1/x^3$ from $x+1/x=93$.",
+  "guess": "804,078",
+  "op_line": "search('^Do not solve', q) => reciprocal_power(m3, m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (x : ℝ) (h1 : x + 1 / x = 93) : x ^ 3 + 1 / x ^ 3 = 804078 := by\n  have h2 : x ≠ 0 := by\n    rintro rfl\n    norm_num at h1\n  rw [show x ^ 3 + 1 / x ^ 3 = (x + 1 / x) ^ 3 - 3 * (x + 1 / x) by field_simp; ring, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (x : ℝ) (h1 : x + 1 / x = 93), x ^ 3 + 1 / x ^ 3 = v1) → v1 = 804078 := by\n  intro v1 h\n  obtain ⟨r, h3⟩ : ∃ r : ℝ, r = (93 - √8645) / 2 := ⟨_, rfl⟩\n  have h4 : r ^ 2 - 93 * r + 1 = 0 := by\n    rw [h3]\n    linear_combination (1 / 4) * Real.sq_sqrt (show (0 : ℝ) ≤ 8645 by norm_num)\n  have h5 : r ≠ 0 := by\n    rintro rfl\n    norm_num at h4\n  have h6 : r + 1 / r = 93 := by\n    field_simp\n    linear_combination h4\n  exact (h r h6).symm.trans (t r h6)\ntheorem ht : type_of% (fun v1 => ∀ (x : ℝ) (h1 : x + 1 / x = 93), x ^ 3 + 1 / x ^ 3 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.8",
+  "lane": "reciprocal_cube",
+  "seed": 12,
+  "tool": "lean",
+  "question": "If $x+1/x=-31$ ($x\\ne0$), find $x^3+1/x^3$.",
+  "guess": "−29,698",
+  "op_line": "reciprocal_power_ne(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (x : ℝ) (h1 : x + 1 / x = -31) (h2 : x ≠ 0) : x ^ 3 + 1 / x ^ 3 = -29698 := by\n  rw [show x ^ 3 + 1 / x ^ 3 = (x + 1 / x) ^ 3 - 3 * (x + 1 / x) by field_simp; ring, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (x : ℝ) (h1 : x + 1 / x = -31) (h2 : x ≠ 0), x ^ 3 + 1 / x ^ 3 = v1) → v1 = -29698 := by\n  intro v1 h\n  obtain ⟨r, h3⟩ : ∃ r : ℝ, r = (-31 - √957) / 2 := ⟨_, rfl⟩\n  have h4 : r ^ 2 - -31 * r + 1 = 0 := by\n    rw [h3]\n    linear_combination (1 / 4) * Real.sq_sqrt (show (0 : ℝ) ≤ 957 by norm_num)\n  have h5 : r ≠ 0 := by\n    rintro rfl\n    norm_num at h4\n  have h6 : r + 1 / r = -31 := by\n    field_simp\n    linear_combination h4\n  exact (h r h6 h5).symm.trans (t r h6 h5)\ntheorem ht : type_of% (fun v1 => ∀ (x : ℝ) (h1 : x + 1 / x = -31) (h2 : x ≠ 0), x ^ 3 + 1 / x ^ 3 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "12.9",
+  "lane": "alternate",
+  "seed": 9,
+  "tool": "lean",
+  "question": "In the identity $(x+1)(3x+6)-8=Ax^2+Bx+C$, compute $A+B+C$.",
+  "guess": "10",
+  "op_line": "coefficient_sum(m1, m2)",
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (A B C : ℝ) (h1 : ∀ x : ℝ, (x + 1) * (3 * x + 6) - 8 = A * x ^ 2 + B * x + C) : A + B + C = 10 := by\n  linear_combination -h1 1",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C : ℝ) (h1 : ∀ x : ℝ, (x + 1) * (3 * x + 6) - 8 = A * x ^ 2 + B * x + C), A + B + C = v1) → v1 = 10 := by\n  intro v1 h\n  exact (h 3 9 (-2) fun (x : ℝ) => by ring).symm.trans (t 3 9 (-2) fun (x : ℝ) => by ring)\ntheorem ht : type_of% (fun v1 => ∀ (A B C : ℝ) (h1 : ∀ x : ℝ, (x + 1) * (3 * x + 6) - 8 = A * x ^ 2 + B * x + C), A + B + C = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "7.1",
+  "lane": "strategy_substitution_7_1",
+  "seed": 2,
+  "tool": "python",
+  "question": "Over the reals, solve for the unknown in $(x + 18)² = 0$?",
+  "guess": "x = −18",
+  "op_line": "search('real', q) => solution_set(m1, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.solveset(sympy.Eq((x + 18) ** 2, 0), x, sympy.S.Reals))"
+ },
+ {
+  "stage": "7.1",
+  "lane": "strategy_substitution_7_1",
+  "seed": 6,
+  "tool": "python",
+  "question": "Determine the value in $(x + 24)² − 7(x + 24) + 10 = 0$?",
+  "guess": "x = −22, −19",
+  "op_line": "roots(m1, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.solve((x + 24) ** 2 - 7 * (x + 24) + 10, x))"
+ },
+ {
+  "stage": "7.1",
+  "lane": "strategy_substitution_7_1",
+  "seed": 14,
+  "tool": "python",
+  "question": "Real $x$ satisfies $(x + 9)² + 199(x + 9) + 9,900 = 0$. Determine the complete solution set?",
+  "guess": "x = −109, −108",
+  "op_line": "search('^[^$]*\\\\$[a-z]\\\\$', q) => solution_set(m2, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.Eq((x + 9) ** 2 + 199 * (x + 9) + 9900, 0).as_set())"
+ },
+ {
+  "stage": "7.1",
+  "lane": "strategy_substitution_square_reject_7_1",
+  "seed": 9,
+  "tool": "python",
+  "question": "Suppose $((x + 1,000)²)² + 984((x + 1,000)²) − 16,000 = 0$, list every real $x$.",
+  "guess": "x = −1,004, −996",
+  "op_line": "solution_set(m1, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.solveset(sympy.Eq(((x + 1000) ** 2) ** 2 + 984 * (x + 1000) ** 2 - 16000, 0), x, sympy.S.Reals))"
+ },
+ {
+  "stage": "7.2",
+  "lane": "hidden_factorization_7_2",
+  "seed": 2,
+  "tool": "python",
+  "question": "Given that $(x + 19)(x) = 0$, list every real $x$.",
+  "guess": "x = −19, 0",
+  "op_line": "search('real', q) => solution_set(m1, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.Eq((x + 19) * x, 0).as_set())"
+ },
+ {
+  "stage": "7.2",
+  "lane": "hidden_factorization_7_2",
+  "seed": 6,
+  "tool": "python",
+  "question": "What is the set of real $x$ with $(x)(x − 1) = 1,000(x)$?",
+  "guess": "x = 0, 1,001",
+  "op_line": "search('^[^$]*\\\\$[a-z]\\\\$', q) => solution_set(m2, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.solveset(sympy.Eq(x * (x - 1), 1000 * x), x, sympy.S.Reals))"
+ },
+ {
+  "stage": "7.2",
+  "lane": "hidden_factorization_7_2",
+  "seed": 14,
+  "tool": "python",
+  "question": "Find the solution to $(x − 1)(x + 1) = −9(x − 1)$?",
+  "guess": "x = −10, 1",
+  "op_line": "roots(m1, v1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.solve((x - 1) * (x + 1) + 9 * (x - 1), x))"
+ },
+ {
+  "stage": "7.3",
+  "lane": "symmetric_expression_7_3",
+  "seed": 1,
+  "tool": "python",
+  "question": "The pair $x,y$ has sum $4$ and product $0$. Obtain the value of $x³ + y³$?",
+  "guess": "64",
+  "op_line": "search('has sum', q) => symmetric_value_sp(m4, m2, m3)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\na, b = sympy.solve([sympy.Eq(x + y, 4), sympy.Eq(x * y, 0)], [x, y])[0]\nprint(sympy.simplify((x ** 3 + y ** 3).subs({x: a, y: b})))"
+ },
+ {
+  "stage": "7.3",
+  "lane": "symmetric_expression_7_3",
+  "seed": 2,
+  "tool": "python",
+  "question": "Discover the value of $x² + y²$ when $x + y = −28$ and $xy = 195$?",
+  "guess": "394",
+  "op_line": "search('value of \\\\$[^$]*\\\\$ when', q) => symmetric_value(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nprint(sympy.expand((x ** 2 + y ** 2).subs(sympy.solve([sympy.Eq(x + y, -28), sympy.Eq(x * y, 195)], [x, y], dict=True)[0])))"
+ },
+ {
+  "stage": "7.3",
+  "lane": "symmetric_expression_7_3",
+  "seed": 3,
+  "tool": "python",
+  "question": "If $x + y = −32$ and $xy = 256$, what exactly does $x² + y²$ equal?",
+  "guess": "512",
+  "op_line": "symmetric_value(m3, m1, m2)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\na, b = sympy.solve([sympy.Eq(x + y, -32), sympy.Eq(x * y, 256)], [x, y])[0]\nprint(sympy.simplify((x ** 2 + y ** 2).subs({x: a, y: b})))"
+ },
+ {
+  "stage": "7.3",
+  "lane": "symmetric_expression_7_3",
+  "seed": 4,
+  "tool": "python",
+  "question": "When the sum of $x$ and $y$ is $200$ while their product is $10,000$, discover the value of $(x − y)²$?",
+  "guess": "0",
+  "op_line": "search('the sum of', q) => symmetric_value_sp(m5, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nprint(sympy.expand(((x - y) ** 2).subs(sympy.solve([sympy.Eq(x + y, 200), sympy.Eq(x * y, 10000)], [x, y], dict=True)[0])))"
+ },
+ {
+  "stage": "7.3",
+  "lane": "symmetric_expression_7_3",
+  "seed": 9,
+  "tool": "python",
+  "question": "Real numbers $x,y$ satisfy $x + y = −19$ and $xy = 90$. Derive the value of $x² + y²$?",
+  "guess": "181",
+  "op_line": "search('^Real numbers', q) => symmetric_value(m4, m2, m3)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nprint(sympy.expand((x ** 2 + y ** 2).subs(sympy.solve([sympy.Eq(x + y, -19), sympy.Eq(x * y, 90)], [x, y], dict=True)[0])))"
+ },
+ {
+  "stage": "7.4",
+  "lane": "vieta_transform_7_4",
+  "seed": 2,
+  "tool": "python",
+  "question": "The roots of $x² + 8x = 0$ are $α$ and $β$. Discover the monic quadratic with roots $1/(α − 1,000)$ and $1/(β − 1,000)$?",
+  "guess": "z² + 251/126,000z + 1/1,008,000 = 0",
+  "op_line": "search('roots of \\\\$[^$]*\\\\$ are', q) => root_image_equation(m1, m4, m5)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, z = sympy.symbols('x z')\nr1, r2 = sympy.roots(x ** 2 + 8 * x, x, multiple=True)\nprint(sympy.Eq(sympy.expand((z - 1 / (r1 - 1000)) * (z - 1 / (r2 - 1000))), 0))"
+ },
+ {
+  "stage": "7.4",
+  "lane": "vieta_transform_7_4",
+  "seed": 6,
+  "tool": "python",
+  "question": "Let $α,β$ be roots of $x² + 1,010x + 10,000 = 0$. What is the monic equation with roots $1/(α − 10)$ and $1/(β − 10)$?",
+  "guess": "z² + 103/2,020z + 1/20,200 = 0",
+  "op_line": "root_image_equation(m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, z = sympy.symbols('x z')\nr1, r2 = sympy.roots(x ** 2 + 1010 * x + 10000, x, multiple=True)\nprint(sympy.Eq(sympy.expand((z - 1 / (r1 - 10)) * (z - 1 / (r2 - 10))), 0))"
+ },
+ {
+  "stage": "7.4",
+  "lane": "vieta_transform_7_4",
+  "seed": 14,
+  "tool": "python",
+  "question": "Determine the monic equation whose roots are $1/(α − 11)$ and $1/(β − 11)$, where $α,β$ are the roots of $x² − 110x + 1,000 = 0$?",
+  "guess": "z² + 88/89z − 1/89 = 0",
+  "op_line": "search('where \\\\$α,β\\\\$', q) => root_image_equation(m4, m1, m2)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, z = sympy.symbols('x z')\nr1, r2 = sympy.roots(x ** 2 - 110 * x + 1000, x, multiple=True)\nprint(sympy.Eq(sympy.expand((z - 1 / (r1 - 11)) * (z - 1 / (r2 - 11))), 0))"
+ },
+ {
+  "stage": "7.4",
+  "lane": "vieta_transform_7_4",
+  "seed": 29,
+  "tool": "python",
+  "question": "Suppose $x² − 1,999x + 999,000 = 0$ has roots $α,β$. Determine the monic equation with roots $1/(α − 9)$ and $1/(β − 9)$?",
+  "guess": "z² − 1,981/981,090z + 1/981,090 = 0",
+  "op_line": "search('has (nonzero )?roots \\\\$α,β\\\\$', q) => root_image_equation(m1, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, z = sympy.symbols('x z')\nr1, r2 = sympy.roots(x ** 2 - 1999 * x + 999000, x, multiple=True)\nprint(sympy.Eq(sympy.expand((z - 1 / (r1 - 9)) * (z - 1 / (r2 - 9))), 0))"
+ },
+ {
+  "stage": "7.4",
+  "lane": "vieta_transform_7_4",
+  "seed": 31,
+  "tool": "python",
+  "question": "If $α$ and $β$ are the roots of $x² − 99x − 100 = 0$, discover the monic equation whose roots are $1/(α + 5)$ and $1/(β + 5)$?",
+  "guess": "z² − 109/420z + 1/420 = 0",
+  "op_line": "search('\\\\$α\\\\$ and \\\\$β\\\\$ are the', q) => root_image_equation(m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, z = sympy.symbols('x z')\nprint(sympy.Eq(sympy.monic(sympy.resultant(x ** 2 - 99 * x - 100, z * (x + 5) - 1, x), z), 0))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_7_5",
+  "seed": 2,
+  "tool": "python",
+  "question": "Over all real $x$, discover the minimum of $x² − 60x + 900$?",
+  "guess": "min = 0 at x = 30",
+  "op_line": "search('^[^$]*\\\\$[a-z]\\\\$', q) => quadratic_min(m2)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nf = x ** 2 - 60 * x + 900\nm = sympy.minimum(f, x)\nprint((m, sympy.solve(sympy.Eq(f, m), x)[0]))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_7_5",
+  "seed": 6,
+  "tool": "python",
+  "question": "What is the minimum of $x² + 20x + 88$?",
+  "guess": "min = −12 at x = −10",
+  "op_line": "quadratic_min(m1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nf = x ** 2 + 20 * x + 88\np = sympy.solve(sympy.diff(f, x), x)[0]\nprint((f.subs(x, p), p))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_fixed_sum_product_7_5",
+  "seed": 9,
+  "tool": "python",
+  "question": "Derive the maximum of $xy$ when $x,y$ are real and $x + y = 1,000$?",
+  "guess": "max = 250,000 at x = y = 500",
+  "op_line": "search('when \\\\$', q) => max_product_fixed_sum(m1, m3)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nf = (x * y).subs(y, sympy.solve(sympy.Eq(x + y, 1000), y)[0])\np = sympy.solve(sympy.diff(f, x), x)[0]\nprint((f.subs(x, p), p))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_fixed_sum_product_7_5",
+  "seed": 12,
+  "tool": "python",
+  "question": "Figure out the greatest value of $xy$ subject to $x + y = 1$ with $x,y$ real?",
+  "guess": "max = 1/4 at x = y = 1/2",
+  "op_line": "search('subject to', q) => max_product_fixed_sum(m1, m2)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nf = (x * y).subs(y, sympy.solve(sympy.Eq(x + y, 1), y)[0])\nm = sympy.maximum(f, x)\nprint((m, sympy.solve(sympy.Eq(f, m), x)[0]))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_fixed_sum_product_7_5",
+  "seed": 24,
+  "tool": "python",
+  "question": "Real numbers $x,y$ have sum $−21$. Locate the maximum of $xy$?",
+  "guess": "max = 441/4 at x = y = −21/2",
+  "op_line": "search('^Real numbers', q) => max_product_fixed_sum(m3, m2)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nf = (x * y).subs(y, sympy.solve(sympy.Eq(x + y, -21), y)[0])\np = sympy.solve(sympy.diff(f, x), x)[0]\nprint((f.subs(x, p), p))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_fixed_sum_product_7_5",
+  "seed": 38,
+  "tool": "python",
+  "question": "Suppose $x + y = 6$ for real $x,y$, figure out the largest possible value of $xy$?",
+  "guess": "max = 9 at x = y = 3",
+  "op_line": "max_product_fixed_sum(m3, m1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nf = (x * y).subs(y, sympy.solve(sympy.Eq(x + y, 6), y)[0])\np = sympy.solve(sympy.diff(f, x), x)[0]\nprint((f.subs(x, p), p))"
+ },
+ {
+  "stage": "7.5",
+  "lane": "bounding_inequality_fixed_sum_product_7_5",
+  "seed": 133,
+  "tool": "python",
+  "question": "For real $x,y$ with $x + y = 29$, figure out the maximum of $xy$?",
+  "guess": "max = 841/4 at x = y = 29/2",
+  "op_line": "search('^For real', q) => max_product_fixed_sum(m3, m2)",
+  "outcome": "(value)",
+  "body": "import sympy\nx, y = sympy.symbols('x y')\nf = (x * y).subs(y, sympy.solve(sympy.Eq(x + y, 29), y)[0])\np = sympy.solve(sympy.diff(f, x), x)[0]\nprint((f.subs(x, p), p))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_7_7",
+  "seed": 2,
+  "tool": "python",
+  "question": "Given that $f(0)=0$, $f(x+y)=f(x)+f(y)+0xy$, and $f(1)=−13$ for nonnegative integers $x,y$, find $f(31)$?",
+  "guess": "−403",
+  "op_line": "search('\\\\$ for nonnegative integers \\\\$', q) => additive_recurrence(m1, m2, m3, m5)",
+  "outcome": "(value)",
+  "body": "v, x = (0, 0)\nwhile x < 31:\n    v += -13 + 0 * x\n    x += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_7_7",
+  "seed": 14,
+  "tool": "python",
+  "question": "On the nonnegative integers, $f(0)=0$, $f(x+y)=f(x)+f(y)+99xy$, and $f(1)=1,000$. Determine the value of $f(100)$?",
+  "guess": "590,050",
+  "op_line": "additive_recurrence(m1, m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.summation(1000 + 99 * x, (x, 0, 100 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_7_7",
+  "seed": 19,
+  "tool": "python",
+  "question": "For nonnegative integers $x,y$, $f(0)=0$, $f(x+y)=f(x)+f(y)−99xy$, and $f(1)=15$. Calculate $f(99)$?",
+  "guess": "−478,764",
+  "op_line": "search('^For nonnegative integers', q) => additive_recurrence(m2, m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "v, x = (0, 0)\nwhile x < 99:\n    v += 15 - 99 * x\n    x += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_7_7",
+  "seed": 32,
+  "tool": "python",
+  "question": "Let $f$ on $ℤ_{≥0}$ satisfy $f(0)=0$, $f(x+y)=f(x)+f(y)−1,000xy$, and $f(1)=10$. Figure out $f(9)$?",
+  "guess": "−35,910",
+  "op_line": "search('^Let \\\\$f\\\\$ on', q) => additive_recurrence(m3, m4, m5, m6)",
+  "outcome": "(value)",
+  "body": "v, x = (0, 0)\nwhile x < 9:\n    v += 10 - 1000 * x\n    x += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_7_7",
+  "seed": 67,
+  "tool": "python",
+  "question": "Calculate $f(2)$ for the function $f$ on $ℤ_{≥0}$ with $f(0)=0$, $f(x+y)=f(x)+f(y)−9xy$, and $f(1)=−1$?",
+  "guess": "−11",
+  "op_line": "search('^[^$]*\\\\$f\\\\([0-9,]+\\\\)\\\\$', q) => additive_recurrence(m4, m5, m6, m1)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.summation(-1 - 9 * x, (x, 0, 2 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_7_7",
+  "seed": 222,
+  "tool": "python",
+  "question": "A function $f$ on the nonnegative integers has $f(0)=0$, $f(x+y)=f(x)+f(y)−100xy$, and $f(1)=12$. Derive the value of $f(34)$?",
+  "guess": "−55,692",
+  "op_line": "search('function \\\\$f\\\\$ on the nonnegative integers has', q) => additive_recurrence(m2, m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "import sympy\nx = sympy.symbols('x')\nprint(sympy.summation(12 - 100 * x, (x, 0, 34 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_arithmetic_difference_7_7",
+  "seed": 1,
+  "tool": "python",
+  "question": "Obtain $f(1)$ for the function $f$ on $ℤ_{≥0}$ with $f(0)=−1,000$ and $f(n+1)-f(n)=0n−17$?",
+  "guess": "−1,017",
+  "op_line": "search('^[^$]*\\\\$f\\\\([0-9,]+\\\\)\\\\$', q) => difference_recurrence(m4, m5, m1)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(-1000 + sympy.summation(0 * n - 17, (n, 0, 1 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_arithmetic_difference_7_7",
+  "seed": 3,
+  "tool": "python",
+  "question": "A function $f$ on the nonnegative integers has $f(0)=100$ and $f(n+1)-f(n)=−100n+0$. Find the value of $f(2)$?",
+  "guess": "0",
+  "op_line": "search('function \\\\$f\\\\$ on the nonnegative integers has', q) => difference_recurrence(m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "v, n = (100, 0)\nwhile n < 2:\n    v += -100 * n + 0\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_arithmetic_difference_7_7",
+  "seed": 4,
+  "tool": "python",
+  "question": "On the nonnegative integers, $f(0)=−9$ and $f(n+1)-f(n)=−1,000n+1$. Figure out the value of $f(99)$?",
+  "guess": "−4,850,910",
+  "op_line": "difference_recurrence(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(-9 + sympy.summation(-1000 * n + 1, (n, 0, 99 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_arithmetic_difference_7_7",
+  "seed": 20,
+  "tool": "python",
+  "question": "For nonnegative integers $n$, $f(0)=0$ and $f(n+1)-f(n)=999n−1$. Locate $f(999)$?",
+  "guess": "498,001,500",
+  "op_line": "search('^For nonnegative integers', q) => difference_recurrence(m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(sympy.summation(999 * n - 1, (n, 0, 999 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_arithmetic_difference_7_7",
+  "seed": 21,
+  "tool": "python",
+  "question": "Given $f(0)=−16$ and $f(n+1)-f(n)=3n+14$ for nonnegative integers $n$, what is $f(1)$?",
+  "guess": "−2",
+  "op_line": "search('\\\\$ for nonnegative integers \\\\$', q) => difference_recurrence(m1, m2, m4)",
+  "outcome": "(value)",
+  "body": "v, n = (-16, 0)\nwhile n < 1:\n    v += 3 * n + 14\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_arithmetic_difference_7_7",
+  "seed": 22,
+  "tool": "python",
+  "question": "Let $f$ on $ℤ_{≥0}$ satisfy $f(0)=−1$ and $f(n+1)-f(n)=7n−1$. Discover $f(2)$?",
+  "guess": "4",
+  "op_line": "search('^Let \\\\$f\\\\$ on', q) => difference_recurrence(m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "v, n = (-1, 0)\nwhile n < 2:\n    v += 7 * n - 1\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_geometric_step_7_7",
+  "seed": 5,
+  "tool": "python",
+  "question": "For nonnegative integers $n$, $f(0)=−12$ and $f(n+1)=2f(n)+100$. Find $f(5)$?",
+  "guess": "2,716",
+  "op_line": "search('^For nonnegative integers', q) => affine_recurrence(m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "v, n = (-12, 0)\nwhile n < 5:\n    v = 2 * v + 100\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_geometric_step_7_7",
+  "seed": 6,
+  "tool": "python",
+  "question": "On the nonnegative integers, $f(0)=0$ and $f(n+1)=−2f(n)+3$. What is the value of $f(2)$?",
+  "guess": "−3",
+  "op_line": "affine_recurrence(m1, m2, m3)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(0 * (-2) ** 2 + sympy.summation(3 * (-2) ** n, (n, 0, 2 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_geometric_step_7_7",
+  "seed": 10,
+  "tool": "python",
+  "question": "Identify $f(1)$ for the function $f$ on $ℤ_{≥0}$ with $f(0)=6$ and $f(n+1)=−2f(n)+99$?",
+  "guess": "87",
+  "op_line": "search('^[^$]*\\\\$f\\\\([0-9,]+\\\\)\\\\$', q) => affine_recurrence(m4, m5, m1)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(6 * -2 + sympy.summation(99 * (-2) ** n, (n, 0, 1 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_geometric_step_7_7",
+  "seed": 17,
+  "tool": "python",
+  "question": "Provided $f(0)=−7$ and $f(n+1)=3f(n)+0$ for nonnegative integers $n$, figure out $f(10)$?",
+  "guess": "−413,343",
+  "op_line": "search('\\\\$ for nonnegative integers \\\\$', q) => affine_recurrence(m1, m2, m4)",
+  "outcome": "(value)",
+  "body": "v, n = (-7, 0)\nwhile n < 10:\n    v = 3 * v + 0\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_geometric_step_7_7",
+  "seed": 29,
+  "tool": "python",
+  "question": "Let $f$ on $ℤ_{≥0}$ satisfy $f(0)=999$ and $f(n+1)=−2f(n)+0$. Determine $f(3)$?",
+  "guess": "−7,992",
+  "op_line": "search('^Let \\\\$f\\\\$ on', q) => affine_recurrence(m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "v, n = (999, 0)\nwhile n < 3:\n    v = -2 * v + 0\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_geometric_step_7_7",
+  "seed": 34,
+  "tool": "python",
+  "question": "A function $f$ on the nonnegative integers has $f(0)=9$ and $f(n+1)=2f(n)−9$. Derive the value of $f(1)$?",
+  "guess": "9",
+  "op_line": "search('function \\\\$f\\\\$ on the nonnegative integers has', q) => affine_recurrence(m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(9 * 2 + sympy.summation(-9 * 2 ** n, (n, 0, 1 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_parity_step_7_7",
+  "seed": 11,
+  "tool": "python",
+  "question": "For nonnegative integers $n$, $f(0)=0$, $f(1)=0$, and $f(n+2)=f(n)−1$. Calculate $f(18)$?",
+  "guess": "−9",
+  "op_line": "search('^For nonnegative integers', q) => step_two_recurrence(m2, m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "print({0: 0, 1: 0}[18 % 2] + 18 // 2 * -1)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_parity_step_7_7",
+  "seed": 24,
+  "tool": "python",
+  "question": "On the nonnegative integers, $f(0)=−11$, $f(1)=−9$, and $f(n+2)=f(n)+9$. Locate the value of $f(1,000)$?",
+  "guess": "4,489",
+  "op_line": "step_two_recurrence(m1, m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "print({0: -11, 1: -9}[1000 % 2] + 1000 // 2 * 9)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_parity_step_7_7",
+  "seed": 27,
+  "tool": "python",
+  "question": "When $f(0)=1$, $f(1)=3$, and $f(n+2)=f(n)+1$ for nonnegative integers $n$, calculate $f(11)$?",
+  "guess": "8",
+  "op_line": "search('\\\\$ for nonnegative integers \\\\$', q) => step_two_recurrence(m1, m2, m3, m5)",
+  "outcome": "(value)",
+  "body": "print({0: 1, 1: 3}[11 % 2] + 11 // 2)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_parity_step_7_7",
+  "seed": 41,
+  "tool": "python",
+  "question": "A function $f$ on the nonnegative integers has $f(0)=100$, $f(1)=−9$, and $f(n+2)=f(n)+2$. Figure out the value of $f(999)$?",
+  "guess": "989",
+  "op_line": "search('function \\\\$f\\\\$ on the nonnegative integers has', q) => step_two_recurrence(m2, m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "v, n = ({0: 100, 1: -9}[999 % 2], 999 % 2)\nwhile n < 999:\n    v = v + 2\n    n += 2\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_parity_step_7_7",
+  "seed": 63,
+  "tool": "python",
+  "question": "Determine $f(1,000)$ for the function $f$ on $ℤ_{≥0}$ with $f(0)=10$, $f(1)=20$, and $f(n+2)=f(n)−6$?",
+  "guess": "−2,990",
+  "op_line": "search('^[^$]*\\\\$f\\\\([0-9,]+\\\\)\\\\$', q) => step_two_recurrence(m4, m5, m6, m1)",
+  "outcome": "(value)",
+  "body": "v, n = ({0: 10, 1: 20}[1000 % 2], 1000 % 2)\nwhile n < 1000:\n    v = v - 6\n    n += 2\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_parity_step_7_7",
+  "seed": 65,
+  "tool": "python",
+  "question": "Let $f$ on $ℤ_{≥0}$ satisfy $f(0)=0$, $f(1)=−1$, and $f(n+2)=f(n)−6$. Calculate $f(99)$?",
+  "guess": "−295",
+  "op_line": "search('^Let \\\\$f\\\\$ on', q) => step_two_recurrence(m3, m4, m5, m6)",
+  "outcome": "(value)",
+  "body": "v, n = ({0: 0, 1: -1}[99 % 2], 99 % 2)\nwhile n < 99:\n    v = v - 6\n    n += 2\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_second_difference_7_7",
+  "seed": 7,
+  "tool": "python",
+  "question": "For nonnegative integers $n$, $f(0)=0$, $f(1)=7$, and $f(n+2)-2f(n+1)+f(n)=−6$. Identify $f(1,000)$?",
+  "guess": "−2,990,000",
+  "op_line": "search('^For nonnegative integers', q) => second_difference_recurrence(m2, m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "v, d, n = (0, 7, 0)\nwhile n < 1000:\n    v += d\n    d += -6\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_second_difference_7_7",
+  "seed": 13,
+  "tool": "python",
+  "question": "Let $f$ on $ℤ_{≥0}$ satisfy $f(0)=−1,000$, $f(1)=99$, and $f(n+2)-2f(n+1)+f(n)=−10$. Determine $f(17)$?",
+  "guess": "16,323",
+  "op_line": "search('^Let \\\\$f\\\\$ on', q) => second_difference_recurrence(m3, m4, m5, m6)",
+  "outcome": "(value)",
+  "body": "v, d, n = (-1000, 99 + 1000, 0)\nwhile n < 17:\n    v += d\n    d += -10\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_second_difference_7_7",
+  "seed": 16,
+  "tool": "python",
+  "question": "Obtain $f(4)$ for the function $f$ on $ℤ_{≥0}$ with $f(0)=−6$, $f(1)=−10$, and $f(n+2)-2f(n+1)+f(n)=3$?",
+  "guess": "−4",
+  "op_line": "search('^[^$]*\\\\$f\\\\([0-9,]+\\\\)\\\\$', q) => second_difference_recurrence(m4, m5, m6, m1)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(-6 + sympy.summation(-10 + 6 + 3 * n, (n, 0, 4 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_second_difference_7_7",
+  "seed": 45,
+  "tool": "python",
+  "question": "A function $f$ on the nonnegative integers has $f(0)=−10$, $f(1)=−16$, and $f(n+2)-2f(n+1)+f(n)=0$. Derive the value of $f(2)$?",
+  "guess": "−22",
+  "op_line": "search('function \\\\$f\\\\$ on the nonnegative integers has', q) => second_difference_recurrence(m2, m3, m4, m5)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(-10 + sympy.summation(-16 + 10 + 0 * n, (n, 0, 2 - 1)))"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_second_difference_7_7",
+  "seed": 60,
+  "tool": "python",
+  "question": "Provided $f(0)=999$, $f(1)=0$, and $f(n+2)-2f(n+1)+f(n)=−999$ for nonnegative integers $n$, find $f(9)$?",
+  "guess": "−43,956",
+  "op_line": "search('\\\\$ for nonnegative integers \\\\$', q) => second_difference_recurrence(m1, m2, m3, m5)",
+  "outcome": "(value)",
+  "body": "v, d, n = (999, 0 - 999, 0)\nwhile n < 9:\n    v += d\n    d += -999\n    n += 1\nprint(v)"
+ },
+ {
+  "stage": "7.7",
+  "lane": "functional_equation_second_difference_7_7",
+  "seed": 80,
+  "tool": "python",
+  "question": "On the nonnegative integers, $f(0)=0$, $f(1)=99$, and $f(n+2)-2f(n+1)+f(n)=−1,000$. Determine the value of $f(10)$?",
+  "guess": "−44,010",
+  "op_line": "second_difference_recurrence(m1, m2, m3, m4)",
+  "outcome": "(value)",
+  "body": "import sympy\nn = sympy.symbols('n')\nprint(sympy.summation(99 - 1000 * n, (n, 0, 10 - 1)))"
+ }
+]

@@ -1,0 +1,4 @@
+# Reviewed pairs of Lean value ops that give one value from the same question numbers but state two concepts
+# (scripts/trace_design/check_op_concepts.py --allow). One line per pair: OP_A OP_B reason.
+affine_value_data step_recurrence_value f(k) = ak + b of a stated affine f, against f(k) = c + dk of a recurrence f(x+1) = f(x) + d, f(0) = c (17.x): one value function, two statements of two different givens
+triangle_area2 incidence_value twice a triangle's area from its six vertex coordinates, against l(P) = ax + by + cz of a homogeneous line l = (a,b,c) and point P = [x:y:z] (64.1, W-G63): the probe row (0,0),(5,0),(0,7) gives 35 for both only because (0,0,5)·(0,0,7) = 35; one reads two triangles' vertices, the other a line and a point

@@ -1,0 +1,26 @@
+[collect] 1/1124 stages, 0s, errors=0
+[collect] 51/1124 stages, 0s, errors=0
+[collect] 101/1124 stages, 1s, errors=0
+[collect] 151/1124 stages, 1s, errors=0
+[collect] 201/1124 stages, 1s, errors=0
+[collect] 251/1124 stages, 1s, errors=0
+[collect] 301/1124 stages, 2s, errors=0
+[collect] 351/1124 stages, 2s, errors=0
+[collect] 401/1124 stages, 2s, errors=0
+[collect] 451/1124 stages, 2s, errors=0
+[collect] 501/1124 stages, 3s, errors=0
+[collect] 551/1124 stages, 3s, errors=0
+[collect] 601/1124 stages, 3s, errors=0
+[collect] 651/1124 stages, 4s, errors=0
+[collect] 701/1124 stages, 4s, errors=0
+[collect] 751/1124 stages, 4s, errors=0
+[collect] 801/1124 stages, 5s, errors=0
+[collect] 851/1124 stages, 5s, errors=0
+[collect] 901/1124 stages, 5s, errors=0
+[collect] 951/1124 stages, 5s, errors=0
+[collect] 1001/1124 stages, 5s, errors=0
+[collect] 1051/1124 stages, 6s, errors=0
+[collect] 1101/1124 stages, 6s, errors=0
+[ir_bridge] dropped 1346 record(s) whose derivation does not follow from the question (convert_gsm8k.py operand grounding)
+[ir_bridge] dropped 15 record(s) whose natural view exceeds the 512-token ceiling
+[collect] wrote ignored/batching/lengths.json: stages=1124 records=26976 errors=0 p50=178 p90=309 p99=450 max=497

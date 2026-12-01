@@ -1,0 +1,647 @@
+[
+ {
+  "stage": "13.9",
+  "lane": "distractor",
+  "seed": 2,
+  "question": "Use weighted AM-GM to minimize $2x + 18/x$ for positive $x$.",
+  "answer": "12",
+  "op_line": 5,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 2 * x + 18 / x} 12 := by\n  refine ⟨⟨3, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, rfl⟩\n  field_simp\n  nlinarith [sq_nonneg (x - 3)]",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 2 * x + 18 / x} v1) → v1 = 12 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 2 * x + 18 / x} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.9",
+  "lane": "edge",
+  "seed": 3,
+  "question": "For positive $x,y$ with product $147$, minimize $3x+y$.",
+  "answer": "42",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 147 ∧ v = 3 * x + y} 42 := by\n  refine ⟨⟨7, 21, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, h1, h2, h3, rfl⟩\n  nlinarith [sq_nonneg (3 * x - y)]",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 147 ∧ v = 3 * x + y} v1) → v1 = 42 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 147 ∧ v = 3 * x + y} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.9",
+  "lane": "edge",
+  "seed": 4,
+  "question": "For $x>0$, find the minimum of $5x + 405/x$.",
+  "answer": "90",
+  "op_line": 4,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 5 * x + 405 / x} 90 := by\n  refine ⟨⟨9, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, rfl⟩\n  field_simp\n  nlinarith [sq_nonneg (x - 9)]",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 5 * x + 405 / x} v1) → v1 = 90 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 5 * x + 405 / x} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.9",
+  "lane": "boundary",
+  "seed": 5,
+  "question": "Minimize $4x+y$ subject to $x,y>0$ and $xy=16$.",
+  "answer": "16",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 16 ∧ v = 4 * x + y} 16 := by\n  refine ⟨⟨2, 8, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, h1, h2, h3, rfl⟩\n  nlinarith [sq_nonneg (4 * x - y)]",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 16 ∧ v = 4 * x + y} v1) → v1 = 16 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 16 ∧ v = 4 * x + y} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.9",
+  "lane": "distractor",
+  "seed": 6,
+  "question": "For $x,y>0$ with $xy=162$, find the minimum of $2x+y$.",
+  "answer": "36",
+  "op_line": 3,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 162 ∧ v = 2 * x + y} 36 := by\n  refine ⟨⟨9, 18, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, h1, h2, h3, rfl⟩\n  nlinarith [sq_nonneg (2 * x - y)]",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 162 ∧ v = 2 * x + y} v1) → v1 = 36 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 162 ∧ v = 2 * x + y} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.9",
+  "lane": "equality",
+  "seed": 25,
+  "question": "Find the sharp lower bound of $2x+y$ under the constraint $xy=50$ ($x,y>0$).",
+  "answer": "20",
+  "op_line": 2,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 50 ∧ v = 2 * x + y} 20 := by\n  refine ⟨⟨5, 10, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, h1, h2, h3, rfl⟩\n  nlinarith [sq_nonneg (2 * x - y)]",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 50 ∧ v = 2 * x + y} v1) → v1 = 20 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, 0 < x ∧ 0 < y ∧ x * y = 50 ∧ v = 2 * x + y} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.10",
+  "lane": "edge",
+  "seed": 1,
+  "question": "For $a=4$, $b=4$, $x=8$, $y=2$ ($x,y>0$), compute the Cauchy gap $(a^2/x+b^2/y)(x+y)-(a+b)^2$.",
+  "answer": "36",
+  "op_line": 2,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : ((4 : ℚ) ^ 2 / 8 + 4 ^ 2 / 2) * (8 + 2) - (4 + 4) ^ 2 = 36 := by\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (((4 : ℚ) ^ 2 / 8 + 4 ^ 2 / 2) * (8 + 2) - (4 + 4) ^ 2 = v1) → v1 = 36 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((4 : ℚ) ^ 2 / 8 + 4 ^ 2 / 2) * (8 + 2) - (4 + 4) ^ 2 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.10",
+  "lane": "distractor",
+  "seed": 2,
+  "question": "Compute the Cauchy-Schwarz slack $(a^2/x+b^2/y)(x+y)-(a+b)^2$ at $a=2$, $b=6$, $x=4$, $y=6$.",
+  "answer": "6",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : ((2 : ℚ) ^ 2 / 4 + 6 ^ 2 / 6) * (4 + 6) - (2 + 6) ^ 2 = 6 := by\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (((2 : ℚ) ^ 2 / 4 + 6 ^ 2 / 6) * (4 + 6) - (2 + 6) ^ 2 = v1) → v1 = 6 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((2 : ℚ) ^ 2 / 4 + 6 ^ 2 / 6) * (4 + 6) - (2 + 6) ^ 2 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.10",
+  "lane": "boundary",
+  "seed": 10,
+  "question": "For $x,y>0$ with $a=4$, $b=4$, $x=1$, $y=1$, find $(a^2/x+b^2/y)(x+y)-(a+b)^2$.",
+  "answer": "0",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : ((4 : ℚ) ^ 2 / 1 + 4 ^ 2 / 1) * (1 + 1) - (4 + 4) ^ 2 = 0 := by\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (((4 : ℚ) ^ 2 / 1 + 4 ^ 2 / 1) * (1 + 1) - (4 + 4) ^ 2 = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((4 : ℚ) ^ 2 / 1 + 4 ^ 2 / 1) * (1 + 1) - (4 + 4) ^ 2 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.10",
+  "lane": "equality",
+  "seed": 11,
+  "question": "With $a=2$, $b=2$, $x=4$, $y=2$, evaluate $(a^2/x+b^2/y)(x+y)-(a+b)^2$.",
+  "answer": "2",
+  "op_line": 3,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : ((2 : ℚ) ^ 2 / 4 + 2 ^ 2 / 2) * (4 + 2) - (2 + 2) ^ 2 = 2 := by\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (((2 : ℚ) ^ 2 / 4 + 2 ^ 2 / 2) * (4 + 2) - (2 + 2) ^ 2 = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((2 : ℚ) ^ 2 / 4 + 2 ^ 2 / 2) * (4 + 2) - (2 + 2) ^ 2 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.11",
+  "lane": "edge",
+  "seed": 1,
+  "question": "For the convex $f(x)=x^2$ with $p=-7$, $q=3$, compute the Jensen gap $(f(p)+f(q))/2-f((p+q)/2)$.",
+  "answer": "25",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℚ → ℚ) (h1 : f = fun x : ℚ => x ^ 2) : (f (-7) + f 3) / 2 - f ((-7 + 3) / 2) = 25 := by\n  subst h1\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (∀ (f : ℚ → ℚ) (h1 : f = fun x : ℚ => x ^ 2), (f (-7) + f 3) / 2 - f ((-7 + 3) / 2) = v1) → v1 = 25 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℚ → ℚ) (h1 : f = fun x : ℚ => x ^ 2), (f (-7) + f 3) / 2 - f ((-7 + 3) / 2) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.11",
+  "lane": "distractor",
+  "seed": 6,
+  "question": "Compute the midpoint-convexity gap of $f(x)=x^2$ at $p=-7$, $q=9$.",
+  "answer": "64",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℚ → ℚ) (h1 : f = fun x : ℚ => x ^ 2) : (f (-7) + f 9) / 2 - f ((-7 + 9) / 2) = 64 := by\n  subst h1\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (∀ (f : ℚ → ℚ) (h1 : f = fun x : ℚ => x ^ 2), (f (-7) + f 9) / 2 - f ((-7 + 9) / 2) = v1) → v1 = 64 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℚ → ℚ) (h1 : f = fun x : ℚ => x ^ 2), (f (-7) + f 9) / 2 - f ((-7 + 9) / 2) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.12",
+  "lane": "edge",
+  "seed": 1,
+  "question": "Find $S = x(x-y)(x-z)+y(y-x)(y-z)+z(z-x)(z-y)$ when $(x,y,z)=(1,2,0)$.",
+  "answer": "3",
+  "op_line": 2,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (1 : ℤ) * (1 - 2) * (1 - 0) + 2 * (2 - 1) * (2 - 0) + 0 * (0 - 1) * (0 - 2) = 3 := by\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), ((1 : ℤ) * (1 - 2) * (1 - 0) + 2 * (2 - 1) * (2 - 0) + 0 * (0 - 1) * (0 - 2) = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (1 : ℤ) * (1 - 2) * (1 - 0) + 2 * (2 - 1) * (2 - 0) + 0 * (0 - 1) * (0 - 2) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.12",
+  "lane": "distractor",
+  "seed": 2,
+  "question": "For $(x,y,z)=(0,7,6)$, compute $S = x(x-y)(x-z)+y(y-x)(y-z)+z(z-x)(z-y)$.",
+  "answer": "13",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (0 : ℤ) * (0 - 7) * (0 - 6) + 7 * (7 - 0) * (7 - 6) + 6 * (6 - 0) * (6 - 7) = 13 := by\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), ((0 : ℤ) * (0 - 7) * (0 - 6) + 7 * (7 - 0) * (7 - 6) + 6 * (6 - 0) * (6 - 7) = v1) → v1 = 13 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (0 : ℤ) * (0 - 7) * (0 - 6) + 7 * (7 - 0) * (7 - 6) + 6 * (6 - 0) * (6 - 7) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.12",
+  "lane": "edge",
+  "seed": 4,
+  "question": "Let $S = x(x-y)(x-z)+y(y-x)(y-z)+z(z-x)(z-y)$. Compute $S$ at $(x,y,z)=(6,3,1)$.",
+  "answer": "82",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (6 : ℤ) * (6 - 3) * (6 - 1) + 3 * (3 - 6) * (3 - 1) + 1 * (1 - 6) * (1 - 3) = 82 := by\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), ((6 : ℤ) * (6 - 3) * (6 - 1) + 3 * (3 - 6) * (3 - 1) + 1 * (1 - 6) * (1 - 3) = v1) → v1 = 82 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (6 : ℤ) * (6 - 3) * (6 - 1) + 3 * (3 - 6) * (3 - 1) + 1 * (1 - 6) * (1 - 3) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.13",
+  "lane": "edge",
+  "seed": 1,
+  "question": "Find $q = a^2+b^2+c^2-ab-bc-ca$ when $(a,b,c)=(1,4,1)$.",
+  "answer": "9",
+  "op_line": 2,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (1 : ℤ) ^ 2 + 4 ^ 2 + 1 ^ 2 - 1 * 4 - 4 * 1 - 1 * 1 = 9 := by\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), ((1 : ℤ) ^ 2 + 4 ^ 2 + 1 ^ 2 - 1 * 4 - 4 * 1 - 1 * 1 = v1) → v1 = 9 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (1 : ℤ) ^ 2 + 4 ^ 2 + 1 ^ 2 - 1 * 4 - 4 * 1 - 1 * 1 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.13",
+  "lane": "distractor",
+  "seed": 2,
+  "question": "For $(a,b,c)=(0,1,1)$, evaluate $q = a^2+b^2+c^2-ab-bc-ca$.",
+  "answer": "1",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (0 : ℤ) ^ 2 + 1 ^ 2 + 1 ^ 2 - 0 * 1 - 1 * 1 - 1 * 0 = 1 := by\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), ((0 : ℤ) ^ 2 + 1 ^ 2 + 1 ^ 2 - 0 * 1 - 1 * 1 - 1 * 0 = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (0 : ℤ) ^ 2 + 1 ^ 2 + 1 ^ 2 - 0 * 1 - 1 * 1 - 1 * 0 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.13",
+  "lane": "edge",
+  "seed": 4,
+  "question": "Let $q = a^2+b^2+c^2-ab-bc-ca$. Using its sum-of-squares form, compute $q$ at $(a,b,c)=(6,7,2)$.",
+  "answer": "21",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : (6 : ℤ) ^ 2 + 7 ^ 2 + 2 ^ 2 - 6 * 7 - 7 * 2 - 2 * 6 = 21 := by\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), ((6 : ℤ) ^ 2 + 7 ^ 2 + 2 ^ 2 - 6 * 7 - 7 * 2 - 2 * 6 = v1) → v1 = 21 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (6 : ℤ) ^ 2 + 7 ^ 2 + 2 ^ 2 - 6 * 7 - 7 * 2 - 2 * 6 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.15",
+  "lane": "edge",
+  "seed": 1,
+  "question": "Audit the bound $xy \\le (x+y)^2/4$ at $(x,y)=(2,12)$: compute the slack.",
+  "answer": "25",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : ((2 : ℚ) + 12) ^ 2 / 4 - 2 * 12 = 25 := by\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (((2 : ℚ) + 12) ^ 2 / 4 - 2 * 12 = v1) → v1 = 25 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((2 : ℚ) + 12) ^ 2 / 4 - 2 * 12 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "13.15",
+  "lane": "edge",
+  "seed": 3,
+  "question": "How far is $(x,y)=(3,15)$ from equality in $xy \\le (x+y)^2/4$? Give the slack.",
+  "answer": "36",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t : ((3 : ℚ) + 15) ^ 2 / 4 - 3 * 15 = 36 := by\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℚ), (((3 : ℚ) + 15) ^ 2 / 4 - 3 * 15 = v1) → v1 = 36 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((3 : ℚ) + 15) ^ 2 / 4 - 3 * 15 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.9",
+  "lane": "domain",
+  "seed": 1,
+  "question": "Use the substitution law $f(x+y)=f(x)+3y$ with $f(0)=-1$ to evaluate $f(-9)$.",
+  "answer": "-28",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, f (x + y) = f x + 3 * y) (h2 : f 0 = -1) : f (-9) = -28 := by\n  have h3 := h1 0 (-9)\n  rw [zero_add, h2] at h3\n  linarith",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, f (x + y) = f x + 3 * y) (h2 : f 0 = -1), f (-9) = v1) → v1 = -28 := by\n  intro v1 h\n  exact (h (fun x : ℝ => 3 * x - 1) (fun x y => by ring) (by norm_num)).symm.trans (t (fun x : ℝ => 3 * x - 1) (fun x y => by ring) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, f (x + y) = f x + 3 * y) (h2 : f 0 = -1), f (-9) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.10",
+  "lane": "domain",
+  "seed": 1,
+  "question": "Solve $f(t)=0$ for the finite map f(0)=2, f(1)=1, f(2)=0.",
+  "answer": "2",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 1) (h3 : f 2 = 0) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 0} = {2} := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · rintro rfl\n    simp_all",
+  "theorems": "theorem u : ∀ (v1 : ℕ), (∀ (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 1) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 0} = {v1}) → v1 = 2 := by\n  intro v1 h\n  have h4 := h (fun n : ℕ => [2, 1, 0].getD n 0) rfl rfl rfl\n  have h5 : 2 ∈ {v ∈ ({0, 1, 2} : Set ℕ) | [2, 1, 0].getD v 0 = 0} := by simp\n  rw [h4] at h5\n  exact h5.symm\ntheorem ht : type_of% (fun v1 => ∀ (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 1) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 0} = {v1}) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (∀ (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 1) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 0} = ∅) := by\n  intro h\n  have h4 := (t (fun n : ℕ => [2, 1, 0].getD n 0) rfl rfl rfl).symm.trans (h (fun n : ℕ => [2, 1, 0].getD n 0) rfl rfl rfl)\n  simp at h4",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ]
+ },
+ {
+  "stage": "14.10",
+  "lane": "core",
+  "seed": 2,
+  "question": "For $f:\\{0,1,2\\}\\to\\{0,1,2\\}$ with f(0)=0, f(1)=2, f(2)=2, find $t$ such that $f(t)=1$.",
+  "answer": "no preimage",
+  "op_line": 2,
+  "outcome": "no preimage",
+  "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 2) (h3 : f 2 = 2) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = ∅ := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · intro h4\n    exact h4.elim",
+  "theorems": "theorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 2) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) := by\n  rintro ⟨v1, h⟩\n  have h4 := (h (fun n : ℕ => [0, 2, 2].getD n 0) rfl rfl rfl).symm.trans (t (fun n : ℕ => [0, 2, 2].getD n 0) rfl rfl rfl)\n  simp at h4\ntheorem htrv : type_of% (fun v1 => ∀ (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 2) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ]
+ },
+ {
+  "stage": "14.10",
+  "lane": "degenerate",
+  "seed": 4,
+  "question": "For $f:\\{0,1,2\\}\\to\\{0,1,2\\}$ with f(0)=0, f(1)=1, f(2)=2, find $t$ such that $f(t)=1$.",
+  "answer": "1",
+  "op_line": 2,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 1) (h3 : f 2 = 2) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {1} := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · rintro rfl\n    simp_all",
+  "theorems": "theorem u : ∀ (v1 : ℕ), (∀ (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 1) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) → v1 = 1 := by\n  intro v1 h\n  have h4 := h (fun n : ℕ => [0, 1, 2].getD n 0) rfl rfl rfl\n  have h5 : 1 ∈ {v ∈ ({0, 1, 2} : Set ℕ) | [0, 1, 2].getD v 0 = 1} := by simp\n  rw [h4] at h5\n  exact h5.symm\ntheorem ht : type_of% (fun v1 => ∀ (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 1) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (∀ (f : ℕ → ℕ) (h1 : f 0 = 0) (h2 : f 1 = 1) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = ∅) := by\n  intro h\n  have h4 := (t (fun n : ℕ => [0, 1, 2].getD n 0) rfl rfl rfl).symm.trans (h (fun n : ℕ => [0, 1, 2].getD n 0) rfl rfl rfl)\n  simp at h4",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ]
+ },
+ {
+  "stage": "14.10",
+  "lane": "edge",
+  "seed": 14,
+  "question": "Given f(0)=1, f(1)=0, f(2)=2, determine $t$ with $f(t)=1$ (or state none exists).",
+  "answer": "0",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 2) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {0} := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · rintro rfl\n    simp_all",
+  "theorems": "theorem u : ∀ (v1 : ℕ), (∀ (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) → v1 = 0 := by\n  intro v1 h\n  have h4 := h (fun n : ℕ => [1, 0, 2].getD n 0) rfl rfl rfl\n  have h5 : 0 ∈ {v ∈ ({0, 1, 2} : Set ℕ) | [1, 0, 2].getD v 0 = 1} := by simp\n  rw [h4] at h5\n  exact h5.symm\ntheorem ht : type_of% (fun v1 => ∀ (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (∀ (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 2), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = ∅) := by\n  intro h\n  have h4 := (t (fun n : ℕ => [1, 0, 2].getD n 0) rfl rfl rfl).symm.trans (h (fun n : ℕ => [1, 0, 2].getD n 0) rfl rfl rfl)\n  simp at h4",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ]
+ },
+ {
+  "stage": "14.10",
+  "lane": "domain",
+  "seed": 18,
+  "question": "Solve $f(t)=1$ for the finite map f(0)=2, f(1)=0, f(2)=0.",
+  "answer": "no preimage",
+  "op_line": 1,
+  "outcome": "no preimage",
+  "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 0) (h3 : f 2 = 0) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = ∅ := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · intro h4\n    exact h4.elim",
+  "theorems": "theorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 0) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) := by\n  rintro ⟨v1, h⟩\n  have h4 := (h (fun n : ℕ => [2, 0, 0].getD n 0) rfl rfl rfl).symm.trans (t (fun n : ℕ => [2, 0, 0].getD n 0) rfl rfl rfl)\n  simp at h4\ntheorem htrv : type_of% (fun v1 => ∀ (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 0) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 1} = {v1}) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ]
+ },
+ {
+  "stage": "14.10",
+  "lane": "degenerate",
+  "seed": 59,
+  "question": "Given f(0)=1, f(1)=0, f(2)=0, determine $t$ with $f(t)=2$ (or state none exists).",
+  "answer": "no preimage",
+  "op_line": 0,
+  "outcome": "no preimage",
+  "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 0) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 2} = ∅ := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · intro h4\n    exact h4.elim",
+  "theorems": "theorem rv : ¬ (∃ (v1 : ℕ), ∀ (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 2} = {v1}) := by\n  rintro ⟨v1, h⟩\n  have h4 := (h (fun n : ℕ => [1, 0, 0].getD n 0) rfl rfl rfl).symm.trans (t (fun n : ℕ => [1, 0, 0].getD n 0) rfl rfl rfl)\n  simp at h4\ntheorem htrv : type_of% (fun v1 => ∀ (f : ℕ → ℕ) (h1 : f 0 = 1) (h2 : f 1 = 0) (h3 : f 2 = 0), {t ∈ ({0, 1, 2} : Set ℕ) | f t = 2} = {v1}) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ]
+ },
+ {
+  "stage": "14.11",
+  "lane": "domain",
+  "seed": 1,
+  "question": "Only one of $f(x)=-7x$, $f(x)=-5$ is additive. Evaluate that survivor at $-6$.",
+  "answer": "42",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : (∀ x : ℝ, f x = -7 * x) ∨ ∀ x : ℝ, f x = -5) (h2 : ∀ x y : ℝ, f (x + y) = f x + f y) : f (-6) = 42 := by\n  rcases h1 with h3 | h3\n  · rw [h3]\n    norm_num\n  · have h4 := h2 0 0\n    rw [add_zero, h3] at h4\n    norm_num at h4",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : (∀ x : ℝ, f x = -7 * x) ∨ ∀ x : ℝ, f x = -5) (h2 : ∀ x y : ℝ, f (x + y) = f x + f y), f (-6) = v1) → v1 = 42 := by\n  intro v1 h\n  exact (h (fun x : ℝ => -7 * x) (Or.inl fun x => rfl) (fun x y => by ring)).symm.trans (t (fun x : ℝ => -7 * x) (Or.inl fun x => rfl) (fun x y => by ring))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : (∀ x : ℝ, f x = -7 * x) ∨ ∀ x : ℝ, f x = -5) (h2 : ∀ x y : ℝ, f (x + y) = f x + f y), f (-6) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.11",
+  "lane": "core",
+  "seed": 2,
+  "question": "Test $f(x)=5x$ and $f(x)=9$ against $f(x+y)=f(x)+f(y)$; evaluate the one that passes at $-4$.",
+  "answer": "-20",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : (∀ x : ℝ, f x = 5 * x) ∨ ∀ x : ℝ, f x = 9) (h2 : ∀ x y : ℝ, f (x + y) = f x + f y) : f (-4) = -20 := by\n  rcases h1 with h3 | h3\n  · rw [h3]\n    norm_num\n  · have h4 := h2 0 0\n    rw [add_zero, h3] at h4\n    norm_num at h4",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : (∀ x : ℝ, f x = 5 * x) ∨ ∀ x : ℝ, f x = 9) (h2 : ∀ x y : ℝ, f (x + y) = f x + f y), f (-4) = v1) → v1 = -20 := by\n  intro v1 h\n  exact (h (fun x : ℝ => 5 * x) (Or.inl fun x => rfl) (fun x y => by ring)).symm.trans (t (fun x : ℝ => 5 * x) (Or.inl fun x => rfl) (fun x y => by ring))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : (∀ x : ℝ, f x = 5 * x) ∨ ∀ x : ℝ, f x = 9) (h2 : ∀ x y : ℝ, f (x + y) = f x + f y), f (-4) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.12",
+  "lane": "domain",
+  "seed": 1,
+  "question": "$f(x+1)=f(x)+1$ and $f(0)=-7$. Evaluate $f(f(f(-1)))$.",
+  "answer": "-22",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = -7) : f (f (f (-1))) = -22 := by\n  have h3 : ∀ n : ℤ, f n = n - 7 := by\n    intro n\n    induction n using Int.induction_on with\n    | zero => simpa using h2\n    | succ k ih => linarith [h1 k]\n    | pred k ih =>\n      have h4 := h1 (-(k : ℤ) - 1)\n      rw [sub_add_cancel, ih] at h4\n      linarith\n  simp only [h3]\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = -7), f (f (f (-1))) = v1) → v1 = -22 := by\n  intro v1 h\n  exact (h (fun x : ℤ => x - 7) (fun x => by ring) (by norm_num)).symm.trans (t (fun x : ℤ => x - 7) (fun x => by ring) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = -7), f (f (f (-1))) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.12",
+  "lane": "core",
+  "seed": 2,
+  "question": "Iterate $f$ three times on $-4$ where $f(x+1)=f(x)+1$ and $f(0)=3$.",
+  "answer": "5",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = 3) : f (f (f (-4))) = 5 := by\n  have h3 : ∀ n : ℤ, f n = n + 3 := by\n    intro n\n    induction n using Int.induction_on with\n    | zero => simpa using h2\n    | succ k ih => linarith [h1 k]\n    | pred k ih =>\n      have h4 := h1 (-(k : ℤ) - 1)\n      rw [sub_add_cancel, ih] at h4\n      linarith\n  simp only [h3]\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = 3), f (f (f (-4))) = v1) → v1 = 5 := by\n  intro v1 h\n  exact (h (fun x : ℤ => x + 3) (fun x => by ring) (by norm_num)).symm.trans (t (fun x : ℤ => x + 3) (fun x => by ring) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = 3), f (f (f (-4))) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.13",
+  "lane": "domain",
+  "seed": 1,
+  "question": "$f:(0,\\infty)\\to R$ satisfies $f(xy)=f(x)+f(y)$ and $f(2)=-7$. Find $f(8)$.",
+  "answer": "-21",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -7) : f 8 = -21 := by\n  have h3 := h1 2 2 (by norm_num) (by norm_num)\n  have h4 := h1 2 4 (by norm_num) (by norm_num)\n  norm_num [h2] at h3 h4\n  linarith",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -7), f 8 = v1) → v1 = -21 := by\n  intro v1 h\n  exact (h (fun x : ℝ => -7 * Real.logb 2 x) (fun x y h3 h4 => by simp only [Real.logb_mul h3.ne' h4.ne']; ring) (by simp [Real.logb_self_eq_one])).symm.trans (t (fun x : ℝ => -7 * Real.logb 2 x) (fun x y h3 h4 => by simp only [Real.logb_mul h3.ne' h4.ne']; ring) (by simp [Real.logb_self_eq_one]))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -7), f 8 = v1) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ (¬ ∃ v : ℝ, ∀ f : ℝ → ℝ, (∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) → f 2 = -7 → f 8 = v) := by\n  exact fun h => h ⟨-21, t⟩",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ]
+ },
+ {
+  "stage": "14.13",
+  "lane": "core",
+  "seed": 2,
+  "question": "Given $f(xy)=f(x)+f(y)$ on the positive reals and $f(2)=5$, find $f(-2)$.",
+  "answer": "undefined",
+  "op_line": 0,
+  "outcome": "undefined",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ v : ℝ, ∀ f : ℝ → ℝ, (∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) → f 2 = 5 → f (-2) = v := by\n  rintro ⟨v, h1⟩\n  have h2 := h1 (fun x : ℝ => if 0 < x then 5 * Real.logb 2 x else v + 1) (fun (x y : ℝ) h3 h4 => by simp [h3, h4, mul_pos h3 h4, Real.logb_mul h3.ne' h4.ne', mul_add]) (by norm_num [Real.logb_self_eq_one])\n  norm_num at h2",
+  "theorems": "theorem rv : ¬ (∃ (v1 : ℝ), ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = 5), f (-2) = v1) := by\n  exact t\ntheorem htrv : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = 5), f (-2) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ]
+ },
+ {
+  "stage": "14.13",
+  "lane": "degenerate",
+  "seed": 3,
+  "question": "Given $f(xy)=f(x)+f(y)$ on the positive reals and $f(2)=-5$, find $f(8)$.",
+  "answer": "-15",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -5) : f 8 = -15 := by\n  have h3 := h1 2 2 (by norm_num) (by norm_num)\n  have h4 := h1 2 4 (by norm_num) (by norm_num)\n  norm_num [h2] at h3 h4\n  linarith",
+  "theorems": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -5), f 8 = v1) → v1 = -15 := by\n  intro v1 h\n  exact (h (fun x : ℝ => -5 * Real.logb 2 x) (fun x y h3 h4 => by simp only [Real.logb_mul h3.ne' h4.ne']; ring) (by simp [Real.logb_self_eq_one])).symm.trans (t (fun x : ℝ => -5 * Real.logb 2 x) (fun x y h3 h4 => by simp only [Real.logb_mul h3.ne' h4.ne']; ring) (by simp [Real.logb_self_eq_one]))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -5), f 8 = v1) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ (¬ ∃ v : ℝ, ∀ f : ℝ → ℝ, (∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) → f 2 = -5 → f 8 = v) := by\n  exact fun h => h ⟨-15, t⟩",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ]
+ },
+ {
+  "stage": "14.13",
+  "lane": "degenerate",
+  "seed": 15,
+  "question": "$f:(0,\\infty)\\to R$ satisfies $f(xy)=f(x)+f(y)$ and $f(2)=-8$. Find $f(-2)$.",
+  "answer": "undefined",
+  "op_line": 1,
+  "outcome": "undefined",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ v : ℝ, ∀ f : ℝ → ℝ, (∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) → f 2 = -8 → f (-2) = v := by\n  rintro ⟨v, h1⟩\n  have h2 := h1 (fun x : ℝ => if 0 < x then -8 * Real.logb 2 x else v + 1) (fun (x y : ℝ) h3 h4 => by simp [h3, h4, mul_pos h3 h4, Real.logb_mul h3.ne' h4.ne', mul_add]) (by norm_num [Real.logb_self_eq_one])\n  norm_num at h2",
+  "theorems": "theorem rv : ¬ (∃ (v1 : ℝ), ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -8), f (-2) = v1) := by\n  exact t\ntheorem htrv : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, 0 < x → 0 < y → f (x * y) = f x + f y) (h2 : f 2 = -8), f (-2) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ]
+ },
+ {
+  "stage": "14.14",
+  "lane": "domain",
+  "seed": 1,
+  "question": "$f(x+1)=f(x)+1$ and $f(0)=-7$. Show each value is forced and find $f(5)$.",
+  "answer": "-2",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = -7) : f 5 = -2 := by\n  have h3 : ∀ n : ℤ, f n = n - 7 := by\n    intro n\n    induction n using Int.induction_on with\n    | zero => simpa using h2\n    | succ k ih => linarith [h1 k]\n    | pred k ih =>\n      have h4 := h1 (-(k : ℤ) - 1)\n      rw [sub_add_cancel, ih] at h4\n      linarith\n  simp only [h3]\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = -7), f 5 = v1) → v1 = -2 := by\n  intro v1 h\n  exact (h (fun x : ℤ => x - 7) (fun x => by ring) (by norm_num)).symm.trans (t (fun x : ℤ => x - 7) (fun x => by ring) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f (x + 1) = f x + 1) (h2 : f 0 = -7), f 5 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.14",
+  "lane": "core",
+  "seed": 2,
+  "question": "Use the base $f(0)=3$ and $f(x+1)=f(x)+1$ to force $f(4)$.",
+  "answer": "7",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : f 0 = 3) (h2 : ∀ x : ℤ, f (x + 1) = f x + 1) : f 4 = 7 := by\n  have h3 : ∀ n : ℤ, f n = n + 3 := by\n    intro n\n    induction n using Int.induction_on with\n    | zero => simpa using h1\n    | succ k ih => linarith [h2 k]\n    | pred k ih =>\n      have h4 := h2 (-(k : ℤ) - 1)\n      rw [sub_add_cancel, ih] at h4\n      linarith\n  simp only [h3]\n  norm_num",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : f 0 = 3) (h2 : ∀ x : ℤ, f (x + 1) = f x + 1), f 4 = v1) → v1 = 7 := by\n  intro v1 h\n  exact (h (fun x : ℤ => x + 3) (by norm_num) (fun x => by ring)).symm.trans (t (fun x : ℤ => x + 3) (by norm_num) (fun x => by ring))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : f 0 = 3) (h2 : ∀ x : ℤ, f (x + 1) = f x + 1), f 4 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.15",
+  "lane": "domain",
+  "seed": 1,
+  "question": "$f:Z\\to Z$ has $f(n)=n/2$ for even $n$ and $f(n)=3n+1$ for odd $n$. Evaluate $f(f(393))$.",
+  "answer": "590",
+  "op_line": 2,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1) : f (f 393) = 590 := by\n  subst h1\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1), f (f 393) = v1) → v1 = 590 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1), f (f 393) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.15",
+  "lane": "degenerate",
+  "seed": 3,
+  "question": "With $f(n)=n/2$ (even $n$) and $f(n)=3n+1$ (odd $n$), compute $f(f(68))$.",
+  "answer": "17",
+  "op_line": 1,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1) : f (f 68) = 17 := by\n  subst h1\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1), f (f 68) = v1) → v1 = 17 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1), f (f 68) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ },
+ {
+  "stage": "14.15",
+  "lane": "finite",
+  "seed": 5,
+  "question": "For the piecewise $f(n)=n/2$ or $3n+1$ by parity, evaluate $f(f(355))$.",
+  "answer": "533",
+  "op_line": 0,
+  "outcome": "(value)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1) : f (f 355) = 533 := by\n  subst h1\n  decide +kernel",
+  "theorems": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1), f (f 355) = v1) → v1 = 533 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : f = fun n : ℤ => if Even n then n / 2 else 3 * n + 1), f (f 355) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ]
+ }
+]

@@ -1,0 +1,134 @@
+[
+ {
+  "stage": "2.16.2",
+  "gen": 0,
+  "seed": 211,
+  "reason": "`2 × 10 ÷ 7` = 20/7; the DSL answer 3 is the quotient of 21, a dividend the question does not state (the trace swaps 2×10=20 for 21 before dividing)"
+ },
+ {
+  "stage": "2.16.2",
+  "gen": 0,
+  "seed": 243,
+  "reason": "`2 × 17 ÷ 7` = 34/7; the DSL answer 5 is the quotient of 35, a dividend the question does not state (the trace swaps 2×17=34 for 35 before dividing)"
+ },
+ {
+  "stage": "2.16.2",
+  "gen": 0,
+  "seed": 297,
+  "reason": "`2 × 17 ÷ 7` = 34/7; the DSL answer 5 is the quotient of 35, a dividend the question does not state (the trace swaps 2×17=34 for 35 before dividing)"
+ },
+ {
+  "stage": "2.16.3",
+  "gen": 0,
+  "seed": 105,
+  "reason": "`2 × 10 ÷ 7` = 20/7; the DSL answer 3 is the quotient of 21, a dividend the question does not state (the trace swaps 2×10=20 for 21 before dividing)"
+ },
+ {
+  "stage": "2.16.3",
+  "gen": 0,
+  "seed": 181,
+  "reason": "`2 × 19 ÷ 13` = 38/13; the DSL answer 3 is the quotient of 39, a dividend the question does not state (the trace swaps 2×19=38 for 39 before dividing)"
+ },
+ {
+  "stage": "2.16.3",
+  "gen": 0,
+  "seed": 211,
+  "reason": "`2 × 17 ÷ 7` = 34/7; the DSL answer 5 is the quotient of 35, a dividend the question does not state (the trace swaps 2×17=34 for 35 before dividing)"
+ },
+ {
+  "stage": "2.16.3",
+  "gen": 0,
+  "seed": 300,
+  "reason": "`2 × 24 ÷ 7` = 48/7; the DSL answer 7 is the quotient of 49, a dividend the question does not state (the trace swaps 2×24=48 for 49 before dividing)"
+ },
+ {
+  "stage": "2.16.3",
+  "gen": 0,
+  "seed": 333,
+  "reason": "`2 × 24 ÷ 7` = 48/7; the DSL answer 7 is the quotient of 49, a dividend the question does not state (the trace swaps 2×24=48 for 49 before dividing)"
+ },
+ {
+  "stage": "2.17.2",
+  "gen": 0,
+  "seed": 34,
+  "reason": "`2 × 981 ÷ 13` = 1962/13; the DSL answer 151 is the quotient of 1963, a dividend the question does not state (the trace swaps 2×981=1962 for 1963 before dividing)"
+ },
+ {
+  "stage": "2.17.2",
+  "gen": 0,
+  "seed": 157,
+  "reason": "`2 × 501 ÷ 17` = 1002/17; the DSL answer 59 is the quotient of 1003, a dividend the question does not state (the trace swaps 2×501=1002 for 1003 before dividing)"
+ },
+ {
+  "stage": "2.17.2",
+  "gen": 0,
+  "seed": 207,
+  "reason": "`2 × 1989 ÷ 23` = 3978/23; the DSL answer 173 is the quotient of 3979, a dividend the question does not state (the trace swaps 2×1989=3978 for 3979 before dividing)"
+ },
+ {
+  "stage": "2.17.2",
+  "gen": 0,
+  "seed": 211,
+  "reason": "`2 × 1241 ÷ 13` = 2482/13; the DSL answer 191 is the quotient of 2483, a dividend the question does not state (the trace swaps 2×1241=2482 for 2483 before dividing)"
+ },
+ {
+  "stage": "2.17.2",
+  "gen": 0,
+  "seed": 268,
+  "reason": "`2 × 788 ÷ 19` = 1576/19; the DSL answer 83 is the quotient of 1577, a dividend the question does not state (the trace swaps 2×788=1576 for 1577 before dividing)"
+ },
+ {
+  "stage": "2.17.2",
+  "gen": 0,
+  "seed": 383,
+  "reason": "`2 × 1986 ÷ 29` = 3972/29; the DSL answer 137 is the quotient of 3973, a dividend the question does not state (the trace swaps 2×1986=3972 for 3973 before dividing)"
+ },
+ {
+  "stage": "2.17.3",
+  "gen": 0,
+  "seed": 34,
+  "reason": "`2 × 981 ÷ 13` = 1962/13; the DSL answer 151 is the quotient of 1963, a dividend the question does not state (the trace swaps 2×981=1962 for 1963 before dividing)"
+ },
+ {
+  "stage": "2.17.3",
+  "gen": 0,
+  "seed": 157,
+  "reason": "`2 × 501 ÷ 17` = 1002/17; the DSL answer 59 is the quotient of 1003, a dividend the question does not state (the trace swaps 2×501=1002 for 1003 before dividing)"
+ },
+ {
+  "stage": "2.17.3",
+  "gen": 0,
+  "seed": 207,
+  "reason": "`2 × 1989 ÷ 23` = 3978/23; the DSL answer 173 is the quotient of 3979, a dividend the question does not state (the trace swaps 2×1989=3978 for 3979 before dividing)"
+ },
+ {
+  "stage": "2.17.3",
+  "gen": 0,
+  "seed": 211,
+  "reason": "`2 × 1241 ÷ 13` = 2482/13; the DSL answer 191 is the quotient of 2483, a dividend the question does not state (the trace swaps 2×1241=2482 for 2483 before dividing)"
+ },
+ {
+  "stage": "2.17.3",
+  "gen": 0,
+  "seed": 268,
+  "reason": "`2 × 788 ÷ 19` = 1576/19; the DSL answer 83 is the quotient of 1577, a dividend the question does not state (the trace swaps 2×788=1576 for 1577 before dividing)"
+ },
+ {
+  "stage": "2.17.3",
+  "gen": 0,
+  "seed": 383,
+  "reason": "`2 × 1986 ÷ 29` = 3972/29; the DSL answer 137 is the quotient of 3973, a dividend the question does not state (the trace swaps 2×1986=3972 for 3973 before dividing)"
+ },
+ {
+  "stage": "2.17.4",
+  "gen": 0,
+  "seed": 157,
+  "reason": "`2 × 193 ÷ 9` = 386/9; the DSL answer 43 is the quotient of 387, a dividend the question does not state (the trace swaps 2×193=386 for 387 before dividing)"
+ },
+ {
+  "stage": "2.17.4",
+  "gen": 0,
+  "seed": 211,
+  "reason": "`2 × 787 ÷ 25` = 1574/25; the DSL answer 63 is the quotient of 1575, a dividend the question does not state (the trace swaps 2×787=1574 for 1575 before dividing)"
+ }
+]

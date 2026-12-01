@@ -1,0 +1,561 @@
+[
+ {
+  "stage": "46.1",
+  "lane": "rounded_closure_46_1",
+  "seed": 1,
+  "question": "Substitution node graphs — Evaluate the composition f(g(x)). With f=[0,2,0,3], g=[3,3,3,1] on \\{0..3\\}, x=0.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 10 => table_composition_value(d1, d2, n10)",
+  "body": "import Mathlib\ntheorem t : (((![0, 2, 0, 3] : Fin 4 → Fin 4) ∘ ![3, 3, 3, 1]) 0).val = 3 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((((![0, 2, 0, 3] : Fin 4 → Fin 4) ∘ ![3, 3, 3, 1]) 0).val = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (((![0, 2, 0, 3] : Fin 4 → Fin 4) ∘ ![3, 3, 3, 1]) 0).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "46.1",
+  "lane": "rounded_closure_46_1",
+  "seed": 2,
+  "question": "Task (substitution Node Graphs): Evaluate the composition f(g(x)). Inputs: f=[0,0,1], g=[0,2,2] on \\{0..2\\}, x=1.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 8 => table_composition_value(d1, d2, n8)",
+  "body": "import Mathlib\ntheorem t : (((![0, 0, 1] : Fin 3 → Fin 3) ∘ ![0, 2, 2]) 1).val = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((((![0, 0, 1] : Fin 3 → Fin 3) ∘ ![0, 2, 2]) 1).val = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (((![0, 0, 1] : Fin 3 → Fin 3) ∘ ![0, 2, 2]) 1).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "46.1",
+  "lane": "rounded_closure_46_1",
+  "seed": 5,
+  "question": "Compute exactly. Evaluate the composition f(g(x)). Values: f=[2,4,0,3,1], g=[0,1,0,2,3] on \\{0..4\\}, x=1.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 12 => table_composition_value(d1, d2, n12)",
+  "body": "import Mathlib\ntheorem t : (((![2, 4, 0, 3, 1] : Fin 5 → Fin 5) ∘ ![0, 1, 0, 2, 3]) 1).val = 4 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((((![2, 4, 0, 3, 1] : Fin 5 → Fin 5) ∘ ![0, 1, 0, 2, 3]) 1).val = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (((![2, 4, 0, 3, 1] : Fin 5 → Fin 5) ∘ ![0, 1, 0, 2, 3]) 1).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "46.1",
+  "lane": "rounded_closure_46_1",
+  "seed": 9,
+  "question": "Evaluate the composition f(g(x)). Data: f=[4,2,2,1,1,5], g=[0,2,4,3,4,0] on \\{0..5\\}, x=2.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "table_composition_value(d1, d2, n14)",
+  "body": "import Mathlib\ntheorem t : (((![4, 2, 2, 1, 1, 5] : Fin 6 → Fin 6) ∘ ![0, 2, 4, 3, 4, 0]) 2).val = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((((![4, 2, 2, 1, 1, 5] : Fin 6 → Fin 6) ∘ ![0, 2, 4, 3, 4, 0]) 2).val = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (((![4, 2, 2, 1, 1, 5] : Fin 6 → Fin 6) ∘ ![0, 2, 4, 3, 4, 0]) 2).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "46.2",
+  "lane": "rounded_closure_46_2",
+  "seed": 1,
+  "question": "Compute exactly. Verify f is an involution and count fixed points. Values: f=[1,0,3,2,4] on \\{0..4\\}.",
+  "guess": "involution;fixed=1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "involution_fixed_points(d1)",
+  "body": "import Mathlib\ntheorem t (f : Fin 5 → Fin 5) (h1 : f = ![1, 0, 3, 2, 4]) : Function.Involutive f ∧ (Finset.univ.filter (Function.IsFixedPt f)).card = 1 := by\n  subst h1\n  exact ⟨by unfold Function.Involutive; decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 0, 3, 2, 4]), Function.Involutive f ∧ (Finset.univ.filter (Function.IsFixedPt f)).card = v1) → v1 = 1 := by\n  intro v1 h\n  exact (h _ rfl).2.symm.trans (t _ rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 0, 3, 2, 4]), Function.Involutive f ∧ (Finset.univ.filter (Function.IsFixedPt f)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "46.3",
+  "lane": "rounded_closure_46_3",
+  "seed": 2,
+  "question": "Task (injective Bootstrapping): Decide injectivity, giving a collision witness if it fails. Inputs: f=[1,2,2] on \\{0..2\\}.",
+  "guess": "collision@1,2",
+  "kind": "value",
+  "outcome": "collision@$0,$1",
+  "op_line": "injective_or_collision(d1)",
+  "body": "import Mathlib\ntheorem t (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 2]) : ¬ Function.Injective f ∧ ∀ i j : Fin 3, i < j → (f i = f j ↔ i.val = 1 ∧ j.val = 2) := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (∀ (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 2]), ¬ Function.Injective f ∧ ∀ i j : Fin 3, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) → v1 = 1 ∧ v2 = 2 := by\n  intro v1 v2 h\n  have h2 := ((h _ rfl).2 1 2 (by decide +kernel)).1 (((t _ rfl).2 1 2 (by decide +kernel)).2 ⟨rfl, rfl⟩)\n  exact ⟨h2.1.symm.trans rfl, h2.2.symm.trans rfl⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 2]), ¬ Function.Injective f ∧ ∀ i j : Fin 3, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl\ntheorem r1 : ¬ (∀ (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 2]), Function.Injective f ∧ ∀ i j : Fin 3, i < j → f i ≠ f j) := by\n  intro h2\n  exact (t _ rfl).1 (h2 _ rfl).1",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "1",
+   "2"
+  ]
+ },
+ {
+  "stage": "46.3",
+  "lane": "rounded_closure_46_3",
+  "seed": 7,
+  "question": "Decide injectivity, giving a collision witness if it fails. Use the stated data: f=[1,2,4,0,3] on \\{0..4\\}.",
+  "guess": "injective",
+  "kind": "verdict",
+  "outcome": "injective",
+  "op_line": "injective_or_collision(d1)",
+  "body": "import Mathlib\ntheorem t (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 4, 0, 3]) : Function.Injective f ∧ ∀ i j : Fin 5, i < j → f i ≠ f j := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), ∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 4, 0, 3]), ¬ Function.Injective f ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) := by\n  rintro ⟨v1, v2, h2⟩\n  exact (h2 _ rfl).1 (t _ rfl).1\ntheorem htrv : type_of% (fun v1 v2 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![1, 2, 4, 0, 3]), ¬ Function.Injective f ∧ ∀ i j : Fin 5, i < j → (f i = f j ↔ i.val = v1 ∧ j.val = v2)) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "F"
+  ]
+ },
+ {
+  "stage": "46.6",
+  "lane": "rounded_closure_46_6",
+  "seed": 1,
+  "question": "Fe dependency assembly — Show f is a permutation, then give the cycle length of the start. With f=[2,3,1,0] on \\{0..3\\} (a permutation), start=3.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 6 => permutation_cycle_length(d1, n6)",
+  "body": "import Mathlib\ntheorem t (f : Fin 4 → Fin 4) (h1 : f = ![2, 3, 1, 0]) : Function.Bijective f ∧ Function.minimalPeriod f 3 = 4 := by\n  have h2 : Function.IsPeriodicPt f 4 3 := by subst h1; decide +kernel\n  have h3 : ∀ j < 4, 0 < j → ¬ Function.IsPeriodicPt f j 3 := by subst h1; decide +kernel\n  refine ⟨by subst h1; decide +kernel, le_antisymm (h2.minimalPeriod_le (by norm_num)) ?_⟩\n  exact not_lt.1 fun h4 => h3 _ h4 (h2.minimalPeriod_pos (by norm_num)) (Function.isPeriodicPt_minimalPeriod f 3)",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 3, 1, 0]), Function.Bijective f ∧ Function.minimalPeriod f 3 = v1) → v1 = 4 := by\n  intro v1 h\n  exact (h _ rfl).2.symm.trans (t _ rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 4 → Fin 4) (h1 : f = ![2, 3, 1, 0]), Function.Bijective f ∧ Function.minimalPeriod f 3 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "46.6",
+  "lane": "rounded_closure_46_6",
+  "seed": 2,
+  "question": "Work the exact case. Show f is a permutation, then give the cycle length of the start. Setup: f=[1,2,0] on \\{0..2\\} (a permutation), start=1.",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 5 => permutation_cycle_length(d1, n5)",
+  "body": "import Mathlib\ntheorem t (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 0]) : Function.Bijective f ∧ Function.minimalPeriod f 1 = 3 := by\n  have h2 : Function.IsPeriodicPt f 3 1 := by subst h1; decide +kernel\n  have h3 : ∀ j < 3, 0 < j → ¬ Function.IsPeriodicPt f j 1 := by subst h1; decide +kernel\n  refine ⟨by subst h1; decide +kernel, le_antisymm (h2.minimalPeriod_le (by norm_num)) ?_⟩\n  exact not_lt.1 fun h4 => h3 _ h4 (h2.minimalPeriod_pos (by norm_num)) (Function.isPeriodicPt_minimalPeriod f 1)",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 0]), Function.Bijective f ∧ Function.minimalPeriod f 1 = v1) → v1 = 3 := by\n  intro v1 h\n  exact (h _ rfl).2.symm.trans (t _ rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 3 → Fin 3) (h1 : f = ![1, 2, 0]), Function.Bijective f ∧ Function.minimalPeriod f 1 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "46.6",
+  "lane": "rounded_closure_46_6",
+  "seed": 5,
+  "question": "Work the exact case. Show f is a permutation, then give the cycle length of the start. Setup: f=[4,3,1,0,2] on \\{0..4\\} (a permutation), start=0.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "len(n) == 7 => permutation_cycle_length(d1, n7)",
+  "body": "import Mathlib\ntheorem t (f : Fin 5 → Fin 5) (h1 : f = ![4, 3, 1, 0, 2]) : Function.Bijective f ∧ Function.minimalPeriod f 0 = 5 := by\n  have h2 : Function.IsPeriodicPt f 5 0 := by subst h1; decide +kernel\n  have h3 : ∀ j < 5, 0 < j → ¬ Function.IsPeriodicPt f j 0 := by subst h1; decide +kernel\n  refine ⟨by subst h1; decide +kernel, le_antisymm (h2.minimalPeriod_le (by norm_num)) ?_⟩\n  exact not_lt.1 fun h4 => h3 _ h4 (h2.minimalPeriod_pos (by norm_num)) (Function.isPeriodicPt_minimalPeriod f 0)",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 5 → Fin 5) (h1 : f = ![4, 3, 1, 0, 2]), Function.Bijective f ∧ Function.minimalPeriod f 0 = v1) → v1 = 5 := by\n  intro v1 h\n  exact (h _ rfl).2.symm.trans (t _ rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 5 → Fin 5) (h1 : f = ![4, 3, 1, 0, 2]), Function.Bijective f ∧ Function.minimalPeriod f 0 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "46.6",
+  "lane": "rounded_closure_46_6",
+  "seed": 9,
+  "question": "Show f is a permutation, then give the cycle length of the start. Data: f=[1,3,0,5,2,4] on \\{0..5\\} (a permutation), start=5.",
+  "guess": "6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "permutation_cycle_length(d1, n8)",
+  "body": "import Mathlib\ntheorem t (f : Fin 6 → Fin 6) (h1 : f = ![1, 3, 0, 5, 2, 4]) : Function.Bijective f ∧ Function.minimalPeriod f 5 = 6 := by\n  have h2 : Function.IsPeriodicPt f 6 5 := by subst h1; decide +kernel\n  have h3 : ∀ j < 6, 0 < j → ¬ Function.IsPeriodicPt f j 5 := by subst h1; decide +kernel\n  refine ⟨by subst h1; decide +kernel, le_antisymm (h2.minimalPeriod_le (by norm_num)) ?_⟩\n  exact not_lt.1 fun h4 => h3 _ h4 (h2.minimalPeriod_pos (by norm_num)) (Function.isPeriodicPt_minimalPeriod f 5)",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 6 → Fin 6) (h1 : f = ![1, 3, 0, 5, 2, 4]), Function.Bijective f ∧ Function.minimalPeriod f 5 = v1) → v1 = 6 := by\n  intro v1 h\n  exact (h _ rfl).2.symm.trans (t _ rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 6 → Fin 6) (h1 : f = ![1, 3, 0, 5, 2, 4]), Function.Bijective f ∧ Function.minimalPeriod f 5 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "6"
+  ]
+ },
+ {
+  "stage": "47.1",
+  "lane": "rounded_closure_47_1",
+  "seed": 3,
+  "question": "Finite additive fe classification — Classify the additive FE and evaluate f at the query. With additive f on Z_5, f(1)=c=2, query k=3.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "additive_hom_value(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (f : ZMod 5 →+ ZMod 5) (h1 : f 1 = 2) : (f 3).val = 1 := by\n  have h2 : (3 : ZMod 5) = (3 : ℕ) • (1 : ZMod 5) := by decide +kernel\n  rw [h2, map_nsmul, h1]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : ZMod 5 →+ ZMod 5) (h1 : f 1 = 2), (f 3).val = v1) → v1 = 1 := by\n  intro v1 h\n  exact (h (AddMonoidHom.mulLeft 2) (by decide +kernel)).symm.trans (t _ (by decide +kernel))\ntheorem ht : type_of% (fun v1 => ∀ (f : ZMod 5 →+ ZMod 5) (h1 : f 1 = 2), (f 3).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "47.2",
+  "lane": "rounded_closure_47_2",
+  "seed": 1,
+  "question": "Task (finite Multiplicative FE Classification): Evaluate the multiplicative FE at the query. Inputs: multiplicative f on Z_5, f(x)=x^e, e=4, query a=2.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "power_residue_value(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : 2 ^ 4 % 5 = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (2 ^ 4 % 5 = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => 2 ^ 4 % 5 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "47.3",
+  "lane": "rounded_closure_47_3",
+  "seed": 1,
+  "question": "Periodicity from Competing Substitutions. Smallest forced period from the two competing periods. Given periods p=3, q=5.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "forced_period(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℕ | 0 < v ∧ ∀ f : ℤ → ℤ, Function.Periodic f 3 → Function.Periodic f 5 → Function.Periodic f v} 1 := by\n  constructor\n  · refine ⟨by norm_num, fun (f : ℤ → ℤ) h1 h2 => ?_⟩\n    have h3 := (h1.int_mul 2).sub_period h2\n    norm_num at h3\n    exact_mod_cast h3\n  · intro v h4\n    exact h4.1",
+  "checks": "theorem u : ∀ (v1 : ℕ), (IsLeast {v : ℕ | 0 < v ∧ ∀ f : ℤ → ℤ, Function.Periodic f 3 → Function.Periodic f 5 → Function.Periodic f v} v1) → v1 = 1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℕ | 0 < v ∧ ∀ f : ℤ → ℤ, Function.Periodic f 3 → Function.Periodic f 5 → Function.Periodic f v} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "47.5",
+  "lane": "rounded_closure_47_5",
+  "seed": 1,
+  "question": "Task (parameterized FE Branches): Count the parameters t making the FE consistent. Inputs: f(x)=t·x on Z_4, condition f(f(x))=x.",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "involutive_scalar_count(n1)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter fun t : ZMod 4 => ∀ x : ZMod 4, t * (t * x) = x).card = 2 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter fun t : ZMod 4 => ∀ x : ZMod 4, t * (t * x) = x).card = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter fun t : ZMod 4 => ∀ x : ZMod 4, t * (t * x) = x).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "48.1",
+  "lane": "rounded_closure_48_1",
+  "seed": 1,
+  "question": "How many of the points lie on the circle? Here center O=(0,0), radius²=10, points=[[3,1],[1,3],[−1,3],[3,−1]].",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "lattice_points_on_circle(d1, n3, d2)",
+  "body": "import Mathlib\ntheorem t : ([(3, 1), (1, 3), (-1, 3), (3, -1)].countP fun p : ℤ × ℤ => (p.1 - 0) ^ 2 + (p.2 - 0) ^ 2 = 10) = 4 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (([(3, 1), (1, 3), (-1, 3), (3, -1)].countP fun p : ℤ × ℤ => (p.1 - 0) ^ 2 + (p.2 - 0) ^ 2 = 10) = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ([(3, 1), (1, 3), (-1, 3), (3, -1)].countP fun p : ℤ × ℤ => (p.1 - 0) ^ 2 + (p.2 - 0) ^ 2 = 10) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "48.2",
+  "lane": "rounded_closure_48_2",
+  "seed": 1,
+  "question": "Task (tangent Secant Preconditions): Compute PC from the tangent-secant power relation. Inputs: PA=5 (tangent), PB=1 (secant near).",
+  "guess": "25",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "tangent_secant_far(n1, n2)",
+  "body": "import Mathlib\ntheorem t (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (P A B C : EuclideanSpace ℝ (Fin 2)) (h1 : B ∈ s) (h2 : C ∈ s) (h3 : P ∈ line[ℝ, B, C]) (h4 : s.IsTangentAt A line[ℝ, P, A]) (h5 : dist P A = 5) (h6 : dist P B = 1) : dist P C = 25 := by\n  have h7 := EuclideanGeometry.Sphere.dist_sq_eq_mul_dist_of_tangent_and_secant h1 h2 h3 h4\n  rw [h5, h6] at h7\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (P A B C : EuclideanSpace ℝ (Fin 2)) (h1 : B ∈ s) (h2 : C ∈ s) (h3 : P ∈ line[ℝ, B, C]) (h4 : s.IsTangentAt A line[ℝ, P, A]) (h5 : dist P A = 5) (h6 : dist P B = 1), dist P C = v1) → v1 = 25 := by\n  intro v1 h\n  have h1 : (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) ∈ (EuclideanGeometry.Sphere.mk (!₂[13, 5] : EuclideanSpace ℝ (Fin 2)) (13 : ℝ)) := by\n    rw [EuclideanGeometry.mem_sphere]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h2 : (!₂[25, 0] : EuclideanSpace ℝ (Fin 2)) ∈ (EuclideanGeometry.Sphere.mk (!₂[13, 5] : EuclideanSpace ℝ (Fin 2)) (13 : ℝ)) := by\n    rw [EuclideanGeometry.mem_sphere]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h3 : (0 : EuclideanSpace ℝ (Fin 2)) ∈ line[ℝ, !₂[1, 0], !₂[25, 0]] := by\n    convert AffineMap.lineMap_mem_affineSpan_pair (-1 / 24 : ℝ) (!₂[1, 0] : EuclideanSpace ℝ (Fin 2)) !₂[25, 0] using 1\n    ext i; fin_cases i <;> norm_num [AffineMap.lineMap_apply]\n  have h0 : (!₂[0, 5] : EuclideanSpace ℝ (Fin 2)) ∈ (EuclideanGeometry.Sphere.mk (!₂[13, 5] : EuclideanSpace ℝ (Fin 2)) (13 : ℝ)) := by\n    rw [EuclideanGeometry.mem_sphere]\n    norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h4 : (EuclideanGeometry.Sphere.mk (!₂[13, 5] : EuclideanSpace ℝ (Fin 2)) (13 : ℝ)).IsTangentAt !₂[0, 5] line[ℝ, 0, !₂[0, 5]] := by\n    rw [EuclideanGeometry.Sphere.isTangentAt_iff_dist_sq_eq_power h0, EuclideanGeometry.Sphere.power]\n    rw [EuclideanSpace.dist_eq, EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]\n    norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]\n  have h5 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[0, 5] = 5 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h6 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[1, 0] = 1 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have h8 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[25, 0] = 25 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ _ _ _ h1 h2 h3 h4 h5 h6).symm.trans (t _ _ _ _ _ h1 h2 h3 h4 h5 h6)\ntheorem ht : type_of% (fun v1 => ∀ (s : EuclideanGeometry.Sphere (EuclideanSpace ℝ (Fin 2))) (P A B C : EuclideanSpace ℝ (Fin 2)) (h1 : B ∈ s) (h2 : C ∈ s) (h3 : P ∈ line[ℝ, B, C]) (h4 : s.IsTangentAt A line[ℝ, P, A]) (h5 : dist P A = 5) (h6 : dist P B = 1), dist P C = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "48.3",
+  "lane": "rounded_closure_48_3",
+  "seed": 1,
+  "question": "Parallel Auxiliary Lines. Are the directions parallel (give the scale factor), else the cross value. Given direction u=[2,4], v=[1,−1].",
+  "guess": "not_parallel:cross=−6",
+  "kind": "value",
+  "outcome": "not_parallel:cross=$0",
+  "op_line": "parallel_scale_or_cross(d1, d2)",
+  "body": "import Mathlib\ntheorem t (u v : Fin 2 → ℚ) (h1 : u = ![2, 4]) (h2 : v = ![1, -1]) : LinearIndependent ℚ ![u, v] ∧ (Matrix.of ![u, v]).det = -6 := by\n  subst h1 h2\n  refine ⟨?_, by norm_num [Matrix.det_fin_two_of]⟩\n  rw [LinearIndependent.pair_iff]\n  intro s r h3\n  have h4 := congrFun h3 0\n  have h5 := congrFun h3 1\n  simp at h4 h5\n  constructor <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (u v : Fin 2 → ℚ) (h1 : u = ![2, 4]) (h2 : v = ![1, -1]), LinearIndependent ℚ ![u, v] ∧ (Matrix.of ![u, v]).det = v1) → v1 = -6 := by\n  intro v1 h\n  exact (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\ntheorem ht : type_of% (fun v1 => ∀ (u v : Fin 2 → ℚ) (h1 : u = ![2, 4]) (h2 : v = ![1, -1]), LinearIndependent ℚ ![u, v] ∧ (Matrix.of ![u, v]).det = v1) = (ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ), ∀ (u v : Fin 2 → ℚ) (h1 : u = ![2, 4]) (h2 : v = ![1, -1]), ¬ LinearIndependent ℚ ![u, v] ∧ v = (v1 : ℚ) • u) := by\n  rintro ⟨v1, h3⟩\n  exact (h3 _ _ rfl rfl).1 (t _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 => ∀ (u v : Fin 2 → ℚ) (h1 : u = ![2, 4]) (h2 : v = ![1, -1]), ¬ LinearIndependent ℚ ![u, v] ∧ v = (v1 : ℚ) • u) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "L",
+   "-6"
+  ]
+ },
+ {
+  "stage": "48.3",
+  "lane": "rounded_closure_48_3",
+  "seed": 2,
+  "question": "Task (parallel Auxiliary Lines): Are the directions parallel (give the scale factor), else the cross value. Inputs: direction u=[1,−4], v=[2,−8].",
+  "guess": "2",
+  "kind": "value",
+  "outcome": "$0",
+  "op_line": "parallel_scale_or_cross(d1, d2)",
+  "body": "import Mathlib\ntheorem t (u v : Fin 2 → ℚ) (h1 : u = ![1, -4]) (h2 : v = ![2, -8]) : ¬ LinearIndependent ℚ ![u, v] ∧ v = (2 : ℚ) • u := by\n  subst h1 h2\n  refine ⟨fun h3 => ?_, by ext i; fin_cases i <;> norm_num⟩\n  rw [LinearIndependent.pair_iff] at h3\n  have h4 := h3 2 (-1) (by ext i; fin_cases i <;> norm_num)\n  norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (u v : Fin 2 → ℚ) (h1 : u = ![1, -4]) (h2 : v = ![2, -8]), ¬ LinearIndependent ℚ ![u, v] ∧ v = (v1 : ℚ) • u) → v1 = 2 := by\n  intro v1 h\n  have h3 := congrFun ((h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2) 0\n  norm_num at h3\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (u v : Fin 2 → ℚ) (h1 : u = ![1, -4]) (h2 : v = ![2, -8]), ¬ LinearIndependent ℚ ![u, v] ∧ v = (v1 : ℚ) • u) = (ℚ → Prop) := rfl\ntheorem rv : ¬ (∃ (v1 : ℚ), ∀ (u v : Fin 2 → ℚ) (h1 : u = ![1, -4]) (h2 : v = ![2, -8]), LinearIndependent ℚ ![u, v] ∧ (Matrix.of ![u, v]).det = v1) := by\n  rintro ⟨v1, h3⟩\n  exact (t _ _ rfl rfl).1 (h3 _ _ rfl rfl).1\ntheorem htrv : type_of% (fun v1 => ∀ (u v : Fin 2 → ℚ) (h1 : u = ![1, -4]) (h2 : v = ![2, -8]), LinearIndependent ℚ ![u, v] ∧ (Matrix.of ![u, v]).det = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "rv",
+   "htrv"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "¬",
+   "2"
+  ]
+ },
+ {
+  "stage": "48.4",
+  "lane": "rounded_closure_48_4",
+  "seed": 1,
+  "question": "Angle Chase Repair. Find the remaining triangle angle (degrees). Given ∠A=37°, ∠B=92° in △ABC.",
+  "guess": "51",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "triangle_angle_sum(n1, n2)",
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A ≠ B) (h2 : ∠ B A C = 37 * π / 180) (h3 : ∠ A B C = 92 * π / 180) : ∠ A C B = 51 * π / 180 := by\n  linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi C h1.symm, EuclideanGeometry.angle_comm B A C, EuclideanGeometry.angle_comm A C B]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A ≠ B) (h2 : ∠ B A C = 37 * π / 180) (h3 : ∠ A B C = 92 * π / 180), ∠ A C B = v1 * π / 180) → v1 = 51 := by\n  intro v1 h\n  have h1 : ∀ x y r : ℝ, 0 < x → 0 < y → x + y < π → 0 < r → ∃ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B ∧ A ≠ C ∧ B ≠ C ∧ ∠ B A C = x ∧ ∠ A B C = y ∧ ∠ A C B = π - x - y ∧ dist A B = r ∧ dist A C = r * Real.sin y / Real.sin (x + y) ∧ dist B C = r * Real.sin x / Real.sin (x + y) := by\n    have h1 : ∀ x y r s : ℝ, 0 < r → 0 < s → InnerProductGeometry.angle (r • !₂[Real.cos x, Real.sin x]) (s • !₂[Real.cos y, Real.sin y]) = Real.arccos (Real.cos (x - y)) := by\n      intro x y r s h2 h3\n      rw [InnerProductGeometry.angle_smul_left_of_pos _ _ h2, InnerProductGeometry.angle_smul_right_of_pos _ _ h3, InnerProductGeometry.angle, Real.cos_sub]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      ring_nf\n    have h2 : ∀ x r : ℝ, 0 < r → ‖r • !₂[Real.cos x, Real.sin x]‖ = r := by\n      intro x r h3\n      rw [norm_smul, Real.norm_of_nonneg h3.le]\n      simp [EuclideanSpace.norm_eq, Fin.sum_univ_two]\n    intro x y r h3 h4 h5 h11\n    have h6 := Real.sin_pos_of_pos_of_lt_pi h3 (by linarith)\n    have h7 := Real.sin_pos_of_pos_of_lt_pi h4 (by linarith)\n    have h8 := Real.sin_pos_of_pos_of_lt_pi (by linarith) h5\n    have h9 : (0 : EuclideanSpace ℝ (Fin 2)) -ᵥ r • !₂[Real.cos 0, Real.sin 0] = r • !₂[Real.cos π, Real.sin π] := by\n      ext i; fin_cases i <;> simp\n    have h10 : (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] -ᵥ r • !₂[Real.cos 0, Real.sin 0] = (r * Real.sin x / Real.sin (x + y)) • !₂[Real.cos (π - y), Real.sin (π - y)] := by\n      ext i; fin_cases i\n      · simp [Real.cos_pi_sub]; field_simp; rw [Real.sin_add]; ring\n      · simp [Real.sin_pi_sub]; field_simp\n    have h12 : dist (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) = r := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ h11]\n    have h13 : dist (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin y / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, sub_zero, h2 _ _ (by positivity)]\n    have h14 : dist (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = r * Real.sin x / Real.sin (x + y) := by rw [dist_comm, dist_eq_norm, ← vsub_eq_sub, h10, h2 _ _ (by positivity)]\n    have h15 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ r • !₂[Real.cos 0, Real.sin 0] := by\n      intro h\n      rw [← h, dist_self] at h12\n      linarith\n    have h16 : (0 : EuclideanSpace ℝ (Fin 2)) ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h13\n      have : 0 < r * Real.sin y / Real.sin (x + y) := by positivity\n      linarith\n    have h17 : r • !₂[Real.cos 0, Real.sin 0] ≠ (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x] := by\n      intro h\n      rw [← h, dist_self] at h14\n      have : 0 < r * Real.sin x / Real.sin (x + y) := by positivity\n      linarith\n    have h18 : ∠ (r • !₂[Real.cos 0, Real.sin 0]) 0 ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = x := by\n      rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, h1 _ _ _ _ h11 (by positivity), zero_sub, Real.cos_neg, Real.arccos_cos h3.le (by linarith)]\n    have h19 : ∠ (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0]) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) = y := by\n      rw [EuclideanGeometry.angle, h9, h10, h1 _ _ _ _ h11 (by positivity), sub_sub_cancel, Real.arccos_cos h4.le (by linarith)]\n    refine ⟨0, r • !₂[Real.cos 0, Real.sin 0], (r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x], h15, h16, h17, h18, h19, ?_, h12, h13, h14⟩\n    linarith [EuclideanGeometry.angle_add_angle_add_angle_eq_pi ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) h15.symm, EuclideanGeometry.angle_comm (0 : EuclideanSpace ℝ (Fin 2)) ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (r • !₂[Real.cos 0, Real.sin 0]), EuclideanGeometry.angle_comm ((r * Real.sin y / Real.sin (x + y)) • !₂[Real.cos x, Real.sin x]) (0 : EuclideanSpace ℝ (Fin 2)) (r • !₂[Real.cos 0, Real.sin 0])]\n  have h2 : ∀ x y z w : ℝ, 0 < x → 0 < y → x + y < π → (∀ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B → ∠ B A C = x → ∠ A B C = y → ∠ A C B = z) → (∀ A B C : EuclideanSpace ℝ (Fin 2), A ≠ B → ∠ B A C = x → ∠ A B C = y → ∠ A C B = w) → z = w := by\n    intro x y z w h3 h4 h5 h6 h7\n    obtain ⟨A, B, C, h8, -, -, h9, h10, -⟩ := h1 x y 1 h3 h4 h5 one_pos\n    exact (h6 A B C h8 h9 h10).symm.trans (h7 A B C h8 h9 h10)\n  have h3 := h2 _ _ _ _ (by positivity) (by positivity) (by linarith [Real.pi_pos]) h t\n  nlinarith [Real.pi_pos]\ntheorem ht : type_of% (fun v1 => ∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A ≠ B) (h2 : ∠ B A C = 37 * π / 180) (h3 : ∠ A B C = 92 * π / 180), ∠ A C B = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "51"
+  ]
+ },
+ {
+  "stage": "48.5",
+  "lane": "rounded_closure_48_5",
+  "seed": 1,
+  "question": "Midpoint and Centroid Constructions. Compute the midpoint of AB and the centroid. Given A=[−4,3], B=[6,6], C=[−5,−2].",
+  "guess": "mid=(1,9/2);centroid=(−1,7/3)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "midpoint_and_centroid(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t (A B : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-4, 3]) (h2 : B = !₂[6, 6]) : midpoint ℝ A B = !₂[1, 9 / 2] ∧ Finset.univ.centroid ℝ ![A, B, !₂[-5, -2]] = !₂[-1, 7 / 3] := by\n  subst h1 h2\n  refine ⟨?_, ?_⟩\n  · ext i\n    fin_cases i <;> norm_num [midpoint_eq_smul_add]\n  · ext i\n    fin_cases i <;> norm_num [Finset.centroid_def, Finset.affineCombination_eq_linear_combination, Finset.centerMass, Fin.sum_univ_succ, Finset.centroidWeights]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ) (v3 : ℝ) (v4 : ℝ), (∀ (A B : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-4, 3]) (h2 : B = !₂[6, 6]), midpoint ℝ A B = !₂[v1, v2] ∧ Finset.univ.centroid ℝ ![A, B, !₂[-5, -2]] = !₂[v3, v4]) → v1 = 1 ∧ v2 = 9 / 2 ∧ v3 = -1 ∧ v4 = 7 / 3 := by\n  intro v1 v2 v3 v4 h\n  have e1 := (h _ _ rfl rfl).1.symm.trans (t _ _ rfl rfl).1\n  have k1 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) e1\n  have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) e1\n  have e2 := (h _ _ rfl rfl).2.symm.trans (t _ _ rfl rfl).2\n  have k3 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) e2\n  have k4 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) e2\n  norm_num at k1 k2 k3 k4\n  exact ⟨by linarith, by linarith, by linarith, by linarith⟩\ntheorem ht : type_of% (fun v1 v2 v3 v4 => ∀ (A B : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-4, 3]) (h2 : B = !₂[6, 6]), midpoint ℝ A B = !₂[v1, v2] ∧ Finset.univ.centroid ℝ ![A, B, !₂[-5, -2]] = !₂[v3, v4]) = (ℝ → ℝ → ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1",
+   "9 / 2",
+   "-1",
+   "7 / 3"
+  ]
+ },
+ {
+  "stage": "48.6",
+  "lane": "rounded_closure_48_6",
+  "seed": 1,
+  "question": "Synthetic Geometry Assembly II. Assemble the centroid from the AB midpoint and C. Given A=[−4,3], B=[6,6], C=[−5,−2].",
+  "guess": "(−1,7/3)",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "triangle_centroid(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t : Finset.univ.centroid ℝ ![(!₂[-4, 3] : EuclideanSpace ℝ (Fin 2)), !₂[6, 6], !₂[-5, -2]] = !₂[-1, 7 / 3] := by\n  ext i\n  fin_cases i <;> norm_num [Finset.centroid_def, Finset.affineCombination_eq_linear_combination, Finset.centerMass, Fin.sum_univ_succ, Finset.centroidWeights]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (Finset.univ.centroid ℝ ![(!₂[-4, 3] : EuclideanSpace ℝ (Fin 2)), !₂[6, 6], !₂[-5, -2]] = !₂[v1, v2]) → v1 = -1 ∧ v2 = 7 / 3 := by\n  intro v1 v2 h\n  have e1 := (h).symm.trans (t)\n  have k1 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 0) e1\n  have k2 := congrArg (fun w : EuclideanSpace ℝ (Fin 2) => w 1) e1\n  norm_num at k1 k2\n  exact ⟨by linarith, by linarith⟩\ntheorem ht : type_of% (fun v1 v2 => Finset.univ.centroid ℝ ![(!₂[-4, 3] : EuclideanSpace ℝ (Fin 2)), !₂[6, 6], !₂[-5, -2]] = !₂[v1, v2]) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1",
+   "7 / 3"
+  ]
+ },
+ {
+  "stage": "49.2",
+  "lane": "rounded_closure_49_2",
+  "seed": 1,
+  "question": "Task (inversion Circle-Line Choices): Compute the inverse point distance OP′=R²/OP. Inputs: radius R=5, OP=1.",
+  "guess": "25",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "inversion_image_distance(n1, n2)",
+  "body": "import Mathlib\ntheorem t (O P : EuclideanSpace ℝ (Fin 2)) (h1 : dist O P = 1) : dist O (EuclideanGeometry.inversion O 5 P) = 25 := by\n  rw [EuclideanGeometry.dist_center_inversion, h1]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (O P : EuclideanSpace ℝ (Fin 2)) (h1 : dist O P = 1), dist O (EuclideanGeometry.inversion O 5 P) = v1) → v1 = 25 := by\n  intro v1 h\n  have k1 : dist (0 : EuclideanSpace ℝ (Fin 2)) !₂[1, 0] = 1 := by norm_num [EuclideanSpace.dist_eq, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ k1).symm.trans (t _ _ k1)\ntheorem ht : type_of% (fun v1 => ∀ (O P : EuclideanSpace ℝ (Fin 2)) (h1 : dist O P = 1), dist O (EuclideanGeometry.inversion O 5 P) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "49.3",
+  "lane": "rounded_closure_49_3",
+  "seed": 1,
+  "question": "Barycentric and mass points — Compute the 1D center of mass. With masses=[5,1], positions=[−2,−5].",
+  "guess": "−5/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "center_of_mass_1d(d1, d2)",
+  "body": "import Mathlib\ntheorem t : Finset.univ.centerMass (![5, 1] : Fin 2 → ℚ) (![-2, -5] : Fin 2 → ℚ) = -5 / 2 := by\n  norm_num [Finset.centerMass, Fin.sum_univ_succ]",
+  "checks": "theorem u : ∀ (v1 : ℚ), (Finset.univ.centerMass (![5, 1] : Fin 2 → ℚ) (![-2, -5] : Fin 2 → ℚ) = v1) → v1 = -5 / 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => Finset.univ.centerMass (![5, 1] : Fin 2 → ℚ) (![-2, -5] : Fin 2 → ℚ) = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5 / 2"
+  ]
+ },
+ {
+  "stage": "49.4",
+  "lane": "rounded_closure_49_4",
+  "seed": 1,
+  "question": "Roots of Unity Geometry. Angle (degrees) of the k-th power of the primitive root. Given order n=4, index k=9.",
+  "guess": "90",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "root_power_angle_deg(n1, n2)",
+  "body": "import Mathlib\nopen Real\ntheorem t : toIcoMod Real.two_pi_pos 0 (2 * π * 9 / 4) = 90 * π / 180 := by\n  rw [toIcoMod_eq_iff]\n  exact ⟨⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩, 2, by ring⟩",
+  "checks": "theorem u : ∀ (v1 : ℝ), (toIcoMod Real.two_pi_pos 0 (2 * π * 9 / 4) = v1 * π / 180) → v1 = 90 := by\n  intro v1 h\n  have h2 : (v1 - 90) * π = 0 := by linarith [h.symm.trans t]\n  rcases mul_eq_zero.1 h2 with h3 | h3\n  · linarith\n  · exact absurd h3 Real.pi_ne_zero\ntheorem ht : type_of% (fun v1 => toIcoMod Real.two_pi_pos 0 (2 * π * 9 / 4) = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "90"
+  ]
+ },
+ {
+  "stage": "49.5",
+  "lane": "rounded_closure_49_5",
+  "seed": 1,
+  "question": "Similarity and homothety chains — Apply the two homothety scales in sequence to x. With scales 2/2, 3/2; x=16, center=0.",
+  "guess": "24",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "homothety_chain(n1, n2, n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : AffineMap.homothety (0 : ℝ) (3 / 2 : ℝ) (AffineMap.homothety (0 : ℝ) (2 / 2 : ℝ) 16) = 24 := by\n  simp only [AffineMap.homothety_apply, vsub_eq_sub, vadd_eq_add, smul_eq_mul]\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℝ), (AffineMap.homothety (0 : ℝ) (3 / 2 : ℝ) (AffineMap.homothety (0 : ℝ) (2 / 2 : ℝ) 16) = v1) → v1 = 24 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => AffineMap.homothety (0 : ℝ) (3 / 2 : ℝ) (AffineMap.homothety (0 : ℝ) (2 / 2 : ℝ) 16) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "24"
+  ]
+ }
+]

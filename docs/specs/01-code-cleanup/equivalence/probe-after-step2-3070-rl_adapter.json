@@ -1,0 +1,30 @@
+{
+ "bundle": "final_step_13811201.migrated.pt via rl_adapter",
+ "cuda_device_name": "NVIDIA GeForce RTX 3070",
+ "device": "cuda",
+ "global_step": 13811201,
+ "label": "after step 2, 3070 sm_86, via rl_adapter",
+ "logits_dtype": "torch.float32",
+ "logits_first8": [
+  "-9.913832664489746",
+  "-8.926523208618164",
+  "-8.907901763916016",
+  "-8.887758255004883",
+  "-8.906785011291504",
+  "-8.884283065795898",
+  "-8.920209884643555",
+  "-8.916007995605469"
+ ],
+ "logits_sha256": "fac01c6821f007c65add82e3ec8fb743905015d85ef0be096868a267627a33aa",
+ "logits_shape": [
+  2,
+  64,
+  49169
+ ],
+ "model_cfg_sha256": "2f0d3deb80b3da41205be203bc99d56a302375599fd5288e8398736372ad8bd8",
+ "param_count": 40307192,
+ "schema": "olympiad-equivalence/probe/1",
+ "state_dict_sha256": "e90efeb9cbb47cc529a69fb2c93c89e8f221c4f6b26e1572496b0ea9afbf7a71",
+ "tensor_count": 177,
+ "torch_version": "2.12.1+cu130"
+}

@@ -1,0 +1,24 @@
+# HuggingFaceTB/SmolLM2-135M, base (Spec 02 §2.1, C-01), through the
+# hf_causal_lm registry entry (src/models/hf_causal_lm/). Full-parameter
+# training; fp32 master weights (trainer.gradient_dtype is fp32), bf16 compute
+# under trainer.precision=bf16.
+#
+# Loaded from the LOCAL HF cache only (local_files_only); nothing downloads.
+# The revision is the snapshot commit hash, required for a hub id.
+#
+# vocab_size = the SmolLM2 tokenizer (49,152) + the 4 think_boxed record tokens
+# (<think> 49152, </think> 49153, <tool_call> 49154, </tool_call> 49155);
+# data.vocab_size must equal it and data.record_format.mode must be think_boxed.
+# The new rows start at new_row_scale x the mean of the pretrained rows.
+#
+# identity_gate_report: the passed Spec 02 §2.4 gate (G-01) of exactly this
+# start point, written by scripts/smollm2_identity_gate.py. The trainer
+# refuses to start when the report is missing, did not pass, or gated
+# different files, tokens or scale.
+name: hf_causal_lm
+hf_model_id: HuggingFaceTB/SmolLM2-135M
+hf_revision: 93efa2f097d58c2a74874c7e644dbc9b0cee75a2
+vocab_size: 49156
+new_row_scale: 1.0
+attn_implementation: sdpa
+identity_gate_report: checkpoints/smollm2_135m_step_zero/identity_gate_report.json

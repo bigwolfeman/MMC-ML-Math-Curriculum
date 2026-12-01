@@ -1,0 +1,99 @@
+name: stage71_84_siblings_bundled
+description: >-
+  Sibling stages of bands 71-84 (SIB-71, 2026-09-26): each reuses an old
+  stage's certified instance and renderers and replaces only the question with
+  one that states its data and asks for exactly the answer (M71,
+  traces/QUESTIONS-71-84.md); a few carry a new instance where no corrected
+  question of the old one exists. Old stages 71.1-84.10 are unchanged.
+  NOT YET SCHEDULED: appending this fragment to the curriculum variants is the
+  orchestrator's step (the sibling brief forbids editing run configs).
+  HELD (not listed here): 78.12. fails the 512-token DSL ceiling on 191/400 draws (every 3x3 table: 573 tokens; the shared mi_table_dyadic renderer lists each zero cell), and its answer is a function of the table size (a bijection of a dyadic law: n=2 gives I=1, n=3 gives I=3/2), so the question's shape predicts the answer. Needs a new instance design with non-dyadic log terms.
+
+default_completion:
+  mode: aime_accuracy
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: interval
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: mixed
+exclude_from_lookback: ["1"]
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: bundle.71.siblings_real_analysis_sequences
+    description: "Grounded-question siblings of band 71 (beside 71.1, 71.2, 71.3, 71.4, 71.5, 71.6, 71.7, 71.8, 71.9, 71.10)"
+    sample_stages: ["71.11", "71.12", "71.13", "71.14", "71.15", "71.16", "71.17", "71.18", "71.19", "71.20"]
+    eval_stages: ["71.11", "71.12", "71.13", "71.14", "71.15", "71.16", "71.17", "71.18", "71.19", "71.20"]
+
+  - stage_id: bundle.72.siblings_real_analysis_functions
+    description: "Grounded-question siblings of band 72 (beside 72.1, 72.2, 72.3, 72.4, 72.5, 72.6, 72.7, 72.8, 72.9, 72.10)"
+    sample_stages: ["72.11", "72.12", "72.13", "72.14", "72.15", "72.16", "72.17", "72.18", "72.19", "72.20"]
+    eval_stages: ["72.11", "72.12", "72.13", "72.14", "72.15", "72.16", "72.17", "72.18", "72.19", "72.20"]
+
+  - stage_id: bundle.73.siblings_complex_methods
+    description: "Grounded-question siblings of band 73 (beside 73.1, 73.2, 73.3, 73.4, 73.5, 73.6, 73.7, 73.8)"
+    sample_stages: ["73.9", "73.10", "73.11", "73.12", "73.13", "73.14", "73.15", "73.16"]
+    eval_stages: ["73.9", "73.10", "73.11", "73.12", "73.13", "73.14", "73.15", "73.16"]
+
+  - stage_id: bundle.74.siblings_discrete_algorithms
+    description: "Grounded-question siblings of band 74 (beside 74.1, 74.2, 74.3, 74.4, 74.5, 74.6, 74.7, 74.8, 74.9, 74.10)"
+    sample_stages: ["74.11", "74.12", "74.13", "74.14", "74.15", "74.16", "74.17", "74.18", "74.19", "74.20"]
+    eval_stages: ["74.11", "74.12", "74.13", "74.14", "74.15", "74.16", "74.17", "74.18", "74.19", "74.20"]
+
+  - stage_id: bundle.75.siblings_automata_and_boolean_structure
+    description: "Grounded-question siblings of band 75 (beside 75.1, 75.2, 75.3, 75.4, 75.5, 75.6, 75.7, 75.8)"
+    sample_stages: ["75.9", "75.10", "75.11", "75.12", "75.13", "75.14", "75.15", "75.16"]
+    eval_stages: ["75.9", "75.10", "75.11", "75.12", "75.13", "75.14", "75.15", "75.16"]
+
+  - stage_id: bundle.76.siblings_differential_equations_lite
+    description: "Grounded-question siblings of band 76 (beside 76.1, 76.2, 76.3, 76.4, 76.5, 76.6, 76.7, 76.8)"
+    sample_stages: ["76.9", "76.10", "76.11", "76.12", "76.13", "76.14", "76.15", "76.16"]
+    eval_stages: ["76.9", "76.10", "76.11", "76.12", "76.13", "76.14", "76.15", "76.16"]
+
+  - stage_id: bundle.77.siblings_numerical_methods
+    description: "Grounded-question siblings of band 77 (beside 77.2, 77.3, 77.4, 77.5, 77.6, 77.7, 77.8)"
+    sample_stages: ["77.9", "77.10", "77.11", "77.12", "77.13", "77.14", "77.15"]
+    eval_stages: ["77.9", "77.10", "77.11", "77.12", "77.13", "77.14", "77.15"]
+
+  - stage_id: bundle.78.siblings_information_theory_lite
+    description: "Grounded-question siblings of band 78 (beside 78.1, 78.1, 78.3, 78.4, 78.5, 78.6, 78.7, 78.8, 78.9)"
+    sample_stages: ["78.10", "78.11", "78.13", "78.14", "78.15", "78.16", "78.17", "78.18", "78.19"]
+    eval_stages: ["78.10", "78.11", "78.13", "78.14", "78.15", "78.16", "78.17", "78.18", "78.19"]
+
+  - stage_id: bundle.79.siblings_modeling_and_dimensional_reasoning
+    description: "Grounded-question siblings of band 79 (beside 79.1, 79.2, 79.3, 79.4, 79.5, 79.6, 79.7, 79.8)"
+    sample_stages: ["79.9", "79.10", "79.11", "79.12", "79.13", "79.14", "79.15", "79.16"]
+    eval_stages: ["79.9", "79.10", "79.11", "79.12", "79.13", "79.14", "79.15", "79.16"]
+
+  - stage_id: bundle.80.siblings_measure_probability_bridge
+    description: "Grounded-question siblings of band 80 (beside 80.1, 80.2, 80.3, 80.4, 80.5, 80.6, 80.7, 80.8)"
+    sample_stages: ["80.9", "80.10", "80.11", "80.12", "80.13", "80.14", "80.15", "80.16"]
+    eval_stages: ["80.9", "80.10", "80.11", "80.12", "80.13", "80.14", "80.15", "80.16"]
+
+  - stage_id: bundle.81.siblings_topology_lite
+    description: "Grounded-question siblings of band 81 (beside 81.1, 81.2, 81.3, 81.4, 81.5, 81.6, 81.7, 81.8)"
+    sample_stages: ["81.9", "81.10", "81.11", "81.12", "81.13", "81.14", "81.15", "81.16"]
+    eval_stages: ["81.9", "81.10", "81.11", "81.12", "81.13", "81.14", "81.15", "81.16"]
+
+  - stage_id: bundle.82.siblings_category_and_structure_maps
+    description: "Grounded-question siblings of band 82 (beside 82.1, 82.2, 82.3, 82.4, 82.5, 82.6, 82.7, 82.8)"
+    sample_stages: ["82.9", "82.10", "82.11", "82.12", "82.13", "82.14", "82.15", "82.16"]
+    eval_stages: ["82.9", "82.10", "82.11", "82.12", "82.13", "82.14", "82.15", "82.16"]
+
+  - stage_id: bundle.83.siblings_cross_domain_synthesis
+    description: "Grounded-question siblings of band 83 (beside 83.1, 83.2, 83.3, 83.4, 83.5, 83.6, 83.7, 83.8)"
+    sample_stages: ["83.9", "83.10", "83.11", "83.12", "83.13", "83.14", "83.15", "83.16"]
+    eval_stages: ["83.9", "83.10", "83.11", "83.12", "83.13", "83.14", "83.15", "83.16"]
+
+  - stage_id: bundle.84.siblings_proof_verification_capstone
+    description: "Grounded-question siblings of band 84 (beside 84.1, 84.2, 84.3, 84.4, 84.5, 84.6, 84.7, 84.8, 84.9, 84.10)"
+    sample_stages: ["84.11", "84.12", "84.13", "84.14", "84.15", "84.16", "84.17", "84.18", "84.19", "84.20"]
+    eval_stages: ["84.11", "84.12", "84.13", "84.14", "84.15", "84.16", "84.17", "84.18", "84.19", "84.20"]

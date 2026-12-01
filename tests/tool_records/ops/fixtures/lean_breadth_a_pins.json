@@ -1,0 +1,527 @@
+[
+ {
+  "stage": "72.12",
+  "lane": "verified_goal_sibling_72_12",
+  "seed": 1,
+  "question": "A function has lim_(x→a⁻)f=-1, lim_(x→a⁺)f=0, and f(a)=-1. Classify a as continuous, a removable discontinuity, or a jump discontinuity. Answer continuous, removable, or jump.",
+  "guess": "jump",
+  "kind": "verdict",
+  "outcome": "jump",
+  "op_line": "point_continuity_class(e1, e2, e3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-1))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds 0)) : f a = -1 → ¬ ∃ L : ℝ, Filter.Tendsto f (nhdsWithin a {a}ᶜ) (nhds L) := by\n  rintro _ ⟨L, h3⟩\n  rw [← nhdsLT_sup_nhdsGT, Filter.tendsto_sup] at h3\n  have h4 := tendsto_nhds_unique h3.1 h1\n  have h5 := tendsto_nhds_unique h3.2 h2\n  linarith",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-1))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds 0)), f a = -1 → ContinuousAt f a) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1) else if 0 < x then 0 else (-1) : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds (-1)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1) else if 0 < x then 0 else (-1) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then (-1) else if 0 < x then 0 else (-1) : ℝ)) 0 = -1 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact A ⟨_, B.tendsto.mono_left nhdsWithin_le_nhds⟩\ntheorem r2 : ¬ (∀ (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-1))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds 0)), f a = -1 → Filter.Tendsto f (nhdsWithin a {a}ᶜ) (nhds (-1)) ∧ ¬ ContinuousAt f a) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1) else if 0 < x then 0 else (-1) : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds (-1)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1) else if 0 < x then 0 else (-1) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then (-1) else if 0 < x then 0 else (-1) : ℝ)) 0 = -1 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact A ⟨_, B.1⟩",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "72.12",
+  "lane": "verified_goal_sibling_72_12",
+  "seed": 2,
+  "question": "A function has lim_(x→a⁻)f=-4, lim_(x→a⁺)f=-4, and f(a)=-4. Classify a as continuous, a removable discontinuity, or a jump discontinuity. Answer continuous, removable, or jump.",
+  "guess": "continuous",
+  "kind": "verdict",
+  "outcome": "continuous",
+  "op_line": "point_continuity_class(e1, e2, e3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-4))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (-4))) : f a = -4 → ContinuousAt f a := by\n  intro h3\n  rw [continuousAt_iff_continuous_left'_right', ContinuousWithinAt, ContinuousWithinAt, h3]\n  exact ⟨h1, h2⟩",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-4))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (-4))), f a = -4 → ¬ ∃ L : ℝ, Filter.Tendsto f (nhdsWithin a {a}ᶜ) (nhds L)) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-4) else if 0 < x then (-4) else (-4) : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds (-4)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-4) else if 0 < x then (-4) else (-4) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-4)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then (-4) else if 0 < x then (-4) else (-4) : ℝ)) 0 = -4 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact B ⟨_, A.tendsto.mono_left nhdsWithin_le_nhds⟩\ntheorem r2 : ¬ (∀ (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-4))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (-4))), f a = -4 → Filter.Tendsto f (nhdsWithin a {a}ᶜ) (nhds (-4)) ∧ ¬ ContinuousAt f a) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-4) else if 0 < x then (-4) else (-4) : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds (-4)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-4) else if 0 < x then (-4) else (-4) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-4)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then (-4) else if 0 < x then (-4) else (-4) : ℝ)) 0 = -4 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact B.2 A",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "C"
+  ]
+ },
+ {
+  "stage": "72.12",
+  "lane": "verified_goal_sibling_72_12",
+  "seed": 3,
+  "question": "A function has lim_(x→a⁻)f=-1/2, lim_(x→a⁺)f=-1/2, and f(a)=-3/2. Classify a as continuous, a removable discontinuity, or a jump discontinuity. Answer continuous, removable, or jump.",
+  "guess": "removable",
+  "kind": "verdict",
+  "outcome": "removable",
+  "op_line": "point_continuity_class(e1, e2, e3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-1 / 2))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (-1 / 2))) : f a = -3 / 2 → Filter.Tendsto f (nhdsWithin a {a}ᶜ) (nhds (-1 / 2)) ∧ ¬ ContinuousAt f a := by\n  intro h3\n  refine ⟨?_, fun h4 => ?_⟩\n  · rw [← nhdsLT_sup_nhdsGT]\n    exact h1.sup h2\n  · have h5 := tendsto_nhds_unique (h4.tendsto.mono_left nhdsWithin_le_nhds) h1\n    rw [h3] at h5\n    norm_num at h5",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-1 / 2))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (-1 / 2))), f a = -3 / 2 → ContinuousAt f a) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1 / 2) else if 0 < x then (-1 / 2) else (-3 / 2) : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds (-1 / 2)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1 / 2) else if 0 < x then (-1 / 2) else (-3 / 2) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1 / 2)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then (-1 / 2) else if 0 < x then (-1 / 2) else (-3 / 2) : ℝ)) 0 = -3 / 2 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact A.2 B\ntheorem r2 : ¬ (∀ (f : ℝ → ℝ) (a : ℝ) (h1 : Filter.Tendsto f (nhdsWithin a (Set.Iio a)) (nhds (-1 / 2))) (h2 : Filter.Tendsto f (nhdsWithin a (Set.Ioi a)) (nhds (-1 / 2))), f a = -3 / 2 → ¬ ∃ L : ℝ, Filter.Tendsto f (nhdsWithin a {a}ᶜ) (nhds L)) := by\n  intro h\n  have h3 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1 / 2) else if 0 < x then (-1 / 2) else (-3 / 2) : ℝ)) (nhdsWithin 0 (Set.Iio 0)) (nhds (-1 / 2)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [Set.mem_Iio.1 h4])\n  have h4 : Filter.Tendsto (fun x : ℝ => (if x < 0 then (-1 / 2) else if 0 < x then (-1 / 2) else (-3 / 2) : ℝ)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (-1 / 2)) :=\n    tendsto_const_nhds.congr' (eventually_nhdsWithin_of_forall fun (x : ℝ) h5 => by\n      simp [Set.mem_Ioi.1 h5, not_lt.2 (Set.mem_Ioi.1 h5).le])\n  have h5 : (fun x : ℝ => (if x < 0 then (-1 / 2) else if 0 < x then (-1 / 2) else (-3 / 2) : ℝ)) 0 = -3 / 2 := by norm_num\n  have A := t _ 0 h3 h4 h5\n  have B := h _ 0 h3 h4 h5\n  exact B ⟨_, A.1⟩",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "F"
+  ]
+ },
+ {
+  "stage": "72.15",
+  "lane": "verified_goal_sibling_72_15",
+  "seed": 1,
+  "question": "Let f(x)=1+3x. On [-3,0], decide whether the Intermediate Value Theorem guarantees a solution of f(x)=-1. Answer IVT_ok or IVT_na.",
+  "guess": "IVT_ok",
+  "kind": "verdict",
+  "outcome": "IVT_ok",
+  "op_line": "search('f\\\\(x\\\\)=[^+]*\\\\+[^+]*\\\\. On \\\\[', q) => ivt_guarantee(e1, e2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 + 3 * x) : (-1 : ℝ) ∈ Set.uIcc (f (-3)) (f 0) ∧ ∃ x ∈ Set.Icc (-3) 0, f x = -1 := by\n  have h2 : (-1 : ℝ) ∈ Set.uIcc (f (-3)) (f 0) := by\n    norm_num [h1, Set.mem_uIcc]\n  obtain ⟨x, h3, h4⟩ := intermediate_value_uIcc (by rw [h1]; fun_prop) h2\n  exact ⟨h2, x, by rwa [Set.uIcc_of_le (by norm_num)] at h3, h4⟩",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => 1 + 3 * x), (-1 : ℝ) ∉ Set.uIcc (f (-3)) (f 0)) := by\n  intro h\n  exact h _ rfl (t _ rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∈"
+  ]
+ },
+ {
+  "stage": "72.15",
+  "lane": "verified_goal_sibling_72_15",
+  "seed": 2,
+  "question": "Let f(x)=−3+(−3)x. On [-1,1], decide whether the Intermediate Value Theorem guarantees a solution of f(x)=3. Answer IVT_ok or IVT_na.",
+  "guess": "IVT_na",
+  "kind": "verdict",
+  "outcome": "IVT_na",
+  "op_line": "search('f\\\\(x\\\\)=[^+]*\\\\+[^+]*\\\\. On \\\\[', q) => ivt_guarantee(e1, e2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 + -3 * x) : (3 : ℝ) ∉ Set.uIcc (f (-1)) (f 1) := by\n  norm_num [h1, Set.mem_uIcc]",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 + -3 * x), (3 : ℝ) ∈ Set.uIcc (f (-1)) (f 1) ∧ ∃ x ∈ Set.Icc (-1) 1, f x = 3) := by\n  intro h\n  exact t _ rfl (h _ rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∉"
+  ]
+ },
+ {
+  "stage": "72.15",
+  "lane": "verified_goal_sibling_72_15",
+  "seed": 5,
+  "question": "Let f(x)=−1+2x+(−1)x². On [2,3], decide whether the Intermediate Value Theorem guarantees a solution of f(x)=0. Answer IVT_ok or IVT_na.",
+  "guess": "IVT_na",
+  "kind": "verdict",
+  "outcome": "IVT_na",
+  "op_line": "search('f\\\\(x\\\\)=[^+]*\\\\+[^+]*\\\\+[^+]*\\\\. On \\\\[', q) => ivt_guarantee(e1, e2, n4, n5)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 2 * x + -1 * x ^ 2) : (0 : ℝ) ∉ Set.uIcc (f 2) (f 3) := by\n  norm_num [h1, Set.mem_uIcc]",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 2 * x + -1 * x ^ 2), (0 : ℝ) ∈ Set.uIcc (f 2) (f 3) ∧ ∃ x ∈ Set.Icc 2 3, f x = 0) := by\n  intro h\n  exact t _ rfl (h _ rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∉"
+  ]
+ },
+ {
+  "stage": "72.15",
+  "lane": "verified_goal_sibling_72_15",
+  "seed": 12,
+  "question": "Let f(x)=−1+2x+1x². On [2,5], decide whether the Intermediate Value Theorem guarantees a solution of f(x)=7. Answer IVT_ok or IVT_na.",
+  "guess": "IVT_ok",
+  "kind": "verdict",
+  "outcome": "IVT_ok",
+  "op_line": "search('f\\\\(x\\\\)=[^+]*\\\\+[^+]*\\\\+[^+]*\\\\. On \\\\[', q) => ivt_guarantee(e1, e2, n4, n5)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 2 * x + 1 * x ^ 2) : (7 : ℝ) ∈ Set.uIcc (f 2) (f 5) ∧ ∃ x ∈ Set.Icc 2 5, f x = 7 := by\n  have h2 : (7 : ℝ) ∈ Set.uIcc (f 2) (f 5) := by\n    norm_num [h1, Set.mem_uIcc]\n  obtain ⟨x, h3, h4⟩ := intermediate_value_uIcc (by rw [h1]; fun_prop) h2\n  exact ⟨h2, x, by rwa [Set.uIcc_of_le (by norm_num)] at h3, h4⟩",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 2 * x + 1 * x ^ 2), (7 : ℝ) ∉ Set.uIcc (f 2) (f 5)) := by\n  intro h\n  exact h _ rfl (t _ rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∈"
+  ]
+ },
+ {
+  "stage": "72.15",
+  "lane": "verified_goal_sibling_72_15",
+  "seed": 16,
+  "question": "Let f(x)=−1x². On [0,2], decide whether the Intermediate Value Theorem guarantees a solution of f(x)=-1. Answer IVT_ok or IVT_na.",
+  "guess": "IVT_ok",
+  "kind": "verdict",
+  "outcome": "IVT_ok",
+  "op_line": "search('f\\\\(x\\\\)=[^+]*\\\\. On \\\\[', q) => ivt_guarantee(e1, e2, n2, n3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 * x ^ 2) : (-1 : ℝ) ∈ Set.uIcc (f 0) (f 2) ∧ ∃ x ∈ Set.Icc 0 2, f x = -1 := by\n  have h2 : (-1 : ℝ) ∈ Set.uIcc (f 0) (f 2) := by\n    norm_num [h1, Set.mem_uIcc]\n  obtain ⟨x, h3, h4⟩ := intermediate_value_uIcc (by rw [h1]; fun_prop) h2\n  exact ⟨h2, x, by rwa [Set.uIcc_of_le (by norm_num)] at h3, h4⟩",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 * x ^ 2), (-1 : ℝ) ∉ Set.uIcc (f 0) (f 2)) := by\n  intro h\n  exact h _ rfl (t _ rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∈"
+  ]
+ },
+ {
+  "stage": "72.15",
+  "lane": "verified_goal_sibling_72_15",
+  "seed": 31,
+  "question": "Let f(x)=−3x. On [0,2], decide whether the Intermediate Value Theorem guarantees a solution of f(x)=1. Answer IVT_ok or IVT_na.",
+  "guess": "IVT_na",
+  "kind": "verdict",
+  "outcome": "IVT_na",
+  "op_line": "search('f\\\\(x\\\\)=[^+]*\\\\. On \\\\[', q) => ivt_guarantee(e1, e2, n2, n3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 * x) : (1 : ℝ) ∉ Set.uIcc (f 0) (f 2) := by\n  norm_num [h1, Set.mem_uIcc]",
+  "checks": "theorem r1 : ¬ (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 * x), (1 : ℝ) ∈ Set.uIcc (f 0) (f 2) ∧ ∃ x ∈ Set.Icc 0 2, f x = 1) := by\n  intro h\n  exact t _ rfl (h _ rfl).1",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∉"
+  ]
+ },
+ {
+  "stage": "72.16",
+  "lane": "verified_goal_sibling_72_16",
+  "seed": 1,
+  "question": "Let f(x)=−3+(−3)x+1x³ on [-2,2]. Find min f and max f.",
+  "guess": "min=−5, max=−1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "poly_extrema_icc(e1)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 + -3 * x + 1 * x ^ 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 2) : IsLeast (f '' D) (-5) ∧ IsGreatest (f '' D) (-1) := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ⟨-1, by norm_num, by norm_num⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [mul_nonneg (sq_nonneg (x - 1)) (sub_nonneg.2 h3)]\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [mul_nonneg (sq_nonneg (x + 1)) (sub_nonneg.2 h4)]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 + -3 * x + 1 * x ^ 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 2), IsLeast (f '' D) v1 ∧ IsGreatest (f '' D) v2) → v1 = -5 ∧ v2 = -1 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1, (h _ rfl _ rfl).2.unique (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -3 + -3 * x + 1 * x ^ 3) (D : Set ℝ) (h2 : D = Set.Icc (-2) 2), IsLeast (f '' D) v1 ∧ IsGreatest (f '' D) v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(-5)",
+   "(-1)"
+  ]
+ },
+ {
+  "stage": "72.17",
+  "lane": "verified_goal_sibling_72_17",
+  "seed": 1,
+  "question": "A function satisfies |f(x)-f(y)|=|m||x-y| for every x,y, with slope m=7. For eps=3/20, find the largest delta>0, usable at every point, such that |x-y|<delta guarantees |f(x)-f(y)|<eps.",
+  "guess": "delta=3/140",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('m=-?\\\\d+\\\\. ', q) => uniform_lipschitz_delta(e1, n2, n3)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, |f x - f y| = |7| * |x - y|) : IsGreatest {delta : ℝ | 0 < delta ∧ ∀ x y : ℝ, |x - y| < delta → |f x - f y| < 3 / 20} (3 / 140) := by\n  refine ⟨⟨by norm_num, fun (x y : ℝ) h2 => ?_⟩, fun (delta : ℝ) h2 => ?_⟩\n  · rw [h1, show |(7 : ℝ)| = 7 by norm_num]\n    linarith\n  · refine not_lt.1 fun h3 => ?_\n    have h4 := h2.2 (3 / 140) 0 (by rw [sub_zero, abs_of_pos (by norm_num)]; exact h3)\n    rw [h1, show |(7 : ℝ)| = 7 by norm_num] at h4\n    norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, |f x - f y| = |7| * |x - y|), IsGreatest {delta : ℝ | 0 < delta ∧ ∀ x y : ℝ, |x - y| < delta → |f x - f y| < 3 / 20} v1) → v1 = 3 / 140 := by\n  intro v1 h\n  have h2 : ∀ x y : ℝ, |(fun z : ℝ => 7 * z) x - (fun z : ℝ => 7 * z) y| = |7| * |x - y| := fun x y => by rw [← mul_sub, abs_mul]\n  exact (h _ h2).unique (t _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, |f x - f y| = |7| * |x - y|), IsGreatest {delta : ℝ | 0 < delta ∧ ∀ x y : ℝ, |x - y| < delta → |f x - f y| < 3 / 20} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(3 / 140)"
+  ]
+ },
+ {
+  "stage": "72.17",
+  "lane": "verified_goal_sibling_72_17",
+  "seed": 5,
+  "question": "A function satisfies |f(x)-f(y)|=|m||x-y| for every x,y, with slope m=-23/2. For eps=1/25, find the largest delta>0, usable at every point, such that |x-y|<delta guarantees |f(x)-f(y)|<eps.",
+  "guess": "delta=2/575",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('m=-?\\\\d+/\\\\d+\\\\. ', q) => uniform_lipschitz_delta(e1, n3, n4)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, |f x - f y| = |-23 / 2| * |x - y|) : IsGreatest {delta : ℝ | 0 < delta ∧ ∀ x y : ℝ, |x - y| < delta → |f x - f y| < 1 / 25} (2 / 575) := by\n  refine ⟨⟨by norm_num, fun (x y : ℝ) h2 => ?_⟩, fun (delta : ℝ) h2 => ?_⟩\n  · rw [h1, show |(-23 / 2 : ℝ)| = (23 / 2) by norm_num]\n    linarith\n  · refine not_lt.1 fun h3 => ?_\n    have h4 := h2.2 (2 / 575) 0 (by rw [sub_zero, abs_of_pos (by norm_num)]; exact h3)\n    rw [h1, show |(-23 / 2 : ℝ)| = (23 / 2) by norm_num] at h4\n    norm_num at h4",
+  "checks": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, |f x - f y| = |-23 / 2| * |x - y|), IsGreatest {delta : ℝ | 0 < delta ∧ ∀ x y : ℝ, |x - y| < delta → |f x - f y| < 1 / 25} v1) → v1 = 2 / 575 := by\n  intro v1 h\n  have h2 : ∀ x y : ℝ, |(fun z : ℝ => (-23 / 2) * z) x - (fun z : ℝ => (-23 / 2) * z) y| = |-23 / 2| * |x - y| := fun x y => by rw [← mul_sub, abs_mul]\n  exact (h _ h2).unique (t _ h2)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x y : ℝ, |f x - f y| = |-23 / 2| * |x - y|), IsGreatest {delta : ℝ | 0 < delta ∧ ∀ x y : ℝ, |x - y| < delta → |f x - f y| < 1 / 25} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(2 / 575)"
+  ]
+ },
+ {
+  "stage": "72.18",
+  "lane": "verified_goal_sibling_72_18",
+  "seed": 1,
+  "question": "f=p on x<a and f=q on x≥a, with p(x)=−1+(−3)x, q(x)=4+(−2)x, a=−2. Decide whether f is differentiable at a: compare p(a) with q(a), then p′(a) with q′(a). Answer discontinuous, continuous_not_differentiable, or differentiable with f′(a).",
+  "guess": "discontinuous",
+  "kind": "verdict",
+  "outcome": "discontinuous",
+  "op_line": "piecewise_diff_class(e2, e3, e4)",
+  "body": "import Mathlib\ntheorem t : ¬ ContinuousAt (fun x : ℝ => if x < -2 then -1 + -3 * x else 4 + -2 * x) (-2) := by\n  set f : ℝ → ℝ := fun x : ℝ => if x < -2 then -1 + -3 * x else 4 + -2 * x with h1\n  intro h2\n  have h3 : Filter.Tendsto f (nhdsWithin (-2) (Set.Iio (-2))) (nhds ((fun x : ℝ => -1 + -3 * x) (-2))) := by\n    refine (((by fun_prop : Continuous fun x : ℝ => -1 + -3 * x).tendsto (-2)).mono_left nhdsWithin_le_nhds).congr' ?_\n    exact eventually_nhdsWithin_of_forall fun (x : ℝ) h4 => by simp [h1, Set.mem_Iio.1 h4]\n  have h4 := tendsto_nhds_unique h3 (h2.tendsto.mono_left nhdsWithin_le_nhds)\n  norm_num [h1] at h4",
+  "checks": "theorem r1 : ¬ (ContinuousAt (fun x : ℝ => if x < -2 then -1 + -3 * x else 4 + -2 * x) (-2) ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => if x < -2 then -1 + -3 * x else 4 + -2 * x) (-2)) := by\n  intro h\n  exact t h.1\ntheorem rv : ¬ (∃ (v1 : ℝ), HasDerivAt (fun x : ℝ => if x < -2 then -1 + -3 * x else 4 + -2 * x) v1 (-2)) := by\n  rintro ⟨v1, h⟩\n  exact t h.continuousAt\ntheorem htrv : type_of% (fun v1 => HasDerivAt (fun x : ℝ => if x < -2 then -1 + -3 * x else 4 + -2 * x) v1 (-2)) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "r1",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "72.18",
+  "lane": "verified_goal_sibling_72_18",
+  "seed": 5,
+  "question": "f=p on x<a and f=q on x≥a, with p(x)=2+(−1)x+3x², q(x)=1+1x+2x², a=1. Decide whether f is differentiable at a: compare p(a) with q(a), then p′(a) with q′(a). Answer discontinuous, continuous_not_differentiable, or differentiable with f′(a).",
+  "guess": "differentiable, f′(a)=5",
+  "kind": "value",
+  "outcome": "differentiable, f′(a)=$0",
+  "op_line": "piecewise_diff_class(e2, e3, e4)",
+  "body": "import Mathlib\ntheorem t : HasDerivAt (fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2) 5 1 := by\n  set f : ℝ → ℝ := fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2 with h1\n  have h2 : HasDerivAt (fun x : ℝ => 2 + -1 * x + 3 * x ^ 2) 5 1 :=\n    (((hasDerivAt_id' 1).const_mul (-1)).const_add 2).add ((hasDerivAt_pow 2 1).const_mul 3) |>.congr_deriv (by norm_num)\n  have h3 : HasDerivAt (fun x : ℝ => 1 + 1 * x + 2 * x ^ 2) 5 1 :=\n    (((hasDerivAt_id' 1).const_mul 1).const_add 1).add ((hasDerivAt_pow 2 1).const_mul 2) |>.congr_deriv (by norm_num)\n  have h4 : Set.EqOn f (fun x : ℝ => 2 + -1 * x + 3 * x ^ 2) (Set.Iic 1) := by\n    intro x h5\n    rcases (Set.mem_Iic.1 h5).lt_or_eq with h6 | h6\n    · simp [h1, h6]\n    · subst h6\n      norm_num [h1]\n  have h5 : Set.EqOn f (fun x : ℝ => 1 + 1 * x + 2 * x ^ 2) (Set.Ici 1) := by\n    intro x h6\n    simp [h1, not_lt.2 (Set.mem_Ici.1 h6)]\n  rw [← hasDerivWithinAt_univ, ← Set.Iic_union_Ici]\n  exact (h2.hasDerivWithinAt.congr h4 (h4 Set.self_mem_Iic)).union (h3.hasDerivWithinAt.congr h5 (h5 Set.self_mem_Ici))",
+  "checks": "theorem u : ∀ (v1 : ℝ), (HasDerivAt (fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2) v1 1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => HasDerivAt (fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2) v1 1) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ (ContinuousAt (fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2) 1 ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2) 1) := by\n  intro h\n  exact h.2 t.differentiableAt\ntheorem r2 : ¬ (¬ ContinuousAt (fun x : ℝ => if x < 1 then 2 + -1 * x + 3 * x ^ 2 else 1 + 1 * x + 2 * x ^ 2) 1) := by\n  intro h\n  exact h t.continuousAt",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1",
+   "r2"
+  ],
+  "rule": "pattern_diff",
+  "spans": [
+   "H",
+   "5"
+  ]
+ },
+ {
+  "stage": "72.18",
+  "lane": "verified_goal_sibling_72_18",
+  "seed": 7,
+  "question": "f=p on x<a and f=q on x≥a, with p(x)=−1+1x+(−3)x², q(x)=7+7x+(−2)x², a=−2. Decide whether f is differentiable at a: compare p(a) with q(a), then p′(a) with q′(a). Answer discontinuous, continuous_not_differentiable, or differentiable with f′(a).",
+  "guess": "continuous_not_differentiable",
+  "kind": "verdict",
+  "outcome": "continuous_not_differentiable",
+  "op_line": "piecewise_diff_class(e2, e3, e4)",
+  "body": "import Mathlib\ntheorem t : ContinuousAt (fun x : ℝ => if x < -2 then -1 + 1 * x + -3 * x ^ 2 else 7 + 7 * x + -2 * x ^ 2) (-2) ∧ ¬ DifferentiableAt ℝ (fun x : ℝ => if x < -2 then -1 + 1 * x + -3 * x ^ 2 else 7 + 7 * x + -2 * x ^ 2) (-2) := by\n  set f : ℝ → ℝ := fun x : ℝ => if x < -2 then -1 + 1 * x + -3 * x ^ 2 else 7 + 7 * x + -2 * x ^ 2 with h1\n  have h2 : HasDerivAt (fun x : ℝ => -1 + 1 * x + -3 * x ^ 2) 13 (-2) :=\n    (((hasDerivAt_id' (-2)).const_mul 1).const_add (-1)).add ((hasDerivAt_pow 2 (-2)).const_mul (-3)) |>.congr_deriv (by norm_num)\n  have h3 : HasDerivAt (fun x : ℝ => 7 + 7 * x + -2 * x ^ 2) 15 (-2) :=\n    (((hasDerivAt_id' (-2)).const_mul 7).const_add 7).add ((hasDerivAt_pow 2 (-2)).const_mul (-2)) |>.congr_deriv (by norm_num)\n  have h4 : Set.EqOn f (fun x : ℝ => -1 + 1 * x + -3 * x ^ 2) (Set.Iic (-2)) := by\n    intro x h5\n    rcases (Set.mem_Iic.1 h5).lt_or_eq with h6 | h6\n    · simp [h1, h6]\n    · subst h6\n      norm_num [h1]\n  have h5 : Set.EqOn f (fun x : ℝ => 7 + 7 * x + -2 * x ^ 2) (Set.Ici (-2)) := by\n    intro x h6\n    simp [h1, not_lt.2 (Set.mem_Ici.1 h6)]\n  refine ⟨?_, fun h6 => ?_⟩\n  · rw [← continuousWithinAt_univ, ← Set.Iic_union_Ici]\n    exact (h2.continuousAt.continuousWithinAt.congr h4 (h4 Set.self_mem_Iic)).union\n      (h3.continuousAt.continuousWithinAt.congr h5 (h5 Set.self_mem_Ici))\n  · have h7 := (uniqueDiffWithinAt_Iic ((-2) : ℝ)).eq_deriv _ h6.hasDerivAt.hasDerivWithinAt\n      (h2.hasDerivWithinAt.congr h4 (h4 Set.self_mem_Iic))\n    have h8 := (uniqueDiffWithinAt_Ici ((-2) : ℝ)).eq_deriv _ h6.hasDerivAt.hasDerivWithinAt\n      (h3.hasDerivWithinAt.congr h5 (h5 Set.self_mem_Ici))\n    linarith",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℝ), HasDerivAt (fun x : ℝ => if x < -2 then -1 + 1 * x + -3 * x ^ 2 else 7 + 7 * x + -2 * x ^ 2) v1 (-2)) := by\n  rintro ⟨v1, h⟩\n  exact t.2 h.differentiableAt\ntheorem htrv : type_of% (fun v1 => HasDerivAt (fun x : ℝ => if x < -2 then -1 + 1 * x + -3 * x ^ 2 else 7 + 7 * x + -2 * x ^ 2) v1 (-2)) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ (¬ ContinuousAt (fun x : ℝ => if x < -2 then -1 + 1 * x + -3 * x ^ 2 else 7 + 7 * x + -2 * x ^ 2) (-2)) := by\n  intro h\n  exact h t.1",
+  "names": [
+   "t",
+   "rv",
+   "htrv",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "C"
+  ]
+ },
+ {
+  "stage": "72.19",
+  "lane": "verified_goal_sibling_72_19",
+  "seed": 1,
+  "question": "Using the right rule with 3 cells on [-1,2], compute the Riemann sum S for f(x)=1+1x+(−1)x².",
+  "guess": "S=1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('right rule with \\\\d+ cells on \\\\[-?\\\\d+,-?\\\\d+\\\\]', q) => riemann_sum_right(n1, e1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (∑ i ∈ Finset.range 3, (fun x : ℝ => 1 + 1 * x + -1 * x ^ 2) ((-1) + (i + 1) * ((2 - (-1)) / 3)) * ((2 - (-1)) / 3) : ℝ) = 1 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∑ i ∈ Finset.range 3, (fun x : ℝ => 1 + 1 * x + -1 * x ^ 2) ((-1) + (i + 1) * ((2 - (-1)) / 3)) * ((2 - (-1)) / 3) : ℝ) = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∑ i ∈ Finset.range 3, (fun x : ℝ => 1 + 1 * x + -1 * x ^ 2) ((-1) + (i + 1) * ((2 - (-1)) / 3)) * ((2 - (-1)) / 3) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "72.19",
+  "lane": "verified_goal_sibling_72_19",
+  "seed": 2,
+  "question": "Using the left rule with 3 cells on [-2,-1/2], compute the Riemann sum S for f(x)=2x².",
+  "guess": "S=29/4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('left rule with \\\\d+ cells on \\\\[-?\\\\d+,-?\\\\d+/\\\\d+\\\\]', q) => riemann_sum_left_qb(n1, e1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : (∑ i ∈ Finset.range 3, (fun x : ℝ => 2 * x ^ 2) ((-2) + i * ((-1 / 2 - (-2)) / 3)) * ((-1 / 2 - (-2)) / 3) : ℝ) = 29 / 4 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∑ i ∈ Finset.range 3, (fun x : ℝ => 2 * x ^ 2) ((-2) + i * ((-1 / 2 - (-2)) / 3)) * ((-1 / 2 - (-2)) / 3) : ℝ) = v1) → v1 = 29 / 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∑ i ∈ Finset.range 3, (fun x : ℝ => 2 * x ^ 2) ((-2) + i * ((-1 / 2 - (-2)) / 3)) * ((-1 / 2 - (-2)) / 3) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "29 / 4"
+  ]
+ },
+ {
+  "stage": "72.19",
+  "lane": "verified_goal_sibling_72_19",
+  "seed": 3,
+  "question": "Using the mid rule with 3 cells on [-1,1/2], compute the Riemann sum S for f(x)=−2+2x+(−2)x².",
+  "guess": "S=−71/16",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('mid rule with \\\\d+ cells on \\\\[-?\\\\d+,-?\\\\d+/\\\\d+\\\\]', q) => riemann_sum_mid_qb(n1, e1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : (∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 2 * x + -2 * x ^ 2) ((-1) + (i + 1 / 2) * ((1 / 2 - (-1)) / 3)) * ((1 / 2 - (-1)) / 3) : ℝ) = -71 / 16 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 2 * x + -2 * x ^ 2) ((-1) + (i + 1 / 2) * ((1 / 2 - (-1)) / 3)) * ((1 / 2 - (-1)) / 3) : ℝ) = v1) → v1 = -71 / 16 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 2 * x + -2 * x ^ 2) ((-1) + (i + 1 / 2) * ((1 / 2 - (-1)) / 3)) * ((1 / 2 - (-1)) / 3) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-71 / 16"
+  ]
+ },
+ {
+  "stage": "72.19",
+  "lane": "verified_goal_sibling_72_19",
+  "seed": 5,
+  "question": "Using the mid rule with 4 cells on [2,6], compute the Riemann sum S for f(x)=2+(−2)x+1x².",
+  "guess": "S=45",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('mid rule with \\\\d+ cells on \\\\[-?\\\\d+,-?\\\\d+\\\\]', q) => riemann_sum_mid(n1, e1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (∑ i ∈ Finset.range 4, (fun x : ℝ => 2 + -2 * x + 1 * x ^ 2) (2 + (i + 1 / 2) * ((6 - 2) / 4)) * ((6 - 2) / 4) : ℝ) = 45 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∑ i ∈ Finset.range 4, (fun x : ℝ => 2 + -2 * x + 1 * x ^ 2) (2 + (i + 1 / 2) * ((6 - 2) / 4)) * ((6 - 2) / 4) : ℝ) = v1) → v1 = 45 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∑ i ∈ Finset.range 4, (fun x : ℝ => 2 + -2 * x + 1 * x ^ 2) (2 + (i + 1 / 2) * ((6 - 2) / 4)) * ((6 - 2) / 4) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "45"
+  ]
+ },
+ {
+  "stage": "72.19",
+  "lane": "verified_goal_sibling_72_19",
+  "seed": 7,
+  "question": "Using the left rule with 3 cells on [0,3], compute the Riemann sum S for f(x)=−2+2x².",
+  "guess": "S=4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('left rule with \\\\d+ cells on \\\\[-?\\\\d+,-?\\\\d+\\\\]', q) => riemann_sum_left(n1, e1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 2 * x ^ 2) (0 + i * ((3 - 0) / 3)) * ((3 - 0) / 3) : ℝ) = 4 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 2 * x ^ 2) (0 + i * ((3 - 0) / 3)) * ((3 - 0) / 3) : ℝ) = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 2 * x ^ 2) (0 + i * ((3 - 0) / 3)) * ((3 - 0) / 3) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "72.19",
+  "lane": "verified_goal_sibling_72_19",
+  "seed": 14,
+  "question": "Using the right rule with 3 cells on [-2,-1/2], compute the Riemann sum S for f(x)=−2+1x.",
+  "guess": "S=−9/2",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('right rule with \\\\d+ cells on \\\\[-?\\\\d+,-?\\\\d+/\\\\d+\\\\]', q) => riemann_sum_right_qb(n1, e1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : (∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 1 * x) ((-2) + (i + 1) * ((-1 / 2 - (-2)) / 3)) * ((-1 / 2 - (-2)) / 3) : ℝ) = -9 / 2 := by\n  norm_num [Finset.sum_range_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ), ((∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 1 * x) ((-2) + (i + 1) * ((-1 / 2 - (-2)) / 3)) * ((-1 / 2 - (-2)) / 3) : ℝ) = v1) → v1 = -9 / 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (∑ i ∈ Finset.range 3, (fun x : ℝ => -2 + 1 * x) ((-2) + (i + 1) * ((-1 / 2 - (-2)) / 3)) * ((-1 / 2 - (-2)) / 3) : ℝ) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-9 / 2"
+  ]
+ },
+ {
+  "stage": "72.20",
+  "lane": "verified_goal_sibling_72_20",
+  "seed": 1,
+  "question": "Let f(x)=−1+8x+2x² on [-3,-2]. Find min f and max f.",
+  "guess": "min=−9, max=−7",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "poly_extrema_icc(e1)",
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 8 * x + 2 * x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-3) (-2)) : IsLeast (f '' D) (-9) ∧ IsGreatest (f '' D) (-7) := by\n  subst h1 h2\n  refine ⟨⟨⟨-2, by norm_num, by norm_num⟩, ?_⟩, ⟨-3, by norm_num, by norm_num⟩, ?_⟩\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [mul_nonneg (sub_nonneg.2 h4) (sub_nonneg.2 h4)]\n  · rintro _ ⟨x, ⟨h3, h4⟩, rfl⟩\n    nlinarith [sub_nonneg.2 h3, mul_nonneg (sub_nonneg.2 h3) (sub_nonneg.2 h4)]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 8 * x + 2 * x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-3) (-2)), IsLeast (f '' D) v1 ∧ IsGreatest (f '' D) v2) → v1 = -9 ∧ v2 = -7 := by\n  intro v1 v2 h\n  exact ⟨(h _ rfl _ rfl).1.unique (t _ rfl _ rfl).1, (h _ rfl _ rfl).2.unique (t _ rfl _ rfl).2⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -1 + 8 * x + 2 * x ^ 2) (D : Set ℝ) (h2 : D = Set.Icc (-3) (-2)), IsLeast (f '' D) v1 ∧ IsGreatest (f '' D) v2) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "(-9)",
+   "(-7)"
+  ]
+ },
+ {
+  "stage": "73.10",
+  "lane": "verified_goal_sibling_73_10",
+  "seed": 1,
+  "question": "Let z=-3-1i. Find z^2.",
+  "guess": "z^2=8+6i",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "complex_power(e1, n3)",
+  "body": "import Mathlib\ntheorem t : (-3 - 1 * Complex.I : ℂ) ^ 2 = ⟨8, 6⟩ := by\n  norm_num [Complex.ext_iff, pow_succ]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), ((-3 - 1 * Complex.I : ℂ) ^ 2 = ⟨v1, v2⟩) → v1 = 8 ∧ v2 = 6 := by\n  intro v1 v2 h\n  have k1 := h.symm.trans t\n  rw [Complex.ext_iff] at k1\n  exact k1\ntheorem ht : type_of% (fun v1 v2 => (-3 - 1 * Complex.I : ℂ) ^ 2 = ⟨v1, v2⟩) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8",
+   "6"
+  ]
+ },
+ {
+  "stage": "73.14",
+  "lane": "verified_goal_sibling_73_14",
+  "seed": 1,
+  "question": "Let p(x)=16−40i+(11−7i)x+(1+0i)x^2, with root r=-4+4i. Determine whether p's coefficients are all real, and state whether the conjugate of r is forced to also be a root. Answer conj_forced or conj_not_forced.",
+  "guess": "conj_not_forced",
+  "kind": "verdict",
+  "outcome": "conj_not_forced",
+  "op_line": "conjugate_root_forced(e1, e2)",
+  "body": "import Mathlib\ntheorem t (p : ℂ → ℂ) (h1 : p = fun x : ℂ => 16 - 40 * Complex.I + (11 - 7 * Complex.I) * x + (1 + 0 * Complex.I) * x ^ 2) : p (-4 + 4 * Complex.I) = 0 ∧ ¬ ∀ z : ℂ, p z = 0 → p (starRingEnd ℂ z) = 0 := by\n  subst h1\n  refine ⟨by norm_num [Complex.ext_iff, pow_two], fun h2 => ?_⟩\n  have h3 := h2 (-4 + 4 * Complex.I) (by norm_num [Complex.ext_iff, pow_two])\n  norm_num [Complex.ext_iff, pow_two] at h3",
+  "checks": "theorem r1 : ¬ (∀ (p : ℂ → ℂ) (h1 : p = fun x : ℂ => 16 - 40 * Complex.I + (11 - 7 * Complex.I) * x + (1 + 0 * Complex.I) * x ^ 2), p (-4 + 4 * Complex.I) = 0 ∧ ∀ z : ℂ, p z = 0 → p (starRingEnd ℂ z) = 0) := by\n  intro h\n  exact (t _ rfl).2 (h _ rfl).2",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "73.14",
+  "lane": "verified_goal_sibling_73_14",
+  "seed": 2,
+  "question": "Let p(x)=61+0i+(12+0i)x+(1+0i)x^2, with root r=-6-5i. Determine whether p's coefficients are all real, and state whether the conjugate of r is forced to also be a root. Answer conj_forced or conj_not_forced.",
+  "guess": "conj_forced",
+  "kind": "verdict",
+  "outcome": "conj_forced",
+  "op_line": "conjugate_root_forced(e1, e2)",
+  "body": "import Mathlib\ntheorem t (p : ℂ → ℂ) (h1 : p = fun x : ℂ => 61 + 0 * Complex.I + (12 + 0 * Complex.I) * x + (1 + 0 * Complex.I) * x ^ 2) : p (-6 - 5 * Complex.I) = 0 ∧ ∀ z : ℂ, p z = 0 → p (starRingEnd ℂ z) = 0 := by\n  subst h1\n  refine ⟨by norm_num [Complex.ext_iff, pow_two], fun (z : ℂ) h2 => ?_⟩\n  rw [Complex.ext_iff] at h2 ⊢\n  simp [pow_two] at h2 ⊢\n  constructor <;> nlinarith [h2.1, h2.2]",
+  "checks": "theorem r1 : ¬ (∀ (p : ℂ → ℂ) (h1 : p = fun x : ℂ => 61 + 0 * Complex.I + (12 + 0 * Complex.I) * x + (1 + 0 * Complex.I) * x ^ 2), p (-6 - 5 * Complex.I) = 0 ∧ ¬ ∀ z : ℂ, p z = 0 → p (starRingEnd ℂ z) = 0) := by\n  intro h\n  exact (h _ rfl).2 (t _ rfl).2",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∀"
+  ]
+ }
+]

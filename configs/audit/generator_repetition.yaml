@@ -1,0 +1,83 @@
+# Read-only generator-repetition audit.
+#
+# Every value here is logged verbatim to the W&B run config, so a run is fully
+# reproducible from its config alone.  Override on the CLI, e.g.:
+#   python scripts/audit_generator_repetition.py sampling.samples_per_problem_type=8 \
+#       parallel.num_workers=6 wandb.mode=offline
+#
+# The audit NEVER modifies a generator; it only reads the production surface.
+
+seed: 20260716          # base seed; per-sample seeds derive deterministically from it
+difficulty: 1.0         # matches the certification-coverage convention (full stage range)
+
+curriculum:
+  # Authoritative production curriculum (the only file defining schedule_fragments).
+  config: configs/curriculum/stage1_joint_then_full.yaml
+  config_root: configs   # root for resolving fragment `path:` entries
+  stages: null           # null => full composed production surface; else a list like ["5.5.1","9.1"]
+
+sampling:
+  samples_per_problem_type: 24        # forced-type lane, per declared problem_type
+  mixture_samples_per_generator: 48   # unforced lane (problem_type=None) per generator
+  certify: true
+  use_z3: true                        # z3 4.16 is available; disable for a faster shape-only pass
+  certify_policy: olympiad_certified
+  certify_samples_per_surface: 6      # deterministic subsample certified per surface
+
+detectors:
+  min_unique_question_ratio: 0.5
+  min_unique_trace_ratio: 0.7
+  max_dominant_template_frac: 0.6
+  report_normalized: true
+  report_noops: true
+  lanes: [raw, formatted]
+  # Explicit, extensible problem-type contracts. Applied ONLY to types whose
+  # name matches `type_pattern` — never inferred for unknown generators.
+  # Seeded with the Stage 5.5 offset family (the motivating regression).
+  contract_rules:
+    - type_pattern: '_positive_offset$'
+      lane: raw
+      forbid_regex: '\(x\) ='          # degenerate zero-offset parenthesization
+      description: 'positive-offset family must not emit the zero-offset degenerate (x)= form'
+    - type_pattern: '_zero_offset$'
+      lane: raw
+      require_regex: ' [+−] 0'          # the +0/−0 offset line must be surfaced
+      description: 'zero-offset family must surface the +0/-0 offset line'
+
+step_count:
+  # Fallbacks when a stage config lacks min_steps/max_steps; real bounds come
+  # from the stage config (SubStageConfig.min_steps / .max_steps).
+  min_steps_default: 1
+  max_steps_default: 40   # formatter's structured-mode hard limit
+
+thresholds:
+  # Nonzero exit code when the count of findings at/above this severity exceeds
+  # the allowance. Default fails the build on the clearly-bad classes only
+  # (duplicate trace lines, generation crashes). Tighten to HIGH to also gate on
+  # repeated traces / certification failures / type mis-routing.
+  fail_on_severity: CRITICAL
+  max_findings_at_or_above: 0
+
+parallel:
+  num_workers: 6   # deterministic across any worker count; results are identical
+
+output:
+  dir: null        # null => ignored/generator-repetition-audit/<MM-DD-YYYY>
+  json_summary: summary.json
+  jsonl_findings: findings.jsonl
+  markdown_report: report.md
+  markdown_top_n: 60
+
+wandb:
+  enabled: true
+  project: Generator-Repetition-Audit
+  entity: null
+  mode: online          # online | offline | disabled
+  run_name: null
+  tags: [audit, generators, repetition, read-only]
+
+hydra:
+  run:
+    dir: /tmp/hydra_audit_generator_repetition/${now:%Y-%m-%d_%H-%M-%S}
+  job:
+    chdir: false

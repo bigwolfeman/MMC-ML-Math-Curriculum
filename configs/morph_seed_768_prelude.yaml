@@ -1,0 +1,153 @@
+# MORPH Seed — d=768 PRELUDE-ONLY (n_coda=0) + Cayley-fix FORGETTING-SUBSTRATE variant
+# Design record: .agents/notes/archived/ai-notes/07-02-2026/MORPH-Seed-Growth/Cayley-Fix-Implement-and-Retrain-Plan.md
+#
+# Purpose: a capacity-adequate substrate for the NLP-forgetting study. The d=512 prelude-only
+# seed validated the Cayley fix (free-running AIME→1.0, all 4 prelude blocks train) but at 22M
+# ternary it sits in the config's own worst-case quant-noise band ("BitNet gap grows at small
+# scale") — too small to see forgetting cleanly. The maintainer's call: widen to d=768 first; if still
+# insufficient, add prelude layers ONE AT A TIME (n_prelude 4→5→…).
+#
+# Changes vs morph_seed_512_prelude.yaml:
+#   - d_model 512→768 (escape the small-scale ternary-noise band + orthogonal capacity so math
+#     and NLP occupy separable subspaces → forgetting shows as gradual decay, not instant wipe).
+#   - n_heads 4→6, retention_heads 4→6 (keep head_dim=64, GLA state dim=128 — the tuned values).
+#   - channel_dims [256,160,96]→[384,240,144] (sum 768), d_ff 1376→2048 (128-aligned; ×4→8192).
+#   - n_coda=0 prelude-only retained (all math upstream of the future looped core).
+#
+# NOTE: widening + n_coda=0 retargets the ×4 cloud clone factor (2048→3072, both topology and
+# width) — this is a forgetting-study EXPERIMENT, not the pinned transplant seed.
+#
+# Usage:
+#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/train_olympiad.py \
+#       --config configs/morph_seed_768_prelude.yaml --model morph_seed \
+#       --start-stage 2 --end-stage 3 --max-steps 20000
+
+# =============================================================================
+# Model Architecture (~38M at compact vocab)
+# =============================================================================
+model:
+  vocab_size: 49169          # see morph_seed_20m.yaml note (CompactTokenizer / O2)
+  d_model: 768               # ×4 = cloud 3072
+  n_heads: 6                 # head_dim = 768/(2·6) = 64 (same tuned head_dim as d512)
+  n_kv_heads: 6              # MHA
+  n_layers: 4                # informational: 4 prelude only (n_coda=0)
+  d_ff: 2048                 # EXPLICIT: 128-aligned (128×16); ×4 = cloud 8192
+  max_seq_len: 512
+  window_size: 256
+
+  n_prelude: 4               # widen FIRST; add prelude layers one at a time only if needed
+  n_coda: 0                  # PRELUDE-ONLY: all math upstream of the future looped core
+  n_core: 0
+  channel_dims: [384, 240, 144]  # sum 768; ×4 = cloud [1536, 960, 576]
+
+  compression: 2
+  csa_compress_ratio: 8
+  csa_top_k: 256
+  hca_compress_ratio: 256
+
+  lorentz_fraction: 0.25     # 192 lorentz / 576 euclidean dims
+  bigram_hash_vocab: 0       # disabled (MORPH M2 patch) — see morph_seed_20m.yaml
+
+  retention: true
+  retention_heads: 6         # state dim 768/6 = 128 (same GLA state dim as d512)
+
+  ternary: true
+  ternary_scope: backbone
+  ternary_scale_group: tensor
+  embed_quant: int6
+  attn_proj_quant: "off"
+
+  use_kernels: false
+  seq_pad_multiple: 256
+
+  dropout: 0.0
+
+# =============================================================================
+# Teacher Forcing
+# =============================================================================
+teacher_forcing:
+  enabled: false
+
+  max_grad_norm: 1.0
+
+# =============================================================================
+# Training
+# =============================================================================
+training:
+  batch_size: 64
+  seq_len: 512
+
+  learning_rate: 3.0e-4
+
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+  max_steps: 1000000
+  warmup_steps: 1000
+
+  use_amp: true
+  gradient_checkpointing: false
+
+# =============================================================================
+# Curriculum
+# =============================================================================
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  window_size: 1000
+  eval_window: 6
+  eval_aime_threshold: 1.0
+  eval_loss_threshold: 0.1
+  grok_threshold: 0.003
+  grok_window: 600
+
+# =============================================================================
+# Checkpointing
+# =============================================================================
+checkpointing:
+  checkpoint_dir: "checkpoints/morph_seed_768_prelude"
+  save_every: 2000          # frequent: probe ‖W‖ growth + gradflow during the short run
+  keep_last: 8
+
+# =============================================================================
+# Logging
+# =============================================================================
+logging:
+  log_every: 10
+  eval_every: 100
+
+# =============================================================================
+# WandB
+# =============================================================================
+wandb:
+  project: "olympiad-ai"
+  tags:
+    - "morph-seed"
+    - "curriculum"
+    - "math"
+    - "ternary-qat"
+    - "d768"
+    - "prelude-only"
+    - "cayley-fix"
+    - "forgetting-substrate"
+
+# =============================================================================
+# Tokenizer
+# =============================================================================
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v1   # O2 CompactTokenizer HAS landed (proven on d=384 run) — compact vocab 3581
+
+# =============================================================================
+# Data
+# =============================================================================
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

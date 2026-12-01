@@ -1,0 +1,3709 @@
+{
+  "generator_name": "multiplication_2x3_2c4",
+  "generated_at": "2026-02-10T01:20:34.946801+00:00",
+  "python_version": "3.14.2",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $141 \u00d7 63$?",
+        "answer": "8,883",
+        "numeric_answer": 8883.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$141 \u00d7 63$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (140 + 1) \u00d7 63$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 140 \u00d7 63 + 1 \u00d7 63$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 8820 + 63$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8883$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $82 \\times 967$?",
+        "answer": "79,294",
+        "numeric_answer": 79294.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$82 \u00d7 967$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 2) \u00d7 967$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 967 + 2 \u00d7 967$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 77360 + 1934$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 79294$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $21 \u00d7 186$?",
+        "answer": "3,906",
+        "numeric_answer": 3906.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$21 \u00d7 186$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 1) \u00d7 186$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 186 + 1 \u00d7 186$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 3720 + 186$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3906$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $85 \\times 657$?",
+        "answer": "55,845",
+        "numeric_answer": 55845.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$85 \u00d7 657$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 5) \u00d7 657$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 657 + 5 \u00d7 657$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 52560 + 3285$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 55845$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $48 * 205$?",
+        "answer": "9,840",
+        "numeric_answer": 9840.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$48 \u00d7 205$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 8) \u00d7 205$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 205 + 8 \u00d7 205$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 8200 + 1640$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9840$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $914 * 55$?",
+        "answer": "50,270",
+        "numeric_answer": 50270.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$914 \u00d7 55$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (910 + 4) \u00d7 55$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 910 \u00d7 55 + 4 \u00d7 55$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 50050 + 220$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 50270$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $72 \u00d7 880$?",
+        "answer": "63,360",
+        "numeric_answer": 63360.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$72 \u00d7 880$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 2) \u00d7 880$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 880 + 2 \u00d7 880$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 61600 + 1760$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 63360$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $504 * 29$?",
+        "answer": "14,616",
+        "numeric_answer": 14616.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$504 \u00d7 29$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (500 + 4) \u00d7 29$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 500 \u00d7 29 + 4 \u00d7 29$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 14500 + 116$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14616$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $57 \\times 484$?",
+        "answer": "27,588",
+        "numeric_answer": 27588.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$57 \u00d7 484$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (50 + 7) \u00d7 484$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 50 \u00d7 484 + 7 \u00d7 484$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 24200 + 3388$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 27588$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $482 \u00d7 88$?",
+        "answer": "42,416",
+        "numeric_answer": 42416.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$482 \u00d7 88$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (480 + 2) \u00d7 88$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 480 \u00d7 88 + 2 \u00d7 88$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 42240 + 176$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 42416$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $64 * 594$?",
+        "answer": "38,016",
+        "numeric_answer": 38016.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$64 \u00d7 594$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 4) \u00d7 594$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 594 + 4 \u00d7 594$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 35640 + 2376$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 38016$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $977 \u00d7 81$?",
+        "answer": "79,137",
+        "numeric_answer": 79137.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$977 \u00d7 81$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (970 + 7) \u00d7 81$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 970 \u00d7 81 + 7 \u00d7 81$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 78570 + 567$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 79137$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $773 * 44$?",
+        "answer": "34,012",
+        "numeric_answer": 34012.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$773 \u00d7 44$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (770 + 3) \u00d7 44$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 770 \u00d7 44 + 3 \u00d7 44$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 33880 + 132$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 34012$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $801 * 47$?",
+        "answer": "37,647",
+        "numeric_answer": 37647.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$801 \u00d7 47$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (800 + 1) \u00d7 47$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 800 \u00d7 47 + 1 \u00d7 47$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 37600 + 47$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 37647$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $88 * 819$?",
+        "answer": "72,072",
+        "numeric_answer": 72072.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$88 \u00d7 819$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 8) \u00d7 819$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 819 + 8 \u00d7 819$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 65520 + 6552$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 72072$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $11 * 633$?",
+        "answer": "6,963",
+        "numeric_answer": 6963.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$11 \u00d7 633$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (10 + 1) \u00d7 633$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 10 \u00d7 633 + 1 \u00d7 633$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 6330 + 633$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 6963$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $592 \u00d7 70$?",
+        "answer": "41,440",
+        "numeric_answer": 41440.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$592 \u00d7 70$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (590 + 2) \u00d7 70$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 590 \u00d7 70 + 2 \u00d7 70$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 41300 + 140$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 41440$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $474 \u00d7 48$?",
+        "answer": "22,752",
+        "numeric_answer": 22752.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$474 \u00d7 48$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (470 + 4) \u00d7 48$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 470 \u00d7 48 + 4 \u00d7 48$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 22560 + 192$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 22752$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $25 \u00d7 777$?",
+        "answer": "19,425",
+        "numeric_answer": 19425.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$25 \u00d7 777$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 5) \u00d7 777$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 777 + 5 \u00d7 777$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 15540 + 3885$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 19425$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $76 * 223$?",
+        "answer": "16,948",
+        "numeric_answer": 16948.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$76 \u00d7 223$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 6) \u00d7 223$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 223 + 6 \u00d7 223$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 15610 + 1338$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 16948$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $43 * 790$?",
+        "answer": "33,970",
+        "numeric_answer": 33970.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$43 \u00d7 790$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 3) \u00d7 790$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 790 + 3 \u00d7 790$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 31600 + 2370$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 33970$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $63 \u00d7 806$?",
+        "answer": "50,778",
+        "numeric_answer": 50778.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$63 \u00d7 806$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 3) \u00d7 806$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 806 + 3 \u00d7 806$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 48360 + 2418$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:10000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 50778$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $41 * 124$?",
+        "answer": "5,084",
+        "numeric_answer": 5084.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$41 \u00d7 124$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 1) \u00d7 124$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 124 + 1 \u00d7 124$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 4960 + 124$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5084$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $117 * 20$?",
+        "answer": "2,340",
+        "numeric_answer": 2340.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$117 \u00d7 20$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (110 + 7) \u00d7 20$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 110 \u00d7 20 + 7 \u00d7 20$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 2200 + 140$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2340$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $286 \\times 84$?",
+        "answer": "24,024",
+        "numeric_answer": 24024.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$286 \u00d7 84$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (280 + 6) \u00d7 84$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 280 \u00d7 84 + 6 \u00d7 84$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 23520 + 504$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 24024$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $319 \u00d7 11$?",
+        "answer": "3,509",
+        "numeric_answer": 3509.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$319 \u00d7 11$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (310 + 9) \u00d7 11$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 310 \u00d7 11 + 9 \u00d7 11$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 3410 + 99$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3509$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $94 \u00d7 310$?",
+        "answer": "29,140",
+        "numeric_answer": 29140.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$94 \u00d7 310$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (90 + 4) \u00d7 310$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 90 \u00d7 310 + 4 \u00d7 310$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 27900 + 1240$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 29140$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $383 \u00d7 99$?",
+        "answer": "37,917",
+        "numeric_answer": 37917.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$383 \u00d7 99$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (380 + 3) \u00d7 99$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 380 \u00d7 99 + 3 \u00d7 99$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 37620 + 297$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 37917$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $26 * 658$?",
+        "answer": "17,108",
+        "numeric_answer": 17108.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$26 \u00d7 658$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 6) \u00d7 658$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 658 + 6 \u00d7 658$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 13160 + 3948$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 17108$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 * 712$?",
+        "answer": "38,448",
+        "numeric_answer": 38448.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$54 \u00d7 712$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (50 + 4) \u00d7 712$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 50 \u00d7 712 + 4 \u00d7 712$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 35600 + 2848$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 38448$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $130 * 88$?",
+        "answer": "11,440",
+        "numeric_answer": 11440.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$130 \u00d7 88$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (130 + 0) \u00d7 88$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 130 \u00d7 88 + 0 \u00d7 88$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 11440 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 11440$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $70 \u00d7 215$?",
+        "answer": "15,050",
+        "numeric_answer": 15050.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$70 \u00d7 215$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 0) \u00d7 215$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 215 + 0 \u00d7 215$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 15050 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 15050$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $37 \u00d7 248$?",
+        "answer": "9,176",
+        "numeric_answer": 9176.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$37 \u00d7 248$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (30 + 7) \u00d7 248$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 30 \u00d7 248 + 7 \u00d7 248$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 7440 + 1736$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9176$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $90 \u00d7 338$?",
+        "answer": "30,420",
+        "numeric_answer": 30420.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$90 \u00d7 338$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (90 + 0) \u00d7 338$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 90 \u00d7 338 + 0 \u00d7 338$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 30420 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 30420$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $128 \\times 84$?",
+        "answer": "10,752",
+        "numeric_answer": 10752.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$128 \u00d7 84$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (120 + 8) \u00d7 84$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 120 \u00d7 84 + 8 \u00d7 84$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 10080 + 672$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 10752$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $865 \u00d7 26$?",
+        "answer": "22,490",
+        "numeric_answer": 22490.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$865 \u00d7 26$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (860 + 5) \u00d7 26$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 860 \u00d7 26 + 5 \u00d7 26$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 22360 + 130$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 22490$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $121 \u00d7 17$?",
+        "answer": "2,057",
+        "numeric_answer": 2057.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$121 \u00d7 17$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (120 + 1) \u00d7 17$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 120 \u00d7 17 + 1 \u00d7 17$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 2040 + 17$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2057$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $89 * 781$?",
+        "answer": "69,509",
+        "numeric_answer": 69509.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$89 \u00d7 781$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 9) \u00d7 781$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 781 + 9 \u00d7 781$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 62480 + 7029$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 69509$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $872 * 64$?",
+        "answer": "55,808",
+        "numeric_answer": 55808.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$872 \u00d7 64$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (870 + 2) \u00d7 64$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 870 \u00d7 64 + 2 \u00d7 64$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 55680 + 128$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 55808$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $43 \\times 494$?",
+        "answer": "21,242",
+        "numeric_answer": 21242.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$43 \u00d7 494$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 3) \u00d7 494$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 494 + 3 \u00d7 494$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 19760 + 1482$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 21242$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $998 * 84$?",
+        "answer": "83,832",
+        "numeric_answer": 83832.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$998 \u00d7 84$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (990 + 8) \u00d7 84$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 990 \u00d7 84 + 8 \u00d7 84$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 83160 + 672$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 83832$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $336 \\times 52$?",
+        "answer": "17,472",
+        "numeric_answer": 17472.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$336 \u00d7 52$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (330 + 6) \u00d7 52$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 330 \u00d7 52 + 6 \u00d7 52$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 17160 + 312$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 17472$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $13 \u00d7 859$?",
+        "answer": "11,167",
+        "numeric_answer": 11167.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$13 \u00d7 859$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (10 + 3) \u00d7 859$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 10 \u00d7 859 + 3 \u00d7 859$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 8590 + 2577$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 11167$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $46 \\times 812$?",
+        "answer": "37,352",
+        "numeric_answer": 37352.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$46 \u00d7 812$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 6) \u00d7 812$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 812 + 6 \u00d7 812$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 32480 + 4872$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 37352$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $654 * 76$?",
+        "answer": "49,704",
+        "numeric_answer": 49704.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$654 \u00d7 76$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (650 + 4) \u00d7 76$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 650 \u00d7 76 + 4 \u00d7 76$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 49400 + 304$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 49704$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $599 \u00d7 63$?",
+        "answer": "37,737",
+        "numeric_answer": 37737.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$599 \u00d7 63$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (590 + 9) \u00d7 63$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 590 \u00d7 63 + 9 \u00d7 63$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 37170 + 567$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 37737$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $61 * 140$?",
+        "answer": "8,540",
+        "numeric_answer": 8540.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$61 \u00d7 140$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 1) \u00d7 140$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 140 + 1 \u00d7 140$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 8400 + 140$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8540$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $540 * 18$?",
+        "answer": "9,720",
+        "numeric_answer": 9720.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$540 \u00d7 18$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (540 + 0) \u00d7 18$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 540 \u00d7 18 + 0 \u00d7 18$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 9720 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9720$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $670 * 26$?",
+        "answer": "17,420",
+        "numeric_answer": 17420.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$670 \u00d7 26$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (670 + 0) \u00d7 26$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 670 \u00d7 26 + 0 \u00d7 26$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 17420 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 17420$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $54 \\times 523$?",
+        "answer": "28,242",
+        "numeric_answer": 28242.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$54 \u00d7 523$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (50 + 4) \u00d7 523$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 50 \u00d7 523 + 4 \u00d7 523$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 26150 + 2092$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 28242$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $472 * 44$?",
+        "answer": "20,768",
+        "numeric_answer": 20768.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$472 \u00d7 44$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (470 + 2) \u00d7 44$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 470 \u00d7 44 + 2 \u00d7 44$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 20680 + 88$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 20768$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $74 \\times 665$?",
+        "answer": "49,210",
+        "numeric_answer": 49210.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$74 \u00d7 665$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 4) \u00d7 665$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 665 + 4 \u00d7 665$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 46550 + 2660$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 49210$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $843 * 16$?",
+        "answer": "13,488",
+        "numeric_answer": 13488.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$843 \u00d7 16$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (840 + 3) \u00d7 16$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 840 \u00d7 16 + 3 \u00d7 16$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 13440 + 48$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 13488$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $68 * 614$?",
+        "answer": "41,752",
+        "numeric_answer": 41752.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$68 \u00d7 614$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 8) \u00d7 614$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 614 + 8 \u00d7 614$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 36840 + 4912$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 41752$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $66 \u00d7 669$?",
+        "answer": "44,154",
+        "numeric_answer": 44154.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$66 \u00d7 669$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 6) \u00d7 669$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 669 + 6 \u00d7 669$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 40140 + 4014$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 44154$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $35 * 253$?",
+        "answer": "8,855",
+        "numeric_answer": 8855.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$35 \u00d7 253$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (30 + 5) \u00d7 253$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 30 \u00d7 253 + 5 \u00d7 253$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 7590 + 1265$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8855$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $70 * 768$?",
+        "answer": "53,760",
+        "numeric_answer": 53760.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$70 \u00d7 768$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 0) \u00d7 768$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 768 + 0 \u00d7 768$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 53760 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 53760$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $57 * 703$?",
+        "answer": "40,071",
+        "numeric_answer": 40071.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$57 \u00d7 703$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (50 + 7) \u00d7 703$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 50 \u00d7 703 + 7 \u00d7 703$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 35150 + 4921$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 40071$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $36 * 856$?",
+        "answer": "30,816",
+        "numeric_answer": 30816.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$36 \u00d7 856$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (30 + 6) \u00d7 856$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 30 \u00d7 856 + 6 \u00d7 856$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 25680 + 5136$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:10100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 30816$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $20 \u00d7 766$?",
+        "answer": "15,320",
+        "numeric_answer": 15320.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$20 \u00d7 766$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 0) \u00d7 766$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 766 + 0 \u00d7 766$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 15320 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 15320$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $691 \\times 46$?",
+        "answer": "31,786",
+        "numeric_answer": 31786.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$691 \u00d7 46$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (690 + 1) \u00d7 46$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 690 \u00d7 46 + 1 \u00d7 46$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 31740 + 46$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 31786$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $670 \\times 33$?",
+        "answer": "22,110",
+        "numeric_answer": 22110.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$670 \u00d7 33$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (670 + 0) \u00d7 33$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 670 \u00d7 33 + 0 \u00d7 33$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 22110 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 22110$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $18 \\times 934$?",
+        "answer": "16,812",
+        "numeric_answer": 16812.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$18 \u00d7 934$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (10 + 8) \u00d7 934$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 10 \u00d7 934 + 8 \u00d7 934$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 9340 + 7472$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:10100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 16812$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $401 \u00d7 66$?",
+        "answer": "26,466",
+        "numeric_answer": 26466.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$401 \u00d7 66$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (400 + 1) \u00d7 66$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 400 \u00d7 66 + 1 \u00d7 66$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 26400 + 66$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 26466$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $745 * 25$?",
+        "answer": "18,625",
+        "numeric_answer": 18625.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$745 \u00d7 25$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (740 + 5) \u00d7 25$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 740 \u00d7 25 + 5 \u00d7 25$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 18500 + 125$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 18625$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $394 * 46$?",
+        "answer": "18,124",
+        "numeric_answer": 18124.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$394 \u00d7 46$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (390 + 4) \u00d7 46$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 390 \u00d7 46 + 4 \u00d7 46$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 17940 + 184$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 18124$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $49 \\times 545$?",
+        "answer": "26,705",
+        "numeric_answer": 26705.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$49 \u00d7 545$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 9) \u00d7 545$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 545 + 9 \u00d7 545$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 21800 + 4905$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 26705$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $24 \u00d7 884$?",
+        "answer": "21,216",
+        "numeric_answer": 21216.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$24 \u00d7 884$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 4) \u00d7 884$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 884 + 4 \u00d7 884$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 17680 + 3536$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 21216$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $865 * 98$?",
+        "answer": "84,770",
+        "numeric_answer": 84770.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$865 \u00d7 98$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (860 + 5) \u00d7 98$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 860 \u00d7 98 + 5 \u00d7 98$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 84280 + 490$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 84770$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $22 \\times 920$?",
+        "answer": "20,240",
+        "numeric_answer": 20240.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$22 \u00d7 920$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 2) \u00d7 920$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 920 + 2 \u00d7 920$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 18400 + 1840$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 20240$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $47 \u00d7 819$?",
+        "answer": "38,493",
+        "numeric_answer": 38493.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$47 \u00d7 819$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (40 + 7) \u00d7 819$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 40 \u00d7 819 + 7 \u00d7 819$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 32760 + 5733$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 38493$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $734 \\times 75$?",
+        "answer": "55,050",
+        "numeric_answer": 55050.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$734 \u00d7 75$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (730 + 4) \u00d7 75$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 730 \u00d7 75 + 4 \u00d7 75$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 54750 + 300$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 55050$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $86 \\times 856$?",
+        "answer": "73,616",
+        "numeric_answer": 73616.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$86 \u00d7 856$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 6) \u00d7 856$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 856 + 6 \u00d7 856$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 68480 + 5136$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:10100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 73616$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $614 \u00d7 25$?",
+        "answer": "15,350",
+        "numeric_answer": 15350.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$614 \u00d7 25$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (610 + 4) \u00d7 25$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 610 \u00d7 25 + 4 \u00d7 25$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 15250 + 100$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 15350$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $50 \u00d7 223$?",
+        "answer": "11,150",
+        "numeric_answer": 11150.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$50 \u00d7 223$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (50 + 0) \u00d7 223$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 50 \u00d7 223 + 0 \u00d7 223$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 11150 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 11150$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $547 \u00d7 84$?",
+        "answer": "45,948",
+        "numeric_answer": 45948.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$547 \u00d7 84$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (540 + 7) \u00d7 84$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 540 \u00d7 84 + 7 \u00d7 84$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 45360 + 588$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 45948$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $498 \\times 69$?",
+        "answer": "34,362",
+        "numeric_answer": 34362.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$498 \u00d7 69$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (490 + 8) \u00d7 69$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 490 \u00d7 69 + 8 \u00d7 69$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 33810 + 552$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 34362$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $302 \\times 51$?",
+        "answer": "15,402",
+        "numeric_answer": 15402.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$302 \u00d7 51$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (300 + 2) \u00d7 51$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 300 \u00d7 51 + 2 \u00d7 51$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 15300 + 102$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 15402$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $22 * 407$?",
+        "answer": "8,954",
+        "numeric_answer": 8954.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$22 \u00d7 407$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 2) \u00d7 407$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 407 + 2 \u00d7 407$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 8140 + 814$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8954$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $66 * 457$?",
+        "answer": "30,162",
+        "numeric_answer": 30162.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$66 \u00d7 457$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 6) \u00d7 457$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 457 + 6 \u00d7 457$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 27420 + 2742$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 30162$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $654 * 60$?",
+        "answer": "39,240",
+        "numeric_answer": 39240.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$654 \u00d7 60$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (650 + 4) \u00d7 60$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 650 \u00d7 60 + 4 \u00d7 60$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 39000 + 240$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 39240$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $671 * 53$?",
+        "answer": "35,563",
+        "numeric_answer": 35563.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$671 \u00d7 53$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (670 + 1) \u00d7 53$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 670 \u00d7 53 + 1 \u00d7 53$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 35510 + 53$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 35563$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $72 \u00d7 617$?",
+        "answer": "44,424",
+        "numeric_answer": 44424.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$72 \u00d7 617$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 2) \u00d7 617$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 617 + 2 \u00d7 617$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 43190 + 1234$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 44424$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $190 \\times 68$?",
+        "answer": "12,920",
+        "numeric_answer": 12920.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$190 \u00d7 68$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (190 + 0) \u00d7 68$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 190 \u00d7 68 + 0 \u00d7 68$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 12920 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 12920$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $600 \\times 14$?",
+        "answer": "8,400",
+        "numeric_answer": 8400.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$600 \u00d7 14$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (600 + 0) \u00d7 14$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 600 \u00d7 14 + 0 \u00d7 14$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 8400 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 8400$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $99 \\times 729$?",
+        "answer": "72,171",
+        "numeric_answer": 72171.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$99 \u00d7 729$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (90 + 9) \u00d7 729$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 90 \u00d7 729 + 9 \u00d7 729$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 65610 + 6561$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 72171$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $81 \u00d7 957$?",
+        "answer": "77,517",
+        "numeric_answer": 77517.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$81 \u00d7 957$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 1) \u00d7 957$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 957 + 1 \u00d7 957$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 76560 + 957$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 77517$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $34 * 996$?",
+        "answer": "33,864",
+        "numeric_answer": 33864.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$34 \u00d7 996$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (30 + 4) \u00d7 996$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 30 \u00d7 996 + 4 \u00d7 996$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 29880 + 3984$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 33864$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $440 \\times 34$?",
+        "answer": "14,960",
+        "numeric_answer": 14960.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$440 \u00d7 34$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (440 + 0) \u00d7 34$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 440 \u00d7 34 + 0 \u00d7 34$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 14960 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 14960$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $87 \u00d7 820$?",
+        "answer": "71,340",
+        "numeric_answer": 71340.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$87 \u00d7 820$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 7) \u00d7 820$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 820 + 7 \u00d7 820$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 65600 + 5740$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 71340$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $21 * 592$?",
+        "answer": "12,432",
+        "numeric_answer": 12432.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$21 \u00d7 592$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 1) \u00d7 592$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 592 + 1 \u00d7 592$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 11840 + 592$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 12432$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $85 * 276$?",
+        "answer": "23,460",
+        "numeric_answer": 23460.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$85 \u00d7 276$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (80 + 5) \u00d7 276$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 80 \u00d7 276 + 5 \u00d7 276$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 22080 + 1380$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 23460$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $678 * 76$?",
+        "answer": "51,528",
+        "numeric_answer": 51528.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$678 \u00d7 76$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (670 + 8) \u00d7 76$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 670 \u00d7 76 + 8 \u00d7 76$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 50920 + 608$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 51528$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $840 \u00d7 82$?",
+        "answer": "68,880",
+        "numeric_answer": 68880.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$840 \u00d7 82$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (840 + 0) \u00d7 82$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 840 \u00d7 82 + 0 \u00d7 82$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 68880 + 0$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 68880$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $25 \u00d7 943$?",
+        "answer": "23,575",
+        "numeric_answer": 23575.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$25 \u00d7 943$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (20 + 5) \u00d7 943$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 20 \u00d7 943 + 5 \u00d7 943$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 18860 + 4715$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:11000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 23575$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $73 \\times 129$?",
+        "answer": "9,417",
+        "numeric_answer": 9417.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$73 \u00d7 129$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (70 + 3) \u00d7 129$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 70 \u00d7 129 + 3 \u00d7 129$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 9030 + 387$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 9417$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $789 \u00d7 50$?",
+        "answer": "39,450",
+        "numeric_answer": 39450.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$789 \u00d7 50$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (780 + 9) \u00d7 50$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 780 \u00d7 50 + 9 \u00d7 50$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 39000 + 450$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 39450$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $64 \u00d7 925$?",
+        "answer": "59,200",
+        "numeric_answer": 59200.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$64 \u00d7 925$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (60 + 4) \u00d7 925$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 60 \u00d7 925 + 4 \u00d7 925$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 55500 + 3700$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:01000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 59200$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $951 \\times 83$?",
+        "answer": "78,933",
+        "numeric_answer": 78933.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$951 \u00d7 83$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (950 + 1) \u00d7 83$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 950 \u00d7 83 + 1 \u00d7 83$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 78850 + 83$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 78933$",
+            "operation": "compute"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $304 * 58$?",
+        "answer": "17,632",
+        "numeric_answer": 17632.0,
+        "step_count": 6,
+        "steps": [
+          {
+            "content": "$304 \u00d7 58$",
+            "operation": "setup"
+          },
+          {
+            "content": "$= (300 + 4) \u00d7 58$",
+            "operation": "decompose"
+          },
+          {
+            "content": "$= 300 \u00d7 58 + 4 \u00d7 58$",
+            "operation": "distribute"
+          },
+          {
+            "content": "$= 17400 + 232$",
+            "operation": "partial"
+          },
+          {
+            "content": "C:00000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 17632$",
+            "operation": "compute"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# @package _global_
+
+defaults:
+  - /curriculum: stage1_joint_then_full
+  - _self_
+
+output_dir: data/stage1_mix/olympiad_formal_preview
+docs_per_stage: 128
+eval_holdout: 0
+seed: 20260710
+tokenizer: bigcode/starcoder2-15b
+format_mode: structured
+max_seq_len: 512
+workers: 16
+chunk: 32
+certification_policy: olympiad_certified
+wandb_project: MORPH-Math
+wandb_entity: null
+wandb_name: stage1-formal-preview-v1
+wandb_mode: online

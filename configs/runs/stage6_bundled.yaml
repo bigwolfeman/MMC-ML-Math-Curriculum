@@ -1,0 +1,61 @@
+name: "stage6_bundled"
+description: "Stage 6 algebra bundled by topic family"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "bundle.6.polynomial_ops"
+    description: "Polynomial operations, products, factoring, and division"
+    sample_stages: ["6.1.1", "6.1.2", "6.1.3", "6.1.4", "6.1.5", "6.2.1", "6.2.2", "6.2.3", "6.2.4", "6.2.5", "6.3.1", "6.3.2", "6.3.3", "6.3.4", "6.3.5", "6.3.6", "6.3.7", "6.3.8", "6.4.1", "6.4.2", "6.4.3"]
+    eval_stages: ["6.1.1", "6.1.2", "6.1.3", "6.1.4", "6.1.5", "6.2.1", "6.2.2", "6.2.3", "6.2.4", "6.2.5", "6.3.1", "6.3.2", "6.3.3", "6.3.4", "6.3.5", "6.3.6", "6.3.7", "6.3.8", "6.4.1", "6.4.2", "6.4.3"]
+
+  - stage_id: "bundle.6.equations_systems"
+    description: "Quadratics and two-variable systems"
+    sample_stages: ["6.5.1", "6.5.2", "6.5.3", "6.5.4", "6.5.5", "6.6.1", "6.6.2", "6.6.3", "6.6.4"]
+    eval_stages: ["6.5.1", "6.5.2", "6.5.3", "6.5.4", "6.5.5", "6.6.1", "6.6.2", "6.6.3", "6.6.4"]
+
+  - stage_id: "bundle.6.rational_radical"
+    description: "Rational expressions, radicals, and rational equations"
+    sample_stages: ["6.7.1", "6.7.2", "6.7.3", "6.7.4", "6.8.1", "6.8.2", "6.8.3", "6.11.1", "6.11.2", "6.11.3", "6.11.4"]
+    eval_stages: ["6.7.1", "6.7.2", "6.7.3", "6.7.4", "6.8.1", "6.8.2", "6.8.3", "6.11.1", "6.11.2", "6.11.3", "6.11.4"]
+
+  - stage_id: "bundle.6.exponents_logs"
+    description: "Exponent and logarithm transformations"
+    sample_stages: ["6.9.1", "6.9.2", "6.9.3", "6.9.4", "6.10.1", "6.10.2", "6.10.3", "6.10.4", "6.10.5", "6.10.6"]
+    eval_stages: ["6.9.1", "6.9.2", "6.9.3", "6.9.4", "6.10.1", "6.10.2", "6.10.3", "6.10.4", "6.10.5", "6.10.6"]
+
+  - stage_id: "bundle.6.inequalities_literal"
+    description: "Inequalities, absolute value, literal equations, and functions"
+    sample_stages: ["6.12.1", "6.12.2", "6.12.3", "6.12.4", "6.12.5", "6.13.1", "6.13.2", "6.13.3", "6.13.4", "6.14.1", "6.14.2", "6.14.3", "6.15.1", "6.15.2", "6.15.3", "6.15.4", "6.16.1", "6.16.2"]
+    eval_stages: ["6.12.1", "6.12.2", "6.12.3", "6.12.4", "6.12.5", "6.13.1", "6.13.2", "6.13.3", "6.13.4", "6.14.1", "6.14.2", "6.14.3", "6.15.1", "6.15.2", "6.15.3", "6.15.4", "6.16.1", "6.16.2"]
+
+  - stage_id: "bundle.6.bridge_models"
+    description: "Sequences, statistics, complex numbers, matrices, and conics"
+    sample_stages: ["6.17.1", "6.17.2", "6.17.3", "6.18.1", "6.18.2", "6.19.1", "6.19.2", "6.20.1", "6.21.1", "6.21.2", "6.22.1", "6.22.2"]
+    eval_stages: ["6.17.1", "6.17.2", "6.17.3", "6.18.1", "6.18.2", "6.19.1", "6.19.2", "6.20.1", "6.21.1", "6.21.2", "6.22.1", "6.22.2"]
+
+  - stage_id: "6.22.3"
+    description: "Five-digit by three-digit formula evaluation with explicit multiplication"
+
+  - stage_id: "6.22.4"
+    description: "Three-digit quadratic evaluation with explicit squaring"
+
+  - stage_id: "6.22.5"
+    description: "Six-digit linear solutions with explicit exact division"

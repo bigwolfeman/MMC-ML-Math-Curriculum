@@ -1,0 +1,182 @@
+{
+ "admitted": 1107,
+ "bands": "6-8",
+ "by_code": {
+  "admitted": 1107,
+  "degenerate_instance": 175,
+  "status_beside": 100,
+  "status_none": 218
+ },
+ "collisions": 0,
+ "difficulty": 1.0,
+ "draws": 1600,
+ "emitter_version": "tool-records-emitter-6 (Spec 03 §3.1: Python rows carry `response`, the exact stdout)",
+ "exemplars": {
+  "match": 28,
+  "mismatch": 0,
+  "out_of_range": 0,
+  "rejected": 0
+ },
+ "family_sha256": "42ca584c94cb9153",
+ "generator_draw_digests": {
+  "6.12.2": "7d4bc00d42dbb66e",
+  "8.1": "de3ba11ce2dfae0f"
+ },
+ "lean": {
+  "bands": {},
+  "unique_bodies": 0
+ },
+ "lean_environment": "",
+ "over_512": 0,
+ "per_band": {
+  "6": {
+   "admitted": 807,
+   "answer_mismatch": 0,
+   "by_code": {
+    "admitted": 807,
+    "degenerate_instance": 175,
+    "status_none": 218
+   },
+   "draws": 1200,
+   "exemplars": {
+    "match": 14,
+    "mismatch": 0,
+    "rejected": 0
+   },
+   "lean": {},
+   "lean_slot_s": 0.0,
+   "over_512": 0,
+   "tools": {
+    "python": 807
+   }
+  },
+  "8": {
+   "admitted": 300,
+   "answer_mismatch": 0,
+   "by_code": {
+    "admitted": 300,
+    "status_beside": 100
+   },
+   "draws": 400,
+   "exemplars": {
+    "match": 14,
+    "mismatch": 0,
+    "rejected": 0
+   },
+   "lean": {},
+   "lean_slot_s": 0.0,
+   "over_512": 0,
+   "tools": {
+    "python": 300
+   }
+  }
+ },
+ "per_lane": {
+  "6.12.2/absval_eq": {
+   "admitted": 225,
+   "degenerate_instance": 175
+  },
+  "6.12.2/center_zero": {
+   "status_none": 109
+  },
+  "6.12.2/decimal_center": {
+   "admitted": 94
+  },
+  "6.12.2/fraction_center": {
+   "admitted": 94
+  },
+  "6.12.2/integer_center": {
+   "admitted": 100
+  },
+  "6.12.2/minus_one_coefficient": {
+   "admitted": 97
+  },
+  "6.12.2/negative_center": {
+   "admitted": 100
+  },
+  "6.12.2/scaled_coefficient": {
+   "admitted": 97
+  },
+  "6.12.2/zero_radius": {
+   "status_none": 109
+  },
+  "8.1/boundary_residue": {
+   "status_beside": 100
+  },
+  "8.1/converse_residue": {
+   "admitted": 97
+  },
+  "8.1/negative_residue": {
+   "admitted": 94
+  },
+  "8.1/square_residue_set": {
+   "admitted": 109
+  }
+ },
+ "python_environment": {
+  "executable": "python",
+  "fallback_reason": "",
+  "hashseed": "0",
+  "isolation": "bwrap",
+  "memory_bytes": 2147483648,
+  "missing_isolation": [],
+  "namespaces": [
+   "cgroup",
+   "ipc",
+   "mnt",
+   "net",
+   "pid",
+   "user",
+   "uts"
+  ],
+  "network_isolation": "bwrap --unshare-all",
+  "preload": "math,fractions,itertools,random,sympy",
+  "python": "3.11.14 (main, Dec 17 2025, 21:07:37) [Clang 21.1.4 ]",
+  "random_seed": 0,
+  "result_bytes": 16777216,
+  "rlimits": {
+   "RLIMIT_CORE": 0,
+   "RLIMIT_FSIZE": 16777216,
+   "RLIMIT_NOFILE": 64,
+   "RLIMIT_NPROC": 8
+  },
+  "seeded_modules": "random,numpy",
+  "sympy": "1.14.0",
+  "timeout_s": 10.0,
+  "tmpfs_bytes": 67108864
+ },
+ "python_environment_digest": "7b6205f188a87a1d",
+ "seeds": "1-400",
+ "stage_generators": {
+  "6.12.2": [
+   "alg_absval_eq",
+   "abs_value_diversity_a_6_12_2",
+   "abs_value_diversity_b_6_12_2"
+  ]
+ },
+ "style_version": "2.7",
+ "timing_s": {
+  "emit": 0.95,
+  "lean": 0.19,
+  "python_bodies_run": 852,
+  "python_exec": 32.97,
+  "wall": 34.11
+ },
+ "tools": [
+  "python"
+ ],
+ "fixture": {
+  "source": "ignored/spec03/2a_pool (admission of stages 6.12.2 and 8.1, seeds 1-400, python, Spec 03 §3.1 rows with response)",
+  "kept": "rows with seed <= 40, bytes unchanged; the counts above are the source pool's",
+  "rows": {
+   "6.12.2": {
+    "rows": 80,
+    "heldout": 7
+   },
+   "8.1": {
+    "rows": 28,
+    "heldout": 3
+   }
+  }
+ }
+}

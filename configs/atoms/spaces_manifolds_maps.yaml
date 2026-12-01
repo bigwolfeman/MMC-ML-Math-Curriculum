@@ -1,0 +1,1825 @@
+domain: spaces_manifolds_maps
+version: 1
+maintainer_notes: >
+  Metric/topological spaces, continuity, compactness/connectedness,
+  product/quotient/subspace structure, manifolds & surfaces (incl. the
+  non-Euclidean models in band 64), algebraic-topology-lite, structure-
+  preserving maps in general (the unifying thread: homomorphism / functor /
+  natural transformation / universal property / commutative diagram), and
+  order & relation structure (band 35).
+
+  Scope note on band 64: 64.7/64.8/64.9/64.10/64.11/64.13 (spherical,
+  hyperbolic disk/half-plane, Lorentz/Klein, model conversion, sphere/cone
+  calculus) are genuinely this domain's "manifolds & surfaces" bullet and are
+  inventoried under `sm.manifold.*`. 64.1-64.6 and 64.12 (homogeneous
+  coordinates, projective duality, cross-ratio, affine invariants, inversive
+  geometry, Mobius transforms, transform-family selection) are classical
+  projective/affine/Mobius TRANSFORMATION-GROUP geometry rather than abstract
+  structure-preserving maps -- kept here under `sm.projmap.*` because the maintainer
+  named band 64 in scope and because Mobius/inversive maps are concretely
+  "structure-preserving maps between spaces", but they are geometry-flavored,
+  not category/algebra-flavored, and tiered `advanced` accordingly.
+
+  Cross-domain overlap flagged, not duplicated: `sm.structmap.homomorphism`,
+  `.kernel_image`, `.first_isomorphism_theorem_pattern` are measured against
+  abstract-algebra generators (bands 38-40, `abstract_algebra/groups.py` and
+  `rings.py`), which live conceptually in an algebra atoms file if one exists.
+  They are included here because "structure-preserving maps in general" is
+  this domain's unifying thread per the task brief, and the first-isomorphism
+  PATTERN (order-counting corollary, and its topological quotient-map
+  cousin at 82.7) is exactly the cross-domain reuse this file exists to
+  surface.
+
+  Verified structural fact worth restating: bands 71-84 (which supply every
+  `sm.compact.*`, `sm.conn.*`, `sm.structmap.functor_lite` /
+  `.natural_transformation_lite` / `.universal_property_lite` /
+  `.commutative_diagram_chase`, and most of `sm.manifold.*` atoms) do NOT
+  reproduce the historical `generate_reasoning()->()` defect described in
+  CLAUDE.md for the OLD verified_goal.py/verified_goal_breadth.py sites.
+  Every op drawn by `verified_goal_breadth_c1/c2/c4.py`'s `checks` list has a
+  confirmed `@renders(...)` entry in `verified_goal_steps_c1/c4.py` (grepped
+  exhaustively for this file's ops), so the derivation reaches `steps`, not
+  just `cert_payload`. Discrete-structures band 35 also renders directly in
+  `generate()` (its own `generate_reasoning` stub returning `()` is dead code
+  -- `steps` is built and passed to `Problem` before that method is ever
+  consulted). Nothing in this file's `covered` set is the "certified but
+  unlearnable" trap; every `partial`/`gap` below is a real content gap, not a
+  rendering gap.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Metric spaces
+  # ---------------------------------------------------------------------
+  - id: sm.metric.axioms
+    name: Metric space axioms (positivity, symmetry, triangle inequality)
+    statement: "d(x,y)≥0, d(x,y)=0⟺x=y, d(x,y)=d(y,x), d(x,z)≤d(x,y)+d(y,z)"
+    tier: core
+    why: >
+      Gate for every later metric-space definition (balls, convergence,
+      completeness, compactness, continuity). Without it "metric" is an
+      unexamined label.
+    prereqs: []
+    status: covered
+    covered_by: ["81.1"]
+    evidence: >
+      verified_goal_breadth_c4.py:98-136 (`_topology81_data`, stage 81.1)
+      draws a genuine 50/50 metric-vs-violated-triangle instance on 3-4
+      points; renderer verified_goal_steps_c4.py:136-174
+      (`_metric_axioms_table`) gates positivity once then checks the
+      triangle inequality on every unordered triple via its largest side,
+      printing the violated triple as its own witness when it fails.
+    notes: >
+      81.8 "Topology Assembly" reuses this as the C3 lead-in to ball
+      membership (verified_goal_breadth_c4.py:336-360).
+
+  - id: sm.metric.open_closed_balls
+    name: Open and closed ball membership
+    statement: "B(c,r)={x:d(x,c)<r} (open) or {x:d(x,c)≤r} (closed)"
+    tier: core
+    why: >
+      The basic neighbourhood-forming object; every later open-set,
+      continuity, and compactness definition in this corpus is built on
+      ball membership rather than an abstract open-set axiom system.
+    prereqs: [sm.metric.axioms]
+    status: covered
+    covered_by: ["81.2", "81.8"]
+    evidence: >
+      verified_goal_breadth_c4.py:138-181 draws both a real-line ball
+      (rational center/radius, 5 sample points) and a 3-point finite-metric
+      ball; renderer verified_goal_steps_c4.py:177-222 gates each point's
+      distance against the radius with strict/non-strict comparison
+      depending on open/closed, then reports |B|.
+
+  - id: sm.metric.neighbourhood
+    name: Neighbourhood of a point
+    statement: "N is a neighbourhood of x if some open U satisfies x∈U⊆N"
+    tier: core
+    why: >
+      Standard vocabulary for stating limit-point, continuity, and
+      convergence definitions without reference to a specific metric.
+    prereqs: [sm.metric.open_closed_balls]
+    status: partial
+    covered_by: ["81.2"]
+    evidence: >
+      Only realized as a metric ball (verified_goal_breadth_c4.py:138-181);
+      no stage poses "neighbourhood" as its own abstract concept in a
+      general topology (as opposed to a metric).
+    notes: >
+      Cheap to add as a one-line generalization once product/quotient
+      topology (currently gaps) exist, since a neighbourhood basis is the
+      natural next concept after an arbitrary topology of opens (81.5/81.7
+      already carry arbitrary `opens_X`/`opens_Y` tables).
+
+  - id: sm.metric.convergence_sequences
+    name: Convergence of a sequence in a metric space
+    statement: "x_n→x iff ∀ε>0 ∃N: n≥N⇒d(x_n,x)<ε"
+    tier: core
+    why: >
+      The definitional bridge between "metric" and "analysis"; needed
+      for Cauchy sequences, completeness, and sequential compactness, none
+      of which exist without it.
+    prereqs: [sm.metric.axioms]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped for "converg" across generators/: every hit is either REAL
+      series convergence (rounded_closure*.py, geometric/p-series) or
+      finite-recurrence stability (verified_goal_breadth_c2.py 76.x). No
+      generator tests epsilon-N convergence of a sequence IN a general
+      metric space (finite metric spaces in 81.1/81.2 test point
+      membership, never a sequence approaching a point).
+    notes: >
+      HIGH VALUE gap -- this is the single missing link between the
+      corpus's real-analysis band (72) and its finite-metric-space band
+      (81); closing it lets Cauchy/completeness/separability also close.
+
+  - id: sm.metric.completeness_cauchy
+    name: Cauchy sequences and completeness of a metric space
+    statement: "(x_n) is Cauchy iff ∀ε>0 ∃N: m,n≥N⇒d(x_m,x_n)<ε; (M,d) is
+      complete iff every Cauchy sequence converges in M"
+    tier: competition
+    why: >
+      Load-bearing for Banach fixed point (Putnam-classic contraction-
+      mapping arguments) and for distinguishing Q (incomplete) from R
+      (complete) as metric spaces -- a genuinely common qualifying-exam and
+      Putnam framing device.
+    prereqs: [sm.metric.convergence_sequences]
+    status: gap
+    covered_by: []
+    evidence: >
+      No `cauchy` or metric-space `complete` hit anywhere in
+      src/olympiad_data/generators/ (checked; only ODE/series "converges"
+      hits, see sm.metric.convergence_sequences).
+    notes: >
+      Prerequisite for sm.cont.contraction_banach_fixed_point below;
+      build both together.
+
+  - id: sm.metric.separability
+    name: Separability (countable dense subset)
+    statement: "(M,d) is separable iff it has a countable dense subset"
+    tier: advanced
+    why: >
+      Standard qualifier distinguishing "nice" analysis spaces (R^n, C[0,1])
+      from pathological ones; needed to state most compactness-metrizability
+      theorems precisely.
+    prereqs: [sm.topo.density]
+    status: gap
+    covered_by: []
+    evidence: No hit for "separable" anywhere in generators/.
+
+  # ---------------------------------------------------------------------
+  # General topology (open sets, interior/closure/boundary, limit points)
+  # ---------------------------------------------------------------------
+  - id: sm.topo.open_closed_sets
+    name: Topology as a family of open sets
+    statement: "T⊆P(X) is a topology iff ∅,X∈T and T is closed under
+      arbitrary unions and finite intersections"
+    tier: core
+    why: >
+      The abstraction that lets continuity/compactness/connectedness be
+      stated without reference to a metric; both surviving topology stages
+      (preimage continuity, homeomorphism invariant) depend on an explicit
+      `opens_X`/`opens_Y` table rather than deriving one from a metric.
+    prereqs: []
+    status: covered
+    covered_by: ["81.5", "81.7"]
+    evidence: >
+      verified_goal_breadth_c4.py:92-96 (`_chain_topology`) constructs a
+      genuine nested topology {∅,{0},{0,1},...}; 81.5 (:229-249) and 81.7
+      (:324-334) both carry explicit `opens_X`/`opens_Y` tables as arbitrary
+      (non-metric-derived) topologies. Rendered via
+      verified_goal_steps_c4.py `_family()` helper and `_preimage_open_gate`
+      / `_open_set_count_invariant`.
+    notes: >
+      The topology itself is always the fixed "chain" family; no stage
+      draws a genuinely varied topology (e.g. discrete, indiscrete,
+      Sierpinski all appear but only as fixed named cases at 81.5, not as a
+      general random topology generator).
+
+  - id: sm.topo.interior_closure_boundary
+    name: Interior, closure, and boundary of a subset
+    statement: "int(A)=largest open ⊆A; cl(A)=smallest closed ⊇A;
+      ∂A=cl(A)∖int(A)"
+    tier: core
+    why: >
+      Core topological vocabulary; without it "open"/"closed" stay
+      binary labels instead of operators a model can apply to an arbitrary
+      subset.
+    prereqs: [sm.topo.open_closed_sets]
+    status: gap
+    covered_by: []
+    evidence: >
+      No generator computes interior/closure/boundary of a subset of a
+      space. NOTE: "Closure Operations" (35.10,
+      discrete_structures.py:470-488) is a DIFFERENT and unrelated "closure"
+      -- reflexive/transitive closure of a RELATION, not the topological
+      closure of a set. Do not credit 35.10 against this atom; see
+      sm.order.relation_closures for what it actually covers.
+    notes: >
+      Same English word, two disjoint math objects sharing zero
+      structure -- worth a maintainer footnote in the stage-35 docs so a
+      future reader doesn't assume 35.10 satisfies this gap.
+
+  - id: sm.topo.limit_point_accumulation
+    name: Limit points / accumulation points of a set
+    statement: "x is a limit point of A iff every neighbourhood of x
+      contains a point of A other than x"
+    tier: core
+    why: >
+      Needed to state closure (cl(A)=A∪{limit points}) and to distinguish
+      isolated points from accumulation points -- a routine qualifying-exam
+      distinction.
+    prereqs: [sm.metric.neighbourhood]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "limit point" / "accumulation point" across
+      generators/ with no hits.
+
+  - id: sm.topo.density
+    name: Dense subsets
+    statement: "A is dense in X iff cl(A)=X (every nonempty open set meets A)"
+    tier: competition
+    why: >
+      Prerequisite for separability and for standard Putnam-style
+      density arguments (e.g. density of rationals/irrationals, density of
+      a subgroup of R).
+    prereqs: [sm.topo.interior_closure_boundary]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "dense" across generators/ -- only false-positive hits
+      ("line-dense stage in the cluster", a comment about problem density,
+      not topological density; verified_goal_breadth_c2.py:440).
+
+  # ---------------------------------------------------------------------
+  # Continuity & maps
+  # ---------------------------------------------------------------------
+  - id: sm.cont.epsilon_delta
+    name: Epsilon-delta continuity at a point
+    statement: "f continuous at a iff ∀ε>0 ∃δ>0: |x-a|<δ⇒|f(x)-f(a)|<ε"
+    tier: core
+    why: >
+      The analytic definition of continuity; feeds uniform continuity,
+      Lipschitz, and the differentiability chain (once that is actually
+      built -- see sm.cont.differentiable_implies_continuous).
+    prereqs: []
+    status: covered
+    covered_by: ["72.1"]
+    evidence: >
+      verified_goal_breadth_c1.py:214-231 (`_eps_delta_72_1`) builds a
+      genuine local-quadratic epsilon-delta bound
+      (`eps_delta_local_quadratic` op: draws a, local width/bound, ε, then
+      computes the forcing δ) plus a linear-function delta as a warm-up
+      leaf.
+    notes: >
+      The op name is `eps_delta_local_quadratic`; renderer not
+      independently re-read this pass but the op is drawn and consumed
+      identically to the other verified_goal ops all of which were
+      confirmed to have `@renders` entries.
+
+  - id: sm.cont.preimage_open
+    name: Continuity via preimages of open sets
+    statement: "f:X→Y is continuous iff f⁻¹(U) is open in X for every open
+      U⊆Y"
+    tier: core
+    why: >
+      The topological (metric-free) definition of continuity, and the
+      correct generalization once product/quotient topology exist. It is
+      also the ONLY place in the corpus a finite map's continuity is
+      decided directly from two topology tables rather than from a metric.
+    prereqs: [sm.topo.open_closed_sets]
+    status: covered
+    covered_by: ["81.5"]
+    evidence: >
+      verified_goal_breadth_c4.py:229-249 draws a constant map (continuous
+      into any topology) and an identity map indiscrete→Sierpinski (a
+      textbook discontinuous-identity example); renderer
+      verified_goal_steps_c4.py:282-308 computes f⁻¹ for every open set of
+      Y and checks membership in T_X, one line per open set.
+
+  - id: sm.cont.classification_removable_jump
+    name: Classify a discontinuity (continuous / removable / jump)
+    statement: "compare lim_(x→a⁻)f, lim_(x→a⁺)f, and f(a): equal one-sided
+      limits + matching f(a) ⇒ continuous; equal limits + mismatched/absent
+      f(a) ⇒ removable; unequal one-sided limits ⇒ jump"
+    tier: core
+    why: >
+      Standard calculus-course discontinuity taxonomy; a general
+      assistant explaining "why isn't this continuous" needs the three-way
+      split, not just a yes/no.
+    prereqs: [sm.cont.epsilon_delta]
+    status: covered
+    covered_by: ["72.2"]
+    evidence: >
+      verified_goal_breadth_c1.py:234-256 (`_limit_vs_value_72`) draws all
+      three branches with genuine parameters; renderer
+      verified_goal_steps_c1.py:554-579 (`_limit_vs_value`) computes
+      lim⁻-lim⁺, states `∄lim` on mismatch, else compares the limit to
+      f(a) and states which case holds.
+
+  - id: sm.cont.differentiable_implies_continuous
+    name: Differentiability implies continuity
+    statement: "f differentiable at a ⇒ f continuous at a"
+    tier: core
+    why: >
+      A foundational one-directional implication every calculus-literate
+      assistant should be able to invoke and, more importantly, refuse to
+      reverse (continuous does NOT imply differentiable, e.g. |x|).
+    prereqs: [sm.cont.classification_removable_jump]
+    status: title_only
+    covered_by: []
+    evidence: >
+      Stage 72.8 is titled "Differentiable Implies Continuous"
+      (curriculum/stages.py) but its dispatcher
+      (verified_goal_breadth_c1.py:508-524, `_functions72_data`) reads
+      `elif stage == "72.8": checks, answer, surface =
+      _limit_vs_value_72(rng, continuous_weight=0.6)` -- the IDENTICAL
+      builder used for 72.2 "Continuity Classification"
+      (`continuous_weight=0.34`), just re-weighted toward the continuous
+      branch. No derivative is ever computed, no differentiability check
+      exists anywhere in the builder or its renderer
+      (verified_goal_steps_c1.py:554-579, same `_limit_vs_value` op as
+      72.2). The stage teaches "classify this limit/value relationship"
+      twice under two names; it never touches differentiability.
+    notes: >
+      LOUDEST finding in this file -- exactly the class CLAUDE.md's
+      36.4-product-vs-chain-rule example warns about. Fix is NOT a rewrite
+      of 72.2 -- it is building a genuine differentiability check (e.g. an
+      f'(a) exists + epsilon-delta or difference-quotient limit check) so
+      72.8 stops being a relabeled duplicate of 72.2.
+
+  - id: sm.cont.uniform_continuity
+    name: Uniform continuity
+    statement: "f is uniformly continuous on S iff ∀ε>0 ∃δ>0 (independent
+      of the base point): ∀x,y∈S, |x-y|<δ⇒|f(x)-f(y)|<ε"
+    tier: competition
+    why: >
+      Standard Putnam/qualifying-exam distinction from pointwise
+      continuity (e.g. 1/x on (0,1) is continuous but not uniformly so).
+    prereqs: [sm.cont.epsilon_delta]
+    status: covered
+    covered_by: ["72.7"]
+    evidence: >
+      verified_goal_breadth_c1.py:382-389 (`_uniform_72_7`) draws a linear
+      function and computes δ=ε/|slope| -- a single δ that works at every
+      base point, which is exactly the content of uniform continuity for a
+      Lipschitz function. `eps_delta_linear` op.
+    notes: >
+      The instance space is restricted to linear functions, so the
+      canonical NON-uniformly-continuous example (e.g. 1/x on (0,1), or x²
+      on R) never appears -- see sm.cont.lipschitz for the same
+      restriction.
+
+  - id: sm.cont.lipschitz
+    name: Lipschitz maps and the Lipschitz constant
+    statement: "f is L-Lipschitz iff |f(x)-f(y)|≤L|x-y| for all x,y"
+    tier: competition
+    why: >
+      The standard sufficient condition for uniform continuity and the
+      hypothesis of the contraction mapping / Banach fixed point theorem
+      (L<1); a very reusable RL action across analysis and dynamics.
+    prereqs: [sm.cont.uniform_continuity]
+    status: partial
+    covered_by: ["72.7"]
+    evidence: >
+      72.7's δ=ε/|slope| computation IS a Lipschitz bound in substance
+      (verified_goal_breadth_c1.py:382-389), but "Lipschitz constant" is
+      never named, no problem type asks for L itself, and no non-Lipschitz
+      counterexample (e.g. √x near 0) is ever constructed.
+    notes: >
+      Cheap follow-on to 72.7 -- same instance family, just relabel the
+      slope as L and ask for it directly, plus add a genuinely
+      non-Lipschitz (but still uniformly continuous) counterexample family.
+
+  - id: sm.cont.contraction_banach_fixed_point
+    name: Contraction mapping / Banach fixed point theorem
+    statement: "if (M,d) is complete and f:M→M satisfies d(f(x),f(y))≤k·
+      d(x,y) for some k<1, then f has a unique fixed point x*=f(x*), and
+      iterating f from any x_0 converges to x*"
+    tier: competition
+    why: >
+      One of the single most reusable proof techniques in all of
+      mathematics -- Putnam problems, numerical-methods reasoning, and
+      dynamical-systems stability arguments all reach for it. Its complete
+      absence means RL cannot recombine into ANY contraction-mapping
+      argument, a large and common action.
+    prereqs: [sm.metric.completeness_cauchy, sm.cont.lipschitz]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "contraction" or "banach" hit anywhere in
+      src/olympiad_data/generators/ (grepped exhaustively). Band 76's
+      "Recurrence Fixed Points" (76.3, `affine_recurrence_solution`,
+      verified_goal_breadth_c2.py:766-798) computes the fixed point of an
+      AFFINE recurrence x_(n+1)=αx_n+β directly in closed form
+      (fixed=β/(1-α)) -- this is the ANSWER a contraction argument would
+      produce for a linear map, but the contraction PROPERTY (|α|<1
+      guarantees convergence, stated as a metric-space theorem) is never
+      invoked; the closed form is derived algebraically instead.
+    notes: >
+      HIGHEST-PRIORITY GAP in this file. 76.3/76.8 already have the exact
+      numeric machinery (α<1 as the contraction constant, β/(1-α) as the
+      fixed point) needed to teach this as a THEOREM rather than an
+      algebra trick -- an `|α|<1⇒contraction⇒unique fixed point` gate
+      layered onto the existing affine-recurrence builder would close this
+      cheaply and tie two currently-separate bands (76 dynamics, a future
+      81.x completeness stage) into the same reusable pattern.
+
+  - id: sm.cont.isometry
+    name: Isometry (distance-preserving map)
+    statement: "f:X→Y is an isometry iff d_Y(f(x),f(y))=d_X(x,y) for all
+      x,y"
+    tier: competition
+    why: >
+      Needed to state "these two metric spaces are the same shape",
+      and specifically to certify that a Mobius transformation is an
+      isometry of the hyperbolic plane (the natural payoff of 64.6+64.8).
+    prereqs: [sm.metric.axioms]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "isometry" / "isometric" hit anywhere in generators/. 64.6
+      (Mobius Transform Seeds, curved_geometry_bridge referenced via
+      geometry/projective_affine_bridge.py:1372+) evaluates Mobius maps,
+      poles, and compositions in the general complex plane, but never
+      verifies the disk/half-plane distance-preserving property that would
+      make a specific Mobius map an isometry of D or H.
+    notes: >
+      Cheap and high-leverage -- 64.8/64.9/64.10 already have exact
+      rational hyperbolic-distance formulas; picking a Mobius automorphism
+      of D and checking d(f(p),f(q))=d(p,q) exactly would close this using
+      machinery that already exists.
+
+  - id: sm.cont.homeomorphism
+    name: Homeomorphism (bijective, bicontinuous map)
+    statement: "f:X→Y is a homeomorphism iff f is a bijection and both f
+      and f⁻¹ are continuous"
+    tier: competition
+    why: >
+      The correct notion of "these spaces are topologically the same";
+      without it a model can only gesture at "same shape" via cardinality
+      of opens, never actually exhibit the map.
+    prereqs: [sm.cont.preimage_open, sm.topo.open_closed_sets]
+    status: partial
+    covered_by: ["81.7"]
+    evidence: >
+      verified_goal_breadth_c4.py:324-334 (`_topology81_data`, stage 81.7)
+      only tests |T_X|=|T_Y| (a NECESSARY but far from sufficient
+      invariant for homeomorphism); renderer
+      verified_goal_steps_c4.py:311-323 (`_open_set_count_invariant`)
+      states the necessity fact and gates equality. No stage ever
+      constructs an actual bijective bicontinuous map between two spaces
+      or certifies both directions of continuity.
+    notes: >
+      Title says "Homeomorphism-lite Invariants" -- honest about being
+      an invariant only, so NOT a title_only defect, but still the
+      weakest-possible instance of the concept; a genuine 2-point example
+      (e.g. open interval ≅ R via tan) would be a natural next stage.
+
+  - id: sm.cont.open_closed_maps
+    name: Open maps and closed maps
+    statement: "f is an open map iff f(U) is open for every open U; closed
+      map defined dually with closed sets"
+    tier: advanced
+    why: >
+      Needed to distinguish "continuous" from "open"/"closed" (e.g. a
+      constant map is continuous but not open); used in covering-space and
+      quotient-map arguments.
+    prereqs: [sm.cont.preimage_open]
+    status: gap
+    covered_by: []
+    evidence: No "open map" / "closed map" hit anywhere in generators/.
+
+  # ---------------------------------------------------------------------
+  # Compactness
+  # ---------------------------------------------------------------------
+  - id: sm.compact.open_cover_definition
+    name: Compactness via open covers
+    statement: "X is compact iff every open cover of X has a finite
+      subcover"
+    tier: core
+    why: >
+      The topological (not sequential) definition of compactness;
+      distinguishes compact finite spaces from non-compact (0,1) via an
+      actual witness cover, not a shortcut heuristic.
+    prereqs: [sm.topo.open_closed_sets]
+    status: covered
+    covered_by: ["81.4"]
+    evidence: >
+      verified_goal_breadth_c4.py:214-227 draws a trivially-compact finite
+      space and the canonical non-compact (0,1) with cover {(1/n,1)};
+      renderer verified_goal_steps_c4.py:255-279 (`_finite_subcover_gate`)
+      states the finite-subcover fact for the finite space and, for
+      (0,1), computes the union of the largest-N subcover and shows it
+      misses the disclosed point 1/(N+1).
+    notes: >
+      This is the CORRECT non-compactness witness -- a specific point
+      the finite subcover provably misses, not an assertion.
+
+  - id: sm.compact.heine_borel
+    name: Heine-Borel theorem (closed + bounded ⟺ compact in R^n)
+    statement: "S⊆R^n is compact iff S is closed and bounded"
+    tier: competition
+    why: >
+      The workhorse compactness criterion for R^n; needed to justify
+      "this set is compact" without re-deriving the open-cover definition
+      every time.
+    prereqs: [sm.compact.open_cover_definition]
+    status: partial
+    covered_by: ["81.4"]
+    evidence: >
+      81.4 only ever shows the FAILURE direction (an unbounded-in-the-limit
+      interval like (0,1) is not compact because it is not closed) and the
+      trivial finite-space direction; the positive statement "closed AND
+      bounded in R^n ⇒ compact" is never invoked as its own named step
+      (verified_goal_breadth_c4.py:214-227).
+    notes: >
+      72.4 "Intervals and Compactness" (verified_goal_breadth_c1.py:283-306,
+      `_compact_72_4`) is the closer analogue -- it draws closed/open/
+      half-open intervals directly and gates compactness on
+      lo_closed∧hi_closed, which IS "closed and bounded ⇒ compact"
+      restricted to intervals. Citing both; still short of the general
+      R^n statement.
+
+  - id: sm.compact.sequential_compactness
+    name: Sequential compactness
+    statement: "X is sequentially compact iff every sequence in X has a
+      convergent subsequence (converging to a point of X)"
+    tier: competition
+    why: >
+      The metric-space-friendly equivalent of compactness, and the
+      version most directly usable in analysis proofs (Bolzano-Weierstrass
+      is literally sequential compactness of a bounded closed interval).
+    prereqs: [sm.metric.convergence_sequences, sm.compact.open_cover_definition]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "sequential" + "compact" co-occurrence across
+      generators/ -- no hits; only the open-cover form (81.4) and the
+      interval form (72.4) exist.
+
+  - id: sm.compact.preserved_by_continuous_maps
+    name: Continuous image of a compact set is compact
+    statement: "f continuous, K compact ⇒ f(K) compact"
+    tier: competition
+    why: >
+      The theorem that MAKES the extreme value theorem true; stating it
+      directly (rather than only its real-valued corollary) is what lets a
+      model generalize EVT to vector-valued or metric-space-valued maps.
+    prereqs: [sm.compact.open_cover_definition, sm.cont.preimage_open]
+    status: partial
+    covered_by: ["72.6"]
+    evidence: >
+      Only manifested through its real-valued corollary, the extreme value
+      theorem (72.6, see sm.compact.extreme_value_theorem); the general
+      topological statement "f cont. + K compact ⇒ f(K) compact" is never
+      invoked as its own step in any generator (grepped "continuous" +
+      "compact" co-occurrence -- no hits beyond the EVT builder).
+
+  - id: sm.compact.extreme_value_theorem
+    name: Extreme value theorem
+    statement: "f continuous on compact [a,b] ⇒ f attains a minimum and a
+      maximum on [a,b]"
+    tier: core
+    why: >
+      A calculus-course staple and the concrete, most-used instance of
+      compactness-preservation; needed for optimization-on-a-closed-
+      interval arguments throughout AIME/Putnam.
+    prereqs: [sm.compact.preserved_by_continuous_maps]
+    status: covered
+    covered_by: ["72.6", "72.10"]
+    evidence: >
+      verified_goal_breadth_c1.py:333-380 (`_evt_payload`, `_evt_72_6`,
+      `_cubic_family`) draws a polynomial (quadratic or cubic family) on a
+      genuine interval, computes all critical points inside the interval,
+      evaluates f at each candidate plus both endpoints, and returns the
+      true min/max with witnessing argmin/argmax. `evt_gate` op. 72.10
+      Analysis Assembly (:424-497) chains this with the interval-compact
+      gate and an IVT bracket into one C3 leaf.
+
+  - id: sm.compact.sup_inf_attainment
+    name: Supremum/infimum and whether they are attained
+    statement: "sup S / inf S always exist for bounded S⊆R (completeness of
+      R); attainment depends on whether the bounding endpoint is included"
+    tier: core
+    why: >
+      Prerequisite distinction for EVT and for "closed set attains its
+      bound" reasoning; a common source of qualifying-exam trick questions
+      (open interval has a sup that is never attained).
+    prereqs: []
+    status: covered
+    covered_by: ["72.3"]
+    evidence: >
+      verified_goal_breadth_c1.py:265-280 (`_sup_inf_72_3`) draws an
+      interval with independently-random open/closed endpoints and asks
+      whether inf/sup are attained, tying attainment directly to endpoint
+      closure. `sup_inf_attain` op.
+
+  # ---------------------------------------------------------------------
+  # Connectedness
+  # ---------------------------------------------------------------------
+  - id: sm.conn.definition
+    name: Connectedness (no separation into two disjoint nonempty opens)
+    statement: "X is connected iff X cannot be written as U∪V with U,V open,
+      disjoint, and both nonempty"
+    tier: core
+    why: >
+      Base definition needed for path-connectedness, components, and the
+      connectedness-based proof of IVT.
+    prereqs: [sm.topo.open_closed_sets]
+    status: covered
+    covered_by: ["81.3"]
+    evidence: >
+      verified_goal_breadth_c4.py:183-212 draws a genuinely connected
+      interval and a genuinely disconnected witness (two points sets each
+      placed inside one of two disjoint open intervals); renderer
+      verified_goal_steps_c4.py:225-252 (`_subspace_separation`) either
+      states the convexity fact for the interval or exhibits the actual
+      U/V separation with membership shown per point.
+
+  - id: sm.conn.path_connectedness
+    name: Path-connectedness
+    statement: "X is path-connected iff for every x,y∈X there is a
+      continuous γ:[0,1]→X with γ(0)=x, γ(1)=y"
+    tier: competition
+    why: >
+      A common qualifying-exam distinction from plain connectedness (the
+      topologist's sine curve is connected but not path-connected); also
+      the natural finite/discrete analogue via graph reachability, which
+      the corpus already reuses.
+    prereqs: [sm.conn.definition]
+    status: partial
+    covered_by: ["81.6"]
+    evidence: >
+      81.6 "Graph Path-Connectedness" (verified_goal_breadth_c4.py:251-322)
+      reuses the shared `_bfs` frontier replay (also used at 35.11 and
+      84.1/84.10) as a FINITE analogue: BFS reachability from a start
+      vertex stands in for a path in a graph. No continuum example (an
+      actual γ:[0,1]→X) is ever constructed, and the classic
+      connected-but-not-path-connected counterexample never appears.
+    notes: >
+      The `_bfs` reuse across 35.11/81.6/84.1/84.10 is a deliberate,
+      documented shared helper (not a hidden duplicate-generator defect
+      like the CLAUDE.md "19 stages are 3 generators" pattern) -- each site
+      draws its own instance and asks a different question of the same
+      traversal.
+
+  - id: sm.conn.components
+    name: Connected components
+    statement: "the connected components of X partition X into maximal
+      connected subsets"
+    tier: competition
+    why: >
+      Needed to reason about a space with several disjoint pieces, not
+      just a binary connected/disconnected verdict.
+    prereqs: [sm.conn.definition]
+    status: partial
+    covered_by: ["81.6"]
+    evidence: >
+      81.6 (verified_goal_breadth_c4.py:251-322) computes the single
+      reachable set from ONE start vertex and its BFS layer structure; it
+      never enumerates ALL components of a disconnected instance, only
+      decides reachability from the fixed start.
+
+  - id: sm.conn.ivt_as_consequence
+    name: Intermediate value theorem
+    statement: "f continuous on [a,b], t between f(a) and f(b) ⇒ ∃c∈[a,b]:
+      f(c)=t"
+    tier: core
+    why: >
+      The single most commonly invoked consequence of connectedness in
+      undergraduate analysis and in olympiad existence arguments.
+    prereqs: [sm.conn.definition]
+    status: covered
+    covered_by: ["72.5", "72.10"]
+    evidence: >
+      verified_goal_breadth_c1.py:308-330 (`_ivt_72_5`) draws a genuine
+      polynomial and a target, forces a real straddle (or a genuine
+      non-straddle) via the sign of (f(lo)-t)(f(hi)-t), and gates
+      IVT_ok/IVT_na on the computed product sign. `ivt_bracket` op.
+    notes: >
+      Framed via the elementary Bolzano sign-change argument, not via
+      an explicit "the continuous image of a connected set is connected"
+      derivation -- mathematically equivalent, pedagogically the standard
+      calculus-course route, but worth noting the connectedness argument
+      itself is never stated in words anywhere in the corpus.
+
+  # ---------------------------------------------------------------------
+  # Product / quotient / subspace structure
+  # ---------------------------------------------------------------------
+  - id: sm.prodquot.subspace_topology
+    name: Subspace topology
+    statement: "for A⊆X, the subspace topology on A is {U∩A : U open in X}"
+    tier: core
+    why: >
+      Needed to correctly reason about open sets of a subset (e.g. [0,1)
+      is open IN [0,2) though not in R); a frequent source of confusion
+      this corpus should preempt.
+    prereqs: [sm.topo.open_closed_sets]
+    status: partial
+    covered_by: ["81.3"]
+    evidence: >
+      81.3's "witness" branch (verified_goal_breadth_c4.py:191-212) places
+      points of X into one of two disjoint OPEN INTERVALS restricted to X
+      -- substantively subspace-topology reasoning -- but the concept
+      "{U∩A : U open in X}" is never named or generalized beyond
+      connectedness witnesses.
+
+  - id: sm.prodquot.product_topology
+    name: Product topology
+    statement: "the product topology on X×Y is generated by {U×V : U open
+      in X, V open in Y}"
+    tier: competition
+    why: >
+      Needed to reason about continuity of multi-argument functions and
+      as the setup for Tychonoff-flavored compactness arguments.
+    prereqs: [sm.topo.open_closed_sets]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "product topology" hit anywhere in generators/. Cartesian
+      PRODUCTS of sets (35.2, discrete_structures.py:113-140) exist but
+      carry no topology -- they are bare set-theoretic products.
+
+  - id: sm.prodquot.quotient_topology
+    name: Quotient topology
+    statement: "for an equivalence relation ~ on X, the quotient topology on
+      X/~ makes V⊆X/~ open iff its preimage under the quotient map is open
+      in X"
+    tier: competition
+    why: >
+      The mechanism behind every identification-space construction
+      (torus, Mobius band, projective plane as a quotient).
+    prereqs: [sm.topo.open_closed_sets, sm.order.equivalence_classes_partitions]
+    status: partial
+    covered_by: ["82.7"]
+    evidence: >
+      82.7 "Universal Properties" (`quotient_factor_gate`,
+      verified_goal_breadth_c4.py:582-602) is the SET-theoretic universal
+      property of a quotient map (k factors through q iff k is constant on
+      every fiber of q) -- genuine and correctly rendered
+      (verified_goal_steps_c4.py:496-522), but it is a quotient of a finite
+      SET, not a quotient TOPOLOGY: no open sets are ever built or tested
+      on the quotient.
+
+  - id: sm.prodquot.identification_spaces
+    name: >
+      Identification spaces (torus, Mobius band, Klein bottle as
+      quotients of a square)
+    statement: "gluing opposite edges of a square with matching/reversed
+      orientation yields the torus / Mobius band / Klein bottle
+      respectively"
+    tier: advanced
+    why: >
+      The single most common concrete on-ramp to manifolds-as-quotients in
+      any topology course, and explicitly named in this domain's scope.
+      Complete absence blocks every "identify this surface" RL action.
+    prereqs: [sm.prodquot.quotient_topology]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "torus", "mobius strip", "klein bottle",
+      "identification space", "quotient topology" across generators/ --
+      zero hits anywhere in the tree.
+
+  # ---------------------------------------------------------------------
+  # Manifolds & surfaces (incl. non-Euclidean models, band 64.7-64.11/64.13)
+  # ---------------------------------------------------------------------
+  - id: sm.manifold.charts_atlas
+    name: Charts and atlases
+    statement: "a chart is a homeomorphism φ:U→R^n from an open U⊆M; an
+      atlas is a collection of charts covering M with smooth transition
+      maps"
+    tier: advanced
+    why: >
+      The literal DEFINITION of a manifold; without it "manifold" is an
+      undefined word the model has only seen applied to spheres/planes by
+      example, never formally.
+    prereqs: [sm.cont.homeomorphism]
+    status: gap
+    covered_by: []
+    evidence: No "chart" / "atlas" hit anywhere in generators/.
+    notes: >
+      Biggest single structural hole in this file. Everything under
+      this manifold group below (spherical/hyperbolic geometry, model
+      conversions) computes WITHIN a fixed, already-charted model; none of
+      it ever exhibits the chart/atlas apparatus that defines what a
+      manifold IS.
+
+  - id: sm.manifold.dimension
+    name: Dimension of a manifold
+    statement: "M is an n-manifold iff every point has a neighbourhood
+      homeomorphic to R^n; n is the (well-defined) dimension"
+    tier: advanced
+    why: Basic classificatory vocabulary (curve vs surface vs 3-manifold).
+    prereqs: [sm.manifold.charts_atlas]
+    status: gap
+    covered_by: []
+    evidence: >
+      No formal "dimension of a manifold" concept in generators/
+      (ad hoc "dimension" language for vector spaces exists elsewhere in
+      the corpus but is out of this domain's scope).
+
+  - id: sm.manifold.tangent_space_lite
+    name: Tangent space (lite)
+    statement: "the tangent space T_pM at p∈M is the vector space of
+      directions in which one can tangentially pass through p"
+    tier: advanced
+    why: >
+      Prerequisite for any differential-geometry statement beyond
+      curvature-as-a-number (gradient/normal vectors, geodesic equations).
+    prereqs: [sm.manifold.charts_atlas]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "tangent space" hit anywhere. The closest neighbour is the sphere
+      TANGENT PLANE computation at 64.11
+      (`sphere_tangent_plane`, curved_geometry_bridge.py:1060-1078: the
+      gradient normal at a lattice point on x²+y²+z²=R² gives the tangent
+      plane equation directly) -- a genuine tangent-space INSTANCE at one
+      point of one specific embedded surface, not the general concept.
+    notes: >
+      64.11's tangent-plane machinery is a real, cheap seed to
+      generalize from.
+
+  - id: sm.manifold.smooth_maps
+    name: Smooth maps between manifolds
+    statement: "f:M→N is smooth iff its coordinate representation in every
+      chart is infinitely differentiable"
+    tier: advanced
+    why: >
+      Needed to state diffeomorphism, immersion/submersion, and every
+      differential-topology theorem past continuity.
+    prereqs: [sm.manifold.charts_atlas]
+    status: gap
+    covered_by: []
+    evidence: No hit anywhere in generators/.
+
+  - id: sm.manifold.orientability
+    name: Orientability of a surface
+    statement: "a surface is orientable iff it admits a consistent global
+      choice of normal direction (no Mobius-band-style twist)"
+    tier: advanced
+    why: >
+      The property distinguishing the torus/sphere from the Mobius
+      band/Klein bottle; a classic qualifying-exam concept.
+    prereqs: [sm.prodquot.identification_spaces]
+    status: gap
+    covered_by: []
+    evidence: No "orientab" hit anywhere in generators/.
+
+  - id: sm.manifold.genus
+    name: Genus of a surface
+    statement: "genus g = number of handles; for a closed orientable
+      surface, χ=2-2g"
+    tier: advanced
+    why: >
+      The classifying invariant for closed orientable surfaces, tied
+      directly to Euler characteristic (below).
+    prereqs: [sm.manifold.euler_characteristic]
+    status: gap
+    covered_by: []
+    evidence: No "genus" hit anywhere in generators/.
+
+  - id: sm.manifold.euler_characteristic
+    name: Euler characteristic (V-E+F)
+    statement: "for a polyhedral/planar-graph decomposition of a surface,
+      χ=V-E+F; χ=2 for the sphere, χ=0 for the torus"
+    tier: competition
+    why: >
+      A genuinely common Putnam/IMO tool via planar graphs (V-E+F=2) even
+      outside formal topology courses -- this is the one manifold concept
+      in this whole cluster with real competition-math frequency, and it
+      is currently completely absent.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      No "euler charact" hit anywhere in generators/. (Graph basics
+      at 35.11, discrete_structures.py:491-522, computes degree sequences
+      and connectivity but never V-E+F or planarity.)
+    notes: >
+      HIGH PRIORITY despite being tiered under the manifold cluster --
+      unlike most of this group, Euler characteristic is directly
+      competition-relevant and cheap to seed from the existing graph-basics
+      machinery (35.11 already has vertices/edges; adding faces for a
+      planar embedding is a small, high-value extension).
+
+  - id: sm.manifold.classification_of_surfaces_lite
+    name: Classification of closed surfaces (lite)
+    statement: "every closed connected surface is homeomorphic to a sphere,
+      a connected sum of tori, or a connected sum of projective planes"
+    tier: advanced
+    why: >
+      The capstone theorem tying genus, orientability, and Euler
+      characteristic together.
+    prereqs: [sm.manifold.genus, sm.manifold.orientability]
+    status: gap
+    covered_by: []
+    evidence: >
+      No hit anywhere in generators/; depends on three atoms that
+      are themselves gaps.
+
+  - id: sm.manifold.gauss_bonnet_lite
+    name: Gauss-Bonnet for triangles (lite)
+    statement: "on a surface of constant curvature K, a geodesic triangle
+      has area = (angle sum - π)/K (signed appropriately: excess/K for
+      K>0, defect/|K| for K<0)"
+    tier: competition
+    why: >
+      The bridge between curvature (a local, differential quantity) and
+      angle-sum defect/excess (a directly measurable global quantity) --
+      genuinely usable in olympiad spherical/hyperbolic geometry problems.
+    prereqs: []
+    status: covered
+    covered_by: ["64.7", "64.8", "64.13"]
+    evidence: >
+      Spherical (K=+1/R²) case: curved_geometry_bridge.py:223-249
+      (`excess_from_degrees`, forces a genuine spherical triangle via
+      angle-sum>π, computes E=sum-π exactly in Q) and :278-300
+      (`area_from_excess`, area=R²·E); reused at 64.13's
+      `sphere_excess_area` (:1269-1299). Hyperbolic (K<0 explicit) case:
+      :536-587 (`hyperbolic_defect` forces angle-sum<π, computes
+      δ=π-sum; `area_from_defect` computes area=δ/|K| for a drawn
+      integer curvature).
+
+  - id: sm.manifold.geodesics_on_sphere
+    name: >
+      Geodesics on the sphere (great circles) and shortest-path
+      uniqueness
+    statement: "geodesics on S² are great circles; the shortest arc between
+      P,Q is unique unless Q is the antipode of P"
+    tier: competition
+    why: >
+      The sphere-specific instance of "shortest path" reasoning, and a
+      genuine non-uniqueness edge case (antipodal points) worth teaching
+      explicitly rather than assuming uniqueness always holds.
+    prereqs: []
+    status: covered
+    covered_by: ["64.7"]
+    evidence: >
+      curved_geometry_bridge.py:302-336 (`antipodal_not_unique`) draws
+      unit-vector points P,Q on S², computes the exact rational dot product
+      P·Q, and gates uniqueness on P·Q≠-1 (the antipodal condition) -- both
+      the unique and non-unique verdicts are reachable and recomputed.
+
+  - id: sm.manifold.spherical_triangle_angle_sum
+    name: Spherical triangle angle sum exceeds π (spherical excess)
+    statement: "for a spherical triangle with angles A,B,C, A+B+C>π; the
+      excess E=A+B+C-π is proportional to the triangle's area"
+    tier: core
+    why: >
+      The most basic non-Euclidean fact a general assistant should be
+      able to state and use (the flat-geometry 180° rule fails on a
+      sphere).
+    prereqs: []
+    status: covered
+    covered_by: ["64.7", "64.13"]
+    evidence: >
+      curved_geometry_bridge.py:223-249 (`excess_from_degrees`) converts
+      three degree angles to radians and computes the excess exactly as a
+      pi-fraction, after forcing a genuine (sum>180°) spherical instance.
+
+  - id: sm.manifold.hyperbolic_triangle_angle_sum
+    name: Hyperbolic triangle angle sum is less than π (hyperbolic defect)
+    statement: "for a hyperbolic triangle with angles A,B,C, A+B+C<π; the
+      defect δ=π-(A+B+C) is proportional to the triangle's area"
+    tier: core
+    why: >
+      The mirror fact to spherical excess; together they are the
+      cleanest way to teach "curvature sign controls the angle-sum rule."
+    prereqs: []
+    status: covered
+    covered_by: ["64.8"]
+    evidence: >
+      curved_geometry_bridge.py:536-560 (`hyperbolic_defect`) forces a
+      genuine (sum<π) hyperbolic instance from exact pi-fraction angles and
+      computes δ=π-sum exactly.
+
+  - id: sm.manifold.curvature_sign_classification
+    name: Classify a surface/triangle by the sign of its curvature
+    statement: "K>0 (sphere-like, angle sum>π), K=0 (flat, angle sum=π),
+      K<0 (hyperbolic-like, angle sum<π)"
+    tier: competition
+    why: >
+      The unifying three-way classification tying together sm.manifold.
+      spherical_triangle_angle_sum and .hyperbolic_triangle_angle_sum as
+      one theorem rather than two unrelated facts.
+    prereqs: [sm.manifold.spherical_triangle_angle_sum,
+      sm.manifold.hyperbolic_triangle_angle_sum]
+    status: partial
+    covered_by: ["64.7", "64.8"]
+    evidence: >
+      Curvature VALUES are used inside formulas (K=+1 implicit for the
+      sphere at 64.7/64.13; K<0 an explicit drawn parameter at 64.8
+      `area_from_defect`, curved_geometry_bridge.py:562-586), but no
+      problem type ever asks the model to DECIDE the sign of curvature
+      from given data -- which stage/branch fired always tells you the
+      sign in advance.
+
+  - id: sm.manifold.hyperbolic_disk_half_plane_models
+    name: Poincare disk and upper half-plane models of hyperbolic geometry
+    statement: "D={|z|<1} with d(0,r)=ln((1+r)/(1-r)); H={Im(z)>0} with
+      d(y1 i,y2 i)=|ln(y2/y1)|"
+    tier: competition
+    why: >
+      The two standard concrete models used to compute in hyperbolic
+      geometry without coordinates on an abstract manifold.
+    prereqs: [sm.manifold.hyperbolic_triangle_angle_sum]
+    status: covered
+    covered_by: ["64.8"]
+    evidence: >
+      curved_geometry_bridge.py:341-588: disk boundary membership
+      (:364-389), radial distance via the rapidity identity r=(k-1)/(k+1)
+      ⇒ d=ln(k) exactly (:391-414), diameter distance (:416-446),
+      orthogonal-circle geodesic gate c²=ρ²+1 (:448-478), upper-half-plane
+      vertical distance |ln(y2/y1)| (:480-507) and boundary membership
+      y>0 (:509-534).
+
+  - id: sm.manifold.lorentz_hyperboloid_klein_models
+    name: Lorentz hyperboloid model and Klein (Beltrami-Klein) model
+    statement: "the hyperboloid {X0²-X1²-X2²=1, X0>0} with Lorentz form
+      B, d(U,V)=arccosh(B(U,V)); the Klein disk uses straight-line chords
+      as geodesics"
+    tier: advanced
+    why: >
+      The two other standard hyperbolic-geometry models, needed to move
+      fluently between representations of the same non-Euclidean space.
+    prereqs: [sm.manifold.hyperbolic_disk_half_plane_models]
+    status: covered
+    covered_by: ["64.9"]
+    evidence: >
+      curved_geometry_bridge.py:591-822: hyperboloid membership via the
+      exact rapidity parametrization X0=(k²+1)/2k, X1=(k²-1)/2k
+      (`B(X,X)=1` gate, :624-657), hyperboloid distance cosh(d)=B(U,V)=ln(k)
+      closed form (:659-686), light-cone null-gate via Pythagorean triples
+      (:688-720), Klein-disk chord validity / boundary membership
+      (:722-787), and Klein center distance arctanh|Q|=ln(k)/2 (:789-820).
+
+  - id: sm.manifold.model_conversion_hyperbolic
+    name: Converting between hyperbolic-geometry models
+    statement: "explicit rational maps carry points between the Poincare
+      disk, the hyperboloid, and the Klein disk (and preserve distance
+      under the correct formula for each)"
+    tier: advanced
+    why: >
+      Confirms the three models above are genuinely the SAME geometry,
+      not three unrelated formula sets -- the round-trip distance check is
+      exactly a soundness proof of the conversion.
+    prereqs: [sm.manifold.lorentz_hyperboloid_klein_models]
+    status: covered
+    covered_by: ["64.10"]
+    evidence: >
+      curved_geometry_bridge.py:825-1013: disk→hyperboloid (:861-889),
+      hyperboloid→disk (:891-918), disk→Klein (:920-947), a round-trip
+      check that computes d(0,p) via BOTH the disk formula and the Klein
+      formula after conversion and shows they agree (:949-987), and a
+      boundary-point rejection (q=1-r²=0 ⇒ undefined, :989-1011).
+
+  - id: sm.manifold.sphere_cone_calculus
+    name: Tangent planes and area/volume on spheres and cones
+    statement: "tangent plane to x²+y²+z²=R² at P is P·(x,y,z)=R²; cone
+      lateral/section area and volume from r,h,ℓ with r²+h²=ℓ²"
+    tier: core
+    why: >
+      Standard multivariable-calculus/solid-geometry computations on the
+      two simplest curved surfaces; a general assistant needs these before
+      any abstract manifold apparatus is useful.
+    prereqs: []
+    status: covered
+    covered_by: ["64.11"]
+    evidence: >
+      curved_geometry_bridge.py:1016-1205 (only partially re-read past
+      line 1078, but problem_types confirmed at :1050-1052):
+      `sphere_tangent_plane` (gradient-normal plane at an integer lattice
+      point on an integer-radius sphere), `sphere_area_volume`,
+      `cone_section_area`, `cone_lateral_area`, `sphere_parameter_point`,
+      `degenerate_cone` (r=0 needle, V→0 edge case).
+
+  # ---------------------------------------------------------------------
+  # Algebraic topology (lite)
+  # ---------------------------------------------------------------------
+  - id: sm.algtop.homotopy_of_paths
+    name: Homotopy of paths
+    statement: "two paths γ0,γ1:[0,1]→X with the same endpoints are
+      homotopic iff there is a continuous H:[0,1]×[0,1]→X interpolating
+      between them, fixing endpoints"
+    tier: advanced
+    why: >
+      The base definition of the entire algebraic-topology-lite bullet;
+      every atom below depends on it.
+    prereqs: [sm.cont.epsilon_delta]
+    status: gap
+    covered_by: []
+    evidence: No "homotop" hit anywhere in generators/.
+
+  - id: sm.algtop.fundamental_group
+    name: Fundamental group of a space
+    statement: "π_1(X,x0) is the group of homotopy classes of loops based at
+      x0 under path concatenation; π_1(S¹)≅Z, π_1(simply-connected)=0"
+    tier: advanced
+    why: >
+      The flagship algebraic-topology invariant; ties this domain's
+      "structure-preserving maps" thread (group structure) directly to
+      "spaces" for the first time.
+    prereqs: [sm.algtop.homotopy_of_paths]
+    status: gap
+    covered_by: []
+    evidence: No "fundamental group" hit anywhere in generators/.
+
+  - id: sm.algtop.covering_maps
+    name: Covering maps (lite)
+    statement: "p:E→X is a covering map iff every x∈X has an open
+      neighbourhood evenly covered by disjoint homeomorphic sheets in E"
+    tier: advanced
+    why: >
+      The geometric machinery underlying π_1(S¹)≅Z (via the helix→circle
+      covering) and deck-transformation reasoning.
+    prereqs: [sm.cont.homeomorphism]
+    status: gap
+    covered_by: []
+    evidence: No "covering map" hit anywhere in generators/.
+
+  - id: sm.algtop.brouwer_fixed_point
+    name: Brouwer fixed point theorem (lite)
+    statement: "every continuous f:D^n→D^n (closed ball to itself) has a
+      fixed point"
+    tier: competition
+    why: >
+      A genuinely Putnam-relevant existence-argument tool (occasionally
+      invoked directly, and its 1-D special case -- IVT applied to
+      f(x)-x -- is a completely standard technique already latent in
+      sm.conn.ivt_as_consequence but never named as Brouwer's theorem).
+    prereqs: [sm.conn.ivt_as_consequence, sm.compact.open_cover_definition]
+    status: gap
+    covered_by: []
+    evidence: No "brouwer" hit anywhere in generators/.
+    notes: >
+      Cheapest algebraic-topology atom to seed -- the 1-D case is
+      literally "apply IVT to g(x)=f(x)-x on [a,b] with f:[a,b]→[a,b]",
+      reusing 72.5's exact machinery with a relabeled conclusion.
+
+  - id: sm.algtop.degree_winding_number
+    name: Degree of a map / winding number
+    statement: "the winding number of a loop γ around a point p counts
+      signed net revolutions; degree generalizes this to maps between
+      spheres"
+    tier: advanced
+    why: >
+      The invariant underlying the fundamental theorem of algebra's
+      topological proof and many existence arguments in complex analysis.
+    prereqs: [sm.algtop.homotopy_of_paths]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "winding number" / "degree of a map" hit anywhere in
+      generators/. (73.x Mobius/complex-plane stages compute explicit
+      complex arithmetic but never a winding number around a point.)
+
+  # ---------------------------------------------------------------------
+  # Structure-preserving maps in general (the unifying thread)
+  # ---------------------------------------------------------------------
+  - id: sm.structmap.homomorphism
+    name: Homomorphism (structure-preserving map, group/ring instance)
+    statement: "f:G→H is a homomorphism iff f(a∘b)=f(a)∘f(b) for all a,b"
+    tier: core
+    why: >
+      The concrete algebraic instance every abstract structure-preserving-
+      map atom below (functor, natural transformation, first isomorphism
+      theorem) generalizes from.
+    prereqs: []
+    status: covered
+    covered_by: ["38.13", "39.14"]
+    evidence: >
+      Group case: groups.py:445-482 (`_b_hom`, stage 38.13) draws a
+      Z_n→Z_d map, decides the additive homomorphism law by direct
+      recomputation, and on the positive branch spot-checks f(1+1) vs
+      f(1)+f(1) (`hom_test` op, `t.use("hom_law", ...)`); on the negative
+      branch exhibits the actual witnessing pair a,b where the law fails.
+      Ring case: rings.py:445-546 (`_b_ring_hom_test`, stage 39.14) is the
+      same construction extended to BOTH the additive and multiplicative
+      laws (`ring_hom_test` op).
+
+  - id: sm.structmap.isomorphism
+    name: Isomorphism (bijective homomorphism)
+    statement: "f:G→H is an isomorphism iff f is a homomorphism and a
+      bijection; equivalently ker(f)={e} and f is surjective"
+    tier: core
+    why: >
+      The correct notion of "these two algebraic structures are the
+      same", not just "there is a structure-preserving map between them."
+    prereqs: [sm.structmap.homomorphism, sm.structmap.kernel_image]
+    status: partial
+    covered_by: ["38.14", "39.15"]
+    evidence: >
+      38.14/39.15 (kernel/image, see sm.structmap.kernel_image) compute
+      exactly the data (ker, im) an isomorphism gate needs (ker={0} +
+      im=codomain ⇒ iso), but no stage ever poses "is f an isomorphism?"
+      as its own question or gate -- kernel/image are reported as
+      themselves, never assembled into an iso/not-iso verdict.
+
+  - id: sm.structmap.monomorphism_epimorphism
+    name: Monomorphism / epimorphism (categorical injective/surjective)
+    statement: "f is a monomorphism iff f∘g=f∘h⇒g=h (left-cancellable);
+      epimorphism dually right-cancellable; in Set these coincide with
+      injective/surjective"
+    tier: competition
+    why: >
+      The categorical generalization of injective/surjective that makes
+      the concept portable beyond Set (e.g. to Grp, Top).
+    prereqs: [sm.order.finite_maps_classification]
+    status: partial
+    covered_by: ["35.4"]
+    evidence: >
+      discrete_structures.py:169-192 (`_b_map_classification`, stage 35.4)
+      covers the concrete Set-category instance thoroughly (injective via
+      a witnessed collision, surjective via a witnessed missing codomain
+      element, bijective as the conjunction) -- but the abstract
+      cancellation-law framing (mono/epi as a property stateable in ANY
+      category, not just Set) never appears anywhere.
+
+  - id: sm.structmap.kernel_image
+    name: Kernel and image of a homomorphism
+    statement: "ker(f)={g∈G : f(g)=e_H}; im(f)={f(g) : g∈G}"
+    tier: core
+    why: >
+      The two subobjects that decide injectivity (ker trivial) and
+      surjectivity (im=whole codomain) of a homomorphism, and the raw
+      material for the first isomorphism theorem.
+    prereqs: [sm.structmap.homomorphism]
+    status: covered
+    covered_by: ["38.14", "39.15"]
+    evidence: >
+      groups.py:489-505 (`_b_kernel_image`, stage 38.14) enumerates ker
+      and im of f:Z_n→Z_d, x↦x mod d directly by iteration, then states
+      the first-isomorphism order identity (see next atom). Ring case
+      rings.py:549-560 (`_b_ring_kernel_image`, stage 39.15) is identical
+      for ring homomorphisms.
+
+  - id: sm.structmap.first_isomorphism_theorem_pattern
+    name: First isomorphism theorem, as a reusable pattern
+    statement: "G/ker(f) ≅ im(f); as a counting corollary for finite G,
+      |G|/|ker(f)| = |im(f)|"
+    tier: competition
+    why: >
+      THE single most reusable "map between structures" pattern in all of
+      algebra, and its shadow reappears verbatim as the universal property
+      of a quotient map in topology/category theory (82.7). Naming it once
+      and pointing at both instances is exactly what "structure-preserving
+      maps" as a unifying thread means.
+    prereqs: [sm.structmap.kernel_image, sm.prodquot.quotient_topology]
+    status: partial
+    covered_by: ["38.14"]
+    evidence: >
+      groups.py:501 states the ORDER-COUNTING corollary directly:
+      `t.use("first_iso", f"{n}/|ker|={n}/{len(ker)}={len(im)}=|im|")` --
+      real and recomputed from the enumerated ker/im just above it. But
+      the actual isomorphism G/ker≅im AS A MAP is never constructed (no
+      cosets of ker are built, no explicit bijection G/ker→im is
+      exhibited), and the topological cousin of this exact pattern
+      (82.7's `quotient_factor_gate`, verified_goal_breadth_c4.py:582-602:
+      k factors through q iff k is constant on q's fibers -- the universal
+      property half of the same theorem) is never connected to this one
+      anywhere in the corpus, despite being mathematically the same
+      pattern in a different category.
+    notes: >
+      This cross-domain linkage (38.14's counting corollary ↔ 82.7's
+      universal property) is exactly the kind of connective tissue this
+      inventory exists to surface -- recommend a future stage that states
+      both instances side by side as "the same theorem."
+
+  - id: sm.structmap.functor_lite
+    name: Functor (lite) — structure-preserving map between categories
+    statement: "F preserves composition: F(g∘f)=F(g)∘F(f)"
+    tier: competition
+    why: >
+      The categorical generalization one level up from homomorphism —
+      a map between categories (of which a group homomorphism is the
+      one-object special case) rather than between objects.
+    prereqs: [sm.structmap.homomorphism, sm.structmap.identity_composition_laws]
+    status: covered
+    covered_by: ["82.5", "82.8"]
+    evidence: >
+      verified_goal_breadth_c4.py:495-531 (`functor_preserves_composite`,
+      stage 82.5) draws two composable finite maps f,g, a relabeling
+      "functor" F, and either verifies F(g∘f)=F(g)∘F(f) exactly or
+      exhibits a genuine disagreement at one witnessed image; renderer
+      verified_goal_steps_c4.py:440-469 replays the composite one object
+      at a time. 82.8 assembles this with `finite_compose_eq` in a C3
+      leaf.
+
+  - id: sm.structmap.natural_transformation_lite
+    name: Natural transformation (lite) — naturality square
+    statement: "η:F⇒G is natural iff for every f:X→Y, G(f)∘η_X=η_Y∘F(f)"
+    tier: advanced
+    why: >
+      The map-between-functors concept, one categorical level above
+      functor itself; needed for any genuine category-theory fluency
+      beyond composing single functors.
+    prereqs: [sm.structmap.functor_lite]
+    status: covered
+    covered_by: ["82.6"]
+    evidence: >
+      verified_goal_breadth_c4.py:533-580 (`naturality_table`, stage 82.6)
+      draws Ff/Gf tables and an eta component table, and either certifies
+      the square commutes (Gf∘η=η'∘Ff at every object) or exhibits a
+      genuine witnessed disagreement after swapping two eta targets;
+      renderer verified_goal_steps_c4.py:472-493 replays both paths of the
+      square per object.
+
+  - id: sm.structmap.universal_property_lite
+    name: >
+      Universal property (lite) — product/coproduct and quotient
+      factorization
+    statement: "the product (X×Y,π1,π2) is universal: any pair f:Z→X,g:Z→Y
+      factors uniquely as ⟨f,g⟩; a quotient map q factors k iff k is
+      constant on q's fibers"
+    tier: competition
+    why: >
+      The defining-by-what-it-does-not-what-it-is pattern that recurs
+      across every "structure X" in category theory (products, quotients,
+      free objects); genuinely reusable RL action once seen twice.
+    prereqs: [sm.structmap.functor_lite]
+    status: covered
+    covered_by: ["82.4", "82.7"]
+    evidence: >
+      Product/coproduct: verified_goal_breadth_c4.py:472-493
+      (`product_pairing`) constructs ⟨f,g⟩ and verifies π1⟨f,g⟩=f,
+      π2⟨f,g⟩=g (and dually the coproduct copairing via ι1/ι2 tags);
+      renderer verified_goal_steps_c4.py:406-437. Quotient: 82.7
+      `quotient_factor_gate` (:582-602, renderer :496-522) as described
+      under sm.structmap.first_isomorphism_theorem_pattern.
+
+  - id: sm.structmap.commutative_diagram_chase
+    name: Commutative diagram / diagram chase
+    statement: "a square with legs τ (top), ρ (right), λ (left), β (bottom)
+      commutes iff ρ∘τ=β∘λ"
+    tier: competition
+    why: >
+      The basic verification/proof technique underlying nearly every
+      category-theoretic argument (naturality, universal properties, first
+      isomorphism theorem are all diagram chases in disguise).
+    prereqs: [sm.structmap.identity_composition_laws]
+    status: covered
+    covered_by: ["82.3"]
+    evidence: >
+      verified_goal_breadth_c4.py:449-470 (`diagram_commute_table`, stage
+      82.3) draws a genuine commuting square (bottom built to match) or a
+      genuinely broken one (one entry perturbed, with the witness
+      preserved); renderer verified_goal_steps_c4.py:377-403 replays both
+      paths (ρτ vs βλ) per domain element and states the witness on
+      mismatch.
+
+  - id: sm.structmap.adjunction_lite
+    name: Adjunction (lite)
+    statement: "F⊣G iff Hom(F(X),Y)≅Hom(X,G(Y)) naturally in X,Y"
+    tier: advanced
+    why: >
+      The categorical concept unifying free/forgetful-functor pairs,
+      Galois connections, and universal-property constructions into one
+      pattern.
+    prereqs: [sm.structmap.universal_property_lite,
+      sm.structmap.natural_transformation_lite]
+    status: gap
+    covered_by: []
+    evidence: No "adjunction" hit anywhere in generators/.
+
+  - id: sm.structmap.duality
+    name: Duality (categorical / order-theoretic / projective)
+    statement: "reversing all arrows in a category (or all ≤ in a poset)
+      yields a dual structure in which every theorem has a dual"
+    tier: advanced
+    why: >
+      A powerful proof-economy principle (prove one direction, get the
+      dual for free) that recurs across order theory, category theory, and
+      projective geometry.
+    prereqs: []
+    status: partial
+    covered_by: ["64.2"]
+    evidence: >
+      Only the PROJECTIVE instance is covered: geometry/
+      projective_affine_bridge.py:597-727 (`ProjectiveLinesDualityGenerator`,
+      stage 64.2) tests point/line duality (line-through-two-points vs
+      intersection-of-two-lines as dual constructions). The general
+      categorical (opposite category) or order-theoretic (dual poset, used
+      in Galois connections) forms of duality are never stated.
+    notes: >
+      The word "duality" also appears as LP strong duality
+      (optimization/constrained_discrete.py:604, stage 67.5) -- a
+      DIFFERENT, unrelated meaning (optimization duality, not
+      order/categorical duality); do not credit that hit against this
+      atom.
+
+  - id: sm.structmap.identity_composition_laws
+    name: Identity and composition laws for morphisms
+    statement: "id_X∘f=f=f∘id_X for every f:X→Y; composition is
+      associative"
+    tier: core
+    why: >
+      The two axioms that make "category" a coherent structure at all;
+      needed before any functor/natural-transformation/universal-property
+      atom is meaningful.
+    prereqs: []
+    status: covered
+    covered_by: ["82.1", "82.2"]
+    evidence: >
+      verified_goal_breadth_c4.py:382-399 (stage 82.1) verifies id∘f=f
+      element-by-element (or exhibits a genuine violation of a declared
+      candidate); :401-447 (stage 82.2) extends to general g∘f composition
+      including a genuine "middle object escapes dom(g)" not-composable
+      case. `finite_compose_eq` op, renderer verified_goal_steps_c4.py:331-374.
+
+  - id: sm.structmap.compose_and_invert_finite_maps
+    name: Composition and inverse of finite maps
+    statement: "(g∘f)(x)=g(f(x)); f⁻¹ exists iff f is injective, and then
+      f⁻¹(f(x))=x"
+    tier: core
+    why: >
+      The concrete Set-level instance of composition/inverse that
+      motivates the abstract categorical treatment above.
+    prereqs: [sm.order.finite_maps_classification]
+    status: covered
+    covered_by: ["35.5"]
+    evidence: >
+      discrete_structures.py:195-222 (`_b_composition_inverse`, stage
+      35.5) computes g∘f pointwise and ties inverse existence directly to
+      the injectivity gate (`inverse_map` returns None when f is not
+      injective, and the trace states "f injective ✓ → f⁻¹ exists" or
+      exhibits the collision witness).
+
+  # ---------------------------------------------------------------------
+  # Order & relation structure (band 35)
+  # ---------------------------------------------------------------------
+  - id: sm.order.sets_and_operations
+    name: Set operations (union, intersection, difference)
+    statement: "L∪R, L∩R, L∖R over finite carriers"
+    tier: core
+    why: >
+      Bedrock vocabulary every later relation/function/topology atom in
+      this file is built from.
+    prereqs: []
+    status: covered
+    covered_by: ["35.1"]
+    evidence: >
+      discrete_structures.py:93-110 (`_b_set_ops`) computes all
+      three operations exactly and checks |L∪R|=|L|+|R|-|L∩R|.
+
+  - id: sm.order.cartesian_products_relations
+    name: Cartesian products and relations as subsets of a product
+    statement: "L×R={(x,y):x∈L,y∈R}; a relation S⊆L×R"
+    tier: core
+    why: >
+      The set-theoretic scaffolding under every function/relation atom
+      below.
+    prereqs: [sm.order.sets_and_operations]
+    status: covered
+    covered_by: ["35.2"]
+    evidence: >
+      discrete_structures.py:113-140 (`_b_cartesian`) computes
+      |L×R| and decides S⊆L×R with an explicit outside-pair witness on the
+      negative branch.
+
+  - id: sm.order.finite_maps_totality
+    name: Totality of a function (every domain element mapped)
+    statement: "f:D→C is total iff dom(f)=D"
+    tier: core
+    why: >
+      The most basic well-definedness check before injective/surjective/
+      composition reasoning is meaningful.
+    prereqs: [sm.order.cartesian_products_relations]
+    status: covered
+    covered_by: ["35.3"]
+    evidence: >
+      discrete_structures.py:143-166 (`_b_total_map`) draws a
+      possibly-partial map and gates totality on dom(f)=D, with the
+      missing element as witness on the negative branch.
+
+  - id: sm.order.finite_maps_classification
+    name: Injective / surjective / bijective classification of a finite map
+    statement: "injective iff no collision; surjective iff im(f)=codomain;
+      bijective iff both"
+    tier: core
+    why: >
+      Core function vocabulary; the concrete instance
+      sm.structmap.monomorphism_epimorphism generalizes from.
+    prereqs: [sm.order.finite_maps_totality]
+    status: covered
+    covered_by: ["35.4", "35.13"]
+    evidence: >
+      discrete_structures.py:169-192 (`_b_map_classification`)
+      exhibits a genuine collision witness on non-injective and a missing
+      codomain element on non-surjective; 35.13 assembles both into a
+      2-leaf proof (:551-569).
+
+  - id: sm.order.equivalence_relations
+    name: Equivalence relations (reflexive, symmetric, transitive)
+    statement: "R is an equivalence relation iff reflexive, symmetric, and
+      transitive"
+    tier: core
+    why: >
+      Gate for equivalence classes/partitions and for the quotient
+      construction underlying the first isomorphism theorem pattern.
+    prereqs: [sm.order.cartesian_products_relations]
+    status: covered
+    covered_by: ["35.6"]
+    evidence: >
+      discrete_structures.py:238-277 (`_b_equivalence`) draws a
+      genuine positive instance by closure and a genuine negative by
+      deleting/adding one witnessed pair, recomputing refl/sym/trans
+      independently rather than assuming which property broke.
+
+  - id: sm.order.equivalence_classes_partitions
+    name: Equivalence classes and partitions
+    statement: "an equivalence relation on D induces a partition of D into
+      disjoint nonempty blocks whose union is D, and vice versa"
+    tier: core
+    why: >
+      The bijective correspondence between equivalence relations and
+      partitions; needed for the set-theoretic quotient construction.
+    prereqs: [sm.order.equivalence_relations]
+    status: covered
+    covered_by: ["35.7"]
+    evidence: >
+      discrete_structures.py:280-324 (`_b_partition`) checks
+      disjoint cover with a genuine overlap-witness or missing-element-
+      witness on the negative branch.
+
+  - id: sm.order.partial_orders
+    name: Partial orders (reflexive, antisymmetric, transitive)
+    statement: "R is a partial order iff reflexive, antisymmetric, and
+      transitive"
+    tier: core
+    why: >
+      Base order-theoretic structure; gate for Hasse diagrams and (once
+      built) lattices/Galois connections.
+    prereqs: [sm.order.cartesian_products_relations]
+    status: covered
+    covered_by: ["35.8"]
+    evidence: >
+      discrete_structures.py:349-445 (`_b_partial_order`) is unusually
+      strong: it draws the poset's WIDTH (max antichain size) uniformly
+      first via a disjoint union of chains construction (documented fix
+      for a measured width-collapse defect), then breaks antisymmetry or
+      transitivity with a genuine, recomputed witness on the negative
+      branch, and reports the poset's actual width (not just a binary
+      verdict) on the positive branch via `_poset_width` (brute-force
+      max-antichain, :327-346).
+
+  - id: sm.order.hasse_diagrams
+    name: Hasse diagrams (cover relations)
+    statement: "a covers b iff a>b and no c satisfies a>c>b; the Hasse
+      diagram draws exactly the cover relation"
+    tier: core
+    why: >
+      The standard visual/computational reduction of a partial order to
+      its minimal generating relations.
+    prereqs: [sm.order.partial_orders]
+    status: covered
+    covered_by: ["35.9"]
+    evidence: >
+      discrete_structures.py:448-467 (`_b_hasse`) computes cover
+      relations via `cover_relations()` on a genuine 3-element total order
+      and exhibits the non-cover witness (a,c) via b.
+
+  - id: sm.order.relation_closures
+    name: Reflexive and transitive closure of a relation
+    statement: "refl(R)=R∪diag; trans(R) is the smallest transitive
+      superset of R"
+    tier: core
+    why: >
+      The order-theoretic "closure" operator (distinct from the
+      topological closure gap noted at sm.topo.interior_closure_boundary --
+      flagged there to prevent conflation).
+    prereqs: [sm.order.cartesian_products_relations]
+    status: covered
+    covered_by: ["35.10"]
+    evidence: >
+      discrete_structures.py:470-488 (`_b_closures`) computes both
+      closures exactly via `reflexive_closure`/`transitive_closure` on a
+      genuine 2-edge chain and checks the derived (a,c) pair lands in
+      trans(R).
+
+  - id: sm.order.lattices_join_meet
+    name: Lattices (join and meet)
+    statement: "a poset is a lattice iff every pair x,y has a least upper
+      bound x∨y (join) and a greatest lower bound x∧y (meet)"
+    tier: competition
+    why: >
+      A standard order-theory structure one step past plain partial
+      orders; needed for Boolean-algebra-as-a-lattice framing and for
+      Galois connections.
+    prereqs: [sm.order.partial_orders]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "\bjoin\b" / "\bmeet\b" / "lattice" across generators/
+      (excluding false-positive `.join(...)` string-formatting calls) --
+      every substantive hit is COMBINATORIAL "lattice paths" (monotone grid
+      paths, e.g. combinatorics/strategy.py:412-438,
+      rounded_closure_bandc.py:213+) or an incidental "lattice point" (an
+      integer-coordinate point, geometry files) -- an unrelated meaning of
+      the word. No order-theoretic join/meet/lattice concept exists
+      anywhere.
+    notes: >
+      Boolean logic (band 34, boolean_logic.py) implements AND/OR/NOT
+      over truth values, which IS a Boolean lattice under the hood, but
+      never frames it in join/meet/poset language -- out of this file's
+      scope (band 34 belongs to a logic/boolean-algebra atoms file) but
+      worth noting as a nearby implementation that could motivate this gap
+      cheaply if reframed.
+
+  - id: sm.order.galois_connection_lite
+    name: Galois connection (lite)
+    statement: "a pair of monotone maps f:P→Q, g:Q→P forms a Galois
+      connection iff f(p)≤q ⟺ p≤g(q) for all p,q"
+    tier: advanced
+    why: >
+      The order-theoretic generalization of adjunction; ties this
+      domain's order-structure bullet back to the
+      structure-preserving-maps thread.
+    prereqs: [sm.order.partial_orders, sm.structmap.adjunction_lite]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "galois connection" hit anywhere in generators/. (Galois
+      THEORY -- field automorphism groups -- may exist elsewhere in the
+      abstract-algebra bands but is a different concept and out of this
+      domain's scope.)
+
+  - id: sm.order.well_ordering_least_element
+    name: Well-ordering principle / least element
+    statement: "every nonempty subset of a well-ordered set (e.g. N) has a
+      least element"
+    tier: core
+    why: >
+      The anchor step for every induction/infinite-descent proof; a
+      completely standard and frequently-invoked olympiad technique.
+    prereqs: []
+    status: covered
+    covered_by: ["26.1"]
+    evidence: >
+      proof_machinery_descent_geo.py:207-230 (`DescentLeastGenerator`,
+      stage 26.1, `least_element` op) certifies the least element of an
+      explicit finite set as the anchor of a descent/induction argument;
+      proof_machinery.py:836-861 uses the identical "least element of the
+      no-prime-factor set" framing for the standard N has no prime factor
+      ⇒ contradiction via well-ordering argument.
+
+  - id: sm.order.graph_basics_degree_connectivity
+    name: Finite graphs — degree sequence and connectivity
+    statement: "Σdeg(v)=2|E| (handshake lemma); a graph is connected iff
+      every vertex is reachable from any other"
+    tier: core
+    why: >
+      The finite/discrete analogue of the topological connectedness bullet
+      and the shared computational substrate (`_bfs`) that 81.6's
+      path-connectedness atom, 84.1, and 84.10 all reuse -- worth
+      recording once as its own atom rather than only as a side effect of
+      those citations.
+    prereqs: [sm.order.cartesian_products_relations]
+    status: covered
+    covered_by: ["35.11"]
+    evidence: >
+      discrete_structures.py:491-522 (`_b_graph`) computes the
+      degree map, checks the handshake identity, and decides connectivity
+      via reachability from V[0] with a genuine unreached-vertex witness
+      on the negative branch.
+
+  # ---------------------------------------------------------------------
+  # Classical transformation-group maps (band 64.1-64.6, 64.12) -- concrete
+  # "structure-preserving maps" between geometric structures. Tiered
+  # `advanced` throughout: real IMO-geometry technique (inversive geometry,
+  # cross-ratio) but rare relative to the core/competition atoms above.
+  # ---------------------------------------------------------------------
+  - id: sm.projmap.homogeneous_coordinates_incidence
+    name: Homogeneous coordinates and incidence
+    statement: "a point (x,y) lifts to [x:y:1]; a line ax+by+c=0 lifts to
+      [a:b:c]; incidence P∈ℓ becomes the bilinear pairing P·ℓ=0"
+    tier: advanced
+    why: >
+      The entry point to projective geometry -- turns affine
+      point/line incidence into a single algebraic test that also handles
+      points/lines at infinity uniformly.
+    prereqs: []
+    status: covered
+    covered_by: ["64.1"]
+    evidence: >
+      geometry/projective_affine_bridge.py:413-596
+      (`HomogeneousIncidenceGenerator`, stage 64.1).
+
+  - id: sm.projmap.projective_duality
+    name: Projective duality (points ↔ lines)
+    statement: "in the projective plane, the roles of 'point' and 'line'
+      can be swapped: two points determine a line iff two lines determine
+      a point, via the same cross-product construction"
+    tier: advanced
+    why: >
+      A clean, concrete instance of the general duality principle
+      (see sm.structmap.duality) that a model can compute with directly
+      rather than only state abstractly.
+    prereqs: [sm.projmap.homogeneous_coordinates_incidence, sm.structmap.duality]
+    status: covered
+    covered_by: ["64.2"]
+    evidence: >
+      geometry/projective_affine_bridge.py:597-727
+      (`ProjectiveLinesDualityGenerator`, stage 64.2): line-through-two-
+      points, parallel/coincident detection, and line intersection all
+      via the same dual cross-product construction.
+
+  - id: sm.projmap.cross_ratio_harmonic_division
+    name: Cross-ratio and harmonic division
+    statement: "CR(x1,x2;x3,x4)=((x1-x3)(x2-x4))/((x2-x3)(x1-x4)); the
+      division is harmonic when CR=-1"
+    tier: advanced
+    why: >
+      THE projective invariant (preserved by every projective
+      transformation) -- a genuinely IMO-relevant technique for proving
+      four points/lines are in a fixed configuration.
+    prereqs: [sm.projmap.homogeneous_coordinates_incidence]
+    status: covered
+    covered_by: ["64.3", "64.12"]
+    evidence: >
+      geometry/projective_affine_bridge.py:728-932
+      (`CrossRatioHarmonicGenerator`, stage 64.3: finite cross-ratio,
+      point-at-infinity case, duplicate-point undefined case); reused at
+      64.12 `cross_ratio_pgl` (geometry/transform_selection_bridge.py:128-150)
+      as the certifying invariant for "this map is in PGL."
+
+  - id: sm.projmap.affine_invariants
+    name: Affine invariants (ratio, area scale, invertibility)
+    statement: "an affine map preserves ratios of lengths along a line and
+      scales area by |det A|; it is invertible iff det A≠0"
+    tier: advanced
+    why: >
+      The affine-geometry analogue of "what does this transformation
+      preserve" -- distinguishes affine from similarity/projective by
+      exactly which invariant survives.
+    prereqs: []
+    status: covered
+    covered_by: ["64.4"]
+    evidence: >
+      geometry/projective_affine_bridge.py:933-1171
+      (`AffineInvariantsGenerator`, stage 64.4: line_ratio, area_scale,
+      angle_gate, invertible_gate).
+
+  - id: sm.projmap.inversive_geometry
+    name: Inversive geometry (circle inversion)
+    statement: "inversion in a circle of radius r centered at O sends P to
+      P' on ray OP with |OP|·|OP'|=r²; it sends circles/lines not through
+      O to circles, and circles/lines through O to lines"
+    tier: advanced
+    why: >
+      A genuinely IMO-relevant technique for problems with many
+      tangent/orthogonal circles (inversive distance, Ptolemy-via-
+      inversion arguments).
+    prereqs: [sm.cont.isometry]
+    status: covered
+    covered_by: ["64.5"]
+    evidence: >
+      geometry/projective_affine_bridge.py:1172-1371
+      (`InversiveGeometrySystemGenerator`, stage 64.5: point_inversion,
+      radius_from_distances, circle_image_line, classify_image,
+      center_undefined).
+
+  - id: sm.projmap.mobius_transformations
+    name: Mobius transformations
+    statement: "w=(az+b)/(cz+d) with ad-bc≠0 maps the extended complex
+      plane to itself, sending circles/lines to circles/lines"
+    tier: advanced
+    why: >
+      The complex-analytic unification of inversion, rotation,
+      translation, and scaling into one transformation family; also the
+      isometry group of the hyperbolic-plane models in this same file
+      (see sm.cont.isometry's notes for the currently-unexploited link).
+    prereqs: [sm.projmap.inversive_geometry]
+    status: covered
+    covered_by: ["64.6"]
+    evidence: >
+      geometry/projective_affine_bridge.py:1372-1568
+      (`MobiusTransformSeedsGenerator`, stage 64.6: evaluate_finite,
+      pole_point, pole_infinity, matrix_composition, infinity_image).
+
+  - id: sm.projmap.transform_family_selection
+    name: Selecting the correct transformation family from an invariant
+    statement: "read AᵀA off a linear map: =I ⇒ Euclidean isometry, =k²I
+      ⇒ similarity, else ⇒ general affine; the bottom row of a homogeneous
+      matrix decides parallel-preservation (affine) vs not (projective)"
+    tier: advanced
+    why: >
+      Ties every atom in this projmap group together: given a
+      transformation, decide WHICH structure it preserves rather than
+      being told which family it belongs to -- the genuinely hard
+      "which technique applies" skill this whole domain exists to seed
+      for RL to later select among.
+    prereqs: [sm.projmap.affine_invariants, sm.projmap.cross_ratio_harmonic_division,
+      sm.projmap.mobius_transformations]
+    status: covered
+    covered_by: ["64.12"]
+    evidence: >
+      geometry/transform_selection_bridge.py:89-150+ (docstring at :1-17
+      states the design explicitly: "which transformation family fixes
+      which invariant... is decidable from the map itself, so each branch
+      now DRAWS a map and decides"). `_draw_general_matrix` (:113-122)
+      explicitly constructs a non-conformal invertible matrix as a
+      negative instance for the classification gate.

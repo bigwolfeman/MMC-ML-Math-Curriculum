@@ -1,0 +1,8 @@
+{
+ "prompts": 256,
+ "sha256": "08259ab742c7554707cce9231948bec40515fa61d4df4af2cd985496b33f6517",
+ "seed_base": 20260927,
+ "registered_substages": 1294,
+ "record_format": "think_boxed, default tokens, EOS <|endoftext|>",
+ "skipped": []
+}

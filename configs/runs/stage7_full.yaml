@@ -1,0 +1,43 @@
+name: "stage7_full"
+description: "Stage 7: Algebraic Strategy Bridge"
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "7.1"
+    description: "Strategic substitution in disguised equations"
+
+  - stage_id: "7.2"
+    description: "Hidden factorization and identity exposure"
+
+  - stage_id: "7.3"
+    description: "Symmetric expressions from sum/product invariants"
+
+  - stage_id: "7.4"
+    description: "Vieta root transformations"
+
+  - stage_id: "7.5"
+    description: "Bounding inequalities via nonnegative forms and intervals"
+
+  - stage_id: "7.6"
+    description: "Parameter case splits around zero and discriminant boundaries"
+
+  - stage_id: "7.7"
+    description: "Simple functional equations from substitution and invariants"

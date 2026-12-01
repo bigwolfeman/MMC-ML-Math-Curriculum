@@ -1,0 +1,40 @@
+name: "halfdrop_siblings_hd_b"
+description: >-
+  HD-B half-drop siblings (maintainer ruling 2026-09-27): new stages beside five
+  proof-machinery core lanes whose admission predicate dropped more than half
+  of the old stage's draws (24.2, 24.8, 24.15, 26.2, 26.5). Every draw of these
+  stages is good data; their tool lanes drop no draw. The three other HD-B half
+  drops (24.1, 24.3, 26.3) point at the existing siblings 24.17, 24.18 and 26.17,
+  which beside_siblings_bundled.yaml already lists. This fragment is NOT listed
+  in any `schedule_fragments`; the maintainer ruled a new schedule for all new data that
+  trains at the end, and the orchestrator wires it.
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "bundle.24.halfdrop_siblings_hd_b"
+    description: "Band 24 half-drop siblings: 24.22 (24.2 a^2+b^2>=2ab from (a-b)^2>=0), 24.23 (24.8 stated witness, value f(w)), 24.24 (24.15 linear normal form kx=m)"
+    sample_stages: ["24.22", "24.23", "24.24"]
+    eval_stages: ["24.22", "24.23", "24.24"]
+
+  - stage_id: "bundle.26.halfdrop_siblings_hd_b"
+    description: "Band 26 half-drop siblings: 26.19 (26.2 arithmetic sum closed form by weak induction), 26.20 (26.5 lpd-subtraction move count)"
+    sample_stages: ["26.19", "26.20"]
+    eval_stages: ["26.19", "26.20"]

@@ -1,0 +1,1846 @@
+[
+ {
+  "stage": "17.1",
+  "lane": "bound",
+  "seed": 5,
+  "op": "quadratic_function_min",
+  "refs": [
+   "m1"
+  ],
+  "declare": {
+   "functions": [
+    "q"
+   ]
+  },
+  "outcome": "(value)",
+  "question": "Solve or bound? Carry out the legal opening for $q(x)=x^2 + 200x + 10,000$ and give $\\min q$.",
+  "holes": [
+   "0"
+  ],
+  "body": "import Mathlib\ntheorem t (q : ℝ → ℝ) (h1 : ∀ x : ℝ, q x = x ^ 2 + 200 * x + 10000) : IsLeast (Set.range q) 0 := by\n  refine ⟨⟨(-100), by rw [h1]; norm_num⟩, ?_⟩\n  rintro v ⟨x, rfl⟩\n  rw [h1]\n  nlinarith [sq_nonneg (2 * x + 200)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (q : ℝ → ℝ) (h1 : ∀ x : ℝ, q x = x ^ 2 + 200 * x + 10000), IsLeast (Set.range q) v1) → v1 = 0 := by\n  intro v1 h\n  exact (h (fun x => x ^ 2 + 200 * x + 10000) fun x => rfl).unique (t (fun x => x ^ 2 + 200 * x + 10000) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (q : ℝ → ℝ) (h1 : ∀ x : ℝ, q x = x ^ 2 + 200 * x + 10000), IsLeast (Set.range q) v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "17.10",
+  "lane": "repair",
+  "seed": 5,
+  "op": "linear_congruence_range",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute $x\\in\\{0,…,10\\}$ with $7x\\equiv 10\\pmod 11$.",
+  "holes": [
+   "{3}"
+  ],
+  "body": "import Mathlib\ntheorem t : (Finset.Icc 0 10).filter (fun x : ℕ => 7 * x % 11 = 10) = {3} := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.Icc 0 10).filter (fun x : ℕ => 7 * x % 11 = 10) = v1) → v1 = {3} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.Icc 0 10).filter (fun x : ℕ => 7 * x % 11 = 10) = v1) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{3}"
+  ]
+ },
+ {
+  "stage": "17.11",
+  "lane": "edge",
+  "seed": 1,
+  "op": "subset_count",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "How many subsets does a 13-element set have? Independent choices — pick the method and execute it.",
+  "holes": [
+   "8192"
+  ],
+  "body": "import Mathlib\ntheorem t (α : Type) (S : Finset α) (h1 : S.card = 13) : S.powerset.card = 8192 := by\n  rw [Finset.card_powerset, h1]\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (α : Type) (S : Finset α) (h1 : S.card = 13), S.powerset.card = v1) → v1 = 8192 := by\n  intro v1 h\n  exact (h ℕ (Finset.range 13) (Finset.card_range 13)).symm.trans (t ℕ _ (Finset.card_range 13))\ntheorem ht : type_of% (fun v1 => ∀ (α : Type) (S : Finset α) (h1 : S.card = 13), S.powerset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8192"
+  ]
+ },
+ {
+  "stage": "17.12",
+  "lane": "edge",
+  "seed": 3,
+  "op": "step_recurrence_value",
+  "refs": [
+   "n4",
+   "n2",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "$f(0)=0$, $f(x+1)=f(x)+3$: choose the chain over an inner substitution and give $f(5)$.",
+  "holes": [
+   "15"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 3) (h2 : f 0 = 0) : f 5 = 15 := by\n  have h3 : ∀ n : ℕ, f n = 3 * n := by\n    intro n\n    induction n with\n    | zero => simpa using h2\n    | succ n ih => push_cast; linear_combination h1 n + ih\n  have h4 := h3 5\n  push_cast at h4\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 3) (h2 : f 0 = 0), f 5 = v1) → v1 = 15 := by\n  intro v1 h\n  have h1 : ∀ x : ℝ, 3 * (x + 1) = (3 * x) + 3 := fun x => by ring\n  exact (h (fun x => 3 * x) h1 (by norm_num)).symm.trans (t (fun x => 3 * x) h1 (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 3) (h2 : f 0 = 0), f 5 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "15"
+  ]
+ },
+ {
+  "stage": "17.12",
+  "lane": "repair",
+  "seed": 5,
+  "op": "step_recurrence_value",
+  "refs": [
+   "n3",
+   "n5",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Report $f(3)$ when $f(x+1)=f(x)+10$ and $f(0)=2$.",
+  "holes": [
+   "32"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 10) (h2 : f 0 = 2) : f 3 = 32 := by\n  have h3 : ∀ n : ℕ, f n = 2 + 10 * n := by\n    intro n\n    induction n with\n    | zero => simpa using h2\n    | succ n ih => push_cast; linear_combination h1 n + ih\n  have h4 := h3 3\n  push_cast at h4\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 10) (h2 : f 0 = 2), f 3 = v1) → v1 = 32 := by\n  intro v1 h\n  have h1 : ∀ x : ℝ, 2 + 10 * (x + 1) = (2 + 10 * x) + 10 := fun x => by ring\n  exact (h (fun x => 2 + 10 * x) h1 (by norm_num)).symm.trans (t (fun x => 2 + 10 * x) h1 (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 10) (h2 : f 0 = 2), f 3 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "32"
+  ]
+ },
+ {
+  "stage": "17.12",
+  "lane": "domain",
+  "seed": 7,
+  "op": "step_recurrence_value",
+  "refs": [
+   "n2",
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "$f(x+1)=f(x)+5$, $f(0)=1$; find $f(6)$ — which first substitution? Carry it out.",
+  "holes": [
+   "31"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 5) (h2 : f 0 = 1) : f 6 = 31 := by\n  have h3 : ∀ n : ℕ, f n = 1 + 5 * n := by\n    intro n\n    induction n with\n    | zero => simpa using h2\n    | succ n ih => push_cast; linear_combination h1 n + ih\n  have h4 := h3 6\n  push_cast at h4\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 5) (h2 : f 0 = 1), f 6 = v1) → v1 = 31 := by\n  intro v1 h\n  have h1 : ∀ x : ℝ, 1 + 5 * (x + 1) = (1 + 5 * x) + 5 := fun x => by ring\n  exact (h (fun x => 1 + 5 * x) h1 (by norm_num)).symm.trans (t (fun x => 1 + 5 * x) h1 (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (f : ℝ → ℝ) (h1 : ∀ x : ℝ, f (x + 1) = f x + 5) (h2 : f 0 = 1), f 6 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "31"
+  ]
+ },
+ {
+  "stage": "17.13",
+  "lane": "edge",
+  "seed": 4,
+  "op": "secant_power",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "$P$ outside a circle, $PA=5$, $PB=8$, $PC=2$: run power-of-a-point and report $PD$.",
+  "holes": [
+   "20"
+  ],
+  "body": "import Mathlib\nopen EuclideanGeometry\ntheorem t (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : A ≠ B) (h3 : C ≠ D) (h4 : ∠ A P B = 0) (h5 : ∠ C P D = 0) (h6 : dist A P = 5) (h7 : dist B P = 8) (h8 : dist C P = 2) : dist D P = 20 := by\n  have h9 := EuclideanGeometry.mul_dist_eq_mul_dist_of_cospherical_of_angle_eq_zero h1 h2 h3 h4 h5\n  rw [h6, h7, h8] at h9\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : A ≠ B) (h3 : C ≠ D) (h4 : ∠ A P B = 0) (h5 : ∠ C P D = 0) (h6 : dist A P = 5) (h7 : dist B P = 8) (h8 : dist C P = 2), dist D P = v1) → v1 = 20 := by\n  intro v1 h\n  have c1 : EuclideanGeometry.Cospherical {(!₂[5, 0] : EuclideanSpace ℝ (Fin 2)), !₂[8, 0], !₂[0, 2], !₂[0, 20]} := by\n    refine ⟨!₂[(5 + 8) / 2, (2 + 20) / 2], dist (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) !₂[(5 + 8) / 2, (2 + 20) / 2], ?_⟩\n    simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n    rintro p (rfl | rfl | rfl | rfl) <;> norm_num [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs]\n  have n1 : (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) ≠ !₂[8, 0] := fun h1 => by simpa using congrArg (fun v => v 0) h1\n  have n2 : (!₂[0, 2] : EuclideanSpace ℝ (Fin 2)) ≠ !₂[0, 20] := fun h1 => by simpa using congrArg (fun v => v 1) h1\n  have a1 : ∠ (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) 0 !₂[8, 0] = 0 := by\n    rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_eq_zero_iff]\n    refine ⟨fun h1 => by simpa using congrArg (fun v => v 0) h1, 8 / 5, by norm_num, by ext i; fin_cases i <;> norm_num⟩\n  have a2 : ∠ (!₂[0, 2] : EuclideanSpace ℝ (Fin 2)) 0 !₂[0, 20] = 0 := by\n    rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_eq_zero_iff]\n    refine ⟨fun h1 => by simpa using congrArg (fun v => v 1) h1, 20 / 2, by norm_num, by ext i; fin_cases i <;> norm_num⟩\n  have d1 : dist (!₂[5, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 5 := by norm_num [dist_zero_right, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have d2 : dist (!₂[8, 0] : EuclideanSpace ℝ (Fin 2)) 0 = 8 := by norm_num [dist_zero_right, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  have d3 : dist (!₂[0, 2] : EuclideanSpace ℝ (Fin 2)) 0 = 2 := by norm_num [dist_zero_right, EuclideanSpace.norm_eq, Fin.sum_univ_two, Real.sqrt_eq_iff_mul_self_eq_of_pos]\n  exact (h _ _ _ _ _ c1 n1 n2 a1 a2 d1 d2 d3).symm.trans (t _ _ _ _ _ c1 n1 n2 a1 a2 d1 d2 d3)\ntheorem ht : type_of% (fun v1 => ∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : A ≠ B) (h3 : C ≠ D) (h4 : ∠ A P B = 0) (h5 : ∠ C P D = 0) (h6 : dist A P = 5) (h7 : dist B P = 8) (h8 : dist C P = 2), dist D P = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "20"
+  ]
+ },
+ {
+  "stage": "17.14",
+  "lane": "edge",
+  "seed": 1,
+  "op": "origin_distance",
+  "refs": [
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute the distance $AB$ where $A=(0,0)$, $B=(8,15)$.",
+  "holes": [
+   "17"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[8, 15] = 17 := by\n  rw [EuclideanSpace.dist_eq, Real.sqrt_eq_iff_mul_self_eq_of_pos (by norm_num)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[8, 15] = v1) → v1 = 17 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[8, 15] = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "17"
+  ]
+ },
+ {
+  "stage": "17.14",
+  "lane": "edge",
+  "seed": 4,
+  "op": "cyclic_opposite_angle",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute $\\angle C$ in cyclic $ABCD$ with $\\angle A=10°$.",
+  "holes": [
+   "170"
+  ],
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 10 * π / 180) : ∠ B C D = 170 * π / 180 := by\n  have h5 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩\n  have h6 : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun _ ℝ).toBasis.orientation⟩\n  have h7 : A ≠ B := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_right] at h4\n    nlinarith [Real.pi_pos]\n  have h8 : A ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_left] at h4\n    nlinarith [Real.pi_pos]\n  have h9 : (∡ B A D).sign ≠ 0 := by\n    rw [Real.Angle.sign_ne_zero_iff, EuclideanGeometry.oangle_ne_zero_and_ne_pi_iff_affineIndependent]\n    exact (h1.subset (by intro x; simp; tauto)).affineIndependent_of_ne h7.symm h3.left_ne_right h8\n  have h10 := h2.oangle_sign_eq_of_sbtw h3\n  have h11 := h2.symm.oangle_sign_eq_of_sbtw h3\n  have h12 : C ≠ B := by\n    rintro rfl\n    rw [EuclideanGeometry.oangle_self_right, Real.Angle.sign_zero, EuclideanGeometry.oangle_rotate_sign] at h10\n    exact h9 h10\n  have h13 : C ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.oangle_self_left, Real.Angle.sign_zero, EuclideanGeometry.oangle_rev, Real.Angle.sign_neg] at h11\n    revert h9 h11\n    cases (∡ B A C).sign <;> decide +kernel\n  have h14 : (2 : ℤ) • ∡ B C D = (2 : ℤ) • ∡ B A D :=\n    (h1.subset (by intro x; simp; tauto) : EuclideanGeometry.Cospherical {B, C, A, D}).two_zsmul_oangle_eq h12 h13 h7 h8\n  have h15 : (∡ B C D).sign = -(∡ B A D).sign := by\n    rw [← EuclideanGeometry.oangle_rotate_sign B C D, h11, ← EuclideanGeometry.oangle_rotate_sign C A B,\n      ← EuclideanGeometry.oangle_rotate_sign A B C, EuclideanGeometry.oangle_rev A C B, Real.Angle.sign_neg, ← h10,\n      EuclideanGeometry.oangle_rotate_sign B A D]\n  have h16 := EuclideanGeometry.cos_oangle_eq_cos_angle h12.symm h13.symm\n  rw [Real.Angle.eq_add_pi_of_two_zsmul_eq_of_sign_eq_neg _ _ h14 h15 h9, Real.Angle.cos_add_pi,\n    EuclideanGeometry.cos_oangle_eq_cos_angle h7.symm h8.symm, EuclideanGeometry.angle_comm, h4, ← Real.cos_pi_sub] at h16\n  have h17 := Real.injOn_cos ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ ⟨EuclideanGeometry.angle_nonneg B C D, EuclideanGeometry.angle_le_pi B C D⟩ h16\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 10 * π / 180), ∠ B C D = v1 * π / 180) → v1 = 170 := by\n  intro v1 h\n  have h1 : ∀ x : ℝ, 0 < x → x < π / 2 → ∃ A B C D P : EuclideanSpace ℝ (Fin 2), EuclideanGeometry.Cospherical {A, B, C, D} ∧ Sbtw ℝ A P C ∧ Sbtw ℝ B P D ∧ ∠ D A B = 2 * x := by\n    intro x h2 h3\n    have h4 : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo ⟨by linarith, h3⟩\n    have h5 : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi h2 (by linarith)\n    have h6 := Real.sin_sq_add_cos_sq x\n    refine ⟨0, (2 * Real.cos x) • !₂[Real.cos x, Real.sin x], !₂[2, 0], (2 * Real.cos x) • !₂[Real.cos (-x), Real.sin (-x)], !₂[2 * Real.cos x ^ 2, 0], ⟨!₂[1, 0], 1, ?_⟩, ⟨⟨Real.cos x ^ 2, ⟨by positivity, by nlinarith⟩, ?_⟩, ?_, ?_⟩, ⟨⟨1 / 2, ⟨by norm_num, by norm_num⟩, ?_⟩, ?_, ?_⟩, ?_⟩\n    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n      rintro p (rfl | rfl | rfl | rfl) <;> simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_one] <;> nlinarith\n    · ext i; fin_cases i <;> simp [AffineMap.lineMap_apply]; ring\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h7; simp at h8; nlinarith\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · ext i; fin_cases i <;> simp [AffineMap.lineMap_apply] <;> ring\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_smul_left_of_pos _ _ (by positivity), InnerProductGeometry.angle_smul_right_of_pos _ _ (by positivity), InnerProductGeometry.angle]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      rw [← sub_eq_add_neg, ← Real.cos_add, ← two_mul]\n      exact Real.arccos_cos (by linarith) (by linarith)\n  obtain ⟨A, B, C, D, P, h2, h3, h4, h5⟩ := h1 (10 * π / 360) (by positivity) (by linarith [Real.pi_pos])\n  have h6 : ∠ D A B = 10 * π / 180 := by rw [h5]; ring\n  have h7 := (h _ _ _ _ _ h2 h3 h4 h6).symm.trans (t _ _ _ _ _ h2 h3 h4 h6)\n  nlinarith [Real.pi_pos]\ntheorem ht : type_of% (fun v1 => ∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 10 * π / 180), ∠ B C D = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "170"
+  ]
+ },
+ {
+  "stage": "17.15",
+  "lane": "edge",
+  "seed": 1,
+  "op": "two_square_min_mp",
+  "refs": [
+   "n2",
+   "n3",
+   "n5",
+   "n6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute the minimum of $(x^2 − 100x + 2,500)+(y^2 + 100y + 2,531)$ over the reals via completing both squares.",
+  "holes": [
+   "31"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 - 100 * x + 2500) + (y ^ 2 + 100 * y + 2531)} 31 := by\n  refine ⟨⟨50, (-50), by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, rfl⟩\n  nlinarith [sq_nonneg (2 * x - 100), sq_nonneg (2 * y + 100)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 - 100 * x + 2500) + (y ^ 2 + 100 * y + 2531)} v1) → v1 = 31 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 - 100 * x + 2500) + (y ^ 2 + 100 * y + 2531)} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "31"
+  ]
+ },
+ {
+  "stage": "17.15",
+  "lane": "core",
+  "seed": 2,
+  "op": "two_square_min_mm",
+  "refs": [
+   "n2",
+   "n3",
+   "n5",
+   "n6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Two-move plan: minimize $(x^2 − 10x + 29)+(y^2 − 10y + 26)$ and report the value.",
+  "holes": [
+   "5"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 - 10 * x + 29) + (y ^ 2 - 10 * y + 26)} 5 := by\n  refine ⟨⟨5, 5, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, rfl⟩\n  nlinarith [sq_nonneg (2 * x - 10), sq_nonneg (2 * y - 10)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 - 10 * x + 29) + (y ^ 2 - 10 * y + 26)} v1) → v1 = 5 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 - 10 * x + 29) + (y ^ 2 - 10 * y + 26)} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "17.15",
+  "lane": "edge",
+  "seed": 4,
+  "op": "two_square_min_pm",
+  "refs": [
+   "n2",
+   "n3",
+   "n5",
+   "n6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Find $\\min\\,[(x^2 + 100x + 2,513)+(y^2 − 100y + 2,531)]$ by completing both squares and bounding each.",
+  "holes": [
+   "44"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 + 100 * x + 2513) + (y ^ 2 - 100 * y + 2531)} 44 := by\n  refine ⟨⟨(-50), 50, by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, rfl⟩\n  nlinarith [sq_nonneg (2 * x + 100), sq_nonneg (2 * y - 100)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 + 100 * x + 2513) + (y ^ 2 - 100 * y + 2531)} v1) → v1 = 44 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 + 100 * x + 2513) + (y ^ 2 - 100 * y + 2531)} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "44"
+  ]
+ },
+ {
+  "stage": "17.15",
+  "lane": "edge",
+  "seed": 8,
+  "op": "two_square_min_pp",
+  "refs": [
+   "n2",
+   "n3",
+   "n5",
+   "n6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Minimize $(x^2 + 100x + 2,501)+(y^2 + 100y + 2,501)$ over all reals: a two-move plan (complete each square, then bound). Give the minimum.",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 + 100 * x + 2501) + (y ^ 2 + 100 * y + 2501)} 2 := by\n  refine ⟨⟨(-50), (-50), by norm_num⟩, ?_⟩\n  rintro v ⟨x, y, rfl⟩\n  nlinarith [sq_nonneg (2 * x + 100), sq_nonneg (2 * y + 100)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 + 100 * x + 2501) + (y ^ 2 + 100 * y + 2501)} v1) → v1 = 2 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x y : ℝ, v = (x ^ 2 + 100 * x + 2501) + (y ^ 2 + 100 * y + 2501)} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "17.2",
+  "lane": "coordinate_intersection",
+  "seed": 1,
+  "op": "line_circle_count",
+  "refs": [
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "For circle $x^2+y^2=169$ and $y=0$, open with the right route and give the intersection count.",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 0}.ncard = 2 := by\n  have h1 : {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 0} = {(13, 0), (-13, 0)} := by\n    ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq]\n    constructor\n    · rintro ⟨h2, rfl⟩\n      have h3 : (x - 13) * (x + 13) = 0 := by nlinarith\n      rcases mul_eq_zero.1 h3 with h4 | h4\n      · left; exact ⟨by linarith, rfl⟩\n      · right; exact ⟨by linarith, rfl⟩\n    · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;> constructor <;> norm_num\n  rw [h1, Set.ncard_pair (by norm_num)]",
+  "extra": "theorem u : ∀ (v1 : ℕ), ({p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 0}.ncard = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 0}.ncard = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "17.2",
+  "lane": "synthetic_cyclic",
+  "seed": 5,
+  "op": "cyclic_opposite_angle",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Cyclic quadrilateral $ABCD$ with $\\angle A=160°$. Choose the synthetic or coordinate opening and carry it out: find $\\angle C$.",
+  "holes": [
+   "20"
+  ],
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 160 * π / 180) : ∠ B C D = 20 * π / 180 := by\n  have h5 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩\n  have h6 : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun _ ℝ).toBasis.orientation⟩\n  have h7 : A ≠ B := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_right] at h4\n    nlinarith [Real.pi_pos]\n  have h8 : A ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_left] at h4\n    nlinarith [Real.pi_pos]\n  have h9 : (∡ B A D).sign ≠ 0 := by\n    rw [Real.Angle.sign_ne_zero_iff, EuclideanGeometry.oangle_ne_zero_and_ne_pi_iff_affineIndependent]\n    exact (h1.subset (by intro x; simp; tauto)).affineIndependent_of_ne h7.symm h3.left_ne_right h8\n  have h10 := h2.oangle_sign_eq_of_sbtw h3\n  have h11 := h2.symm.oangle_sign_eq_of_sbtw h3\n  have h12 : C ≠ B := by\n    rintro rfl\n    rw [EuclideanGeometry.oangle_self_right, Real.Angle.sign_zero, EuclideanGeometry.oangle_rotate_sign] at h10\n    exact h9 h10\n  have h13 : C ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.oangle_self_left, Real.Angle.sign_zero, EuclideanGeometry.oangle_rev, Real.Angle.sign_neg] at h11\n    revert h9 h11\n    cases (∡ B A C).sign <;> decide +kernel\n  have h14 : (2 : ℤ) • ∡ B C D = (2 : ℤ) • ∡ B A D :=\n    (h1.subset (by intro x; simp; tauto) : EuclideanGeometry.Cospherical {B, C, A, D}).two_zsmul_oangle_eq h12 h13 h7 h8\n  have h15 : (∡ B C D).sign = -(∡ B A D).sign := by\n    rw [← EuclideanGeometry.oangle_rotate_sign B C D, h11, ← EuclideanGeometry.oangle_rotate_sign C A B,\n      ← EuclideanGeometry.oangle_rotate_sign A B C, EuclideanGeometry.oangle_rev A C B, Real.Angle.sign_neg, ← h10,\n      EuclideanGeometry.oangle_rotate_sign B A D]\n  have h16 := EuclideanGeometry.cos_oangle_eq_cos_angle h12.symm h13.symm\n  rw [Real.Angle.eq_add_pi_of_two_zsmul_eq_of_sign_eq_neg _ _ h14 h15 h9, Real.Angle.cos_add_pi,\n    EuclideanGeometry.cos_oangle_eq_cos_angle h7.symm h8.symm, EuclideanGeometry.angle_comm, h4, ← Real.cos_pi_sub] at h16\n  have h17 := Real.injOn_cos ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ ⟨EuclideanGeometry.angle_nonneg B C D, EuclideanGeometry.angle_le_pi B C D⟩ h16\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 160 * π / 180), ∠ B C D = v1 * π / 180) → v1 = 20 := by\n  intro v1 h\n  have h1 : ∀ x : ℝ, 0 < x → x < π / 2 → ∃ A B C D P : EuclideanSpace ℝ (Fin 2), EuclideanGeometry.Cospherical {A, B, C, D} ∧ Sbtw ℝ A P C ∧ Sbtw ℝ B P D ∧ ∠ D A B = 2 * x := by\n    intro x h2 h3\n    have h4 : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo ⟨by linarith, h3⟩\n    have h5 : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi h2 (by linarith)\n    have h6 := Real.sin_sq_add_cos_sq x\n    refine ⟨0, (2 * Real.cos x) • !₂[Real.cos x, Real.sin x], !₂[2, 0], (2 * Real.cos x) • !₂[Real.cos (-x), Real.sin (-x)], !₂[2 * Real.cos x ^ 2, 0], ⟨!₂[1, 0], 1, ?_⟩, ⟨⟨Real.cos x ^ 2, ⟨by positivity, by nlinarith⟩, ?_⟩, ?_, ?_⟩, ⟨⟨1 / 2, ⟨by norm_num, by norm_num⟩, ?_⟩, ?_, ?_⟩, ?_⟩\n    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n      rintro p (rfl | rfl | rfl | rfl) <;> simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_one] <;> nlinarith\n    · ext i; fin_cases i <;> simp [AffineMap.lineMap_apply]; ring\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h7; simp at h8; nlinarith\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · ext i; fin_cases i <;> simp [AffineMap.lineMap_apply] <;> ring\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_smul_left_of_pos _ _ (by positivity), InnerProductGeometry.angle_smul_right_of_pos _ _ (by positivity), InnerProductGeometry.angle]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      rw [← sub_eq_add_neg, ← Real.cos_add, ← two_mul]\n      exact Real.arccos_cos (by linarith) (by linarith)\n  obtain ⟨A, B, C, D, P, h2, h3, h4, h5⟩ := h1 (160 * π / 360) (by positivity) (by linarith [Real.pi_pos])\n  have h6 : ∠ D A B = 160 * π / 180 := by rw [h5]; ring\n  have h7 := (h _ _ _ _ _ h2 h3 h4 h6).symm.trans (t _ _ _ _ _ h2 h3 h4 h6)\n  nlinarith [Real.pi_pos]\ntheorem ht : type_of% (fun v1 => ∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 160 * π / 180), ∠ B C D = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "20"
+  ]
+ },
+ {
+  "stage": "17.2",
+  "lane": "coordinate_intersection",
+  "seed": 14,
+  "op": "line_circle_count",
+  "refs": [
+   "n4",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Line $y=14$ and circle $x^2+y^2=169$: choose coordinate or synthetic and count intersections.",
+  "holes": [
+   "0"
+  ],
+  "body": "import Mathlib\ntheorem t : {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 14}.ncard = 0 := by\n  have h1 : {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 14} = ∅ := by\n    ext ⟨x, y⟩\n    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]\n    rintro h2 rfl\n    nlinarith [sq_nonneg x]\n  rw [h1, Set.ncard_empty]",
+  "extra": "theorem u : ∀ (v1 : ℕ), ({p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 14}.ncard = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {p : ℝ × ℝ | p.1 ^ 2 + p.2 ^ 2 = 169 ∧ p.2 = 14}.ncard = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "17.3",
+  "lane": "direct_count_subsets",
+  "seed": 1,
+  "op": "subset_count",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "How many subsets does a 6-element set have? Choose direct counting or a recurrence and carry it out.",
+  "holes": [
+   "64"
+  ],
+  "body": "import Mathlib\ntheorem t (α : Type) (S : Finset α) (h1 : S.card = 6) : S.powerset.card = 64 := by\n  rw [Finset.card_powerset, h1]\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℕ), (∀ (α : Type) (S : Finset α) (h1 : S.card = 6), S.powerset.card = v1) → v1 = 64 := by\n  intro v1 h\n  exact (h ℕ (Finset.range 6) (Finset.card_range 6)).symm.trans (t ℕ _ (Finset.card_range 6))\ntheorem ht : type_of% (fun v1 => ∀ (α : Type) (S : Finset α) (h1 : S.card = 6), S.powerset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "64"
+  ]
+ },
+ {
+  "stage": "17.4",
+  "lane": "crt",
+  "seed": 1,
+  "op": "crt_least",
+  "refs": [
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Open with the right number-theory route and give the least $x\\ge 0$ solving $x\\equiv 0\\pmod 5$, $x\\equiv 7\\pmod 9$.",
+  "holes": [
+   "25"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {x : ℕ | x % 5 = 0 ∧ x % 9 = 7} 25 := by\n  refine ⟨by norm_num, ?_⟩\n  intro x h1\n  simp only [Set.mem_setOf_eq] at h1\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {x : ℕ | x % 5 = 0 ∧ x % 9 = 7} v1) → v1 = 25 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {x : ℕ | x % 5 = 0 ∧ x % 9 = 7} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "17.4",
+  "lane": "crt",
+  "seed": 2,
+  "op": "crt_least",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Least nonnegative $x$ with $x\\equiv 2\\ (\\bmod\\ 5)$, $x\\equiv 6\\ (\\bmod\\ 7)$? Choose the opening and execute it.",
+  "holes": [
+   "27"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {x : ℕ | x % 5 = 2 ∧ x % 7 = 6} 27 := by\n  refine ⟨by norm_num, ?_⟩\n  intro x h1\n  simp only [Set.mem_setOf_eq] at h1\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {x : ℕ | x % 5 = 2 ∧ x % 7 = 6} v1) → v1 = 27 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {x : ℕ | x % 5 = 2 ∧ x % 7 = 6} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "27"
+  ]
+ },
+ {
+  "stage": "17.4",
+  "lane": "modular_table",
+  "seed": 5,
+  "op": "square_root_count",
+  "refs": [
+   "n1",
+   "n2",
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Report the number of $x\\in\\{0,…,2\\}$ with $x^2\\equiv 1\\pmod 3$ after picking the opening.",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 0 2).filter (fun x : ℕ => x ^ 2 % 3 = 1)).card = 2 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 0 2).filter (fun x : ℕ => x ^ 2 % 3 = 1)).card = v1) → v1 = 2 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 0 2).filter (fun x : ℕ => x ^ 2 % 3 = 1)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "17.4",
+  "lane": "modular_table",
+  "seed": 6,
+  "op": "square_root_count",
+  "refs": [
+   "n4",
+   "n5",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "For $x^2\\equiv 6\\pmod 7$ on $x\\in\\{0,…,6\\}$, open with the right route and give the count.",
+  "holes": [
+   "0"
+  ],
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 0 6).filter (fun x : ℕ => x ^ 2 % 7 = 6)).card = 0 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Finset.Icc 0 6).filter (fun x : ℕ => x ^ 2 % 7 = 6)).card = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Finset.Icc 0 6).filter (fun x : ℕ => x ^ 2 % 7 = 6)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "17.4",
+  "lane": "finite_bound_divisors",
+  "seed": 7,
+  "op": "divisor_pair_count",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "How many pairs of positive integers $x\\le y$ have $xy=48$? Pick the opening and carry it out.",
+  "holes": [
+   "5"
+  ],
+  "body": "import Mathlib\ntheorem t : ((Nat.divisorsAntidiagonal 48).filter (fun p : ℕ × ℕ => p.1 ≤ p.2)).card = 5 := by\n  decide +kernel",
+  "extra": "theorem u : ∀ (v1 : ℕ), (((Nat.divisorsAntidiagonal 48).filter (fun p : ℕ × ℕ => p.1 ≤ p.2)).card = v1) → v1 = 5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((Nat.divisorsAntidiagonal 48).filter (fun p : ℕ × ℕ => p.1 ≤ p.2)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "17.5",
+  "lane": "residue_mod3",
+  "seed": 1,
+  "op": "move_residue",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "A counter starts at 13; each move may +3 or −6. Which residue modulo 3 is invariant, and what is its value?",
+  "holes": [
+   "1"
+  ],
+  "body": "import Mathlib\ntheorem t : ∀ n : ℤ, Relation.ReflTransGen (fun a b : ℤ => b = a + 3 ∨ b = a - 6) 13 n → n % 3 = 1 := by\n  intro n h1\n  induction h1 with\n  | refl => norm_num\n  | tail _ h2 h3 => rcases h2 with rfl | rfl <;> omega",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ n : ℤ, Relation.ReflTransGen (fun a b : ℤ => b = a + 3 ∨ b = a - 6) 13 n → n % 3 = v1) → v1 = 1 := by\n  intro v1 h\n  exact (h 13 Relation.ReflTransGen.refl).symm.trans (t 13 Relation.ReflTransGen.refl)\ntheorem ht : type_of% (fun v1 => ∀ n : ℤ, Relation.ReflTransGen (fun a b : ℤ => b = a + 3 ∨ b = a - 6) 13 n → n % 3 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "17.5",
+  "lane": "residue_mod3",
+  "seed": 3,
+  "op": "move_residue",
+  "refs": [
+   "n2",
+   "n3",
+   "n4",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "What residue mod 3 does a counter starting at 20 keep under moves +3 or −6?",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : ∀ n : ℤ, Relation.ReflTransGen (fun a b : ℤ => b = a + 3 ∨ b = a - 6) 20 n → n % 3 = 2 := by\n  intro n h1\n  induction h1 with\n  | refl => norm_num\n  | tail _ h2 h3 => rcases h2 with rfl | rfl <;> omega",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ n : ℤ, Relation.ReflTransGen (fun a b : ℤ => b = a + 3 ∨ b = a - 6) 20 n → n % 3 = v1) → v1 = 2 := by\n  intro v1 h\n  exact (h 20 Relation.ReflTransGen.refl).symm.trans (t 20 Relation.ReflTransGen.refl)\ntheorem ht : type_of% (fun v1 => ∀ n : ℤ, Relation.ReflTransGen (fun a b : ℤ => b = a + 3 ∨ b = a - 6) 20 n → n % 3 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "17.6",
+  "lane": "symmetric_substitution",
+  "seed": 1,
+  "op": "reciprocal_square_sum",
+  "refs": [
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "$x+1/x=7$. Choose the substitution opening and carry it out: find $x^2+1/x^2$.",
+  "holes": [
+   "47"
+  ],
+  "body": "import Mathlib\ntheorem t (x : ℝ) (h1 : x + 1 / x = 7) : x ^ 2 + 1 / x ^ 2 = 47 := by\n  have h2 : x ≠ 0 := by\n    rintro rfl\n    norm_num at h1\n  have h3 : x ^ 2 + 1 / x ^ 2 = (x + 1 / x) ^ 2 - 2 := by\n    field_simp\n    ring\n  rw [h3, h1]\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (x : ℝ) (h1 : x + 1 / x = 7), x ^ 2 + 1 / x ^ 2 = v1) → v1 = 47 := by\n  intro v1 h\n  have h1 : (7 + √45) / 2 + 1 / ((7 + √45) / 2) = 7 := by\n    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 45 by norm_num)\n    have h3 := Real.sqrt_nonneg 45\n    field_simp\n    nlinarith\n  exact (h _ h1).symm.trans (t _ h1)\ntheorem ht : type_of% (fun v1 => ∀ (x : ℝ) (h1 : x + 1 / x = 7), x ^ 2 + 1 / x ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "47"
+  ]
+ },
+ {
+  "stage": "17.6",
+  "lane": "symmetric_substitution",
+  "seed": 3,
+  "op": "reciprocal_square_sum",
+  "refs": [
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute $x^2+1/x^2$ from $x+1/x=10$ after choosing the substitution.",
+  "holes": [
+   "98"
+  ],
+  "body": "import Mathlib\ntheorem t (x : ℝ) (h1 : x + 1 / x = 10) : x ^ 2 + 1 / x ^ 2 = 98 := by\n  have h2 : x ≠ 0 := by\n    rintro rfl\n    norm_num at h1\n  have h3 : x ^ 2 + 1 / x ^ 2 = (x + 1 / x) ^ 2 - 2 := by\n    field_simp\n    ring\n  rw [h3, h1]\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (x : ℝ) (h1 : x + 1 / x = 10), x ^ 2 + 1 / x ^ 2 = v1) → v1 = 98 := by\n  intro v1 h\n  have h1 : (10 + √96) / 2 + 1 / ((10 + √96) / 2) = 10 := by\n    have h2 := Real.sq_sqrt (show (0 : ℝ) ≤ 96 by norm_num)\n    have h3 := Real.sqrt_nonneg 96\n    field_simp\n    nlinarith\n  exact (h _ h1).symm.trans (t _ h1)\ntheorem ht : type_of% (fun v1 => ∀ (x : ℝ) (h1 : x + 1 / x = 10), x ^ 2 + 1 / x ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "98"
+  ]
+ },
+ {
+  "stage": "17.6",
+  "lane": "inner_substitution",
+  "seed": 5,
+  "op": "quadratic_roots",
+  "refs": [
+   "m1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Solve $(x − 100)^2 − 22(x − 100) + 120=0$ — pick the substitution route and list every $x$.",
+  "holes": [
+   "{110, 112}"
+  ],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | (x - 100) ^ 2 - 22 * (x - 100) + 120 = 0} = {110, 112} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x - 110) * (x - 112) = 0 := by linear_combination h1\n    rcases mul_eq_zero.1 h2 with h3 | h3\n    · left; linarith\n    · right; linarith\n  · rintro (rfl | rfl) <;> norm_num",
+  "extra": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | (x - 100) ^ 2 - 22 * (x - 100) + 120 = 0} = v1) → v1 = {110, 112} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | (x - 100) ^ 2 - 22 * (x - 100) + 120 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{110, 112}"
+  ]
+ },
+ {
+  "stage": "17.6",
+  "lane": "inner_substitution",
+  "seed": 7,
+  "op": "quadratic_roots",
+  "refs": [
+   "m2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "List the solutions $x$ of $(x + 10)^2 − 14(x + 10) + 24=0$ after choosing the substitution.",
+  "holes": [
+   "{-8, 2}"
+  ],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | (x + 10) ^ 2 - 14 * (x + 10) + 24 = 0} = {-8, 2} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x + 8) * (x - 2) = 0 := by linear_combination h1\n    rcases mul_eq_zero.1 h2 with h3 | h3\n    · left; linarith\n    · right; linarith\n  · rintro (rfl | rfl) <;> norm_num",
+  "extra": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | (x + 10) ^ 2 - 14 * (x + 10) + 24 = 0} = v1) → v1 = {-8, 2} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | (x + 10) ^ 2 - 14 * (x + 10) + 24 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{-8, 2}"
+  ]
+ },
+ {
+  "stage": "17.7",
+  "lane": "crt",
+  "seed": 5,
+  "op": "crt_least",
+  "refs": [
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Name the theorem and find the least $x\\ge 0$ with $x\\equiv 0\\pmod 8$, $x\\equiv 7\\pmod 9$.",
+  "holes": [
+   "16"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {x : ℕ | x % 8 = 0 ∧ x % 9 = 7} 16 := by\n  refine ⟨by norm_num, ?_⟩\n  intro x h1\n  simp only [Set.mem_setOf_eq] at h1\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {x : ℕ | x % 8 = 0 ∧ x % 9 = 7} v1) → v1 = 16 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {x : ℕ | x % 8 = 0 ∧ x % 9 = 7} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16"
+  ]
+ },
+ {
+  "stage": "17.7",
+  "lane": "am_gm",
+  "seed": 7,
+  "op": "reciprocal_sum_min",
+  "refs": [
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "$x>0$. Recognize the theorem and compute $\\min\\,(144/x+x)$.",
+  "holes": [
+   "24"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 144 / x + x} 24 := by\n  refine ⟨⟨12, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, rfl⟩\n  field_simp\n  nlinarith [sq_nonneg (x - 12)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 144 / x + x} v1) → v1 = 24 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 144 / x + x} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "24"
+  ]
+ },
+ {
+  "stage": "17.7",
+  "lane": "am_gm",
+  "seed": 12,
+  "op": "reciprocal_sum_min",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Recognize the inequality and compute the minimum of $2,500/x+x$ for $x>0$.",
+  "holes": [
+   "100"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 2500 / x + x} 100 := by\n  refine ⟨⟨50, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, rfl⟩\n  field_simp\n  nlinarith [sq_nonneg (x - 50)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 2500 / x + x} v1) → v1 = 100 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 2500 / x + x} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100"
+  ]
+ },
+ {
+  "stage": "17.7",
+  "lane": "crt",
+  "seed": 48,
+  "op": "crt_least",
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Which theorem merges $x\\equiv 4\\pmod 7$, $x\\equiv 8\\pmod 9$? Give the least $x\\ge 0$.",
+  "holes": [
+   "53"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {x : ℕ | x % 7 = 4 ∧ x % 9 = 8} 53 := by\n  refine ⟨by norm_num, ?_⟩\n  intro x h1\n  simp only [Set.mem_setOf_eq] at h1\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ), (IsLeast {x : ℕ | x % 7 = 4 ∧ x % 9 = 8} v1) → v1 = 53 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {x : ℕ | x % 7 = 4 ∧ x % 9 = 8} v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "53"
+  ]
+ },
+ {
+  "stage": "17.8",
+  "lane": "edge",
+  "seed": 1,
+  "op": "reciprocal_sum_min",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Minimize $1/x+x$ over $x>0$ using the theorem whose preconditions hold; give the value.",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 1 / x + x} 2 := by\n  refine ⟨⟨1, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, rfl⟩\n  field_simp\n  nlinarith [sq_nonneg (x - 1)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 1 / x + x} v1) → v1 = 2 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 1 / x + x} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2"
+  ]
+ },
+ {
+  "stage": "17.8",
+  "lane": "core",
+  "seed": 2,
+  "op": "reciprocal_sum_min",
+  "refs": [
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "For $x>0$, minimize $4/x+x$. Jensen needs a convexity check you have not done — carry out the legal opening.",
+  "holes": [
+   "4"
+  ],
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 4 / x + x} 4 := by\n  refine ⟨⟨2, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, rfl⟩\n  field_simp\n  nlinarith [sq_nonneg (x - 2)]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 4 / x + x} v1) → v1 = 4 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℝ | ∃ x : ℝ, 0 < x ∧ v = 4 / x + x} v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "17.9",
+  "lane": "edge",
+  "seed": 1,
+  "op": "degenerate_linear",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Solve $(a-10)x=-20$ for $a=0$; state the degenerate $a$ if it fails.",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | (0 - 10) * x = -20} = {2} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor <;> intro h1 <;> linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), ({x : ℝ | (0 - 10) * x = -20} = {v1}) → v1 = 2 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {x : ℝ | (0 - 10) * x = -20} = {v1}) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ ({x : ℝ | (0 - 10) * x = -20} = ∅) := by\n  intro h\n  rw [t] at h\n  exact Set.singleton_ne_empty _ h",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "{2"
+  ]
+ },
+ {
+  "stage": "17.9",
+  "lane": "core",
+  "seed": 2,
+  "op": "degenerate_linear",
+  "refs": [
+   "n2",
+   "n3",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "For $a=1$, solve $(a-2)x=-2$ and give $x$ (or `none` when degenerate).",
+  "holes": [
+   "2"
+  ],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | (1 - 2) * x = -2} = {2} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor <;> intro h1 <;> linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), ({x : ℝ | (1 - 2) * x = -2} = {v1}) → v1 = 2 := by\n  intro v1 h\n  exact Set.singleton_eq_singleton_iff.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {x : ℝ | (1 - 2) * x = -2} = {v1}) = (ℝ → Prop) := rfl\ntheorem r1 : ¬ ({x : ℝ | (1 - 2) * x = -2} = ∅) := by\n  intro h\n  rw [t] at h\n  exact Set.singleton_ne_empty _ h",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "{2"
+  ]
+ },
+ {
+  "stage": "17.9",
+  "lane": "edge",
+  "seed": 22,
+  "op": "degenerate_linear",
+  "refs": [
+   "n1",
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "none",
+  "question": "Report $x$ solving $(a-3)x=100$ with $a=3$, rejecting a blind divide.",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | (3 - 3) * x = 100} = ∅ := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]\n  intro h1\n  linarith",
+  "extra": "theorem rv : ¬ (∃ (v1 : ℝ), {x : ℝ | (3 - 3) * x = 100} = {v1}) := by\n  rintro ⟨v1, h⟩\n  rw [t] at h\n  exact Set.singleton_ne_empty v1 h.symm\ntheorem htrv : type_of% (fun v1 => {x : ℝ | (3 - 3) * x = 100} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∅"
+  ]
+ },
+ {
+  "stage": "17.9",
+  "lane": "edge",
+  "seed": 143,
+  "op": "degenerate_linear",
+  "refs": [
+   "n2",
+   "n3",
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "none",
+  "question": "For $a=2$, solve $(a-2)x=12$ and give $x$ (or `none` when degenerate).",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | (2 - 2) * x = 12} = ∅ := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]\n  intro h1\n  linarith",
+  "extra": "theorem rv : ¬ (∃ (v1 : ℝ), {x : ℝ | (2 - 2) * x = 12} = {v1}) := by\n  rintro ⟨v1, h⟩\n  rw [t] at h\n  exact Set.singleton_ne_empty v1 h.symm\ntheorem htrv : type_of% (fun v1 => {x : ℝ | (2 - 2) * x = 12} = {v1}) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∅"
+  ]
+ },
+ {
+  "stage": "18.1",
+  "lane": "extract_square_gap",
+  "seed": 1,
+  "op": "square_gap",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Extract the claim atoms for the square-gap statement with $a=2$, $b=4$; instantiate $a^2+b^2-2ab$.",
+  "holes": [
+   "4"
+  ],
+  "body": "import Mathlib\ntheorem t : (2 : ℤ) ^ 2 + 4 ^ 2 - 2 * 2 * 4 = 4 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((2 : ℤ) ^ 2 + 4 ^ 2 - 2 * 2 * 4 = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (2 : ℤ) ^ 2 + 4 ^ 2 - 2 * 2 * 4 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "18.1",
+  "lane": "extract_diff_of_squares",
+  "seed": 2,
+  "op": "difference_of_squares",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Given $a+b=4$, $a-b=2$: list the formal claims, then instantiate $a^2-b^2$.",
+  "holes": [
+   "8"
+  ],
+  "body": "import Mathlib\ntheorem t (a b : ℝ) (h1 : a + b = 4) (h2 : a - b = 2) : a ^ 2 - b ^ 2 = 8 := by\n  have h3 : a ^ 2 - b ^ 2 = (a + b) * (a - b) := by ring\n  rw [h3, h1, h2]\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (a b : ℝ) (h1 : a + b = 4) (h2 : a - b = 2), a ^ 2 - b ^ 2 = v1) → v1 = 8 := by\n  intro v1 h\n  exact (h 3 1 (by norm_num) (by norm_num)).symm.trans (t 3 1 (by norm_num) (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (a b : ℝ) (h1 : a + b = 4) (h2 : a - b = 2), a ^ 2 - b ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "stage": "18.1",
+  "lane": "extract_affine_claim",
+  "seed": 5,
+  "op": "affine_value",
+  "refs": [
+   "m1",
+   "m2"
+  ],
+  "declare": {
+   "functions": [
+    "f"
+   ]
+  },
+  "outcome": "(value)",
+  "question": "Extract the claim atoms for $f(x)=3x+99$ at $x=50$; instantiate $f(50)$.",
+  "holes": [
+   "249"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 3 * x + 99) : f 50 = 249 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 3 * x + 99), f 50 = v1) → v1 = 249 := by\n  intro v1 h\n  exact (h (fun x => 3 * x + 99) fun x => rfl).symm.trans (t (fun x => 3 * x + 99) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 3 * x + 99), f 50 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "249"
+  ]
+ },
+ {
+  "stage": "18.1",
+  "lane": "extract_product_sum",
+  "seed": 9,
+  "op": "sum_product_square_sum",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "If $a+b=20$ and $ab=4$, name the claims and instantiate $a^2+b^2$.",
+  "holes": [
+   "392"
+  ],
+  "body": "import Mathlib\ntheorem t (a b : ℝ) (h1 : a + b = 20) (h2 : a * b = 4) : a ^ 2 + b ^ 2 = 392 := by\n  have h3 : a ^ 2 + b ^ 2 = (a + b) ^ 2 - 2 * (a * b) := by ring\n  rw [h3, h1, h2]\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (a b : ℝ) (h1 : a + b = 20) (h2 : a * b = 4), a ^ 2 + b ^ 2 = v1) → v1 = 392 := by\n  intro v1 h\n  have h1 := Real.sq_sqrt (show (0 : ℝ) ≤ 384 by norm_num)\n  have h2 : ((20 + √384) / 2) + ((20 - √384) / 2) = 20 := by ring\n  have h3 : ((20 + √384) / 2) * ((20 - √384) / 2) = 4 := by linear_combination -h1 / 4\n  exact (h _ _ h2 h3).symm.trans (t _ _ h2 h3)\ntheorem ht : type_of% (fun v1 => ∀ (a b : ℝ) (h1 : a + b = 20) (h2 : a * b = 4), a ^ 2 + b ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "392"
+  ]
+ },
+ {
+  "stage": "18.1",
+  "lane": "extract_affine_claim",
+  "seed": 16,
+  "op": "affine_value",
+  "refs": [
+   "m2",
+   "m1"
+  ],
+  "declare": {
+   "functions": [
+    "f"
+   ]
+  },
+  "outcome": "(value)",
+  "question": "List the claim atoms behind $f(2)$ when $f(x)=7x$.",
+  "holes": [
+   "14"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 7 * x) : f 2 = 14 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 7 * x), f 2 = v1) → v1 = 14 := by\n  intro v1 h\n  exact (h (fun x => 7 * x) fun x => rfl).symm.trans (t (fun x => 7 * x) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 7 * x), f 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "14"
+  ]
+ },
+ {
+  "stage": "18.1",
+  "lane": "extract_square_gap",
+  "seed": 18,
+  "op": "square_gap",
+  "refs": [
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Formalize $a^2+b^2\\ge 2ab$ at $a=2$, $b=7$ into claims and give the gap value.",
+  "holes": [
+   "25"
+  ],
+  "body": "import Mathlib\ntheorem t : (2 : ℤ) ^ 2 + 7 ^ 2 - 2 * 2 * 7 = 25 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((2 : ℤ) ^ 2 + 7 ^ 2 - 2 * 2 * 7 = v1) → v1 = 25 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (2 : ℤ) ^ 2 + 7 ^ 2 - 2 * 2 * 7 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "18.11",
+  "lane": "core",
+  "seed": 1,
+  "op": "square_gap",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Given $a=13$, $b=1$ (positive), compute the exact square gap.",
+  "holes": [
+   "144"
+  ],
+  "body": "import Mathlib\ntheorem t : (13 : ℤ) ^ 2 + 1 ^ 2 - 2 * 13 * 1 = 144 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((13 : ℤ) ^ 2 + 1 ^ 2 - 2 * 13 * 1 = v1) → v1 = 144 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (13 : ℤ) ^ 2 + 1 ^ 2 - 2 * 13 * 1 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "144"
+  ]
+ },
+ {
+  "stage": "18.11",
+  "lane": "core",
+  "seed": 4,
+  "op": "square_gap_square",
+  "refs": [
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Certify the exact gap $(a-b)^2$ for $a=7$, $b=1$; compute the exact square gap.",
+  "holes": [
+   "36"
+  ],
+  "body": "import Mathlib\ntheorem t : ((7 : ℤ) - 1) ^ 2 = 36 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), (((7 : ℤ) - 1) ^ 2 = v1) → v1 = 36 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((7 : ℤ) - 1) ^ 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "36"
+  ]
+ },
+ {
+  "stage": "18.13",
+  "lane": "core",
+  "seed": 1,
+  "op": "origin_distance_sq",
+  "refs": [
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Repair the dependency by proving $AB^2$ for $B=(12,4)$ (anchor origin).",
+  "holes": [
+   "160"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[12, 4] ^ 2 = 160 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[12, 4] ^ 2 = v1) → v1 = 160 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[12, 4] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "160"
+  ]
+ },
+ {
+  "stage": "18.13",
+  "lane": "core",
+  "seed": 3,
+  "op": "origin_distance_sq",
+  "refs": [
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute the squared-distance leaf for $A=(0,0)$, $B=(12,24)$ before the theorem step.",
+  "holes": [
+   "720"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[12, 24] ^ 2 = 720 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[12, 24] ^ 2 = v1) → v1 = 720 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[12, 24] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "720"
+  ]
+ },
+ {
+  "stage": "18.13",
+  "lane": "core",
+  "seed": 6,
+  "op": "origin_distance_sq",
+  "refs": [
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Certify the coordinate predicate $AB^2$ for $A=(0,0)$, $B=(9,7)$.",
+  "holes": [
+   "130"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[9, 7] ^ 2 = 130 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[9, 7] ^ 2 = v1) → v1 = 130 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[9, 7] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "130"
+  ]
+ },
+ {
+  "stage": "18.15",
+  "lane": "edge",
+  "seed": 1,
+  "op": "linear_lower_bound",
+  "refs": [
+   "m1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Normalize $ 3x-30 \\ge 0$ over the integers to Lean-shaped atoms and solve for the bound on $x$.",
+  "holes": [
+   "10"
+  ],
+  "body": "import Mathlib\ntheorem t : {x : ℤ | 0 ≤ 3 * x - 30} = Set.Ici 10 := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_Ici]\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℤ), ({x : ℤ | 0 ≤ 3 * x - 30} = Set.Ici v1) → v1 = 10 := by\n  intro v1 h\n  exact Set.Ici_inj.1 (h.symm.trans t)\ntheorem ht : type_of% (fun v1 => {x : ℤ | 0 ≤ 3 * x - 30} = Set.Ici v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "10"
+  ]
+ },
+ {
+  "stage": "18.3",
+  "lane": "normalize_integer_domain_goal",
+  "seed": 1,
+  "op": "affine_value",
+  "refs": [
+   "m1",
+   "m2"
+  ],
+  "declare": {
+   "functions": [
+    "f"
+   ]
+  },
+  "outcome": "(value)",
+  "question": "Normalize the givens and goal for evaluating $f(x)=10x-10$ at x=10, and give $f(10)$.",
+  "holes": [
+   "90"
+  ],
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 10 * x - 10) : f 10 = 90 := by\n  norm_num [h1]",
+  "extra": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 10 * x - 10), f 10 = v1) → v1 = 90 := by\n  intro v1 h\n  exact (h (fun x => 10 * x - 10) fun x => rfl).symm.trans (t (fun x => 10 * x - 10) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = 10 * x - 10), f 10 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "90"
+  ]
+ },
+ {
+  "stage": "18.4",
+  "lane": "verify_equality_gap_leaf",
+  "seed": 1,
+  "op": "square_gap",
+  "refs": [
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute the square gap $a^2+b^2-2ab$ for $a=99$, $b=99$ and verify the leaf.",
+  "holes": [
+   "0"
+  ],
+  "body": "import Mathlib\ntheorem t : (99 : ℤ) ^ 2 + 99 ^ 2 - 2 * 99 * 99 = 0 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((99 : ℤ) ^ 2 + 99 ^ 2 - 2 * 99 * 99 = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (99 : ℤ) ^ 2 + 99 ^ 2 - 2 * 99 * 99 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "18.4",
+  "lane": "verify_inequality_gap_leaf",
+  "seed": 2,
+  "op": "square_gap_square",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "For $a=1$, $b=1$, compute $(a-b)^2$ and check the nonnegative-square leaf.",
+  "holes": [
+   "0"
+  ],
+  "body": "import Mathlib\ntheorem t : ((1 : ℤ) - 1) ^ 2 = 0 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), (((1 : ℤ) - 1) ^ 2 = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((1 : ℤ) - 1) ^ 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "18.4",
+  "lane": "verify_equality_gap_leaf",
+  "seed": 8,
+  "op": "square_gap",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Verify the square-gap proof leaf for $a=9$, $b=9$; report the gap.",
+  "holes": [
+   "0"
+  ],
+  "body": "import Mathlib\ntheorem t : (9 : ℤ) ^ 2 + 9 ^ 2 - 2 * 9 * 9 = 0 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((9 : ℤ) ^ 2 + 9 ^ 2 - 2 * 9 * 9 = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (9 : ℤ) ^ 2 + 9 ^ 2 - 2 * 9 * 9 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "18.5",
+  "lane": "verify_axis_distance_leaf",
+  "seed": 1,
+  "op": "origin_distance_sq",
+  "refs": [
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "For $A=(0,0)$ and $B=(10,0)$, compute the squared distance leaf.",
+  "holes": [
+   "100"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[10, 0] ^ 2 = 100 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[10, 0] ^ 2 = v1) → v1 = 100 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[10, 0] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "100"
+  ]
+ },
+ {
+  "stage": "18.5",
+  "lane": "verify_axis_distance_leaf",
+  "seed": 4,
+  "op": "origin_distance_sq",
+  "refs": [
+   "n4",
+   "n5"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Compute $AB^2$ for the segment from $(0,0)$ to $(4,0)$.",
+  "holes": [
+   "16"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[4, 0] ^ 2 = 16 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[4, 0] ^ 2 = v1) → v1 = 16 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[4, 0] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16"
+  ]
+ },
+ {
+  "stage": "18.5",
+  "lane": "verify_distance_leaf",
+  "seed": 10,
+  "op": "origin_distance_sq",
+  "refs": [
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Verify the metric leaf $AB^2$ for $B=(9,99)$ anchored at the origin.",
+  "holes": [
+   "9882"
+  ],
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[9, 99] ^ 2 = 9882 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two]",
+  "extra": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[9, 99] ^ 2 = v1) → v1 = 9882 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) !₂[9, 99] ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9882"
+  ]
+ },
+ {
+  "stage": "18.6",
+  "lane": "residue_table_contradiction",
+  "seed": 1,
+  "op": "square_residue_obstruction",
+  "refs": [
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Refute $x^2\\equiv 2\\pmod 9$ via the complete square-residue table mod 9.",
+  "holes": [
+   "{0, 1, 4, 7}"
+  ],
+  "body": "import Mathlib\ntheorem t : (Finset.range 9).image (fun n : ℕ => n ^ 2 % 9) = {0, 1, 4, 7} ∧ ∀ x : ZMod 9, x ^ 2 ≠ 2 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "extra": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 9).image (fun n : ℕ => n ^ 2 % 9) = v1 ∧ ∀ x : ZMod 9, x ^ 2 ≠ 2) → v1 = {0, 1, 4, 7} := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (Finset.range 9).image (fun n : ℕ => n ^ 2 % 9) = v1 ∧ ∀ x : ZMod 9, x ^ 2 ≠ 2) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 1, 4, 7}"
+  ]
+ },
+ {
+  "stage": "18.6",
+  "lane": "modular_contradiction_skeleton",
+  "seed": 6,
+  "op": "square_residue_obstruction",
+  "refs": [
+   "n3",
+   "n4"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Which residues mod 8 are integer squares? Certify $x^2\\equiv 5\\pmod 8$ is impossible.",
+  "holes": [
+   "{0, 1, 4}"
+  ],
+  "body": "import Mathlib\ntheorem t : (Finset.range 8).image (fun n : ℕ => n ^ 2 % 8) = {0, 1, 4} ∧ ∀ x : ZMod 8, x ^ 2 ≠ 5 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "extra": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 8).image (fun n : ℕ => n ^ 2 % 8) = v1 ∧ ∀ x : ZMod 8, x ^ 2 ≠ 5) → v1 = {0, 1, 4} := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (Finset.range 8).image (fun n : ℕ => n ^ 2 % 8) = v1 ∧ ∀ x : ZMod 8, x ^ 2 ≠ 5) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 1, 4}"
+  ]
+ },
+ {
+  "stage": "18.6",
+  "lane": "modular_contradiction_skeleton",
+  "seed": 10,
+  "op": "square_residue_obstruction",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Structure the proof by contradiction for square residue 6 mod 8 and list the residues.",
+  "holes": [
+   "{0, 1, 4}"
+  ],
+  "body": "import Mathlib\ntheorem t : (Finset.range 8).image (fun n : ℕ => n ^ 2 % 8) = {0, 1, 4} ∧ ∀ x : ZMod 8, x ^ 2 ≠ 6 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩",
+  "extra": "theorem u : ∀ (v1 : Finset ℕ), ((Finset.range 8).image (fun n : ℕ => n ^ 2 % 8) = v1 ∧ ∀ x : ZMod 8, x ^ 2 ≠ 6) → v1 = {0, 1, 4} := by\n  intro v1 h\n  exact h.1.symm.trans t.1\ntheorem ht : type_of% (fun v1 => (Finset.range 8).image (fun n : ℕ => n ^ 2 % 8) = v1 ∧ ∀ x : ZMod 8, x ^ 2 ≠ 6) = ((Finset ℕ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{0, 1, 4}"
+  ]
+ },
+ {
+  "stage": "18.8",
+  "lane": "assemble_branch_leaf_proof",
+  "seed": 1,
+  "op": "square_gap",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Assemble the checked square-gap leaf for $a=9$, $b=6$ and report the certified gap.",
+  "holes": [
+   "9"
+  ],
+  "body": "import Mathlib\ntheorem t : (9 : ℤ) ^ 2 + 6 ^ 2 - 2 * 9 * 6 = 9 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((9 : ℤ) ^ 2 + 6 ^ 2 - 2 * 9 * 6 = v1) → v1 = 9 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (9 : ℤ) ^ 2 + 6 ^ 2 - 2 * 9 * 6 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9"
+  ]
+ },
+ {
+  "stage": "18.8",
+  "lane": "assemble_branch_leaf_proof",
+  "seed": 8,
+  "op": "square_gap_square",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "From the verified leaf, assemble the proof for $a=26$, $b=25$; give $(a-b)^2$.",
+  "holes": [
+   "1"
+  ],
+  "body": "import Mathlib\ntheorem t : ((26 : ℤ) - 25) ^ 2 = 1 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), (((26 : ℤ) - 25) ^ 2 = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((26 : ℤ) - 25) ^ 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "18.9",
+  "lane": "edge",
+  "seed": 1,
+  "op": "cyclic_opposite_angle",
+  "refs": [
+   "n1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Given cyclic $ABCD$ with $\\angle A=15^\\circ$, compute the supplementary opposite angle $\\angle C$.",
+  "holes": [
+   "165"
+  ],
+  "body": "import Mathlib\nopen EuclideanGeometry Real\ntheorem t (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 15 * π / 180) : ∠ B C D = 165 * π / 180 := by\n  have h5 : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 2)) = 2) := ⟨by simp⟩\n  have h6 : Module.Oriented ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2) := ⟨(EuclideanSpace.basisFun _ ℝ).toBasis.orientation⟩\n  have h7 : A ≠ B := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_right] at h4\n    nlinarith [Real.pi_pos]\n  have h8 : A ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.angle_self_left] at h4\n    nlinarith [Real.pi_pos]\n  have h9 : (∡ B A D).sign ≠ 0 := by\n    rw [Real.Angle.sign_ne_zero_iff, EuclideanGeometry.oangle_ne_zero_and_ne_pi_iff_affineIndependent]\n    exact (h1.subset (by intro x; simp; tauto)).affineIndependent_of_ne h7.symm h3.left_ne_right h8\n  have h10 := h2.oangle_sign_eq_of_sbtw h3\n  have h11 := h2.symm.oangle_sign_eq_of_sbtw h3\n  have h12 : C ≠ B := by\n    rintro rfl\n    rw [EuclideanGeometry.oangle_self_right, Real.Angle.sign_zero, EuclideanGeometry.oangle_rotate_sign] at h10\n    exact h9 h10\n  have h13 : C ≠ D := by\n    rintro rfl\n    rw [EuclideanGeometry.oangle_self_left, Real.Angle.sign_zero, EuclideanGeometry.oangle_rev, Real.Angle.sign_neg] at h11\n    revert h9 h11\n    cases (∡ B A C).sign <;> decide +kernel\n  have h14 : (2 : ℤ) • ∡ B C D = (2 : ℤ) • ∡ B A D :=\n    (h1.subset (by intro x; simp; tauto) : EuclideanGeometry.Cospherical {B, C, A, D}).two_zsmul_oangle_eq h12 h13 h7 h8\n  have h15 : (∡ B C D).sign = -(∡ B A D).sign := by\n    rw [← EuclideanGeometry.oangle_rotate_sign B C D, h11, ← EuclideanGeometry.oangle_rotate_sign C A B,\n      ← EuclideanGeometry.oangle_rotate_sign A B C, EuclideanGeometry.oangle_rev A C B, Real.Angle.sign_neg, ← h10,\n      EuclideanGeometry.oangle_rotate_sign B A D]\n  have h16 := EuclideanGeometry.cos_oangle_eq_cos_angle h12.symm h13.symm\n  rw [Real.Angle.eq_add_pi_of_two_zsmul_eq_of_sign_eq_neg _ _ h14 h15 h9, Real.Angle.cos_add_pi,\n    EuclideanGeometry.cos_oangle_eq_cos_angle h7.symm h8.symm, EuclideanGeometry.angle_comm, h4, ← Real.cos_pi_sub] at h16\n  have h17 := Real.injOn_cos ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩ ⟨EuclideanGeometry.angle_nonneg B C D, EuclideanGeometry.angle_le_pi B C D⟩ h16\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 15 * π / 180), ∠ B C D = v1 * π / 180) → v1 = 165 := by\n  intro v1 h\n  have h1 : ∀ x : ℝ, 0 < x → x < π / 2 → ∃ A B C D P : EuclideanSpace ℝ (Fin 2), EuclideanGeometry.Cospherical {A, B, C, D} ∧ Sbtw ℝ A P C ∧ Sbtw ℝ B P D ∧ ∠ D A B = 2 * x := by\n    intro x h2 h3\n    have h4 : 0 < Real.cos x := Real.cos_pos_of_mem_Ioo ⟨by linarith, h3⟩\n    have h5 : 0 < Real.sin x := Real.sin_pos_of_pos_of_lt_pi h2 (by linarith)\n    have h6 := Real.sin_sq_add_cos_sq x\n    refine ⟨0, (2 * Real.cos x) • !₂[Real.cos x, Real.sin x], !₂[2, 0], (2 * Real.cos x) • !₂[Real.cos (-x), Real.sin (-x)], !₂[2 * Real.cos x ^ 2, 0], ⟨!₂[1, 0], 1, ?_⟩, ⟨⟨Real.cos x ^ 2, ⟨by positivity, by nlinarith⟩, ?_⟩, ?_, ?_⟩, ⟨⟨1 / 2, ⟨by norm_num, by norm_num⟩, ?_⟩, ?_, ?_⟩, ?_⟩\n    · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n      rintro p (rfl | rfl | rfl | rfl) <;> simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_eq_one] <;> nlinarith\n    · ext i; fin_cases i <;> simp [AffineMap.lineMap_apply]; ring\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h7; simp at h8; nlinarith\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · ext i; fin_cases i <;> simp [AffineMap.lineMap_apply] <;> ring\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · intro h7; have h8 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) h7; simp at h8; rcases h8 with h8 | h8 <;> nlinarith\n    · rw [EuclideanGeometry.angle, vsub_eq_sub, vsub_eq_sub, sub_zero, sub_zero, InnerProductGeometry.angle_smul_left_of_pos _ _ (by positivity), InnerProductGeometry.angle_smul_right_of_pos _ _ (by positivity), InnerProductGeometry.angle]\n      simp [EuclideanSpace.norm_eq, PiLp.inner_apply, Fin.sum_univ_two]\n      rw [← sub_eq_add_neg, ← Real.cos_add, ← two_mul]\n      exact Real.arccos_cos (by linarith) (by linarith)\n  obtain ⟨A, B, C, D, P, h2, h3, h4, h5⟩ := h1 (15 * π / 360) (by positivity) (by linarith [Real.pi_pos])\n  have h6 : ∠ D A B = 15 * π / 180 := by rw [h5]; ring\n  have h7 := (h _ _ _ _ _ h2 h3 h4 h6).symm.trans (t _ _ _ _ _ h2 h3 h4 h6)\n  nlinarith [Real.pi_pos]\ntheorem ht : type_of% (fun v1 => ∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : ∠ D A B = 15 * π / 180), ∠ B C D = v1 * π / 180) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "165"
+  ]
+ },
+ {
+  "stage": "17.1",
+  "lane": "exact_solve",
+  "seed": 1,
+  "op": "quadratic_roots",
+  "refs": [
+   "m1"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Decide the opening — exact solve or completing-square bound — for $x^2 − 2x + 1=0$, and carry it out: give $x$.",
+  "holes": [
+   "{1}"
+  ],
+  "body": "import Mathlib\ntheorem t : {x : ℝ | x ^ 2 - 2 * x + 1 = 0} = {1} := by\n  ext x\n  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]\n  constructor\n  · intro h1\n    have h2 : (x - 1) * (x - 1) = 0 := by linear_combination h1\n    rcases mul_eq_zero.1 h2 with h3 | h3 <;> linarith\n  · rintro rfl\n    norm_num",
+  "extra": "theorem u : ∀ (v1 : Set ℝ), ({x : ℝ | x ^ 2 - 2 * x + 1 = 0} = v1) → v1 = {1} := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => {x : ℝ | x ^ 2 - 2 * x + 1 = 0} = v1) = ((Set ℝ) → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "{1}"
+  ]
+ },
+ {
+  "stage": "17.7",
+  "lane": "ptolemy",
+  "seed": 1,
+  "op": "ptolemy_diagonal",
+  "refs": [
+   "m2",
+   "m3",
+   "m4",
+   "m5",
+   "m6"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Recognize the theorem for cyclic $ABCD$ ($AB=30$, $CD=14$, $BC=30$, $DA=50$, $AC=48$) and compute $BD$.",
+  "holes": [
+   "40"
+  ],
+  "body": "import Mathlib\ntheorem t (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : dist A B = 30) (h5 : dist C D = 14) (h6 : dist B C = 30) (h7 : dist D A = 50) (h8 : dist A C = 48) : dist B D = 40 := by\n  have h9 := EuclideanGeometry.mul_dist_add_mul_dist_eq_mul_dist_of_cospherical h1 h2.angle₁₂₃_eq_pi h3.angle₁₂₃_eq_pi\n  rw [h4, h5, h6, h7, h8] at h9\n  linarith",
+  "extra": "theorem u : ∀ (v1 : ℝ), (∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : dist A B = 30) (h5 : dist C D = 14) (h6 : dist B C = 30) (h7 : dist D A = 50) (h8 : dist A C = 48), dist B D = v1) → v1 = 40 := by\n  intro v1 h\n  have h2 : ∀ a b c d : ℝ, dist !₂[a, b] !₂[c, d] = √((a - c) ^ 2 + (b - d) ^ 2) := by\n    intro a b c d; simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs]\n  have h3 : ∀ s r : ℝ, 0 ≤ r → s = r ^ 2 → √s = r := by\n    intro s r h4 h5; rw [h5, Real.sqrt_sq h4]\n  have h4 := h !₂[-24, -7] !₂[0, -25] !₂[24, -7] !₂[24, 7] !₂[27 / 2, -7]\n    ⟨!₂[0, 0], 25, by\n      simp only [Set.mem_insert_iff, Set.mem_singleton_iff]\n      rintro p (rfl | rfl | rfl | rfl) <;> rw [h2] <;> exact h3 _ _ (by norm_num) (by norm_num)⟩\n    ⟨⟨25 / 32, ⟨by norm_num, by norm_num⟩, by ext i; fin_cases i <;> norm_num [AffineMap.lineMap_apply]⟩, fun h5 => by have h6 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h5; norm_num at h6, fun h5 => by have h6 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h5; norm_num at h6⟩\n    ⟨⟨9 / 16, ⟨by norm_num, by norm_num⟩, by ext i; fin_cases i <;> norm_num [AffineMap.lineMap_apply]⟩, fun h5 => by have h6 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h5; norm_num at h6, fun h5 => by have h6 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) h5; norm_num at h6⟩\n    (by rw [h2]; exact h3 _ _ (by norm_num) (by norm_num)) (by rw [h2]; exact h3 _ _ (by norm_num) (by norm_num)) (by rw [h2]; exact h3 _ _ (by norm_num) (by norm_num)) (by rw [h2]; exact h3 _ _ (by norm_num) (by norm_num)) (by rw [h2]; exact h3 _ _ (by norm_num) (by norm_num))\n  rw [← h4, h2]\n  exact h3 _ _ (by norm_num) (by norm_num)\ntheorem ht : type_of% (fun v1 => ∀ (A B C D P : EuclideanSpace ℝ (Fin 2)) (h1 : EuclideanGeometry.Cospherical {A, B, C, D}) (h2 : Sbtw ℝ A P C) (h3 : Sbtw ℝ B P D) (h4 : dist A B = 30) (h5 : dist C D = 14) (h6 : dist B C = 30) (h7 : dist D A = 50) (h8 : dist A C = 48), dist B D = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "40"
+  ]
+ },
+ {
+  "stage": "18.12",
+  "lane": "core",
+  "seed": 1,
+  "op": "square_gap",
+  "refs": [
+   "n1",
+   "n2"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Given $a=13$, $b=1$ (positive), compute the gap $a^2+b^2-2ab$.",
+  "holes": [
+   "144"
+  ],
+  "body": "import Mathlib\ntheorem t : (13 : ℤ) ^ 2 + 1 ^ 2 - 2 * 13 * 1 = 144 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), ((13 : ℤ) ^ 2 + 1 ^ 2 - 2 * 13 * 1 = v1) → v1 = 144 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (13 : ℤ) ^ 2 + 1 ^ 2 - 2 * 13 * 1 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "144"
+  ]
+ },
+ {
+  "stage": "18.12",
+  "lane": "edge",
+  "seed": 5,
+  "op": "square_gap_square",
+  "refs": [
+   "n2",
+   "n3"
+  ],
+  "declare": {},
+  "outcome": "(value)",
+  "question": "Certify the exact gap $(a-b)^2$ for $a=100$, $b=1$; compute the gap.",
+  "holes": [
+   "9801"
+  ],
+  "body": "import Mathlib\ntheorem t : ((100 : ℤ) - 1) ^ 2 = 9801 := by\n  norm_num",
+  "extra": "theorem u : ∀ (v1 : ℤ), (((100 : ℤ) - 1) ^ 2 = v1) → v1 = 9801 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((100 : ℤ) - 1) ^ 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9801"
+  ]
+ }
+]

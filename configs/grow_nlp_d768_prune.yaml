@@ -1,0 +1,69 @@
+# MORPH d768 prelude-only seed — 50k NLP-continue-pretrain + PRUNE→COMPACT lifecycle.
+# "See how it behaves": single 20%-math-replay run (not the sweep) with math-tile protection,
+# gradual pruning to 25% density, then MORTAR carve/compact at 128-block (d768 d_ff=2048=128×16
+# is aligned → this seed CAN carve, unlike the d512 seed). Measures math gen_em decay + whether
+# protection preserves math through pruning+compaction.
+#
+#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/grow_seed_nlp.py --config-name grow_nlp_d768_prune
+
+seed:
+  ckpt: checkpoints/morph_seed_768_prelude/completed_stage_2_step_3001.migrated.pt  # graduated stage2 (AIME 1.0)
+  variant: d768                 # SEED_BUILD_KWARGS d768 (prelude-only n_coda=0, d_ff=2048)
+  vocab_map_dir: data/vocab_map/v1
+  full_vocab_size: 49169
+  compact_vocab_size: 3581
+
+nlp:
+  shard_dir: ${oc.env:MORPH_REPO}/data/pretok/owt   # set MORPH_REPO to the MORPH repo root
+  seq_len: 256
+
+math:
+  current_stage: 2              # mastered stage to replay
+  eval_stage: 2                 # skill we protect / measure
+  difficulty: 1.0
+
+replay:
+  fractions: [0.2]              # single run at the chosen 20% math replay (not the sweep)
+
+train:
+  batch_size: 16                # UPS: keep GPU well under saturation
+  lr: 1.0e-4
+  weight_decay: 0.01
+  betas: [0.9, 0.95]
+  warmup_steps: 200
+  max_steps: 50000              # the 50k prune→compact horizon
+  grad_clip: 1.0
+  log_every: 50
+
+eval:
+  eval_every: 1000              # ~50 gen_em points over the run
+  n_math_eval: 32
+  gen_max_tokens: 96
+  eval_at_start: true
+
+prune:
+  enabled: true
+  protect_frac: 0.20            # top-20% math-salient 128×128 blocks protected from pruning
+  freeze_protected: false       # protect from pruning but KEEP training them (not frozen)
+  calib_batches: 24             # math-only saliency map before pruning starts
+  prune_start: 2000             # let NLP+math settle + build saliency first
+  prune_interval: 500           # gradual: ~15 events × 500 = reach target ~step 9.5k (NOT a lobotomy)
+  prune_rate: 0.05              # 5% of blocks per event
+  target_density: 0.25          # prune to 25% density
+  blocking: 128                 # d768 d_ff=2048=128×16 aligned → 128-block prune + MORTAR carve
+  compact_step: 40000           # carve/compact after pruning long-stable; 10k steps post-carve to settle
+
+wandb:
+  project: olympiad-ai
+  entity: null
+  mode: online
+  tags: [morph-seed, grow, nlp-forgetting, prune, compact, d768, prelude-only, cayley-fix]
+
+device: cuda
+seed_rng: 0
+
+hydra:
+  job:
+    chdir: false
+  run:
+    dir: outputs/grow_nlp/${now:%Y-%m-%d_%H-%M-%S}

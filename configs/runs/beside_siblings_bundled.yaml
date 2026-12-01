@@ -1,0 +1,77 @@
+name: "beside_siblings_bundled"
+description: >-
+  SIB-BESIDE sibling stages (Spec 02 phase B): corrected siblings of defective
+  old lanes in bands 8, 15, 16, 23, 24-27 and 32 (old stages are never edited,
+  Maintainer ruling R1). One bundle per band. This fragment is NOT yet listed in any
+  `schedule_fragments` (configs/curriculum/stage1_joint_then_full*.yaml); wiring
+  it, and where in the band order it trains, is the orchestrator's decision.
+
+default_completion:
+  mode: "aime_accuracy"
+  consecutive_perfect_evals: 6
+  timeout_steps: 100000
+
+default_checkpoint:
+  mode: "interval"
+  interval_steps: 10000
+  save_optimizer: true
+  save_curriculum: true
+
+default_difficulty: 1
+mode: "mixed"
+exclude_from_lookback: ["1"]
+
+batch_size: 32
+learning_rate: 3.0e-3
+eval_every: 600
+
+stages:
+  - stage_id: "bundle.9.beside_siblings"
+    description: "Band 9 beside siblings: 9.10 (9.4 altitude claim), 9.11 (9.6 common height), 9.12 (9.5 correspondence), 9.13 (9.7 30-60-90), 9.14 (9.3 isosceles), 9.15 (9.1 angle sum), 9.16 (9.2 parallel converse)"
+    sample_stages: ["9.10", "9.11", "9.12", "9.13", "9.14", "9.15", "9.16"]
+    eval_stages: ["9.10", "9.11", "9.12", "9.13", "9.14", "9.15", "9.16"]
+
+  - stage_id: "bundle.8.beside_siblings"
+    description: "Band 8 beside siblings: 8.8 (8.1), 8.9 (8.2), 8.10 (8.5), 8.11 (8.7)"
+    sample_stages: ["8.8", "8.9", "8.10", "8.11"]
+    eval_stages: ["8.8", "8.9", "8.10", "8.11"]
+
+  - stage_id: "bundle.15.beside_siblings"
+    description: "Band 15 beside siblings: 15.19 (15.5 domino region)"
+    sample_stages: ["15.19"]
+    eval_stages: ["15.19"]
+
+  - stage_id: "bundle.32.beside_siblings"
+    description: "Band 32 beside siblings: 32.13 (32.11 span verdict)"
+    sample_stages: ["32.13"]
+    eval_stages: ["32.13"]
+
+  - stage_id: "bundle.24.beside_siblings"
+    description: "Band 24 beside siblings: 24.16 (24.12 area2 with A stated), 24.17 (24.1), 24.18 (24.3), 24.19 (24.4), 24.20 (24.5), 24.21 (24.7) wide-instance core"
+    sample_stages: ["24.16", "24.17", "24.18", "24.19", "24.20", "24.21"]
+    eval_stages: ["24.16", "24.17", "24.18", "24.19", "24.20", "24.21"]
+
+  - stage_id: "bundle.25.beside_siblings"
+    description: "Band 25 beside siblings: 25.16 (25.5 least composite witness), 25.17 (25.1), 25.18 (25.3), 25.19 (25.7), 25.20 (25.9) wide-instance core"
+    sample_stages: ["25.16", "25.17", "25.18", "25.19", "25.20"]
+    eval_stages: ["25.16", "25.17", "25.18", "25.19", "25.20"]
+
+  - stage_id: "bundle.26.beside_siblings"
+    description: "Band 26 beside siblings: 26.15 (26.14 smallest prime factor), 26.16 (26.11 Vieta roots), 26.17 (26.3) wide-instance core, 26.18 (26.12 root flip)"
+    sample_stages: ["26.15", "26.16", "26.17", "26.18"]
+    eval_stages: ["26.15", "26.16", "26.17", "26.18"]
+
+  - stage_id: "bundle.27.beside_siblings"
+    description: "Band 27 beside siblings: 27.16 (27.2 incidence verdicts)"
+    sample_stages: ["27.16"]
+    eval_stages: ["27.16"]
+
+  - stage_id: "bundle.23.beside_siblings"
+    description: "Band 23 beside siblings: 23.13 (23.3 drawn CRT systems), 23.14 (23.12 two-step compositions), 23.15 (23.2 non-coprime linear congruences)"
+    sample_stages: ["23.13", "23.14", "23.15"]
+    eval_stages: ["23.13", "23.14", "23.15"]
+
+  - stage_id: "bundle.16.beside_siblings"
+    description: "Band 16 beside siblings: 16.19 (16.17), 16.20 (16.13), 16.21 (16.14), 16.22 (16.11), 16.23 (16.9), 16.24 (16.15)"
+    sample_stages: ["16.19", "16.20", "16.21", "16.22", "16.23", "16.24"]
+    eval_stages: ["16.19", "16.20", "16.21", "16.22", "16.23", "16.24"]

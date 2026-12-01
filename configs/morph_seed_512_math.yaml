@@ -1,0 +1,131 @@
+# MORPH Seed — d=512, MORPH-Math run (curriculum stages 2.1 .. 10.9+).
+# Identical to morph_seed_512.yaml EXCEPT the compact vocab map: this run uses
+# data/vocab_map/v3 (V_c=13697), a strict superset of v2 that additionally covers
+# the stage-6 generators (added after v2's build) and deterministically enumerates
+# the algebra letter-triple product tail (5.9 formula-sub emits `x = Gar` for
+# `x = G × a × r`; random pool triples BPE-merge into rare tokens v2 lacked → the
+# 617k OOV crash). Rebuilt 2026-07-05; 0 OOV over 2.43M samples across stages 2-6.
+# Checkpoints trained under v2 must be migrated (see step_*_v3map.pt); v3⊇v2 so the
+# migration is function-preserving. (v1's V_c=3581 was the 8M seed; OOV'd at 3.12.)
+#
+# NOTE — V_c differs from the growth pipeline (grow_nlp configs + test_vocab_expand
+# pin V_c=3581 on v1). This config is DELIBERATELY separate so the transplant design
+# stays on v1; reconcile V_c before growing a MORPH-Math seed to cloud.
+#
+# Usage (curriculum run driven by a run config):
+#   ./.venv/bin/python src/train_olympiad.py --run morph_math \
+#     --config configs/morph_seed_512_math.yaml --model morph_seed
+
+model:
+  vocab_size: 49169
+  d_model: 512
+  n_heads: 4
+  n_kv_heads: 4
+  n_layers: 8
+  d_ff: 1376
+  max_seq_len: 512
+  window_size: 256
+
+  n_prelude: 4
+  n_coda: 4
+  n_core: 0
+  channel_dims: [256, 160, 96]
+
+  compression: 2
+  csa_compress_ratio: 8
+  csa_top_k: 256
+  hca_compress_ratio: 256
+
+  lorentz_fraction: 0.25
+  bigram_hash_vocab: 0
+
+  retention: true
+  retention_heads: 4
+
+  ternary: true
+  ternary_scope: backbone
+  ternary_scale_group: tensor
+  embed_quant: int6
+  attn_proj_quant: "off"
+
+  use_kernels: true          # fused MORPH kernels ON (eager). MEASURED fastest here:
+  compile_mode: "off"        #   ~12.3 step/s vs 4.3 (eager-ref) vs 1.7 (max-autotune
+                             #   recompile-thrash) on 5090/curriculum. torch.compile
+                             #   thrashes/hangs on variable curriculum shapes at this
+                             #   size; the window kernel breaks compile anyway, so we
+                             #   run kernels eager. train_olympiad sets
+                             #   DISABLE_FUSED_KERNELS=0 from these two keys.
+  seq_pad_multiple: 64   # was 256 (HCA m=256 rule). 2026-07-03: pad length is now a
+                         # pure perf knob — GLA is per-token (causality fix) and the
+                         # model is measured content-blind to the pad tail (delta=0.00);
+                         # pad-64 = 2.55x faster at stage-2 shapes (587->1497 samples/s).
+                         # HCA block visibility is unchanged (0 blocks at S<256 either way).
+
+  dropout: 0.0
+
+teacher_forcing:
+  enabled: false
+
+  max_grad_norm: 1.0
+
+training:
+  batch_size: 64
+  seq_len: 512
+
+  learning_rate: 3.0e-4
+
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+  max_steps: 1000000
+  warmup_steps: 1000
+
+  use_amp: true
+  gradient_checkpointing: false
+
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  # Bound background lookback shard generation so CPU tokenization does not
+  # starve the live GPU training loop at deep substages.
+  background_warmup_review_limit: 4
+  window_size: 1000
+  eval_window: 6
+  eval_aime_threshold: 1.0
+  eval_loss_threshold: 0.1
+  grok_threshold: 0.003
+  grok_window: 600
+
+checkpointing:
+  checkpoint_dir: "checkpoints/morph_seed_512_math"
+  save_every: 10000
+  keep_last: 5
+
+logging:
+  log_every: 10
+  eval_every: 100
+
+wandb:
+  project: "MORPH-Math"
+  tags:
+    - "morph-seed"
+    - "curriculum"
+    - "math"
+    - "ternary-qat"
+    - "d512"
+    - "morph-math"
+
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v3   # V_c=13697, superset of v2 + stage-6 vocab + algebra triple tail + finite phrase-bank NLP + forced OOV literals
+
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

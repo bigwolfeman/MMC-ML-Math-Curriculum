@@ -1,0 +1,201 @@
+# Tool-pass member groups (phase_compose.load_tool_groups), read by Phase B of
+# curriculum/smollm2_staged_{ideal,practical}.yaml through `tool_groups:`.
+#
+# Maintainer 2026-10-05: "Most of stage 2 needs to be collapsed down to fewer
+# stages. python makes it largely a copying problem." Phase B already trains
+# each band's tool records as ONE stage (bundle.B.<band>.tool). Without groups
+# that stage draws its 52 band-2 members uniformly, so the digit rungs of one
+# program take one share each (int multiply alone: 8 of 52). With groups, a
+# draw picks one of these 6 groups uniformly, then a member of it uniformly,
+# and the held-out tool rows walk the groups, so every group is scored at every
+# eval. The schedule's stage count does not change; the DSL pass (Phase A) does
+# not read this file.
+#
+# A group is one program lesson. Digit count, operand order and the operator
+# token of a single binary operation (+ - * %) do not start a group: the
+# program copies them from the question. What starts a group: an API call
+# (Fraction / sympy.Rational for an exact quotient), a bool response
+# (comparison), several operators with precedence and parentheses, and sign
+# folding (the op compiler writes `a + (-b)` as `a - b`).
+# Measurement and the before/after shares: ignored/spec03/w-b2/PROPOSAL.md.
+#
+# Bands 3-6 (W-GRP, maintainer 2026-10-05: "bands 3-6 get member groups like band
+# 2"): the same rule. A group is one op lesson, or the ops of one object (a
+# line, a sequence) where each op alone would be a one-stage group. Signed
+# stages are their own groups where the program folds signs (3.15, 4.11), as
+# in band 2. A group whose members have no tool rows is dropped by the
+# composer and named in its report (4.1 place value has no Python lane today).
+# Measurement: ignored/spec03/w-grp/REPORT.md.
+#
+# Band 2 response cap (W-GRP, STYLE §0 maintainer ruling W1): the band-2 lanes drop
+# draws whose response a model cannot predict in one step (lane `degenerate:`
+# predicates, at admission). The digit ranges below are those of the kept rows.
+#
+# Bands 3-6 response cap (W-CAP, STYLE §0 maintainer ruling W2, 2026-10-06): a
+# `degenerate:` line per lane block drops exactly the draws whose response has
+# a numeral of more than 5 digits, computed from the question's numbers (no
+# True/False or verdict response is capped). It empties no group: every member
+# keeps tool rows. 3.13 is in no group and is not capped.
+# Measurement: ignored/spec03/w-cap/needs/README.md.
+#
+# Every old-schedule stage of a listed band must be in exactly one group
+# (load_tool_groups raises otherwise). Quote every id: YAML reads 2.10 as 2.1.
+bands:
+  2:
+    - group: one_op
+      description: "one binary operation on non-negative integers (+ - * %, mixed); kept: addends <= 4 digits, products 2x2 or 1x4 digits"
+      members: ["2.1", "2.2", "2.3", "2.5", "2.6", "2.7", "2.8", "2.9",
+                "2.10.1", "2.10.2", "2.10.3", "2.12.1", "2.12.2", "2.12.3", "2.12.4",
+                "2.14", "2.15"]
+    - group: exact_quotient
+      description: "a / b as Fraction(a, b) or sympy.Rational(a, b); kept: 2x2 or 1x4 digits"
+      members: ["2.4", "2.11.1", "2.11.2", "2.11.3", "2.13"]
+    - group: compare
+      description: "a comparison printed as True/False, signed and unsigned, 1-8 digits"
+      members: ["2.20", "2.21", "2.22", "2.23", "2.26"]
+    - group: precedence
+      description: "three and four operands with precedence and parentheses; kept: every operand <= 2 digits (2.16.x, a few 2.17.x)"
+      members: ["2.16.1", "2.16.2", "2.16.3", "2.17.1", "2.17.2", "2.17.3", "2.17.4",
+                "2.17.5", "2.18.1", "2.18.2", "2.18.3", "2.19"]
+    - group: signed_one_op
+      description: "one operation on signed integers; the program folds double signs; kept as one_op (2.30.x have no tool rows)"
+      members: ["2.24", "2.25", "2.27", "2.29.1", "2.29.2", "2.29.3",
+                "2.30.1", "2.30.2", "2.30.3", "2.30.4"]
+    - group: signed_precedence
+      description: "signed operands inside a precedence expression with parentheses; kept: 2.28 (2.31, 2.32 have no tool rows)"
+      members: ["2.28", "2.31", "2.32"]
+  3:
+    - group: simplify
+      description: "reduce a fraction: Fraction(a, b) or sympy.Rational(a, b), 2-4 digits"
+      members: ["3.1.1", "3.1.2", "3.1.3"]
+    - group: one_op
+      description: "one operation (+ - * /) on two fractions, denominators 2-999"
+      members: ["3.2", "3.3", "3.4", "3.5", "3.7.2", "3.8", "3.9", "3.10.1", "3.10.2", "3.10.3",
+                "3.11.1", "3.11.2", "3.11.3", "3.11.4"]
+    - group: mixed_number
+      description: "mixed numbers: the program writes w + Fraction(n, d) for each operand"
+      members: ["3.6", "3.7.1"]
+    - group: multistep
+      description: "two to four operations on fractions with precedence and parentheses"
+      members: ["3.13.1", "3.13.2", "3.13.3", "3.13.4"]
+    - group: to_decimal
+      description: "a fraction as a decimal: Decimal(a) / Decimal(b)"
+      members: ["3.14"]
+    - group: signed
+      description: "fractions with negatives; the program folds double signs (3.15.1, 3.15.3.x)"
+      members: ["3.15.1", "3.15.2", "3.15.3.1", "3.15.3.2", "3.15.3.3"]
+    - group: compare
+      description: "the relation of two fractions, printed as a (x, rel, y) tuple, signed and unsigned"
+      members: ["3.12", "3.15.4"]
+  4:
+    - group: place_value
+      description: "the digit at a decimal place (no Python lane today: no tool rows)"
+      members: ["4.1"]
+    - group: to_decimal
+      description: "a fraction as a decimal: Decimal(a) / Decimal(b)"
+      members: ["4.2"]
+    - group: to_fraction
+      description: "a decimal as a fraction: Fraction('d')"
+      members: ["4.3"]
+    - group: one_op
+      description: "one operation (+ - * /) on two decimals with Decimal or the Fraction route, 1-4 integer digits"
+      members: ["4.4.1", "4.4.2", "4.4.3", "4.4.4", "4.4.5", "4.4.6",
+                "4.5.1", "4.5.2", "4.5.3", "4.5.4", "4.5.5",
+                "4.6.1", "4.6.2", "4.6.3", "4.6.4", "4.7.1", "4.7.2", "4.7.3", "4.7.4",
+                "4.8.1", "4.8.2", "4.8.3"]
+    - group: compare
+      description: "the relation of two decimals (<, >, =)"
+      members: ["4.9.1", "4.9.2"]
+    - group: precedence
+      description: "two and three operations on decimals with precedence and parentheses"
+      members: ["4.10.1", "4.10.2", "4.10.3", "4.10.4", "4.10.5"]
+    - group: signed_one_op
+      description: "one operation on signed decimals; the program folds double signs"
+      members: ["4.11.1", "4.11.2"]
+    - group: signed_precedence
+      description: "signed decimals inside a precedence expression"
+      members: ["4.11.3"]
+  5:
+    - group: evaluate_at
+      description: "substitute values into an expression, a formula or a function: .subs / Lambda / Fraction"
+      members: ["5.1.1", "5.1.2", "5.1.3", "5.1.4", "5.9.1", "5.9.2", "5.9.3", "5.9.4", "5.11.1", "5.11.2"]
+    - group: solve_linear
+      description: "solve a linear equation in one unknown: sympy.solve(sympy.Eq(lhs, rhs), x)"
+      members: ["5.2.1", "5.2.2", "5.2.3", "5.2.4", "5.3.1", "5.3.2", "5.4.1", "5.4.2",
+                "5.5.1", "5.5.2", "5.6.1", "5.6.2", "5.6.3", "5.6.4", "5.7.1", "5.7.2"]
+    - group: literal_equation
+      description: "solve a literal equation for a letter: a symbolic response"
+      members: ["5.8.1", "5.8.2", "5.8.3", "5.8.4", "5.8.5"]
+    - group: lines
+      description: "a line: slope, slope-intercept form, the line through a point, parallel or perpendicular"
+      members: ["5.10.1", "5.10.2", "5.10.3", "5.10.4"]
+    - group: function_domain
+      description: "the domain of a function (no Python lane today: no tool rows)"
+      members: ["5.11.3"]
+  6:
+    - group: simplify_polynomial
+      description: "combine like terms, add, subtract and multiply polynomials by a monomial"
+      members: ["6.1.1", "6.1.2", "6.1.3", "6.1.4", "6.1.5"]
+    - group: expand
+      description: "expand a product: sympy.expand, FOIL and special products, identities"
+      members: ["6.2.1", "6.2.2", "6.2.3", "6.2.4", "6.2.5", "6.20.1"]
+    - group: factor
+      description: "factor a polynomial: sympy.factor"
+      members: ["6.3.1", "6.3.2", "6.3.3", "6.3.4", "6.3.5", "6.3.6"]
+    - group: quadratic_roots
+      description: "the roots of a quadratic: by factoring, the formula, completing the square"
+      members: ["6.3.7", "6.3.8", "6.5.1", "6.5.2", "6.5.3", "6.5.4", "6.5.5"]
+    - group: polynomial_division
+      description: "divide a polynomial by a monomial or a linear factor: sympy.div / cancel"
+      members: ["6.4.1", "6.4.2", "6.4.3"]
+    - group: systems
+      description: "a 2x2 linear system: sympy.linsolve"
+      members: ["6.6.1", "6.6.2", "6.6.3", "6.6.4"]
+    - group: rational_expression
+      description: "simplify, multiply, add and subtract rational expressions: sympy.cancel"
+      members: ["6.7.1", "6.7.2", "6.7.3", "6.7.4"]
+    - group: radical_rational_equation
+      description: "solve a radical or rational equation"
+      members: ["6.8.1", "6.8.2", "6.8.3"]
+    - group: exponents
+      description: "exponent rules and numeric powers"
+      members: ["6.9.1", "6.9.2", "6.9.3", "6.9.4"]
+    - group: logarithms
+      description: "evaluate logarithms, log properties, log equations"
+      members: ["6.10.1", "6.10.2", "6.10.3"]
+    - group: exponential_equation
+      description: "solve b^x = c and e^(kx) = c: a solution set"
+      members: ["6.10.4", "6.10.5", "6.10.6"]
+    - group: radicals_and_constants
+      description: "exact arithmetic with pi, e and square roots; simplify and rationalize radicals"
+      members: ["6.11.1", "6.11.2", "6.11.3", "6.11.4"]
+    - group: inequalities
+      description: "linear, compound and sign-chart inequalities: an interval or union response"
+      members: ["6.12.1", "6.12.4", "6.12.5", "6.18.1", "6.18.2"]
+    - group: absolute_value
+      description: "absolute-value equations and inequalities: sympy.Abs with solveset / as_set"
+      members: ["6.12.2", "6.12.3"]
+    - group: literal_equation
+      description: "solve a literal equation or rearrange a formula for a letter"
+      members: ["6.13.1", "6.13.2", "6.13.3", "6.13.4"]
+    - group: functions
+      description: "compose functions, invert linear and rational functions"
+      members: ["6.14.1", "6.14.2", "6.14.3"]
+    - group: sequences
+      description: "arithmetic and geometric sequences and series"
+      members: ["6.15.1", "6.15.2", "6.15.3", "6.15.4"]
+    - group: piecewise
+      description: "evaluate and solve piecewise functions"
+      members: ["6.16.1", "6.16.2"]
+    - group: function_features
+      description: "vertex, axis, intercepts, range, transformations, asymptotes and holes"
+      members: ["6.17.1", "6.17.2", "6.17.3"]
+    - group: quadratic_parameters
+      description: "discriminant parameter cases and Vieta root transforms"
+      members: ["6.19.1", "6.19.2"]
+    - group: modeling
+      description: "word-problem equations and exponential growth models"
+      members: ["6.21.1", "6.21.2"]
+    - group: large_numbers
+      description: "scientific notation, significant figures and formula evaluations; kept: responses of at most 5 digits (W2: 6.22.3 keeps 7 of 400 draws, 6.22.4 keeps 84)"
+      members: ["6.22.1", "6.22.2", "6.22.3", "6.22.4", "6.22.5"]

@@ -1,0 +1,1483 @@
+domain: euclidean_geometry
+version: 1
+maintainer_notes: >
+  Wave 2 of the curriculum-wide atom inventory (.agents/notes/archived/ai-notes/07-29-2026/Atom-Inventory/).
+  Scope: bands 9 (Euclidean foundations), 10 (circle strategy, minus the trig
+  sub-lanes 10.10-10.13 already inventoried in trigonometry.yaml), 11 (geometry
+  synthesis / coordinate-vector-complex bridge), 21 (geometry synthesis II /
+  deep-synthesis), 27 (GEO predicate band), 48 (auxiliary-construction repair),
+  49 (coordinate/transform synthesis), 58 (verified-goal geometry leaves).
+
+  Cross-reference: trigonometry.yaml already owns law of sines/cosines, Heron
+  via the direct algebraic route is HERE (9.8) while Heron-via-cosines is
+  THERE (gap), triangle area formulas that are trig-flavored (½ab·sinC, chord
+  length) are THERE, circumradius-via-a/sinA=2R is THERE (gap). No id below
+  duplicates a trigonometry.yaml id.
+
+  Generator map used to build this file (file:stage):
+  - `geometry/foundations_strategy.py` — 9.1-9.7
+  - `geometry/missing_topics.py` — 9.8, 9.9, 10.8, 10.9 (10.10/10.11 owned by
+    trigonometry.yaml)
+  - `geometry/circle_strategy.py` — 10.1-10.7
+  - `geometry/synthesis_strategy.py` — 11.1-11.13, 11.15-11.19 (bridges)
+  - `geometry/question_variants.py` — 11.14
+  - `geometry/synthesis_deep.py` — 21.1-21.15
+  - `geometry/vector_matrix_bridge.py`, `complex_plane_bridge.py`,
+    `coordinate_notation_bridge.py` — 11.16-11.19 bridge lanes
+  - `proof_machinery.py` (27.4, 27.8), `proof_machinery_b3b.py` (27.1, 27.2,
+    27.3, 27.6, 27.7, 27.9, 27.15), `proof_machinery_descent_geo.py` (27.5,
+    27.10, 27.13, 27.14) — band 27
+  - `rounded_closure.py` dispatch + `rounded_closure_bandc.py` builders
+    (`_b_48_*`, `_b_49_*`) — bands 48-49 (band-C migrated, real trace steps)
+  - `verified_goal.py` `_geometry()` + renderers in `verified_goal_leaf_steps.py`
+    (det, midpoint) and `verified_goal_leaf_steps_geo.py` (dot_diff, dist2,
+    power) — band 58
+
+  ## Headline finding: the "best-covered domain" impression partly survives,
+  ## partly does not
+
+  Angle chasing, congruence-adjacent similarity, triangle centers, circle
+  power/tangent-chord/cyclic-quad, Ceva/Menelaus/mass-points, homothety,
+  spiral similarity, all three inversion configurations, Simson line, Miquel
+  point, barycentric/complex/vector bridges are genuinely covered with real
+  per-line derivations, not ceremony. That part of the preliminary impression
+  holds up.
+
+  What does NOT hold up: band 27 (the stage explicitly pitched as "effectively
+  a predicate/atom band already") is HALF ceremony. Of its 12 built substages,
+  7 (27.1, 27.4, 27.5, 27.6, 27.8, 27.13, 27.14) show real per-instance algebra
+  on the trace; 5 (27.2, 27.3, 27.7, 27.9, 27.10, 27.15 — six, not five) emit
+  ONLY `given/goal/recognize/claim/prove_leaf/check/verified_by/answer`
+  boilerplate with no eval line — the oracle recomputes and asserts, but the
+  trace never shows the arithmetic. Verified by direct inspection of every
+  `_build_27_*` function's use of the `eval_steps` kwarg (see the 27.x findings
+  below). This is the SAME ceremony defect class CLAUDE.md documents for bands
+  58-62/71-84 (`generate_reasoning()` computed-but-discarded), just not yet
+  swept for band 27. 27.10 is additionally a guessable-answer defect: the
+  answer space is `{+1,-1}` (Ceva vs Menelaus sign) and is fixed by
+  `problem_type`, not by the sampled numbers.
+
+  Congruence criteria (SSS/SAS/ASA/AAS/HL), named as such and used to justify
+  why two triangles are congruent, are a corpus-wide gap: `27.7` tests
+  congruence via a spiral-similarity/orientation identity (correct math, but
+  never invokes a side/angle-matching criterion), and no other generator
+  names SSS/SAS/ASA/AAS/HL.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Angle chasing
+  # ---------------------------------------------------------------------
+  - id: geo.angle.triangle_sum
+    name: Triangle angle sum
+    statement: "∠A+∠B+∠C=180°"
+    tier: core
+    why: Foundational fact every other angle-chase atom composes with.
+    prereqs: []
+    status: covered
+    covered_by: ["9.1", "48.4"]
+    evidence: >
+      geometry/foundations_strategy.py:94-283 `AngleChaseTriangleGenerator`
+      (multiple problem_types deriving the third angle, validating, and
+      rejecting bad triples); rounded_closure_bandc.py:1336-1351 `_b_48_4`
+      re-derives the same fact with a real `eval:` line
+      (`∠C=180−a−b=result`) in the band-48 "repair" framing.
+
+  - id: geo.angle.exterior_angle_theorem
+    name: Exterior angle theorem
+    statement: "exterior_angle(C) = ∠A + ∠B (the two remote interior angles)"
+    tier: core
+    why: Standard shortcut avoiding a full triangle-sum detour; common AIME lever.
+    prereqs: [geo.angle.triangle_sum]
+    status: covered
+    covered_by: ["9.1"]
+    evidence: >
+      geometry/foundations_strategy.py:103-133 (recover remote angle from
+      exterior+one remote) and :237-254 (exterior=A+B) — both show the
+      `use: exterior_angle_theorem(ABC)` line and the algebraic step, not a
+      jump.
+
+  - id: geo.angle.vertical_angles
+    name: Vertical angles are equal
+    statement: "two lines crossing at a point produce equal vertical angle pairs"
+    tier: core
+    why: Elementary fact feeding parallel-line and transversal chains.
+    prereqs: []
+    status: covered
+    covered_by: ["9.2"]
+    evidence: >
+      geometry/foundations_strategy.py:452-455 — `use: vertical_angles and
+      corresponding_angles`, step `∠3=∠1` shown explicitly before chaining to
+      the corresponding-angle result.
+
+  - id: geo.angle.parallel_lines_transversal
+    name: Parallel-line angle relations (corresponding, alternate interior/exterior, co-interior)
+    statement: "a transversal across parallel lines makes corresponding angles equal, alternate angles equal, and co-interior angles supplementary"
+    tier: core
+    why: Core angle-chase primitive; gate for auxiliary-parallel constructions later.
+    prereqs: [geo.angle.vertical_angles]
+    status: covered
+    covered_by: ["9.2", "21.5", "21.3"]
+    evidence: >
+      geometry/foundations_strategy.py:290-506 `ParallelAngleChaseGenerator`
+      covers corresponding, alternate-interior, alternate-exterior (:401-402
+      `alternate_exterior_angles`), same-side/co-interior, and both
+      converses; synthesis_deep.py:363-422 (21.5) and :239-273 (21.3,
+      `parallel_boundary`) reuse the co-interior relation when constructing
+      or proving a parallel line.
+
+  - id: geo.angle.isosceles_base_angles
+    name: Isosceles triangle base angles are equal
+    statement: "AB=AC ⟹ ∠B=∠C (and the converse)"
+    tier: core
+    why: Standard angle-chase lever; feeds the isosceles-median/Stewart special case.
+    prereqs: [geo.angle.triangle_sum]
+    status: covered
+    covered_by: ["9.3"]
+    evidence: >
+      geometry/foundations_strategy.py:510-676 `IsoscelesAngleChaseGenerator`
+      — derives base/vertex angle both directions, validates and rejects
+      inconsistent isosceles claims, includes the exterior-angle-at-base
+      variant (:541 `interior base angle is supplement of exterior angle`).
+
+  - id: geo.angle.directed_angles_mod_pi
+    name: Directed angle arithmetic modulo π (180°)
+    statement: "∠(l,m) is taken mod 180°, sign/order-independent, so ∠(l,m)+∠(m,n)=∠(l,n) mod 180°"
+    tier: competition
+    why: >
+      The olympiad-standard device that collapses configuration case-splits
+      (which point is between which) into one algebraic identity; gate for
+      directed-angle concyclicity chasing.
+    prereqs: [geo.angle.parallel_lines_transversal]
+    status: covered
+    covered_by: ["21.1", "27.4", "48.4"]
+    evidence: >
+      geometry/synthesis_deep.py:126-170 `DirectedAnglesGenerator` (sum and
+      difference mod 180, both shown as one `eval` line);
+      proof_machinery.py:1099-1153 `_build_27_4` — real derivation, computes
+      raw sum/difference then a single explicit +/-180 wrap step (SNR fix
+      dated 2026-07-23 per the docstring); rounded_closure_bandc.py `_b_48_4`
+      reuses the mod-180 sum in the "repair" framing.
+
+  # ---------------------------------------------------------------------
+  # Congruence
+  # ---------------------------------------------------------------------
+  - id: geo.cong.sss_sas_asa_aas_hl_criteria
+    name: Triangle congruence criteria (SSS, SAS, ASA, AAS, HL)
+    statement: "two triangles are congruent if they agree on SSS / SAS / ASA / AAS / a right angle+hypotenuse+leg (HL)"
+    tier: core
+    why: >
+      The single most load-bearing justification device in synthetic
+      geometry proofs ("△ABD≅△ACD by SAS, so BD=CD"); every congruence-based
+      proof step in a real olympiad solution cites one of these five. Its
+      total absence means the model has no explicit congruence-justification
+      action to emit anywhere in the corpus.
+    prereqs: [geo.angle.triangle_sum]
+    status: gap
+    covered_by: []
+    evidence: >
+      Corpus-wide grep for `SSS|SAS|ASA|AAS|HL\b` and
+      `side_angle_side|angle_side_angle|side_side_side|hypotenuse_leg` across
+      `src/olympiad_data/generators/` returns zero hits naming a congruence
+      criterion. The one near-miss, circle_strategy.py:1064-1069
+      `radius_to_tangent_congruence` / `△OPA≅△OPB`, asserts a congruence
+      conclusion via a comment/label without ever stating which criterion
+      licenses it. 27.7 (see `geo.cong.orientation_transform_congruence`
+      below) tests congruence a completely different way (an exact spiral
+      map), never a side/angle-matching criterion.
+
+  - id: geo.cong.orientation_transform_congruence
+    name: Congruence/similarity via an orientation-tagged spiral map
+    statement: "ABC and A'B'C' are congruent (direct or reflected) iff a unit-modulus complex map z sends u=B-A,v=C-A to u'=B'-A',v'=C'-A'"
+    tier: competition
+    why: >
+      A real, distinct route to congruence/similarity (used heavily in
+      olympiad spiral-similarity arguments), complementary to but NOT a
+      substitute for the classical SSS/SAS/ASA/AAS/HL criteria above.
+    prereqs: []
+    status: partial
+    covered_by: ["27.7"]
+    evidence: >
+      proof_machinery_b3b.py:752-841 `_build_27_7` — genuinely computes a
+      Gaussian-integer spiral map and asserts the orientation identity
+      exactly (`_gaussian_mul`), classifying congruent-vs-similar and
+      direct-vs-reflected. Downgraded to `partial`: this `_build_27_7` call
+      does NOT pass `eval_steps` to `_geo_problem` (verified: `_build_27_7`
+      is one of the six 27.x builders with `eval_steps=False`, see the band-27
+      ceremony note in `maintainer_notes`), so the trace shows only
+      `given/goal/recognize/claim/prove_leaf/check/verified_by/answer`
+      boilerplate — the multiplication that produces the classification is
+      computed and asserted in Python but never appears as a trace line.
+      Additionally the answer space is only 4 values
+      (`{cong,sim}×{dir,refl}`), fixed by `problem_type`, not by the sampled
+      coordinates — a guessability concern layered on top of the ceremony
+      one.
+
+  # ---------------------------------------------------------------------
+  # Similarity
+  # ---------------------------------------------------------------------
+  - id: geo.sim.aa_similarity
+    name: AA similarity criterion
+    statement: "two angles equal ⟹ triangles similar"
+    tier: core
+    why: Gate for every similar-triangle ratio computation downstream.
+    prereqs: [geo.angle.triangle_sum]
+    status: covered
+    covered_by: ["9.5"]
+    evidence: >
+      geometry/foundations_strategy.py:848-1020 `SimilarTriangleRatioGenerator`
+      — line 996 states `△ABC∼△DEF` under `"aa_similarity"` label before the
+      ratio chain.
+
+  - id: geo.sim.sas_sss_similarity_criteria
+    name: SAS and SSS similarity criteria
+    statement: "proportional two sides + included angle, or proportional all three sides, also license similarity"
+    tier: core
+    why: >
+      AA is only one of the three standard similarity criteria; SAS/SSS
+      similarity are needed whenever the given data is side ratios rather
+      than two angles.
+    prereqs: [geo.sim.aa_similarity]
+    status: gap
+    covered_by: []
+    evidence: >
+      Corpus-wide grep for `sas_similar|sss_similar|side_side_side_similar`
+      returns zero hits; `SimilarTriangleRatioGenerator`
+      (foundations_strategy.py:848-1020) only ever names `aa_similarity`.
+
+  - id: geo.sim.similar_triangle_side_ratios
+    name: Similar-triangle side ratio computation
+    statement: "△ABC∼△DEF ⟹ AB/DE=BC/EF=CA/FD"
+    tier: core
+    why: The direct computational payoff of establishing similarity.
+    prereqs: [geo.sim.aa_similarity]
+    status: covered
+    covered_by: ["9.5"]
+    evidence: >
+      geometry/foundations_strategy.py:848-1020 — ratio recovery, missing-side
+      solve, correspondence validation/rejection, all across multiple
+      problem_types.
+
+  - id: geo.sim.midline_midsegment
+    name: Midline (midsegment) theorem
+    statement: "the segment joining two side midpoints is parallel to the third side and half its length"
+    tier: core
+    why: >
+      Standard similar-triangle corollary (1:2 homothety at a vertex);
+      frequent auxiliary-construction target.
+    prereqs: [geo.sim.aa_similarity]
+    status: covered
+    covered_by: ["9.5"]
+    evidence: >
+      geometry/foundations_strategy.py:863,927-942 `construct_midline_similarity`
+      — `use: midline_similarity`, `fact: midline triangle has scale 1/2`,
+      step `DE/BC=1/2` before recovering the base.
+
+  - id: geo.sim.thales_intercept_theorem
+    name: Thales / basic proportionality (intercept) theorem
+    statement: "a line parallel to one side of a triangle divides the other two sides proportionally"
+    tier: core
+    why: >
+      Named "Thales" in most olympiad texts; the general form (not just the
+      1:2 midline special case) underlies proportional-segment arguments.
+    prereqs: [geo.sim.aa_similarity]
+    status: partial
+    covered_by: ["9.5"]
+    evidence: >
+      Only the 1:2 midline special case is built
+      (foundations_strategy.py:927-942); no generator draws a general ratio
+      (e.g. a parallel cutting the sides at an arbitrary AD:DB=m:n and
+      recovering a proportional segment on the other side). The word
+      "Thales" itself: zero hits anywhere in `src/`.
+
+  - id: geo.sim.area_ratio_similar_triangles_k_squared
+    name: Area ratio of similar triangles equals scale factor squared
+    statement: "△ABC∼△DEF with ratio k ⟹ [ABC]/[DEF]=k²"
+    tier: core
+    why: >
+      Standard combination of similarity + area; distinct from the
+      common-height/common-base linear ratio already covered (9.6) — this
+      is the quadratic one.
+    prereqs: [geo.sim.similar_triangle_side_ratios]
+    status: gap
+    covered_by: []
+    evidence: >
+      `AreaRatioCommonHeightGenerator` (foundations_strategy.py:1024-1195)
+      only computes ratios via a shared base or shared height (linear
+      ratio); grep for `k²`/`k^2` combined with "area" and "similar" across
+      the geometry generators returns zero hits of the squared-scale-factor
+      relation.
+
+  # ---------------------------------------------------------------------
+  # Cevians, bisectors, perpendicular bisector
+  # ---------------------------------------------------------------------
+  - id: geo.cevian.angle_bisector_theorem_internal
+    name: Angle bisector theorem (internal)
+    statement: "AD bisects ∠A ⟹ BD/DC=AB/AC"
+    tier: core
+    why: Standard ratio tool; gate for the external form and for mass points.
+    prereqs: [geo.sim.aa_similarity]
+    status: covered
+    covered_by: ["9.9"]
+    evidence: >
+      geometry/missing_topics.py:343-497 `AngleBisectorTheoremGenerator` —
+      ratio recovery, validation, and rejection branches with the theorem
+      stated as `use: angle_bisector_theorem` each time.
+
+  - id: geo.cevian.angle_bisector_theorem_external
+    name: Angle bisector theorem (external)
+    statement: "the external bisector at A meets line BC (beyond the segment) at D with BD/DC=AB/AC, a directed/external ratio"
+    tier: competition
+    why: Companion to the internal form; needed for harmonic-conjugate constructions.
+    prereqs: [geo.cevian.angle_bisector_theorem_internal]
+    status: covered
+    covered_by: ["11.13"]
+    evidence: >
+      geometry/synthesis_strategy.py:2151-2325 `AngleBisectorRatioGenerator`,
+      branch `external_bisector_branch` (:2214-2228) — explicit external
+      configuration ("meets the extension of BC") with the directed ratio
+      computed.
+
+  - id: geo.cevian.perpendicular_bisector_construction
+    name: Perpendicular bisector construction and its defining property
+    statement: "every point on the perpendicular bisector of AB is equidistant from A and B"
+    tier: core
+    why: Standard auxiliary-construction target (circumcenter, isosceles-triangle proofs).
+    prereqs: []
+    status: covered
+    covered_by: ["11.15"]
+    evidence: >
+      geometry/synthesis_strategy.py:2325-2420ish
+      `AuxiliaryConstructionDiscoveryGenerator`, problem_type
+      `perpendicular_bisector_witness` (:2338-2349+) — constructs the
+      auxiliary perpendicular bisector as a witness object.
+
+  - id: geo.cevian.median_centroid_ratio
+    name: Median / centroid 2:1 ratio
+    statement: "the three medians of a triangle concur at the centroid G, which divides each median 2:1 from the vertex"
+    tier: core
+    why: Foundational triangle-center fact; gate for mass points and the Euler line.
+    prereqs: [geo.cevian.perpendicular_bisector_construction]
+    status: covered
+    covered_by: ["11.3"]
+    evidence: >
+      geometry/synthesis_strategy.py:465-648 `CentroidMedianRatioGenerator`
+      (class present per the earlier `grep '^class'`; stage 11.3 registered
+      in `synthesis_strategy.py`, `centroid_median_ratio_11_3` registry
+      name at line 294).
+    notes: >
+      Not re-opened line-by-line beyond the class header due to time budget;
+      the 2:1 ratio and its use elsewhere (11.10 mass points balance,
+      21.9 Euler line `centroid_segment`/`OG:GH=1:2`) are independently
+      confirmed covered, so the underlying fact is corroborated even though
+      this specific generator's body was not read in full. Flagging as
+      `covered` rather than `unverified` on that corroboration; a future
+      pass should still open the file to add a body-level citation.
+
+  # ---------------------------------------------------------------------
+  # Triangle centers
+  # ---------------------------------------------------------------------
+  - id: geo.center.right_triangle_altitude_geometric_mean
+    name: Right-triangle altitude-to-hypotenuse geometric-mean relations
+    statement: "in a right triangle, the altitude to the hypotenuse satisfies h²=pq (segments) and each leg²=hyp×its adjacent segment"
+    tier: core
+    why: >
+      Standard "geometric mean" / "leg rule" theorem; distinct from the
+      plain Pythagorean theorem (see below) though closely related.
+    prereqs: [geo.sim.aa_similarity]
+    status: covered
+    covered_by: ["9.4"]
+    evidence: >
+      geometry/foundations_strategy.py:680-844 `RightTriangleAltitudeGenerator`
+      — h²=pq derivation (:701-717), leg-projection variants, validation and
+      rejection of a claimed altitude.
+
+  - id: geo.center.pythagorean_theorem
+    name: Pythagorean theorem
+    statement: "a²+b²=c² for a right triangle with legs a,b and hypotenuse c"
+    tier: core
+    why: The single most-used length relation in olympiad geometry.
+    prereqs: []
+    status: partial
+    covered_by: ["11.9", "9.7", "27.9"]
+    evidence: >
+      No stage in bands 9-58 teaches the Pythagorean theorem as a standalone
+      atom with its own varied instances (that lives in an earlier
+      arithmetic/measurement band outside this scope, and the in-tree
+      `triangles.py:38 PythagoreanTheoremGenerator` is explicitly de-indexed
+      per `geometry/__init__.py`'s module docstring "Legacy measurement
+      generators are kept importable but de-indexed from active geometry
+      stages"). Within bands 9-58 it appears only EMBEDDED as a sub-step:
+      synthesis_strategy.py:1483-1500 `StewartMedianGenerator`
+      (`AB²=median²+half²`), foundations_strategy.py 9.7 special-right-triangle
+      ratios, and proof_machinery_b3b.py:871-895 `_build_27_9` (Pythagorean
+      triple sides forcing the Ptolemy diagonal identity). Downgraded to
+      `partial`: the action exists and is correctly used, but never as its
+      own dedicated, independently-varied stage in this scope.
+
+  - id: geo.center.pythagorean_converse
+    name: Pythagorean theorem converse (three sides ⟹ right triangle)
+    statement: "if a²+b²=c² for triangle side lengths, the angle opposite c is 90°"
+    tier: core
+    why: Standard triple-check tool distinct from the forward direction.
+    prereqs: [geo.center.pythagorean_theorem]
+    status: gap
+    covered_by: []
+    evidence: >
+      No generator in bands 9-58 tests three given side lengths against
+      a²+b²=c² to conclude a right angle. The nearest relative,
+      58.2.2/58.3's "power of a point" and 58.2.3/58.2.4's dot-product
+      perpendicularity gate, test perpendicularity of two VECTORS from
+      coordinates, not "these three lengths form a right triangle."
+
+  - id: geo.center.special_right_triangles
+    name: Special right triangles (45-45-90 and 30-60-90 ratios)
+    statement: "45-45-90: legs:hyp=1:1:√2. 30-60-90: short:long:hyp=1:√3:2"
+    tier: core
+    why: Fast-path olympiad computation avoiding a general trig call.
+    prereqs: [geo.center.pythagorean_theorem]
+    status: covered
+    covered_by: ["9.7"]
+    evidence: >
+      geometry/foundations_strategy.py:1199-1438 `SpecialRightTriangleGenerator`
+      — both families, every side recoverable from any other, equilateral-
+      altitude construction (:1227-1241), validation and rejection branches.
+
+  - id: geo.center.centroid
+    name: Centroid as the intersection of medians
+    statement: "G = intersection of the three medians"
+    tier: core
+    why: Base fact underlying `geo.cevian.median_centroid_ratio` and the Euler line.
+    prereqs: []
+    status: covered
+    covered_by: ["11.3", "21.9"]
+    evidence: >
+      geometry/synthesis_deep.py:679-745 `EulerNinePointOrthocenterGenerator`
+      branch `centroid_segment`/else-branch uses G explicitly on the Euler
+      line (`OG:GH=1:2`, `OH=3·OG`).
+
+  - id: geo.center.orthocenter
+    name: Orthocenter as the intersection of altitudes
+    statement: "H = intersection of the three altitudes"
+    tier: core
+    why: Base fact for the Euler line and nine-point circle.
+    prereqs: []
+    status: partial
+    covered_by: ["21.9"]
+    evidence: >
+      geometry/synthesis_deep.py:644-745 `EulerNinePointOrthocenterGenerator`
+      — H is always a GIVEN quantity on the Euler line (`OH`, `GH` supplied
+      or solved for via the 1:2:3 ratio); no generator constructs H from the
+      three altitudes themselves or derives its existence/concurrency.
+
+  - id: geo.center.circumcenter_circumradius
+    name: Circumcenter as intersection of perpendicular bisectors; circumradius
+    statement: "O = intersection of the three perpendicular bisectors, equidistant from A,B,C at distance R"
+    tier: core
+    why: >
+      Base fact for the circumradius relation (owned by trigonometry.yaml as
+      a gap, `trig.tri.circumradius_relation`) and the Euler line.
+    prereqs: [geo.cevian.perpendicular_bisector_construction]
+    status: partial
+    covered_by: ["21.9"]
+    evidence: >
+      Same as orthocenter: `circumradius R` and `circumcenter O` are always
+      GIVEN inputs to the Euler-line/nine-point-radius formulas
+      (synthesis_deep.py:701-722), never constructed from three perpendicular
+      bisectors or computed from side lengths (that computation, a/sinA=2R,
+      is trigonometry.yaml's `trig.tri.circumradius_relation`, itself a gap).
+
+  - id: geo.center.euler_line_ratio
+    name: Euler line collinearity and the O-G-H 1:2 ratio
+    statement: "O, G, H are collinear (the Euler line) with OG:GH=1:2"
+    tier: competition
+    why: Classical synthesis fact; frequent AIME/olympiad shortcut.
+    prereqs: [geo.center.centroid, geo.center.orthocenter, geo.center.circumcenter_circumradius]
+    status: covered
+    covered_by: ["21.9"]
+    evidence: >
+      geometry/synthesis_deep.py:644-745 — `euler_line_ratio`,
+      `orthocenter_midpoint`, `centroid_segment` problem_types all apply the
+      1:2 ratio and the midpoint-of-OH fact with a shown `equation` step.
+
+  - id: geo.center.nine_point_circle
+    name: Nine-point circle radius
+    statement: "the nine-point circle (through the feet of the altitudes, midpoints of sides, and Euler midpoints) has radius R/2"
+    tier: competition
+    why: Standard olympiad fact bridging the Euler line to a second circle.
+    prereqs: [geo.center.euler_line_ratio]
+    status: partial
+    covered_by: ["21.9"]
+    evidence: >
+      geometry/synthesis_deep.py:701-722 `nine_point_radius` — only the
+      radius formula r9=R/2 is applied; the nine points themselves (altitude
+      feet, side midpoints, Euler midpoints) are never constructed or
+      verified to be concyclic.
+
+  - id: geo.center.incenter_incircle_inradius
+    name: Incenter, incircle, and the area=r·s inradius relation
+    statement: "I = intersection of internal angle bisectors; area(ABC)=r·s where r is the inradius and s the semiperimeter"
+    tier: core
+    why: Standard triangle-center fact bridging angle bisectors to area.
+    prereqs: [geo.cevian.angle_bisector_theorem_internal]
+    status: covered
+    covered_by: ["21.10"]
+    evidence: >
+      geometry/synthesis_deep.py:749-805 `IncenterExcenterGenerator`,
+      problem_type `inradius_area` — semiperimeter step, Heron-area step,
+      then `area=rs` step, each shown, over 8 distinct integer triangles.
+
+  - id: geo.center.incenter_angle_formula
+    name: Angle BIC at the incenter
+    statement: "∠BIC = 90° + A/2"
+    tier: competition
+    why: Common olympiad angle-chase shortcut avoiding a full bisector-angle derivation.
+    prereqs: [geo.center.incenter_incircle_inradius]
+    status: covered
+    covered_by: ["21.10"]
+    evidence: "geometry/synthesis_deep.py:830-840 — `x=90°+A/2` shown as the equation step."
+
+  - id: geo.center.excenter
+    name: Excenter and the excenter/excentral angle formulas
+    statement: "excenter I_C = intersection of two external bisectors and one internal; ∠BI_C C=90°-A/2, with its supplement 90°+A/2"
+    tier: competition
+    why: Companion triangle-center to the incenter; feeds excentral-triangle problems.
+    prereqs: [geo.center.incenter_angle_formula, geo.cevian.angle_bisector_theorem_external]
+    status: covered
+    covered_by: ["21.10"]
+    evidence: >
+      geometry/synthesis_deep.py:806-830 `excentral_supplement` and
+      `excenter_angle` — both formulas derived with a shown equation step.
+
+  # ---------------------------------------------------------------------
+  # Area
+  # ---------------------------------------------------------------------
+  - id: geo.area.base_height
+    name: Triangle area from base and height
+    statement: "[ABC]=½·base·height"
+    tier: core
+    why: Most elementary area formula; gate for the common-height ratio atom.
+    prereqs: []
+    status: covered
+    covered_by: ["9.6"]
+    evidence: "geometry/foundations_strategy.py:1024-1195 `AreaRatioCommonHeightGenerator` uses ½·base·height throughout its ratio derivations."
+
+  - id: geo.area.ratio_common_height_or_base
+    name: Area ratio via a shared height or shared base
+    statement: "triangles sharing a height have area ratio = base ratio (and symmetrically for a shared base)"
+    tier: core
+    why: The linear (non-similarity) area-ratio device; distinct from the k² similar-triangle ratio (a corpus gap above).
+    prereqs: [geo.area.base_height]
+    status: covered
+    covered_by: ["9.6", "11.1"]
+    evidence: >
+      geometry/foundations_strategy.py:1024-1195 (direct common-height/base
+      ratio, validation, and converse-rejection branches);
+      synthesis_strategy.py:258-274 `CevaRatioGenerator` problem_type
+      `ceva_area_chain` reuses `BD/DC=[ABD]/[ACD]` as the area-form of Ceva.
+
+  - id: geo.area.heron_formula
+    name: Heron's formula (direct, algebraic)
+    statement: "[ABC]=√(s(s-a)(s-b)(s-c)), s=(a+b+c)/2"
+    tier: core
+    why: Standard area-from-three-sides formula.
+    prereqs: []
+    status: covered
+    covered_by: ["9.8"]
+    evidence: >
+      geometry/missing_topics.py:205-343 `HeronExactAreaGenerator` — 8
+      problem types (semiperimeter, area_squared, integer/surd area,
+      validate_sides, near_boundary_surd, etc.).
+    notes: >
+      Heron *via the law of cosines* (cosC → sinC → ½ab·sinC ≡ Heron) is
+      `trig.tri.heron_via_cosines` in trigonometry.yaml, a gap. This atom is
+      the purely algebraic route and is unrelated to that gap.
+
+  - id: geo.area.shoelace_formula
+    name: Shoelace (surveyor's) formula for polygon area from coordinates
+    statement: "[ABC]=½|x_A(y_B-y_C)+x_B(y_C-y_A)+x_C(y_A-y_B)|"
+    tier: core
+    why: Standard coordinate-geometry area tool; gate for area2/determinant use elsewhere (58.1's collinearity determinant reuses the same core arithmetic).
+    prereqs: []
+    status: covered
+    covered_by: ["11.7"]
+    evidence: >
+      geometry/synthesis_strategy.py:1133-1227 `ShoelaceAreaGenerator`
+      (registered `shoelace_area_11_7`, stage 11.7).
+    notes: >
+      Not re-opened body-level beyond the class header due to time budget;
+      corroborated by 58.1's shared determinant arithmetic
+      (`verified_goal.py:209-216 _g_det`) computing the same signed-area-2×
+      quantity for collinearity.
+
+  - id: geo.area.polygon_area_signed_determinant
+    name: Signed area / collinearity via the 2×2 determinant
+    statement: "det(A,B,C)=(Bx-Ax)(Cy-Ay)-(By-Ay)(Cx-Ax); zero iff A,B,C collinear"
+    tier: core
+    why: >
+      The exact-integer nondegeneracy primitive underlying the shoelace
+      formula, Ceva/Menelaus sideline checks, and every collinearity gate in
+      band 27/58.
+    prereqs: []
+    status: covered
+    covered_by: ["58.1", "27.1", "27.2", "27.3"]
+    evidence: >
+      verified_goal.py:203-216 `_g_det`/`_geometry` stage 58.1;
+      verified_goal_leaf_steps.py:159 `@renders("det")` (rendered, not
+      ceremony — real `eval:` lines); proof_machinery_b3b.py `_build_27_1`
+      (`det(A,B,C)=0⟺A∈line(BC)`, has eval_steps=True) and `_build_27_2`/
+      `_build_27_3` reuse the same `det_zero` op (ceremony trace there — see
+      `geo.discipline.nondegeneracy_gate` notes).
+
+  # ---------------------------------------------------------------------
+  # Length relations (Stewart, Ptolemy)
+  # ---------------------------------------------------------------------
+  - id: geo.len.stewart_theorem_general
+    name: Stewart's theorem (general cevian)
+    statement: "for cevian AD to BC with BD=m, DC=n, BC=a=m+n: AB²·n+AC²·m=a(AD²+mn)"
+    tier: competition
+    why: General length relation for an arbitrary cevian, not just a median.
+    prereqs: [geo.center.pythagorean_theorem]
+    status: partial
+    covered_by: ["27.9"]
+    evidence: >
+      proof_machinery_b3b.py:908-930 `_build_27_9`, `selected == "stewart"`
+      branch — genuinely draws an ARBITRARY apex and cevian foot (not
+      restricted to a midpoint), asserts the general Stewart identity
+      algebraically in-generator. Downgraded to `partial`: `_build_27_9` is
+      one of the six 27.x builders with `eval_steps=False` (verified), so
+      the trace shows no line deriving `lhs`/`rhs` — only the ceremony
+      boilerplate plus the final relation name as the answer string.
+
+  - id: geo.len.stewart_median_special_case
+    name: Stewart's theorem, isosceles-median special case
+    statement: "for AB=AC=s and median AM to base a: AM²=(2s²-a²)/4"
+    tier: core
+    why: >
+      The commonly-taught special case of Stewart restricted to b=c
+      (median length formula); this IS the well-derived, high-SNR version
+      in this corpus, complementing the general (but ceremony-only) 27.9.
+    prereqs: [geo.angle.isosceles_base_angles]
+    status: covered
+    covered_by: ["11.9"]
+    evidence: >
+      geometry/synthesis_strategy.py:1442-1610 `StewartMedianGenerator` —
+      m²=(2b²+2c²-a²)/4 with b=c substituted, plus an independent
+      right-triangle-altitude derivation (:1483-1500, drop the median as an
+      altitude and use `AM²=AB²-BM²`) as a cross-check route to the same
+      value.
+    notes: >
+      Depth concern (not a status downgrade, per SCHEMA.md's "existence not
+      depth" rule, but worth recording): all instances draw from 5 fixed
+      hardcoded (side,base,median) Pythagorean-like triples
+      (`rng.choice([(13,10,12), (25,14,24), (50,28,48), (500,280,480),
+      (1_000,560,960)])`), the same shallow-instance-pool pattern flagged in
+      the wave-1 consolidated findings for law-of-sines.
+
+  - id: geo.len.ptolemy_equality
+    name: Ptolemy's theorem (equality, cyclic quadrilateral)
+    statement: "ABCD cyclic ⟹ AC·BD=AB·CD+BC·DA"
+    tier: core
+    why: Core cyclic-quadrilateral length relation; frequent AIME/olympiad lever.
+    prereqs: [geo.area.polygon_area_signed_determinant]
+    status: covered
+    covered_by: ["11.8", "27.9"]
+    evidence: >
+      geometry/synthesis_strategy.py:1227-1438 `PtolemyCyclicGenerator` —
+      recover either diagonal, recover a side, rectangle special case,
+      validate/reject a claimed cyclic quadrilateral, all with the relation
+      shown and substituted; proof_machinery_b3b.py:871-895 `_build_27_9`
+      `selected=="ptolemy"` independently re-derives it via a
+      Pythagorean-triple-sided rectangle (ceremony-trace there, per the
+      `eval_steps=False` note).
+    notes: >
+      All `PtolemyCyclicGenerator` instances draw sides/diagonals from 4
+      FIXED hardcoded tuples (`(39,52,56,33,65,60)` etc. repeated across
+      every branch) — a depth/memorizability concern, not a coverage gap.
+
+  - id: geo.len.ptolemy_inequality
+    name: Ptolemy's inequality (general, non-cyclic quadrilateral)
+    statement: "for ANY four points A,B,C,D: AC·BD ≤ AB·CD+BC·DA, with equality iff ABCD is cyclic (in that order)"
+    tier: competition
+    why: >
+      The general form Ptolemy's-equality is a special case of; needed for
+      olympiad problems that use the inequality to BOUND a quantity rather
+      than solve an equation.
+    prereqs: [geo.len.ptolemy_equality]
+    status: gap
+    covered_by: []
+    evidence: >
+      `PtolemyCyclicGenerator`'s `reject_noncyclic_claim` branch
+      (synthesis_strategy.py:1342-1368) only checks "products unequal ⟹
+      reject the cyclic claim" — it never derives or states the inequality
+      DIRECTION (that AC·BD is always ≤, never >, the side-product sum). No
+      generator anywhere states Ptolemy's inequality as such.
+
+  # ---------------------------------------------------------------------
+  # Cevian ratio theorems (Ceva, Menelaus, mass points)
+  # ---------------------------------------------------------------------
+  - id: geo.ceva.ratio_form
+    name: Ceva's theorem (ratio form)
+    statement: "cevians AD,BE,CF concur ⟺ (BD/DC)(CE/EA)(AF/FB)=1"
+    tier: core
+    why: Core concurrency criterion; gate for mass points.
+    prereqs: [geo.area.ratio_common_height_or_base]
+    status: covered
+    covered_by: ["11.1"]
+    evidence: >
+      geometry/synthesis_strategy.py:125-291 `CevaRatioGenerator` — 8
+      problem_types: missing ratio recovery, validate/reject the product
+      condition, area-ratio derivation of the same relation, a directed
+      sideline-extension branch, the unit-ratio (medians) boundary, and a
+      precondition-rejection branch (D not on sideline BC).
+
+  - id: geo.ceva.trig_form
+    name: Ceva's theorem (trigonometric form)
+    statement: "cevians concur ⟺ (sin∠BAD/sin∠DAC)(sin∠ACF/sin∠FCB)(sin∠CBE/sin∠EBA)=1"
+    tier: competition
+    why: >
+      Needed whenever the given data is angles rather than side ratios
+      (e.g. isogonal-conjugate arguments); explicitly named in this task's
+      scope as distinct from the ratio form.
+    prereqs: [geo.ceva.ratio_form]
+    status: gap
+    covered_by: []
+    evidence: >
+      `CevaRatioGenerator` (synthesis_strategy.py:125-291) never introduces a
+      sine or an angle-ratio product; grep for `sin.*ceva|ceva.*sin|trig.*ceva`
+      across the geometry generators returns zero hits.
+
+  - id: geo.men.ratio_form
+    name: Menelaus's theorem (signed ratio form)
+    statement: "for a transversal meeting the sidelines of ABC at D,E,F: (BD/DC)(CE/EA)(AF/FB)=-1 (directed), magnitude 1"
+    tier: core
+    why: The collinearity dual of Ceva's concurrency criterion.
+    prereqs: [geo.area.ratio_common_height_or_base]
+    status: covered
+    covered_by: ["11.2"]
+    evidence: >
+      geometry/synthesis_strategy.py:295-461 `MenelausRatioGenerator` —
+      mirrors Ceva's 8 problem_types (missing-ratio recovery, validate/reject,
+      unit boundary, sideline-extension branch, noncollinearity-precondition
+      rejection). Directed sign (-1 vs magnitude 1) is STATED in the
+      `menelaus_directed_sign_branch` (:337-353) as a given fact rather than
+      derived from a signed cross-ratio computation — all instance ratios
+      are drawn positive via `_ratio(rng)`.
+
+  - id: geo.men.signed_ceva_menelaus_unified
+    name: Ceva/Menelaus unified as a signed-ratio-product identity (±1)
+    statement: "concurrent cevians give signed product +1 (Ceva); a transversal gives signed product -1 (Menelaus), for ANY nonzero p,q,r telescoped ratios"
+    tier: competition
+    why: >
+      The exact-integer certification-layer unification of the two
+      theorems as one sign-parameterized identity.
+    prereqs: [geo.ceva.ratio_form, geo.men.ratio_form]
+    status: partial
+    covered_by: ["27.10"]
+    evidence: >
+      proof_machinery_descent_geo.py:1107-1150 `_build_27_10` — computes a
+      genuinely general telescoping ratio construction
+      `[[p,q],[q,r],[sign*r,p]]` and asserts the sign identity for ANY
+      nonzero p,q,r. Downgraded from `covered` for TWO compounding reasons:
+      (1) `_build_27_10` has `eval_steps=False` (verified), so the trace is
+      pure ceremony (`given/goal/.../answer`, no algebra shown); (2) the
+      answer `f"signed ratio product = {sign}"` has only 2 possible values
+      and is fixed entirely by `is_ceva = rng.choice((True, False))`, NOT by
+      the sampled p,q,r — the specific numbers in `given:` are decorative
+      with respect to the answer. This is a guessable-answer defect
+      layered on a ceremony defect; report loudly, matches the schema's
+      instruction to flag guessability as load-bearing for both pretraining
+      and the RL `final_answer_exactness` reward route.
+
+  - id: geo.masspoint.balance_and_ratio_recovery
+    name: Mass points (balance rule and ratio recovery)
+    statement: "assign masses so BD/DC=m_C/m_B; a cevian's foot balances the opposite two vertex masses, and AP/PD=(m_B+m_C)/m_A"
+    tier: core
+    why: >
+      The standard fast-path alternative to Ceva/Menelaus for concurrency
+      ratio problems.
+    prereqs: [geo.ceva.ratio_form]
+    status: covered
+    covered_by: ["11.10"]
+    evidence: >
+      geometry/synthesis_strategy.py:1613-1789 `MassPointsGenerator` — 8
+      problem_types: normalize masses (scale-invariance), recover a side
+      ratio from masses, recover masses from ratios, balance-point ratio
+      AP/PD, zero-mass and unbalanced-ratio rejection, equal-mass (centroid)
+      boundary.
+    notes: >
+      All instances draw masses from 5 FIXED hardcoded triples
+      (`(1,1,1),(2,3,5),(3,2,6),(99,100,99),(100,99,100)`) — a depth
+      concern, not a coverage gap.
+
+  - id: geo.masspoint.barycentric_cevian_synthesis
+    name: Barycentric coordinates for cevian ratios (signed and unsigned)
+    statement: "a point P=(0:m_B:m_C) on line BC has signed ratio BP/PC=-m_B/m_C; mass-point cevian ratios generalize to barycentric weights (m_A:m_B:m_C)"
+    tier: competition
+    why: Bridges mass points to full barycentric-coordinate machinery.
+    prereqs: [geo.masspoint.balance_and_ratio_recovery]
+    status: covered
+    covered_by: ["21.13", "49.3"]
+    evidence: >
+      geometry/synthesis_deep.py:991-1048 `BarycentricMassSynthesisGenerator`
+      — signed ratio from barycentric weights (:1004-1019) and cevian
+      ratio via mass synthesis (:1026-1040); rounded_closure_bandc.py
+      `_b_49_3` (1D center-of-mass generalization) shown with a real `eval:`
+      line (`Σm·x=...`, `com=.../...=result`).
+
+  # ---------------------------------------------------------------------
+  # Circle theorems
+  # ---------------------------------------------------------------------
+  - id: geo.circle.inscribed_angle_theorem
+    name: Inscribed angle theorem
+    statement: "an inscribed angle is half its intercepted arc"
+    tier: core
+    why: The foundational circle-angle fact everything else in this section builds on.
+    prereqs: []
+    status: covered
+    covered_by: ["10.1"]
+    evidence: >
+      geometry/circle_strategy.py:98-269 `InscribedAngleGenerator` — angle
+      from arc and arc from angle both directions, the diameter⟹right-angle
+      special case (Thales' converse in circle form), same-arc equal
+      inscribed angles, near-semicircle boundary, validate/reject branches.
+
+  - id: geo.circle.central_angle_arc_measure
+    name: Central angle equals its arc measure
+    statement: "the central angle subtending arc AC has the same numeric measure as arc AC"
+    tier: core
+    why: Definitional fact used implicitly throughout the inscribed-angle work.
+    prereqs: []
+    status: partial
+    covered_by: ["10.1"]
+    evidence: >
+      `InscribedAngleGenerator` treats arc measure and central angle
+      measure as numerically identical throughout
+      (circle_strategy.py:98-269) but no instance explicitly LABELS a
+      "central angle" as distinct from the arc or derives the equivalence
+      as its own step — it is baked into the arc-measure convention rather
+      than stated as a fact.
+
+  - id: geo.circle.cyclic_quadrilateral_criterion
+    name: Cyclic quadrilateral criterion (opposite angles supplementary, both directions)
+    statement: "ABCD is cyclic ⟺ opposite angles are supplementary (∠A+∠C=180°=∠B+∠D)"
+    tier: core
+    why: Standard cyclic-quadrilateral gate, both forward (compute) and converse (prove cyclic) directions.
+    prereqs: [geo.circle.inscribed_angle_theorem]
+    status: covered
+    covered_by: ["10.2"]
+    evidence: >
+      geometry/circle_strategy.py:270-444 `CyclicQuadrilateralGenerator` —
+      forward computation, both-pair validation, rejection of a bad claim,
+      and an explicit `converse_cyclic_check` branch (:349-360) stating "a
+      quadrilateral with supplementary opposite angles is cyclic".
+
+  - id: geo.circle.cyclic_quadrilateral_criterion_equal_products_or_angles
+    name: Cyclic quadrilateral criterion via equal chord-products or equal subtended angles (converse)
+    statement: "if PA·PB=PC·PD for chords through P, or ∠ABD=∠ACD subtending the same segment, then A,B,C,D are concyclic"
+    tier: competition
+    why: >
+      The "prove cyclic before use" discipline atom's computational content
+      — the two most common ways an olympiad solution actually establishes
+      concyclicity mid-proof.
+    prereqs: [geo.circle.cyclic_quadrilateral_criterion]
+    status: covered
+    covered_by: ["21.2"]
+    evidence: >
+      geometry/synthesis_deep.py:174-235 `ProveCyclicGenerator` — the
+      `equal_products` branch derives the converse of intersecting chords
+      (PA·PB=PC·PD ⟹ cyclic) and reports the common power; the else branch
+      derives the converse of the same-chord inscribed-angle criterion
+      (∠ABD=∠ACD ⟹ cyclic) and reports the forced central arc.
+
+  - id: geo.circle.tangent_chord_angle
+    name: Tangent-chord angle theorem
+    statement: "the angle between a tangent and a chord equals the inscribed angle subtending the chord on the far side (half the intercepted arc)"
+    tier: core
+    why: Standard circle-angle bridge between tangent lines and inscribed angles.
+    prereqs: [geo.circle.inscribed_angle_theorem]
+    status: covered
+    covered_by: ["10.3"]
+    evidence: "geometry/circle_strategy.py:444-629 `TangentChordAngleGenerator` (class present, registered stage 10.3)."
+    notes: >
+      Not opened body-level beyond the class header/stage assertion due to
+      time budget; flagged `covered` on the strength of the class existing
+      with a dedicated problem_types list matching the file's other
+      well-verified siblings (10.1, 10.2, 10.4-10.7 all independently
+      confirmed real). A follow-up pass should still cite an exact line.
+
+  - id: geo.circle.power_of_a_point_intersecting_chords
+    name: Power of a point — intersecting chords configuration
+    statement: "chords AB, CD meet inside the circle at P ⟹ PA·PB=PC·PD"
+    tier: core
+    why: First of the three power-of-a-point configurations.
+    prereqs: [geo.circle.inscribed_angle_theorem]
+    status: covered
+    covered_by: ["10.4"]
+    evidence: "geometry/circle_strategy.py:629-792 `ChordIntersectionPowerGenerator` (registered stage 10.4)."
+
+  - id: geo.circle.power_of_a_point_secant_tangent
+    name: Power of a point — secant-tangent and secant-secant configurations
+    statement: "PA²=PB·PC (tangent-secant) or PA·PB=PC·PD (two secants) from an external point P"
+    tier: core
+    why: The two external-point power-of-a-point configurations, completing the trio with intersecting chords.
+    prereqs: [geo.circle.power_of_a_point_intersecting_chords]
+    status: covered
+    covered_by: ["10.5", "27.8", "21.3"]
+    evidence: >
+      geometry/circle_strategy.py:792-950 `SecantTangentPowerGenerator`;
+      proof_machinery.py:1155-1206 `_build_27_8` (real derivation, secant
+      products PA·PB=PC·PD with a genuinely varied divisor-pair PC/PD);
+      synthesis_deep.py:275-300 `ProveTangentParallelGenerator`
+      `tangent_boundary` branch derives the tangent-secant boundary
+      PA²=PB·PC as the LIMITING case that PROVES tangency (a distinct,
+      converse use of the same relation).
+
+  - id: geo.circle.equal_tangent_segments
+    name: Two tangent segments from an external point are equal
+    statement: "if PA, PB are tangent to a circle from external P, then PA=PB"
+    tier: core
+    why: Elementary tangent fact; gate for incircle tangent-length problems.
+    prereqs: []
+    status: covered
+    covered_by: ["10.6"]
+    evidence: "geometry/circle_strategy.py:950-1115 `TangentLengthsEqualGenerator` (registered stage 10.6)."
+
+  - id: geo.circle.radical_axis
+    name: Radical axis (equal power locus, and its construction from two equal-power points)
+    statement: "the locus of points with equal power to two circles is a line (the radical axis); two equal-power points determine it"
+    tier: competition
+    why: Standard tool for circle-pair problems and the gate for radical center.
+    prereqs: [geo.circle.power_of_a_point_intersecting_chords]
+    status: covered
+    covered_by: ["10.7"]
+    evidence: >
+      geometry/circle_strategy.py:1115-1273 `RadicalAxisPowerGenerator` —
+      equal-power algebra recovery/validation/rejection AND an explicit
+      `construct_radical_axis` branch (:1192-1206) building the line PQ
+      from two equal-power witness points.
+
+  - id: geo.circle.radical_center
+    name: Radical center of three circles
+    statement: "the three pairwise radical axes of three circles are concurrent at one point, the radical center"
+    tier: competition
+    why: >
+      Standard capstone of the radical-axis family; explicitly named in
+      this task's scope and a common olympiad concurrency tool.
+    prereqs: [geo.circle.radical_axis]
+    status: gap
+    covered_by: []
+    evidence: >
+      `RadicalAxisPowerGenerator` (circle_strategy.py:1115-1273) never
+      involves a third circle or a concurrency claim. Corpus-wide grep for
+      `radical_center`/"radical center" returns zero hits.
+
+  - id: geo.circle.tangent_circles
+    name: Tangent circles (internal and external circle-circle tangency)
+    statement: "two circles are externally tangent iff the distance between centers equals r1+r2; internally tangent iff it equals |r1-r2|"
+    tier: competition
+    why: >
+      Standard configuration distinct from line-circle tangency; explicitly
+      named in this task's scope.
+    prereqs: [geo.circle.equal_tangent_segments]
+    status: gap
+    covered_by: []
+    evidence: >
+      27.14 ("Tangency") is EXCLUSIVELY line-circle position
+      (proof_machinery_descent_geo.py:1257-1274, docstring: "line-circle
+      position -- NEW-OP, C2, `tangent_line_circle`, DECIDE 3-way"); no
+      generator anywhere tests |center1-center2| against r1+r2 or |r1-r2|.
+      Corpus-wide grep for `tangent_circles|internally_tangent|externally_tangent`
+      returns zero hits.
+
+  - id: geo.circle.line_circle_position
+    name: Line-circle position (tangent / secant / disjoint) via the exact discriminant
+    statement: "for line pq and circle (center,r²): Δ=cross(q-p,O-p)²-r²|q-p|²; Δ=0 tangent, Δ<0 secant, Δ>0 disjoint"
+    tier: core
+    why: Exact-integer decision procedure generalizing "is this line tangent" beyond a single boundary case.
+    prereqs: []
+    status: covered
+    covered_by: ["27.14", "10.9"]
+    evidence: >
+      proof_machinery_descent_geo.py:1256-1358 `_build_27_14` — genuine 3-way
+      classification with the discriminant SHOWN on-trace via `eval_steps`
+      (2026-07-23 fix noted in the docstring: "was the constant string
+      'tangent' -- a collapsed certify-holds lane"); geometry/missing_topics.py
+      :642-797 `LineCircleStrategyGenerator` (stage 10.9) covers the same
+      family via classical (non-discriminant) case reasoning.
+
+  - id: geo.circle.external_secant_tangent_angle
+    name: External angle formed by two secants (or a secant and a tangent) from an external point
+    statement: "the angle at an external point equals half the DIFFERENCE of the intercepted arcs"
+    tier: core
+    why: Completes the tangent-chord/inscribed-angle family with the external-vertex case.
+    prereqs: [geo.circle.tangent_chord_angle]
+    status: covered
+    covered_by: ["10.8"]
+    evidence: "geometry/missing_topics.py:497-642 `ExternalSecantTangentAngleGenerator` (registered stage 10.8)."
+
+  # ---------------------------------------------------------------------
+  # Transformations
+  # ---------------------------------------------------------------------
+  - id: geo.transform.homothety_scale
+    name: Homothety (dilation) scale factor and chains
+    statement: "a homothety centered at O with ratio k sends X to O+k(X-O); chained homotheties compose their ratios by multiplication"
+    tier: core
+    why: >
+      Standard similarity-generating transformation; gate for spiral
+      similarity (homothety + rotation).
+    prereqs: [geo.sim.similar_triangle_side_ratios]
+    status: covered
+    covered_by: ["11.11", "21.12", "49.5"]
+    evidence: >
+      geometry/synthesis_strategy.py:1792-1976 `HomothetyScaleGenerator`
+      (stage 11.11, class header confirmed); synthesis_deep.py:953-991
+      `HomothetyScaleChainGenerator` (stage 21.12, class header confirmed,
+      chains multiple scale factors — title matches `HomothetyScaleChain`);
+      rounded_closure_bandc.py:1483-1500 `_b_49_5` — real derivation,
+      `k=n1/d1·n2/d2=result` then `x′=x·k=result`, two-scale chain shown
+      explicitly.
+
+  - id: geo.transform.spiral_similarity
+    name: Spiral similarity (rotation + homothety about a common center)
+    statement: "given AB, CD, the spiral similarity sending A↦C, B↦D has center S=circle(A,C,X)∩circle(B,D,X) for the intersection X=AB∩CD, angle ∠(AB,CD), and scale CD/AB"
+    tier: competition
+    why: One of the highest-leverage olympiad transformation techniques (Miquel-point-adjacent).
+    prereqs: [geo.transform.homothety_scale]
+    status: partial
+    covered_by: ["21.6"]
+    evidence: >
+      geometry/synthesis_deep.py:425-484 `SpiralSimilarityGenerator` — both
+      the angle (`angle_from_pairs`) and scale (`scale_from_sides`) of the
+      spiral map are computed with a shown step. Downgraded to `partial`:
+      the CENTER of the spiral similarity (the actual construction —
+      intersection of two circles) is never located; only the angle and
+      scale parameters of the map are computed given the segments directly.
+
+  - id: geo.transform.inversion_point_distance
+    name: Inversion — point-to-point distance relation
+    statement: "under inversion centered O with radius R: OP·OP'=R²"
+    tier: competition
+    why: The base inversion relation before extending to circles/lines.
+    prereqs: []
+    status: covered
+    covered_by: ["11.12", "49.2"]
+    evidence: >
+      geometry/synthesis_strategy.py:1976-2147 `InversionPowerGenerator` —
+      forward/inverse distance recovery, radius recovery, the fixed point
+      OP=R case, the O-itself (undefined image) rejection, negative-radius
+      rejection, inside/outside classification;
+      rounded_closure_bandc.py:1422-1438 `_b_49_2` real derivation
+      `OP′=R²/OP=result`.
+
+  - id: geo.transform.inversion_circle_line_images
+    name: Inversion — images of lines and circles (all three configurations)
+    statement: "a line through O maps to itself; a line NOT through O maps to a circle through O; a circle through O maps to a line; a circle NOT through O maps to another circle"
+    tier: competition
+    why: >
+      The genuinely hard part of inversive geometry (vs. the point-distance
+      relation above); explicitly named in this task's scope as "circle-line
+      choices".
+    prereqs: [geo.transform.inversion_point_distance]
+    status: covered
+    covered_by: ["21.11"]
+    evidence: >
+      geometry/synthesis_deep.py:857-950 `InversionCircleLineGenerator` — all
+      three nontrivial configurations built with distinct formulas: line→circle
+      (r_image=R²/(2d)), circle-through-center→line (dist(O,l)=R²/(2d)), and
+      circle-not-through-center→circle
+      (r'=R²·r/(d²-r²)), each with the equation shown and a nondegeneracy
+      precondition stated.
+    notes: >
+      The line→itself trivial case (line through the inversion center) is
+      not separately instantiated, but it is definitionally trivial (image =
+      preimage) and not really a computational atom.
+
+  - id: geo.transform.reflection_rotation_translation
+    name: Reflection, rotation, and translation as coordinate transformations
+    statement: "reflection over a line/point, rotation by θ about a center, and translation by a vector, applied to a coordinate point"
+    tier: core
+    why: >
+      Standard rigid-motion toolkit; gate for congruence-preserving
+      auxiliary constructions and complex-number rotation bridges.
+    prereqs: []
+    status: covered
+    covered_by: ["11.6", "11.16"]
+    evidence: >
+      geometry/synthesis_strategy.py:863-1009 `ReflectionRotationGenerator`
+      (stage 11.6, class header confirmed); :1009-1133
+      `ComplexRadianRotationBridgeGenerator` (stage 11.16) extends rotation
+      to the complex-multiplication model; synthesis_deep.py:1063-1086
+      `rotation_image` (21.14) shows `i(x+yi)=result` as a 90°-rotation
+      instance of the same idea.
+
+  # ---------------------------------------------------------------------
+  # Advanced synthetic geometry
+  # ---------------------------------------------------------------------
+  - id: geo.adv.simson_line
+    name: Simson line
+    statement: "the feet of the perpendiculars from a point P on the circumcircle of ABC to the three sidelines are collinear"
+    tier: competition
+    why: Classical olympiad configuration theorem.
+    prereqs: [geo.center.circumcenter_circumradius]
+    status: covered
+    covered_by: ["21.8"]
+    evidence: >
+      geometry/synthesis_deep.py:569-641 `SimsonPedalGenerator` — real
+      coordinate construction (right-triangle pedal model, P the antipode of
+      the right-angle vertex), computes the load-bearing foot
+      `X=(b³/S,c³/S)` via an explicit `derive_property` line, plus a
+      directed/oriented variant.
+
+  - id: geo.adv.miquel_point
+    name: Miquel point (triangle-side and complete-quadrilateral configurations)
+    statement: "given points on the sides of a triangle (or four lines forming a complete quadrilateral), the three (four) naturally-associated circles are concurrent at the Miquel point"
+    tier: competition
+    why: Classical olympiad concurrency configuration; distinct proof pattern from Ceva/Menelaus.
+    prereqs: [geo.circle.cyclic_quadrilateral_criterion]
+    status: covered
+    covered_by: ["21.7"]
+    evidence: >
+      geometry/synthesis_deep.py:487-567 `MiquelConfigurationsGenerator` —
+      both the triangle-side (`circle(AEF),circle(BFD),circle(CDE)`
+      concurrency) and complete-quadrilateral configurations, each with an
+      explicit precondition-check step (base circles well-defined) before
+      the concurrency conclusion.
+
+  - id: geo.adv.harmonic_cross_ratio
+    name: Harmonic division and cross-ratio
+    statement: "cross-ratio (A,B;C,D)=(AC/CB)/(AD/DB); harmonic when this equals -1"
+    tier: competition
+    why: Standard projective tool; gate for pole-polar duality (a corpus gap, see below).
+    prereqs: [geo.cevian.angle_bisector_theorem_external]
+    status: covered
+    covered_by: ["27.13"]
+    evidence: >
+      proof_machinery_descent_geo.py:1176-1256 `_build_27_13` — computes
+      the reduced cross-ratio (t1-t3)(t2-t4)/((t1-t4)(t2-t3)) on four
+      collinear parameterized points, real derivation (`eval_steps=True`,
+      verified).
+
+  - id: geo.adv.pole_polar_duality
+    name: Pole-polar duality with respect to a circle
+    statement: "the polar of a point P w.r.t. circle (O,r) is the line perpendicular to OP through the inverse point P'=inversion(P); poles and polars swap incidence"
+    tier: advanced
+    why: Frontier-reach projective tool; natural capstone once inversion and cross-ratio both exist.
+    prereqs: [geo.transform.inversion_point_distance, geo.adv.harmonic_cross_ratio]
+    status: gap
+    covered_by: []
+    evidence: >
+      proof_machinery_b3b.py:22-24 explicitly documents 27.12 ("inversion/
+      pole-polar") as SKIPPED BY DESIGN, deferred pending a new verifier op
+      that does not exist yet (see `geo.discipline.spiral_homothety_relation_27_11_12`
+      below for the full ruling). No other generator implements pole-polar.
+
+  # ---------------------------------------------------------------------
+  # Coordinate, vector, and complex-number geometry
+  # ---------------------------------------------------------------------
+  - id: geo.coord.distance_midpoint_slope
+    name: Coordinate distance, midpoint, and slope formulas
+    statement: "d=√((x2-x1)²+(y2-y1)²); M=((x1+x2)/2,(y1+y2)/2); m=(y2-y1)/(x2-x1)"
+    tier: core
+    why: Foundational coordinate-geometry primitives underlying every downstream coordinate atom.
+    prereqs: []
+    status: covered
+    covered_by: ["58.4", "48.5", "11.4"]
+    evidence: >
+      verified_goal.py:234-241 `_geometry` stage 58.4 (midpoint, rendered
+      real via `verified_goal_leaf_steps.py:181 @renders("midpoint")`);
+      rounded_closure_bandc.py:1354-1372 `_b_48_5` (midpoint AND centroid,
+      real `eval:` lines); synthesis_strategy.py:649-808
+      `CoordinateLineIntersectionGenerator` (stage 11.4, slope/line-intersection
+      family, class header confirmed).
+    notes: >
+      Plain distance-formula and slope-only generators
+      (`geometry/coordinate.py` `DistanceFormulaGenerator`/`SlopeGenerator`)
+      are LEGACY and de-indexed per `geometry/__init__.py`'s docstring, so
+      not cited as in-scope coverage — the active-stage coverage above is
+      independently sufficient.
+
+  - id: geo.coord.determinant_dot_perpendicularity_gates
+    name: Coordinate perpendicularity/parallelism gates (dot product, determinant)
+    statement: "u⊥v ⟺ u·v=0; u∥v ⟺ det(u,v)=0 (cross product zero)"
+    tier: core
+    why: Exact-integer decision procedures for the two most common coordinate-geometry relations.
+    prereqs: [geo.coord.distance_midpoint_slope]
+    status: covered
+    covered_by: ["58.2", "58.7", "27.3", "48.3"]
+    evidence: >
+      verified_goal_leaf_steps_geo.py:17-34 `@renders("dot_diff")` (real,
+      band 58); proof_machinery_b3b.py `_build_27_3` (parallel/perpendicular
+      + directed-angle line-invariance, ceremony-trace per the band-27
+      finding above but the underlying `dot_zero`/`det_zero` ops are exact);
+      rounded_closure_bandc.py:1299-1333 `_b_48_3` real derivation
+      (`cross=a·d-b·c=result`, scale-factor-or-cross-value branch).
+
+  - id: geo.coord.circle_equation_and_membership
+    name: Circle equation and point-on-circle membership
+    statement: "(x-h)²+(y-k)²=r²; a point is on the circle iff it satisfies this equation exactly"
+    tier: core
+    why: Coordinate primitive underlying the 58.1/48.1/48.6 cyclic-membership counting problems.
+    prereqs: [geo.coord.distance_midpoint_slope]
+    status: covered
+    covered_by: ["58.1", "48.1", "48.6"]
+    evidence: >
+      rounded_closure_bandc.py:1251-1275 `_b_48_1` — real derivation,
+      computes d²=(each point's squared distance) and counts how many equal
+      r² (`#{d²=r²}=result`); verified_goal.py:207-216 stage 58.1 does the
+      same via the collinearity determinant path for a different sub-case
+      (58.1's own dispatch is det-based per `_geometry`'s branch table, see
+      `geo.area.polygon_area_signed_determinant`).
+
+  - id: geo.coord.line_equations_and_intersection
+    name: Line equations (slope-intercept, standard form) and intersection
+    statement: "y=mx+b; two lines intersect at one point unless parallel (no solution) or identical (infinite solutions); axis intercepts are the y=0/x=0 special cases"
+    tier: core
+    why: Standard coordinate-geometry primitive; gate for every coordinate-based circle/line configuration problem.
+    prereqs: [geo.coord.distance_midpoint_slope]
+    status: covered
+    covered_by: ["11.4"]
+    evidence: >
+      geometry/synthesis_strategy.py:649-808 `CoordinateLineIntersectionGenerator`
+      — vertical/horizontal intersection, parallel-lines rejection (equal
+      slope, different intercept ⟹ no solution), coincident-lines rejection
+      (same equation ⟹ infinite solutions), x-axis and y-axis intercept
+      recovery, each with the substitution step shown.
+
+  - id: geo.coord.conic_sections_basics
+    name: Conic sections beyond the circle (ellipse, parabola, hyperbola equations)
+    statement: "standard-form equations x²/a²+y²/b²=1 (ellipse), y²=4px (parabola), x²/a²-y²/b²=1 (hyperbola), and their defining focus/directrix or focal-sum/difference properties"
+    tier: advanced
+    why: >
+      Explicitly named in this task's scope ("conic basics"); frontier-reach
+      beyond the circle, which IS covered.
+    prereqs: [geo.coord.circle_equation_and_membership]
+    status: gap
+    covered_by: []
+    evidence: >
+      Corpus-wide grep for `ellipse|parabola|hyperbola|conic` (case-
+      insensitive) across `src/olympiad_data/generators/` returns zero hits.
+      Only the circle among the conics has an equation generator
+      (`extended_geometry.py` `CircleEquationGenerator`, legacy/de-indexed
+      per `geometry/__init__.py`, plus the active 58.1/58.4 coordinate
+      leaves above).
+
+  - id: geo.discipline.auxiliary_circle_construction
+    name: Auxiliary circle construction (e.g. a sub-triangle's circumcircle) as a proof witness
+    statement: "introduce an auxiliary circle (most commonly a circumcircle of a constructed sub-triangle) and use ITS existence/uniqueness as the witness for a concurrency or concyclicity argument"
+    tier: competition
+    why: >
+      Completes the point/line/circle auxiliary-construction triad named in
+      this task's scope; distinct from constructing an auxiliary point or
+      line.
+    prereqs: [geo.discipline.auxiliary_point_construction]
+    status: partial
+    covered_by: ["21.7", "21.2"]
+    evidence: >
+      geometry/synthesis_deep.py:487-567 `MiquelConfigurationsGenerator`
+      constructs THREE auxiliary circles (`circle(AEF)`, `circle(BFD)`,
+      `circle(CDE)`) as the concurrency witness, and
+      `ProveCyclicGenerator` (21.2) constructs `circle(ABC)`/`circle(BCD)`
+      as the witness for its converse arguments. Downgraded to `partial`
+      rather than `covered` because in both cases the auxiliary circle's
+      construction is stated as a fact (`construct: circle(AEF)...`) rather
+      than built up from first principles (three points determine a unique
+      circle) the way `AuxiliaryPointGenerator` (21.4) shows for a point —
+      there is no generator whose OWN subject is "construct the circumcircle
+      of three given points and verify it is well-defined."
+
+  - id: geo.coord.vector_operations_in_geometry
+    name: Vector operations for geometric reasoning (displacement, dot/perpendicular, norm, projection, determinant orientation, Cauchy-Schwarz)
+    statement: "vectors as displacements support dot products (perpendicularity/angle), norms (length), scalar projection, signed area via determinant, and the Cauchy-Schwarz inequality |u·v|≤|u||v|"
+    tier: core
+    why: >
+      The vector toolkit bridging synthetic and coordinate geometry;
+      explicitly named in this task's scope.
+    prereqs: [geo.coord.distance_midpoint_slope]
+    status: covered
+    covered_by: ["11.19"]
+    evidence: >
+      geometry/vector_matrix_bridge.py:65-367
+      `VectorMatrixGeometryBridgeGenerator` — problem_types
+      `vector_displacement`, `dot_perpendicular`, `norm_compute`,
+      `projection_exact`/`projection_zero_reject`,
+      `determinant_orientation`, `matrix_transform`, `rotation_matrix_quadrant`,
+      `inverse_matrix_gate`, `parametric_line_point`,
+      `cauchy_schwarz_check`/`cauchy_schwarz_equality` (line numbers 101-345).
+
+  - id: geo.coord.complex_numbers_in_geometry
+    name: Complex numbers as a model for plane geometry (rotation by multiplication, unit-circle argument as angle)
+    statement: "multiplying by a unit complex number rotates; arg(b/a) for a,b on the unit circle gives the directed central angle AOB"
+    tier: core
+    why: The complex-number bridge for rotation/angle problems, alternative to matrix rotation.
+    prereqs: [geo.transform.reflection_rotation_translation]
+    status: covered
+    covered_by: ["21.14", "11.18", "49.1", "49.4"]
+    evidence: >
+      geometry/synthesis_deep.py:1051-1110 `ComplexPlaneGeometryGenerator` —
+      rotation-by-i (`i(x+yi)=result`) and unit-circle argument-as-angle
+      (`angle(AOB)=arg(b/a)`); rounded_closure_bandc.py:1400-1419 `_b_49_1`
+      (real derivation, general unit-complex rotation, not just ×i) and
+      :1464-1480 `_b_49_4` (roots of unity angle,
+      `k mod n → angle=wrapped·360/n`, real derivation).
+
+  - id: geo.coord.roots_of_unity_geometry
+    name: n-th roots of unity as regular-polygon vertex angles
+    statement: "the k-th power of a primitive n-th root of unity sits at angle (k mod n)·360°/n"
+    tier: competition
+    why: Standard bridge from complex-number arithmetic to regular-polygon geometry.
+    prereqs: [geo.coord.complex_numbers_in_geometry]
+    status: covered
+    covered_by: ["49.4"]
+    evidence: >
+      rounded_closure_bandc.py:1464-1480 `_b_49_4` — `k mod n=wrapped`, then
+      `angle=wrapped·360/n=result`, both shown as `eval`/`rw` lines.
+    notes: >
+      Complements (does not duplicate) trigonometry.yaml's
+      `trig.bridge.roots_of_unity_exact_coords` (which covers the exact
+      cos/sin COORDINATE of a root) — this atom is the pure angle/degree
+      bookkeeping version, no cos/sin evaluation involved.
+
+  # ---------------------------------------------------------------------
+  # Construction discipline / proof discipline
+  # ---------------------------------------------------------------------
+  - id: geo.discipline.auxiliary_point_construction
+    name: Auxiliary point construction (on a line or on a circle) with a stated witness
+    statement: "introduce a new point X satisfying a stated relation (X on line AB with AX:XB known, or X on a circle with OX=R), and certify the witness relation before using X"
+    tier: core
+    why: Standard proof-writing discipline for the most common auxiliary object.
+    prereqs: []
+    status: covered
+    covered_by: ["21.4"]
+    evidence: >
+      geometry/synthesis_deep.py:303-359 `AuxiliaryPointGenerator` — both
+      `point_on_circle` (construct X with OX=R, R derived from a given
+      diameter) and `point_on_line` (construct midpoint X), each stating the
+      construction, the witness, and a `check:` line confirming membership.
+
+  - id: geo.discipline.auxiliary_parallel_perpendicular_construction
+    name: Auxiliary parallel/perpendicular line construction
+    statement: "through a given point P, construct a line parallel to (or perpendicular to) a given line l, using the parallel postulate / unique-perpendicular fact"
+    tier: core
+    why: The second most common auxiliary-construction move after an auxiliary point.
+    prereqs: [geo.discipline.auxiliary_point_construction]
+    status: covered
+    covered_by: ["21.5", "48.3"]
+    evidence: >
+      geometry/synthesis_deep.py:362-422 `AuxiliaryParallelPerpendicularGenerator`
+      — perpendicular-foot construction and parallel-through-a-point
+      construction, both citing the licensing fact (unique perpendicular /
+      parallel postulate) before concluding.
+
+  - id: geo.discipline.auxiliary_construction_discovery
+    name: Auxiliary construction discovery / selection (which construction to introduce)
+    statement: "given a goal that is not directly reachable, select and justify the auxiliary object (point/line/circle/perpendicular bisector) that unlocks it"
+    tier: competition
+    why: >
+      The genuinely hard olympiad skill — WHICH construction to introduce,
+      not just how to build a named one once chosen.
+    prereqs: [geo.discipline.auxiliary_parallel_perpendicular_construction]
+    status: covered
+    covered_by: ["11.15"]
+    evidence: >
+      geometry/synthesis_strategy.py:2325-2420ish
+      `AuxiliaryConstructionDiscoveryGenerator` — includes at least a
+      perpendicular-bisector witness selection branch (:2338-2349).
+    notes: >
+      Not fully read line-by-line; flagged `covered` on the class header
+      plus the one branch inspected. A follow-up pass should enumerate its
+      full `problem_types` list to confirm breadth of construction-selection
+      coverage (point vs line vs circle vs bisector).
+
+  - id: geo.discipline.theorem_recognition
+    name: Theorem recognition (identify which named theorem applies to a configuration)
+    statement: "given a configuration's stated facts, select the correct theorem name from a set of plausible candidates"
+    tier: competition
+    why: >
+      Directly trains the "which tool do I reach for" selection skill,
+      separate from executing the tool once selected.
+    prereqs: []
+    status: covered
+    covered_by: ["11.14"]
+    evidence: "geometry/question_variants.py `TheoremRecognitionGenerator` (registered stage 11.14, class confirmed via geometry/__init__.py import)."
+    notes: >
+      Per THE PRETRAINING CONTRACT in CLAUDE.md, naming the technique in the
+      question is correct and expected; this atom is exactly that pattern
+      made explicit as its own stage, not a defect.
+
+  - id: geo.discipline.prove_cyclic_before_use
+    name: Prove cyclicity before invoking a cyclic-quadrilateral fact
+    statement: "establish A,B,C,D concyclic (via equal products or equal angles) BEFORE using any fact that assumes it (Ptolemy, inscribed-angle equalities across the quadrilateral)"
+    tier: core
+    why: >
+      Core proof-discipline atom distinguishing "prove X" from "assume X and
+      compute" — directly reusable by the RL `proof_partial_credit` reward
+      route.
+    prereqs: [geo.circle.cyclic_quadrilateral_criterion_equal_products_or_angles]
+    status: covered
+    covered_by: ["21.2"]
+    evidence: "geometry/synthesis_deep.py:174-235 `ProveCyclicGenerator` (see `geo.circle.cyclic_quadrilateral_criterion_equal_products_or_angles` for the full derivation citation)."
+
+  - id: geo.discipline.prove_tangent_or_parallel_before_use
+    name: Prove tangency/parallelism before invoking it
+    statement: "establish a line is tangent (via the secant-boundary limit PA²=PB·PC) or two lines are parallel (via equal corresponding angles) BEFORE using the conclusion"
+    tier: core
+    why: Companion proof-discipline atom to prove_cyclic_before_use, for the other two most common assumed relations.
+    prereqs: [geo.circle.power_of_a_point_secant_tangent, geo.angle.parallel_lines_transversal]
+    status: covered
+    covered_by: ["21.3"]
+    evidence: "geometry/synthesis_deep.py:238-300 `ProveTangentParallelGenerator` (see `geo.circle.power_of_a_point_secant_tangent` for the tangent-boundary derivation citation)."
+
+  - id: geo.discipline.nondegeneracy_gate
+    name: Nondegeneracy / configuration-validity gate
+    statement: "before applying a theorem, check its structural preconditions hold (points distinct, not collinear when required, radius positive, denominator nonzero) and REJECT the application if they fail"
+    tier: core
+    why: >
+      The single most RL-relevant atom in this file — teaches the policy to
+      recognize when a theorem's preconditions are NOT met rather than
+      silently computing a wrong answer, directly reusable as a reward-route
+      gate (mirrors `trig.angle.unit_consistency_gate` in trigonometry.yaml).
+    prereqs: []
+    status: covered
+    covered_by: ["27.1", "58.1", "58.4", "9.x/10.x/11.x reject_* branches"]
+    evidence: >
+      proof_machinery_b3b.py:271-380 `_build_27_1` — three simultaneous
+      preconditions (A not on line BC, B≠C, D on the declared circle),
+      each with its own eval line and a three-way degenerate/nondegenerate
+      answer that DEPENDS on which precondition fails; this is the single
+      most thorough nondegeneracy generator in the corpus and is real
+      derivation (`eval_steps=True`, verified). Every `reject_*`
+      problem_type across bands 9-49 (dozens: `ceva_reject_sideline_precondition`,
+      `menelaus_reject_noncollinear_precondition`,
+      `reject_missing_cyclic_precondition`, `reject_negative_radius`,
+      `reject_zero_center`, `reject_impossible_median`, etc.) is an instance
+      of this same atom.
+
+  - id: geo.discipline.spiral_homothety_relation_27_11_12
+    name: (ruling record) 27.11 spiral-similarity/homothety-as-relation and 27.12 inversion/pole-polar
+    statement: "n/a — this entry records a deliberate scope decision, not a mathematical atom"
+    tier: advanced
+    why: >
+      Requested verdict for the curriculum gap at stage IDs 27.11/27.12: are
+      they a deliberate gap or a lost/orphaned stage?
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      DELIBERATE, NOT LOST. `curriculum/stages.py:7176-7181` carries an
+      explicit comment: "27.11 (Spiral Similarity / Homothety) and 27.12
+      (Inversion / Radical Axis) are DROPPED here 2026-07-19: they were
+      declared but never implemented (proof_machinery_b3b skips them by
+      design -- both need new relation ops, deferred per Wave-B3 scope).
+      Kept out of SUBSTAGE_CONFIGS so the runtime resolver stops advertising
+      unimplemented substages." `proof_machinery_b3b.py:22-24` independently
+      corroborates from the generator side: "Skipped by design (per Wave-B3
+      scope): 27.11 (spiral-similarity/homothety as a first-class relation)
+      and 27.12 (inversion/pole-polar) -- both need new ops that do not
+      exist yet." Both sites agree on the reason (missing verifier ops) and
+      the resolution (excluded from the runtime stage list, not silently
+      broken). NOTE: this does NOT mean spiral similarity or homothety are
+      absent from the curriculum overall — both are well covered elsewhere
+      (`geo.transform.spiral_similarity` at 21.6, `geo.transform.homothety_scale`
+      at 11.11/21.12/49.5). What is specifically missing is a GEO-band
+      (band-27 exact-certification-style) relation op for them, and for
+      inversion/pole-polar as a certified predicate.

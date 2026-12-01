@@ -1,0 +1,723 @@
+[
+ {
+  "stage": "58.1",
+  "lane": "verified_goal_58_1",
+  "seed": 1,
+  "question": "Compute the collinearity determinant of (A,B,C) for A=(-3,0), B=(1,1), C=(5,3).",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "collinearity_det(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t : (!![-3, 0, 1; 1, 1, 1; 5, 3, 1] : Matrix (Fin 3) (Fin 3) ℤ).det = 4 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((!![-3, 0, 1; 1, 1, 1; 5, 3, 1] : Matrix (Fin 3) (Fin 3) ℤ).det = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (!![-3, 0, 1; 1, 1, 1; 5, 3, 1] : Matrix (Fin 3) (Fin 3) ℤ).det = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "58.2.4",
+  "lane": "verified_goal_58_2_4",
+  "seed": 1,
+  "question": "Produce the inner product of (P-R) and (Q-R) from P=(1,-3), Q=(0,4), R=(-3,0).",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "difference_inner_product(d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t (R : Fin 2 → ℤ) (h1 : R = ![-3, 0]) : (![1, -3] - R) ⬝ᵥ (![0, 4] - R) = 0 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (R : Fin 2 → ℤ) (h1 : R = ![-3, 0]), (![1, -3] - R) ⬝ᵥ (![0, 4] - R) = v1) → v1 = 0 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (R : Fin 2 → ℤ) (h1 : R = ![-3, 0]), (![1, -3] - R) ⬝ᵥ (![0, 4] - R) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ },
+ {
+  "stage": "58.3",
+  "lane": "verified_goal_58_3",
+  "seed": 1,
+  "question": "Find the power of P w.r.t. the circle (O,r) given O=(1,3), P=(7,3), r=5.",
+  "guess": "11",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "circle_point_power(d1, d2, n5)",
+  "body": "import Mathlib\ntheorem t : EuclideanGeometry.Sphere.power ⟨!₂[1, 3], 5⟩ (!₂[7, 3] : EuclideanSpace ℝ (Fin 2)) = 11 := by\n  rw [EuclideanGeometry.Sphere.power, EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (EuclideanGeometry.Sphere.power ⟨!₂[1, 3], 5⟩ (!₂[7, 3] : EuclideanSpace ℝ (Fin 2)) = v1) → v1 = 11 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => EuclideanGeometry.Sphere.power ⟨!₂[1, 3], 5⟩ (!₂[7, 3] : EuclideanSpace ℝ (Fin 2)) = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "11"
+  ]
+ },
+ {
+  "stage": "58.4",
+  "lane": "verified_goal_58_4",
+  "seed": 1,
+  "question": "Determine the midpoint of segment AB for the data A=(-6,0), B=(-6,6).",
+  "guess": "−6,3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pt_midpoint(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : midpoint ℝ (!₂[-6, 0] : EuclideanSpace ℝ (Fin 2)) !₂[-6, 6] = !₂[-6, 3] := by\n  ext i\n  fin_cases i <;> norm_num [midpoint_eq_smul_add]",
+  "checks": "theorem u : ∀ (v1 : ℝ) (v2 : ℝ), (midpoint ℝ (!₂[-6, 0] : EuclideanSpace ℝ (Fin 2)) !₂[-6, 6] = !₂[v1, v2]) → v1 = -6 ∧ v2 = 3 := by\n  intro v1 v2 h\n  have k1 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) (h.symm.trans t)\n  have k2 := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 1) (h.symm.trans t)\n  norm_num at k1 k2\n  exact ⟨k1, k2⟩\ntheorem ht : type_of% (fun v1 v2 => midpoint ℝ (!₂[-6, 0] : EuclideanSpace ℝ (Fin 2)) !₂[-6, 6] = !₂[v1, v2]) = (ℝ → ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-6",
+   "3"
+  ]
+ },
+ {
+  "stage": "58.5",
+  "lane": "verified_goal_58_5_proof_assembly",
+  "seed": 1,
+  "question": "Using exact finite checks, compute the |OM|^2 where M is the midpoint of AB for A=(-6,0), B=(-6,6), O=(0,0).",
+  "guess": "45",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "midpoint_distance_sq(n1, d1, d2, d3)",
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) (midpoint ℝ !₂[-6, 0] !₂[-6, 6]) ^ 2 = 45 := by\n  rw [EuclideanSpace.dist_eq, Real.sq_sqrt (by positivity)]\n  norm_num [Fin.sum_univ_two, midpoint_eq_smul_add, Real.dist_eq, sq_abs]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) (midpoint ℝ !₂[-6, 0] !₂[-6, 6]) ^ 2 = v1) → v1 = 45 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) (midpoint ℝ !₂[-6, 0] !₂[-6, 6]) ^ 2 = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "45"
+  ]
+ },
+ {
+  "stage": "59.1",
+  "lane": "verified_goal_59_1",
+  "seed": 1,
+  "question": "Return the exact m*(b-a) sign-legality product given a=5, b=22, m=38.",
+  "guess": "646",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "scaled_difference(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (38 : ℤ) * (22 - 5) = 646 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((38 : ℤ) * (22 - 5) = v1) → v1 = 646 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (38 : ℤ) * (22 - 5) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "646"
+  ]
+ },
+ {
+  "stage": "59.2.1",
+  "lane": "verified_goal_59_2_1",
+  "seed": 1,
+  "question": "Evaluate the AM-GM gap (x+y)^2-4xy using x=37, y=42.",
+  "guess": "25",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "sum_square_amgm_gap(n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ((37 : ℤ) + 42) ^ 2 - 4 * 37 * 42 = 25 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (((37 : ℤ) + 42) ^ 2 - 4 * 37 * 42 = v1) → v1 = 25 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((37 : ℤ) + 42) ^ 2 - 4 * 37 * 42 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "59.2.2",
+  "lane": "verified_goal_59_2_2",
+  "seed": 1,
+  "question": "Evaluate the Cauchy-Schwarz gap (ad-bc)^2 using u=(5,1), v=(3,1).",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "cauchy_schwarz_gap(n1, d1, d2)",
+  "body": "import Mathlib\ntheorem t : ((5 : ℤ) * 1 - 1 * 3) ^ 2 = 4 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), (((5 : ℤ) * 1 - 1 * 3) ^ 2 = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((5 : ℤ) * 1 - 1 * 3) ^ 2 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ },
+ {
+  "stage": "59.2.3",
+  "lane": "verified_goal_59_2_3",
+  "seed": 1,
+  "question": "Evaluate the AM-GM gap (x+y)^2-4xy using x=37, y=42.",
+  "guess": "25",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "sum_square_amgm_gap(n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ((37 : ℤ) + 42) ^ 2 - 4 * 37 * 42 = 25 := by\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (((37 : ℤ) + 42) ^ 2 - 4 * 37 * 42 = v1) → v1 = 25 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ((37 : ℤ) + 42) ^ 2 - 4 * 37 * 42 = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "59.2.4",
+  "lane": "verified_goal_59_2_4",
+  "seed": 1,
+  "question": "Using exact finite checks, compute the discriminant b^2-4ac for a=5, b=6, c=-4.",
+  "guess": "116",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "discriminant_value(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : (6 : ℤ) ^ 2 - 4 * 5 * (-4) = 116 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((6 : ℤ) ^ 2 - 4 * 5 * (-4) = v1) → v1 = 116 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (6 : ℤ) ^ 2 - 4 * 5 * (-4) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "116"
+  ]
+ },
+ {
+  "stage": "59.3",
+  "lane": "verified_goal_59_3",
+  "seed": 1,
+  "question": "State the sum of the value list for values=[4,1,3].",
+  "guess": "8",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "value_list_sum(d1)",
+  "body": "import Mathlib\ntheorem t : ([4, 1, 3] : List ℕ).sum = 8 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (([4, 1, 3] : List ℕ).sum = v1) → v1 = 8 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ([4, 1, 3] : List ℕ).sum = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "8"
+  ]
+ },
+ {
+  "stage": "59.4",
+  "lane": "verified_goal_59_4",
+  "seed": 1,
+  "question": "Evaluate the integer minimum using f(x)=x^2-8x+39 on [0,4].",
+  "guess": "23",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "integer_interval_min(e1)",
+  "body": "import Mathlib\ntheorem t (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = x ^ 2 - 8 * x + 39) : IsLeast (f '' Set.Icc 0 4) 23 := by\n  refine ⟨⟨4, by norm_num, by rw [h1]; norm_num⟩, ?_⟩\n  rintro _ ⟨x, ⟨h2, h3⟩, rfl⟩\n  rw [h1]\n  interval_cases x <;> norm_num",
+  "checks": "theorem u : ∀ (v1 : ℤ), (∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = x ^ 2 - 8 * x + 39), IsLeast (f '' Set.Icc 0 4) v1) → v1 = 23 := by\n  intro v1 h\n  exact (h (fun x : ℤ => x ^ 2 - 8 * x + 39) fun x => rfl).unique (t (fun x : ℤ => x ^ 2 - 8 * x + 39) fun x => rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : ℤ → ℤ) (h1 : ∀ x : ℤ, f x = x ^ 2 - 8 * x + 39), IsLeast (f '' Set.Icc 0 4) v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "23"
+  ]
+ },
+ {
+  "stage": "59.5",
+  "lane": "verified_goal_59_5_proof_assembly",
+  "seed": 1,
+  "question": "Find the k times the AM-GM gap given x=37, y=42, k=10.",
+  "guess": "250",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "amgm_gap_multiple(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (10 : ℤ) * ((37 + 42) ^ 2 - 4 * 37 * 42) = 250 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℤ), ((10 : ℤ) * ((37 + 42) ^ 2 - 4 * 37 * 42) = v1) → v1 = 250 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (10 : ℤ) * ((37 + 42) ^ 2 - 4 * 37 * 42) = v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "250"
+  ]
+ },
+ {
+  "stage": "59.7",
+  "lane": "verified_goal_59_7",
+  "seed": 1,
+  "question": "Report the sum of the value list for values=[5,1,3].",
+  "guess": "9",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "value_list_sum(d1)",
+  "body": "import Mathlib\ntheorem t : ([5, 1, 3] : List ℕ).sum = 9 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (([5, 1, 3] : List ℕ).sum = v1) → v1 = 9 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => ([5, 1, 3] : List ℕ).sum = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "9"
+  ]
+ },
+ {
+  "stage": "60.2.2",
+  "lane": "verified_goal_60_2_2",
+  "seed": 1,
+  "question": "Certify the f(-k)+f(0) where f(x)-c is odd for c=-2, k=2, f(k)=7.",
+  "guess": "−13",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "shifted_odd_sum(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (f : ℚ → ℚ) (h1 : Function.Odd (fun x : ℚ => f x + 2)) (h2 : f 2 = 7) : f (-2) + f 0 = -13 := by\n  have h3 := h1 0\n  have h4 := h1 2\n  simp only [neg_zero] at h3 h4\n  linarith",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (f : ℚ → ℚ) (h1 : Function.Odd (fun x : ℚ => f x + 2)) (h2 : f 2 = 7), f (-2) + f 0 = v1) → v1 = -13 := by\n  intro v1 h\n  have h5 := h (fun x : ℚ => -2 + 9 / 2 * x) (fun a => by ring) (by norm_num)\n  norm_num at h5\n  linarith\ntheorem ht : type_of% (fun v1 => ∀ (f : ℚ → ℚ) (h1 : Function.Odd (fun x : ℚ => f x + 2)) (h2 : f 2 = 7), f (-2) + f 0 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-13"
+  ]
+ },
+ {
+  "stage": "60.3",
+  "lane": "verified_goal_60_3",
+  "seed": 1,
+  "question": "State the f(f(x0)) on the finite table for f={0:4,1:5,2:1,3:3,4:0,5:2}, x0=5.",
+  "guess": "1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "table_double_apply(d1, e1)",
+  "body": "import Mathlib\ntheorem t (f : Fin 6 → Fin 6) (h1 : f = ![4, 5, 1, 3, 0, 2]) : (f (f 5)).val = 1 := by\n  subst h1\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (f : Fin 6 → Fin 6) (h1 : f = ![4, 5, 1, 3, 0, 2]), (f (f 5)).val = v1) → v1 = 1 := by\n  intro v1 h\n  exact (h _ rfl).symm.trans (t _ rfl)\ntheorem ht : type_of% (fun v1 => ∀ (f : Fin 6 → Fin 6) (h1 : f = ![4, 5, 1, 3, 0, 2]), (f (f 5)).val = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "60.4",
+  "lane": "verified_goal_60_4",
+  "seed": 1,
+  "question": "Work out the a,b for f(x)=ax+b, f(3)=-9, f(7)=-13.",
+  "guess": "−1,−6",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "affine_two_points(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t (a b : ℚ) (h1 : 3 * a + b = -9) (h2 : 7 * a + b = -13) : a = -1 ∧ b = -6 := by\n  constructor <;> linarith",
+  "checks": "theorem u : ∀ (v1 : ℚ) (v2 : ℚ), (∀ (a b : ℚ) (h1 : 3 * a + b = -9) (h2 : 7 * a + b = -13), a = v1 ∧ b = v2) → v1 = -1 ∧ v2 = -6 := by\n  intro v1 v2 h\n  have h3 := h (-1) (-6) (by norm_num) (by norm_num)\n  exact ⟨h3.1.symm, h3.2.symm⟩\ntheorem ht : type_of% (fun v1 v2 => ∀ (a b : ℚ) (h1 : 3 * a + b = -9) (h2 : 7 * a + b = -13), a = v1 ∧ b = v2) = (ℚ → ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-1",
+   "-6"
+  ]
+ },
+ {
+  "stage": "61.1",
+  "lane": "verified_goal_61_1",
+  "seed": 1,
+  "question": "Determine the number of derangements of n items for the data n=6.",
+  "guess": "265",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "derangement_count(n1)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter (fun σ : Equiv.Perm (Fin 6) => ∀ i : Fin 6, σ i ≠ i)).card = 265 := by\n  have h1 : (derangements (Fin 6)).toFinset = Finset.univ.filter (fun σ : Equiv.Perm (Fin 6) => ∀ i : Fin 6, σ i ≠ i) := by\n    ext\n    simp [derangements]\n  rw [← h1, Set.toFinset_card, card_derangements_eq_numDerangements, Fintype.card_fin]\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter (fun σ : Equiv.Perm (Fin 6) => ∀ i : Fin 6, σ i ≠ i)).card = v1) → v1 = 265 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter (fun σ : Equiv.Perm (Fin 6) => ∀ i : Fin 6, σ i ≠ i)).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "265"
+  ]
+ },
+ {
+  "stage": "61.2.1",
+  "lane": "verified_goal_61_2_1",
+  "seed": 1,
+  "question": "Work out the edge count of a k-regular graph on V vertices for V=39, k=4.",
+  "guess": "78",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "regular_graph_edges_or_none(n1, n2)",
+  "body": "import Mathlib\ntheorem t : ∃ (G : SimpleGraph (Fin 39)) (_ : DecidableRel G.Adj), (∀ i : Fin 39, G.degree i = 4) ∧ G.edgeFinset.card = 78 := by\n  refine ⟨SimpleGraph.fromRel (fun i j : Fin 39 => 2 * ((j.val + 39 - i.val) % 39) ≤ 4 ∨ (4 % 2 = 1 ∧ i.val < 39 / 2 ∧ j.val = i.val + 39 / 2)), inferInstance, by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∃ (G : SimpleGraph (Fin 39)) (_ : DecidableRel G.Adj), (∀ i : Fin 39, G.degree i = 4) ∧ G.edgeFinset.card = v1) → v1 = 78 := by\n  intro v1 h\n  obtain ⟨G, _, hdeg, hcard⟩ := h\n  have h1 := G.sum_degrees_eq_twice_card_edges\n  simp only [hdeg, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h1\n  omega\ntheorem ht : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 39)) (_ : DecidableRel G.Adj), (∀ i : Fin 39, G.degree i = 4) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (¬ ∃ (G : SimpleGraph (Fin 39)) (_ : DecidableRel G.Adj), ∀ i : Fin 39, G.degree i = 4) := by\n  exact fun h => h ⟨SimpleGraph.fromRel (fun i j : Fin 39 => 2 * ((j.val + 39 - i.val) % 39) ≤ 4 ∨ (4 % 2 = 1 ∧ i.val < 39 / 2 ∧ j.val = i.val + 39 / 2)), inferInstance, by decide +kernel⟩",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "∃",
+   "78"
+  ]
+ },
+ {
+  "stage": "61.2.1",
+  "lane": "verified_goal_61_2_1",
+  "seed": 13,
+  "question": "Determine the edge count of a k-regular graph on V vertices for the data V=21, k=5.",
+  "guess": "none",
+  "kind": "verdict",
+  "outcome": "none",
+  "op_line": "regular_graph_edges_or_none(n1, n2)",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ (G : SimpleGraph (Fin 21)) (_ : DecidableRel G.Adj), ∀ i : Fin 21, G.degree i = 5 := by\n  rintro ⟨G, _, h1⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℕ), ∃ (G : SimpleGraph (Fin 21)) (_ : DecidableRel G.Adj), (∀ i : Fin 21, G.degree i = 5) ∧ G.edgeFinset.card = v1) := by\n  rintro ⟨v1, G, _, h1, -⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul] at h2\n  omega\ntheorem htrv : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 21)) (_ : DecidableRel G.Adj), (∀ i : Fin 21, G.degree i = 5) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "61.2.2",
+  "lane": "verified_goal_61_2_2",
+  "seed": 1,
+  "question": "Using exact finite checks, compute the maximum edges of a complete bipartite graph for left=38, right=56.",
+  "guess": "2128",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "complete_bipartite_edges(n1, n2)",
+  "body": "import Mathlib\ntheorem t : (completeBipartiteGraph (Fin 38) (Fin 56)).edgeSet.encard = 2128 := by\n  rw [SimpleGraph.encard_edgeSet_completeBipartiteGraph]\n  simp only [ENat.card_eq_coe_fintype_card, Fintype.card_fin]\n  rfl",
+  "checks": "theorem u : ∀ (v1 : ℕ∞), ((completeBipartiteGraph (Fin 38) (Fin 56)).edgeSet.encard = v1) → v1 = 2128 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (completeBipartiteGraph (Fin 38) (Fin 56)).edgeSet.encard = v1) = (ℕ∞ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "2128"
+  ]
+ },
+ {
+  "stage": "61.2.3",
+  "lane": "verified_goal_61_2_3",
+  "seed": 1,
+  "question": "Certify the edge count of a tree on v vertices for vertices=584.",
+  "guess": "583",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "tree_edge_count(n1)",
+  "body": "import Mathlib\ntheorem t (G : SimpleGraph (Fin 584)) [DecidableRel G.Adj] (h1 : G.IsTree) : G.edgeFinset.card = 583 := by\n  have h2 := h1.card_edgeFinset\n  simp only [Fintype.card_fin] at h2\n  omega",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∀ (G : SimpleGraph (Fin 584)) [DecidableRel G.Adj] (h1 : G.IsTree), G.edgeFinset.card = v1) → v1 = 583 := by\n  intro v1 h\n  classical\n  exact SimpleGraph.connected_top.exists_isTree_le.elim fun T h1 => (h T h1.2).symm.trans (t T h1.2)\ntheorem ht : type_of% (fun v1 => ∀ (G : SimpleGraph (Fin 584)) [DecidableRel G.Adj] (h1 : G.IsTree), G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "583"
+  ]
+ },
+ {
+  "stage": "61.2.4",
+  "lane": "verified_goal_61_2_4",
+  "seed": 1,
+  "question": "Find the edge count from the degree sequence given deg=[1,3,1,1].",
+  "guess": "3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "degree_sequence_edges_or_none(d1)",
+  "body": "import Mathlib\ntheorem t : ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), (∀ i : Fin 4, G.degree i = ![1, 3, 1, 1] i) ∧ G.edgeFinset.card = 3 := by\n  refine ⟨SimpleGraph.fromRel (fun i j : Fin 4 => (i.val, j.val) ∈ [(0, 1), (1, 2), (1, 3)]), inferInstance, by decide +kernel, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), (∀ i : Fin 4, G.degree i = ![1, 3, 1, 1] i) ∧ G.edgeFinset.card = v1) → v1 = 3 := by\n  intro v1 h\n  obtain ⟨G, _, hdeg, hcard⟩ := h\n  have h1 := G.sum_degrees_eq_twice_card_edges\n  simp only [hdeg, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ] at h1\n  omega\ntheorem ht : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), (∀ i : Fin 4, G.degree i = ![1, 3, 1, 1] i) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl\ntheorem r1 : ¬ (¬ ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), ∀ i : Fin 4, G.degree i = ![1, 3, 1, 1] i) := by\n  exact fun h => h ⟨SimpleGraph.fromRel (fun i j : Fin 4 => (i.val, j.val) ∈ [(0, 1), (1, 2), (1, 3)]), inferInstance, by decide +kernel⟩",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "∃",
+   "3"
+  ]
+ },
+ {
+  "stage": "61.2.4",
+  "lane": "verified_goal_61_2_4",
+  "seed": 2,
+  "question": "Compute the edge count from the degree sequence for deg=[2,2,2,1].",
+  "guess": "none",
+  "kind": "verdict",
+  "outcome": "none",
+  "op_line": "degree_sequence_edges_or_none(d1)",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), ∀ i : Fin 4, G.degree i = ![2, 2, 2, 1] i := by\n  rintro ⟨G, _, h1⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ] at h2\n  omega",
+  "checks": "theorem rv : ¬ (∃ (v1 : ℕ), ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), (∀ i : Fin 4, G.degree i = ![2, 2, 2, 1] i) ∧ G.edgeFinset.card = v1) := by\n  rintro ⟨v1, G, _, h1, -⟩\n  have h2 := G.sum_degrees_eq_twice_card_edges\n  simp only [h1, Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ] at h2\n  omega\ntheorem htrv : type_of% (fun v1 => ∃ (G : SimpleGraph (Fin 4)) (_ : DecidableRel G.Adj), (∀ i : Fin 4, G.degree i = ![2, 2, 2, 1] i) ∧ G.edgeFinset.card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "61.3",
+  "lane": "verified_goal_61_3",
+  "seed": 1,
+  "question": "Give the sizes of the even/odd color classes of {0,...,n-1} for n=585.",
+  "guess": "293,292",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "parity_class_sizes(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ((Finset.Icc 0 (585 - 1)).filter Even).card = 293 ∧ ((Finset.Icc 0 (585 - 1)).filter Odd).card = 292 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), (((Finset.Icc 0 (585 - 1)).filter Even).card = v1 ∧ ((Finset.Icc 0 (585 - 1)).filter Odd).card = v2) → v1 = 293 ∧ v2 = 292 := by\n  intro v1 v2 h\n  exact ⟨h.1.symm.trans t.1, h.2.symm.trans t.2⟩\ntheorem ht : type_of% (fun v1 v2 => ((Finset.Icc 0 (585 - 1)).filter Even).card = v1 ∧ ((Finset.Icc 0 (585 - 1)).filter Odd).card = v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "293",
+   "292"
+  ]
+ },
+ {
+  "stage": "61.5",
+  "lane": "verified_goal_61_5",
+  "seed": 1,
+  "question": "Find the the n-th Catalan number given n=3.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "catalan_number(n1)",
+  "body": "import Mathlib\ntheorem t : catalan 3 = 5 := by\n  rw [catalan_eq_centralBinom_div, Nat.centralBinom_eq_two_mul_choose]\n  norm_num [Nat.choose_eq_factorial_div_factorial, Nat.factorial]",
+  "checks": "theorem u : ∀ (v1 : ℕ), (catalan 3 = v1) → v1 = 5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => catalan 3 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "61.6",
+  "lane": "verified_goal_61_6_proof_assembly",
+  "seed": 1,
+  "question": "Report the the n-th Catalan number reduced mod m for n=11, m=435.",
+  "guess": "61",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "catalan_mod(n1, n2)",
+  "body": "import Mathlib\ntheorem t : catalan 11 % 435 = 61 := by\n  rw [catalan_eq_centralBinom_div, Nat.centralBinom_eq_two_mul_choose]\n  norm_num [Nat.choose_eq_factorial_div_factorial, Nat.factorial]",
+  "checks": "theorem u : ∀ (v1 : ℕ), (catalan 11 % 435 = v1) → v1 = 61 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => catalan 11 % 435 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "61"
+  ]
+ },
+ {
+  "stage": "62.1",
+  "lane": "verified_goal_62_1_proof_assembly",
+  "seed": 1,
+  "question": "Find the square of the root of kx=c given 38x=190.",
+  "guess": "25",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "linear_root_square(n1, n2)",
+  "body": "import Mathlib\ntheorem t (x : ℚ) (h1 : 38 * x = 190) : x ^ 2 = 25 := by\n  have h2 : x = 5 := by linarith\n  subst h2\n  norm_num",
+  "checks": "theorem u : ∀ (v1 : ℚ), (∀ (x : ℚ) (h1 : 38 * x = 190), x ^ 2 = v1) → v1 = 25 := by\n  intro v1 h\n  exact (h 5 (by norm_num)).symm.trans (t 5 (by norm_num))\ntheorem ht : type_of% (fun v1 => ∀ (x : ℚ) (h1 : 38 * x = 190), x ^ 2 = v1) = (ℚ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "25"
+  ]
+ },
+ {
+  "stage": "62.2.1",
+  "lane": "verified_goal_62_2_1_proof_assembly",
+  "seed": 1,
+  "question": "Determine the square of the least non-negative CRT solution for the data x≡27 (mod 31), x≡0 (mod 3).",
+  "guess": "729",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "least_crt_square(n1, n2, n3, n4)",
+  "body": "import Mathlib\ntheorem t : ∃ x : ℕ, IsLeast {x : ℕ | x % 31 = 27 ∧ x % 3 = 0} x ∧ x ^ 2 = 729 := by\n  exact ⟨27, ⟨by decide +kernel, fun (n : ℕ) h1 => by simp only [Set.mem_setOf_eq] at h1; omega⟩, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∃ x : ℕ, IsLeast {x : ℕ | x % 31 = 27 ∧ x % 3 = 0} x ∧ x ^ 2 = v1) → v1 = 729 := by\n  intro v1 h\n  obtain ⟨x, h1, h2⟩ := h\n  obtain ⟨y, h3, h4⟩ := t\n  rw [h1.unique h3] at h2\n  exact h2.symm.trans h4\ntheorem ht : type_of% (fun v1 => ∃ x : ℕ, IsLeast {x : ℕ | x % 31 = 27 ∧ x % 3 = 0} x ∧ x ^ 2 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "729"
+  ]
+ },
+ {
+  "stage": "62.2.2",
+  "lane": "verified_goal_62_2_2_proof_assembly",
+  "seed": 1,
+  "question": "Return the exact square of a mod m given a=9, m=5.",
+  "guess": "16",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "mod_square(n1, n2)",
+  "body": "import Mathlib\ntheorem t : (9 % 5) ^ 2 = 16 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((9 % 5) ^ 2 = v1) → v1 = 16 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (9 % 5) ^ 2 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "16"
+  ]
+ },
+ {
+  "stage": "62.2.3",
+  "lane": "verified_goal_62_2_3_proof_assembly",
+  "seed": 1,
+  "question": "Report the the (a mod m)-th Catalan number for a=173, m=10.",
+  "guess": "5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "catalan_of_mod(n1, n2)",
+  "body": "import Mathlib\ntheorem t : catalan (173 % 10) = 5 := by\n  rw [catalan_eq_centralBinom_div, Nat.centralBinom_eq_two_mul_choose]\n  norm_num [Nat.choose_eq_factorial_div_factorial, Nat.factorial]",
+  "checks": "theorem u : ∀ (v1 : ℕ), (catalan (173 % 10) = v1) → v1 = 5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => catalan (173 % 10) = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "5"
+  ]
+ },
+ {
+  "stage": "62.2.4",
+  "lane": "verified_goal_62_2_4_proof_assembly",
+  "seed": 1,
+  "question": "Report the k times the least non-negative CRT solution for x≡27 (mod 31), x≡0 (mod 3), k=10.",
+  "guess": "270",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "least_crt_multiple(n1, n2, n3, n4, n5)",
+  "body": "import Mathlib\ntheorem t : ∃ x : ℕ, IsLeast {x : ℕ | x % 31 = 27 ∧ x % 3 = 0} x ∧ 10 * x = 270 := by\n  exact ⟨27, ⟨by decide +kernel, fun (n : ℕ) h1 => by simp only [Set.mem_setOf_eq] at h1; omega⟩, by decide +kernel⟩",
+  "checks": "theorem u : ∀ (v1 : ℕ), (∃ x : ℕ, IsLeast {x : ℕ | x % 31 = 27 ∧ x % 3 = 0} x ∧ 10 * x = v1) → v1 = 270 := by\n  intro v1 h\n  obtain ⟨x, h1, h2⟩ := h\n  obtain ⟨y, h3, h4⟩ := t\n  rw [h1.unique h3] at h2\n  exact h2.symm.trans h4\ntheorem ht : type_of% (fun v1 => ∃ x : ℕ, IsLeast {x : ℕ | x % 31 = 27 ∧ x % 3 = 0} x ∧ 10 * x = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "270"
+  ]
+ },
+ {
+  "stage": "62.3",
+  "lane": "verified_goal_62_3_proof_assembly",
+  "seed": 1,
+  "question": "Compute the positive x with x^2=|AB|^2 for A=(0,-3), B=(20,18).",
+  "guess": "29",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "pt_distance(n3, n4, n5, n6)",
+  "body": "import Mathlib\ntheorem t : dist (!₂[0, -3] : EuclideanSpace ℝ (Fin 2)) !₂[20, 18] = 29 := by\n  rw [EuclideanSpace.dist_eq, Real.sqrt_eq_iff_mul_self_eq (by positivity) (by positivity)]\n  norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (dist (!₂[0, -3] : EuclideanSpace ℝ (Fin 2)) !₂[20, 18] = v1) → v1 = 29 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => dist (!₂[0, -3] : EuclideanSpace ℝ (Fin 2)) !₂[20, 18] = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "29"
+  ]
+ },
+ {
+  "stage": "62.5",
+  "lane": "verified_goal_62_5_proof_assembly",
+  "seed": 1,
+  "question": "Give the (a+b) mod m for a=7, b=9, m=2.",
+  "guess": "0",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "sum_mod(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : (7 + 9) % 2 = 0 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((7 + 9) % 2 = v1) → v1 = 0 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (7 + 9) % 2 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "0"
+  ]
+ }
+]

@@ -1,0 +1,2509 @@
+{
+  "generator_name": "mixed_add_sub_3digit_2n",
+  "generated_at": "2026-02-10T01:20:34.975034+00:00",
+  "python_version": "3.14.2",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,822 - 265$?",
+        "answer": "1,557",
+        "numeric_answer": 1557.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,822 \u2212 265$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0011",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,557$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,431 + 358$?",
+        "answer": "2,789",
+        "numeric_answer": 2789.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,431 + 358$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,789$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $475 + 447$?",
+        "answer": "922",
+        "numeric_answer": 922.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$475 + 447$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 922$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,527 + 2,329$?",
+        "answer": "4,856",
+        "numeric_answer": 4856.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,527 + 2,329$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,856$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,342 + 522$?",
+        "answer": "1,864",
+        "numeric_answer": 1864.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,342 + 522$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,864$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,928 - 1,568$?",
+        "answer": "1,360",
+        "numeric_answer": 1360.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,928 \u2212 1,568$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,360$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,086 + 1,171$?",
+        "answer": "3,257",
+        "numeric_answer": 3257.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,086 + 1,171$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,257$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,717 - 717$?",
+        "answer": "1,000",
+        "numeric_answer": 1000.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,717 \u2212 717$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,000$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,617 + 1,637$?",
+        "answer": "3,254",
+        "numeric_answer": 3254.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,617 + 1,637$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,254$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,611 - 1,629$?",
+        "answer": "982",
+        "numeric_answer": 982.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,611 \u2212 1,629$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0111",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 982$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,856 + 2,076$?",
+        "answer": "3,932",
+        "numeric_answer": 3932.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,856 + 2,076$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,932$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,392 - 2,007$?",
+        "answer": "385",
+        "numeric_answer": 385.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,392 \u2212 2,007$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0001",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 385$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,793 - 1,201$?",
+        "answer": "1,592",
+        "numeric_answer": 1592.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,793 \u2212 1,201$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,592$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,906 - 1,290$?",
+        "answer": "1,616",
+        "numeric_answer": 1616.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,906 \u2212 1,290$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,616$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,622 + 2,977$?",
+        "answer": "5,599",
+        "numeric_answer": 5599.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,622 + 2,977$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5,599$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $147 + 2,235$?",
+        "answer": "2,382",
+        "numeric_answer": 2382.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$147 + 2,235$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,382$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,068 - 2,021$?",
+        "answer": "47",
+        "numeric_answer": 47.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,068 \u2212 2,021$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 47$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,597 - 1,342$?",
+        "answer": "255",
+        "numeric_answer": 255.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,597 \u2212 1,342$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 255$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $603 + 2,809$?",
+        "answer": "3,412",
+        "numeric_answer": 3412.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$603 + 2,809$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,412$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,231 + 594$?",
+        "answer": "2,825",
+        "numeric_answer": 2825.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,231 + 594$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,825$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,164 + 2,860$?",
+        "answer": "4,024",
+        "numeric_answer": 4024.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,164 + 2,860$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,024$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,812 + 2,925$?",
+        "answer": "4,737",
+        "numeric_answer": 4737.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,812 + 2,925$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,737$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,093 + 196$?",
+        "answer": "1,289",
+        "numeric_answer": 1289.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,093 + 196$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,289$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $442 - 169$?",
+        "answer": "273",
+        "numeric_answer": 273.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$442 \u2212 169$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:011",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 273$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,487 - 847$?",
+        "answer": "1,640",
+        "numeric_answer": 1640.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,487 \u2212 847$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,640$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $976 - 162$?",
+        "answer": "814",
+        "numeric_answer": 814.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$976 \u2212 162$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 814$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,801 + 940$?",
+        "answer": "3,741",
+        "numeric_answer": 3741.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,801 + 940$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,741$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,972 - 1,235$?",
+        "answer": "1,737",
+        "numeric_answer": 1737.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,972 \u2212 1,235$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0001",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,737$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $635 + 2,335$?",
+        "answer": "2,970",
+        "numeric_answer": 2970.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$635 + 2,335$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,970$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,516 + 2,551$?",
+        "answer": "4,067",
+        "numeric_answer": 4067.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,516 + 2,551$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,067$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,602 - 223$?",
+        "answer": "2,379",
+        "numeric_answer": 2379.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,602 \u2212 223$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0011",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 2,379$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,023 + 560$?",
+        "answer": "2,583",
+        "numeric_answer": 2583.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,023 + 560$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,583$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $974 + 692$?",
+        "answer": "1,666",
+        "numeric_answer": 1666.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$974 + 692$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,666$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,689 + 1,055$?",
+        "answer": "3,744",
+        "numeric_answer": 3744.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,689 + 1,055$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,744$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,499 - 213$?",
+        "answer": "2,286",
+        "numeric_answer": 2286.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,499 \u2212 213$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 2,286$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,494 - 639$?",
+        "answer": "855",
+        "numeric_answer": 855.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,494 \u2212 639$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0101",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 855$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $339 - 185$?",
+        "answer": "154",
+        "numeric_answer": 154.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$339 \u2212 185$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 154$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,630 + 2,825$?",
+        "answer": "5,455",
+        "numeric_answer": 5455.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,630 + 2,825$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5,455$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,857 - 516$?",
+        "answer": "1,341",
+        "numeric_answer": 1341.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,857 \u2212 516$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,341$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,163 + 1,678$?",
+        "answer": "2,841",
+        "numeric_answer": 2841.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,163 + 1,678$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,841$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,473 - 2,246$?",
+        "answer": "227",
+        "numeric_answer": 227.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,473 \u2212 2,246$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0001",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 227$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,460 - 1,045$?",
+        "answer": "415",
+        "numeric_answer": 415.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,460 \u2212 1,045$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0001",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 415$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $202 + 1,226$?",
+        "answer": "1,428",
+        "numeric_answer": 1428.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$202 + 1,226$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,428$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,271 + 2,951$?",
+        "answer": "4,222",
+        "numeric_answer": 4222.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,271 + 2,951$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,222$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,319 - 2,230$?",
+        "answer": "89",
+        "numeric_answer": 89.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,319 \u2212 2,230$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 89$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,098 - 1,810$?",
+        "answer": "288",
+        "numeric_answer": 288.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,098 \u2212 1,810$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 288$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,738 + 263$?",
+        "answer": "2,001",
+        "numeric_answer": 2001.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,738 + 263$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,001$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,862 - 356$?",
+        "answer": "1,506",
+        "numeric_answer": 1506.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,862 \u2212 356$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0001",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,506$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,381 - 640$?",
+        "answer": "1,741",
+        "numeric_answer": 1741.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,381 \u2212 640$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,741$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,510 + 1,792$?",
+        "answer": "3,302",
+        "numeric_answer": 3302.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,510 + 1,792$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,302$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,591 - 1,190$?",
+        "answer": "401",
+        "numeric_answer": 401.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,591 \u2212 1,190$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 401$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,157 + 2,362$?",
+        "answer": "4,519",
+        "numeric_answer": 4519.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,157 + 2,362$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,519$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,199 - 323$?",
+        "answer": "1,876",
+        "numeric_answer": 1876.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,199 \u2212 323$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,876$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,969 + 2,156$?",
+        "answer": "4,125",
+        "numeric_answer": 4125.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,969 + 2,156$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,125$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,897 + 2,377$?",
+        "answer": "4,274",
+        "numeric_answer": 4274.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,897 + 2,377$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,274$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $903 + 714$?",
+        "answer": "1,617",
+        "numeric_answer": 1617.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$903 + 714$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,617$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,040 + 2,775$?",
+        "answer": "4,815",
+        "numeric_answer": 4815.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,040 + 2,775$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,815$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,606 + 2,515$?",
+        "answer": "4,121",
+        "numeric_answer": 4121.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,606 + 2,515$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,121$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $942 + 2,729$?",
+        "answer": "3,671",
+        "numeric_answer": 3671.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$942 + 2,729$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,671$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $446 + 2,764$?",
+        "answer": "3,210",
+        "numeric_answer": 3210.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$446 + 2,764$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,210$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,467 - 1,260$?",
+        "answer": "1,207",
+        "numeric_answer": 1207.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,467 \u2212 1,260$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,207$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,380 - 844$?",
+        "answer": "1,536",
+        "numeric_answer": 1536.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,380 \u2212 844$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0101",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,536$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $366 + 1,075$?",
+        "answer": "1,441",
+        "numeric_answer": 1441.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$366 + 1,075$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,441$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,919 - 1,304$?",
+        "answer": "615",
+        "numeric_answer": 615.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,919 \u2212 1,304$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 615$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,681 - 611$?",
+        "answer": "2,070",
+        "numeric_answer": 2070.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,681 \u2212 611$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 2,070$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,283 - 1,278$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,283 \u2212 1,278$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0001",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,377 + 1,880$?",
+        "answer": "3,257",
+        "numeric_answer": 3257.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,377 + 1,880$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,257$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $575 + 1,772$?",
+        "answer": "2,347",
+        "numeric_answer": 2347.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$575 + 1,772$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,347$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,924 - 2,151$?",
+        "answer": "773",
+        "numeric_answer": 773.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,924 \u2212 2,151$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 773$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $492 + 783$?",
+        "answer": "1,275",
+        "numeric_answer": 1275.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$492 + 783$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,275$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,304 + 2,979$?",
+        "answer": "4,283",
+        "numeric_answer": 4283.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,304 + 2,979$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,283$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,639 - 2,182$?",
+        "answer": "457",
+        "numeric_answer": 457.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,639 \u2212 2,182$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 457$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,534 + 862$?",
+        "answer": "3,396",
+        "numeric_answer": 3396.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,534 + 862$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,396$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,156 - 600$?",
+        "answer": "1,556",
+        "numeric_answer": 1556.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,156 \u2212 600$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,556$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,407 + 594$?",
+        "answer": "2,001",
+        "numeric_answer": 2001.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,407 + 594$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,001$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,495 - 1,888$?",
+        "answer": "607",
+        "numeric_answer": 607.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,495 \u2212 1,888$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0101",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 607$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,997 - 1,695$?",
+        "answer": "302",
+        "numeric_answer": 302.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,997 \u2212 1,695$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 302$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,434 - 908$?",
+        "answer": "526",
+        "numeric_answer": 526.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,434 \u2212 908$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0101",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 526$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $493 + 1,329$?",
+        "answer": "1,822",
+        "numeric_answer": 1822.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$493 + 1,329$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0110",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,822$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,892 + 1,531$?",
+        "answer": "3,423",
+        "numeric_answer": 3423.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,892 + 1,531$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,423$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,319 - 1,713$?",
+        "answer": "606",
+        "numeric_answer": 606.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,319 \u2212 1,713$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 606$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,385 - 1,484$?",
+        "answer": "901",
+        "numeric_answer": 901.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,385 \u2212 1,484$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 901$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,106 + 2,168$?",
+        "answer": "4,274",
+        "numeric_answer": 4274.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,106 + 2,168$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 4,274$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,983 - 463$?",
+        "answer": "1,520",
+        "numeric_answer": 1520.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,983 \u2212 463$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0000",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,520$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,103 - 252$?",
+        "answer": "1,851",
+        "numeric_answer": 1851.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,103 \u2212 252$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0110",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,851$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,972 + 2,619$?",
+        "answer": "5,591",
+        "numeric_answer": 5591.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,972 + 2,619$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5,591$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,378 + 1,400$?",
+        "answer": "3,778",
+        "numeric_answer": 3778.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,378 + 1,400$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,778$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $874 + 2,314$?",
+        "answer": "3,188",
+        "numeric_answer": 3188.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$874 + 2,314$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1000",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,188$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,463 - 876$?",
+        "answer": "587",
+        "numeric_answer": 587.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,463 \u2212 876$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0111",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 587$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,585 + 2,980$?",
+        "answer": "5,565",
+        "numeric_answer": 5565.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,585 + 2,980$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 5,565$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $479 + 2,070$?",
+        "answer": "2,549",
+        "numeric_answer": 2549.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$479 + 2,070$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0100",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,549$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,519 + 806$?",
+        "answer": "3,325",
+        "numeric_answer": 3325.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,519 + 806$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,325$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,413 - 2,214$?",
+        "answer": "199",
+        "numeric_answer": 199.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,413 \u2212 2,214$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0011",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 199$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,417 - 1,547$?",
+        "answer": "870",
+        "numeric_answer": 870.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,417 \u2212 1,547$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0110",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 870$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $608 + 1,247$?",
+        "answer": "1,855",
+        "numeric_answer": 1855.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$608 + 1,247$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 1,855$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,123 + 217$?",
+        "answer": "2,340",
+        "numeric_answer": 2340.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,123 + 217$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:0010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 2,340$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,858 - 1,388$?",
+        "answer": "1,470",
+        "numeric_answer": 1470.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,858 \u2212 1,388$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0010",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 1,470$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,857 + 1,623$?",
+        "answer": "3,480",
+        "numeric_answer": 3480.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,857 + 1,623$",
+            "operation": "setup"
+          },
+          {
+            "content": "C:1010",
+            "operation": "carry"
+          },
+          {
+            "content": "$= 3,480$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $2,455 - 276$?",
+        "answer": "2,179",
+        "numeric_answer": 2179.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$2,455 \u2212 276$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0011",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 2,179$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $1,659 - 919$?",
+        "answer": "740",
+        "numeric_answer": 740.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$1,659 \u2212 919$",
+            "operation": "setup"
+          },
+          {
+            "content": "B:0100",
+            "operation": "borrow"
+          },
+          {
+            "content": "$= 740$",
+            "operation": "result"
+          }
+        ]
+      }
+    }
+  ]
+}

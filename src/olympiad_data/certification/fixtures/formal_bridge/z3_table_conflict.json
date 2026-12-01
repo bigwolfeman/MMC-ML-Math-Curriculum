@@ -1,0 +1,16 @@
+{
+  "expected_status": "refuted",
+  "kind": "finite_function_table_consistency",
+  "payload": {
+    "entries": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ]
+    ]
+  }
+}

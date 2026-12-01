@@ -1,0 +1,920 @@
+[
+ {
+  "op": "coprime_square_descent",
+  "stage": "25.13",
+  "lane": "coprime_descent",
+  "seed": 1,
+  "refs": [
+   "n2"
+  ],
+  "question": "Does x^2=97y^2 admit a positive integer solution with gcd(x,y)=1? Certify your verdict.",
+  "guess": "∄ ℤ⁺ solution",
+  "outcome": "∄ ℤ⁺ solution",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ Nat.gcd x y = 1 ∧ x ^ 2 = 97 * y ^ 2 := by\n  rintro ⟨x, y, h1, h2, h3, h4⟩\n  have h5 : Nat.Prime 97 := by decide +kernel\n  obtain ⟨z, rfl⟩ := h5.dvd_of_dvd_pow (h4 ▸ dvd_mul_right 97 (y ^ 2))\n  have h6 : y ^ 2 = 97 * z ^ 2 := by nlinarith\n  have h7 : 97 ∣ y := h5.dvd_of_dvd_pow (h6 ▸ dvd_mul_right 97 (z ^ 2))\n  exact absurd (Nat.eq_one_of_dvd_coprimes h3 (dvd_mul_right 97 z) h7) (by norm_num)",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ],
+  "f11": false
+ },
+ {
+  "op": "coprime_square_descent",
+  "stage": "25.13",
+  "lane": "square_multiplier_reject",
+  "seed": 5,
+  "refs": [
+   "n2"
+  ],
+  "question": "Refute or resolve x^2=49y^2 for positive integers x,y with gcd(x,y)=1.",
+  "guess": "descent invalid",
+  "outcome": "descent invalid",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ Nat.gcd x y = 1 ∧ x ^ 2 = 49 * y ^ 2 := by\n  exact ⟨7, 1, by decide +kernel⟩",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ],
+  "f11": false
+ },
+ {
+  "op": "crt_merge_or_refute",
+  "stage": "25.6",
+  "lane": "core",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Decide if the system x==2 mod 8, x==3 mod 12 is solvable, and if so merge it into one class.",
+  "guess": "no solution",
+  "outcome": "no solution",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∀ x : ℕ, x % 8 = 2 ∧ x % 12 = 3 ↔ False := by\n  intro x\n  exact iff_false_intro (by omega)",
+  "extra": "theorem rv : ¬ (∃ (v1 : ℕ) (v2 : ℕ), (∀ x : ℕ, x % 8 = 2 ∧ x % 12 = 3 ↔ x % v2 = v1) ∧ v1 < v2) := by\n  rintro ⟨v1, v2, h1, h2⟩\n  exact (t v1).1 ((h1 v1).2 (Nat.mod_eq_of_lt h2))\ntheorem htrv : type_of% (fun v1 v2 => (∀ x : ℕ, x % 8 = 2 ∧ x % 12 = 3 ↔ x % v2 = v1) ∧ v1 < v2) = (ℕ → ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "rv",
+   "htrv"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∀"
+  ],
+  "f11": false
+ },
+ {
+  "op": "crt_merge_or_refute",
+  "stage": "25.6",
+  "lane": "core",
+  "seed": 3,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Decide if the system x==7 mod 8, x==11 mod 12 is solvable, and if so merge it into one class.",
+  "guess": "23 mod 24",
+  "outcome": "(value)",
+  "holes": [
+   "23",
+   "24"
+  ],
+  "body": "import Mathlib\ntheorem t : (∀ x : ℕ, x % 8 = 7 ∧ x % 12 = 11 ↔ x % 24 = 23) ∧ 23 < 24 := by\n  refine ⟨fun x : ℕ => ?_, by norm_num⟩\n  omega",
+  "extra": "theorem u : ∀ (v1 : ℕ) (v2 : ℕ), ((∀ x : ℕ, x % 8 = 7 ∧ x % 12 = 11 ↔ x % v2 = v1) ∧ v1 < v2) → v1 = 23 ∧ v2 = 24 := by\n  intro v1 v2 h\n  have h1 : v1 % 24 = 23 := (t.1 _).1 ((h.1 _).2 (Nat.mod_eq_of_lt h.2))\n  have h2 : (v1 + v2) % 24 = 23 := (t.1 _).1 ((h.1 _).2 (by rw [Nat.add_mod_right]; exact Nat.mod_eq_of_lt h.2))\n  have h3 : 23 % v2 = v1 := (h.1 _).1 ((t.1 _).2 (by decide +kernel))\n  have h4 : (23 + 24) % v2 = v1 := (h.1 _).1 ((t.1 _).2 (by decide +kernel))\n  have h5 : v2 ∣ 24 := by simpa using (Nat.modEq_iff_dvd' (by norm_num)).1 (h3.trans h4.symm)\n  have h6 : 24 ∣ v2 := by simpa using (Nat.modEq_iff_dvd' (by omega)).1 (h1.trans h2.symm)\n  have h7 : v1 < v2 := h.2\n  have h8 : v2 = 24 := Nat.dvd_antisymm h5 h6\n  subst h8\n  omega\ntheorem ht : type_of% (fun v1 v2 => (∀ x : ℕ, x % 8 = 7 ∧ x % 12 = 11 ↔ x % v2 = v1) ∧ v1 < v2) = (ℕ → ℕ → Prop) := rfl\ntheorem r1 : ¬ (∀ x : ℕ, x % 8 = 7 ∧ x % 12 = 11 ↔ False) := by\n  exact fun h => (h 23).1 ((t.1 23).2 (by decide +kernel))",
+  "names": [
+   "t",
+   "u",
+   "ht",
+   "r1"
+  ],
+  "rule": "value_diff",
+  "spans": [
+   "(",
+   "24",
+   "23"
+  ],
+  "f11": false
+ },
+ {
+  "op": "even_square_descent",
+  "stage": "26.9",
+  "lane": "even_descent",
+  "seed": 1,
+  "refs": [
+   "n2"
+  ],
+  "question": "Test x^2=2y^2 for a positive solution -- infinite descent, or an explicit x=ky family if 2 is a square.",
+  "guess": "∄ ℤ⁺ solution",
+  "outcome": "∄ ℤ⁺ solution",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x ^ 2 = 2 * y ^ 2 := by\n  rintro ⟨x, y, -, h1, h2⟩\n  induction x using Nat.strong_induction_on generalizing y with\n  | _ x ih =>\n    obtain ⟨z, rfl⟩ := Nat.prime_two.dvd_of_dvd_pow (h2 ▸ dvd_mul_right 2 (y ^ 2))\n    have h3 : y ^ 2 = 2 * z ^ 2 := by nlinarith\n    exact ih y (by nlinarith) z (by nlinarith) h3",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ],
+  "f11": false
+ },
+ {
+  "op": "even_square_descent",
+  "stage": "26.9",
+  "lane": "square_multiplier_reject",
+  "seed": 5,
+  "refs": [
+   "n2"
+  ],
+  "question": "Test x^2=49y^2 for a positive solution -- infinite descent, or an explicit x=ky family if 49 is a square.",
+  "guess": "descent invalid",
+  "outcome": "descent invalid",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ x y : ℕ, 0 < x ∧ 0 < y ∧ x ^ 2 = 49 * y ^ 2 := by\n  exact ⟨7, 1, by decide +kernel⟩",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ],
+  "f11": false
+ },
+ {
+  "op": "configuration_degeneracy",
+  "stage": "27.1",
+  "lane": "core",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11"
+  ],
+  "question": "Check whether A=[9, -7], line(B=[-1, -6],C=[6, 5]), circle O=[6, 3] r²=20 through D=[10, 5] hits a degenerate case (collinearity, coincidence, off-circle).",
+  "guess": "nondeg: A∉line(BC) ∧ B≠C ∧ D∈circle(O,r²)",
+  "outcome": "nondeg: A∉line(BC) ∧ B≠C ∧ D∈circle(O,r²)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[9, -7]) (h2 : B = !₂[-1, -6]) (h3 : C = !₂[6, 5]) : (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 ∧ B ≠ C ∧ dist (!₂[10, 5] : EuclideanSpace ℝ (Fin 2)) !₂[6, 3] ^ 2 = 20 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, PiLp.ext_iff, Fin.forall_fin_two]",
+  "extra": "theorem r1 : ¬ (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[9, -7]) (h2 : B = !₂[-1, -6]) (h3 : C = !₂[6, 5]), (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) = 0 ∧ B ≠ C ∧ dist (!₂[10, 5] : EuclideanSpace ℝ (Fin 2)) !₂[6, 3] ^ 2 = 20) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[9, -7]) (h2 : B = !₂[-1, -6]) (h3 : C = !₂[6, 5]), (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 ∧ B ≠ C ∧ dist (!₂[10, 5] : EuclideanSpace ℝ (Fin 2)) !₂[6, 3] ^ 2 ≠ 20) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "≠",
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "configuration_degeneracy",
+  "stage": "27.1",
+  "lane": "core",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11"
+  ],
+  "question": "Discharge the nondegeneracy decision for the configuration A=[-2, 2], line(B=[2, -4],C=[0, -1]), circle O=[-3, -8] r²=58 through D=[0, -1].",
+  "guess": "degenerate: A∈line(BC)",
+  "outcome": "degenerate: A∈line(BC)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-2, 2]) (h2 : B = !₂[2, -4]) (h3 : C = !₂[0, -1]) : (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) = 0 ∧ B ≠ C ∧ dist (!₂[0, -1] : EuclideanSpace ℝ (Fin 2)) !₂[-3, -8] ^ 2 = 58 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, PiLp.ext_iff, Fin.forall_fin_two]",
+  "extra": "theorem r1 : ¬ (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-2, 2]) (h2 : B = !₂[2, -4]) (h3 : C = !₂[0, -1]), (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 ∧ B ≠ C ∧ dist (!₂[0, -1] : EuclideanSpace ℝ (Fin 2)) !₂[-3, -8] ^ 2 ≠ 58) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-2, 2]) (h2 : B = !₂[2, -4]) (h3 : C = !₂[0, -1]), (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 ∧ B ≠ C ∧ dist (!₂[0, -1] : EuclideanSpace ℝ (Fin 2)) !₂[-3, -8] ^ 2 = 58) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "configuration_degeneracy",
+  "stage": "27.1",
+  "lane": "core",
+  "seed": 4,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11"
+  ],
+  "question": "Is the declaration A=[0, -6], line(B=[3, 6],C=[-5, -7]), circle O=[-7, -9] r²=130 through D=[-2, -1] nondegenerate? Recompute each precondition.",
+  "guess": "degenerate: D∉circle(O,r²)",
+  "outcome": "degenerate: D∉circle(O,r²)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, -6]) (h2 : B = !₂[3, 6]) (h3 : C = !₂[-5, -7]) : (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 ∧ B ≠ C ∧ dist (!₂[-2, -1] : EuclideanSpace ℝ (Fin 2)) !₂[-7, -9] ^ 2 ≠ 130 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq, PiLp.ext_iff, Fin.forall_fin_two]",
+  "extra": "theorem r1 : ¬ (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, -6]) (h2 : B = !₂[3, 6]) (h3 : C = !₂[-5, -7]), (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) = 0 ∧ B ≠ C ∧ dist (!₂[-2, -1] : EuclideanSpace ℝ (Fin 2)) !₂[-7, -9] ^ 2 = 130) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A B C : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, -6]) (h2 : B = !₂[3, 6]) (h3 : C = !₂[-5, -7]), (B 0 - A 0) * (C 1 - A 1) - (B 1 - A 1) * (C 0 - A 0) ≠ 0 ∧ B ≠ C ∧ dist (!₂[-2, -1] : EuclideanSpace ℝ (Fin 2)) !₂[-7, -9] ^ 2 = 130) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "≠",
+   "≠"
+  ],
+  "f11": false
+ },
+ {
+  "op": "line_circle_position",
+  "stage": "27.14",
+  "lane": "core",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7"
+  ],
+  "question": "Recompute Δ=cross(q-p,center-p)²−r²·|q-p|² to classify the line through p=[3, 0], q=[13, 0], center=[8, -8], r²=64.",
+  "guess": "tangent",
+  "outcome": "tangent",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[3, 0]) (h2 : q = !₂[13, 0]) (h3 : center = !₂[8, -8]) : ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 64 * dist q p ^ 2 = 0 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[3, 0]) (h2 : q = !₂[13, 0]) (h3 : center = !₂[8, -8]), ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 64 * dist q p ^ 2 > 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; linarith\ntheorem r2 : ¬ (∀ (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[3, 0]) (h2 : q = !₂[13, 0]) (h3 : center = !₂[8, -8]), ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 64 * dist q p ^ 2 < 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; linarith",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "line_circle_position",
+  "stage": "27.14",
+  "lane": "core",
+  "seed": 3,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7"
+  ],
+  "question": "Classify the line through p=[5, 15], q=[11, 15], center=[8, 7], r²=83 against the circle: tangent, secant, or disjoint?",
+  "guess": "secant",
+  "outcome": "secant",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[5, 15]) (h2 : q = !₂[11, 15]) (h3 : center = !₂[8, 7]) : ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 83 * dist q p ^ 2 < 0 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[5, 15]) (h2 : q = !₂[11, 15]) (h3 : center = !₂[8, 7]), ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 83 * dist q p ^ 2 > 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; linarith\ntheorem r2 : ¬ (∀ (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[5, 15]) (h2 : q = !₂[11, 15]) (h3 : center = !₂[8, 7]), ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 83 * dist q p ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; linarith",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "<"
+  ],
+  "f11": false
+ },
+ {
+  "op": "line_circle_position",
+  "stage": "27.14",
+  "lane": "core",
+  "seed": 11,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7"
+  ],
+  "question": "Recompute Δ=cross(q-p,center-p)²−r²·|q-p|² to classify the line through p=[-1, 9], q=[15, 9], center=[7, 4], r²=6.",
+  "guess": "disjoint",
+  "outcome": "disjoint",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[-1, 9]) (h2 : q = !₂[15, 9]) (h3 : center = !₂[7, 4]) : ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 6 * dist q p ^ 2 > 0 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[-1, 9]) (h2 : q = !₂[15, 9]) (h3 : center = !₂[7, 4]), ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 6 * dist q p ^ 2 < 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; linarith\ntheorem r2 : ¬ (∀ (p q center : EuclideanSpace ℝ (Fin 2)) (h1 : p = !₂[-1, 9]) (h2 : q = !₂[15, 9]) (h3 : center = !₂[7, 4]), ((q 0 - p 0) * (center 1 - p 1) - (q 1 - p 1) * (center 0 - p 0)) ^ 2 - 6 * dist q p ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; linarith",
+  "names": [
+   "t",
+   "r1",
+   "r2"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   ">"
+  ],
+  "f11": false
+ },
+ {
+  "op": "concyclic_and_tangent",
+  "stage": "27.15",
+  "lane": "core",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13"
+  ],
+  "question": "Discharge the full two-leaf configuration decision (concyclic + tangent) for A=[0, 0], B=[4, 0], C=[4, 10], D=[0, 10], O=[2, 5], r²=29, T=[-3, 3].",
+  "guess": "cyclic(ABCD) ∧ ¬tangent(A,⊙O)",
+  "outcome": "cyclic(ABCD) ∧ ¬tangent(A,⊙O)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 5]) (h3 : T = !₂[-3, 3]) : (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 10], !₂[0, 10]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 ≠ 0 := by\n  subst h1 h2 h3\n  refine ⟨?_, by norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]⟩\n  refine ⟨!₂[2, 5], ?_⟩\n  norm_num [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 5]) (h3 : T = !₂[-3, 3]), (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 10], !₂[0, 10]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 5]) (h3 : T = !₂[-3, 3]), (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 10], !₂[0, 10]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r3 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 5]) (h3 : T = !₂[-3, 3]), (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 10], !₂[0, 10]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 ≠ 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃",
+   "≠"
+  ],
+  "f11": false
+ },
+ {
+  "op": "concyclic_and_tangent",
+  "stage": "27.15",
+  "lane": "core",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13"
+  ],
+  "question": "Decide the cyclic and tangent-at-A leaves and combine them for A=[0, 0], B=[4, 0], C=[4, 4], D=[0, 4], O=[2, 2], r²=8, T=[-2, 2].",
+  "guess": "cyclic(ABCD) ∧ tangent(A,⊙O)",
+  "outcome": "cyclic(ABCD) ∧ tangent(A,⊙O)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 2]) (h3 : T = !₂[-2, 2]) : (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 4], !₂[0, 4]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 8 * dist T A ^ 2 = 0 := by\n  subst h1 h2 h3\n  refine ⟨?_, by norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]⟩\n  refine ⟨!₂[2, 2], ?_⟩\n  norm_num [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 2]) (h3 : T = !₂[-2, 2]), (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 4], !₂[0, 4]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 8 * dist T A ^ 2 ≠ 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 2]) (h3 : T = !₂[-2, 2]), (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 4], !₂[0, 4]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 8 * dist T A ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r3 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[2, 2]) (h3 : T = !₂[-2, 2]), (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 4], !₂[0, 4]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 8 * dist T A ^ 2 ≠ 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃",
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "concyclic_and_tangent",
+  "stage": "27.15",
+  "lane": "core",
+  "seed": 4,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13"
+  ],
+  "question": "Decide concyclicity and tangency-at-A, then assemble the two leaves: A=[0, 0], B=[10, 0], C=[10, 4], D=[1, 2], O=[5, 2], r²=29, T=[-2, 5].",
+  "guess": "¬cyclic(ABCD) ∧ tangent(A,⊙O)",
+  "outcome": "¬cyclic(ABCD) ∧ tangent(A,⊙O)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[5, 2]) (h3 : T = !₂[-2, 5]) : (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[10, 0], !₂[10, 4], !₂[1, 2]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 = 0 := by\n  subst h1 h2 h3\n  refine ⟨?_, by norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]⟩\n  rintro ⟨Q, h4⟩\n  simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_inj, add_nonneg, sq_nonneg] at h4\n  linarith [h4.1, h4.2.1, h4.2.2]",
+  "extra": "theorem r1 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[5, 2]) (h3 : T = !₂[-2, 5]), (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[10, 0], !₂[10, 4], !₂[1, 2]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[5, 2]) (h3 : T = !₂[-2, 5]), (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[10, 0], !₂[10, 4], !₂[1, 2]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 ≠ 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r3 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[5, 2]) (h3 : T = !₂[-2, 5]), (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[10, 0], !₂[10, 4], !₂[1, 2]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 29 * dist T A ^ 2 ≠ 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬",
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "concyclic_and_tangent",
+  "stage": "27.15",
+  "lane": "core",
+  "seed": 10,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11",
+   "n12",
+   "n13"
+  ],
+  "question": "Close the full mixed geometry configuration (decide each leaf) for A=[0, 0], B=[14, 0], C=[14, 16], D=[-2, 17], O=[7, 8], r²=113, T=[-7, 8].",
+  "guess": "¬cyclic(ABCD) ∧ ¬tangent(A,⊙O)",
+  "outcome": "¬cyclic(ABCD) ∧ ¬tangent(A,⊙O)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[7, 8]) (h3 : T = !₂[-7, 8]) : (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[14, 0], !₂[14, 16], !₂[-2, 17]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 113 * dist T A ^ 2 ≠ 0 := by\n  subst h1 h2 h3\n  refine ⟨?_, by norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]⟩\n  rintro ⟨Q, h4⟩\n  simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_inj, add_nonneg, sq_nonneg] at h4\n  linarith [h4.1, h4.2.1, h4.2.2]",
+  "extra": "theorem r1 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[7, 8]) (h3 : T = !₂[-7, 8]), (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[14, 0], !₂[14, 16], !₂[-2, 17]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 113 * dist T A ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r2 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[7, 8]) (h3 : T = !₂[-7, 8]), (∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[14, 0], !₂[14, 16], !₂[-2, 17]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 113 * dist T A ^ 2 ≠ 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto\ntheorem r3 : ¬ (∀ (A O T : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[0, 0]) (h2 : O = !₂[7, 8]) (h3 : T = !₂[-7, 8]), (¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[14, 0], !₂[14, 16], !₂[-2, 17]], dist P Q = dist A Q) ∧ ((T 0 - A 0) * (O 1 - A 1) - (T 1 - A 1) * (O 0 - A 0)) ^ 2 - 113 * dist T A ^ 2 = 0) := by\n  intro h9; have h10 := h9 _ _ _ rfl rfl rfl; have h11 := t _ _ _ rfl rfl rfl; tauto",
+  "names": [
+   "t",
+   "r1",
+   "r2",
+   "r3"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬",
+   "≠"
+  ],
+  "f11": false
+ },
+ {
+  "op": "point_on_circle",
+  "stage": "27.16",
+  "lane": "incidence_on_circle",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "question": "Is the point P=[−13, 5] on the circle with center O=[−7, −1] and squared radius r²=85?",
+  "guess": "¬on_circle(P, O)",
+  "outcome": "¬on_circle(P, O)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : dist (!₂[-13, 5] : EuclideanSpace ℝ (Fin 2)) !₂[-7, -1] ^ 2 ≠ 85 := by\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "≠"
+  ],
+  "f11": true
+ },
+ {
+  "op": "point_on_circle",
+  "stage": "27.16",
+  "lane": "incidence_on_circle",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5"
+  ],
+  "question": "Is the point P=[2, −5] on the circle with center O=[2, −4] and squared radius r²=1?",
+  "guess": "on_circle(P, O)",
+  "outcome": "on_circle(P, O)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : dist (!₂[2, -5] : EuclideanSpace ℝ (Fin 2)) !₂[2, -4] ^ 2 = 1 := by\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "segment_midpoint",
+  "stage": "27.16",
+  "lane": "incidence_midpoint",
+  "seed": 5,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "question": "Given A=[15, −17], B=[11, −3] and M=[11, −13], decide whether M is the midpoint of AB.",
+  "guess": "¬midpoint(M, A, B)",
+  "outcome": "¬midpoint(M, A, B)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (!₂[11, -13] : EuclideanSpace ℝ (Fin 2)) ≠ midpoint ℝ !₂[15, -17] !₂[11, -3] := by\n  norm_num [PiLp.ext_iff, Fin.forall_fin_two, midpoint_eq_smul_add]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "≠"
+  ],
+  "f11": true
+ },
+ {
+  "op": "perpendicular_foot",
+  "stage": "27.16",
+  "lane": "incidence_foot",
+  "seed": 7,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "question": "For A=[−4, 4], B=[−8, 1], Q=[−13, −9], F=[−16, −5], decide whether F is the foot of the perpendicular from Q to line AB.",
+  "guess": "foot(F, Q, AB)",
+  "outcome": "foot(F, Q, AB)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B Q F : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-4, 4]) (h2 : B = !₂[-8, 1]) (h3 : Q = !₂[-13, -9]) (h4 : F = !₂[-16, -5]) : (F 0 - A 0) * (B 1 - A 1) - (F 1 - A 1) * (B 0 - A 0) = 0 ∧ (Q 0 - F 0) * (B 0 - A 0) + (Q 1 - F 1) * (B 1 - A 1) = 0 := by\n  subst h1 h2 h3 h4\n  norm_num",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "("
+  ],
+  "f11": false
+ },
+ {
+  "op": "segment_midpoint",
+  "stage": "27.16",
+  "lane": "incidence_midpoint",
+  "seed": 10,
+  "refs": [
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n1",
+   "n2"
+  ],
+  "question": "Does M=[−3, 7] bisect the segment AB with A=[12, 19], B=[−18, −5]?",
+  "guess": "midpoint(M, A, B)",
+  "outcome": "midpoint(M, A, B)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : (!₂[-3, 7] : EuclideanSpace ℝ (Fin 2)) = midpoint ℝ !₂[12, 19] !₂[-18, -5] := by\n  norm_num [PiLp.ext_iff, Fin.forall_fin_two, midpoint_eq_smul_add]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "="
+  ],
+  "f11": false
+ },
+ {
+  "op": "perpendicular_foot",
+  "stage": "27.16",
+  "lane": "incidence_foot",
+  "seed": 11,
+  "refs": [
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n3",
+   "n4",
+   "n1",
+   "n2"
+  ],
+  "question": "Is F=[−2, 8] the foot of the perpendicular from Q=[9, 18] to the line through A=[6, 6] and B=[10, 5]?",
+  "guess": "¬foot(F, Q, AB)",
+  "outcome": "¬foot(F, Q, AB)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B Q F : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[6, 6]) (h2 : B = !₂[10, 5]) (h3 : Q = !₂[9, 18]) (h4 : F = !₂[-2, 8]) : ¬ ((F 0 - A 0) * (B 1 - A 1) - (F 1 - A 1) * (B 0 - A 0) = 0 ∧ (Q 0 - F 0) * (B 0 - A 0) + (Q 1 - F 1) * (B 1 - A 1) = 0) := by\n  subst h1 h2 h3 h4\n  norm_num",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ],
+  "f11": false
+ },
+ {
+  "op": "collinear_position",
+  "stage": "27.2",
+  "lane": "on_line",
+  "seed": 2,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "question": "Confirm the stated incidence relation holds exactly for A=[-7, -7], B=[2, -4], P=[-16, -10].",
+  "guess": "on_line(P,A,B)",
+  "outcome": "on_line(P,A,B)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B P : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-7, -7]) (h2 : B = !₂[2, -4]) (h3 : P = !₂[-16, -10]) : (P 0 - A 0) * (B 1 - A 1) - (P 1 - A 1) * (B 0 - A 0) = 0 ∧ ((P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1) < 0 ∨ dist B A ^ 2 < (P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1)) := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (A B P : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-7, -7]) (h2 : B = !₂[2, -4]) (h3 : P = !₂[-16, -10]), (P 0 - A 0) * (B 1 - A 1) - (P 1 - A 1) * (B 0 - A 0) = 0 ∧ 0 < (P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1) ∧ (P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1) < dist B A ^ 2) := by\n  exact fun h => absurd (h _ _ _ rfl rfl rfl) (by norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq])",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "("
+  ],
+  "f11": false
+ },
+ {
+  "op": "collinear_position",
+  "stage": "27.2",
+  "lane": "between",
+  "seed": 9,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6"
+  ],
+  "question": "Does the incidence claim hold for A=[-4, -4], B=[8, 2], P=[-2, -3]? Recompute it exactly.",
+  "guess": "between(P,A,B)",
+  "outcome": "between(P,A,B)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (A B P : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-4, -4]) (h2 : B = !₂[8, 2]) (h3 : P = !₂[-2, -3]) : (P 0 - A 0) * (B 1 - A 1) - (P 1 - A 1) * (B 0 - A 0) = 0 ∧ 0 < (P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1) ∧ (P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1) < dist B A ^ 2 := by\n  subst h1 h2 h3\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "theorem r1 : ¬ (∀ (A B P : EuclideanSpace ℝ (Fin 2)) (h1 : A = !₂[-4, -4]) (h2 : B = !₂[8, 2]) (h3 : P = !₂[-2, -3]), (P 0 - A 0) * (B 1 - A 1) - (P 1 - A 1) * (B 0 - A 0) = 0 ∧ ((P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1) < 0 ∨ dist B A ^ 2 < (P 0 - A 0) * (B 0 - A 0) + (P 1 - A 1) * (B 1 - A 1))) := by\n  exact fun h => absurd (h _ _ _ rfl rfl rfl) (by norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq])",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "0"
+  ],
+  "f11": false
+ },
+ {
+  "op": "direction_relation",
+  "stage": "27.3",
+  "lane": "perpendicular",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Verify the exact direction-vector identity underlying u=[2, 5], v=[-5, 2].",
+  "guess": "u⟂v",
+  "outcome": "u⟂v",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (u v : EuclideanSpace ℝ (Fin 2)) (h1 : u = !₂[2, 5]) (h2 : v = !₂[-5, 2]) : u 0 * v 0 + u 1 * v 1 = 0 := by\n  subst h1 h2\n  norm_num",
+  "extra": "theorem r1 : ¬ (∀ (u v : EuclideanSpace ℝ (Fin 2)) (h1 : u = !₂[2, 5]) (h2 : v = !₂[-5, 2]), u 0 * v 1 - u 1 * v 0 = 0) := by\n  exact fun h => absurd (h _ _ rfl rfl) (by norm_num)",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "0"
+  ],
+  "f11": false
+ },
+ {
+  "op": "direction_relation",
+  "stage": "27.3",
+  "lane": "parallel",
+  "seed": 7,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4"
+  ],
+  "question": "Given u=[3, 7], v=[-9, -21], verify the angle, parallel, or perpendicular rule exactly.",
+  "guess": "u∥v",
+  "outcome": "u∥v",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t (u v : EuclideanSpace ℝ (Fin 2)) (h1 : u = !₂[3, 7]) (h2 : v = !₂[-9, -21]) : u 0 * v 1 - u 1 * v 0 = 0 := by\n  subst h1 h2\n  norm_num",
+  "extra": "theorem r1 : ¬ (∀ (u v : EuclideanSpace ℝ (Fin 2)) (h1 : u = !₂[3, 7]) (h2 : v = !₂[-9, -21]), u 0 * v 0 + u 1 * v 1 = 0) := by\n  exact fun h => absurd (h _ _ rfl rfl) (by norm_num)",
+  "names": [
+   "t",
+   "r1"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "1"
+  ],
+  "f11": false
+ },
+ {
+  "op": "concyclic_four",
+  "stage": "27.5",
+  "lane": "core",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "question": "Recompute the directed-angle concyclicity criterion for A=[0, 0], B=[4, 0], C=[4, 10], D=[0, 10] and decide.",
+  "guess": "concyclic(A,B,C,D)",
+  "outcome": "concyclic(A,B,C,D)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[4, 0], !₂[4, 10], !₂[0, 10]], dist P Q = dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) Q := by\n  refine ⟨!₂[2, 5], ?_⟩\n  norm_num [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ],
+  "f11": false
+ },
+ {
+  "op": "concyclic_four",
+  "stage": "27.5",
+  "lane": "core",
+  "seed": 4,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8"
+  ],
+  "question": "Given A=[0, 0], B=[10, 0], C=[10, 4], D=[-2, 1], decide concyclicity through the directed angles and the determinant leaf.",
+  "guess": "not_concyclic(A,B,C,D)",
+  "outcome": "not_concyclic(A,B,C,D)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∃ Q : EuclideanSpace ℝ (Fin 2), ∀ P ∈ [!₂[10, 0], !₂[10, 4], !₂[-2, 1]], dist P Q = dist (!₂[0, 0] : EuclideanSpace ℝ (Fin 2)) Q := by\n  rintro ⟨Q, h1⟩\n  simp [EuclideanSpace.dist_eq, Fin.sum_univ_two, Real.dist_eq, sq_abs, Real.sqrt_inj, add_nonneg, sq_nonneg] at h1\n  linarith [h1.1, h1.2.1, h1.2.2]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ],
+  "f11": false
+ },
+ {
+  "op": "cyclic_on_circle",
+  "stage": "27.6",
+  "lane": "core",
+  "seed": 1,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11"
+  ],
+  "question": "Decide whether ABCD is cyclic via a common circumcircle for O=[9, -7], r²=29, A=[7, -12], B=[8, -11], C=[4, -9], D=[7, -2].",
+  "guess": "not_cyclic(ABCD)",
+  "outcome": "not_cyclic(ABCD)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ¬ ∀ P ∈ [!₂[7, -12], !₂[8, -11], !₂[4, -9], !₂[7, -2]], dist P (!₂[9, -7] : EuclideanSpace ℝ (Fin 2)) ^ 2 = 29 := by\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ],
+  "f11": false
+ },
+ {
+  "op": "cyclic_on_circle",
+  "stage": "27.6",
+  "lane": "core",
+  "seed": 4,
+  "refs": [
+   "n1",
+   "n2",
+   "n3",
+   "n4",
+   "n5",
+   "n6",
+   "n7",
+   "n8",
+   "n9",
+   "n10",
+   "n11"
+  ],
+  "question": "Do all four vertices of O=[0, -6], r²=113, A=[7, -14], B=[7, 2], C=[8, -13], D=[-8, 1] share one circumcircle? Decide.",
+  "guess": "cyclic(ABCD)",
+  "outcome": "cyclic(ABCD)",
+  "holes": [],
+  "body": "import Mathlib\ntheorem t : ∀ P ∈ [!₂[7, -14], !₂[7, 2], !₂[8, -13], !₂[-8, 1]], dist P (!₂[0, -6] : EuclideanSpace ℝ (Fin 2)) ^ 2 = 113 := by\n  norm_num [EuclideanSpace.dist_sq_eq, Fin.sum_univ_two, Real.dist_eq]",
+  "extra": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∀"
+  ],
+  "f11": false
+ }
+]

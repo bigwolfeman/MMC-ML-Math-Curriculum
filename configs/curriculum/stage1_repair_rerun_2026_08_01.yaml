@@ -1,0 +1,80 @@
+# REPAIR RE-RUN over an already-completed schedule (2026-08-01).
+#
+# `stage1_joint_then_full_warmup_all.yaml` with two transforms: the schedule is
+# restricted to the substages whose generated DATA actually moved in the
+# 746908a^..8320164 repair pass. Everything else is reached through lookback
+# instead of being stepped through again.
+#
+# THE TWO HALVES ARE ONE SETTING, ON PURPOSE.
+# `restrict_to` shrinks the schedule AND stamps `exclude_from_lookback` on every
+# surviving stage, so the review bucket draws exactly the complement. Writing
+# the exclusion list by hand next to the schedule would be two lists that must
+# agree forever and would eventually not.
+#
+# WHAT IT NEEDS FROM THE CHECKPOINT: the completion trackers must be reset.
+# `load_progress_state_dict` restores `consecutive_perfect` and `start_step`, so
+# a resume onto this schedule would find every stage already graduated (and
+# several already timed out, `start_step` being millions of steps stale) and
+# walk the whole thing in a few hundred steps without training anything. Use
+#   scripts/rollback_curriculum_stage.py --to-stage <first stage in this file>
+# which zeroes the progress fields and drops the resident shard set. That script
+# exists because this exact failure is silent.
+#
+# Regenerate the stage list with:
+#   ./.venv/bin/python scripts/list_changed_stages.py \
+#       --base 746908a^ --out configs/curriculum/repair_stages_2026_08_01.txt
+prestage_warmup:
+  enabled: true
+  target_samples: 96000   # 2,000 steps at batch 48; fixed data exposure, steps float with batch
+restrict_to:
+  path: curriculum/repair_stages_2026_08_01.txt
+  exclude_from_lookback: true
+stage1:
+  stage_id: bundle.stage1_joint_prior_v1
+  target_nonpad_tokens: 150000000
+  hierarchical_parent_sampling: true
+  checkpoint_every_tokens: 25000000
+  evaluation_every_tokens: 150000000
+post_stage1:
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  persistent_auxiliary_weight: 0.0
+  # THE SETTING THIS WHOLE CONFIG EXISTS FOR. Default lookback reaches only
+  # stages NUMERICALLY BEHIND the current one, which is right for a first pass
+  # up the curriculum and wrong for a repair pass over a finished one: retrain
+  # 24.3.3 with backward-only review and 80.1 leaves the mix entirely, so the
+  # repair buys a fix in band 24 and pays for it in forgetting at band 80.
+  lookback_all_stages: true
+  # Matches run.default_completion.consecutive_perfect_evals. Not the gate --
+  # the run-config trackers are -- but it is what `curriculum/eval_progress`
+  # is divided by, so leaving it at 6 makes the wandb gauge read 50% on a
+  # stage that just graduated.
+  eval_window: 3
+certification:
+  required: true
+  policy: olympiad_certified
+  manifest: true
+  manifest_dir: data/certification_manifests/stage1_joint
+  quarantine_dir: data/certification_quarantine/stage1_joint
+  max_attempts: 3
+reserved_parent_stages: {}
+retired_parent_stages:
+  "57": >-
+    Formal Proof Atom Bootcamp - RETIRED per the maintainer's 2026-07-19 ruling. Its
+    seven families fold 1:1 into the 24-27 proof-machinery band (TRACES.md
+    2.3 fold map). The 57.x generators and rounded_closure oracle ops are
+    RETAINED as donor code for the ported recompute logic. Do not re-add
+    bundle.57 without re-opening that ruling.
+# Identical fragment chain to the baseline: the fragments still own the ORDER,
+# `restrict_to` only decides which of their members survive.
+schedule_fragments:
+  - registry_parents: [2, 3, 4, 5, 6, 7, 8]
+  - path: runs/stage9_11_geometry_bundled.yaml
+  - path: runs/stage12_16_competition_bundled.yaml
+  - path: runs/stage17_24_proof_bundled.yaml
+  - path: runs/stage29_40_post_imo_bundled.yaml
+  - path: runs/stage41_57_rounded_closure_bundled.yaml
+  - path: runs/stage58_62_verified_goal_bundled.yaml
+  - path: runs/stage63_70_expansion_bundled.yaml
+  - path: runs/stage71_84_breadth_bundled.yaml

@@ -1,0 +1,13 @@
+# Canonical Olympiad seed topology. Keep the complete d512
+# operator/quantization contract while training only the four prelude blocks.
+# The 4:0:4 parent remains available as morph_seed_d512_full_vocab if later
+# curriculum stages demonstrate a depth-capacity limit.
+defaults:
+  - morph_seed_d512_full_vocab
+  - _self_
+
+name: morph_seed
+n_layers: 4
+n_prelude: 4
+n_core: 0
+n_coda: 0

@@ -1,0 +1,440 @@
+[
+ {
+  "stage": "80.10",
+  "lane": "verified_goal_sibling_80_10",
+  "seed": 1,
+  "question": "mu: a=1, b=6. f: a=2, b=3. Find ∫f dμ=Σf(a)·μ(a).",
+  "guess": "20",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^mu: \\\\w=[^ ,]+, \\\\w=[^ ,]+\\\\. f:', q) => b80_atom_integral(e1, e2, e3, e4)",
+  "body": "import Mathlib\ntheorem t : MeasureTheory.integral ((1 : NNReal) • MeasureTheory.Measure.dirac 0 + (6 : NNReal) • MeasureTheory.Measure.dirac 1 : MeasureTheory.Measure (Fin 2)) ![(2 : ℝ), 3] = 20 := by\n  rw [MeasureTheory.integral_add_measure .of_finite .of_finite]\n  simp only [MeasureTheory.integral_smul_nnreal_measure, MeasureTheory.integral_dirac]\n  norm_num [NNReal.smul_def, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons, Matrix.head_cons]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (MeasureTheory.integral ((1 : NNReal) • MeasureTheory.Measure.dirac 0 + (6 : NNReal) • MeasureTheory.Measure.dirac 1 : MeasureTheory.Measure (Fin 2)) ![(2 : ℝ), 3] = v1) → v1 = 20 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => MeasureTheory.integral ((1 : NNReal) • MeasureTheory.Measure.dirac 0 + (6 : NNReal) • MeasureTheory.Measure.dirac 1 : MeasureTheory.Measure (Fin 2)) ![(2 : ℝ), 3] = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "20"
+  ]
+ },
+ {
+  "stage": "80.10",
+  "lane": "verified_goal_sibling_80_10",
+  "seed": 5,
+  "question": "mu: a=3/2, b=3, c=1, d=1. f: a=−3, b=−2, c=4, d=3/2. Find ∫f dμ=Σf(a)·μ(a).",
+  "guess": "−5",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^mu: \\\\w=[^ ,]+, \\\\w=[^ ,]+, \\\\w=[^ ,]+, \\\\w=[^ ,]+\\\\. f:', q) => b80_atom_integral(e1, e2, e3, e4, e5, e6, e7, e8)",
+  "body": "import Mathlib\ntheorem t : MeasureTheory.integral ((3 / 2 : NNReal) • MeasureTheory.Measure.dirac 0 + (3 : NNReal) • MeasureTheory.Measure.dirac 1 + (1 : NNReal) • MeasureTheory.Measure.dirac 2 + (1 : NNReal) • MeasureTheory.Measure.dirac 3 : MeasureTheory.Measure (Fin 4)) ![(-3 : ℝ), -2, 4, 3 / 2] = -5 := by\n  rw [MeasureTheory.integral_add_measure .of_finite .of_finite, MeasureTheory.integral_add_measure .of_finite .of_finite, MeasureTheory.integral_add_measure .of_finite .of_finite]\n  simp only [MeasureTheory.integral_smul_nnreal_measure, MeasureTheory.integral_dirac]\n  norm_num [NNReal.smul_def, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons, Matrix.head_cons]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (MeasureTheory.integral ((3 / 2 : NNReal) • MeasureTheory.Measure.dirac 0 + (3 : NNReal) • MeasureTheory.Measure.dirac 1 + (1 : NNReal) • MeasureTheory.Measure.dirac 2 + (1 : NNReal) • MeasureTheory.Measure.dirac 3 : MeasureTheory.Measure (Fin 4)) ![(-3 : ℝ), -2, 4, 3 / 2] = v1) → v1 = -5 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => MeasureTheory.integral ((3 / 2 : NNReal) • MeasureTheory.Measure.dirac 0 + (3 : NNReal) • MeasureTheory.Measure.dirac 1 + (1 : NNReal) • MeasureTheory.Measure.dirac 2 + (1 : NNReal) • MeasureTheory.Measure.dirac 3 : MeasureTheory.Measure (Fin 4)) ![(-3 : ℝ), -2, 4, 3 / 2] = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "-5"
+  ]
+ },
+ {
+  "stage": "80.10",
+  "lane": "verified_goal_sibling_80_10",
+  "seed": 7,
+  "question": "mu: a=2, b=3, c=4. f: a=5, b=−3, c=3. Find ∫f dμ=Σf(a)·μ(a).",
+  "guess": "13",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('^mu: \\\\w=[^ ,]+, \\\\w=[^ ,]+, \\\\w=[^ ,]+\\\\. f:', q) => b80_atom_integral(e1, e2, e3, e4, e5, e6)",
+  "body": "import Mathlib\ntheorem t : MeasureTheory.integral ((2 : NNReal) • MeasureTheory.Measure.dirac 0 + (3 : NNReal) • MeasureTheory.Measure.dirac 1 + (4 : NNReal) • MeasureTheory.Measure.dirac 2 : MeasureTheory.Measure (Fin 3)) ![(5 : ℝ), -3, 3] = 13 := by\n  rw [MeasureTheory.integral_add_measure .of_finite .of_finite, MeasureTheory.integral_add_measure .of_finite .of_finite]\n  simp only [MeasureTheory.integral_smul_nnreal_measure, MeasureTheory.integral_dirac]\n  norm_num [NNReal.smul_def, Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons, Matrix.head_cons]",
+  "checks": "theorem u : ∀ (v1 : ℝ), (MeasureTheory.integral ((2 : NNReal) • MeasureTheory.Measure.dirac 0 + (3 : NNReal) • MeasureTheory.Measure.dirac 1 + (4 : NNReal) • MeasureTheory.Measure.dirac 2 : MeasureTheory.Measure (Fin 3)) ![(5 : ℝ), -3, 3] = v1) → v1 = 13 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => MeasureTheory.integral ((2 : NNReal) • MeasureTheory.Measure.dirac 0 + (3 : NNReal) • MeasureTheory.Measure.dirac 1 + (4 : NNReal) • MeasureTheory.Measure.dirac 2 : MeasureTheory.Measure (Fin 3)) ![(5 : ℝ), -3, 3] = v1) = (ℝ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "13"
+  ]
+ },
+ {
+  "stage": "81.16",
+  "lane": "verified_goal_sibling_81_16",
+  "seed": 1,
+  "question": "Points 0,1,2 with d(0,1)=2, d(0,2)=2, d(1,2)=1 (a metric). Let B be the open ball of radius 1 centered at 0. Find |B|.",
+  "guess": "|B|=1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('open ball of radius \\\\d+ ', q) => b81_ball_card_open(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter fun j : Fin 3 => (![![0, 2, 2], ![2, 0, 1], ![2, 1, 0]] : Fin 3 → Fin 3 → ℚ) 0 j < 1).card = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter fun j : Fin 3 => (![![0, 2, 2], ![2, 0, 1], ![2, 1, 0]] : Fin 3 → Fin 3 → ℚ) 0 j < 1).card = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter fun j : Fin 3 => (![![0, 2, 2], ![2, 0, 1], ![2, 1, 0]] : Fin 3 → Fin 3 → ℚ) 0 j < 1).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "81.16",
+  "lane": "verified_goal_sibling_81_16",
+  "seed": 2,
+  "question": "Points 0,1,2 with d(0,1)=1, d(0,2)=1, d(1,2)=1 (a metric). Let B be the open ball of radius 1/2 centered at 1. Find |B|.",
+  "guess": "|B|=1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('open ball of radius \\\\d+/\\\\d+ ', q) => b81_ball_card_open_q(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter fun j : Fin 3 => (![![0, 1, 1], ![1, 0, 1], ![1, 1, 0]] : Fin 3 → Fin 3 → ℚ) 1 j < 1 / 2).card = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter fun j : Fin 3 => (![![0, 1, 1], ![1, 0, 1], ![1, 1, 0]] : Fin 3 → Fin 3 → ℚ) 1 j < 1 / 2).card = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter fun j : Fin 3 => (![![0, 1, 1], ![1, 0, 1], ![1, 1, 0]] : Fin 3 → Fin 3 → ℚ) 1 j < 1 / 2).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "81.16",
+  "lane": "verified_goal_sibling_81_16",
+  "seed": 3,
+  "question": "Points 0,1,2 with d(0,1)=2, d(0,2)=3, d(1,2)=2 (a metric). Let B be the closed ball of radius 4 centered at 2. Find |B|.",
+  "guess": "|B|=3",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "search('closed ball of radius \\\\d+ ', q) => b81_ball_card_closed(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter fun j : Fin 3 => (![![0, 2, 3], ![2, 0, 2], ![3, 2, 0]] : Fin 3 → Fin 3 → ℚ) 2 j ≤ 4).card = 3 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter fun j : Fin 3 => (![![0, 2, 3], ![2, 0, 2], ![3, 2, 0]] : Fin 3 → Fin 3 → ℚ) 2 j ≤ 4).card = v1) → v1 = 3 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter fun j : Fin 3 => (![![0, 2, 3], ![2, 0, 2], ![3, 2, 0]] : Fin 3 → Fin 3 → ℚ) 2 j ≤ 4).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "3"
+  ]
+ },
+ {
+  "stage": "81.16",
+  "lane": "verified_goal_sibling_81_16",
+  "seed": 21,
+  "question": "Points 0,1,2 with d(0,1)=2, d(0,2)=5, d(1,2)=4 (a metric). Let B be the closed ball of radius 3/2 centered at 2. Find |B|.",
+  "guess": "|B|=1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "b81_ball_card_closed_q(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15)",
+  "body": "import Mathlib\ntheorem t : (Finset.univ.filter fun j : Fin 3 => (![![0, 2, 5], ![2, 0, 4], ![5, 4, 0]] : Fin 3 → Fin 3 → ℚ) 2 j ≤ 3 / 2).card = 1 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), ((Finset.univ.filter fun j : Fin 3 => (![![0, 2, 5], ![2, 0, 4], ![5, 4, 0]] : Fin 3 → Fin 3 → ℚ) 2 j ≤ 3 / 2).card = v1) → v1 = 1 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => (Finset.univ.filter fun j : Fin 3 => (![![0, 2, 5], ![2, 0, 4], ![5, 4, 0]] : Fin 3 → Fin 3 → ℚ) 2 j ≤ 3 / 2).card = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "81.9",
+  "lane": "verified_goal_sibling_81_9",
+  "seed": 1,
+  "question": "Points 0..2 with distances d(0,1)=2, d(0,2)=1, d(1,2)=2. Decide whether d is a metric on these points. Answer metric or not_metric.",
+  "guess": "metric",
+  "kind": "verdict",
+  "outcome": "metric",
+  "op_line": "search('^Points 0\\\\.\\\\.2 ', q) => b81_metric_axioms(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)",
+  "body": "import Mathlib\ntheorem t (d : Fin 3 → Fin 3 → ℕ) (h1 : d = ![![0, 2, 1], ![2, 0, 2], ![1, 2, 0]]) : (∀ i j : Fin 3, d i j = d j i) ∧ (∀ i j : Fin 3, d i j = 0 ↔ i = j) ∧ ∀ i j l : Fin 3, d i l ≤ d i j + d j l := by\n  subst h1\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "("
+  ]
+ },
+ {
+  "stage": "81.9",
+  "lane": "verified_goal_sibling_81_9",
+  "seed": 4,
+  "question": "Points 0..2 with distances d(0,1)=3, d(0,2)=6, d(1,2)=1. Decide whether d is a metric on these points. Answer metric or not_metric.",
+  "guess": "not_metric",
+  "kind": "verdict",
+  "outcome": "not_metric",
+  "op_line": "search('^Points 0\\\\.\\\\.2 ', q) => b81_metric_axioms(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10)",
+  "body": "import Mathlib\ntheorem t (d : Fin 3 → Fin 3 → ℕ) (h1 : d = ![![0, 3, 6], ![3, 0, 1], ![6, 1, 0]]) : ¬ ((∀ i j : Fin 3, d i j = d j i) ∧ (∀ i j : Fin 3, d i j = 0 ↔ i = j) ∧ ∀ i j l : Fin 3, d i l ≤ d i j + d j l) := by\n  subst h1\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "81.9",
+  "lane": "verified_goal_sibling_81_9",
+  "seed": 5,
+  "question": "Points 0..3 with distances d(0,1)=1, d(0,2)=3, d(0,3)=6, d(1,2)=4, d(1,3)=2, d(2,3)=4. Decide whether d is a metric on these points. Answer metric or not_metric.",
+  "guess": "not_metric",
+  "kind": "verdict",
+  "outcome": "not_metric",
+  "op_line": "b81_metric_axioms(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19)",
+  "body": "import Mathlib\ntheorem t (d : Fin 4 → Fin 4 → ℕ) (h1 : d = ![![0, 1, 3, 6], ![1, 0, 4, 2], ![3, 4, 0, 4], ![6, 2, 4, 0]]) : ¬ ((∀ i j : Fin 4, d i j = d j i) ∧ (∀ i j : Fin 4, d i j = 0 ↔ i = j) ∧ ∀ i j l : Fin 4, d i l ≤ d i j + d j l) := by\n  subst h1\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "81.9",
+  "lane": "verified_goal_sibling_81_9",
+  "seed": 6,
+  "question": "Points 0..3 with distances d(0,1)=2, d(0,2)=2, d(0,3)=1, d(1,2)=1, d(1,3)=1, d(2,3)=2. Decide whether d is a metric on these points. Answer metric or not_metric.",
+  "guess": "metric",
+  "kind": "verdict",
+  "outcome": "metric",
+  "op_line": "b81_metric_axioms(n1, n2, n3, n4, n5, n6, n7, n8, n9, n10, n11, n12, n13, n14, n15, n16, n17, n18, n19)",
+  "body": "import Mathlib\ntheorem t (d : Fin 4 → Fin 4 → ℕ) (h1 : d = ![![0, 2, 2, 1], ![2, 0, 1, 1], ![2, 1, 0, 2], ![1, 1, 2, 0]]) : (∀ i j : Fin 4, d i j = d j i) ∧ (∀ i j : Fin 4, d i j = 0 ↔ i = j) ∧ ∀ i j l : Fin 4, d i l ≤ d i j + d j l := by\n  subst h1\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "("
+  ]
+ },
+ {
+  "stage": "83.12",
+  "lane": "verified_goal_sibling_83_12",
+  "seed": 1,
+  "question": "Integer range [−12,−1]. Find the minimum of x² over x in this range.",
+  "guess": "min=1",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "b83_int_square_min(n1, n2)",
+  "body": "import Mathlib\ntheorem t : IsLeast {v : ℤ | ∃ x : ℤ, -12 ≤ x ∧ x ≤ -1 ∧ v = x ^ 2} 1 := by\n  refine ⟨⟨-1, by norm_num, by norm_num, by norm_num⟩, ?_⟩\n  rintro v ⟨x, h1, h2, rfl⟩\n  nlinarith",
+  "checks": "theorem u : ∀ (v1 : ℤ), (IsLeast {v : ℤ | ∃ x : ℤ, -12 ≤ x ∧ x ≤ -1 ∧ v = x ^ 2} v1) → v1 = 1 := by\n  intro v1 h\n  exact h.unique t\ntheorem ht : type_of% (fun v1 => IsLeast {v : ℤ | ∃ x : ℤ, -12 ≤ x ∧ x ≤ -1 ∧ v = x ^ 2} v1) = (ℤ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "1"
+  ]
+ },
+ {
+  "stage": "84.13",
+  "lane": "verified_goal_sibling_84_13",
+  "seed": 1,
+  "question": "f={0↦0,1↦2,2↦1}; g={0↦0,1↦1,2↦2} (permutations). Let h=g∘f. Decide whether the declared candidate g⁻¹∘f⁻¹ (reversed order) equals h⁻¹. Answer inverse_reversal_holds or inverse_reversal_violated.",
+  "guess": "inverse_reversal_holds",
+  "kind": "verdict",
+  "outcome": "inverse_reversal_holds",
+  "op_line": "b84_perm_inverse_reversal(d1, d2)",
+  "body": "import Mathlib\ntheorem t (f : Equiv.Perm (Fin 3)) (h1 : f = c[1, 2]) : (1 : Equiv.Perm (Fin 3))⁻¹ * f⁻¹ = ((1 : Equiv.Perm (Fin 3)) * f)⁻¹ := by\n  subst h1\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "="
+  ]
+ },
+ {
+  "stage": "84.13",
+  "lane": "verified_goal_sibling_84_13",
+  "seed": 2,
+  "question": "f={0↦0,1↦2,2↦1}; g={0↦1,1↦0,2↦2} (permutations). Let h=g∘f. Decide whether the declared candidate g⁻¹∘f⁻¹ (reversed order) equals h⁻¹. Answer inverse_reversal_holds or inverse_reversal_violated.",
+  "guess": "inverse_reversal_violated",
+  "kind": "verdict",
+  "outcome": "inverse_reversal_violated",
+  "op_line": "b84_perm_inverse_reversal(d1, d2)",
+  "body": "import Mathlib\ntheorem t (f g : Equiv.Perm (Fin 3)) (h1 : f = c[1, 2]) (h2 : g = c[0, 1]) : g⁻¹ * f⁻¹ ≠ (g * f)⁻¹ := by\n  subst h1 h2\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "≠"
+  ]
+ },
+ {
+  "stage": "84.15",
+  "lane": "verified_goal_sibling_84_15",
+  "seed": 1,
+  "question": "For r=0..3, f(r)=r to the cube, taken mod 4. target=0. Decide whether target is attained by some f(r). Answer attained or no_solution.",
+  "guess": "attained",
+  "kind": "verdict",
+  "outcome": "attained",
+  "op_line": "search('to the cube,', q) => b84_power_hit_cube(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ∃ r ∈ Finset.range 4, r ^ 3 % 4 = 0 := by\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "84.15",
+  "lane": "verified_goal_sibling_84_15",
+  "seed": 2,
+  "question": "For r=0..2, f(r)=r to the square, taken mod 3. target=2. Decide whether target is attained by some f(r). Answer attained or no_solution.",
+  "guess": "no_solution",
+  "kind": "verdict",
+  "outcome": "no_solution",
+  "op_line": "search('to the square,', q) => b84_power_hit_square(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ r ∈ Finset.range 3, r ^ 2 % 3 = 2 := by\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "84.15",
+  "lane": "verified_goal_sibling_84_15",
+  "seed": 3,
+  "question": "For r=0..10, f(r)=r to the square, taken mod 11. target=3. Decide whether target is attained by some f(r). Answer attained or no_solution.",
+  "guess": "attained",
+  "kind": "verdict",
+  "outcome": "attained",
+  "op_line": "search('to the square,', q) => b84_power_hit_square(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ∃ r ∈ Finset.range 11, r ^ 2 % 11 = 3 := by\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "84.15",
+  "lane": "verified_goal_sibling_84_15",
+  "seed": 4,
+  "question": "For r=0..3, f(r)=r to the fourth power, taken mod 4. target=1. Decide whether target is attained by some f(r). Answer attained or no_solution.",
+  "guess": "attained",
+  "kind": "verdict",
+  "outcome": "attained",
+  "op_line": "b84_power_hit_fourth(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ∃ r ∈ Finset.range 4, r ^ 4 % 4 = 1 := by\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "∃"
+  ]
+ },
+ {
+  "stage": "84.15",
+  "lane": "verified_goal_sibling_84_15",
+  "seed": 5,
+  "question": "For r=0..13, f(r)=r to the cube, taken mod 14. target=2. Decide whether target is attained by some f(r). Answer attained or no_solution.",
+  "guess": "no_solution",
+  "kind": "verdict",
+  "outcome": "no_solution",
+  "op_line": "search('to the cube,', q) => b84_power_hit_cube(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ r ∈ Finset.range 14, r ^ 3 % 14 = 2 := by\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "84.15",
+  "lane": "verified_goal_sibling_84_15",
+  "seed": 15,
+  "question": "For r=0..2, f(r)=r to the fourth power, taken mod 3. target=2. Decide whether target is attained by some f(r). Answer attained or no_solution.",
+  "guess": "no_solution",
+  "kind": "verdict",
+  "outcome": "no_solution",
+  "op_line": "b84_power_hit_fourth(n1, n2, n3)",
+  "body": "import Mathlib\ntheorem t : ¬ ∃ r ∈ Finset.range 3, r ^ 4 % 3 = 2 := by\n  decide +kernel",
+  "checks": "",
+  "names": [
+   "t"
+  ],
+  "rule": "verdict_diff",
+  "spans": [
+   "¬"
+  ]
+ },
+ {
+  "stage": "84.16",
+  "lane": "verified_goal_sibling_84_16",
+  "seed": 1,
+  "question": "a=15 mod m=26. Find the modular inverse of a mod m (the unique inv with a·inv≡1 mod m).",
+  "guess": "inv=7",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "b84_zmod_inverse(n1, n2)",
+  "body": "import Mathlib\ntheorem t : 15 * 7 % 26 = 1 ∧ 7 < 26 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (15 * v1 % 26 = 1 ∧ v1 < 26) → v1 = 7 := by\n  intro v1 h\n  omega\ntheorem ht : type_of% (fun v1 => 15 * v1 % 26 = 1 ∧ v1 < 26) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "7"
+  ]
+ },
+ {
+  "stage": "84.17",
+  "lane": "verified_goal_sibling_84_17",
+  "seed": 1,
+  "question": "n=34. Find n² mod 8.",
+  "guess": "4",
+  "kind": "value",
+  "outcome": "(value)",
+  "op_line": "b84_square_mod(n1, n2)",
+  "body": "import Mathlib\ntheorem t : 34 ^ 2 % 8 = 4 := by\n  decide +kernel",
+  "checks": "theorem u : ∀ (v1 : ℕ), (34 ^ 2 % 8 = v1) → v1 = 4 := by\n  intro v1 h\n  exact h.symm.trans t\ntheorem ht : type_of% (fun v1 => 34 ^ 2 % 8 = v1) = (ℕ → Prop) := rfl",
+  "names": [
+   "t",
+   "u",
+   "ht"
+  ],
+  "rule": "value_hole",
+  "spans": [
+   "4"
+  ]
+ }
+]

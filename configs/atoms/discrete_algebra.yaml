@@ -1,0 +1,1398 @@
+domain: discrete_algebra
+version: 1
+maintainer_notes: >
+  Scope: group theory, ring/field theory, modular-algebra/number-theoretic
+  structure, Boolean algebra and lattices, and the combinatorial-algebraic
+  structures (posets, generating functions, group actions on counting,
+  automata/formal languages). Number-theory bands 8/16/23/50/51 are shared
+  territory with a number-theory inventory; only the atoms that are properly
+  *algebraic structure* (CRT, order mod n, Euler/Fermat/Wilson, quadratic
+  residues, multiplicative-function structure) are claimed here — Pell,
+  Vieta jumping, LTE, infinite descent, sum-of-two-squares stay out of scope
+  (those are number-theory technique, not structure).
+
+  Two things this audit turned up that shape the whole file:
+
+  1. **Bands 38/39/40 have the D-1 defect** (queued, NOT fixed here per
+     project policy): the affirmative half of several verdict lanes proves a
+     universal claim (group axioms hold / f is a homomorphism / S is an
+     ideal) from an O(1) spot-check, not a real derivation. Every atom whose
+     only coverage is one of these lanes is marked `status: partial` with the
+     restriction stated in `evidence`. See
+     `.agents/notes/archived/ai-notes/07-29-2026/Deferred-Stage-Repairs/00-repair-queue.md` entry D-1.
+     Per that doc's own ruling, "the answer word appears in the question" is
+     NOT a defect (teaching association) — not re-raised here.
+  2. **Stage 40 (Abstract Algebra Proof Assembly) has a title/builder
+     mismatch cluster** on the scale of the canonical 36.4 chain-rule case —
+     7 of its 12 substages reuse a stage-38/39 builder whose computation does
+     not match the stage-40 title's claimed theorem. Reported loudly below
+     and in the summary push.
+
+  `proof_verbs.py` (34.13-34.21) is new, uncommitted work in this tree
+  (2026-07-26) implementing the universal-generalization / induction /
+  contradiction proof-verb layer designed in
+  `.agents/notes/archived/ai-notes/07-26-2026/Proof-Verb-Layer-Design/`. It is real and I cite it,
+  but flag that it is pre-merge, working-tree-only code, not yet a stable
+  frontier fact.
+
+atoms:
+  # ==========================================================================
+  # GROUP THEORY (da.grp.*)
+  # ==========================================================================
+  - id: da.grp.binary_operation_table
+    name: Binary operation / Cayley table lookup
+    statement: "a∘b read off a finite Cayley table T[a][b]"
+    tier: core
+    why: Substrate every other group atom below is built on — closure, identity, inverse, associativity are all statements ABOUT a Cayley table.
+    prereqs: []
+    status: covered
+    covered_by: ["38.1"]
+    evidence: >
+      groups.py:166 `_b_cyclic_op` — Z_n addition table lookup with an
+      explicit `route("cyclic_add")` trace.
+
+  - id: da.grp.group_axioms
+    name: Group axiom verification (closure, associativity, identity, inverse)
+    statement: "(G,∘) is a group iff ∘ is closed, associative, has an identity e, and every element has an inverse"
+    tier: core
+    why: The gate for every later group-theory atom — subgroup, homomorphism, quotient all presuppose the axioms already hold.
+    prereqs: [da.grp.binary_operation_table]
+    status: partial
+    covered_by: ["38.2", "38.3", "38.4", "38.5", "38.6"]
+    evidence: >
+      groups.py:187 `_b_axiom_audit` + `:88 _audit` — a broken-Cayley-table
+      sampler (~40% negatives) with genuine per-axiom witnesses
+      (closure/assoc/inverse failure cases render the actual failing cells).
+      RESTRICTION (D-1, queued, not fixed here): the affirmative ("this IS a
+      group") lane at `:233-251` renders exactly 3 spot-checks — one identity
+      cell, one inverse pair, one associativity triple at fixed
+      representatives (0,1) — and asserts the universal from that, never
+      scanning all n³ triples the claim covers. 71.9%-consistent-with-the-
+      negation-style unsoundness measured for the sibling 39.14 lane
+      (repair-queue D-1); not independently re-measured for 38.2-38.6 here.
+
+  - id: da.grp.order_of_element
+    name: Order of a group element
+    statement: "ord(g) = min{k>0 : g^k = e}; in Z_n, ord(e) = n/gcd(e,n)"
+    tier: core
+    why: Prerequisite for cyclic-group structure, Lagrange corollaries, and every order-counting argument on Putnam/IMO group problems.
+    prereqs: [da.grp.group_axioms]
+    status: covered
+    covered_by: ["38.7", "38.8", "40.2"]
+    evidence: >
+      groups.py:310 `_b_order_enum` (enumeration, real per-multiple trace) and
+      :330 `_b_order_theorem` (ord=n/gcd(e,n) theorem, cited then checked).
+      Also reused verbatim as 40.2's builder (assembly.py:239) — see the
+      `title_only` note on `da.grp.cyclic_structure_theorem` below for why
+      that reuse is itself a defect.
+
+  - id: da.grp.cyclic_group_zn
+    name: Cyclic groups Z_n and their arithmetic
+    statement: "Z_n = {0,...,n-1} under addition mod n is cyclic, generated by any unit"
+    tier: core
+    why: The running concrete model for almost every other group atom in this band; olympiad group problems on Z_n are common (order, generators, subgroup lattice).
+    prereqs: [da.grp.binary_operation_table]
+    status: covered
+    covered_by: ["38.1", "38.7", "38.8"]
+    evidence: "groups.py:166-343 — every builder in this range operates on a sampled Z_n."
+
+  - id: da.grp.cyclic_structure_theorem
+    name: Structure theorem for finite cyclic groups (generator count = φ(n), subgroup lattice = divisors of n)
+    statement: "Z_n has exactly φ(n) generators, and exactly one subgroup of order d for each d∣n"
+    tier: competition
+    why: >
+      Load-bearing for Putnam group-theory problems that reduce to counting
+      generators or enumerating the subgroup lattice of a cyclic group — the
+      element-order atom above computes ord(one element) but never the
+      structural fact about how many elements have each order, or that the
+      subgroup lattice is exactly the divisor lattice.
+    prereqs: [da.grp.order_of_element, da.grp.subgroup_criterion]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **Stage 40.2 is titled "Cyclic Group Structure"** (curriculum/stages.py)
+      but assembly.py:239 wires it to `_b_order_enum` (groups.py:310) — the
+      SAME element-order-by-enumeration builder as 38.7. No generator count,
+      no φ(n), no subgroup-lattice claim is ever rendered under this title.
+      This is the same class of defect as the canonical 36.4 chain-rule case
+      in SCHEMA.md.
+
+  - id: da.grp.subgroup_criterion
+    name: Subgroup test (closure + identity + inverses on a subset)
+    statement: "H⊆G is a subgroup iff 0∈H, H is closed under the operation, and H is closed under inverses"
+    tier: core
+    why: Gate for cosets, Lagrange, normality, and quotient groups — nothing downstream is reachable without a way to certify a subset is actually a subgroup.
+    prereqs: [da.grp.group_axioms]
+    status: partial
+    covered_by: ["38.9", "40.1"]
+    evidence: >
+      groups.py:363 `_b_subgroup` — genuine closure-failure witnesses on the
+      negative branch (`:387-394`, exhibits the specific sum that leaves H).
+      RESTRICTION (D-1, queued): the affirmative branch (`:382-386`) checks
+      closure and inverse at exactly ONE element `a=H[1]` and then asserts
+      "closure,identity,inverse hold" — one spot-check standing in for a
+      claim over all of H×H. 40.1 (assembly.py:238) reuses this builder
+      verbatim, so the same restriction applies there.
+
+  - id: da.grp.lagrange_theorem
+    name: Lagrange's theorem (|H| divides |G|)
+    statement: "|G| = [G:H]·|H| for any subgroup H≤G"
+    tier: core
+    why: The single most-cited finite-group fact in olympiad problems — order arguments, existence-of-element-of-given-order, and most "show no such subgroup exists" proofs route through it.
+    prereqs: [da.grp.subgroup_criterion, da.grp.cosets]
+    status: covered
+    covered_by: ["38.10", "38.11", "38.16"]
+    evidence: "groups.py:400 `_b_coset_index` — cites `use(\"lagrange\", ...)` and checks idx×h=n; 38.16 (:584) reuses the same index computation for quotient order."
+
+  - id: da.grp.cosets
+    name: Left/right cosets of a subgroup
+    statement: "gH = {gh : h∈H} partitions G into |G|/|H| classes"
+    tier: core
+    why: Direct prerequisite for Lagrange, normal subgroups, and quotient-group construction.
+    prereqs: [da.grp.subgroup_criterion]
+    status: covered
+    covered_by: ["38.10"]
+    evidence: "groups.py:400-422 `_b_coset_index` — enumerates representative cosets `r+H` explicitly before citing the index formula."
+
+  - id: da.grp.normal_subgroup
+    name: Normal subgroup test (gHg⁻¹ = H for all g)
+    statement: "H⊴G iff gHg⁻¹=H ∀g∈G"
+    tier: core
+    why: Gate for quotient-group construction and the first isomorphism theorem; distinguishing normal from merely-a-subgroup is a recurring olympiad discriminator.
+    prereqs: [da.grp.subgroup_criterion]
+    status: covered
+    covered_by: ["38.15"]
+    evidence: >
+      groups.py:526 `_b_normal` — tests A3⊴S3 (index-2 argument), a
+      transposition subgroup of S3 (genuine non-normal witness via conjugation
+      `:546-552`), and Z_n subgroups (abelian⇒normal). Real conjugate-set
+      mismatch witness rendered on the negative branch.
+
+  - id: da.grp.quotient_group
+    name: Quotient group G/H and its order
+    statement: "G/H = {gH : g∈G} is a group of order |G|/|H| when H⊴G"
+    tier: core
+    why: Direct target of the first isomorphism theorem and every "collapse the group by a normal subgroup" argument.
+    prereqs: [da.grp.normal_subgroup, da.grp.cosets]
+    status: covered
+    covered_by: ["38.16", "40.5"]
+    evidence: >
+      groups.py:584 `_b_quotient_order` — computes |Z_n/H|=n/|H| via
+      Lagrange, cites the divisibility. Reused as 40.5's builder
+      (assembly.py:242) — see `da.grp.first_isomorphism_theorem` for why that
+      reuse is a title mismatch (40.5 claims the isomorphism theorem, the
+      builder never touches ker/im).
+
+  - id: da.grp.group_homomorphism
+    name: Group homomorphism verification
+    statement: "f:G→H is a homomorphism iff f(a·b)=f(a)·f(b) for all a,b∈G"
+    tier: core
+    why: Gate for kernel/image, the first isomorphism theorem, and every "construct a map and check it's structure-preserving" olympiad argument.
+    prereqs: [da.grp.group_axioms]
+    status: partial
+    covered_by: ["38.13", "40.4"]
+    evidence: >
+      groups.py:445 `_b_hom` — genuine non-homomorphism witness on the
+      negative branch (`:474-479`, exhibits the specific a,b pair where the
+      law fails). RESTRICTION (D-1, queued): the affirmative branch
+      (`:468-473`) checks the law at exactly one pair `(1,2)` then asserts
+      `"f(a+b)=f(a)+f(b) ∀ ✓"` — the ∀ is stated, not derived. 40.4
+      (assembly.py:241) reuses this builder verbatim.
+
+  - id: da.grp.kernel_and_image
+    name: Kernel and image of a homomorphism
+    statement: "ker(f)={x∈G : f(x)=e_H} is a normal subgroup; im(f)={f(x):x∈G} is a subgroup of H"
+    tier: core
+    why: The two objects the first isomorphism theorem relates; also the standard route to constructing normal subgroups (every kernel is one).
+    prereqs: [da.grp.group_homomorphism]
+    status: covered
+    covered_by: ["38.14", "40.3"]
+    evidence: >
+      groups.py:489 `_b_kernel_image` — enumerates ker and im explicitly and
+      cites `use("first_iso", f"{n}/|ker|=...=|im|")` at `:501`. Note: 40.3 is
+      titled "Kernel is Normal Finite Instance" but reuses this exact builder
+      (assembly.py:240), which never checks normality of the kernel — see
+      `da.grp.first_isomorphism_theorem` title_only note for the fuller
+      stage-40 mismatch picture.
+
+  - id: da.grp.first_isomorphism_theorem
+    name: First isomorphism theorem (G/ker(f) ≅ im(f))
+    statement: "For f:G→H a homomorphism, G/ker(f) ≅ im(f)"
+    tier: competition
+    why: The structural payoff of homomorphism/kernel/quotient — the single theorem those three atoms exist to set up, and a recurring Putnam-level closing move.
+    prereqs: [da.grp.kernel_and_image, da.grp.quotient_group]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **Stage 40.5 is titled "First Isomorphism Theorem Finite Instance"**
+      but assembly.py:242 wires it to `_b_quotient_order` (groups.py:584),
+      which computes |Z_n/H| via plain Lagrange and never touches a
+      homomorphism, its kernel, or its image. The one place the codebase
+      actually renders the theorem's content
+      (`t.use("first_iso", f"{n}/|ker|=...=|im|")`) is inside 38.14's builder,
+      which stage 40 assigns to **40.3** ("Kernel is Normal Finite Instance")
+      instead — the two stage-40 slots appear swapped relative to their
+      titles. Net effect: neither 40.3 nor 40.5 delivers what its own title
+      promises.
+
+  - id: da.grp.isomorphism_test
+    name: Group isomorphism test (bijective homomorphism)
+    statement: "f:G→H is an isomorphism iff f is a homomorphism and a bijection"
+    tier: core
+    why: >
+      The composition of two atoms this file already has coverage for
+      (homomorphism + bijective map) — but the composition itself, "certify
+      an explicit map is an isomorphism between two named groups," is never
+      exercised. Without it RL cannot reach for "construct/verify an
+      isomorphism" as a single action; it would have to improvise the
+      conjunction from two unrelated stages.
+    prereqs: [da.grp.group_homomorphism]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep isomorphism src/olympiad_data/generators/abstract_algebra/*.py`
+      returns zero hits outside comments/citations (`use("first_iso", ...)`
+      inside kernel_image). No builder ever asks "is this map an
+      isomorphism" and checks bijectivity + the homomorphism law together.
+
+  - id: da.grp.direct_product
+    name: Direct product of groups / decomposition (G ≅ H×K)
+    statement: "G≅H×K when H,K◁G, H∩K={e}, HK=G (internal direct product)"
+    tier: competition
+    why: Standard tool for classifying finite abelian groups and a recurring "show two constructions give isomorphic groups" olympiad move.
+    prereqs: [da.grp.isomorphism_test, da.grp.normal_subgroup]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **40.10 is titled "Direct Product Decomposition"**
+      (curriculum/stages.py:7325, "Verify finite-table isomorphism to a
+      direct product") but assembly.py:106 `_b_crt` wires it to a plain CRT
+      solve for x — no Z_mn≅Z_m×Z_n claim, no direct-product structure, is
+      ever stated in the trace (assembly.py:117-123). **56.3 is titled
+      "Product and Quotient Groups II"** (curriculum/stages.py:7521, "Verify
+      direct product and quotient group structures") but
+      rounded_closure_bandc.py:4042 `_b_56_3` only computes |G/H| via
+      Lagrange (`:4067-4079`) — no product construction anywhere. Two
+      independent title/builder mismatches on the same missing atom.
+
+  - id: da.grp.symmetric_group_composition
+    name: Permutation composition in S_n
+    statement: "(σ∘τ)(x) = σ(τ(x))"
+    tier: core
+    why: Foundation for cycle notation, parity, and every group-action-on-a-finite-set argument.
+    prereqs: [da.grp.binary_operation_table]
+    status: partial
+    covered_by: ["38.12"]
+    evidence: >
+      groups.py:425 `_b_perm_compose` — genuine S_3 composition, per-element
+      image trace (`:437-438`). RESTRICTION: permutations are rendered only
+      in image/one-line-image notation `(σ(0),σ(1),σ(2))`
+      (`_perm` at `:60-61`), never in disjoint-cycle notation — see
+      `da.grp.cycle_notation` gap below.
+
+  - id: da.grp.cycle_notation
+    name: Disjoint cycle notation for permutations
+    statement: "σ = (a₁ a₂ ... a_k)(b₁ b₂ ...) — product of disjoint cycles"
+    tier: core
+    why: The standard notation for every olympiad permutation-group problem (cycle type, order = lcm of cycle lengths, conjugacy classes of S_n are exactly cycle types) — image-tuple notation cannot express any of that.
+    prereqs: [da.grp.symmetric_group_composition]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep "cycle" groups.py` returns no hits. `_perm()` (groups.py:60)
+      renders permutations only as an image tuple `(v0,v1,v2)`; no builder
+      ever converts to or reasons about disjoint-cycle decomposition.
+
+  - id: da.grp.permutation_parity
+    name: Permutation parity / sign (even/odd, transpositions)
+    statement: "sgn(σ) = (-1)^(number of transpositions in any decomposition of σ); well-defined, gives A_n ⊴ S_n"
+    tier: competition
+    why: Direct route to A_n (the alternating group) and a standard combinatorial-parity argument on olympiad permutation problems.
+    prereqs: [da.grp.cycle_notation]
+    status: gap
+    covered_by: []
+    evidence: "`grep -n 'parity|sign(' groups.py` returns no hits; no transposition count or sign is ever computed for a permutation."
+
+  - id: da.grp.dihedral_group
+    name: Dihedral group D_n (rotations + reflections of a regular n-gon)
+    statement: "D_n = {e,r,...,r^(n-1),s,sr,...,sr^(n-1)}, r^n=e, s²=e, srs=r⁻¹"
+    tier: competition
+    why: The standard non-abelian example after S_n, and load-bearing for symmetry-counting (Burnside on D_n) olympiad problems.
+    prereqs: [da.grp.group_axioms]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl dihedral src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+
+  - id: da.grp.group_action
+    name: Group action on a set
+    statement: "A group action of G on X is a map G×X→X with e·x=x and (gh)·x=g·(h·x)"
+    tier: core
+    why: Foundation for orbit-stabilizer, Burnside's lemma, and every symmetry-counting argument.
+    prereqs: [da.grp.group_axioms]
+    status: covered
+    covered_by: ["38.17", "56.1"]
+    evidence: "groups.py:603 `_b_orbit_stab` — Z_n acting on itself by translation, explicit orbit and stabilizer computed from the action law."
+
+  - id: da.grp.orbit_stabilizer
+    name: Orbit-stabilizer theorem
+    statement: "|orb(x)| · |stab(x)| = |G|"
+    tier: core
+    why: Direct prerequisite for Burnside's lemma and the class equation; the standard tool for symmetry-counting olympiad problems.
+    prereqs: [da.grp.group_action]
+    status: covered
+    covered_by: ["38.17", "56.1"]
+    evidence: >
+      groups.py:603 `_b_orbit_stab` and rounded_closure_bandc.py:3988
+      `_b_56_1` — both compute orbit/stabilizer sizes and cite/check the
+      product identity against |G|.
+
+  - id: da.grp.burnside_lemma
+    name: Burnside's lemma / Cauchy-Frobenius (orbit count = average fixed points)
+    statement: "#orbits = (1/|G|)·Σ_{g∈G} |Fix(g)|"
+    tier: competition
+    why: The standard tool for counting distinct colorings/necklaces up to symmetry — extremely common on Putnam and combinatorics olympiad problems.
+    prereqs: [da.grp.group_action, da.grp.orbit_stabilizer]
+    status: covered
+    covered_by: ["43.4", "20.2"]
+    evidence: >
+      rounded_closure_bandc.py:501 `_b_43_4` — full necklace count via
+      `N=(1/n)Σ_{d∣n}φ(d)·k^(n/d)`, every term of the sum rendered before
+      the division. Also `combinatorics/deep_strategy.py:712`
+      `BurnsideFixedPointGenerator` (20.2, `group_action_fixed_points`).
+
+  - id: da.grp.cauchy_theorem
+    name: Cauchy's theorem (∃ element of order p if p∣|G|)
+    statement: "If p is prime and p∣|G|, then G has an element of order p"
+    tier: competition
+    why: The standard existence tool that Sylow generalizes — used directly in olympiad group-order arguments where Sylow-lite alone (divisibility of n_p) is not enough.
+    prereqs: [da.grp.order_of_element, da.grp.lagrange_theorem]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl cauchy src/olympiad_data/generators/` hits only Cauchy-Schwarz inequality files (algebra/inequality_strategy.py etc.), not the group-theory theorem. No builder constructs or cites an order-p element from p∣|G|."
+
+  - id: da.grp.sylow_lite
+    name: Sylow's theorem (lite — admissible n_p count)
+    statement: "n_p ≡ 1 (mod p) and n_p ∣ m, where |G|=p^a·m, p∤m"
+    tier: advanced
+    why: Frontier-math reach — Sylow arguments are the standard closer for "classify all groups of order N" Putnam-style problems.
+    prereqs: [da.grp.cauchy_theorem, da.grp.lagrange_theorem]
+    status: covered
+    covered_by: ["56.2"]
+    evidence: >
+      rounded_closure_bandc.py:4019 `_b_56_2` — draws |G|=p^a·m, cites
+      `use("sylow", "n_p∣m ∧ n_p≡1 mod p")`, computes the divisors of m and
+      filters by the congruence, checks every candidate.
+
+  - id: da.grp.classification_small_groups
+    name: Classification of groups of small order
+    statement: "Every group of prime order p is cyclic (≅Z_p); classify orders 1-15 by structure"
+    tier: advanced
+    why: A standard Putnam closing argument ("|G|=15 ⟹ G is cyclic") that composes Cauchy/Sylow/direct-product facts none of which are individually enough without the classification itself being taught as an atom.
+    prereqs: [da.grp.sylow_lite, da.grp.direct_product]
+    status: gap
+    covered_by: []
+    evidence: >
+      No builder poses "classify all groups of order N up to isomorphism" or
+      cites the prime-order-implies-cyclic corollary as its own atom; 38.15's
+      S3 example and 56.2's Sylow-count are ingredients but never assembled
+      into a classification conclusion.
+
+  - id: da.grp.centre_and_centralizer
+    name: Centre and centralizer of a group/element
+    statement: "Z(G)={g∈G : gx=xg ∀x∈G}; C_G(a)={g∈G : ga=ag}"
+    tier: advanced
+    why: Direct prerequisite for the class equation's per-term breakdown and for conjugacy-class-size arguments (|conj class|=[G:C_G(a)]).
+    prereqs: [da.grp.group_axioms]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl centralizer src/olympiad_data/generators/` returns no files. The class-equation builder (assembly.py:74) states class sizes as facts (\"class(transpositions)=3\") without computing them from a centralizer."
+
+  - id: da.grp.conjugacy_classes
+    name: Conjugacy classes
+    statement: "x~y iff y=gxg⁻¹ for some g∈G; conjugacy is an equivalence relation partitioning G"
+    tier: competition
+    why: The partition the class equation sums over; standard for counting arguments on S_n (conjugacy class = cycle type) and centre-of-a-p-group proofs.
+    prereqs: [da.grp.centre_and_centralizer]
+    status: partial
+    covered_by: ["40.7"]
+    evidence: >
+      assembly.py:74 `_b_class_equation` — states S_3's conjugacy class sizes
+      (1,3,2) as given facts and verifies they sum to 6; also the trivial
+      abelian case (every class is a singleton). RESTRICTION: only two fixed
+      instances (S_3, abelian Z_n) — class sizes are asserted, never derived
+      by an explicit conjugation computation.
+
+  - id: da.grp.commutator
+    name: Commutator / commutator subgroup
+    statement: "[a,b]=a⁻¹b⁻¹ab; [G,G] is the smallest normal subgroup with abelian quotient"
+    tier: advanced
+    why: Standard tool for proving a group is (or isn't) abelian and for solvability arguments (derived series) at the Putnam/frontier level.
+    prereqs: [da.grp.normal_subgroup]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl commutator src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+
+  - id: da.grp.class_equation
+    name: Class equation
+    statement: "|G| = |Z(G)| + Σ [G:C_G(x_i)] over one representative per non-central conjugacy class"
+    tier: competition
+    why: The standard proof engine for "every group of order p^n has nontrivial centre" and similar p-group arguments.
+    prereqs: [da.grp.conjugacy_classes, da.grp.centre_and_centralizer]
+    status: covered
+    covered_by: ["40.7"]
+    evidence: "assembly.py:74 `_b_class_equation` — executes 6=1+3+2 for S_3 and n=n·1 for abelian Z_n, checked by summation."
+
+  # ==========================================================================
+  # RING / FIELD THEORY (da.ring.*)
+  # ==========================================================================
+  - id: da.ring.ring_axioms
+    name: Ring axioms and finite ring arithmetic
+    statement: "(R,+,·) is a ring: (R,+) abelian group, · associative, · distributes over +"
+    tier: core
+    why: Foundation for every other ring/field atom below.
+    prereqs: []
+    status: covered
+    covered_by: ["39.1", "39.3"]
+    evidence: "rings.py:160 `_b_ring_op` and :193 `_b_zn_arith` — real Z_n sum/product computation with mod-reduction shown."
+
+  - id: da.ring.characteristic
+    name: Characteristic of a ring
+    statement: "char(R) = least k>0 with k·1=0 (0 if no such k)"
+    tier: core
+    why: Distinguishes rings that "look the same" additively but behave differently under repeated addition of 1 — a standard finite-field setup fact.
+    prereqs: [da.ring.ring_axioms]
+    status: covered
+    covered_by: ["39.2"]
+    evidence: "rings.py:178 `_b_characteristic` — computes n·1≡0 mod n and checks it's the least such k."
+
+  - id: da.ring.units
+    name: Units of a ring (multiplicatively invertible elements)
+    statement: "u∈R is a unit iff ∃v: uv=1; units of Z_n are exactly {k : gcd(k,n)=1}"
+    tier: core
+    why: Gate for the field test (a finite ring is a field iff every nonzero element is a unit) and for modular-inverse computations throughout number theory.
+    prereqs: [da.ring.ring_axioms]
+    status: covered
+    covered_by: ["39.4"]
+    evidence: "rings.py:211 `_b_units` — lists units by gcd, then verifies one unit-inverse pair multiplies to 1 mod n."
+
+  - id: da.ring.zero_divisors
+    name: Zero divisors and nilpotents
+    statement: "a≠0 is a zero divisor if ∃b≠0: ab=0; a is nilpotent if a^k=0 for some k"
+    tier: core
+    why: Gate for the integral-domain test and for distinguishing Z_n's structure by factorization of n.
+    prereqs: [da.ring.ring_axioms]
+    status: covered
+    covered_by: ["39.5"]
+    evidence: "rings.py:229 `_b_zero_div_nilp` — enumerates both sets by brute force over Z_n and checks 0 is excluded from zero_divisors."
+
+  - id: da.ring.integral_domain
+    name: Integral domain test (no zero divisors)
+    statement: "R is an integral domain iff ab=0 ⟹ a=0 ∨ b=0"
+    tier: core
+    why: Distinguishes Z_p from Z_n composite; gate for polynomial factorization arguments that require a domain.
+    prereqs: [da.ring.zero_divisors]
+    status: covered
+    covered_by: ["39.7"]
+    evidence: "rings.py:271 `_b_domain` — prime case cites the theorem, composite case exhibits an explicit ab≡0 witness with a,b≠0."
+
+  - id: da.ring.field_test
+    name: Field test for Z_n
+    statement: "Z_n is a field iff n is prime"
+    tier: core
+    why: The single most-used ring/field fact in modular-algebra olympiad problems (when is division mod n valid).
+    prereqs: [da.ring.units]
+    status: covered
+    covered_by: ["39.6", "40.11"]
+    evidence: >
+      rings.py:247 `_b_field` — prime case cites "every nonzero is a unit"
+      and checks |units|=n-1; composite case exhibits the smallest non-unit
+      witness with its gcd. 40.11 (assembly.py:128) is the same field-
+      refutation content specialized to the always-composite case.
+
+  - id: da.ring.ideal
+    name: Ideal test
+    statement: "S⊆R is an ideal iff 0∈S, S is an additive subgroup, and r·s∈S for every r∈R, s∈S (absorption)"
+    tier: core
+    why: Gate for quotient-ring construction, exactly analogous to the subgroup→quotient-group pipeline in group theory.
+    prereqs: [da.ring.ring_axioms]
+    status: partial
+    covered_by: ["39.8", "40.8"]
+    evidence: >
+      rings.py:293 `_b_ideal` — genuine absorption/closure-failure witness on
+      the negative branch (`:315-336`, exhibits the specific value leaving
+      S). RESTRICTION (D-1, queued): the affirmative branch (`:311-313`)
+      checks absorption at exactly one element `S[1]` then asserts
+      "additive subgroup + absorption ✓" as a constant English string — no
+      derivation for the ∀r claim. 40.8 (assembly.py:245) reuses this builder
+      verbatim, titled "Ring Homomorphism Kernel Ideal" — see notes below.
+
+  - id: da.ring.principal_ideal
+    name: Principal ideal (d) = {multiples of d}
+    statement: "(d) = {d·k mod n : k∈Z} is the ideal generated by d in Z_n"
+    tier: core
+    why: The concrete construction every ideal/quotient-ring instance in this codebase actually uses.
+    prereqs: [da.ring.ideal]
+    status: covered
+    covered_by: ["39.8", "39.9", "40.11"]
+    evidence: "rings.py:121 `_multiples_ideal` — used by the positive branch of the ideal test and by the quotient-ring order builder to construct I=(d)."
+
+  - id: da.ring.quotient_ring
+    name: Quotient ring R/I and its order
+    statement: "R/I has |R|/|I| elements when I is an ideal of R"
+    tier: core
+    why: The ring-side analogue of the quotient-group order computation; direct prerequisite for the (missing) universal-property atom.
+    prereqs: [da.ring.principal_ideal]
+    status: covered
+    covered_by: ["39.9", "40.9"]
+    evidence: "rings.py:342 `_b_quotient_ring` — computes |I| then |Z_n/I|=n/|I|, checked by the product identity."
+
+  - id: da.ring.quotient_ring_universal_property
+    name: Universal property of the quotient ring (factoring through the canonical map)
+    statement: "For any ring homomorphism f:R→S with I⊆ker(f), f factors uniquely through R/I via the canonical projection π"
+    tier: advanced
+    why: The structural payoff of the quotient-ring construction — without it "quotient ring" is just an order computation, never connected to the homomorphisms it's meant to classify.
+    prereqs: [da.ring.quotient_ring, da.ring.ring_homomorphism]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **40.9 is titled "Quotient Ring Universal Property Lite"**
+      (curriculum/stages.py) but assembly.py `_BUILDERS[9]=_b_quotient_ring`
+      wires it to the same order-only builder as 39.9 (rings.py:342) — no
+      homomorphism, no factoring map, no universal property is ever rendered.
+
+  - id: da.ring.ring_homomorphism
+    name: Ring homomorphism verification
+    statement: "f:R→S is a ring homomorphism iff f(a+b)=f(a)+f(b) and f(ab)=f(a)f(b) for all a,b∈R"
+    tier: core
+    why: Gate for ring kernel/image and the ring-side first isomorphism theorem; distinguishes from group homomorphism by requiring both operations preserved.
+    prereqs: [da.ring.ring_axioms, da.grp.group_homomorphism]
+    status: partial
+    covered_by: ["39.14"]
+    evidence: >
+      rings.py:474 `_b_ring_hom` — genuine witness of whichever law fails on
+      the negative branch (`:529-543`). RESTRICTION (D-1, queued, the entry's
+      own measured case): the affirmative branch (`:518-528`) checks both
+      laws at exactly the fixed pair (1,1) — the repair-queue entry measured
+      that 71.9% of the generator's own NEGATIVE draws would still pass this
+      exact check (`f(1)∈{0,1}` is the only real constraint `(1,1)` imposes),
+      so the rendered "evidence" is weak enough to be wrong most of the time
+      it would matter.
+
+  - id: da.ring.ring_kernel_image
+    name: Kernel and image of a ring homomorphism
+    statement: "ker(f) is an ideal of R; im(f) is a subring of S"
+    tier: core
+    why: Ring-side analogue of group kernel/image; direct setup for the ring first isomorphism theorem.
+    prereqs: [da.ring.ring_homomorphism]
+    status: covered
+    covered_by: ["39.15", "40.12"]
+    evidence: >
+      rings.py:549 `_b_ring_kernel_image` — enumerates ker and im explicitly.
+      40.12 (assembly.py:156 `_b_mixed_assembly`) is a genuine 2-leaf
+      assembly citing that ker is both a subgroup AND an ideal.
+
+  - id: da.ring.polynomial_arithmetic
+    name: Polynomial arithmetic over a finite field
+    statement: "(f+g)(x), (f·g)(x) computed coefficient-wise / by convolution mod p"
+    tier: core
+    why: Prerequisite for polynomial division, irreducibility, and finite-field construction.
+    prereqs: [da.ring.field_test]
+    status: covered
+    covered_by: ["39.10"]
+    evidence: "rings.py:361 `_b_poly_add_mul` — real add/multiply over F_p via `mathlib.polynomials_mod`, degree identity checked at the end."
+
+  - id: da.ring.polynomial_division_algorithm
+    name: Polynomial division algorithm (f = qg + r, deg r < deg g)
+    statement: "For f,g∈F[x], g≠0, there exist unique q,r with f=qg+r and deg(r)<deg(g)"
+    tier: core
+    why: Direct prerequisite for the Euclidean algorithm on polynomials, GCD of polynomials, and quotient-field construction.
+    prereqs: [da.ring.polynomial_arithmetic]
+    status: covered
+    covered_by: ["39.11"]
+    evidence: "rings.py:384 `_b_poly_div` — recomposes q·g+r and checks it equals f, plus a `gate` on deg(r)<deg(g)."
+
+  - id: da.ring.irreducibility_root_test
+    name: Irreducibility via root-existence (degree ≤3 over F_p)
+    statement: "A degree-2 or -3 polynomial over a field is irreducible iff it has no root in that field"
+    tier: core
+    why: The simplest irreducibility test and the gate for finite-field construction (need an irreducible modulus).
+    prereqs: [da.ring.polynomial_arithmetic]
+    status: partial
+    covered_by: ["39.12", "56.6"]
+    evidence: >
+      rings.py:408 `_b_poly_irreducible` and rounded_closure_bandc.py:4146
+      `_b_56_6` — both scan every field element as a candidate root and
+      cite the degree≤3-and-no-root⟹irreducible theorem. RESTRICTION: this
+      test is only valid for degree ≤3 (a degree-4 polynomial can be
+      irreducible-root-free yet reducible as a product of two irreducible
+      quadratics) — no builder states or respects that boundary, and no
+      degree ≥4 case is ever drawn.
+
+  - id: da.ring.eisenstein_criterion
+    name: Eisenstein's irreducibility criterion
+    statement: "If p∤a_n, p∣a_i (i<n), p²∤a_0, then f is irreducible over Q"
+    tier: competition
+    why: The standard higher-degree irreducibility tool once root-testing stops being sufficient — a frequent olympiad technique for proving a specific polynomial is irreducible.
+    prereqs: [da.ring.irreducibility_root_test]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl -i eisenstein src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+
+  - id: da.ring.rational_root_theorem
+    name: Rational root theorem (as an irreducibility/factoring test)
+    statement: "If p/q (lowest terms) is a root of Σa_i x^i, then p∣a_0 and q∣a_n"
+    tier: core
+    why: >
+      Standard first-pass irreducibility/factoring test for integer
+      polynomials — distinct from the "has this polynomial's roots come out
+      rational" framing that already exists elsewhere in the corpus.
+    prereqs: [da.ring.polynomial_arithmetic]
+    status: gap
+    covered_by: []
+    evidence: >
+      `algebra/quadratic.py:337`, `algebra_core.py:2050`/`:2148` use "rational
+      roots" only to mean the quadratic's roots happen to be rational (vs
+      irrational) — they never test candidate p/q divisor pairs against a
+      polynomial to certify irreducibility/find a root, which is what this
+      atom actually is. No hit for the technique itself anywhere in
+      generators/.
+
+  - id: da.ring.mod_p_reduction_irreducibility
+    name: Irreducibility via reduction mod p
+    statement: "If f mod p is irreducible over F_p for some prime p∤lead(f), then f is irreducible over Q"
+    tier: competition
+    why: The standard escape hatch when Eisenstein doesn't directly apply — reduces a Z[x] irreducibility question to the (already-covered) F_p[x] root-test atom.
+    prereqs: [da.ring.irreducibility_root_test]
+    status: gap
+    covered_by: []
+    evidence: >
+      No builder ever starts from an integer-coefficient polynomial and
+      reduces it mod a chosen prime as a technique — 39.12/56.6 draw the
+      polynomial directly over F_p, they never reduce FROM Z[x].
+
+  - id: da.ring.finite_field_construction
+    name: Finite field construction via F_p[x]/(irreducible)
+    statement: "F_p[x]/(m(x)) is a field of order p^deg(m) when m is irreducible over F_p"
+    tier: core
+    why: The standard construction of GF(p^k) — needed for any olympiad problem working in a finite field larger than F_p.
+    prereqs: [da.ring.irreducibility_root_test, da.ring.quotient_ring]
+    status: covered
+    covered_by: ["39.13"]
+    evidence: "rings.py:440 `_b_quotient_field` — multiplies in F_p[x]/(mod) via `poly.quotient_multiply`, with mod fixed to a verified-irreducible polynomial per p (`_QUOT_MODULI` at :437)."
+
+  - id: da.ring.field_extension_lite
+    name: Simple algebraic field extension (toy quadratic extension)
+    statement: "F_p[x]/(x²+1) ≅ F_p(i) when x²+1 is irreducible over F_p (p≡3 mod 4)"
+    tier: competition
+    why: Concrete instance of degree-2 field extension arithmetic, one step short of the general minimal-polynomial framing.
+    prereqs: [da.ring.finite_field_construction]
+    status: covered
+    covered_by: ["56.5"]
+    evidence: "rounded_closure_bandc.py:4122 `_b_56_5` — multiplies (a1x+a0)(b1x+b0) then reduces x²≡−1, all four arithmetic steps shown line-by-line."
+
+  - id: da.ring.minimal_polynomial
+    name: Minimal polynomial of an algebraic element
+    statement: "The minimal polynomial of α over F is the unique monic irreducible polynomial m with m(α)=0"
+    tier: advanced
+    why: The general framework 56.5's toy extension is a single fixed instance of — needed for any olympiad problem reasoning about field extension degree via [F(α):F]=deg(minimal polynomial).
+    prereqs: [da.ring.field_extension_lite, da.ring.irreducibility_root_test]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl 'minimal_poly\\|minimal polynomial' src/olympiad_data/generators/` returns no files."
+
+  # ==========================================================================
+  # MODULAR ALGEBRA / NUMBER-THEORETIC STRUCTURE (da.mod.*)
+  # ==========================================================================
+  - id: da.mod.euler_totient
+    name: Euler's totient function φ(n)
+    statement: "φ(n) = #{k∈[1,n] : gcd(k,n)=1}; multiplicative: φ(ab)=φ(a)φ(b) for gcd(a,b)=1"
+    tier: core
+    why: Direct prerequisite for Euler's theorem, the CRT-adjacent multiplicative-function family, and every "count units mod n" argument.
+    prereqs: [da.ring.units]
+    status: covered
+    covered_by: ["16.11"]
+    evidence: "number_theory/advanced_strategy.py:147 `_euler_phi` (prime-factorization formula), used at `:718-740` (`_phi`, problem_type `totient_formula`) to build a standalone φ(n) evaluation stage."
+
+  - id: da.mod.fermat_little_theorem
+    name: Fermat's little theorem
+    statement: "If p is prime and p∤a, then a^(p-1) ≡ 1 (mod p)"
+    tier: core
+    why: The most-cited modular-exponent-reduction tool in olympiad number theory; direct special case of Euler's theorem.
+    prereqs: [da.ring.field_test]
+    status: covered
+    covered_by: ["16.11", "23.1"]
+    evidence: >
+      advanced_strategy.py:668 `_fermat` — gates on p∤base, reduces the
+      exponent mod (p-1), and computes the power via an explicit repeated-
+      squaring ladder before checking the residue.
+
+  - id: da.mod.eulers_theorem
+    name: Euler's theorem (generalization of Fermat to composite modulus)
+    statement: "If gcd(a,n)=1, then a^φ(n) ≡ 1 (mod n)"
+    tier: core
+    why: Generalizes Fermat's little theorem to composite moduli — needed whenever the modulus in an exponent-reduction problem is not prime.
+    prereqs: [da.mod.euler_totient, da.mod.fermat_little_theorem]
+    status: covered
+    covered_by: ["16.11"]
+    evidence: "advanced_strategy.py:638 `_euler` — gates gcd(base,modulus)=1, reduces the exponent mod φ(modulus) (composite moduli 9,10,12,25,27,49,100), computes via the same repeated-squaring ladder as Fermat's."
+
+  - id: da.mod.wilson_theorem
+    name: Wilson's theorem
+    statement: "(p-1)! ≡ -1 (mod p) iff p is prime"
+    tier: core
+    why: Standard primality-structure fact and a recurring factorial-mod-p olympiad tool.
+    prereqs: [da.ring.field_test]
+    status: covered
+    covered_by: ["16.11", "23.1"]
+    evidence: "advanced_strategy.py:697 `_wilson` — cites the theorem and rewrites −1≡p−1 mod p, checked."
+
+  - id: da.mod.crt
+    name: Chinese remainder theorem (coprime and non-coprime cases)
+    statement: "The system x≡a (mod m1), x≡b (mod m2) has a unique solution mod lcm(m1,m2) iff a≡b (mod gcd(m1,m2))"
+    tier: core
+    why: The standard tool for combining modular constraints — used constantly in olympiad number theory and directly in the (missing) direct-product-decomposition atom this file also flags.
+    prereqs: [da.ring.units]
+    status: covered
+    covered_by: ["16.7", "40.10"]
+    evidence: >
+      advanced_strategy.py:1192 `_crt` (coprime moduli, gate + residue-set
+      enumeration + solution), `:1226` `_compatible` (non-coprime but
+      solvable) and `:1258` `_incompatible` (non-coprime, incompatible
+      residues, "no solution" branch) — all three cases of the theorem are
+      exercised. 40.10 (assembly.py:106) reuses the coprime case, though
+      titled "Direct Product Decomposition" (see `da.grp.direct_product`).
+
+  - id: da.mod.order_mod_n
+    name: Multiplicative order modulo n
+    statement: "ord_n(a) = min{k>0 : a^k ≡ 1 (mod n)}, defined for gcd(a,n)=1; ord_n(a) ∣ φ(n)"
+    tier: competition
+    why: Direct prerequisite for primitive roots and discrete log; used constantly in olympiad exponent-cycling arguments.
+    prereqs: [da.mod.euler_totient]
+    status: covered
+    covered_by: ["16.3"]
+    evidence: "advanced_strategy.py:182 `_multiplicative_order` (brute-force search) and :612 `_order` — computes the order then checks ord∣φ(modulus) explicitly."
+
+  - id: da.mod.primitive_root_mod_n
+    name: Primitive root modulo n
+    statement: "g is a primitive root mod n if ord_n(g) = φ(n), i.e. g generates all of Z_n*"
+    tier: competition
+    why: Structural gate for discrete-log arguments and index calculus; a standard olympiad tool for "Z_n* is cyclic" problems.
+    prereqs: [da.mod.order_mod_n]
+    status: gap
+    covered_by: []
+    evidence: >
+      Only near-miss hit: `rounded_closure_bandc.py:1480` says "Angle... of
+      the k-th power of the primitive root" but that stage (`_b_49_4`, "Roots
+      of Unity Geometry") is complex-plane geometry (ζ^k on the unit
+      circle), not modular arithmetic — no Z_n* primitive-root computation
+      exists anywhere in the tree.
+
+  - id: da.mod.discrete_log_lite
+    name: Discrete logarithm (small modulus, brute force)
+    statement: "Given g,h,n with g a generator, find x such that g^x ≡ h (mod n)"
+    tier: advanced
+    why: Frontier-math reach — the inverse problem to modular exponentiation, needed for any olympiad problem framed as "solve for the exponent."
+    prereqs: [da.mod.primitive_root_mod_n]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl discrete_log src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+
+  - id: da.mod.quadratic_residue_legendre
+    name: Quadratic residues and the Legendre symbol
+    statement: "a is a QR mod p iff x²≡a (mod p) has a solution; Legendre (a/p) = a^((p-1)/2) mod p"
+    tier: competition
+    why: Standard tool for modular-square-root existence arguments and quadratic-residue-contradiction proofs (a whole olympiad proof-technique family).
+    prereqs: [da.ring.field_test]
+    status: covered
+    covered_by: ["16.13", "23.5"]
+    evidence: "theorem_families.py:657 `QuadraticResiduesGenerator`, `_legendre_symbol` (advanced_strategy.py:174) — computes (a/p) via the Euler-criterion power and classifies residue/non-residue."
+
+  - id: da.mod.multiplicative_group_structure_zn
+    name: Structure theorem for (Z_n)*
+    statement: "(Z_n)* is cyclic iff n∈{1,2,4,p^k,2p^k}; otherwise it decomposes as a direct product of smaller cyclic groups"
+    tier: advanced
+    why: The structural fact underlying primitive-root existence — without it "does n have a primitive root" is unanswerable in general, only checkable case-by-case.
+    prereqs: [da.mod.primitive_root_mod_n, da.grp.direct_product]
+    status: gap
+    covered_by: []
+    evidence: "No builder states or tests the classification of when (Z_n)* is cyclic vs a product of smaller cyclic groups; units (39.4) only ever lists the unit set, never its group structure."
+
+  - id: da.mod.multiplicative_functions
+    name: Multiplicative arithmetic functions (φ, τ, σ) and multiplicativity
+    statement: "f is multiplicative if f(ab)=f(a)f(b) whenever gcd(a,b)=1; φ, τ (divisor count), σ (divisor sum) all are"
+    tier: competition
+    why: Standard tool for computing an arithmetic function on a large n by factoring into coprime pieces — a recurring olympiad shortcut.
+    prereqs: [da.mod.euler_totient]
+    status: covered
+    covered_by: ["16.12", "23.4"]
+    evidence: >
+      theorem_families.py:562 (`coprime_product` branch) — computes
+      φ,τ,σ on each of two coprime factors separately, then multiplies, with
+      an explicit gcd(a,b)=1 gate. `:592` (`noncoprime_product_gate`) shows
+      the contrasting non-coprime case where the shortcut does NOT apply.
+
+  # ==========================================================================
+  # BOOLEAN ALGEBRA, LOGIC, AND LATTICES (da.bool.*)
+  # ==========================================================================
+  - id: da.bool.truth_table_evaluation
+    name: Truth table evaluation
+    statement: "Evaluate a compound formula's truth value at every assignment of its variables"
+    tier: core
+    why: Foundation every other Boolean atom in this section is checked against.
+    prereqs: []
+    status: covered
+    covered_by: ["34.1"]
+    evidence: "boolean_logic.py:248 `_b_truth_eval` — full truth vector over every assignment, one row-derivation line per assignment (not a magic-jump single answer)."
+
+  - id: da.bool.de_morgan
+    name: De Morgan's laws / negation normal form
+    statement: "¬(P∧Q) ≡ ¬P∨¬Q; ¬(P∨Q) ≡ ¬P∧¬Q"
+    tier: core
+    why: Standard normalization step before CNF/DNF conversion and SAT solving.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["34.2"]
+    evidence: "boolean_logic.py:154 `_b_equiv_demorgan` — draws a formula/transform pair and verifies equivalence row-by-row via `_equivalence_lane`."
+
+  - id: da.bool.implication_variants
+    name: Converse / contrapositive / inverse of an implication
+    statement: "For P→Q: contrapositive ¬Q→¬P is always equivalent; converse Q→P and inverse ¬P→¬Q are not, in general"
+    tier: core
+    why: Standard proof-technique discriminator (why contraposition is valid and converse-error is a fallacy) tested constantly in logic-heavy olympiad problems.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["34.3"]
+    evidence: "boolean_logic.py:158 `_b_equiv_implication` — draws hyp/con from the real formula grammar (not a 4-item lookup table, per the file's own 2026-07-something fix note) and checks all four variants against the truth table."
+
+  - id: da.bool.cnf_conversion
+    name: Conjunctive normal form conversion
+    statement: "Any formula can be rewritten as a conjunction of clauses (disjunctions of literals)"
+    tier: core
+    why: Prerequisite for SAT-solving algorithms (DPLL, resolution) and the standard normal form for automated theorem proving.
+    prereqs: [da.bool.de_morgan]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **34.4 is titled "CNF Conversion"** but its builder (boolean_logic.py:235
+      `_b_equiv_cnf`) is `_equivalence_lane(rng, "equivalence",
+      {"normal_form": "cnf"}, "Is ψ a correct CNF-style transform of φ?")` —
+      the SAME generic equivalence-checking lane used for De Morgan/DNF/XOR,
+      just tagged `normal_form: "cnf"`. No builder ever constructs an actual
+      conjunction-of-clauses form; ψ is drawn from the same unconstrained
+      formula grammar as φ, with no clause-form constraint on its shape.
+
+  - id: da.bool.dnf_conversion
+    name: Disjunctive normal form conversion
+    statement: "Any formula can be rewritten as a disjunction of conjunctions of literals (one term per satisfying row)"
+    tier: core
+    why: Direct route from a truth table to a formula (minterm expansion), and prerequisite for circuit-minimization arguments.
+    prereqs: [da.bool.de_morgan]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **34.5 is titled "DNF Conversion"** but boolean_logic.py:239
+      `_b_equiv_dnf` is the same generic `_equivalence_lane(..., {"normal_form":
+      "dnf"}, ...)` call as 34.4 — same defect, same evidence path. No
+      disjunction-of-conjunctions is ever constructed.
+
+  - id: da.bool.boolean_simplification
+    name: Boolean expression simplification / minimization check
+    statement: "ψ is a valid simplification of φ iff ψ≡φ and complexity(ψ)≤complexity(φ)"
+    tier: core
+    why: Standard "is this the simplest equivalent form" check, a genuine (not title-mismatched) instance of the normal-form family the CNF/DNF stages claim to be.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["34.7"]
+    evidence: "boolean_logic.py:375 `_b_simplification` — three-way verdict (not_equivalent / not_smaller / valid), checks BOTH equivalence over every row and a real complexity metric (`complexity()` from core.boolean_expr)."
+
+  - id: da.bool.universal_quantifier_finite
+    name: Finite universal quantification (∀x∈D P(x))
+    statement: "∀x∈D P(x) is true iff P holds at every element of the finite domain D (vacuously true if D=∅)"
+    tier: core
+    why: Foundation for the forall-intro proof-verb atom below and for every "check a property over a finite structure" verdict elsewhere in this file.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["34.8"]
+    evidence: "boolean_logic.py:427 `_b_forall` — real conjunction over the domain (`t.eval(\"∧P=\"+...)`, genuinely computed, not asserted), vacuous-D case handled separately."
+
+  - id: da.bool.exists_witness
+    name: Existential witness extraction (∃x¬P(x))
+    statement: "Exhibit the least x∈D with ¬P(x), or state none exists"
+    tier: core
+    why: The constructive/refutation half of the universal-quantifier pair — standard for "find a counterexample" olympiad tasks.
+    prereqs: [da.bool.universal_quantifier_finite]
+    status: covered
+    covered_by: ["34.9"]
+    evidence: "boolean_logic.py:471 `_b_exists_witness` — scans for the least false index and renders the witness, or 'none'."
+
+  - id: da.bool.classification_taut_contra_sat
+    name: Classify a formula as tautology / contradiction / satisfiable
+    statement: "φ is a tautology if true on every row, a contradiction if false on every row, else satisfiable"
+    tier: core
+    why: Standard first pass on any formula before deeper logical work; gate for SAT.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["34.6"]
+    evidence: "boolean_logic.py:351 `_b_classify` — target-balanced sampling (`_sample_classified`) across all three classes, verdict always re-derived from the real truth table, not assumed from the construction."
+
+  - id: da.bool.circuit_equivalence
+    name: Boolean circuit / gate-level equivalence
+    statement: "Two gate-level circuit descriptions are equivalent iff their output truth tables agree on every input"
+    tier: core
+    why: Circuit-level framing (gates, wires) is the concrete substrate real digital-logic/hardware-adjacent olympiad problems use — distinct from bare formula equivalence.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: partial
+    covered_by: ["34.10"]
+    evidence: >
+      boolean_logic.py:243 `_b_equiv_xor` — again the SAME generic
+      `_equivalence_lane(rng, "equivalence", {"circuit": "xor"}, "Is the
+      XOR-circuit expansion ψ equivalent to φ?")` call used for De
+      Morgan/CNF/DNF. RESTRICTION: no gate/wire representation is ever
+      rendered — φ,ψ are plain formulas from the same grammar, tagged
+      `circuit: "xor"` in the payload only. Real gate-level circuit
+      evaluation DOES exist elsewhere (see `da.auto.boolean_circuit_eval`,
+      75.5) — this stage just doesn't use it.
+
+  - id: da.bool.sat_unsat
+    name: SAT / UNSAT decision with witness
+    statement: "φ is SAT if some assignment satisfies it (exhibit one); UNSAT if none does"
+    tier: core
+    why: The foundational decision problem of propositional logic; gate for resolution and CNF-model-checking atoms.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["34.11"]
+    evidence: "boolean_logic.py:495 `_b_sat` — balanced SAT/UNSAT sampling, satisfying witness rendered on the SAT branch, full row scan with all-false check on the UNSAT branch."
+
+  - id: da.bool.logic_proof_assembly
+    name: Multi-leaf logic proof assembly (classification + count)
+    statement: "Assemble the classification (taut/contra/sat) and the true-row count of φ as a joint citation"
+    tier: core
+    why: Demonstrates genuine 2-fact citation assembly rather than a single-leaf lookup — the pattern later, harder assembly stages depend on.
+    prereqs: [da.bool.classification_taut_contra_sat]
+    status: covered
+    covered_by: ["34.12"]
+    evidence: "boolean_logic.py:525 `_b_assembly` — real 2-leaf `append_two_leaf` citing both `bool_true_rows` and `bool_classification`, both independently computed."
+
+  - id: da.bool.lattice_meet_join
+    name: Lattice structure (meet ∧, join ∨, distributive/complemented lattices)
+    statement: "A lattice is a poset where every pair has a meet (greatest lower bound) and join (least upper bound)"
+    tier: advanced
+    why: >
+      The order-theoretic generalization Boolean algebra IS an instance of
+      (complemented distributive lattice) — without this atom, "Boolean
+      algebra" and "partial order" (already covered separately) never get
+      connected as the same structure at different levels of generality.
+    prereqs: [da.set.partial_order]
+    status: gap
+    covered_by: []
+    evidence: >
+      `grep -rl lattice src/olympiad_data/generators/` hits only
+      lattice-POINT generators (integer-grid combinatorics/geometry —
+      `rounded_closure.py:204` `lattice_reflection`, geometry bridges) — none
+      of them are the order-theoretic meet/join structure. 35.8-35.10 cover
+      partial orders and their closures but never construct or test a
+      meet/join operation.
+
+  - id: da.bool.boolean_ring
+    name: Boolean ring (x²=x for every element)
+    statement: "A Boolean algebra is equivalent to a ring where every element is idempotent (x²=x), with ∧=·, ∨,¬ defined via + and ·"
+    tier: advanced
+    why: The algebraic (ring-theoretic) presentation of Boolean algebra — connects this section back to the ring-theory atoms above (idempotence, characteristic 2) at low marginal cost given both halves already exist separately.
+    prereqs: [da.bool.truth_table_evaluation, da.ring.ring_axioms]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl boolean_ring src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+
+  - id: da.bool.karnaugh_minimization
+    name: Karnaugh map minimization (lite)
+    statement: "Group adjacent 1-cells in a K-map to read off a minimal sum-of-products expression"
+    tier: advanced
+    why: Standard visual-minimization technique for small Boolean expressions; cheap to add if a CNF/DNF fix is ever undertaken, since it shares the normal-form machinery.
+    prereqs: [da.bool.dnf_conversion]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rli karnaugh src/olympiad_data/generators/` returns no files."
+
+  # ==========================================================================
+  # PROOF-VERB LAYER (da.proof.*) — universal generalization / induction / contradiction
+  # ==========================================================================
+  - id: da.proof.universal_generalization
+    name: Universal generalization ("fix an arbitrary element" proof pattern)
+    statement: "To prove ∀x P(x), fix an arbitrary x and prove P(x) without further assumptions on x"
+    tier: core
+    why: The proof-writing move underlying every "for all n" olympiad claim — distinct from the SEMANTIC forall-check atom (da.bool.universal_quantifier_finite) which only evaluates a claim over a finite domain; this is the PROOF TECHNIQUE for the infinite/parametric case.
+    prereqs: [da.bool.universal_quantifier_finite]
+    status: covered
+    covered_by: ["34.13", "34.14", "34.15"]
+    evidence: >
+      generators/proof_verbs.py:78-115 (34.13, residue-image case-split
+      discharge over `fix: arbitrary n`), and the file's own docstring
+      (`:11-15`) states 34.14 (forward difference, no case split) and 34.15
+      (order of a power in an arbitrary group) as the other two `fix:`
+      instances. **CAVEAT**: this module is new, uncommitted working-tree
+      code (`git status` shows it untracked as of this audit) implementing
+      the design in `.agents/notes/archived/ai-notes/07-26-2026/Proof-Verb-Layer-Design/04-fix-forall-intro.md` —
+      real and cited, but not yet a stable frontier fact.
+
+  - id: da.proof.induction_weak
+    name: Weak (ordinary) induction
+    statement: "P(0) ∧ (∀k: P(k)⟹P(k+1)) ⟹ ∀n P(n)"
+    tier: core
+    why: The most basic and most-used olympiad proof technique; gate for strong and structural induction.
+    prereqs: [da.proof.universal_generalization]
+    status: covered
+    covered_by: ["34.16"]
+    evidence: >
+      proof_verbs.py docstring `:16-18` — "34.16 ... Weak induction --
+      closed-form certification, answer = S(N)"; builder at `:393-473`
+      (base_case/ind_hyp/ind_step verbs, per the module docstring). Same
+      working-tree caveat as `da.proof.universal_generalization`.
+
+  - id: da.proof.induction_strong
+    name: Strong induction
+    statement: "P(0) ∧ (∀k: (∀j≤k P(j))⟹P(k+1)) ⟹ ∀n P(n)"
+    tier: core
+    why: Required whenever the inductive step needs more than the immediately-preceding case — recurrences with a fixed lookback, a standard olympiad pattern.
+    prereqs: [da.proof.induction_weak]
+    status: covered
+    covered_by: ["34.17"]
+    evidence: "proof_verbs.py:483-560 (`# 34.17 Strong induction -- split recurrence, answer = T(N) = a*N^2`). Same working-tree caveat."
+
+  - id: da.proof.induction_structural
+    name: Structural induction (over a recursively-defined structure, e.g. trees)
+    statement: "To prove P holds for every instance of a recursive structure, prove it for base constructors and show it's preserved by every recursive constructor"
+    tier: competition
+    why: Needed for any olympiad problem whose objects are recursively defined (trees, recursive sequences with structural rather than numeric recursion) rather than indexed by a single natural number.
+    prereqs: [da.proof.induction_strong]
+    status: covered
+    covered_by: ["34.18"]
+    evidence: "proof_verbs.py:570-680 (`# 34.18 Structural induction -- recursive tree function, answer = h(t0)`). Same working-tree caveat."
+
+  - id: da.proof.proof_by_contradiction
+    name: Proof by contradiction (assume ¬conclusion, derive a contradiction)
+    statement: "To prove P, assume ¬P and derive a false statement (contradiction), concluding P"
+    tier: core
+    why: One of the fundamental olympiad proof techniques (used constantly for irrationality, infinitude-of-primes-style, and non-existence arguments).
+    prereqs: []
+    status: covered
+    covered_by: ["34.19", "34.20", "34.21"]
+    evidence: >
+      proof_verbs.py:690-939 — three instances: 34.19 quadratic-residue
+      refutation, 34.20 p-adic valuation parity, 34.21 Erdos-Gallai deficit,
+      all using `assume:`/`contra:` verbs per the module docstring `:19-23`.
+      Same working-tree caveat as the other proof_verbs.py atoms.
+
+  # ==========================================================================
+  # SETS, RELATIONS, POSETS, GRAPHS (da.set.*)
+  # ==========================================================================
+  - id: da.set.set_operations
+    name: Finite set union/intersection/difference
+    statement: "L∪R, L∩R, L∖R over finite sets, with |L∪R|=|L|+|R|-|L∩R|"
+    tier: core
+    why: Foundation for every relation/map/poset atom below.
+    prereqs: []
+    status: covered
+    covered_by: ["35.1"]
+    evidence: "discrete_structures.py:93 `_b_set_ops` — all three operations computed, inclusion-exclusion cardinality checked."
+
+  - id: da.set.cartesian_relation
+    name: Cartesian product and relations as subsets
+    statement: "L×R = {(l,r) : l∈L, r∈R}; a relation is any subset S⊆L×R"
+    tier: core
+    why: Foundation for every relation-based atom below (equivalence relations, partial orders, functions).
+    prereqs: [da.set.set_operations]
+    status: covered
+    covered_by: ["35.2"]
+    evidence: "discrete_structures.py:113 `_b_cartesian` — |L×R| computed, subset-membership witness on the negative branch (an explicit out-of-product pair)."
+
+  - id: da.set.finite_map_totality
+    name: Total function / finite map
+    statement: "f:dom→cod is total iff every element of dom has an image under f"
+    tier: core
+    why: Gate for every function-classification atom (injective/surjective/bijective, composition, inverse).
+    prereqs: [da.set.cartesian_relation]
+    status: covered
+    covered_by: ["35.3"]
+    evidence: "discrete_structures.py:143 `_b_total_map` — checks dom(f)=dom exactly, witness = the specific missing domain element on the negative branch."
+
+  - id: da.set.injective_surjective_bijective
+    name: Injective / surjective / bijective classification
+    statement: "f injective iff f(a)=f(b)⟹a=b; surjective iff ran(f)=cod; bijective iff both"
+    tier: core
+    why: Foundation for the isomorphism-test atom and for counting arguments (pigeonhole is the contrapositive of injectivity failure).
+    prereqs: [da.set.finite_map_totality]
+    status: covered
+    covered_by: ["35.4", "35.13"]
+    evidence: "discrete_structures.py:169 `_b_map_classification` — genuine collision witness for ¬inj, genuine missing-codomain-element witness for ¬surj; 35.13 (`:551`) is a real 2-leaf assembly of the same two facts."
+
+  - id: da.set.function_composition_inverse
+    name: Function composition and inverse
+    statement: "(g∘f)(x)=g(f(x)); f⁻¹ exists iff f is injective"
+    tier: core
+    why: Standard operation on finite maps; direct prerequisite for the isomorphism-test atom (needs an inverse map to certify bijectivity constructively).
+    prereqs: [da.set.injective_surjective_bijective]
+    status: covered
+    covered_by: ["35.5"]
+    evidence: "discrete_structures.py:195 `_b_composition_inverse` — computes g∘f pointwise, computes f⁻¹ when f is injective, exhibits the injectivity-failure witness when not."
+
+  - id: da.set.equivalence_relation
+    name: Equivalence relation test (reflexive, symmetric, transitive)
+    statement: "R is an equivalence relation iff reflexive, symmetric, and transitive"
+    tier: core
+    why: Gate for the partition/equivalence-classes atom; standard classification tool in olympiad combinatorics (counting via equivalence classes).
+    prereqs: [da.set.cartesian_relation]
+    status: covered
+    covered_by: ["35.6"]
+    evidence: "discrete_structures.py:238 `_b_equivalence` — genuine per-axiom failure witness (symmetry-breaking pair or missing transitive-closure pair), not a constant verdict."
+
+  - id: da.set.equivalence_classes_partition
+    name: Equivalence classes / partition test
+    statement: "An equivalence relation's classes form a partition of the domain (disjoint, covering)"
+    tier: core
+    why: The structural payoff of the equivalence-relation atom; direct route to counting-by-classes arguments.
+    prereqs: [da.set.equivalence_relation]
+    status: covered
+    covered_by: ["35.7"]
+    evidence: "discrete_structures.py:280 `_b_partition` — genuine overlap or missing-element witness on the negative branch, real block-union check on the positive."
+
+  - id: da.set.partial_order
+    name: Partial order test (reflexive, antisymmetric, transitive)
+    statement: "R is a partial order iff reflexive, antisymmetric, and transitive"
+    tier: core
+    why: Foundation for the Hasse diagram atom and (once built) the lattice atom; standard structural classification in combinatorics.
+    prereqs: [da.set.cartesian_relation]
+    status: covered
+    covered_by: ["35.8"]
+    evidence: >
+      discrete_structures.py:349 `_b_partial_order` — target-width-first
+      construction (documented fix for a prior width-1 collapse), genuine
+      antisymmetry or transitivity failure witness, width (max antichain)
+      computed and reported as the deciding quantity.
+
+  - id: da.set.hasse_diagram
+    name: Hasse diagram / cover relations
+    statement: "x covers y (x⋖y) iff x>y and no z with x>z>y"
+    tier: competition
+    why: The standard compact representation of a finite poset — needed for any olympiad problem visualizing/reasoning about a divisor lattice or subgroup lattice.
+    prereqs: [da.set.partial_order]
+    status: covered
+    covered_by: ["35.9"]
+    evidence: "discrete_structures.py:448 `_b_hasse` — computes real cover relations from the full order, with an explicit non-cover witness (`(a,c) via b → not cover`)."
+
+  - id: da.set.closure_operations
+    name: Reflexive and transitive closure of a relation
+    statement: "refl(R)=R∪diag; trans(R) = smallest transitive superset of R"
+    tier: core
+    why: Standard construction tool, prerequisite for reachability/BFS-style reasoning over a relation viewed as a graph.
+    prereqs: [da.set.cartesian_relation]
+    status: covered
+    covered_by: ["35.10"]
+    evidence: "discrete_structures.py:470 `_b_closures` — computes both closures and shows the specific transitive-composition step `(a,b)+(b,c)→(a,c)` that produces the new pair."
+
+  - id: da.set.graph_basics
+    name: Graph degree sequence and connectivity
+    statement: "deg(v) = #edges incident to v, Σdeg(v)=2|E| (handshake lemma); G is connected iff every vertex is reachable from any one vertex"
+    tier: core
+    why: Foundation for graph-theoretic olympiad arguments and for the (missing) graph-automorphism atom.
+    prereqs: [da.set.cartesian_relation]
+    status: covered
+    covered_by: ["35.11"]
+    evidence: "discrete_structures.py:491 `_b_graph` — degree sum checked against 2|E| (handshake lemma), connectivity checked via an explicit BFS-style reachability scan with a missing-vertex witness on the negative branch."
+
+  - id: da.set.graph_automorphism
+    name: Graph automorphism (structure-preserving self-bijection)
+    statement: "φ:V→V is an automorphism of G iff φ is a bijection and (u,v)∈E ⟺ (φ(u),φ(v))∈E"
+    tier: advanced
+    why: >
+      Direct fusion point between the group-theory half of this file
+      (permutation groups, group actions) and the graph-theory half —
+      Aut(G) acting on a graph's vertex set is the standard setup for
+      symmetry-counting problems on graphs specifically (as opposed to
+      necklaces/colorings, already covered by Burnside).
+    prereqs: [da.set.graph_basics, da.grp.isomorphism_test]
+    status: gap
+    covered_by: []
+    evidence: "`grep -rl automorphism src/olympiad_data/generators/` returns no files. Graph basics (35.11) never composes with permutation/group-action machinery."
+
+  # ==========================================================================
+  # AUTOMATA AND FORMAL LANGUAGES (da.auto.*)
+  # ==========================================================================
+  - id: da.auto.dfa_simulation
+    name: DFA simulation (run a word, report final state and acceptance)
+    statement: "Given δ,q0,F, run w one symbol at a time and check the final state ∈ F"
+    tier: core
+    why: Foundation for the NFA/regex/grammar atoms below; the concrete finite-automaton object every formal-language argument reduces to.
+    prereqs: [da.set.finite_map_totality]
+    status: covered
+    covered_by: ["35.12", "75.1"]
+    evidence: "discrete_structures.py:525 `_b_dfa` and verified_goal_breadth_c2.py:526 (`stage == \"75.1\"`) — both step the transition function symbol-by-symbol, one `t.eval` line per transition, before checking acceptance."
+
+  - id: da.auto.nfa_subset_construction
+    name: NFA subset construction (determinization)
+    statement: "The subset construction converts an NFA to an equivalent DFA whose states are subsets of the NFA's states"
+    tier: competition
+    why: Standard construction bridging nondeterministic and deterministic automata — needed for any olympiad-adjacent formal-language equivalence argument.
+    prereqs: [da.auto.dfa_simulation]
+    status: covered
+    covered_by: ["75.2"]
+    evidence: "verified_goal_breadth_c2.py:551 (`stage == \"75.2\"`, `nfa_subset_step` op) — one subset-transition step per instance."
+
+  - id: da.auto.regex_to_dfa
+    name: Regular expression to DFA (lite)
+    statement: "Every regular expression has an equivalent finite automaton accepting the same language"
+    tier: competition
+    why: Standard equivalence between the two classical representations of regular languages.
+    prereqs: [da.auto.dfa_simulation]
+    status: covered
+    covered_by: ["75.3"]
+    evidence: "verified_goal_breadth_c2.py:581 (`stage == \"75.3\"`, `regex_lite_accept` op)."
+
+  - id: da.auto.cfg_derivation
+    name: Context-free grammar derivation
+    statement: "A word w is derivable from a CFG's start symbol via a sequence of production-rule rewrites"
+    tier: competition
+    why: Standard tool for non-regular language arguments (a^n b^n is the canonical example a DFA cannot decide) — a genuine step up in expressive power from the DFA/NFA atoms above.
+    prereqs: [da.auto.dfa_simulation]
+    status: covered
+    covered_by: ["75.4"]
+    evidence: >
+      verified_goal_breadth_c2.py:611 (`stage == \"75.4\"`, grammar
+      S→aSb|ab) — four branches: valid derivation, count-mismatch rejection,
+      order-violation rejection, and bad-character rejection, each with an
+      explicit witness index where relevant.
+
+  - id: da.auto.boolean_circuit_eval
+    name: Gate-level Boolean circuit evaluation
+    statement: "Evaluate a circuit of AND/OR/NOT/XOR gates on named inputs to produce an output bit"
+    tier: core
+    why: The genuine gate-level representation `da.bool.circuit_equivalence` (34.10) claims to use but doesn't — this is where actual gates/wires are modeled.
+    prereqs: [da.bool.truth_table_evaluation]
+    status: covered
+    covered_by: ["75.5", "75.8"]
+    evidence: "verified_goal_breadth_c2.py:640 (`stage == \"75.5\"`, `circuit_eval` op over sampled gates) and `:526-720` `75.8` (Automata/Logic Assembly — DFA acceptance feeding a circuit as one of its inputs, genuine 2-op composition)."
+
+  - id: da.auto.cnf_sat_tseitin
+    name: CNF-SAT model checking / Tseitin-lite encoding
+    statement: "Given a CNF formula as a clause list and a candidate assignment, check satisfaction; or enumerate to decide SAT/UNSAT"
+    tier: competition
+    why: Direct algorithmic counterpart to `da.bool.sat_unsat` at the clause-list representation level (the input format real SAT solvers use), and prerequisite for the resolution atom.
+    prereqs: [da.bool.sat_unsat]
+    status: covered
+    covered_by: ["75.6"]
+    evidence: "verified_goal_breadth_c2.py:651 (`stage == \"75.6\"`) — `cnf_model` branch (check a specific assignment against clauses) and `cnf_unsat_enum` branch (brute-force enumerate all assignments to decide SAT/UNSAT, including a genuine UNSAT instance built from all 4 polarity combinations over 2 variables)."
+
+  - id: da.auto.resolution_inference
+    name: Resolution inference rule
+    statement: "From clauses (P∨C1) and (¬P∨C2), infer the resolvent (C1∨C2)"
+    tier: competition
+    why: The core inference rule of automated theorem proving over CNF — the mechanical proof step SAT-solvers/proof-checkers actually use.
+    prereqs: [da.auto.cnf_sat_tseitin]
+    status: covered
+    covered_by: ["75.7"]
+    evidence: "verified_goal_breadth_c2.py:690 (`stage == \"75.7\"`, `resolution_step` op) — resolves on a fixed pivot variable, computes the resolvent literal set explicitly from the two input clauses."
+
+  # ==========================================================================
+  # COMBINATORIAL-ALGEBRAIC STRUCTURES (da.gf.*)
+  # ==========================================================================
+  - id: da.gf.coefficient_extraction
+    name: Coefficient extraction from a polynomial/power-series product
+    statement: "[x^d](f·g) = Σ_i f_i·g_{d-i} (convolution)"
+    tier: core
+    why: The mechanical operation generating-function arguments reduce to — direct prerequisite for using generating functions to solve counting problems.
+    prereqs: []
+    status: partial
+    covered_by: ["43.1"]
+    evidence: >
+      rounded_closure_bandc.py:425 `_b_43_1` — real convolution sum with
+      every nonzero term of Σf_i·g_{d-i} shown before the total.
+      RESTRICTION: rendered purely as polynomial-coefficient-list
+      convolution; no generating-function notation (no Σa_n x^n series, no
+      closed-form OGF like 1/(1-x)^k) ever appears in the trace, so the
+      "generating function" framing the stage title claims is not actually
+      exercised — only the underlying arithmetic operation is.
+
+  - id: da.gf.recurrence_from_denominator
+    name: Recovering a linear recurrence from a rational generating function's denominator
+    statement: "If F(x)=P(x)/Q(x) with Q(x)=1-c1x-c2x²-..., the coefficients of F satisfy a_n = c1·a_{n-1} + c2·a_{n-2} + ..."
+    tier: competition
+    why: The standard technique for deriving a closed-form recurrence directly from a rational generating function — a genuinely different (and harder) skill than unrolling an already-given recurrence.
+    prereqs: [da.gf.coefficient_extraction]
+    status: title_only
+    covered_by: []
+    evidence: >
+      **43.2 is titled "Recurrence from Denominator"**
+      (curriculum/stages.py:7409, "Recover coefficient recurrences from
+      rational generating functions") but rounded_closure_bandc.py:446
+      `_b_43_2` fixes the recurrence to `a_n=a_{n-1}+a_{n-2}` (plain
+      Fibonacci-style) and asks only to unroll it forward to a_k. No rational
+      generating function, no denominator polynomial, is ever constructed or
+      referenced anywhere in the builder.
+
+  - id: da.gf.catalan_ballot_extraction
+    name: Catalan numbers via the ballot-problem identity
+    statement: "C_n = \\binom{2n}{n} - \\binom{2n}{n+1}"
+    tier: competition
+    why: Standard closed form for a recurring olympiad counting object (balanced parentheses, lattice paths not crossing the diagonal, binary trees).
+    prereqs: []
+    status: covered
+    covered_by: ["43.3", "43.6"]
+    evidence: "rounded_closure_bandc.py:468 `_b_43_3` — both binomial coefficients computed then subtracted, checked by re-addition. 43.6 (`:550`) chains a recurrence unroll into this same identity as a genuine 2-fact assembly."
+
+  - id: da.gf.partition_counting_bounded_parts
+    name: Counting integer partitions with bounded part size
+    statement: "p(n, ≤k) = #partitions of n into parts each ≤k, computable by the DP dp[s] += dp[s-part]"
+    tier: competition
+    why: Standard partition-counting technique; the DP recurrence IS the generating-function product ∏1/(1-x^i) truncated to i≤k, one step short of that framing.
+    prereqs: []
+    status: covered
+    covered_by: ["43.5"]
+    evidence: "rounded_closure_bandc.py:528 `_b_43_5` — real unbounded-knapsack-style DP building p(n,≤k) up from dp[0]=1."
+
+  - id: da.gf.characteristic_root_linear_recurrence
+    name: Characteristic-root method for linear recurrences
+    statement: "For a_{n+2}=c1·a_{n+1}+c2·a_n, solve the characteristic equation x²-c1x-c2=0 for roots r1,r2 and write a_n=A·r1^n+B·r2^n (or (A+Bn)r^n if r1=r2)"
+    tier: competition
+    why: The general closed-form solution technique for linear recurrences — direct prerequisite for the generating-function-denominator atom (43.2's title) once that gets built for real, and standard for olympiad recurrence problems.
+    prereqs: [da.gf.recurrence_from_denominator]
+    status: covered
+    covered_by: ["74.8"]
+    evidence: >
+      verified_goal_breadth_c2.py:392 (`stage == \"74.8\"`, `char_root_recurrence`
+      op) — draws both the distinct-roots and repeated-root (`repeated=True`)
+      cases, reconstructs c1,c2 from the roots, and verifies the recurrence
+      against the closed form A·r1^n+B·r2^n.
+
+  - id: da.gf.mobius_inversion
+    name: Möbius function and Möbius inversion
+    statement: "If g(n)=Σ_{d∣n} f(d), then f(n)=Σ_{d∣n} μ(d)·g(n/d)"
+    tier: advanced
+    why: Frontier-math reach — standard tool for inverting a divisor-sum relation, used in olympiad problems involving counting primitive/irreducible objects among all objects of a given size.
+    prereqs: [da.mod.multiplicative_functions]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every "mobius"/"Möbius" hit in the tree (`verified_goal_breadth_c1.py:654
+      _mobius_73_7`, `projective_affine_bridge.py`, `transform_selection_bridge.py`)
+      is the geometric Möbius TRANSFORMATION (complex fractional-linear maps),
+      not the number-theoretic Möbius function μ(n) or the inversion formula.
+      No hit for the number-theoretic object anywhere.
+
+  - id: da.gf.polya_enumeration_lite
+    name: Pólya enumeration (cycle-index-weighted counting, lite)
+    statement: "The number of distinct colorings up to a group action is obtained by substituting the number of colors into each cycle of the group's cycle index"
+    tier: advanced
+    why: The generating-function-level generalization of Burnside's lemma — assigns weights (colors) rather than just counting fixed points, a genuine step up in generality already present in the codebase (not a gap).
+    prereqs: [da.grp.burnside_lemma]
+    status: covered
+    covered_by: ["20.3"]
+    evidence: "combinatorics/deep_strategy.py:713 `PolyaLiteColorOrbitsGenerator` (`cycle_index_lite` problem type), builder branch at `:493` (`spec.stage == \"20.3\"`)."
+
+  - id: da.gf.necklace_counting_group_action
+    name: Necklace counting under rotation (Burnside applied to cyclic group action)
+    statement: "#distinct k-colorings of an n-bead necklace under rotation = (1/n)Σ_{d∣n}φ(d)·k^(n/d)"
+    tier: competition
+    why: The single most common concrete instance of Burnside's lemma in olympiad combinatorics — worth its own atom since it's the form problems are usually actually phrased in.
+    prereqs: [da.grp.burnside_lemma, da.mod.euler_totient]
+    status: covered
+    covered_by: ["43.4"]
+    evidence: "rounded_closure_bandc.py:501 `_b_43_4` — full φ(d)·k^(n/d) sum-then-divide, every term shown."

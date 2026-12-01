@@ -1,0 +1,77 @@
+# Olympiad-AI Requirements
+# Python 3.10+ recommended
+
+# =============================================================================
+# Core Dependencies
+# =============================================================================
+torch>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0
+
+# =============================================================================
+# Transformers & Tokenization
+# =============================================================================
+transformers>=4.30.0
+tokenizers>=0.13.0
+
+# =============================================================================
+# Training & Optimization
+# =============================================================================
+# Weights & Biases for experiment tracking
+wandb>=0.15.0
+
+# =============================================================================
+# Display & CLI
+# =============================================================================
+rich>=13.0.0
+
+# =============================================================================
+# Data Processing
+# =============================================================================
+scipy>=1.10.0
+z3-solver>=4.12.0
+# Tool records run sympy; the pool and its exemplars pin 1.14.0 (api_surface manifest is version-keyed).
+sympy==1.14.0
+
+# =============================================================================
+# Optional: Performance (Recommended)
+# =============================================================================
+# TorchTune for optimized RoPE (falls back to custom implementation if missing)
+torchtune>=0.1.0
+
+# Triton for custom CUDA kernels
+triton>=2.0.0
+
+# =============================================================================
+# Optional: Flash Attention (Highly Recommended for Speed)
+# =============================================================================
+# Install separately - requires CUDA toolkit:
+# pip install flash-attn --no-build-isolation
+# flash-attn>=2.0.0
+
+# =============================================================================
+# Optional: HuggingFace Datasets
+# =============================================================================
+# 2.14 imports pyarrow.PyExtensionType, removed by modern pyarrow (22 in the
+# production environment). 2.21 supports the current Arrow API; stay below the
+# datasets 3.x contract until its cache/streaming changes are audited here.
+datasets>=2.21.0,<3
+
+# =============================================================================
+# Development Dependencies
+# =============================================================================
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+
+# =============================================================================
+# Pydantic (used by HRM model config)
+# =============================================================================
+pydantic>=2.0.0
+
+# =============================================================================
+# Hydra (config management for the grow_seed_nlp experiment)
+# =============================================================================
+hydra-core>=1.3.0
+
+# MORPH deploy optimizer state and quantization primitives
+bitsandbytes==0.49.2

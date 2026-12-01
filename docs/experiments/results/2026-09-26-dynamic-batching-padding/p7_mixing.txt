@@ -1,0 +1,4 @@
+min_fill=0.5 hazard=0.0000 cut=False: drawn=200192 emitted=199699 discarded=0 stages=65 mean_len_range=(16,264) cat_diff_pp={'current': 0.006, 'review': -0.005, 'preview': -0.002} spearman(len, emitted/drawn)=0.084 ratio_range=(0.995,1.002)
+min_fill=0.5 hazard=0.0500 cut=True: drawn=200192 emitted=131570 discarded=68154 stages=65 mean_len_range=(16,264) cat_diff_pp={'current': -0.397, 'review': 0.325, 'preview': 0.073} spearman(len, emitted/drawn)=-0.318 ratio_range=(0.923,1.085)
+min_fill=0.0 hazard=0.0500 cut=True: drawn=200192 emitted=131620 discarded=68104 stages=65 mean_len_range=(16,264) cat_diff_pp={'current': 0.321, 'review': -0.227, 'preview': -0.094} spearman(len, emitted/drawn)=0.197 ratio_range=(0.936,1.053)
+min_fill=0.5 hazard=0.0008 cut=True: drawn=1000448 emitted=990018 discarded=9935 stages=65 mean_len_range=(16,265) cat_diff_pp={'current': -0.0, 'review': -0.007, 'preview': 0.008} spearman(len, emitted/drawn)=-0.118 ratio_range=(0.996,1.003)

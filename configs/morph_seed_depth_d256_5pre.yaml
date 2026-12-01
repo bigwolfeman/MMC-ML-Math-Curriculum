@@ -1,0 +1,127 @@
+# MORPH Seed — DEPTH probe (d=256, 5 prelude + 4 coda, ~13M params)
+# =============================================================================
+# Purpose (2026-07-02): the width 2× (d=384, 22.8M) swept stages 2.1-2.3 where
+# the pinned 12M (d=256, 4+4) stalled at 0.12 gen_em — but d=384 breaks the ×8
+# clone. This run tests the TRANSPLANT-CLEAN capacity lever: keep d=256 (all
+# width clone factors intact) and add ONE prelude layer (+1 prelude only). The
+# cloud target change is minimal: prelude 4→5, coda AND core UNCHANGED (the maintainer:
+# "just do 5 prelude layers and leave the rest of MORPH alone if it works").
+# The seed trains n_core=0, so it is simply 5 prelude + 4 coda = 9 layers.
+#
+# The bet: carry is a SEQUENTIAL operation (ripple), so it wants sequential
+# compute = depth, not width. Depth 5/5 adds only ~2M params over the 12M base
+# (13.9M total) — MUCH cheaper than the +90% width bump. If 13.9M-depth clears
+# 2.3, depth is far more param-efficient for arithmetic AND transplant-clean; if
+# it stalls like the 12M did, raw width was doing the work.
+#
+# batch 128 (2× baseline) also folded in — the 2.3 grazing on the width run was
+# partly gradient-noise-limited, and there is ample VRAM headroom at seq 256.
+#
+# DEPTH IS NOW YAML-CONTROLLABLE: train_olympiad.py forwards morph_seed
+# structural keys (n_prelude/n_coda/n_core/...) to the factory when
+# model_type=="morph_seed" (2026-07-02 harness change). channel_dims/d_ff/
+# retention_heads below are the real values used (d=256 → factory keeps them).
+
+model:
+  vocab_size: 49169
+  d_model: 256               # transplant-clean width (cloud 2048 = ×8)
+  n_heads: 2                 # head_dim 64; ×8 = cloud 16
+  n_kv_heads: 2
+  n_layers: 9                # informational (5 prelude + 4 coda)
+  d_ff: 688                  # ×8 = cloud 5504
+  max_seq_len: 512
+  window_size: 256
+
+  # Loop topology (factory defaults; documented)
+  n_prelude: 5               # +1 vs pinned seed (cloud prelude 4->5)
+  n_coda: 4                  # UNCHANGED — leave coda/core alone (the maintainer: minimal MORPH change)
+  n_core: 0
+  channel_dims: [128, 80, 48]   # ×8 = cloud [1024,640,384]
+
+  compression: 2
+  csa_compress_ratio: 8
+  csa_top_k: 256
+  hca_compress_ratio: 256
+
+  lorentz_fraction: 0.25
+  bigram_hash_vocab: 0
+
+  retention: true
+  retention_heads: 2         # GLA state dim 128
+
+  ternary: true
+  ternary_scope: backbone
+  ternary_scale_group: tensor
+  embed_quant: int6
+  attn_proj_quant: "off"
+
+  use_kernels: false         # reference paths + DISABLE_FUSED_KERNELS (wrapper) + compile
+  compile_mode: max-autotune # inductor fusion (recompiles for the new d=384 shapes)
+  seq_pad_multiple: 256
+
+  dropout: 0.0
+
+teacher_forcing:
+  enabled: false
+
+  max_grad_norm: 1.0
+
+training:
+  batch_size: 128            # 2× the 64 baseline; smooths the threshold-grazing
+                             # gradient noise (seq 256 now → ~13-15GB, ample headroom)
+  seq_len: 512
+
+  learning_rate: 3.0e-4
+
+  weight_decay: 0.01
+  beta1: 0.9
+  beta2: 0.999
+
+  max_steps: 1000000
+  warmup_steps: 1000
+
+  use_amp: true
+  gradient_checkpointing: false
+
+curriculum:
+  start_stage: 0
+  graduation_threshold: 0.98
+  regression_threshold: 0.85
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  window_size: 1000
+  eval_window: 3
+  eval_aime_threshold: 0.92
+  eval_loss_threshold: 0.5
+  grok_threshold: 0.003
+  grok_window: 600
+
+checkpointing:
+  checkpoint_dir: "checkpoints/morph_seed_depth_d256_5pre"
+  save_every: 10000
+  keep_last: 5
+
+logging:
+  log_every: 10
+  eval_every: 100
+
+wandb:
+  project: "olympiad-ai"
+  tags:
+    - "morph-seed"
+    - "curriculum"
+    - "math"
+    - "ternary-qat"
+    - "d256"
+    - "depth-5prelude-probe"
+
+tokenizer:
+  base: "bigcode/starcoder2-15b"
+  initial_tier: 0
+  vocab_map: data/vocab_map/v1
+
+data:
+  curriculum_dir: "data/curriculum"
+  num_workers: 4
+  prefetch_factor: 2

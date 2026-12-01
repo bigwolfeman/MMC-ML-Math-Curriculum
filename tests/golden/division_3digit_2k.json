@@ -1,0 +1,2729 @@
+{
+  "generator_name": "division_3digit_2k",
+  "generated_at": "2026-12-01T02:09:08.203013+00:00",
+  "python_version": "3.11.14",
+  "num_problems": 100,
+  "difficulty": 0.5,
+  "problems": [
+    {
+      "index": 0,
+      "seed": 0,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $126 \u00f7 63$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$126 \u00f7 63$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a126 \u00f7 63\u230b = 2$, $63 \u00d7 2 = 126$, $126 \u2212 126 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 1,
+      "seed": 1,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $782 \u00f7 391$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$782 \u00f7 391$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a782 \u00f7 391\u230b = 2$, $391 \u00d7 2 = 782$, $782 \u2212 782 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "seed": 2,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $292 \u00f7 146$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$292 \u00f7 146$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a292 \u00f7 146\u230b = 2$, $146 \u00d7 2 = 292$, $292 \u2212 292 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 3,
+      "seed": 3,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $806 \u00f7 403$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$806 \u00f7 403$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a806 \u00f7 403\u230b = 2$, $403 \u00d7 2 = 806$, $806 \u2212 806 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "seed": 4,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $510 / 255$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$510 \u00f7 255$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a510 \u00f7 255\u230b = 2$, $255 \u00d7 2 = 510$, $510 \u2212 510 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 5,
+      "seed": 5,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $648 / 6$?",
+        "answer": "108",
+        "numeric_answer": 108.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$648 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a6 \u00f7 6\u230b = 1$, $6 \u00d7 1 = 6$, $6 \u2212 6 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a48 \u00f7 6\u230b = 8$, $6 \u00d7 8 = 48$, $48 \u2212 48 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 108$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 6,
+      "seed": 6,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $846 \u00f7 3$?",
+        "answer": "282",
+        "numeric_answer": 282.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$846 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a8 \u00f7 3\u230b = 2$, $3 \u00d7 2 = 6$, $8 \u2212 6 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a24 \u00f7 3\u230b = 8$, $3 \u00d7 8 = 24$, $24 \u2212 24 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a6 \u00f7 3\u230b = 2$, $3 \u00d7 2 = 6$, $6 \u2212 6 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 282$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 7,
+      "seed": 7,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $464 / 29$?",
+        "answer": "16",
+        "numeric_answer": 16.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$464 \u00f7 29$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a46 \u00f7 29\u230b = 1$, $29 \u00d7 1 = 29$, $46 \u2212 29 = 17$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a174 \u00f7 29\u230b = 6$, $29 \u00d7 6 = 174$, $174 \u2212 174 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 16$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 8,
+      "seed": 8,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $867 \\div 289$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$867 \u00f7 289$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a867 \u00f7 289\u230b = 3$, $289 \u00d7 3 = 867$, $867 \u2212 867 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 9,
+      "seed": 9,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $616 \u00f7 88$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$616 \u00f7 88$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a616 \u00f7 88\u230b = 7$, $88 \u00d7 7 = 616$, $616 \u2212 616 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 10,
+      "seed": 10,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $538 \u00f7 2$?",
+        "answer": "269",
+        "numeric_answer": 269.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$538 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a5 \u00f7 2\u230b = 2$, $2 \u00d7 2 = 4$, $5 \u2212 4 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a13 \u00f7 2\u230b = 6$, $2 \u00d7 6 = 12$, $13 \u2212 12 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a18 \u00f7 2\u230b = 9$, $2 \u00d7 9 = 18$, $18 \u2212 18 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 269$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 11,
+      "seed": 11,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $729 \u00f7 81$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$729 \u00f7 81$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a729 \u00f7 81\u230b = 9$, $81 \u00d7 9 = 729$, $729 \u2212 729 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 12,
+      "seed": 12,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $836 / 44$?",
+        "answer": "19",
+        "numeric_answer": 19.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$836 \u00f7 44$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a83 \u00f7 44\u230b = 1$, $44 \u00d7 1 = 44$, $83 \u2212 44 = 39$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a396 \u00f7 44\u230b = 9$, $44 \u00d7 9 = 396$, $396 \u2212 396 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 19$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 13,
+      "seed": 13,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $376 / 47$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$376 \u00f7 47$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a376 \u00f7 47\u230b = 8$, $47 \u00d7 8 = 376$, $376 \u2212 376 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 14,
+      "seed": 14,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $830 \u00f7 415$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$830 \u00f7 415$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a830 \u00f7 415\u230b = 2$, $415 \u00d7 2 = 830$, $830 \u2212 830 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 15,
+      "seed": 15,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $210 \\div 105$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$210 \u00f7 105$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a210 \u00f7 105\u230b = 2$, $105 \u00d7 2 = 210$, $210 \u2212 210 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 16,
+      "seed": 16,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $630 \u00f7 70$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$630 \u00f7 70$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a630 \u00f7 70\u230b = 9$, $70 \u00d7 9 = 630$, $630 \u2212 630 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 17,
+      "seed": 17,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $928 \u00f7 8$?",
+        "answer": "116",
+        "numeric_answer": 116.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$928 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a9 \u00f7 8\u230b = 1$, $8 \u00d7 1 = 8$, $9 \u2212 8 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a12 \u00f7 8\u230b = 1$, $8 \u00d7 1 = 8$, $12 \u2212 8 = 4$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a48 \u00f7 8\u230b = 6$, $8 \u00d7 6 = 48$, $48 \u2212 48 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 116$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 18,
+      "seed": 18,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $810 \u00f7 162$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$810 \u00f7 162$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a810 \u00f7 162\u230b = 5$, $162 \u00d7 5 = 810$, $810 \u2212 810 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 19,
+      "seed": 19,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $902 / 2$?",
+        "answer": "451",
+        "numeric_answer": 451.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$902 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a9 \u00f7 2\u230b = 4$, $2 \u00d7 4 = 8$, $9 \u2212 8 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a10 \u00f7 2\u230b = 5$, $2 \u00d7 5 = 10$, $10 \u2212 10 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a2 \u00f7 2\u230b = 1$, $2 \u00d7 1 = 2$, $2 \u2212 2 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 451$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "seed": 20,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $364 / 4$?",
+        "answer": "91",
+        "numeric_answer": 91.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$364 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a36 \u00f7 4\u230b = 9$, $4 \u00d7 9 = 36$, $36 \u2212 36 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a4 \u00f7 4\u230b = 1$, $4 \u00d7 1 = 4$, $4 \u2212 4 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 91$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "seed": 21,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $942 / 314$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$942 \u00f7 314$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a942 \u00f7 314\u230b = 3$, $314 \u00d7 3 = 942$, $942 \u2212 942 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "seed": 22,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $448 / 224$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$448 \u00f7 224$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a448 \u00f7 224\u230b = 2$, $224 \u00d7 2 = 448$, $448 \u2212 448 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 23,
+      "seed": 23,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $120 / 20$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$120 \u00f7 20$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a120 \u00f7 20\u230b = 6$, $20 \u00d7 6 = 120$, $120 \u2212 120 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 24,
+      "seed": 24,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $960 / 8$?",
+        "answer": "120",
+        "numeric_answer": 120.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$960 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a9 \u00f7 8\u230b = 1$, $8 \u00d7 1 = 8$, $9 \u2212 8 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a16 \u00f7 8\u230b = 2$, $8 \u00d7 2 = 16$, $16 \u2212 16 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 120$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 25,
+      "seed": 25,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $407 \u00f7 11$?",
+        "answer": "37",
+        "numeric_answer": 37.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$407 \u00f7 11$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a40 \u00f7 11\u230b = 3$, $11 \u00d7 3 = 33$, $40 \u2212 33 = 7$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a77 \u00f7 11\u230b = 7$, $11 \u00d7 7 = 77$, $77 \u2212 77 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 37$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 26,
+      "seed": 26,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $940 \\div 5$?",
+        "answer": "188",
+        "numeric_answer": 188.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$940 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a9 \u00f7 5\u230b = 1$, $5 \u00d7 1 = 5$, $9 \u2212 5 = 4$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a44 \u00f7 5\u230b = 8$, $5 \u00d7 8 = 40$, $44 \u2212 40 = 4$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a40 \u00f7 5\u230b = 8$, $5 \u00d7 8 = 40$, $40 \u2212 40 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 188$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 27,
+      "seed": 27,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $909 \u00f7 9$?",
+        "answer": "101",
+        "numeric_answer": 101.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$909 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a9 \u00f7 9\u230b = 1$, $9 \u00d7 1 = 9$, $9 \u2212 9 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a9 \u00f7 9\u230b = 1$, $9 \u00d7 1 = 9$, $9 \u2212 9 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 101$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "seed": 28,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $960 / 480$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$960 \u00f7 480$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a960 \u00f7 480\u230b = 2$, $480 \u00d7 2 = 960$, $960 \u2212 960 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 29,
+      "seed": 29,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $633 / 3$?",
+        "answer": "211",
+        "numeric_answer": 211.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$633 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a6 \u00f7 3\u230b = 2$, $3 \u00d7 2 = 6$, $6 \u2212 6 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a3 \u00f7 3\u230b = 1$, $3 \u00d7 1 = 3$, $3 \u2212 3 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a3 \u00f7 3\u230b = 1$, $3 \u00d7 1 = 3$, $3 \u2212 3 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 211$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 30,
+      "seed": 30,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $144 / 6$?",
+        "answer": "24",
+        "numeric_answer": 24.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$144 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a14 \u00f7 6\u230b = 2$, $6 \u00d7 2 = 12$, $14 \u2212 12 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a24 \u00f7 6\u230b = 4$, $6 \u00d7 4 = 24$, $24 \u2212 24 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 24$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 31,
+      "seed": 31,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $680 \u00f7 340$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$680 \u00f7 340$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a680 \u00f7 340\u230b = 2$, $340 \u00d7 2 = 680$, $680 \u2212 680 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 32,
+      "seed": 32,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $418 \u00f7 209$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$418 \u00f7 209$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a418 \u00f7 209\u230b = 2$, $209 \u00d7 2 = 418$, $418 \u2212 418 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 33,
+      "seed": 33,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $744 \\div 4$?",
+        "answer": "186",
+        "numeric_answer": 186.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$744 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a7 \u00f7 4\u230b = 1$, $4 \u00d7 1 = 4$, $7 \u2212 4 = 3$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a34 \u00f7 4\u230b = 8$, $4 \u00d7 8 = 32$, $34 \u2212 32 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a24 \u00f7 4\u230b = 6$, $4 \u00d7 6 = 24$, $24 \u2212 24 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 186$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 34,
+      "seed": 34,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $154 \\div 7$?",
+        "answer": "22",
+        "numeric_answer": 22.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$154 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a15 \u00f7 7\u230b = 2$, $7 \u00d7 2 = 14$, $15 \u2212 14 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a14 \u00f7 7\u230b = 2$, $7 \u00d7 2 = 14$, $14 \u2212 14 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 22$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "seed": 35,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $336 / 7$?",
+        "answer": "48",
+        "numeric_answer": 48.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$336 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a33 \u00f7 7\u230b = 4$, $7 \u00d7 4 = 28$, $33 \u2212 28 = 5$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a56 \u00f7 7\u230b = 8$, $7 \u00d7 8 = 56$, $56 \u2212 56 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 48$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "seed": 36,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $119 \u00f7 17$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$119 \u00f7 17$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a119 \u00f7 17\u230b = 7$, $17 \u00d7 7 = 119$, $119 \u2212 119 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 37,
+      "seed": 37,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $891 \\div 3$?",
+        "answer": "297",
+        "numeric_answer": 297.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$891 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a8 \u00f7 3\u230b = 2$, $3 \u00d7 2 = 6$, $8 \u2212 6 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a29 \u00f7 3\u230b = 9$, $3 \u00d7 9 = 27$, $29 \u2212 27 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a21 \u00f7 3\u230b = 7$, $3 \u00d7 7 = 21$, $21 \u2212 21 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 297$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 38,
+      "seed": 38,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $536 / 8$?",
+        "answer": "67",
+        "numeric_answer": 67.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$536 \u00f7 8$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a53 \u00f7 8\u230b = 6$, $8 \u00d7 6 = 48$, $53 \u2212 48 = 5$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a56 \u00f7 8\u230b = 7$, $8 \u00d7 7 = 56$, $56 \u2212 56 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 67$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 39,
+      "seed": 39,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $696 \\div 232$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$696 \u00f7 232$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a696 \u00f7 232\u230b = 3$, $232 \u00d7 3 = 696$, $696 \u2212 696 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 40,
+      "seed": 40,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $840 \\div 84$?",
+        "answer": "10",
+        "numeric_answer": 10.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$840 \u00f7 84$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a84 \u00f7 84\u230b = 1$, $84 \u00d7 1 = 84$, $84 \u2212 84 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 10$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "seed": 41,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $468 \\div 52$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$468 \u00f7 52$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a468 \u00f7 52\u230b = 9$, $52 \u00d7 9 = 468$, $468 \u2212 468 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 42,
+      "seed": 42,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $138 / 3$?",
+        "answer": "46",
+        "numeric_answer": 46.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$138 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a13 \u00f7 3\u230b = 4$, $3 \u00d7 4 = 12$, $13 \u2212 12 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a18 \u00f7 3\u230b = 6$, $3 \u00d7 6 = 18$, $18 \u2212 18 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 46$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "seed": 43,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $984 \\div 246$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$984 \u00f7 246$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a984 \u00f7 246\u230b = 4$, $246 \u00d7 4 = 984$, $984 \u2212 984 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 44,
+      "seed": 44,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $760 / 76$?",
+        "answer": "10",
+        "numeric_answer": 10.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$760 \u00f7 76$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a76 \u00f7 76\u230b = 1$, $76 \u00d7 1 = 76$, $76 \u2212 76 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 10$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 45,
+      "seed": 45,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $567 \u00f7 63$?",
+        "answer": "9",
+        "numeric_answer": 9.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$567 \u00f7 63$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a567 \u00f7 63\u230b = 9$, $63 \u00d7 9 = 567$, $567 \u2212 567 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 9$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 46,
+      "seed": 46,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $608 / 304$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$608 \u00f7 304$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a608 \u00f7 304\u230b = 2$, $304 \u00d7 2 = 608$, $608 \u2212 608 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 47,
+      "seed": 47,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $594 / 18$?",
+        "answer": "33",
+        "numeric_answer": 33.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$594 \u00f7 18$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a59 \u00f7 18\u230b = 3$, $18 \u00d7 3 = 54$, $59 \u2212 54 = 5$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a54 \u00f7 18\u230b = 3$, $18 \u00d7 3 = 54$, $54 \u2212 54 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 33$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 48,
+      "seed": 48,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $336 / 7$?",
+        "answer": "48",
+        "numeric_answer": 48.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$336 \u00f7 7$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a33 \u00f7 7\u230b = 4$, $7 \u00d7 4 = 28$, $33 \u2212 28 = 5$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a56 \u00f7 7\u230b = 8$, $7 \u00d7 8 = 56$, $56 \u2212 56 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 48$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 49,
+      "seed": 49,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $828 \\div 276$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$828 \u00f7 276$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a828 \u00f7 276\u230b = 3$, $276 \u00d7 3 = 828$, $828 \u2212 828 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 50,
+      "seed": 50,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $616 / 44$?",
+        "answer": "14",
+        "numeric_answer": 14.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$616 \u00f7 44$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a61 \u00f7 44\u230b = 1$, $44 \u00d7 1 = 44$, $61 \u2212 44 = 17$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a176 \u00f7 44\u230b = 4$, $44 \u00d7 4 = 176$, $176 \u2212 176 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 14$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 51,
+      "seed": 51,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $714 \\div 357$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$714 \u00f7 357$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a714 \u00f7 357\u230b = 2$, $357 \u00d7 2 = 714$, $714 \u2212 714 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 52,
+      "seed": 52,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $848 / 16$?",
+        "answer": "53",
+        "numeric_answer": 53.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$848 \u00f7 16$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a84 \u00f7 16\u230b = 5$, $16 \u00d7 5 = 80$, $84 \u2212 80 = 4$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a48 \u00f7 16\u230b = 3$, $16 \u00d7 3 = 48$, $48 \u2212 48 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 53$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 53,
+      "seed": 53,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $680 / 5$?",
+        "answer": "136",
+        "numeric_answer": 136.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$680 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a6 \u00f7 5\u230b = 1$, $5 \u00d7 1 = 5$, $6 \u2212 5 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a18 \u00f7 5\u230b = 3$, $5 \u00d7 3 = 15$, $18 \u2212 15 = 3$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a30 \u00f7 5\u230b = 6$, $5 \u00d7 6 = 30$, $30 \u2212 30 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 136$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "seed": 54,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $972 \u00f7 324$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$972 \u00f7 324$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a972 \u00f7 324\u230b = 3$, $324 \u00d7 3 = 972$, $972 \u2212 972 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 55,
+      "seed": 55,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $400 / 200$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$400 \u00f7 200$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a400 \u00f7 200\u230b = 2$, $200 \u00d7 2 = 400$, $400 \u2212 400 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 56,
+      "seed": 56,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $584 / 2$?",
+        "answer": "292",
+        "numeric_answer": 292.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$584 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a5 \u00f7 2\u230b = 2$, $2 \u00d7 2 = 4$, $5 \u2212 4 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a18 \u00f7 2\u230b = 9$, $2 \u00d7 9 = 18$, $18 \u2212 18 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a4 \u00f7 2\u230b = 2$, $2 \u00d7 2 = 4$, $4 \u2212 4 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 292$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 57,
+      "seed": 57,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $576 \\div 288$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$576 \u00f7 288$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a576 \u00f7 288\u230b = 2$, $288 \u00d7 2 = 576$, $576 \u2212 576 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 58,
+      "seed": 58,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $360 / 5$?",
+        "answer": "72",
+        "numeric_answer": 72.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$360 \u00f7 5$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a36 \u00f7 5\u230b = 7$, $5 \u00d7 7 = 35$, $36 \u2212 35 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a10 \u00f7 5\u230b = 2$, $5 \u00d7 2 = 10$, $10 \u2212 10 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 72$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 59,
+      "seed": 59,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $715 \\div 143$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$715 \u00f7 143$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a715 \u00f7 143\u230b = 5$, $143 \u00d7 5 = 715$, $715 \u2212 715 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 60,
+      "seed": 60,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $966 \\div 46$?",
+        "answer": "21",
+        "numeric_answer": 21.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$966 \u00f7 46$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a96 \u00f7 46\u230b = 2$, $46 \u00d7 2 = 92$, $96 \u2212 92 = 4$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a46 \u00f7 46\u230b = 1$, $46 \u00d7 1 = 46$, $46 \u2212 46 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 21$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 61,
+      "seed": 61,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $693 \\div 33$?",
+        "answer": "21",
+        "numeric_answer": 21.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$693 \u00f7 33$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a69 \u00f7 33\u230b = 2$, $33 \u00d7 2 = 66$, $69 \u2212 66 = 3$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a33 \u00f7 33\u230b = 1$, $33 \u00d7 1 = 33$, $33 \u2212 33 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 21$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 62,
+      "seed": 62,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $164 \\div 4$?",
+        "answer": "41",
+        "numeric_answer": 41.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$164 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a16 \u00f7 4\u230b = 4$, $4 \u00d7 4 = 16$, $16 \u2212 16 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a4 \u00f7 4\u230b = 1$, $4 \u00d7 1 = 4$, $4 \u2212 4 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 41$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "seed": 63,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $396 \u00f7 66$?",
+        "answer": "6",
+        "numeric_answer": 6.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$396 \u00f7 66$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a396 \u00f7 66\u230b = 6$, $66 \u00d7 6 = 396$, $396 \u2212 396 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 6$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 64,
+      "seed": 64,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $725 / 25$?",
+        "answer": "29",
+        "numeric_answer": 29.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$725 \u00f7 25$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a72 \u00f7 25\u230b = 2$, $25 \u00d7 2 = 50$, $72 \u2212 50 = 22$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a225 \u00f7 25\u230b = 9$, $25 \u00d7 9 = 225$, $225 \u2212 225 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 29$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 65,
+      "seed": 65,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $552 / 46$?",
+        "answer": "12",
+        "numeric_answer": 12.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$552 \u00f7 46$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a55 \u00f7 46\u230b = 1$, $46 \u00d7 1 = 46$, $55 \u2212 46 = 9$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a92 \u00f7 46\u230b = 2$, $46 \u00d7 2 = 92$, $92 \u2212 92 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 12$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 66,
+      "seed": 66,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $777 \\div 259$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$777 \u00f7 259$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a777 \u00f7 259\u230b = 3$, $259 \u00d7 3 = 777$, $777 \u2212 777 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 67,
+      "seed": 67,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $795 \u00f7 159$?",
+        "answer": "5",
+        "numeric_answer": 5.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$795 \u00f7 159$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a795 \u00f7 159\u230b = 5$, $159 \u00d7 5 = 795$, $795 \u2212 795 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 5$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 68,
+      "seed": 68,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $900 / 9$?",
+        "answer": "100",
+        "numeric_answer": 100.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$900 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a9 \u00f7 9\u230b = 1$, $9 \u00d7 1 = 9$, $9 \u2212 9 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 100$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 69,
+      "seed": 69,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $198 \\div 2$?",
+        "answer": "99",
+        "numeric_answer": 99.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$198 \u00f7 2$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a19 \u00f7 2\u230b = 9$, $2 \u00d7 9 = 18$, $19 \u2212 18 = 1$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a18 \u00f7 2\u230b = 9$, $2 \u00d7 9 = 18$, $18 \u2212 18 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 99$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "seed": 70,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $750 \u00f7 250$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$750 \u00f7 250$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a750 \u00f7 250\u230b = 3$, $250 \u00d7 3 = 750$, $750 \u2212 750 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 71,
+      "seed": 71,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $825 \\div 75$?",
+        "answer": "11",
+        "numeric_answer": 11.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$825 \u00f7 75$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a82 \u00f7 75\u230b = 1$, $75 \u00d7 1 = 75$, $82 \u2212 75 = 7$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a75 \u00f7 75\u230b = 1$, $75 \u00d7 1 = 75$, $75 \u2212 75 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 11$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 72,
+      "seed": 72,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $808 \u00f7 404$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$808 \u00f7 404$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a808 \u00f7 404\u230b = 2$, $404 \u00d7 2 = 808$, $808 \u2212 808 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 73,
+      "seed": 73,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $900 \u00f7 25$?",
+        "answer": "36",
+        "numeric_answer": 36.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$900 \u00f7 25$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a90 \u00f7 25\u230b = 3$, $25 \u00d7 3 = 75$, $90 \u2212 75 = 15$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a150 \u00f7 25\u230b = 6$, $25 \u00d7 6 = 150$, $150 \u2212 150 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 36$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "seed": 74,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $591 \\div 3$?",
+        "answer": "197",
+        "numeric_answer": 197.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$591 \u00f7 3$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a5 \u00f7 3\u230b = 1$, $3 \u00d7 1 = 3$, $5 \u2212 3 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a29 \u00f7 3\u230b = 9$, $3 \u00d7 9 = 27$, $29 \u2212 27 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a21 \u00f7 3\u230b = 7$, $3 \u00d7 7 = 21$, $21 \u2212 21 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 197$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 75,
+      "seed": 75,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $672 \u00f7 84$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$672 \u00f7 84$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a672 \u00f7 84\u230b = 8$, $84 \u00d7 8 = 672$, $672 \u2212 672 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "seed": 76,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $552 \\div 69$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$552 \u00f7 69$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a552 \u00f7 69\u230b = 8$, $69 \u00d7 8 = 552$, $552 \u2212 552 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "seed": 77,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $408 \\div 51$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$408 \u00f7 51$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a408 \u00f7 51\u230b = 8$, $51 \u00d7 8 = 408$, $408 \u2212 408 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 78,
+      "seed": 78,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $596 / 149$?",
+        "answer": "4",
+        "numeric_answer": 4.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$596 \u00f7 149$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a596 \u00f7 149\u230b = 4$, $149 \u00d7 4 = 596$, $596 \u2212 596 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 4$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 79,
+      "seed": 79,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $972 / 324$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$972 \u00f7 324$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a972 \u00f7 324\u230b = 3$, $324 \u00d7 3 = 972$, $972 \u2212 972 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 80,
+      "seed": 80,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $600 / 60$?",
+        "answer": "10",
+        "numeric_answer": 10.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$600 \u00f7 60$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a60 \u00f7 60\u230b = 1$, $60 \u00d7 1 = 60$, $60 \u2212 60 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 10$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 81,
+      "seed": 81,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $495 / 9$?",
+        "answer": "55",
+        "numeric_answer": 55.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$495 \u00f7 9$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a49 \u00f7 9\u230b = 5$, $9 \u00d7 5 = 45$, $49 \u2212 45 = 4$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a45 \u00f7 9\u230b = 5$, $9 \u00d7 5 = 45$, $45 \u2212 45 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 55$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 82,
+      "seed": 82,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $986 / 493$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$986 \u00f7 493$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a986 \u00f7 493\u230b = 2$, $493 \u00d7 2 = 986$, $986 \u2212 986 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 83,
+      "seed": 83,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $204 \\div 68$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$204 \u00f7 68$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a204 \u00f7 68\u230b = 3$, $68 \u00d7 3 = 204$, $204 \u2212 204 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 84,
+      "seed": 84,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $156 \u00f7 6$?",
+        "answer": "26",
+        "numeric_answer": 26.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$156 \u00f7 6$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a15 \u00f7 6\u230b = 2$, $6 \u00d7 2 = 12$, $15 \u2212 12 = 3$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a36 \u00f7 6\u230b = 6$, $6 \u00d7 6 = 36$, $36 \u2212 36 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 26$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 85,
+      "seed": 85,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $918 \u00f7 459$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$918 \u00f7 459$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a918 \u00f7 459\u230b = 2$, $459 \u00d7 2 = 918$, $918 \u2212 918 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 86,
+      "seed": 86,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $768 / 384$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$768 \u00f7 384$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a768 \u00f7 384\u230b = 2$, $384 \u00d7 2 = 768$, $768 \u2212 768 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 87,
+      "seed": 87,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $954 / 477$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$954 \u00f7 477$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a954 \u00f7 477\u230b = 2$, $477 \u00d7 2 = 954$, $954 \u2212 954 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 88,
+      "seed": 88,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $442 \\div 34$?",
+        "answer": "13",
+        "numeric_answer": 13.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$442 \u00f7 34$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a44 \u00f7 34\u230b = 1$, $34 \u00d7 1 = 34$, $44 \u2212 34 = 10$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a102 \u00f7 34\u230b = 3$, $34 \u00d7 3 = 102$, $102 \u2212 102 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 13$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 89,
+      "seed": 89,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $986 \\div 493$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$986 \u00f7 493$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a986 \u00f7 493\u230b = 2$, $493 \u00d7 2 = 986$, $986 \u2212 986 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 90,
+      "seed": 90,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $930 \u00f7 465$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$930 \u00f7 465$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a930 \u00f7 465\u230b = 2$, $465 \u00d7 2 = 930$, $930 \u2212 930 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 91,
+      "seed": 91,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $804 / 402$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$804 \u00f7 402$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a804 \u00f7 402\u230b = 2$, $402 \u00d7 2 = 804$, $804 \u2212 804 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 92,
+      "seed": 92,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $836 / 76$?",
+        "answer": "11",
+        "numeric_answer": 11.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$836 \u00f7 76$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a83 \u00f7 76\u230b = 1$, $76 \u00d7 1 = 76$, $83 \u2212 76 = 7$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a76 \u00f7 76\u230b = 1$, $76 \u00d7 1 = 76$, $76 \u2212 76 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 11$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 93,
+      "seed": 93,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $574 \\div 82$?",
+        "answer": "7",
+        "numeric_answer": 7.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$574 \u00f7 82$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a574 \u00f7 82\u230b = 7$, $82 \u00d7 7 = 574$, $574 \u2212 574 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 7$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 94,
+      "seed": 94,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $224 \u00f7 4$?",
+        "answer": "56",
+        "numeric_answer": 56.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$224 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a22 \u00f7 4\u230b = 5$, $4 \u00d7 5 = 20$, $22 \u2212 20 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a24 \u00f7 4\u230b = 6$, $4 \u00d7 6 = 24$, $24 \u2212 24 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 56$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 95,
+      "seed": 95,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $604 \\div 4$?",
+        "answer": "151",
+        "numeric_answer": 151.0,
+        "step_count": 5,
+        "steps": [
+          {
+            "content": "$604 \u00f7 4$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a6 \u00f7 4\u230b = 1$, $4 \u00d7 1 = 4$, $6 \u2212 4 = 2$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a20 \u00f7 4\u230b = 5$, $4 \u00d7 5 = 20$, $20 \u2212 20 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a4 \u00f7 4\u230b = 1$, $4 \u00d7 1 = 4$, $4 \u2212 4 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 151$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 96,
+      "seed": 96,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $700 \\div 50$?",
+        "answer": "14",
+        "numeric_answer": 14.0,
+        "step_count": 4,
+        "steps": [
+          {
+            "content": "$700 \u00f7 50$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a70 \u00f7 50\u230b = 1$, $50 \u00d7 1 = 50$, $70 \u2212 50 = 20$",
+            "operation": "divide"
+          },
+          {
+            "content": "$\u230a200 \u00f7 50\u230b = 4$, $50 \u00d7 4 = 200$, $200 \u2212 200 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 14$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 97,
+      "seed": 97,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $957 \\div 319$?",
+        "answer": "3",
+        "numeric_answer": 3.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$957 \u00f7 319$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a957 \u00f7 319\u230b = 3$, $319 \u00d7 3 = 957$, $957 \u2212 957 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 3$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 98,
+      "seed": 98,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $166 \u00f7 83$?",
+        "answer": "2",
+        "numeric_answer": 2.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$166 \u00f7 83$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a166 \u00f7 83\u230b = 2$, $83 \u00d7 2 = 166$, $166 \u2212 166 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 2$",
+            "operation": "result"
+          }
+        ]
+      }
+    },
+    {
+      "index": 99,
+      "seed": 99,
+      "difficulty": 0.5,
+      "expected": {
+        "question_template": "{{COMPUTE_QUERY}} $464 / 58$?",
+        "answer": "8",
+        "numeric_answer": 8.0,
+        "step_count": 3,
+        "steps": [
+          {
+            "content": "$464 \u00f7 58$",
+            "operation": "setup"
+          },
+          {
+            "content": "$\u230a464 \u00f7 58\u230b = 8$, $58 \u00d7 8 = 464$, $464 \u2212 464 = 0$",
+            "operation": "divide"
+          },
+          {
+            "content": "$= 8$",
+            "operation": "result"
+          }
+        ]
+      }
+    }
+  ]
+}

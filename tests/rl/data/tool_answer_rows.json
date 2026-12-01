@@ -1,0 +1,335 @@
+{
+ "_comment": "Admitted pool rows (fields the RL answer reader reads), copied from the 2026-11-06 pools; _src is the pool file and line (ignored/spec03/).",
+ "rows": {
+  "lean_equal_holes": {
+   "stage": "11.10",
+   "lane": "normalize_masses",
+   "seed": 23,
+   "tool": "lean",
+   "type": "record",
+   "read": "$0:$1:$2 => ($0, $1, $2)",
+   "dsl_answer": "1:1:1",
+   "guess": "1:1:1",
+   "question": "Raw masses $2:2:2$ are assigned in a mass-points setup. Determine their normalized ratio.",
+   "body": "import Mathlib\ntheorem t (g : ℕ) (h1 : g = Nat.gcd (Nat.gcd 2 2) 2) : (2 / g, 2 / g, 2 / g) = (1, 1, 1) := by\n  subst h1\n  norm_num",
+   "response": "",
+   "hole": "1 ; 1 ; 1",
+   "answer_spans": [
+    [
+     95,
+     96
+    ],
+    [
+     98,
+     99
+    ],
+    [
+     101,
+     102
+    ]
+   ],
+   "answer_rule": "value_hole",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/11.10.jsonl:2"
+  },
+  "lean_verdict": {
+   "stage": "11.21",
+   "lane": "bisector_membership",
+   "seed": 5,
+   "tool": "lean",
+   "type": "label",
+   "read": null,
+   "dsl_answer": "not on perpendicular bisector",
+   "guess": "not on perpendicular bisector",
+   "question": "Decide whether the point $P=(−10, 1)$ lies on the perpendicular bisector of $AB$, where $A=(−8, −4)$ and $B=(−6, 2)$.",
+   "body": "import Mathlib\ntheorem t : !₂[-10, 1] ∉ AffineSubspace.perpBisector (!₂[-8, -4] : EuclideanSpace ℝ (Fin 2)) !₂[-6, 2] := by\n  rw [AffineSubspace.mem_perpBisector_iff_dist_eq, EuclideanSpace.dist_eq, EuclideanSpace.dist_eq, Real.sqrt_inj (by positivity) (by positivity)]\n  norm_num [Fin.sum_univ_two, Real.dist_eq, sq_abs]",
+   "response": "",
+   "answer_spans": [
+    [
+     38,
+     39
+    ]
+   ],
+   "answer_rule": "verdict_diff",
+   "outcome": "not on perpendicular bisector",
+   "_src": "w-d83/after2/11.21.jsonl:4"
+  },
+  "lean_value_paren": {
+   "stage": "12.10",
+   "lane": "edge",
+   "seed": 1,
+   "tool": "lean",
+   "type": "int",
+   "read": null,
+   "dsl_answer": "-45",
+   "guess": "−45",
+   "question": "What is the remainder of $-7x²-4x-9$ divided by $x-2$?",
+   "body": "import Mathlib\ntheorem t : Polynomial.modByMonic (-7 * Polynomial.X ^ 2 - 4 * Polynomial.X - 9 : Polynomial ℤ) (Polynomial.X - Polynomial.C 2) = Polynomial.C (-45) := by\n  rw [Polynomial.modByMonic_X_sub_C_eq_C_eval]\n  norm_num",
+   "response": "",
+   "hole": "-45",
+   "answer_spans": [
+    [
+     158,
+     163
+    ]
+   ],
+   "answer_rule": "value_hole",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/12.10.jsonl:0"
+  },
+  "lean_value_diff_merged": {
+   "stage": "14.10",
+   "lane": "domain",
+   "seed": 1,
+   "tool": "lean",
+   "type": "int",
+   "read": null,
+   "dsl_answer": "2",
+   "guess": "2",
+   "question": "Solve $f(t)=0$ for the finite map f(0)=2, f(1)=1, f(2)=0.",
+   "body": "import Mathlib\ntheorem t (f : ℕ → ℕ) (h1 : f 0 = 2) (h2 : f 1 = 1) (h3 : f 2 = 0) : {t ∈ ({0, 1, 2} : Set ℕ) | f t = 0} = {2} := by\n  ext n\n  constructor\n  · rintro ⟨rfl | rfl | rfl, h4⟩ <;> simp_all\n  · rintro rfl\n    simp_all",
+   "response": "",
+   "hole": "2",
+   "answer_spans": [
+    [
+     122,
+     124
+    ]
+   ],
+   "answer_rule": "value_diff",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/14.10.jsonl:0"
+  },
+  "lean_value_diff_order": {
+   "stage": "16.23",
+   "lane": "congruence_pair",
+   "seed": 1,
+   "tool": "lean",
+   "type": "record",
+   "read": "$0 mod $1 => ($0, $1)",
+   "dsl_answer": "440 mod 480",
+   "guess": "440 mod 480",
+   "question": "Solve the system x ≡ 20 (mod 30), x ≡ 24 (mod 32): give x mod lcm, or answer no solution.\nUse Lean.",
+   "body": "import Mathlib\ntheorem t : (∀ x : ℕ, x % 30 = 20 ∧ x % 32 = 24 ↔ x % 480 = 440) ∧ 440 < 480 := by\n  constructor <;> omega",
+   "response": "",
+   "hole": "440 ; 480",
+   "answer_spans": [
+    [
+     27,
+     28
+    ],
+    [
+     69,
+     72
+    ],
+    [
+     75,
+     78
+    ]
+   ],
+   "answer_rule": "value_diff",
+   "outcome": "(value)",
+   "dual": true,
+   "_src": "w-d83/after2/16.23.jsonl:0"
+  },
+  "py_false0": {
+   "stage": "2.20",
+   "lane": "comparison_2digit",
+   "seed": 1,
+   "tool": "python",
+   "type": "expr",
+   "read": "0 => False",
+   "dsl_answer": "0",
+   "guess": "0",
+   "question": " $25 \\gt 73$?",
+   "body": "print(25 > 73)",
+   "response": "False",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/2.20.jsonl:0"
+  },
+  "py_neg": {
+   "stage": "2.24",
+   "lane": "negative_add_sub",
+   "seed": 1,
+   "tool": "python",
+   "type": "int",
+   "read": null,
+   "dsl_answer": "−445",
+   "guess": "−445",
+   "question": "Work out $147 + (−592)$?",
+   "body": "print(147 - 592)",
+   "response": "-445",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/2.24.jsonl:0"
+  },
+  "lean_claim": {
+   "stage": "24.14",
+   "lane": "core",
+   "seed": 1,
+   "tool": "lean",
+   "type": "label",
+   "read": null,
+   "dsl_answer": "6 | (n+2)(n+3)(n+4)",
+   "guess": "6 | (n+2)(n+3)(n+4)",
+   "question": "Prove 6 divides (n+2)(n+3)(n+4) for every integer n by assembling a parity leaf and a mod-3 leaf.",
+   "body": "import Mathlib\ntheorem t (n : ℤ) : 6 ∣ (n + 2) * (n + 3) * (n + 4) := by\n  have h1 : 2 ∣ (n + 2) * (n + 3) * (n + 4) := by\n    have h2 : n % 2 = 0 ∨ n % 2 = 1 := by omega\n    rcases h2 with h3 | h3 <;> simp [Int.dvd_iff_emod_eq_zero, Int.mul_emod, Int.add_emod, h3]\n  have h4 : 3 ∣ (n + 2) * (n + 3) * (n + 4) := by\n    have h5 : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega\n    rcases h5 with h6 | h6 | h6 <;> simp [Int.dvd_iff_emod_eq_zero, Int.mul_emod, Int.add_emod, h6]\n  omega",
+   "response": "",
+   "answer_spans": [],
+   "answer_rule": "claim_restated",
+   "outcome": "(claim)",
+   "_src": "w-d83/after2/24.14.jsonl:0"
+  },
+  "lean_claim_hole": {
+   "stage": "24.17",
+   "lane": "core",
+   "seed": 1,
+   "tool": "lean",
+   "type": "record",
+   "read": "$0 ∣ n^2 => $0",
+   "dsl_answer": "21,609 ∣ n^2",
+   "guess": "21,609 ∣ n^2",
+   "question": "Let n be an integer divisible by 147. Squaring the hypothesis gives the target 147^2 ∣ n^2. Evaluate 147^2 and state the target.",
+   "body": "import Mathlib\ntheorem t (n : ℤ) (h1 : 147 ∣ n) : 21609 ∣ n ^ 2 := by\n  rw [show (21609 : ℤ) = 147 ^ 2 by norm_num]\n  exact pow_dvd_pow_of_dvd h1 2",
+   "response": "",
+   "hole": "21609",
+   "answer_spans": [
+    [
+     50,
+     55
+    ]
+   ],
+   "answer_rule": "claim_statement_hole",
+   "outcome": "(claim)",
+   "_src": "w-d83/after2/24.17.jsonl:0"
+  },
+  "py_tuple": {
+   "stage": "3.12",
+   "lane": "fraction_comparison",
+   "seed": 1,
+   "tool": "python",
+   "type": "record",
+   "read": "$0 < $1 => ($0, '<', $1)",
+   "dsl_answer": "3/19 < 33/74",
+   "guess": "3/19 < 33/74",
+   "question": "Fill in the relation: $\\frac{3}{19} ? 33/74$.",
+   "body": "import sympy\nx = sympy.Rational(3, 19)\ny = sympy.Rational(33, 74)\nprint((x, '<' if x < y else '>' if x > y else '=', y))",
+   "response": "(3/19, '<', 33/74)",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/3.12.jsonl:0"
+  },
+  "py_mixed": {
+   "stage": "3.6",
+   "lane": "mixed_number_add_sub",
+   "seed": 293,
+   "tool": "python",
+   "type": "rational",
+   "read": null,
+   "dsl_answer": "1 11/30",
+   "guess": "1 11/30",
+   "question": "Work out $9\\frac{7}{10} - 8\\frac{1}{3}$?",
+   "body": "from fractions import Fraction\nprint(9 + Fraction(7, 10) - (8 + Fraction(1, 3)))",
+   "response": "41/30",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/3.6.jsonl:292"
+  },
+  "lean_pattern_pinned": {
+   "stage": "32.12",
+   "lane": "stage32_linear_assembly",
+   "seed": 3,
+   "tool": "lean",
+   "type": "record",
+   "read": "det=$0,rank=2 => $0",
+   "dsl_answer": "det=2,rank=2",
+   "guess": "det=2,rank=2",
+   "question": "Compute exactly. Assemble det and rank of A. Inputs: A=[[2,−4],[−1,3]].",
+   "body": "import Mathlib\ntheorem t (A : Matrix (Fin 2) (Fin 2) ℚ) (h1 : A = !![2, -4; -1, 3]) : A.det = 2 ∧ A.rank = 2 := by\n  subst h1\n  exact ⟨by norm_num [Matrix.det_fin_two], Matrix.rank_of_isUnit _ ((Matrix.isUnit_iff_isUnit_det _).2 (by norm_num [Matrix.det_fin_two]))⟩",
+   "response": "",
+   "hole": "2",
+   "answer_spans": [
+    [
+     94,
+     95
+    ],
+    [
+     107,
+     108
+    ]
+   ],
+   "answer_rule": "pattern_diff",
+   "outcome": "det=$0,rank=2",
+   "_src": "w-d83/after2/32.12.jsonl:1"
+  },
+  "py_decimal": {
+   "stage": "4.10.3",
+   "lane": "a+b*c",
+   "seed": 2,
+   "tool": "python",
+   "type": "decimal",
+   "read": null,
+   "dsl_answer": "4,105.5",
+   "guess": "4,105.5",
+   "question": "Evaluate $56.3 + 95.5 \\times 42.4$?",
+   "body": "from decimal import Decimal\nfrom fractions import Fraction\nx = Fraction('56.3') + Fraction('95.5') * Fraction('42.4')\nprint(Decimal(x.numerator) / x.denominator)",
+   "response": "4105.5",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/4.10.3.jsonl:1"
+  },
+  "py_lexpr": {
+   "stage": "5.10.3",
+   "lane": "write_line_integer_negative",
+   "seed": 1,
+   "tool": "python",
+   "type": "lexpr",
+   "read": null,
+   "dsl_answer": "υ = −10r − 2",
+   "guess": "υ = −10r − 2",
+   "question": "Determine the linear equation passing through $(−6, 58)$ and slope $−10$ giving $υ$ as a function of $r$?",
+   "body": "import sympy\nυ, r = sympy.symbols('υ r')\nx0, y0, m = (-6, 58, -10)\nprint(sympy.Eq(υ, m * r + y0 - m * x0))",
+   "response": "Eq(υ, -10*r - 2)",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/5.10.3.jsonl:0"
+  },
+  "lean_paren_beside_parting": {
+   "stage": "52.3",
+   "lane": "rounded_closure_52_3",
+   "seed": 1,
+   "tool": "lean",
+   "type": "rational",
+   "read": null,
+   "dsl_answer": "3/5",
+   "guess": "3/5",
+   "question": "Task (epsilon Delta Linear Witnesses): Give the largest δ forcing |f(x)−f(a)|<ε, or any. Inputs: f(x)=−5x, ε=3.",
+   "body": "import Mathlib\ntheorem t (f : ℝ → ℝ) (h1 : f = fun x : ℝ => -5 * x) : IsGreatest {δ : ℝ | 0 < δ ∧ ∀ x a : ℝ, |x - a| < δ → |f x - f a| < 3} (3 / 5) := by\n  subst h1\n  refine ⟨⟨by norm_num, fun (x a : ℝ) h2 => ?_⟩, fun (δ : ℝ) h2 => ?_⟩\n  · rw [show -5 * x - -5 * a = -5 * (x - a) by ring, abs_mul]\n    norm_num\n    linarith\n  · refine not_lt.1 fun h3 => ?_\n    have h4 := h2.2 (3 / 5) 0 (by rw [sub_zero, abs_of_pos (by norm_num)]; exact h3)\n    norm_num at h4",
+   "response": "",
+   "hole": "3 / 5",
+   "answer_spans": [
+    [
+     70,
+     71
+    ],
+    [
+     140,
+     147
+    ]
+   ],
+   "answer_rule": "value_diff",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/52.3.jsonl:0"
+  },
+  "py_realset": {
+   "stage": "6.12.3",
+   "lane": "absval_ineq",
+   "seed": 2,
+   "tool": "python",
+   "type": "realset",
+   "read": null,
+   "dsl_answer": "x < 3, x > 9",
+   "guess": "x < 3, x > 9",
+   "question": "Solve for the unknown in $|x − 6| > 3$?",
+   "body": "import sympy\nx = sympy.symbols('x')\nprint((sympy.Abs(x - 6) > 3).as_set())",
+   "response": "Union(Interval.open(-oo, 3), Interval.open(9, oo))",
+   "outcome": "(value)",
+   "_src": "w-d83/after2/6.12.3.jsonl:2"
+  }
+ }
+}

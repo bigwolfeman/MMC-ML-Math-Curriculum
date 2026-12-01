@@ -1,0 +1,1475 @@
+domain: complex_and_applied
+version: 1
+maintainer_notes: >
+  WAVE 2 of the atom-inventory audit, closing bands 73 (Complex Methods I), 76
+  (Differential Equations and Dynamical Systems Lite), 79 (Mathematical
+  Modeling and Dimensional Reasoning), and 83/84 (Cross-Domain Synthesis II /
+  Broad Proof and Verification Capstone). All five bands live in the
+  `verified_goal_breadth_c{1,2,3,4}.py` family with renderers in
+  `verified_goal_steps_c{1,2,3,4}.py`; register_root(N, builder) wires stage
+  N's dispatcher, and `title` passed into every builder is literally
+  `SUBSTAGE_CONFIGS[stage].name` (verified_goal_breadth.py:319/369) — i.e. the
+  curriculum name IS the only title source for this whole file family, so the
+  classic Class-A defect (a separate hardcoded `_TITLES` table diverging from
+  `curriculum/stages.py`) is STRUCTURALLY IMPOSSIBLE here, unlike band 40's
+  abstract-algebra generators. Every `covered`/`partial`/`title_only` claim
+  below was checked against both the builder (`verified_goal_breadth_c*.py`)
+  and its `@renders(...)` counterpart (`verified_goal_steps_c*.py`) to rule
+  out the CLAUDE.md `generate_reasoning()->()` "certified but unlearnable"
+  trap. Every op used by bands 73/76/79/83/84 has a confirmed `@renders`
+  entry (grepped exhaustively) — none of this file's gaps are rendering gaps;
+  every `partial`/`gap` below is a real content restriction.
+
+  CROSS-REFERENCE, NOT DUPLICATION (per task instructions): wave 1 already
+  inventoried some band-73 and band-64 atoms. NOT re-listed here as new atom
+  ids, only cross-referenced:
+  - `trig.bridge.de_moivre_multiple_angle` (trigonometry.yaml, status
+    title_only, covered_by 73.2) — De Moivre's theorem as a trig identity.
+  - `trig.bridge.euler_formula` (trigonometry.yaml, gap) — e^{it}=cos t+i sin t.
+  - `trig.bridge.roots_of_unity_exact_coords` (trigonometry.yaml, covered,
+    73.3) and `trig.bridge.roots_of_unity_sum_zero` (gap) — n-th roots of
+    unity as cos/sin coordinates and their zero-sum identity.
+  - `sm.projmap.mobius_transformations` (spaces_manifolds_maps.yaml, covered,
+    64.6) — the RICHER Mobius generator (`MobiusTransformSeedsGenerator`:
+    evaluate_finite, pole_point, pole_infinity, MATRIX COMPOSITION,
+    infinity_image). 73.7 "Mobius Lite" (this file's `complex.transform.
+    mobius_evaluation`) is a strictly narrower second instance of the SAME
+    atom (single evaluation + pole-reject only, no composition) — additional
+    coverage, not a new capability. Möbius COMPOSITION already exists at 64.6
+    and is therefore NOT listed as a gap here.
+  - `sm.projmap.cross_ratio_harmonic_division` (spaces_manifolds_maps.yaml,
+    covered, 64.3/64.12) — cross-ratio and harmonic division; nothing in
+    band 73 duplicates or extends this.
+  - `la.eig.eigenvalues_2x2` (linear_algebra.yaml, covered_by 33.4) — 83.1/83.8
+    also implement this exact atom (`eig_2x2_rational`, genuine char-poly
+    derivation λ²−(tr)λ+det=0), additional coverage, not listed as a new atom.
+  - `la.app.stability_via_eigenvalues` (linear_algebra.yaml, covered_by 76.4)
+    — the eigenvalue-sign stability gate at 76.4 is already this atom;
+    76.4's OTHER check (`stability_1d`, 1-D phase-line linearization via
+    sign of g' at an equilibrium) is a genuinely different atom and IS listed
+    here as `dyn.stability.linearization_1d`.
+
+  A NAME-VS-CONTENT DEFECT LOUDER than any single-stage title mismatch: band
+  73's curriculum DESCRIPTIONS (not just titles, `curriculum/stages.py:7737-
+  7738`) promise content the builder never implements. 73.1's description is
+  "Gaussian-rational ops, conjugate, mod squared, ARG QUADRANT; ARG(0)
+  REJECT" and 73.2's is "SPECIAL-ANGLE POLAR FORM and integer powers; ZERO
+  NON-UNIQUE-ARG REJECT" (`curriculum/stages.py:7737-7738`). Grepped
+  exhaustively for `arg`/`argument`/`quadrant`/`polar`/`theta`/`cos(`/`sin(`
+  across `verified_goal_breadth_c1.py`'s 73.x section (lines 542-758): ZERO
+  hits. Neither the argument of a complex number nor its quadrant nor polar
+  form is EVER computed anywhere in band 73 — `_arith_73_1` (line 549) only
+  ever computes `gaussian_rat_arith` and `cmod2` (modulus SQUARED, never the
+  modulus itself, and never the argument), and `_demoivre_73_2` (line 573)
+  computes z^n by repeated RECTANGULAR multiplication (confirmed independently
+  by wave 1's trigonometry.yaml). This is Class B at the level of the
+  curriculum's own description field, not just its display name — the
+  argument/polar-form/quadrant content the curriculum's own text promises for
+  73.1 and 73.2 is completely absent, corpus-wide.
+
+  Band-83/84 verdict (asked for explicitly): see the `assembly.*` group notes
+  below for the detailed case-by-case finding. Short version: genuine
+  multi-atom composition (one domain's OUTPUT feeding another domain's INPUT)
+  exists at 83.1/83.8 (covariance -> eigendecomposition -> Rayleigh quotient)
+  and 84.9 (permutation-composition facts + counting + hypothesis-binding,
+  all about one coherent orbit-stabilizer instance). The rest of band 83
+  (83.2-83.4, 83.7) and most of band 84 (84.1, 84.3, 84.6, 84.7, 84.8, 84.10)
+  are each a SINGLE already-existing single-domain computation (BFS layer
+  count, permutation-inverse identity, extended Euclid, parity lemma, hash
+  matching, tree traversal) wearing a proof-vocabulary label, not a
+  composition of multiple reusable atoms. 84.1 and 84.10 are near-duplicates
+  of each other (same BFS/tree-edges/degree-sum machinery under two different
+  "meta-capstone" names) — flagged loudly below as a Class-C-adjacent finding
+  even though they are not literally the same `elif` branch.
+
+atoms:
+  # ---------------------------------------------------------------------
+  # Complex numbers -- arithmetic and the argument gap
+  # ---------------------------------------------------------------------
+  - id: complex.arith.rectangular_ops
+    name: Rectangular-form arithmetic (add, subtract, multiply, divide)
+    statement: "(a+bi)±(c+di)=(a±c)+(b±d)i; (a+bi)(c+di)=(ac−bd)+(ad+bc)i;
+      (a+bi)/(c+di)=(a+bi)(c−di)/(c²+d²)"
+    tier: core
+    why: >
+      The base operation every other complex-number atom in this domain is
+      built on.
+    prereqs: []
+    status: covered
+    covered_by: ["73.1", "73.4", "73.8"]
+    evidence: >
+      generators/verified_goal_breadth_c1.py:549-570 `_arith_73_1` builds a
+      small expression tree of mul/add/div/conj nodes; renderer
+      generators/verified_goal_steps_c1.py:909-972 `_gaussian_rat_arith`
+      replays each node with the full expansion (`_mul_lines`/`_div_lines`,
+      lines 859-906) -- one transformation per line, not a magic jump. Also
+      the arithmetic substrate of 73.4 (affine map) and 73.8 (assembly).
+
+  - id: complex.arith.conjugate
+    name: Complex conjugate
+    statement: "conj(a+bi) = a−bi"
+    tier: core
+    why: Gate for modulus, division, and the conjugate-root theorem.
+    prereqs: [complex.arith.rectangular_ops]
+    status: covered
+    covered_by: ["73.1"]
+    evidence: >
+      generators/verified_goal_steps_c1.py:926-934 (`conj` node in
+      `_gaussian_rat_arith`) renders `rw: \overline{z}=...` explicitly before
+      any division that consumes it.
+
+  - id: complex.arith.modulus_squared
+    name: Modulus squared
+    statement: "|a+bi|² = a²+b²"
+    tier: core
+    why: >
+      The exact-arithmetic-friendly form of modulus this whole corpus uses
+      (avoids irrational square roots for non-perfect-square sums).
+    prereqs: [complex.arith.rectangular_ops]
+    status: covered
+    covered_by: ["73.1", "73.2", "73.5", "73.8"]
+    evidence: >
+      generators/verified_goal_steps_c1.py:975-988 `_cmod2` computes
+      `|z|²=re²+im²` and cross-checks it against the declared value; also
+      the closing gate of `demoivre_pow` (:1013-1014) and consumed by
+      `complex_circle_line` (:1106-1116).
+    notes: >
+      The TRUE modulus |z|=√(a²+b²) (an irrational surd in general) is
+      never taken anywhere in band 73 -- only the squared, always-rational
+      value. Not marked partial because every consumer (De Moivre
+      cross-check, circle-membership gate) genuinely only needs the squared
+      form; flagging here so nobody assumes |z| itself is computed.
+
+  - id: complex.arith.argument_and_quadrant
+    name: Argument of a complex number and its quadrant
+    statement: "arg(a+bi) = atan2(b,a), read off the quadrant sign pattern
+      of (a,b); arg(0) is undefined"
+    tier: core
+    why: >
+      LOUD FINDING (see maintainer_notes). Stage 73.1's own curriculum
+      DESCRIPTION (not just an aspirational title) is "Gaussian-rational
+      ops, conjugate, mod squared, arg quadrant; arg(0) reject"
+      (`curriculum/stages.py:7737`) and 73.2's is "Special-angle polar form
+      and integer powers; zero non-unique-arg reject" (`:7738`). Neither the
+      argument, the quadrant, polar form, nor an arg(0)-reject gate is
+      implemented ANYWHERE in band 73. This is the single largest gap
+      between what the curriculum's own text promises and what the builder
+      does in this whole domain.
+    prereqs: [complex.arith.rectangular_ops]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped `arg`/`argument`/`quadrant`/`theta`/`cos(`/`sin(` across
+      generators/verified_goal_breadth_c1.py's entire 73.x section (lines
+      542-758, `_arith_73_1` through `_assembly_73_8`): zero hits. `_arith_
+      73_1` (549-570) computes only `gaussian_rat_arith` and `cmod2` --
+      never an argument, never a quadrant classification, never an
+      arg(0)-reject gate despite the curriculum text explicitly promising
+      one.
+
+  # ---------------------------------------------------------------------
+  # Polar form, De Moivre, roots (cross-referenced heavily -- see notes)
+  # ---------------------------------------------------------------------
+  - id: complex.polar.rectangular_to_polar_conversion
+    name: Convert a+bi to polar form r(cos θ+i sin θ)
+    statement: "r=|z|, θ=arg(z); a+bi=r cos θ+ i r sin θ"
+    tier: core
+    why: >
+      Gate for De Moivre, nth roots, and Euler's formula as they are
+      actually used in olympiad practice (as opposed to Gaussian-integer
+      rectangular multiplication). Directly blocked by the argument gap
+      above.
+    prereqs: [complex.arith.argument_and_quadrant]
+    status: gap
+    covered_by: []
+    evidence: >
+      Same zero-hit sweep as complex.arith.argument_and_quadrant --
+      `_demoivre_73_2` (verified_goal_breadth_c1.py:573-580) draws a
+      Gaussian integer and computes z^n via `_gpow` (repeated RECTANGULAR
+      multiplication, line 102), never converting to r,θ form at all.
+
+  - id: complex.polar.de_moivre_theorem
+    name: De Moivre's theorem
+    statement: "(cos θ+i sin θ)^n = cos(nθ)+i sin(nθ)"
+    tier: competition
+    why: >
+      CROSS-REFERENCED, not duplicated -- see
+      `trig.bridge.de_moivre_multiple_angle` in trigonometry.yaml (status
+      `title_only`, covered_by 73.2). Listed here as a stub entry only so
+      this domain's atom list is legible on its own; the authoritative
+      entry, evidence, and status live in the trig file.
+    prereqs: [complex.polar.rectangular_to_polar_conversion]
+    status: title_only
+    covered_by: []
+    evidence: >
+      See trigonometry.yaml `trig.bridge.de_moivre_multiple_angle` --
+      verified_goal_breadth_c1.py:573-580 + verified_goal_steps_c1.py:991-
+      1015, repeated rectangular multiplication with a modulus-squared
+      cross-check, never polar form, despite the op being named
+      `demoivre_pow` and the stage titled "Polar and De Moivre."
+
+  - id: complex.polar.eulers_formula
+    name: Euler's formula
+    statement: "e^{iθ} = cos θ + i sin θ"
+    tier: competition
+    why: >
+      CROSS-REFERENCED, not duplicated -- see `trig.bridge.euler_formula`
+      in trigonometry.yaml (status `gap`). Listed here as a stub for this
+      domain's legibility only.
+    prereqs: [complex.polar.rectangular_to_polar_conversion]
+    status: gap
+    covered_by: []
+    evidence: "See trigonometry.yaml trig.bridge.euler_formula."
+
+  - id: complex.roots.nth_roots_of_unity
+    name: n-th roots of unity
+    statement: "z_k = cos(2πk/n)+i sin(2πk/n), k=0,...,n−1, the n solutions
+      of z^n=1"
+    tier: competition
+    why: >
+      CROSS-REFERENCED, not duplicated -- see `trig.bridge.roots_of_unity_
+      exact_coords` (covered, 73.3) and `trig.bridge.roots_of_unity_sum_
+      zero` (gap) in trigonometry.yaml. Listed here as a stub only.
+    prereqs: [complex.polar.rectangular_to_polar_conversion]
+    status: covered
+    covered_by: ["73.3", "73.8"]
+    evidence: "See trigonometry.yaml trig.bridge.roots_of_unity_exact_coords."
+
+  - id: complex.roots.nth_root_of_a_general_complex_number
+    name: Solve z^n = w for an arbitrary complex w (not just w=1)
+    statement: "z^n=w=r(cosφ+isinφ) has n roots z_k=r^{1/n}(cos((φ+2πk)/n)+
+      isin((φ+2πk)/n)), k=0,...,n−1"
+    tier: competition
+    why: >
+      The general nth-root-extraction technique, of which roots of unity
+      are the special case w=1. Olympiad problems routinely need roots of
+      an arbitrary complex number (e.g. cube roots of 8i), not just of 1.
+    prereqs: [complex.roots.nth_roots_of_unity, complex.polar.rectangular_to_polar_conversion]
+    status: gap
+    covered_by: []
+    evidence: >
+      `_ROOT_TABLES` (verified_goal_breadth_c1.py, consumed by
+      `_roots_check` at line 173-194) is a fixed lookup table keyed only on
+      n in {3,4,6,8,12} for w=1; no generator anywhere extracts roots of an
+      arbitrary drawn complex number w.
+
+  # ---------------------------------------------------------------------
+  # Complex-plane geometry
+  # ---------------------------------------------------------------------
+  - id: complex.geom.lines_and_circles
+    name: Lines and circles as complex-plane membership predicates
+    statement: "circle: |z−c|²=r²; line: Re(αz)=k"
+    tier: core
+    why: >
+      The complex-analytic replacement for Cartesian circle/line equations
+      -- needed for any complex-plane locus argument.
+    prereqs: [complex.arith.modulus_squared]
+    status: covered
+    covered_by: ["73.5", "73.8"]
+    evidence: >
+      generators/verified_goal_breadth_c1.py:610-631 `_circle_line_73_5`
+      draws both an on/off-circle instance and an on/off-line instance;
+      renderer generators/verified_goal_steps_c1.py:1095-1132
+      `_complex_circle_line` recomputes |z−c|² and Re(αz) from scratch and
+      gates each against the declared verdict.
+
+  - id: complex.geom.mult_by_scalar_as_rotation_and_scaling
+    name: Geometric meaning of complex multiplication (rotation + scaling)
+    statement: "multiplying by a=r(cosφ+isinφ) rotates a point by φ about
+      the origin and scales its distance from the origin by r"
+    tier: core
+    why: >
+      THE geometric fact that makes complex numbers useful for plane
+      geometry at all (spiral similarities, Napoleon's-theorem-style
+      constructions). Currently the affine map az+b is computed
+      numerically at 73.4 but the geometric MEANING of `a` (rotation angle
+      + scale factor) is never stated -- directly blocked by the same
+      argument/modulus gap as complex.arith.argument_and_quadrant.
+    prereqs: [complex.arith.argument_and_quadrant, complex.arith.rectangular_ops]
+    status: gap
+    covered_by: []
+    evidence: >
+      `_transform_73_4` (verified_goal_breadth_c1.py:592-607) computes
+      `w=az+b` (and optionally `w=(az+b)c`) purely via `gaussian_rat_arith`
+      -- rectangular multiply-then-add, exactly the same op as 73.1's plain
+      arithmetic. No line anywhere states or derives "this multiplication
+      rotates by arg(a) and scales by |a|"; `a` is never decomposed into a
+      modulus/argument pair at all.
+    notes: >
+      Cheapest fix in this whole file once the argument gap is closed:
+      73.4 already draws the exact map that demonstrates this fact, it
+      just never narrates the geometric content of what it computed.
+
+  - id: complex.geom.perpendicularity_via_rotation_by_i
+    name: Perpendicularity of two complex-plane vectors via rotation by i
+    statement: "for u,v≠0, u⊥v iff v=λ(iu) for real λ, equivalently
+      \\Re(\\overline{u}v)=0 (the u·v=0 dot-product gate)"
+    tier: competition
+    why: >
+      A genuinely reusable olympiad move: multiplication by i as a 90°
+      rotation, used to certify perpendicularity without trigonometry.
+      One of the few genuine complex+geometry BRIDGE instances in this
+      corpus (see the 83.6 cross-domain finding below).
+    prereqs: [complex.arith.rectangular_ops]
+    status: covered
+    covered_by: ["83.6"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:801-819 (`_synthesis83_data`,
+      stage 83.6) draws z=(a,b), rotates it to (−b,a) (multiplication by
+      i), certifies both points lie on the same origin-centered circle
+      AND that their dot product is 0 (`circle_membership` ×2 + `dot_zero`,
+      renderer verified_goal_steps_c4.py:810-838). Restricted to rotation
+      by i specifically (90°), not a general rotation by arbitrary a+bi --
+      see complex.geom.mult_by_scalar_as_rotation_and_scaling for that gap.
+
+  - id: complex.geom.spiral_similarity_center
+    name: Finding the center of a spiral similarity via complex numbers
+    statement: "given P,P',Q,Q' related by a spiral similarity (rotation +
+      scaling about a fixed center O), O solves (P−O)/(Q−O) =
+      (P′−O)/(Q′−O)"
+    tier: advanced
+    why: >
+      A genuinely high-value olympiad-geometry technique (spiral
+      similarity / "Spiral Similarity Lemma" configurations) that complex
+      numbers make tractable; frontier-reach but a natural payoff of
+      fixing the argument/rotation gap above.
+    prereqs: [complex.geom.mult_by_scalar_as_rotation_and_scaling]
+    status: gap
+    covered_by: []
+    evidence: "No 'spiral similarity' or center-solving construction anywhere in generators/."
+
+  # ---------------------------------------------------------------------
+  # Polynomials over C
+  # ---------------------------------------------------------------------
+  - id: complex.poly.conjugate_root_theorem
+    name: Conjugate root theorem
+    statement: "if p has real coefficients and p(z)=0, then p(conj z)=0"
+    tier: core
+    why: >
+      Standard fact for real-coefficient polynomial root-finding; also the
+      cleanest place in this corpus to see WHY it fails for non-real
+      coefficients (the genuine negative instance).
+    prereqs: [complex.arith.conjugate]
+    status: covered
+    covered_by: ["73.6"]
+    evidence: >
+      generators/verified_goal_breadth_c1.py:634-651 `_conj_pair_73_6`
+      draws both a real-coefficient quadratic with root a+bi (conjugation
+      forced) and a non-real-coefficient linear polynomial with the SAME
+      root shape (conjugation genuinely not forced); renderer
+      generators/verified_goal_steps_c1.py:1161-1195 `_conj_pair_gate`
+      evaluates p at the root, checks all coefficients are real, and for
+      the forced case states the ring-homomorphism argument
+      `p(conj z)=conj p(z)=conj 0=0` rather than a bare assertion.
+
+  - id: complex.poly.fundamental_theorem_of_algebra
+    name: Fundamental theorem of algebra
+    statement: "every non-constant polynomial with complex coefficients
+      has at least one complex root (equivalently, a degree-n polynomial
+      has exactly n roots counted with multiplicity, over C)"
+    tier: core
+    why: >
+      The theorem that makes "polynomials over C" a closed, complete
+      theory -- without it a model has no license to assume ANY
+      polynomial factors completely over C, only that specific instances
+      happen to.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "fundamental theorem of algebra" / "FTA" (case-insensitive)
+      across all of src/olympiad_data/generators/ -- zero hits. No
+      generator states the existence-of-a-root guarantee or a
+      degree-equals-root-count fact for a general polynomial over C.
+
+  # ---------------------------------------------------------------------
+  # Möbius transformations (heavily cross-referenced -- see notes)
+  # ---------------------------------------------------------------------
+  - id: complex.transform.mobius_evaluation
+    name: Möbius (fractional linear) transformation evaluation
+    statement: "w=(az+b)/(cz+d), ad−bc≠0; z=−d/c maps to the pole
+      (undefined)"
+    tier: competition
+    why: >
+      CROSS-REFERENCED, not duplicated as a new capability -- see
+      `sm.projmap.mobius_transformations` in spaces_manifolds_maps.yaml
+      (covered, 64.6, which additionally has matrix COMPOSITION,
+      pole-at-infinity, and infinity-image -- richer than this stage). 73.7
+      "Mobius Lite" is a second, strictly narrower instance of the same
+      atom (single evaluation + pole-reject only).
+    prereqs: [complex.arith.rectangular_ops]
+    status: covered
+    covered_by: ["73.7", "64.6"]
+    evidence: >
+      generators/verified_goal_breadth_c1.py:654-691 `_mobius_73_7` draws
+      a genuine non-degenerate map and either a pole instance (z=−d/c,
+      expect undefined) or a regular evaluation; renderer
+      generators/verified_goal_steps_c1.py:1198-1220+ `_mobius_eval`
+      recomputes az+b and cz+d separately before dividing. Primary,
+      richer coverage at `geometry/projective_affine_bridge.py:1372-1568`
+      (stage 64.6), already inventoried in spaces_manifolds_maps.yaml.
+    notes: >
+      Möbius COMPOSITION already exists at 64.6 (`matrix_composition`) --
+      NOT listed as a gap in this file even though 73.7 itself never
+      composes two maps, because the capability already exists
+      cross-domain and this schema forbids duplicate atom ids.
+
+  # ---------------------------------------------------------------------
+  # Analytic-function basics (lite) -- complete absence
+  # ---------------------------------------------------------------------
+  - id: complex.analytic.cauchy_riemann_equations
+    name: Cauchy-Riemann equations
+    statement: "f=u+iv is holomorphic at a point iff u_x=v_y and u_y=−v_x
+      there"
+    tier: advanced
+    why: >
+      The entry point to complex analysis proper; explicitly named
+      "lite" scope in this task's brief. Complete absence means the
+      corpus has no bridge from "complex arithmetic" to "complex
+      analysis" at all.
+    prereqs: [complex.arith.rectangular_ops]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "cauchy.riemann"/"holomorphic" (case-insensitive) across
+      src/olympiad_data/ -- zero hits in any generator (one unrelated hit
+      in certification/oracles/number_theory.py, a generic string
+      "residue theorem-choice leaf failed recomputation" that is not
+      about complex residues at all -- a keyword-collision false
+      positive, not coverage).
+
+  - id: complex.analytic.contour_integration_residues
+    name: Contour integration and the residue theorem (lite intuition)
+    statement: "∮_γ f(z)dz = 2πi·Σ(residues of f inside γ), for f
+      meromorphic inside and on a simple closed contour γ"
+    tier: advanced
+    why: >
+      Frontier-reach bridge named in this task's brief ("contour
+      intuition"); natural capstone once Cauchy-Riemann and a
+      differentiation/integration engine for complex functions exist.
+    prereqs: [complex.analytic.cauchy_riemann_equations]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "contour integral"/"residue theorem" across
+      src/olympiad_data/ -- zero genuine hits (same false-positive string
+      noted above). No integral-calculus band exists at all in this
+      curriculum (band 36 is derivatives only, per trigonometry.yaml's
+      independent finding), so there is no destination for this atom to
+      feed even if built today.
+
+  # =======================================================================
+  # Differential equations & dynamical systems (band 76)
+  # =======================================================================
+  - id: dyn.ode.separation_of_variables_technique
+    name: Separation of variables (the actual dy/y=f(x)dx technique)
+    statement: "dy/dx=f(x)g(y) ⇒ ∫dy/g(y) = ∫f(x)dx + C, solved by
+      integrating both sides after separating"
+    tier: core
+    why: >
+      The textbook technique 76.1 is NAMED for ("Separable ODEs"); the
+      actual generative STEP of separating dy and dx onto opposite sides
+      and integrating is never shown anywhere in this corpus.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      generators/verified_goal_steps_c2.py:495-513 `_ode_exp_poly_check`
+      asserts `rw: y=C·e^{p(x)}` as a candidate DIRECTLY (never derived by
+      separating dy/y=p'(x)dx and integrating), then verifies the
+      candidate satisfies y'=p'(x)y and applies the initial condition. See
+      `dyn.ode.candidate_verification_pattern` below for what IS taught
+      instead.
+
+  - id: dyn.ode.candidate_verification_pattern
+    name: Verify a given closed-form solves an ODE + initial condition
+    statement: "given y=φ(x;C) and an ODE y'=F(x,y), check φ satisfies the
+      ODE identically and solve for C from y(x0)=y0"
+    tier: core
+    why: >
+      This IS the real, reusable technique bands 76.1 and 76.2 teach --
+      genuinely useful (checking a proposed solution), just a DIFFERENT
+      skill than "solve this ODE from scratch by separating variables /
+      applying an integrating factor," which is what the stage titles
+      promise. Reported here so the gap above isn't read as "ODEs are
+      untaught" -- a real, adjacent technique IS taught, just not the
+      named one.
+    prereqs: [complex.arith.rectangular_ops]
+    status: covered
+    covered_by: ["76.1", "76.2"]
+    evidence: >
+      generators/verified_goal_steps_c2.py:495-535 -- `_ode_exp_poly_check`
+      (76.1) and `_ode_linear_ic` (76.2) both assert the closed form, show
+      it satisfies the corresponding ODE algebraically (derivative
+      recomputed and compared), then solve the initial condition exactly.
+      Genuine derivation of the VERIFICATION, not of the SOLVE.
+
+  - id: dyn.ode.integrating_factor_technique
+    name: Integrating factor for first-order linear ODEs (the actual e^{∫b dx} construction)
+    statement: "y'+b(x)y=r(x): multiply by μ(x)=e^{∫b dx}, giving
+      (μy)'=μr, then integrate and divide by μ"
+    tier: core
+    why: >
+      The technique 76.2 is NAMED for; never constructed anywhere in the
+      corpus -- 76.2 hands the closed form y=q(x)+C·e^{−bx} directly (see
+      dyn.ode.candidate_verification_pattern) rather than building μ(x)
+      and integrating μr.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      generators/verified_goal_steps_c2.py:515-535 `_ode_linear_ic` never
+      constructs or names an integrating factor; it asserts the closed
+      form and verifies it algebraically.
+
+  - id: dyn.ode.initial_value_problem
+    name: Solve an initial value problem (apply y(x0)=y0 to pin the constant)
+    statement: "given a family of solutions y(x;C) and y(x0)=y0, solve for
+      the specific C"
+    tier: core
+    why: >
+      Standard bridge from "a family of solutions" to "THE solution";
+      genuinely well covered here even though the family itself is
+      asserted rather than derived (see above).
+    prereqs: [dyn.ode.candidate_verification_pattern]
+    status: covered
+    covered_by: ["76.1", "76.2"]
+    evidence: >
+      Both 76.1 and 76.2 fix x0=0 and solve for C exactly
+      (verified_goal_breadth_c2.py:802-832), rendered as the final `eval:`
+      line in each builder's trace.
+
+  - id: dyn.ode.first_order_linear_general_r
+    name: First-order linear ODE with a general forcing term r(x)
+    statement: "y'+b(x)y=r(x) for an arbitrary (not merely derived-from-q)
+      r(x)"
+    tier: competition
+    why: >
+      76.2 restricts the instance space so that r(x) is always constructed
+      FROM a chosen q(x) (r:=q′+bq) so that q is a known closed-form
+      solution by design -- a genuinely general "solve for a given
+      arbitrary r(x)" problem (e.g. polynomial or exponential forcing not
+      pre-matched to a solution) never appears.
+    prereqs: [dyn.ode.integrating_factor_technique]
+    status: partial
+    covered_by: ["76.2"]
+    evidence: >
+      generators/verified_goal_breadth_c2.py:814-831: `q_coeffs` is drawn
+      FIRST and `r_coeffs` is derived from it (`der + b*q_coeffs`) so the
+      instance is always solvable by construction; no instance presents an
+      r(x) chosen independently of a target solution.
+
+  - id: dyn.ode.second_order_constant_coefficient
+    name: Second-order constant-coefficient linear ODE via characteristic equation
+    statement: "y″+py′+qy=0: solve the characteristic equation
+      r²+pr+q=0; general solution is C1e^{r1x}+C2e^{r2x} (or with
+      resonance/complex-root cases)"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief; a structural hole -- band 76
+      only ever has FIRST-order ODEs (76.1 separable, 76.2 linear). No
+      second-order ODE of any kind exists anywhere in this curriculum.
+    prereqs: [dyn.ode.first_order_linear_general_r]
+    status: gap
+    covered_by: []
+    evidence: >
+      Full sweep of `_dynamics76_data` (verified_goal_breadth_c2.py:801-
+      933): every branch (76.1-76.8) is either a first-order ODE, a
+      discrete recurrence, a matrix recurrence, or a 1-D autonomous
+      x'=g(x) system -- no y″ term anywhere. Band 74's `char_root_
+      recurrence` (74.8, DISCRETE-algebra domain, out of this file's
+      scope) solves an analogous characteristic-root problem for
+      recurrences, but even there the roots are handed as an instance
+      draw rather than solved via the quadratic formula -- so "solving a
+      characteristic equation via the quadratic formula" is a gap
+      corpus-wide, not just in this band.
+
+  - id: dyn.ode.homogeneous_plus_particular_decomposition
+    name: General solution as homogeneous + particular solution
+    statement: "y = y_h + y_p, where y_h solves the homogeneous equation
+      and y_p is any one solution of the full equation"
+    tier: competition
+    why: >
+      The structural decomposition that makes linear-ODE solving
+      compositional; currently the corpus always hands a single closed
+      form rather than decomposing it into these two named pieces.
+    prereqs: [dyn.ode.first_order_linear_general_r]
+    status: gap
+    covered_by: []
+    evidence: >
+      76.2's closed form `y=q(x)+C·e^{−bx}` IS structurally
+      particular-plus-homogeneous (q is the particular part, C·e^{−bx}
+      the homogeneous part) but no trace line ever NAMES this
+      decomposition or derives q as "any one solution" separately from
+      the homogeneous term.
+
+  - id: dyn.map.affine_recurrence_fixed_point
+    name: Fixed point of an affine recurrence
+    statement: "x_{n+1}=αx_n+β has fixed point L=β/(1−α) (for α≠1); solved
+      by setting L=αL+β"
+    tier: core
+    why: >
+      Standard technique for linear recurrences and the discrete analogue
+      of an ODE equilibrium; genuinely well-derived here (real algebra,
+      not asserted).
+    prereqs: []
+    status: covered
+    covered_by: ["76.3", "76.8"]
+    evidence: >
+      generators/verified_goal_steps_c2.py:537-554 `_affine_recurrence_
+      solution` derives `L=αL+β ⇒ (1−α)L=β ⇒ L=β/(1−α)` step by step, then
+      replays x1 from x0 as a consistency check against the closed form.
+
+  - id: dyn.stability.linearization_1d
+    name: Stability of an equilibrium via the sign of g′ (1-D autonomous system)
+    statement: "for x′=g(x) with g(x*)=0: g′(x*)<0 ⇒ stable, g′(x*)>0 ⇒
+      unstable, g′(x*)=0 ⇒ inconclusive/semistable"
+    tier: core
+    why: >
+      The 1-D linearization-stability test; the natural companion to
+      `la.app.stability_via_eigenvalues` (linear_algebra.yaml, the n-D
+      matrix-eigenvalue version, already covering 76.4's SECOND check) but
+      a genuinely distinct atom -- NOT duplicated here.
+    prereqs: [dyn.map.affine_recurrence_fixed_point]
+    status: covered
+    covered_by: ["76.4", "76.5", "76.8"]
+    evidence: >
+      generators/verified_goal_steps_c2.py:559-589 `_stability_1d` factors
+      g(x) to expose every declared equilibrium as a root in one line,
+      then evaluates g′ at each equilibrium and classifies by its sign,
+      including the semistable (repeated-root, sign-doesn't-flip) edge
+      case at 76.5.
+
+  - id: dyn.map.matrix_recurrence_power
+    name: Linear recurrence via matrix powers
+    statement: "x_{k+1}=M x_k ⇒ x_t = M^t x_0; iterate the recurrence
+      directly (or via M^t)"
+    tier: competition
+    why: >
+      The vector/matrix generalization of the scalar affine recurrence;
+      standard technique for coupled linear recurrences.
+    prereqs: [dyn.map.affine_recurrence_fixed_point]
+    status: covered
+    covered_by: ["76.6", "76.8"]
+    evidence: >
+      generators/verified_goal_steps_c2.py:617-659 `_matrix_power_2x2`
+      replays x_{k+1}=M·x_k one step at a time (each entry's multiply-add
+      shown), across diagonal/antidiagonal/triangular 2x2 families.
+
+  - id: dyn.map.logistic_ode_closed_form
+    name: Closed-form solution of the continuous logistic ODE
+    statement: "P′=rP(1−P/K) has solution P(t)=K/(1+Ce^{−rt}),
+      C=(K−P0)/P0"
+    tier: competition
+    why: >
+      Standard population-growth model; genuinely covered as an
+      initial-condition solve, though (see below) the DISCRETE, chaotic
+      logistic map named in this task's brief is a separate, absent
+      concept.
+    prereqs: [dyn.ode.candidate_verification_pattern]
+    status: covered
+    covered_by: ["76.7", "76.8"]
+    evidence: >
+      generators/verified_goal_breadth_c2.py:923-931 draws r, K, P0 and
+      computes C=(K−P0)/P0 exactly; consumed by
+      `logistic_closed_form` renderer (verified_goal_steps_c2.py:661+).
+
+  - id: dyn.map.discrete_logistic_map_and_chaos
+    name: Discrete logistic map, period-doubling, and chaos
+    statement: "x_{n+1}=r x_n(1−x_n): for r beyond ~3.57 the orbit exhibits
+      period-doubling and chaotic behavior rather than converging"
+    tier: advanced
+    why: >
+      Explicitly named in this task's brief ("logistic map, orbits and
+      periodicity"). 76.7's "Logistic Toy Cases" is the CONTINUOUS
+      logistic ODE, a completely different object from the discrete
+      chaotic map -- a keyword-adjacent but conceptually distinct gap.
+    prereqs: [dyn.map.logistic_ode_closed_form]
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "chaos"/"bifurcat"/"period.doubl"/"logistic_map" across
+      generators/ -- zero hits. 76.7's only logistic content is the
+      continuous-ODE closed form (see dyn.map.logistic_ode_closed_form);
+      no iterative discrete map of any kind is ever drawn.
+
+  - id: dyn.map.orbit_periodicity
+    name: Periodicity of an orbit under repeated application of a map
+    statement: "an orbit x, f(x), f(f(x)), ... is periodic with period p if
+      f^p(x)=x for the smallest such p>0"
+    tier: competition
+    why: >
+      A basic dynamical-systems vocabulary item (distinct from a single
+      fixed point) needed to describe cycles rather than only
+      equilibria.
+    prereqs: [dyn.map.affine_recurrence_fixed_point]
+    status: partial
+    covered_by: ["84.9"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:1109-1131 (stage 84.9,
+      out-of-band but the only instance found) certifies
+      `rotation_by_1 ∘ ... ∘ rotation_by_1 (m times) = identity` for a
+      Z_n-on-Z_m translation action -- literally "this map has period m"
+      -- but the concept is taught inside a group-theory orbit-stabilizer
+      context, never inside band 76's dynamical-systems framing, and no
+      band-76 generator ever asks for the period of an orbit under a
+      drawn map.
+
+  - id: dyn.stability.lyapunov_lite
+    name: Lyapunov function argument for stability (lite)
+    statement: "if V(x)≥0 with V(x*)=0 and V′(x)≤0 along trajectories, then
+      x* is a stable equilibrium"
+    tier: advanced
+    why: >
+      Explicitly named in this task's brief ("Lyapunov-lite"); the
+      general-purpose stability-certification tool beyond linearization,
+      needed when g′(x*)=0 makes the linear test inconclusive.
+    prereqs: [dyn.stability.linearization_1d]
+    status: gap
+    covered_by: []
+    evidence: "No 'lyapunov' hit anywhere in generators/."
+
+  - id: dyn.assembly.dynamical_multi_leaf
+    name: Multi-leaf dynamical-systems assembly (stability + recurrence)
+    statement: "combine a 1-D stability classification with an affine
+      recurrence's fixed point in one instance"
+    tier: competition
+    why: >
+      The band-76 capstone; tests whether the two prior atoms can be
+      invoked back to back.
+    prereqs: [dyn.stability.linearization_1d, dyn.map.affine_recurrence_fixed_point]
+    status: partial
+    covered_by: ["76.8"]
+    evidence: >
+      generators/verified_goal_breadth_c2.py:933+ (76.8) stacks a
+      `stability_1d` check and an `affine_recurrence_solution` check in
+      one instance, but the two facts are about INDEPENDENT drawn
+      quantities (a 1-D system g(x) and a separate affine recurrence) --
+      no value computed in one leaf feeds the other. Genuine "apply both
+      atoms in one problem," not a data-flow chain between them.
+
+  # =======================================================================
+  # Mathematical modeling & dimensional reasoning (band 79)
+  # =======================================================================
+  - id: model.dim.unit_consistency_addition
+    name: Dimensional homogeneity of a sum
+    statement: "a term-by-term sum is dimensionally well-formed iff every
+      term carries the same exponent vector over (M,L,T,Θ)"
+    tier: core
+    why: >
+      The base "can these be added" gate -- a general assistant should
+      refuse to add quantities of different dimension.
+    prereqs: []
+    status: covered
+    covered_by: ["79.1", "79.3", "79.5", "79.8"]
+    evidence: >
+      generators/verified_goal_breadth_c3.py:869-884 defines an explicit
+      4-vector (M,L,T,Θ) dimension table for 14 named physical
+      quantities; renderer verified_goal_steps_c3.py:875-920
+      `_dim_vector_check` (add mode) subtracts every term's vector from
+      the first and gates on the difference being all-zero, one
+      componentwise difference line at a time.
+
+  - id: model.dim.unit_product
+    name: Dimension of a product
+    statement: "[u·v] is the componentwise sum of u's and v's exponent
+      vectors"
+    tier: core
+    why: Companion to the addition gate; needed for derived-unit reasoning.
+    prereqs: [model.dim.unit_consistency_addition]
+    status: covered
+    covered_by: ["79.1"]
+    evidence: >
+      generators/verified_goal_steps_c3.py:923-932 `_unit_product` --
+      componentwise sum of two exponent vectors, shown via the shared
+      `_dim_product` helper.
+
+  - id: model.dim.nondimensionalization_group_check
+    name: Recognize a dimensionless combination
+    statement: "a quantity/group is dimensionless iff its exponent vector
+      over (M,L,T,Θ) is the zero vector"
+    tier: competition
+    why: >
+      Prerequisite for scaling analysis and for stating a model in
+      dimensionless variables (θ, τ style).
+    prereqs: [model.dim.unit_product]
+    status: partial
+    covered_by: ["79.3"]
+    evidence: >
+      generators/verified_goal_breadth_c3.py:928-950 checks that q·q⁻¹
+      cancels to [0,0,0,0], that two zero-vectors add validly, and rejects
+      mixing a dimensionless term with a dimensional one -- genuine
+      dimensionless-group RECOGNITION, but never the CONSTRUCTION of a
+      dimensionless group from a list of dimensional variables (the
+      actual Buckingham Pi procedure).
+    notes: See model.dim.buckingham_pi_theorem for the construction gap.
+
+  - id: model.dim.buckingham_pi_theorem
+    name: Buckingham Pi theorem (constructing dimensionless groups)
+    statement: "given n variables spanning k independent dimensions, there
+      exist n−k independent dimensionless products (Pi groups) that fully
+      characterize the relationship"
+    tier: advanced
+    why: >
+      The general nondimensionalization ALGORITHM (as opposed to
+      recognizing that one already-given group is dimensionless); the
+      actual technique underlying "choose good dimensionless variables"
+      for a physical model.
+    prereqs: [model.dim.nondimensionalization_group_check]
+    status: gap
+    covered_by: []
+    evidence: >
+      No "buckingham" / "pi theorem" / "pi group" hit anywhere in
+      generators/; 79.3 only ever verifies an ALREADY-CHOSEN combination
+      (see model.dim.nondimensionalization_group_check).
+
+  - id: model.scale.power_law_scaling
+    name: Scaling law under a power-law relationship
+    statement: "if Q∝x^n and x→kx, then Q→k^n·Q"
+    tier: core
+    why: >
+      Standard "how does the answer scale" reasoning -- explicitly named
+      in this task's brief.
+    prereqs: []
+    status: covered
+    covered_by: ["79.2", "79.8"]
+    evidence: >
+      generators/verified_goal_steps_c3.py:935-962 `_scale_power_law`
+      derives Q(kx)/Q(x)=k^n exactly, including the negative-exponent
+      reciprocal case, e.g. `r→3r ⇒ Q→9Q` for n=2.
+
+  - id: model.balance.conservation_equation
+    name: Conservation / balance equation
+    statement: "dS/dt = rate_in − rate_out"
+    tier: core
+    why: >
+      The single most common "set up the model" step for tank/population/
+      inventory-style problems.
+    prereqs: []
+    status: covered
+    covered_by: ["79.4", "79.5", "79.8"]
+    evidence: >
+      generators/verified_goal_steps_c3.py:965-992 `_balance_eval` states
+      `dS/dt=r_in−c·S` then substitutes and evaluates exactly.
+
+  - id: model.balance.equilibrium_solve
+    name: Solve for equilibrium (net rate = 0) with a unit ledger
+    statement: "set dS/dt=0 and solve for the equilibrium state, verifying
+      dimensional consistency of the balancing terms"
+    tier: core
+    why: >
+      Genuine physics-style equilibrium solving (e.g. kx=mg) combined with
+      a dimensional sanity check -- a real cross-check pattern worth
+      seeding widely.
+    prereqs: [model.balance.conservation_equation, model.dim.unit_product]
+    status: covered
+    covered_by: ["79.5"]
+    evidence: >
+      generators/verified_goal_steps_c3.py:978-987 (net=0 branch of
+      `_balance_eval`) isolates `S=r_in/c` algebraically rather than
+      substituting a value it hasn't derived yet, paired with a
+      `dim_vector_check` on `[k]·[x]=force` in the same instance.
+
+  - id: model.sensitivity.parameter_log_linearization
+    name: First-order parameter sensitivity via log-linearization
+    statement: "for Q=∏x_i^{e_i}, a small relative shift Δx_i/x_i in each
+      parameter produces ΔQ/Q ≈ Σe_i·(Δx_i/x_i)"
+    tier: competition
+    why: >
+      The standard first-order error/sensitivity-propagation technique
+      for power-law models -- how much does the answer move if an input
+      is off by a stated percent.
+    prereqs: [model.scale.power_law_scaling]
+    status: covered
+    covered_by: ["79.6"]
+    evidence: >
+      generators/verified_goal_breadth_c3.py:977-985 draws exponents and
+      percent shifts and computes `Σe_i·Δ_i` exactly; renderer
+      verified_goal_steps_c3.py:551-573 `_sensitivity_percent` (shared
+      with band 78's regularized-risk cluster) shows the term-by-term
+      sum.
+
+  - id: model.select.verify_hypothesized_power_law
+    name: Verify a hypothesized power law against data and extrapolate
+    statement: "given data points and a hypothesized form I·r²=C, check
+      the constant is consistent across all points, then predict at a new
+      r"
+    tier: competition
+    why: >
+      Genuinely covered curve-CHECKING technique (inverse-square law from
+      physics/geometry), but restricted to verifying ONE already-named
+      hypothesis rather than choosing among competing candidate forms --
+      see model.select.competing_model_comparison for the missing half.
+    prereqs: [model.scale.power_law_scaling]
+    status: partial
+    covered_by: ["79.7"]
+    evidence: >
+      generators/verified_goal_steps_c3.py:995-1024
+      `_model_fit_inverse_square` checks `I·r²≡C` holds identically across
+      every observation row, then extrapolates to a new r -- but the
+      hypothesized form (`I∝1/r²`) is always the single correct law by
+      construction; the stage is titled "Model Selection" yet no instance
+      ever presents two OR MORE candidate forms to choose between.
+
+  - id: model.select.competing_model_comparison
+    name: Select among competing candidate model forms by fit quality
+    statement: "given data and 2+ candidate functional forms (e.g.
+      I∝1/r vs I∝1/r² vs I∝1/r³), decide which form the data is actually
+      consistent with"
+    tier: competition
+    why: >
+      The actual "model SELECTION" skill 79.7's title promises -- choosing
+      the right law, not just checking a pre-chosen one.
+    prereqs: [model.select.verify_hypothesized_power_law]
+    status: title_only
+    covered_by: []
+    evidence: >
+      generators/verified_goal_breadth_c3.py:987-1001 (`_modeling79_data`,
+      stage 79.7 "Model Selection") always draws data consistent with the
+      SAME single hypothesis (`constant/r²`); no alternative candidate
+      law is ever constructed or rejected. The stage title claims
+      selection; the content is verification of one form.
+
+  - id: model.est.fermi_order_of_magnitude
+    name: Fermi estimation / order-of-magnitude reasoning
+    statement: "decompose an unknown quantity into a product of roughly-
+      estimated factors, each accurate to within an order of magnitude,
+      to bound the final answer's magnitude"
+    tier: core
+    why: >
+      Explicitly named in this task's brief; a core "general assistant"
+      skill for estimation problems with no clean closed form. Complete
+      absence in this curriculum.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Grepped "fermi" / "order.of.magnitude" / "order-of-magnitude" across
+      all of src/olympiad_data/generators/ -- zero hits.
+
+  - id: model.setup.translate_described_situation_to_equations
+    name: Translate a natural-language-described situation into equations
+    statement: "given a prose description of a physical/quantitative
+      scenario, identify the relevant quantities, assign variables, and
+      write the governing equation(s)"
+    tier: core
+    why: >
+      Explicitly named in this task's brief ("translating a described
+      situation into equations, choosing variables"). This is THE
+      defining modeling skill and it is entirely absent -- every band-79
+      instance hands the equation/relationship symbolically already.
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Sampled live generation across every 79.x substage (79.1, 79.4,
+      79.5, 79.7): every question template is a symbolic restatement of
+      an already-formed relationship, e.g. 79.4 "Check the domain record
+      dS/dt = 9 - 1*2 = 7 before answering..." and 79.5 "...kx=mg: 3*x =
+      1*49/5 in equilibrium/balance." No question describes a scenario in
+      prose and asks the model to choose variables and set up the
+      equation from scratch -- the equation/variables are always already
+      given in symbolic form. `language/banks/queries.py` (flagged
+      corpus-wide in CLAUDE.md for ungrammatical query-slot interpolation)
+      does not fix this -- it only varies the verb phrasing around an
+      already-symbolic given.
+
+  - id: model.est.approximation_with_stated_error
+    name: Approximation with a stated/propagated error bound
+    statement: "given x±δx, propagate the error through f to get f(x)±|f′(x)|δx
+      (first-order error propagation)"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief under band 79's scope
+      ("approximation with stated error"). The technique exists in this
+      corpus, but at band 77 (Numerical/Approximation Methods) rather
+      than band 79 -- flagged here because it is the only place this
+      exact brief item is implemented, and because band 77 is not
+      inventoried by ANY of the five domain files in this audit wave
+      (calculus/discrete_algebra/linear_algebra/spaces_manifolds_maps/
+      trigonometry/complex_and_applied) -- a coverage gap in the META
+      sense, worth surfacing to whoever plans wave 3.
+    prereqs: []
+    status: partial
+    covered_by: ["77.2"]
+    evidence: >
+      generators/verified_goal_breadth_c3.py:151-171 (stage 77.2, NOT
+      band 79) draws x, δx, and a polynomial f, and
+      `error_propagation_first_order` (renderer verified_goal_steps_c2.py
+      :746-770) computes f(x)±|f′(x)|·δx exactly. Marked `partial` because
+      it satisfies the CONCEPT this task's brief names under band 79 but
+      lives in an out-of-scope band; band 79 itself has no error-
+      propagation content of its own.
+
+  - id: model.assembly.modeling_multi_leaf
+    name: Multi-leaf modeling assembly (balance + nondim + sensitivity + scale)
+    statement: "combine a conservation-equation balance, a
+      dimensionless-group check, a sensitivity computation, and a scaling
+      law in one instance"
+    tier: competition
+    why: The band-79 capstone; tests chaining the prior atoms.
+    prereqs: [model.balance.conservation_equation, model.dim.nondimensionalization_group_check,
+      model.sensitivity.parameter_log_linearization, model.scale.power_law_scaling]
+    status: partial
+    covered_by: ["79.8"]
+    evidence: >
+      generators/verified_goal_breadth_c3.py:1003-1028 stacks all four
+      checks in one instance, but (same pattern as 76.8 and 73.8) each
+      check is computed from an INDEPENDENTLY drawn quantity -- no value
+      from the balance leaf feeds the sensitivity or scale leaf. Genuine
+      "apply four atoms in one problem," not a data-flow chain.
+
+  # =======================================================================
+  # Cross-domain synthesis & the capstone -- assembly atoms (bands 83, 84)
+  # =======================================================================
+  - id: assembly.chained_multi_domain_composition
+    name: Genuine chained composition (one domain's output is the next domain's input)
+    statement: "compute a quantity in domain A, then feed that EXACT
+      computed value as the input to a domain-B technique"
+    tier: competition
+    why: >
+      THE atom this whole band exists to seed -- real multi-lemma
+      composition where recombination is possible, as opposed to two
+      facts merely sharing a page. THE POSITIVE HALF of the 83/84 verdict
+      this task asked for.
+    prereqs: []
+    status: covered
+    covered_by: ["83.1", "83.8"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:649-697 `_pm_one_cov`:
+      probability moments (E[x],E[y],σ) are computed FIRST
+      (`cov_matrix_psd`), and that EXACT σ matrix is then handed as the
+      input `m` to `eig_2x2_rational`, which derives its characteristic
+      polynomial λ²−(tr σ)λ+det σ=0 and solves it -- confirmed by the
+      renderer's own docstring (verified_goal_steps_c4.py:639-647: "Both
+      callers of this op always pass the SAME matrix `m` that the
+      immediately-preceding cov_matrix_psd check just derived"). 83.8
+      extends the chain a third link: the resulting eigenvalues feed
+      `rayleigh_max` (max variance direction). This is genuine
+      probability -> linear-algebra -> optimization composition, not
+      independent facts sharing an instance.
+
+  - id: assembly.independent_facts_sharing_one_instance
+    name: Independent single-domain facts bundled onto one shared instance
+    statement: "two or more atoms are checked against the same drawn
+      instance, but no computed value flows from one check into another"
+    tier: competition
+    why: >
+      THE NEGATIVE HALF of the 83/84 verdict -- the more common pattern
+      in bands 83/84 outside the chained cases above. Naming this
+      pattern explicitly so it is not miscounted as composition: RL
+      cannot learn to recombine atom A's OUTPUT into atom B here, because
+      there is no such data dependency to exploit.
+    prereqs: []
+    status: covered
+    covered_by: ["83.2", "83.4", "83.7", "76.8", "73.8", "79.8"]
+    evidence: >
+      83.2 "Optimization + LinAlg" is a single technique (normal
+      equations ARE the optimization-via-linear-algebra identity, not two
+      chained atoms); 83.4 "Analysis + Optimization" is `bounded_square_
+      min` plus two independent `compare_ge` sanity checks on the SAME
+      already-known minimum, nothing feeds forward; 83.7 pairs an OLS fit
+      with an unrelated `sum` sufficient-statistic check on the same
+      y-values, not a data dependency between the two facts. Same
+      "independent leaves on a shared instance" shape appears in 76.8
+      (dynamical), 73.8 (complex), and 79.8 (modeling) -- see each band's
+      own `*.assembly.*_multi_leaf` entry.
+
+  - id: assembly.crt_reconstruction_via_bezout
+    name: Chinese Remainder Theorem RECONSTRUCTION (recover x from residues alone)
+    statement: "given x≡r1 (mod m1), x≡r2 (mod m2), gcd(m1,m2)=1, construct
+      x mod m1m2 via Bezout coefficients (not by already knowing x)"
+    tier: competition
+    why: >
+      LOUD FINDING. 83.3 is titled "Algebra + NT" and its curriculum
+      description literally says "F_5 coefficients to CRT" -- but the
+      builder is handed v FIRST and only ever computes v mod m1, v mod
+      m2, and v mod (m1·m2) independently. Since v is already known, `v %
+      (m1*m2)` needs no CRT machinery at all -- the actual RECONSTRUCTION
+      technique (recovering x from r1, r2 alone via the extended-Euclid/
+      Bezout combination formula) never appears. This is the closest
+      thing in bands 83/84 to a genuine title_only defect at the level of
+      curriculum text CLAUDE.md itself calls out for band 40.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      generators/verified_goal_breadth_c4.py:766-776 `_synthesis83_data`
+      stage 83.3: `v = rng.randint(10, 200)`; `r = v % (m1 * m2)`; three
+      independent `mod` checks (`v mod m1`, `v mod m2`, `v mod m1*m2`),
+      all computed directly from the already-known v. No Bezout
+      coefficient, no extended-Euclid step, no reconstruction of x from
+      (r1,r2) alone anywhere in the builder or its `mod` renderer
+      (verified_goal_steps_c4.py:732-751, a bare `v mod m` evaluation).
+      Genuine CRT reconstruction DOES exist elsewhere in the corpus
+      (`84.6`'s `ext_euclid_witness`, and presumably a dedicated
+      number-theory band outside this file's scope) -- flagging this
+      specific stage's mislabeled content, not claiming CRT is a
+      corpus-wide gap.
+
+  - id: assembly.complex_geometry_bridge_rotation_by_i
+    name: Complex-plane rotation used as a geometry technique (bridge instance)
+    statement: "multiplying by i rotates a point 90° about the origin,
+      preserving its distance from the origin and creating a perpendicular
+      radius"
+    tier: competition
+    why: >
+      One of the few genuinely cross-domain bridge instances in band 83 --
+      see complex.geom.perpendicularity_via_rotation_by_i above for the
+      full evidence (same stage, not duplicated here as a separate atom;
+      this entry exists to register it explicitly in the 83/84 verdict).
+    prereqs: [complex.geom.perpendicularity_via_rotation_by_i]
+    status: covered
+    covered_by: ["83.6"]
+    evidence: "See complex.geom.perpendicularity_via_rotation_by_i."
+
+  - id: assembly.hypothesis_precondition_gate
+    name: Check a theorem's preconditions before invoking its conclusion
+    statement: "given a candidate theorem (e.g. Rolle/MVT/IVT) and a
+      partial list of bound/unbound preconditions, decide whether the
+      conclusion is licensed"
+    tier: core
+    why: >
+      A genuinely reusable, general-purpose RL action: "does this
+      technique actually apply here" is the single most common silent
+      failure mode in proof attempts (applying MVT without checking
+      differentiability, etc). Real proof-scaffolding content, not a
+      relabeled single-domain fact.
+    prereqs: []
+    status: covered
+    covered_by: ["84.2", "84.9"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:933-953 `_broad84_data` (84.2)
+      draws one of {Rolle, MVT, IVT}'s named precondition lists and either
+      binds every precondition (conclusion enabled) or withholds one
+      (conclusion blocked, the withheld one named); renderer
+      verified_goal_steps_c4.py:879-921 `_hypothesis_ledger_bind` states
+      each bound precondition with its evidence (`wit: H_i: symbol←
+      evidence`) or its gap (`gap: H_i: symbol`), then gates the
+      conclusion `⊢`/`⊬` on all-bound. Reused genuinely (not duplicated)
+      at 84.9 for a finite-group-action's preconditions.
+
+  - id: assembly.equality_chain_verification
+    name: Verify an algebraic identity by replaying both sides and comparing
+    statement: "to certify LHS=RHS, recompute both sides independently from
+      the same underlying data and check they agree"
+    tier: competition
+    why: >
+      84.3's real content -- verifying (gf)⁻¹=g⁻¹f⁻¹ (and detecting the
+      classic wrong-order error g⁻¹f⁻¹ when f,g don't commute) via
+      genuine table replay. Named "Equality Chain Certification" in the
+      curriculum, but the actual content is ONE fixed group-theory
+      identity, not a general multi-step chain-of-equalities technique
+      that could certify an ARBITRARY claimed equality.
+    prereqs: []
+    status: partial
+    covered_by: ["84.3"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:955-1019 `_broad84_data`
+      (84.3): draws two permutations f,g of S_3, computes h=g∘f, and
+      certifies EITHER `g⁻¹∘f⁻¹=h⁻¹` (correct reversal, positive case) OR
+      that the wrong order `f⁻¹∘g⁻¹≠h⁻¹` genuinely differs (negative
+      case, resampled until f,g truly don't commute -- a real bug in this
+      resampling was found and fixed 2026-07-25 per the inline comment,
+      lines 968-980). Restricted to this single algebraic identity on
+      S_3; no instance ever certifies a DIFFERENT claimed equality via
+      the same "recompute both sides, compare" pattern.
+
+  - id: assembly.induction_proof_skeleton
+    name: Induction proof skeleton (base case + inductive step + replay)
+    statement: "state S(n0)=C(n0) (base case), derive S(n+1)=C(n)+term=
+      C(n+1) (inductive step), then replay the closed form at chosen
+      instances as a consistency check"
+    tier: core
+    why: >
+      A genuine, reusable induction-proof template across 4 statement
+      families -- real base-case + inductive-step content, not just
+      spot-checking a closed form (verified after initially suspecting
+      the latter).
+    prereqs: []
+    status: covered
+    covered_by: ["84.4"]
+    evidence: >
+      generators/verified_goal_steps_c4.py:924-1008: `_INDUCTION` table
+      states each family's Σ-notation, closed form, next term, and
+      algebraic inductive-step identity; `_induction_certificate` emits
+      `eval: S(n0)=...=C(n0)` (base case) then `rw: S(n+1)=C(n)+term=
+      step=C(n+1)` (inductive step) BEFORE replaying 2 chosen instances --
+      genuine base+step structure, restricted to 4 fixed closed-form
+      families (sum_odd_square, sum_first_n, sum_squares, geometric_sum).
+
+  - id: assembly.contradiction_by_exhaustive_cases
+    name: Prove/refute a claim by exhausting all residue classes
+    statement: "to show whether target is attainable as r^p mod m, compute
+      r^p mod m for EVERY r in 0..m−1 and check membership"
+    tier: core
+    why: >
+      A complete, genuinely exhaustive proof technique (not a heuristic
+      sample) for modular-arithmetic existence/non-existence claims --
+      the classic "n²≡2 (mod 4) has no solution" style argument.
+    prereqs: []
+    status: covered
+    covered_by: ["84.5"]
+    evidence: >
+      generators/verified_goal_steps_c4.py:1014-1050
+      `_exhaustive_residue_cases` computes r^p mod m for every r in
+      range(m) with its own division certificate per line, builds the
+      full image set, and either witnesses a hit or gates on the target's
+      absence from the (fully enumerated) image -- a real, complete
+      case-exhaustion proof, not a truncated sample.
+
+  - id: assembly.constructive_witness_extended_euclid
+    name: Constructive existence proof via a witness (extended Euclid / Bezout)
+    statement: "to prove a⁻¹ exists mod m, run the Euclidean algorithm to
+      gcd(a,m)=1, then exhibit the Bezout pair (s,t) with sa+tm=1 as the
+      witness"
+    tier: core
+    why: >
+      The archetype of a CONSTRUCTIVE existence proof (as opposed to a
+      pure-existence argument) -- produce the object, don't just assert
+      it exists.
+    prereqs: []
+    status: covered
+    covered_by: ["84.6"]
+    evidence: >
+      generators/verified_goal_steps_c4.py:1053-1081 `_ext_euclid_witness`
+      replays the full Euclidean division chain to gcd=1, then verifies
+      the Bezout identity sa+tm=1 and the resulting inverse gate
+      a·a⁻¹≡1 (mod m) -- genuine construction, not an assertion.
+
+  - id: assembly.proof_repair_missing_lemma
+    name: Insert a missing lemma to repair a broken proof
+    statement: "given a proof with a gap (e.g. asserting n²≡0 (mod 4)
+      without first establishing n is even), insert the missing
+      intermediate lemma"
+    tier: competition
+    why: >
+      A genuinely distinct proof-editing skill (as opposed to
+      proving-from-scratch) -- diagnosing WHERE a derivation needs an
+      intermediate fact. Currently restricted to exactly one lemma
+      family (parity-square), so the general "find and patch the gap in
+      an arbitrary broken proof" skill is only seeded by a single
+      instance shape.
+    prereqs: []
+    status: partial
+    covered_by: ["84.7"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:1069-1088 `_broad84_data`
+      (84.7): only ever inserts ONE of two fixed lemmas (n even ⇒ n²≡0
+      mod 4; n odd ⇒ n²≡1 mod 8), both fully replayed
+      (mod-then-square-then-mod chain) -- genuine repair content, but a
+      fixed 2-instance family rather than a general "diagnose the gap in
+      an arbitrary proof" capability.
+
+  - id: assembly.artifact_provenance_consistency
+    name: Verify a downstream artifact's provenance/digest matches its source
+    statement: "given a producer's recorded digest and a consumer's
+      digest for the same artifact, check they match (accept) or
+      identify the mismatch (stale reject)"
+    tier: core
+    why: >
+      Explicitly relevant to the "result reuse" atom type this task asks
+      about for bands 83/84 -- a genuine sub-goal/result-provenance check,
+      though its CONTENT is a hash/manifest match rather than
+      mathematics. Flagged so it is not miscounted as a math atom; it is
+      the corpus's only instance of "does this reused result still match
+      its source" reasoning.
+    prereqs: []
+    status: covered
+    covered_by: ["84.8"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:1089-1107 draws a sha256
+      digest and either a matching consumer digest (accept) or a
+      genuinely different "stale" digest (reject, `expected: False`);
+      renderer verified_goal_steps_c4.py:1108-1122 `_handoff_eq`/`_eq`
+      locate the first differing component or confirm none exists.
+    notes: >
+      Structurally a data-integrity/systems-engineering check, not
+      mathematical content -- worth a maintainer footnote so a future
+      reader does not mistake it for a proof-verification atom in the
+      mathematical sense.
+
+  - id: assembly.multi_domain_proof_graph
+    name: Multiple reusable facts composed into one coherent proof (best-case instance)
+    statement: "compose permutation-composition facts + a counting
+      identity + a hypothesis-precondition gate, all describing ONE
+      shared mathematical object"
+    tier: competition
+    why: >
+      THE STRONGEST positive example of genuine composition in band 84 --
+      answers the task's question directly. Every fact is about the SAME
+      orbit-stabilizer instance and could plausibly be recombined by an
+      RL policy that has separately learned permutation composition,
+      counting, and precondition-checking.
+    prereqs: [assembly.hypothesis_precondition_gate, dyn.map.orbit_periodicity]
+    status: covered
+    covered_by: ["84.9"]
+    evidence: >
+      generators/verified_goal_breadth_c4.py:1109-1131 (84.9): certifies
+      `r∘r=r²` and `r^{m-1}∘r=id` (both about the SAME rotation r on
+      Z_m), the orbit-stabilizer counting identity `|orbit|·|stabilizer|=
+      |G|` for that SAME group action, and a `hypothesis_ledger_bind`
+      whose bound preconditions name that SAME group and action --
+      genuinely one coherent instance, four atom types, real
+      cross-references between them (not independent facts merely
+      sharing a page, contrast with assembly.independent_facts_sharing_
+      one_instance above).
+
+  - id: assembly.typed_object_decomposition
+    name: Decompose a problem into typed sub-objects and track them
+    statement: "break a structure into its typed components (e.g. graph
+      into layers/frontiers) and certify the decomposition is exhaustive"
+    tier: competition
+    why: >
+      LOUD FINDING (Class-B-adjacent). "Typed Decomposition" (84.1's
+      curriculum name) suggests a GENERAL skill -- decomposing an
+      arbitrary object into typed sub-parts. The actual content is plain
+      BFS layer-counting on a random tree, reusing the exact SAME
+      `bfs_frontiers` machinery as 74.2 (Discrete-Algebra domain) and
+      81.6 (spaces_manifolds_maps domain) -- a specific graph-traversal
+      fact wearing a generic-sounding proof-vocabulary label, not a
+      distinct "typed decomposition" capability.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      generators/verified_goal_breadth_c4.py:913-931 (84.1): draws a
+      random tree, computes BFS frontiers from vertex 0, certifies
+      Σ|frontier_i|=|reachable| -- the SAME `bfs_frontiers` op and the
+      SAME shared `_bfs` helper used at 74.2 and 81.6 (each site draws
+      its own instance and asks a different question of the same
+      traversal, a pattern spaces_manifolds_maps.yaml already documented
+      as deliberate reuse for 81.6 -- but 84.1's own name, "Typed
+      Decomposition," implies a genuinely distinct GENERAL capability
+      that the BFS-layer-count content does not deliver). See also
+      assembly.broad_capstone_near_duplicate below -- 84.10 reuses the
+      identical machinery again under a THIRD name.
+
+  - id: assembly.broad_capstone_near_duplicate
+    name: "84.1 vs 84.10: near-duplicate content under two capstone names"
+    statement: "84.1 'Typed Decomposition' and 84.10 'Broad Capstone' both
+      compute BFS frontiers on a random tree and answer with the layer
+      count"
+    tier: competition
+    why: >
+      LOUD FINDING, Class-C-ADJACENT (not a literal shared `elif` branch
+      like the textbook 71.4/71.6 case, but the same functional shape
+      under two different names at the two ends of this file's
+      dispatch). Reported per this task's explicit instruction to flag
+      every A/B/C-shaped finding loudly.
+    prereqs: []
+    status: title_only
+    covered_by: []
+    evidence: >
+      84.1 (verified_goal_breadth_c4.py:913-931): `tree` (via random
+      recursive attachment only) -> `bfs_frontiers` + a
+      frontier-sum-equals-reachable-count check -> `answer=layers=len(
+      frontiers)`. 84.10 (:1132-1174): `tree` (via path/star/random-
+      recursive mix) -> `tree_edges` (V,E cardinality) + a degree-sum
+      check + the SAME `bfs_frontiers` -> the SAME
+      `answer=f"layers={len(frontiers)}"`. Both stages' comments even
+      cross-reference each other ("mirrors sibling 84.1's identical fix",
+      verified_goal_breadth_c4.py:1166). 84.10 adds a wider tree-shape
+      mix (path/star) and a cardinality/degree-sum pair 84.1 lacks, so
+      it is not byte-identical -- but two different capstone NAMES
+      ("Typed Decomposition" vs "Broad Capstone") for what is
+      substantively the same BFS-layer-count computation is exactly the
+      naming inflation this whole audit exists to catch.
+
+  - id: assembly.sub_goal_decomposition_general
+    name: General-purpose sub-goal decomposition (domain-agnostic)
+    statement: "given an arbitrary goal, decompose it into an ordered list
+      of sub-goals whose completion implies the original goal, independent
+      of which mathematical domain the sub-goals come from"
+    tier: advanced
+    why: >
+      Explicitly named in this task's brief ("sub-goal decomposition") as
+      one of the assembly-oriented capabilities to look for. What exists
+      instead is always domain-specific (graph BFS layers, or a fixed
+      3-theorem precondition ledger) -- no generator decomposes an
+      arbitrary stated goal into sub-goals in a domain-general way.
+    prereqs: [assembly.typed_object_decomposition, assembly.hypothesis_precondition_gate]
+    status: gap
+    covered_by: []
+    evidence: >
+      Every "decomposition"-flavored stage found in bands 83/84 (84.1,
+      84.9, 84.10) decomposes a SPECIFIC pre-typed object (a graph, a
+      group action) via a FIXED procedure; none accepts an arbitrary goal
+      statement and produces its own sub-goal list.
+
+  - id: assembly.plan_then_execute_structure
+    name: State a solution plan before executing it, then execute step by step
+    statement: "emit an explicit ordered plan (e.g. 'use: lemma_A, then
+      lemma_B, then combine') as its own trace segment, separate from and
+      prior to the execution steps that carry it out"
+    tier: advanced
+    why: >
+      Explicitly named in this task's brief ("plan-then-execute
+      structure"). Every trace in bands 73/76/79/83/84 goes directly from
+      given data to derivation steps to answer -- no stage emits a named
+      PLAN segment ahead of execution the way the trace-DSL rule in
+      CLAUDE.md envisions for proof-heavy stages (`use:`, `goal:` lines
+      exist in some other bands, but bands 83/84's assembly stages never
+      surface a plan distinct from the execution itself).
+    prereqs: []
+    status: gap
+    covered_by: []
+    evidence: >
+      Every renderer read in this file (`_gaussian_rat_arith`,
+      `_stability_1d`, `_balance_eval`, `_induction_certificate`,
+      `_hypothesis_ledger_bind`, etc.) goes straight from `rw:`/`eval:`
+      derivation lines to the gate/answer; none precedes its derivation
+      with a distinct `plan:`-style line naming which atoms it intends to
+      invoke before invoking them.
+
+  - id: assembly.result_reuse_across_leaves
+    name: Reuse a value derived in one leaf as input to a later leaf
+    statement: "a quantity computed and named in leaf A (e.g. Σ, an
+      eigenvalue, a rotation) is referenced by its already-derived name in
+      leaf B, rather than being recomputed from raw inputs"
+    tier: competition
+    why: >
+      Explicitly named in this task's brief ("result reuse") -- the
+      genuine positive counter-example to assembly.independent_facts_
+      sharing_one_instance, and the same underlying mechanism as
+      assembly.chained_multi_domain_composition, restated here as its own
+      atom because "reuse a prior result" is itself a distinct, reusable
+      RL action (as opposed to the specific cross-domain instances it
+      enables).
+    prereqs: [assembly.chained_multi_domain_composition]
+    status: covered
+    covered_by: ["83.1", "83.8", "84.9"]
+    evidence: >
+      83.1/83.8: `eig_2x2_rational`'s renderer explicitly documents (and
+      exploits) reusing σ from the immediately preceding `cov_matrix_psd`
+      leaf instead of re-deriving trace/det from raw m
+      (verified_goal_steps_c4.py:639-647); 83.8's `rayleigh_max` then
+      reuses THOSE eigenvalues a second time. 84.9: `rot` (the
+      rotation-by-1 permutation) is built once and reused as both `f`
+      and `g` in the `r∘r=r²` check and again as an ingredient of
+      `r^{m-1}∘r=id`.
+
+  - id: assembly.negative_case_and_reject_gate
+    name: Recognize a degenerate/invalid instance and reject rather than compute
+    statement: "before applying a technique, check its precondition (e.g.
+      determinant≠0, denominator≠0, dimensions match); if it fails, halt
+      and state the rejection rather than producing a wrong number"
+    tier: core
+    why: >
+      A pervasive, genuinely reusable RL-relevant action across this
+      whole file: recognizing when NOT to apply a technique is as
+      important as applying it, and directly useful as a reward-route
+      gate (parallel to `trig.angle.unit_consistency_gate`, already
+      inventoried in trigonometry.yaml, cross-referenced not duplicated).
+    prereqs: []
+    status: covered
+    covered_by: ["73.7", "76.3", "79.1", "79.3", "83.2", "84.7"]
+    evidence: >
+      73.7 rejects at the Möbius pole (z=−d/c); 76.3-family rejects a
+      no-fixed-point instance when α=1 (implicit in the alpha pool
+      excluding 1); 79.1/79.3 reject dimensionally-inconsistent sums;
+      83.2 rejects a rank-deficient (singular NᵀN) least-squares design
+      with `unique: False` rather than a fabricated solution; 84.7's odd/
+      even lemma choice is itself a correctness gate. Consistent
+      "recognize invalidity, state it explicitly" pattern across
+      independently-written builders.

@@ -1,0 +1,61 @@
+# Experiment variant of stage1_joint_then_full.yaml.
+# Stage 9 runs as: FIXED-EXPOSURE BUNDLE WARMUP (all 9.1..9.9 mixed for 96k
+# samples) -> THEN per-substage graduation (9.1..9.9 each on 6 consecutive
+# perfect evals). Stages 10 and 11 stay bundled. Baseline chain
+# (stage1_joint_then_full.yaml) and the pure per-substage variant
+# (stage1_joint_then_full_s9persub.yaml) are left unmodified.
+#
+# Fragment order defines schedule order:
+#   registry_parents [2..8]         -> 2.x .. 8.x
+#   stage9_warmup_bundle.yaml       -> bundle.9.warmup (samples mode, reuse_members)
+#   registry_parents [9]            -> 9.1 .. 9.9 (per-substage, normal graduation)
+#   stage9_11_geometry_bundled + include_parents:[10,11] -> bundle.10, bundle.11
+#   ... rest unchanged
+stage1:
+  stage_id: bundle.stage1_joint_prior_v1
+  target_nonpad_tokens: 150000000
+  hierarchical_parent_sampling: true
+  checkpoint_every_tokens: 25000000
+  evaluation_every_tokens: 150000000
+post_stage1:
+  current_focus_pct: 0.70
+  review_pct: 0.30
+  preview_pct: 0.0
+  persistent_auxiliary_weight: 0.0
+certification:
+  required: true
+  policy: olympiad_certified
+  manifest: true
+  manifest_dir: data/certification_manifests/stage1_joint
+  quarantine_dir: data/certification_quarantine/stage1_joint
+  max_attempts: 3
+# Parents with a stage config but no generators yet, hence deliberately absent
+# from the composed schedule. Bands 24-27 (ATOMS/REFUTE/DESCENT/GEO) graduated
+# out of here: all 57 of their runtime substages now have generators and are
+# trained via runs/stage17_24_proof_bundled.yaml.
+reserved_parent_stages: {}
+# Parents whose generators DO exist but are intentionally never scheduled.
+# Distinct from "reserved": these are retired, not pending.
+retired_parent_stages:
+  "57": >-
+    Formal Proof Atom Bootcamp - RETIRED per the maintainer's 2026-07-19 ruling. Its
+    seven families fold 1:1 into the 24-27 proof-machinery band (TRACES.md
+    2.3 fold map). The 57.x generators and rounded_closure oracle ops are
+    RETAINED as donor code for the ported recompute logic. Do not re-add
+    bundle.57 without re-opening that ruling.
+# Composed schedule fragments are populated only after the exhaustive
+# certification gate reaches zero rejected reachable problem types.
+schedule_fragments:
+  - registry_parents: [2, 3, 4, 5, 6, 7, 8]
+  - path: runs/stage9_warmup_bundle.yaml
+  - registry_parents: [9]
+  - path: runs/stage9_11_geometry_bundled.yaml
+    include_parents: [10, 11]
+  - path: runs/stage12_16_competition_bundled.yaml
+  - path: runs/stage17_24_proof_bundled.yaml
+  - path: runs/stage29_40_post_imo_bundled.yaml
+  - path: runs/stage41_57_rounded_closure_bundled.yaml
+  - path: runs/stage58_62_verified_goal_bundled.yaml
+  - path: runs/stage63_70_expansion_bundled.yaml
+  - path: runs/stage71_84_breadth_bundled.yaml
+  - path: runs/stage85_ir_bridge_bundled.yaml
