@@ -1,7 +1,6 @@
 # MMC: ML Math Curriculum
 
-A generator for a synthetic mathematics curriculum (developed as Olympiad-AI; the Python package is
-`olympiad_data`). It runs from two-digit addition up to olympiad proofs and
+A generator for a synthetic mathematics curriculum. It runs from two-digit addition up to competition proofs and
 university topics such as group theory, measure theory and category theory.
 
 The curriculum has **85 bands** and **1,291 substages**, which **1,451 registered generators** feed. Every sample
@@ -55,6 +54,10 @@ Determine the value of $2 × (54 + 98)$?
 
 `<|S|>` opens the scratchpad, `<|k|>` numbers each line (the counter wraps after 9 by design), and `<|A|>` holds
 the answer. Answer tokens get about 10x loss weight.
+
+The custom tags are optional. They sped up convergence for models trained from scratch, but the trace content does
+not depend on them: the same sample renders with standard `<think>` / `\boxed{}` tags, or with no scratchpad at
+all (see [record formats](#record-formats)).
 
 ### Competition algebra: derive, then check (stage 12.3)
 
@@ -313,14 +316,18 @@ theorem t : ¬ ∀ P ∈ [!₂[7, -12], !₂[8, -11], !₂[4, -9], !₂[7, -2]],
 
 </details>
 
-### Two record formats
+### Record formats
 
-The same generator output renders in two formats:
+`ProblemFormatter(format_mode=...)` renders the same generator output in any of three formats:
 
 | Format | Used by | Trace | Answer |
 |---|---|---|---|
 | `structured` | from-scratch seed models | `<\|S\|>` with numbered `<\|k\|>` lines | `<\|A\|>…<\|/A\|>` |
 | `think_boxed` | SmolLM2 runs | `<think>…</think>`, lines without numbers | `\boxed{…}` |
+| `minimal` | baselines | none | `question = answer` |
+
+In `think_boxed` the token strings are config (`data.record_format`), so another model's thinking and answer tags
+drop in without code changes.
 
 This is stage 12.3 again, in `think_boxed`:
 
@@ -364,6 +371,50 @@ sees more of the library API. The printed response stays canonical, with sorted 
 
 ---
 
+## How the traces were optimized
+
+The trace format was not designed once on paper. It came out of a training loop that ran for millions of steps:
+the d512 seed alone trained for 13.8M steps across the whole schedule. Every substage logs how many steps it
+takes to graduate. With six perfect evals 600 steps apart, the floor is 3,600 steps (some run configs need fewer
+evals). A stage far above the floor has a trace problem, so we found the hidden state or the skipped step, changed the trace, and trained again.
+
+```text
+train ──► steps to graduate per stage ──► slow stage? ──► find the hidden state or magic jump
+  ▲                                                                   │
+  └──────────────── retrain ◄──── change the trace ◄──────────────────┘
+```
+
+The working model is signal to noise. A token that advances the model toward the general rule is signal. A token
+it has to memorize (a word of prose in a trace, a value it cannot derive from earlier lines) is noise. With enough
+signal, a stage goes straight from a weak general solution to a strong one, with no memorization phase in between.
+
+Measured changes:
+
+| Change to the data | Effect |
+|---|---|
+| Carry masks (`C:`) on addition | 120k → 25k steps to converge |
+| Stage 2 split into narrow substages, one difficulty axis at a time | 800k → 261k steps for the band |
+| Both operand orders (`a op b` and `b op a`) in every stage | A model trained on one order scored 99.99% on it and only about 90% on the other. Both orders are now in the data |
+| Stage 3.13 (multi-step fraction PEMDAS) took 92,400 steps, 25.7x the floor | Split into 4 substages |
+| Audit for "ceremony" traces, whose lines are at least 80% constant | 201 stages → 25 |
+| Low-endian polynomial quotients (39.11): the first answer token was the last value computed | Rewritten to stream in computation order |
+| Character compares hidden inside merged BPE tokens (74.6) | Sequences spelled out one token per element |
+
+The training loop was optimized too, so that each of those experiments ran in hours, not days. None of these
+changes alter the training math:
+
+| Fix | Measured |
+|---|---|
+| Answer-token weighting used a Python loop with `.nonzero()`: 48-72 GPU syncs per step, 32% of step time | Vectorized, 47x faster |
+| RMSNorm checked for NaN on every forward pass of every layer | 178 GPU syncs per step removed |
+| Stage-config lookup rescanned about 1,091 stages on every step | Cached, 724x faster |
+| Answer-weight arithmetic | 2,634 µs → 69 µs (38x) |
+| Tokenization | Batched, about 2x faster, bit-exact |
+| Weighted cross-entropy materialized `[B·T, V]` fp32 logits | Chunked over rows: peak memory 3.62 → 2.45 GB, bit-exact |
+| Startup generated all 42 review shards before step 1 (about 7 min); resume regenerated 1.28M problems | Lazy warm-up and lazy resume |
+
+---
+
 ## Stage glossary
 
 ### How stage numbers work
@@ -400,7 +451,7 @@ The full, per-substage reference, with 10 rendered samples per page, is in
 | 4 | [Competition strategy](documentation/references/stages/04-competition-strategy/README.md) | 12-16 | 93 | AIME-style technique: Vieta, inequalities, functional equations, counting, number theory |
 | 5 | [Proof machinery](documentation/references/stages/05-proof-machinery/README.md) | 17-28 | 201 | Proof-state atoms, refutation, descent and induction, geometry predicates, multi-lemma assembly |
 | 6 | [Post-IMO](documentation/references/stages/06-post-imo/README.md) | 29-40 | 171 | Lean/Z3 artifacts, probability, linear algebra, logic, calculus, information theory, groups and rings |
-| 7 | [Rounded closure](documentation/references/stages/07-rounded-closure/README.md) | 41-57 | 136 | Method selection and proof assembly across the olympiad domains |
+| 7 | [Rounded closure](documentation/references/stages/07-rounded-closure/README.md) | 41-57 | 136 | Method selection and proof assembly across the competition domains |
 | 8 | [Verified goal](documentation/references/stages/08-verified-goal/README.md) | 58-62 | 55 | Oracle-verified leaves, each rendered as a full derivation |
 | 9 | [Expansion](documentation/references/stages/09-expansion/README.md) | 63-70 | 57 | Radian-native and non-Euclidean geometry, then optimization from vertices to dynamic programming |
 | 10 | [Breadth](documentation/references/stages/10-breadth/README.md) | 71-84 | 242 | Analysis, complex methods, automata, ODEs, numerics, measure, topology, category theory |
@@ -440,7 +491,7 @@ The full, per-substage reference, with 10 rendered samples per page, is in
 | 16 | Advanced Number Theory Strategy | 25 |
 | 17 | Mixed Strategy Recognition | 15 |
 | 18 | Formalization Bridge | 16 |
-| 19 | AIME / Olympiad Mixed Assembly | 18 |
+| 19 | AIME / Competition Mixed Assembly | 18 |
 | 20 | Combinatorics Strategy II | 15 |
 | 21 | Geometry Synthesis II | 15 |
 | 22 | Inequality and Functional Equation Proofs | 12 |
@@ -588,7 +639,7 @@ python src/train_olympiad.py --answer-weight 10.0 --max-steps 100 --start-stage 
 ### Checkpoints
 
 Trained checkpoints are on the Hugging Face Hub at
-[`bigwolfe/olympiad-ai-checkpoints`](https://huggingface.co/bigwolfe/olympiad-ai-checkpoints), not in git:
+[`bigwolfe/mmc-checkpoints`](https://huggingface.co/bigwolfe/mmc-checkpoints), not in git:
 
 | File | Model | Params | Trained through |
 |---|---|--:|---|
@@ -596,7 +647,7 @@ Trained checkpoints are on the Hugging Face Hub at
 | `blueberry_stage3_15_4_step_952001.pt` | `blueberry` d768, 12 layers | 115.7M | stage 3.15.4, step 952,001 |
 
 ```bash
-hf download bigwolfe/olympiad-ai-checkpoints morph_seed_d512_step_13811201.pt --local-dir checkpoints/
+hf download bigwolfe/mmc-checkpoints morph_seed_d512_step_13811201.pt --local-dir checkpoints/
 ```
 
 ### Build the tool-record pool

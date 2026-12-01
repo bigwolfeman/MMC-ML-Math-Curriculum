@@ -318,7 +318,7 @@ generated_samples/*
 ignored/
 
 # No checkpoint is tracked. Release checkpoints live on the Hugging Face Hub
-# (bigwolfe/olympiad-ai-checkpoints); docs/specs/01-code-cleanup/contracts/equivalence.sh
+# (bigwolfe/mmc-checkpoints); docs/specs/01-code-cleanup/contracts/equivalence.sh
 # fetches the reference seed from there.
 
 # Lean build output (Mathlib oleans, ~7 GB)

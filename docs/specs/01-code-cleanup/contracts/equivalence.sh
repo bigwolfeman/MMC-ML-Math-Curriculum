@@ -28,7 +28,7 @@ if [ ! -f "$REF_CKPT" ]; then
   HF_CKPT=ignored/hf/morph_seed_d512_step_13811201.pt
   if [ ! -f "$HF_CKPT" ]; then
     echo "-- fetching the reference checkpoint from the Hugging Face Hub"
-    hf download bigwolfe/olympiad-ai-checkpoints morph_seed_d512_step_13811201.pt --local-dir ignored/hf > /dev/null
+    hf download bigwolfe/mmc-checkpoints morph_seed_d512_step_13811201.pt --local-dir ignored/hf > /dev/null
   fi
   REF_CKPT=$HF_CKPT
 fi
