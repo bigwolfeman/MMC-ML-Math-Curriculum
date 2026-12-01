@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.rl.reports import render_run_report, render_telemetry_report, write_run_report
-from olympiad_data.rl.runner import RolloutBatchArtifacts, RolloutBatchResult, RolloutBundleResult
-from olympiad_data.rl.run_config import RLRunBundle, RLRunConfig, RLRunCounts
-from olympiad_data.rl.schema import (
+from mmc.rl.reports import render_run_report, render_telemetry_report, write_run_report
+from mmc.rl.runner import RolloutBatchArtifacts, RolloutBatchResult, RolloutBundleResult
+from mmc.rl.run_config import RLRunBundle, RLRunConfig, RLRunCounts
+from mmc.rl.schema import (
     Artifact,
     ArtifactType,
     CreditEvent,
@@ -21,8 +21,8 @@ from olympiad_data.rl.schema import (
     TokenSpan,
     Visibility,
 )
-from olympiad_data.rl.selection import RLExperimentSelection, SelectionRef, SourceSelection
-from olympiad_data.rl.telemetry import TelemetryEvent, TelemetryEventType
+from mmc.rl.selection import RLExperimentSelection, SelectionRef, SourceSelection
+from mmc.rl.telemetry import TelemetryEvent, TelemetryEventType
 
 
 SECRET_ANSWER = "SECRET_GOLD_REPORT"

@@ -5,8 +5,8 @@ from dataclasses import replace
 import pytest
 import torch
 
-from olympiad_data.rl.loss import build_grpo_rollout_batch
-from olympiad_data.rl.schema import (
+from mmc.rl.loss import build_grpo_rollout_batch
+from mmc.rl.schema import (
     CreditEvent,
     CreditMask,
     PhaseExecutionRecord,
@@ -18,7 +18,7 @@ from olympiad_data.rl.schema import (
     TokenLogprobTrace,
     TokenSpan,
 )
-from olympiad_data.rl.trainer import (
+from mmc.rl.trainer import (
     build_rl_trainer,
     RLTrainingConfig,
     compute_selected_token_logprobs,

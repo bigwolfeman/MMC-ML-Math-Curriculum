@@ -10,14 +10,14 @@ maintainer_notes: >
   and bridges to complex numbers / calculus / olympiad proof technique.
 
   Verified 2026-07-29 by reading every generator that touches sin/cos/tan
-  in src/olympiad_data/generators/. Confirms and CORRECTS the preliminary
+  in src/mmc/generators/. Confirms and CORRECTS the preliminary
   scan: identity trig (Pythagorean beyond the basic one, angle-addition family,
   equations, arctan, graph transforms, Euler/telescoping/Chebyshev bridges) IS
   absent as claimed, but **law of sines and law of cosines are NOT absent** —
   both are implemented with real derivations at stages 10.10, 10.11, and (law
   of sines + area formula + chord length) 10.13, in
-  `src/olympiad_data/generators/geometry/missing_topics.py` and
-  `src/olympiad_data/generators/geometry/trig_bridge.py`. The preliminary
+  `src/mmc/generators/geometry/missing_topics.py` and
+  `src/mmc/generators/geometry/trig_bridge.py`. The preliminary
   "zero hits" scan likely grepped for "law_of_sines"/"law_of_cosines" as
   literal substrings and missed the actual route keys used in code
   (`law_sin`, `law_cos`, `law_sines`, `law_cosines`).
@@ -308,7 +308,7 @@ atoms:
     covered_by: []
     evidence: >
       No `cot`/`csc` identity found anywhere in
-      src/olympiad_data/generators/ (grep for `csc(` and `cot²` returns
+      src/mmc/generators/ (grep for `csc(` and `cot²` returns
       nothing outside directed-angle-mod-π geometry contexts, which are
       unrelated).
 
@@ -352,7 +352,7 @@ atoms:
     covered_by: []
     evidence: >
       Zero hits for angle-addition/sum-formula patterns across
-      src/olympiad_data/generators/ (checked literal sin(A+B) patterns and
+      src/mmc/generators/ (checked literal sin(A+B) patterns and
       route/op-name variants `angle_add`, `sum_formula`, `addition_formula`).
       The only "angle addition" in the codebase is 27.4 "Directed Angle
       Arithmetic mod Pi" (curriculum/stages.py:7169), which is synthetic-
@@ -581,7 +581,7 @@ atoms:
     covered_by: []
     evidence: >
       No `arctan`/`tan^{-1}`/`atan` generator anywhere in
-      src/olympiad_data/generators/ (grep confirmed zero hits beyond an
+      src/mmc/generators/ (grep confirmed zero hits beyond an
       unrelated `arctanh` comment in curved_geometry_bridge.py:790, which is
       inverse hyperbolic tangent for a Klein-model distance formula, not
       circular arctan).
@@ -836,7 +836,7 @@ atoms:
     covered_by: []
     evidence: >
       Grep for `amplitude`, `period`, `phase_shift`/`phase shift` across all
-      of src/olympiad_data/generators/ returns zero hits.
+      of src/mmc/generators/ returns zero hits.
 
   - id: trig.graph.vertical_shift
     name: Vertical shift / midline of a trig graph

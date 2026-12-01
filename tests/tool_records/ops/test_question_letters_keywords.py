@@ -4,8 +4,8 @@ them as words; `vN` references and the transcriber then agree on every span
 the transcriber parses. At a span edge the letters stay (`$or = N$`, 5.8.2)."""
 from __future__ import annotations
 
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import transcribe as TR
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import transcribe as TR
 
 
 def test_keywords_inside_a_span_are_not_letters():

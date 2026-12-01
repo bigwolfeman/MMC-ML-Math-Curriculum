@@ -62,7 +62,7 @@ still be the only tool that does its job.
 | `compose_certified_ir.py` | Hydra-configured, fail-closed composition of certified IR JSONL artifacts into one corpus. | yes |
 | `convert_gsm8k_to_ir.py` | Materializes GSM8K into certified typed IR; writes JSONL under `--out` (default `data/ir/gsm8k`). | |
 | `export_ir_views_shards.py` | Exports certified typed-IR paired views (word-problem or GSM8K source) as MORPH pretokenized shards (`--source`, `--n-records`, required `--out`). | |
-| `export_morph_shards.py` | Exports olympiad curriculum problems as MORPH pretokenized shards (`--stages`, `--docs-per-substage`, `--out`, `--tokenizer`). | |
+| `export_morph_shards.py` | Exports MMC curriculum problems as MORPH pretokenized shards (`--stages`, `--docs-per-substage`, `--out`, `--tokenizer`). | |
 | `extend_compact_vocab.py` | Appends controlled prompt wording to an existing compact vocab map. | yes |
 | `generate_stage_glossary.py` | Generates the stage glossary manifest and per-substage sample docs (`--samples`, `--parent`, `--all`). | |
 | `materialize_react.py` | One-off: downloads StrategyQA, QASC and GSM8K-train from Hugging Face and dumps them as JSONL under `data/react_sources/` for the ReAct bridge. No module docstring; no argparse — edit the constants at the top to change source/output. | |
@@ -82,8 +82,8 @@ still be the only tool that does its job.
 | Script | What it does | Hand-run |
 |---|---|---|
 | `eval_configs/d512_math_seed.py` | Eager-eval config for the nested d512 Stage-1/full-curriculum seed; imported by `eval_math_checkpoint.py`. | |
-| `eval_configs/d512_math_seed_4pre.py` | Eager-eval config for the four-prelude MORPH Olympiad seed variant. | |
-| `eval_configs/d768_prelude_seed.py` | Eval config for the d768 prelude-only Olympiad seed, matching the forgetting-run model and quant stack; exports `target_config()` and `apply_quant()`. | |
+| `eval_configs/d512_math_seed_4pre.py` | Eager-eval config for the four-prelude MORPH MMC seed variant. | |
+| `eval_configs/d768_prelude_seed.py` | Eval config for the d768 prelude-only MMC seed, matching the forgetting-run model and quant stack; exports `target_config()` and `apply_quant()`. | |
 | `eval_general_benchmarks.py` | General-capability benchmarks for d512 MORPH-Math checkpoints: GSM8K (generative, final-number exact match) and ARC-Challenge/Easy (multiple choice by log-likelihood). | |
 | `eval_gsm8k_native_batched.py` | Batched native GSM8K benchmark for the d512 MORPH model. | yes |
 | `eval_ir_ladder.py` | Hydra/W&B evaluation of the semantic-IR oracle-prefix ladder. | |
@@ -103,7 +103,7 @@ still be the only tool that does its job.
 | Script | What it does | Hand-run |
 |---|---|---|
 | `rl_gsm8k_batched.py` | Fast batched GRPO training loop for GSM8K on the d512 MORPH model. | |
-| `rl_gsm8k_train.py` | GRPO RL on GSM8K for the d512 MORPH model, using the `olympiad_data.rl` library directly (the reference rollout/parser/gate implementation `rl_probe_responses.py` imports from). | |
+| `rl_gsm8k_train.py` | GRPO RL on GSM8K for the d512 MORPH model, using the `mmc.rl` library directly (the reference rollout/parser/gate implementation `rl_probe_responses.py` imports from). | |
 | `rl_probe_responses.py` | Inspects what the RL policy actually sees and emits for N curriculum problems, importing the exact rollout runtime, parser and gate logic from `rl_gsm8k_train.py` (no drift): prints the literal decoded prompt plus greedy and temperature-sampled responses. | yes |
 
 ## Ops / infra

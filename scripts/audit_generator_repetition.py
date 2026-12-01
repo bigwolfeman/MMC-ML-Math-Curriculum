@@ -30,15 +30,15 @@ SRC = REPO_ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-import olympiad_data.generators  # noqa: E402,F401  (registration side effects)
-from olympiad_data.audit.generator_repetition import (  # noqa: E402
+import mmc.generators  # noqa: E402,F401  (registration side effects)
+from mmc.audit.generator_repetition import (  # noqa: E402
     AuditConfig,
     ContractRule,
     build_work_units,
     compose_production_surface,
     run_audit,
 )
-from olympiad_data.audit.reporting import (  # noqa: E402
+from mmc.audit.reporting import (  # noqa: E402
     build_summary,
     finding_to_dict,
     render_markdown,

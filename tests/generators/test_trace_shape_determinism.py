@@ -27,7 +27,7 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.core.types import Domain, Problem, ReasoningStep
+from mmc.core.types import Domain, Problem, ReasoningStep
 
 _SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "audit_trace_shape.py"
 

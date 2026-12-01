@@ -1,6 +1,6 @@
 # System Overview
 
-Olympiad-AI has three load-bearing pillars on the data side and one training loop. The **Trace DSL** is not a cosmetic wrapper — it is the supervised target the model learns to produce.
+MMC has three load-bearing pillars on the data side and one training loop. The **Trace DSL** is not a cosmetic wrapper — it is the supervised target the model learns to produce.
 
 ## Three pillars
 
@@ -16,7 +16,7 @@ flowchart TB
   subgraph train [Training]
     Shards[ShardManager]
     Sampler[CurriculumSampler]
-    Loop[train_olympiad]
+    Loop[train_mmc]
   end
 
   Model[Model_black_box]
@@ -33,14 +33,14 @@ flowchart TB
 
 | Pillar | Package | Role |
 |--------|---------|------|
-| **Generators** | `src/olympiad_data/generators/` | Produce `Problem` objects with question template, `ReasoningStep` trace, answer |
+| **Generators** | `src/mmc/generators/` | Produce `Problem` objects with question template, `ReasoningStep` trace, answer |
 | **Trace DSL** | `generators/trace_dsl.py`, `traces/`, `ir/render.py` | Defines and validates scratchpad content; see [Trace DSL architecture](trace-dsl-architecture.md) |
-| **Certification** | `src/olympiad_data/certification/` | Fail-closed gate: trace shape + answer consistency via verifiers and oracles |
-| **Training** | `src/train_olympiad.py`, `datasets/` | Shard cache, curriculum mixing, completion tracking, checkpointing |
+| **Certification** | `src/mmc/certification/` | Fail-closed gate: trace shape + answer consistency via verifiers and oracles |
+| **Training** | `src/train_mmc.py`, `datasets/` | Shard cache, curriculum mixing, completion tracking, checkpointing |
 
 ## Model black box
 
-Training calls into `OlympiadModel` via `ModelRegistry`. The loop cares about:
+Training calls into `MMCModel` via `ModelRegistry`. The loop cares about:
 
 - `forward(input_ids, labels=…)` → loss
 - `generate(...)` for `gen_em` / AIME-style eval
@@ -64,13 +64,13 @@ The **question fixes trace shape** (which steps, in which order); **computation 
 ## Main entry point
 
 ```
-src/train_olympiad.py
+src/train_mmc.py
   → load RunConfig (configs/runs/*.yaml) or legacy YAML
   → create_curriculum_training_system()
   → AsyncCurriculumLoader → training step → eval → CompletionTracker → graduate
 ```
 
-Legacy docs may mention `train_with_run_config.py`; that path is absorbed into `train_olympiad.py --run <name>`.
+Legacy docs may mention `train_with_run_config.py`; that path is absorbed into `train_mmc.py --run <name>`.
 
 ## Next pages
 

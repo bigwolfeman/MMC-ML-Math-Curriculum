@@ -1,6 +1,6 @@
 import importlib
 
-from olympiad_data.traces.tools import (
+from mmc.traces.tools import (
     VerificationStatus,
     bounded_counterexample_search,
     crt_compatibility,

@@ -20,8 +20,8 @@ frontier was touched (band 26, 18.6, 23.7, 25.x remain frozen and untouched).
 
 ## Files
 
-- `src/olympiad_data/generators/proof_verbs.py` — all 9 generators (new file).
-- `src/olympiad_data/generators/trace_dsl.py` — additive: registers
+- `src/mmc/generators/proof_verbs.py` — all 9 generators (new file).
+- `src/mmc/generators/trace_dsl.py` — additive: registers
   `assume`/`contra`/`fix`/`induct_on`/`base_case`/`ind_hyp`/`ind_step` via
   `register_op`, plus `Trace._validate_verb_layer` (called once from
   `build()`), which enforces the cross-line coupling the docs specify:
@@ -30,18 +30,18 @@ frontier was touched (band 26, 18.6, 23.7, 25.x remain frozen and untouched).
   residue-completeness for `case:` inside a `fix:` scope; induct_on ordering.
   Fires ONLY when a trace emits these ops — the other 1088 pre-existing
   stages are unaffected (confirmed: `test_trace_dsl.py` 16/16 still pass).
-- `src/olympiad_data/traces/strategy.py` — **not originally in scope, required**.
+- `src/mmc/traces/strategy.py` — **not originally in scope, required**.
   A SECOND, independent op whitelist (`STRATEGY_DSL_PREFIXES`) gates
   certification via `verify_strategy_trace`; without adding the 7 new
   prefixes there, every stage certified at C0 regardless of correctness
   (`trace_report.valid` was always False). Added additively, same comment
   style as the existing "Canonical trace_dsl.py core ops" block.
-- `src/olympiad_data/certification/oracles/proof_verbs.py` — new oracle
+- `src/mmc/certification/oracles/proof_verbs.py` — new oracle
   module, one handler per family, all recomputing from `cert_payload`
   (never from `problem.answer`, never from the rendered trace text).
   Registered in `certification/oracles/__init__.py`'s `run_domain_oracles`
   import list.
-- `src/olympiad_data/curriculum/stages.py` — 9 new `_add_olympiad_substage`
+- `src/mmc/curriculum/stages.py` — 9 new `_add_olympiad_substage`
   calls (explicit `min_steps`/`max_steps`, not the 8/12 default used by the
   surrounding loop, since these traces run 10-19 lines).
 - `configs/runs/stage29_40_post_imo_bundled.yaml` — new
@@ -135,7 +135,7 @@ frontier was touched (band 26, 18.6, 23.7, 25.x remain frozen and untouched).
 
 ## Certification
 
-`build_certification_report(problem, policy="olympiad_certified")` over 80
+`build_certification_report(problem, policy="curriculum_certified")` over 80
 seeds/stage → **C2_PROOF_LEAF, 720/720 accepted, 0 failures.**
 Corrupted-answer refutation, one seed/stage → **9/9 REFUTED**
 (`tests/certification/test_proof_verbs_oracles.py::TestOracleRefutesCorruption`).

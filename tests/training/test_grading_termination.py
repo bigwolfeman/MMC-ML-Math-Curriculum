@@ -4,9 +4,9 @@ import pytest
 import torch
 from torch import nn
 
-from olympiad_data.training.grading import compute_aime_accuracy
-from olympiad_data.training.teacher_forcing import TrainingBatch
-from train_olympiad import compute_aime_accuracy_batch
+from mmc.training.grading import compute_aime_accuracy
+from mmc.training.teacher_forcing import TrainingBatch
+from train_mmc import compute_aime_accuracy_batch
 
 
 class _TerminationTokenizer:

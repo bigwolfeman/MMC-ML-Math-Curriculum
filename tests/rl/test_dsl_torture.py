@@ -10,11 +10,11 @@ import pytest
 import torch
 import yaml
 
-import olympiad_data.rl  # noqa: F401 - imports standard rollout registrations
-from olympiad_data.rl.compiler import RolloutGraphCompiler
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.loss import build_grpo_rollout_batch
-from olympiad_data.rl.rollout import (
+import mmc.rl  # noqa: F401 - imports standard rollout registrations
+from mmc.rl.compiler import RolloutGraphCompiler
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.loss import build_grpo_rollout_batch
+from mmc.rl.rollout import (
     ParseResult,
     PolicyOutput,
     RolloutExecutor,
@@ -23,8 +23,8 @@ from olympiad_data.rl.rollout import (
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.run_config import load_rl_run_config
-from olympiad_data.rl.schema import (
+from mmc.rl.run_config import load_rl_run_config
+from mmc.rl.schema import (
     AllPredicate,
     Artifact,
     ArtifactExistsPredicate,
@@ -56,10 +56,10 @@ from olympiad_data.rl.schema import (
     VerifierPhaseSpec,
     Visibility,
 )
-from olympiad_data.rl.security import stable_json_dumps
-from olympiad_data.rl.selection import load_rl_selection
-from olympiad_data.rl.telemetry import extract_events
-from olympiad_data.rl.trainer import (
+from mmc.rl.security import stable_json_dumps
+from mmc.rl.selection import load_rl_selection
+from mmc.rl.telemetry import extract_events
+from mmc.rl.trainer import (
     RLTrainingConfig,
     compute_selected_token_logprobs,
     run_rl_optimizer_step,

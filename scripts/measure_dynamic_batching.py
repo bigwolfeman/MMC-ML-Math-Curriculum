@@ -12,7 +12,7 @@ so a hole in the distribution is visible instead of silent.
 ``simulate`` replays a pooled length stream (stage uniform, then a measured
 length uniform, plus an optional tail of 512-900 token records) through three
 policies: fixed batch size, the token-budget planner in
-``olympiad_data.datasets.batching``, and first-fit-decreasing packing. It
+``mmc.datasets.batching``, and first-fit-decreasing packing. It
 prints one row per policy.
 
 Usage:
@@ -46,16 +46,16 @@ def _hold_machine_lock():
     """Share the trace-design sampler lock so CPU-heavy samplers never overlap."""
     import fcntl
 
-    handle = open("/tmp/olympiad-trace-design-sampler.lock", "w")
+    handle = open("/tmp/mmc-trace-design-sampler.lock", "w")
     fcntl.flock(handle, fcntl.LOCK_EX)
     return handle
 
 
 def collect(seeds: int, difficulty: float, out: Path) -> None:
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.language import create_spinner
-    from olympiad_data.vocab import build_augmented_tokenizer
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.language import create_spinner
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer(tokenizer_name=TOKENIZER, verbose=False)
     tokenizer.add_special_tokens(
@@ -137,7 +137,7 @@ def simulate_fixed(stream: np.ndarray, batch_size: int, quantum: int) -> dict:
 def simulate_budget(stream: np.ndarray, budget: int, window: int, quantum: int,
                     min_fill: float, multiple: int, seed: int) -> dict:
     """Drive the real WindowedTokenBudgetBatcher over the stream."""
-    from olympiad_data.datasets.batching import DynamicBatchingConfig, WindowedTokenBudgetBatcher
+    from mmc.datasets.batching import DynamicBatchingConfig, WindowedTokenBudgetBatcher
 
     config = DynamicBatchingConfig(enabled=True, max_tokens=budget, window_records=window,
                                    length_quantum=quantum, min_fill=min_fill,

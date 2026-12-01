@@ -4,8 +4,8 @@ import random
 
 import pytest
 
-from olympiad_data.certification import certify_problem
-from olympiad_data.generators.algebra.pre_algebra import (
+from mmc.certification import certify_problem
+from mmc.generators.algebra.pre_algebra import (
     AlgDistribLgGenerator,
     AlgDistribSmGenerator,
 )
@@ -63,7 +63,7 @@ def test_distribution_sweep_has_no_repeated_trace_lines(generator_cls) -> None:
         certify_problem(
             problem,
             required_level=None,
-            policy="olympiad_certified",
+            policy="curriculum_certified",
         )
 
 

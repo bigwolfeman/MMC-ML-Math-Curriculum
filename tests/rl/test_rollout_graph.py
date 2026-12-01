@@ -4,10 +4,10 @@ from dataclasses import replace
 
 import pytest
 
-import olympiad_data.rl  # noqa: F401 - imports standard rollout registrations
-from olympiad_data.rl.compiler import RolloutGraphCompiler
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.rollout import (
+import mmc.rl  # noqa: F401 - imports standard rollout registrations
+from mmc.rl.compiler import RolloutGraphCompiler
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.rollout import (
     PolicyOutput,
     math_answer_parser,
     reflection_text_parser,
@@ -17,7 +17,7 @@ from olympiad_data.rl.rollout import (
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.schema import (
+from mmc.rl.schema import (
     AllPredicate,
     CreditRouteSpec,
     CreditTargetSpec,

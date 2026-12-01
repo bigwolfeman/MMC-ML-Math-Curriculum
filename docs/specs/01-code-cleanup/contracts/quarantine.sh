@@ -27,7 +27,7 @@ for src in "${!MAP[@]}"; do
   [ -d "$src" ] && mv "$src" "${MAP[$src]}"
 done
 
-if $PY -c "import sys; sys.path.insert(0,'src'); import models, train_olympiad, olympiad_data.training, olympiad_data.rl"; then
+if $PY -c "import sys; sys.path.insert(0,'src'); import models, train_mmc, mmc.training, mmc.rl"; then
   echo "G-quarantine: core imports with ${#MAP[@]} packages removed: PASS"
 else
   echo "G-quarantine: FAILED (exit $?)"

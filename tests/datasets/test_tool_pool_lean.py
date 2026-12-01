@@ -21,9 +21,9 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.core.record_format import RecordFormatConfig
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
-from olympiad_data.datasets.tool_variants import ToolRecordPool
+from mmc.core.record_format import RecordFormatConfig
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.datasets.tool_variants import ToolRecordPool
 
 POOL = Path(__file__).parent / "fixtures" / "tool_pool_lean"
 SMOLLM2 = "HuggingFaceTB/SmolLM2-135M"
@@ -31,7 +31,7 @@ SMOLLM2 = "HuggingFaceTB/SmolLM2-135M"
 
 @functools.lru_cache(maxsize=None)
 def think_tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     return build_augmented_tokenizer(
         tokenizer_name=SMOLLM2, record_format=RecordFormatConfig(mode="think_boxed"), local_files_only=True
@@ -87,8 +87,8 @@ def test_each_lean_row_masks_exactly_the_tokens_of_its_answer_spans(pool):
 
 
 def test_a_training_batch_carries_the_lean_rows_mask(pool):
-    from olympiad_data.datasets import shard_manager as sm
-    from olympiad_data.language import create_spinner
+    from mmc.datasets import shard_manager as sm
+    from mmc.language import create_spinner
 
     tokenizer, formatter = think_tokenizer()
     by_ids = {tuple(r.input_ids.tolist()): r for st in pool.stages() for r in pool.rows(st)}

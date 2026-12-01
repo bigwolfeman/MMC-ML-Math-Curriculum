@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Tests for olympiad_data.runs.executor
+Tests for mmc.runs.executor
 
 Tests:
 - ExecutionState serialization/deserialization
@@ -19,7 +19,7 @@ import json
 import pytest
 from pathlib import Path
 
-from olympiad_data.runs import (
+from mmc.runs import (
     RunConfig,
     StageSpec,
     CompletionCriteria,
@@ -120,8 +120,8 @@ def test_execution_state_load_nonexistent():
 
 def test_stage_context_creation():
     """Test StageContext creation."""
-    from olympiad_data.runs.completion import create_tracker
-    from olympiad_data.runs.checkpointing import CheckpointManager
+    from mmc.runs.completion import create_tracker
+    from mmc.runs.checkpointing import CheckpointManager
 
     stage_spec = StageSpec(
         stage_id="2.1",
@@ -150,8 +150,8 @@ def test_stage_context_creation():
 
 def test_stage_context_record_step():
     """Test recording steps in StageContext."""
-    from olympiad_data.runs.completion import create_tracker
-    from olympiad_data.runs.checkpointing import CheckpointManager
+    from mmc.runs.completion import create_tracker
+    from mmc.runs.checkpointing import CheckpointManager
 
     stage_spec = StageSpec(
         stage_id="2.1",
@@ -188,8 +188,8 @@ def test_stage_context_record_step():
 
 def test_stage_context_record_eval():
     """Test recording evaluations in StageContext."""
-    from olympiad_data.runs.completion import create_tracker
-    from olympiad_data.runs.checkpointing import CheckpointManager
+    from mmc.runs.completion import create_tracker
+    from mmc.runs.checkpointing import CheckpointManager
 
     stage_spec = StageSpec(
         stage_id="2.1",
@@ -226,8 +226,8 @@ def test_stage_context_record_eval():
 
 def test_stage_context_should_checkpoint():
     """Test checkpoint timing in StageContext."""
-    from olympiad_data.runs.completion import create_tracker
-    from olympiad_data.runs.checkpointing import CheckpointManager
+    from mmc.runs.completion import create_tracker
+    from mmc.runs.checkpointing import CheckpointManager
 
     stage_spec = StageSpec(
         stage_id="2.1",
@@ -687,8 +687,8 @@ def test_execute_run_with_resume(tmp_path):
 
 def test_stage_context_get_difficulty_default():
     """Legacy fixed difficulty is quarantined to runtime default."""
-    from olympiad_data.runs.completion import create_tracker
-    from olympiad_data.runs.checkpointing import CheckpointManager
+    from mmc.runs.completion import create_tracker
+    from mmc.runs.checkpointing import CheckpointManager
 
     stage_spec = StageSpec(
         stage_id="2.1",
@@ -716,8 +716,8 @@ def test_stage_context_get_difficulty_default():
 
 def test_stage_context_get_difficulty_with_scheduler():
     """Legacy scheduler is quarantined to runtime default."""
-    from olympiad_data.runs.completion import create_tracker
-    from olympiad_data.runs.checkpointing import CheckpointManager, DifficultyScheduler
+    from mmc.runs.completion import create_tracker
+    from mmc.runs.checkpointing import CheckpointManager, DifficultyScheduler
 
     stage_spec = StageSpec(
         stage_id="2.1",

@@ -27,7 +27,7 @@ from fractions import Fraction
 import pytest
 import sympy
 
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 240
 SEED = 4711

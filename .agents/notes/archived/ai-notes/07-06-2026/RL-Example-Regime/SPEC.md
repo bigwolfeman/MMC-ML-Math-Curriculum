@@ -484,7 +484,7 @@ run:
         sample_stages: ["5.1", "5.2", "5.3"]
         eval_stages: ["5.4"]
         require_certification: true
-        certification_policy: olympiad_certified
+        certification_policy: curriculum_certified
         use_z3: true
     counts:
       sample: 8

@@ -6,16 +6,16 @@
 
 ---
 
-## Phase 1: Shared Library Extraction (from train_olympiad.py)
+## Phase 1: Shared Library Extraction (from train_mmc.py)
 
-**Goal:** Extract model-agnostic utilities and curriculum management into `src/training/{shared,curriculum}/`, rewire `train_olympiad.py` to import from them. Zero behavior change.
+**Goal:** Extract model-agnostic utilities and curriculum management into `src/training/{shared,curriculum}/`, rewire `train_mmc.py` to import from them. Zero behavior change.
 
 ### Task 1.1: Extract shared/ utilities
 **Files:** `src/training/shared/{progress,device,config,scheduler,gradient_tools,dummy_data,batch_types}.py`
-**Source:** train_olympiad.py lines as mapped in docs/00-Monolith-Refactor.md
+**Source:** train_mmc.py lines as mapped in docs/00-Monolith-Refactor.md
 **Method:** Copy code into skeleton files, replace originals with imports
 **Risk:** Zero — pure functions with no side effects
-**Validation:** `python src/train_olympiad.py --max-steps 10 --no-wandb --start-stage 0 --batch-size 32` produces identical output
+**Validation:** `python src/train_mmc.py --max-steps 10 --no-wandb --start-stage 0 --batch-size 32` produces identical output
 
 Subtasks:
 - 1.1.1: Fill `shared/config.py` — `load_config()` (lines 1272-1327)
@@ -25,12 +25,12 @@ Subtasks:
 - 1.1.5: Fill `shared/dummy_data.py` — `create_dummy_dataloader()` (lines 1330-1377)
 - 1.1.6: Fill `shared/batch_types.py` — `TrainingBatch` + `DiffusionBatch` dataclasses
 - 1.1.7: Fill `shared/progress.py` — `TrainingProgressBar` class (lines 167-363)
-- 1.1.8: Rewire train_olympiad.py to import from shared/ (replace inline definitions with imports)
+- 1.1.8: Rewire train_mmc.py to import from shared/ (replace inline definitions with imports)
 - 1.1.9: Smoke test — verify 10-step training run matches pre-refactor
 
 ### Task 1.2: Extract shared/checkpointing.py
 **Files:** `src/training/shared/checkpointing.py`
-**Source:** train_olympiad.py lines 2229-2261, 4350-4390
+**Source:** train_mmc.py lines 2229-2261, 4350-4390
 **Risk:** Low — but must preserve backward-compatible checkpoint loading
 **Validation:** Load an existing checkpoint, verify training resumes correctly
 
@@ -38,38 +38,38 @@ Subtasks:
 - 1.2.1: Fill `GracefulKiller` (with `nocheckpoint` + `prompt_for_checkpoint`)
 - 1.2.2: Fill `CheckpointAdapter` protocol + `ARCheckpointAdapter`
 - 1.2.3: Fill `save_training_state()` / `load_training_state()`
-- 1.2.4: Rewire train_olympiad.py checkpoint code to use adapters
+- 1.2.4: Rewire train_mmc.py checkpoint code to use adapters
 - 1.2.5: Test: save checkpoint, kill, resume — verify no state loss
 
 ### Task 1.3: Extract shared/logging.py
 **Files:** `src/training/shared/logging.py`
-**Source:** train_olympiad.py lines 2893-2913, 3834-3992
+**Source:** train_mmc.py lines 2893-2913, 3834-3992
 **Risk:** Low — re-exports existing `init_wandb`, adds new helpers
 **Validation:** WandB dashboard shows identical metric names and structure
 
 Subtasks:
-- 1.3.1: Import and re-export from `olympiad_data.training.wandb_logger`
+- 1.3.1: Import and re-export from `mmc.training.wandb_logger`
 - 1.3.2: Implement `log_base_metrics()`, `log_curriculum_metrics()`, `log_optimizer_metrics()`
-- 1.3.3: Rewire train_olympiad.py WandB logging to use helpers
+- 1.3.3: Rewire train_mmc.py WandB logging to use helpers
 - 1.3.4: Verify WandB output matches pre-refactor
 
 ### Task 1.4: Extract curriculum/ system
 **Files:** `src/training/curriculum/{stages,system,completion,batch_loader}.py`
-**Source:** train_olympiad.py lines as mapped in docs/00-Monolith-Refactor.md
+**Source:** train_mmc.py lines as mapped in docs/00-Monolith-Refactor.md
 **Risk:** Low — these are already somewhat factored
 **Validation:** Curriculum stages load, advance, and graduate correctly
 
 Subtasks:
-- 1.4.1: Fill `curriculum/stages.py` — re-export from `olympiad_data.curriculum`
+- 1.4.1: Fill `curriculum/stages.py` — re-export from `mmc.curriculum`
 - 1.4.2: Fill `curriculum/system.py` — `CurriculumSystem` dataclass + factory (lines 1380-1582)
 - 1.4.3: Fill `curriculum/completion.py` — `create_completion_trackers()` (lines 2181-2227)
 - 1.4.4: Fill `curriculum/batch_loader.py` — `fetch_batch()` unifying 5 branches (lines 3214-3264)
-- 1.4.5: Rewire train_olympiad.py to use extracted curriculum modules
+- 1.4.5: Rewire train_mmc.py to use extracted curriculum modules
 - 1.4.6: Test: run through stage 2.1 → 2.2 graduation
 
 ### Task 1.5: Extract curriculum/graduation.py (consolidation)
 **Files:** `src/training/curriculum/graduation.py`
-**Source:** train_olympiad.py lines 3352-3513 + 4246-4349
+**Source:** train_mmc.py lines 3352-3513 + 4246-4349
 **Risk:** Medium — consolidating two paths with subtle differences
 **Validation:** Both grok-based and legacy graduation paths still trigger correctly
 
@@ -77,19 +77,19 @@ Subtasks:
 - 1.5.1: Implement `GraduationContext` with all 16 fields
 - 1.5.2: Implement `check_and_graduate()` — detect graduation condition
 - 1.5.3: Implement `execute_graduation()` — execute all 12 side effects in order
-- 1.5.4: Replace both graduation paths in train_olympiad.py with single call
+- 1.5.4: Replace both graduation paths in train_mmc.py with single call
 - 1.5.5: Test: run to graduation boundary, verify all side effects fire
 
 ### Task 1.6: Extract optimizer_factory.py
 **Files:** `src/training/optimizer_factory.py`
-**Source:** train_olympiad.py lines 2477-2642, 2953-2994
+**Source:** train_mmc.py lines 2477-2642, 2953-2994
 **Risk:** Low — consolidates 3 duplicate creation sites
 **Validation:** All 4 optimizer types initialize correctly
 
 Subtasks:
 - 1.6.1: Implement `create_optimizer()` supporting AdamW, DeepNested, Trust, Lagrangian
 - 1.6.2: Add `param_fn` for JEPA parameter filtering
-- 1.6.3: Replace all 3 optimizer creation sites in train_olympiad.py
+- 1.6.3: Replace all 3 optimizer creation sites in train_mmc.py
 - 1.6.4: Test: each optimizer type initializes and steps correctly
 
 ### Task 1.7: Integration test
@@ -97,7 +97,7 @@ Subtasks:
 **Validation:** Full 200-step regression test
 
 Subtasks:
-- 1.7.1: Run 200 steps on stage 2.1 with refactored train_olympiad.py
+- 1.7.1: Run 200 steps on stage 2.1 with refactored train_mmc.py
 - 1.7.2: Compare loss curve, metrics, and graduation behavior to pre-refactor baseline
 - 1.7.3: Test checkpoint save/resume
 - 1.7.4: Test Ctrl+C graceful shutdown

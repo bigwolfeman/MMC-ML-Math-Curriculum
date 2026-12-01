@@ -40,7 +40,7 @@ CLUSTERS = {
 
 
 def _head_source(basename: str) -> str:
-    relative = f"src/olympiad_data/generators/{basename}.py"
+    relative = f"src/mmc/generators/{basename}.py"
     return subprocess.run(
         ["git", "show", f"HEAD:{relative}"],
         cwd=REPO, check=True, capture_output=True, text=True,
@@ -48,8 +48,8 @@ def _head_source(basename: str) -> str:
 
 
 def install() -> None:
-    import olympiad_data.generators  # noqa: F401  registers the current builders
-    from olympiad_data.generators import verified_goal_breadth
+    import mmc.generators  # noqa: F401  registers the current builders
+    from mmc.generators import verified_goal_breadth
 
     for basename, roots in CLUSTERS.items():
         module = types.ModuleType(f"_pre_repair_{basename}")

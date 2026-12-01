@@ -1,10 +1,10 @@
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.generators.algebra import olympiad_expansion  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401
+from mmc.generators.algebra import olympiad_expansion  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 PRIORITY_CASES = (

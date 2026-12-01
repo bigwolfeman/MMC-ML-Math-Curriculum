@@ -39,8 +39,8 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 400
 # A copy is positional and systematic. Half the draws sharing one slot is far

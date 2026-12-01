@@ -35,12 +35,12 @@ We have TWO options:
 ## Current State Analysis
 
 ### File Locations
-1. **SUBSTAGE_CONFIGS**: `<repo>/src/olympiad_data/curriculum/stages.py`
+1. **SUBSTAGE_CONFIGS**: `<repo>/src/mmc/curriculum/stages.py`
 2. **LEGACY_STAGE_MAP**: Same file (lines 619-669)
-3. **Generator Configs**: `<repo>/src/olympiad_data/generators/config/arithmetic_stages/other.py`
-4. **Comparison Generators**: `<repo>/src/olympiad_data/generators/arithmetic/comparison_v2.py`
-5. **Mixed Generators**: `<repo>/src/olympiad_data/generators/arithmetic/mixed_v2.py`
-6. **PEMDAS Generators**: `<repo>/src/olympiad_data/generators/arithmetic/mixed.py` (legacy OrderOfOperationsGenerator)
+3. **Generator Configs**: `<repo>/src/mmc/generators/config/arithmetic_stages/other.py`
+4. **Comparison Generators**: `<repo>/src/mmc/generators/arithmetic/comparison_v2.py`
+5. **Mixed Generators**: `<repo>/src/mmc/generators/arithmetic/mixed_v2.py`
+6. **PEMDAS Generators**: `<repo>/src/mmc/generators/arithmetic/mixed.py` (legacy OrderOfOperationsGenerator)
 
 ### Current Stage Definitions (2.14-2.24)
 
@@ -658,7 +658,7 @@ class Comparison2r(ComparisonGenerator):
 
 **Current:**
 ```python
-from olympiad_data.generators.config.arithmetic_stages import (
+from mmc.generators.config.arithmetic_stages import (
     COMPARISON_2O_CONFIG,  # ← DELETE
     COMPARISON_2P_CONFIG,  # ← DELETE
     COMPARISON_2Q_CONFIG,  # ← DELETE
@@ -672,7 +672,7 @@ from olympiad_data.generators.config.arithmetic_stages import (
 
 **New:**
 ```python
-from olympiad_data.generators.config.arithmetic_stages import (
+from mmc.generators.config.arithmetic_stages import (
     COMPARISON_2U_CONFIG,
     COMPARISON_2V_CONFIG,
     COMPARISON_2W_CONFIG,
@@ -716,7 +716,7 @@ __all__ = [
 
 ### 4. Create Mixed All Ops Generators
 
-**New File:** `<repo>/src/olympiad_data/generators/arithmetic/mixed_all_ops_v2.py`
+**New File:** `<repo>/src/mmc/generators/arithmetic/mixed_all_ops_v2.py`
 
 ```python
 """
@@ -729,12 +729,12 @@ Generators:
 
 from __future__ import annotations
 
-from olympiad_data.generators.arithmetic.mixed_v2 import MixedOpsGenerator
-from olympiad_data.generators.config.arithmetic_stages import (
+from mmc.generators.arithmetic.mixed_v2 import MixedOpsGenerator
+from mmc.generators.config.arithmetic_stages import (
     MIXED_ALL_OPS_3DIGIT_CONFIG,
     MIXED_ALL_OPS_4DIGIT_CONFIG,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 __all__ = [
     "MixedAllOps2o",
@@ -772,7 +772,7 @@ class MixedAllOps2p(MixedOpsGenerator):
 
 **Option A: Extend existing OrderOfOperationsGenerator**
 
-Update `<repo>/src/olympiad_data/generators/arithmetic/mixed.py`:
+Update `<repo>/src/mmc/generators/arithmetic/mixed.py`:
 
 ```python
 # Add after existing OrderOfOperationsGenerator class (around line 350+)
@@ -820,7 +820,7 @@ class PEMDAS2t(OrderOfOperationsGenerator):
 
 **Option B: Create new V2 PEMDAS generator** (RECOMMENDED)
 
-Create `<repo>/src/olympiad_data/generators/arithmetic/pemdas_v2.py`:
+Create `<repo>/src/mmc/generators/arithmetic/pemdas_v2.py`:
 
 ```python
 """
@@ -837,16 +837,16 @@ from __future__ import annotations
 
 from typing import Any
 
-from olympiad_data.core.types import Problem
-from olympiad_data.generators.base import ProblemGenerator
-from olympiad_data.generators.config.arithmetic_stages import (
+from mmc.core.types import Problem
+from mmc.generators.base import ProblemGenerator
+from mmc.generators.config.arithmetic_stages import (
     PEMDAS_1_2DIGIT_CONFIG,
     PEMDAS_3_4DIGIT_CONFIG,
     PEMDAS_5_6DIGIT_CONFIG,
     PEMDAS_7_8DIGIT_CONFIG,
 )
-from olympiad_data.generators.config.types import StageConfig
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.config.types import StageConfig
+from mmc.generators.registry import GeneratorRegistry
 
 __all__ = [
     "PEMDASGenerator",
@@ -998,15 +998,15 @@ class PEMDAS2t(PEMDASGenerator):
 
 ### 6. Update Generator Imports
 
-**File:** `<repo>/src/olympiad_data/generators/arithmetic/__init__.py`
+**File:** `<repo>/src/mmc/generators/arithmetic/__init__.py`
 
 Add to imports:
 ```python
-from olympiad_data.generators.arithmetic.mixed_all_ops_v2 import (
+from mmc.generators.arithmetic.mixed_all_ops_v2 import (
     MixedAllOps2o,
     MixedAllOps2p,
 )
-from olympiad_data.generators.arithmetic.pemdas_v2 import (
+from mmc.generators.arithmetic.pemdas_v2 import (
     PEMDAS2q,
     PEMDAS2r,
     PEMDAS2s,
@@ -1032,11 +1032,11 @@ __all__ = [
 ## Summary of Files to Modify
 
 ### Files to Edit
-1. `<repo>/src/olympiad_data/curriculum/stages.py`
+1. `<repo>/src/mmc/curriculum/stages.py`
    - Add deprecation comment to 2.14
    - Update 2.17-2.20 digit ranges and names
 
-2. `<repo>/src/olympiad_data/generators/config/arithmetic_stages/other.py`
+2. `<repo>/src/mmc/generators/config/arithmetic_stages/other.py`
    - Delete COMPARISON_2O/2P/2Q/2R_CONFIG (lines 105-216)
    - Add MIXED_ALL_OPS_3DIGIT_CONFIG
    - Add MIXED_ALL_OPS_4DIGIT_CONFIG
@@ -1046,21 +1046,21 @@ __all__ = [
    - Add PEMDAS_7_8DIGIT_CONFIG
    - Update __all__ exports
 
-3. `<repo>/src/olympiad_data/generators/arithmetic/comparison_v2.py`
+3. `<repo>/src/mmc/generators/arithmetic/comparison_v2.py`
    - Delete Comparison2o/2p/2q/2r classes (lines 458-491)
    - Update imports
    - Update __all__ exports
 
-4. `<repo>/src/olympiad_data/generators/arithmetic/__init__.py`
+4. `<repo>/src/mmc/generators/arithmetic/__init__.py`
    - Add imports for new generators
    - Update __all__ exports
 
 ### Files to Create
-1. `<repo>/src/olympiad_data/generators/arithmetic/mixed_all_ops_v2.py`
+1. `<repo>/src/mmc/generators/arithmetic/mixed_all_ops_v2.py`
    - Create MixedAllOps2o (2.15)
    - Create MixedAllOps2p (2.16)
 
-2. `<repo>/src/olympiad_data/generators/arithmetic/pemdas_v2.py`
+2. `<repo>/src/mmc/generators/arithmetic/pemdas_v2.py`
    - Create PEMDASGenerator base class
    - Create PEMDAS2q (2.17)
    - Create PEMDAS2r (2.18)
@@ -1068,7 +1068,7 @@ __all__ = [
    - Create PEMDAS2t (2.20)
 
 ### Files to Keep Unchanged
-- `<repo>/src/olympiad_data/curriculum/stages.py` (LEGACY_STAGE_MAP section)
+- `<repo>/src/mmc/curriculum/stages.py` (LEGACY_STAGE_MAP section)
 - All 2.21-2.24 definitions (already correct)
 - Comparison generators for 2u-2x (already correct)
 
@@ -1080,23 +1080,23 @@ After implementing changes:
 
 1. **Import Test**
    ```bash
-   python -c "from olympiad_data.generators.config.arithmetic_stages import MIXED_ALL_OPS_3DIGIT_CONFIG, PEMDAS_1_2DIGIT_CONFIG; print('Configs OK')"
+   python -c "from mmc.generators.config.arithmetic_stages import MIXED_ALL_OPS_3DIGIT_CONFIG, PEMDAS_1_2DIGIT_CONFIG; print('Configs OK')"
    ```
 
 2. **Generator Registration Test**
    ```bash
-   python -c "from olympiad_data.generators.arithmetic import MixedAllOps2o, PEMDAS2q; print('Generators OK')"
+   python -c "from mmc.generators.arithmetic import MixedAllOps2o, PEMDAS2q; print('Generators OK')"
    ```
 
 3. **Stage Config Test**
    ```bash
-   python -c "from olympiad_data.curriculum.stages import get_substage_config; print(get_substage_config('2.17').name)"
+   python -c "from mmc.curriculum.stages import get_substage_config; print(get_substage_config('2.17').name)"
    # Should print: "Order of Operations (1-2 digit)"
    ```
 
 4. **Generation Test**
    ```python
-   from olympiad_data.generators.arithmetic import PEMDAS2q
+   from mmc.generators.arithmetic import PEMDAS2q
    import numpy as np
 
    gen = PEMDAS2q()
@@ -1108,7 +1108,7 @@ After implementing changes:
 
 5. **Registry Test**
    ```bash
-   python -c "from olympiad_data.generators.registry import GeneratorRegistry; print('2.17' in [g.stage_id for g in GeneratorRegistry.get_all()])"
+   python -c "from mmc.generators.registry import GeneratorRegistry; print('2.17' in [g.stage_id for g in GeneratorRegistry.get_all()])"
    # Should print: True
    ```
 

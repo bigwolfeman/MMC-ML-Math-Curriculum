@@ -7,10 +7,10 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.core.types import Domain
-from olympiad_data.curriculum.stages import MAX_STAGE, get_stage_config
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.core.types import Domain
+from mmc.curriculum.stages import MAX_STAGE, get_stage_config
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _parse_int_tuple(text: str) -> tuple[int, ...]:

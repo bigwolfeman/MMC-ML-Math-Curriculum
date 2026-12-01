@@ -18,10 +18,10 @@ import random
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.family import TRACES, load_family
-from olympiad_data.tool_records.ops import lean as LL
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.family import TRACES, load_family
+from mmc.tool_records.ops import lean as LL
 
 FAM = load_family([TRACES / "band-22-inequality-fe-proofs/proof-assembly.md"])
 LANES = ("core", "edge", "domain", "equality", "reject", "assembly")

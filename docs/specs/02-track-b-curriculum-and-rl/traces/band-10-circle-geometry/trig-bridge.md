@@ -75,7 +75,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1` (working tree on `a5a25a8`).
 
 ```text
-stage 10.12  generator 0 trig_function_density_10_12  class olympiad_data.generators.geometry.trig_bridge.TrigFunctionDensityGenerator
+stage 10.12  generator 0 trig_function_density_10_12  class mmc.generators.geometry.trig_bridge.TrigFunctionDensityGenerator
 
 ===== seed 1  generator 0 trig_function_density_10_12  lane tan_defined_ratio  tokens 134  answer '√3/3'
 Compute $tan(7π/6)$.
@@ -95,7 +95,7 @@ Compute $tan(7π/6)$.
 ```
 
 ```text
-stage 10.13  generator 0 trig_geometry_applications_10_13  class olympiad_data.generators.geometry.trig_bridge.TrigGeometryApplicationsGenerator
+stage 10.13  generator 0 trig_geometry_applications_10_13  class mmc.generators.geometry.trig_bridge.TrigGeometryApplicationsGenerator
 
 ===== seed 1  generator 0 trig_geometry_applications_10_13  lane chord_length  tokens 117  answer '8'
 $r=8$ and $t=π/3$. Compute chord length $c$.

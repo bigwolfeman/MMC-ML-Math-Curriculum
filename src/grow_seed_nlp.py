@@ -11,8 +11,8 @@ works with this setup before we scale it or add pruning/compaction.
 
 Reuses (all tested):
   - models.morph_seed.vocab_expand.expand_seed_checkpoint  (bit-exact vocab growth)
-  - olympiad_data.datasets.nlp_source.NLPCorpusSource      (OWT stream)
-  - olympiad_data.datasets.curriculum_sampler              (NLP+math mixing)
+  - mmc.datasets.nlp_source.NLPCorpusSource      (OWT stream)
+  - mmc.datasets.curriculum_sampler              (NLP+math mixing)
   - the full-vocab math generate→grade path (extract_answer_from_tags / compute_aime_accuracy)
 """
 
@@ -35,9 +35,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__)))  # src on path
 
 from models import ModelRegistry
 from models.morph_seed.vocab_expand import expand_seed_checkpoint
-from olympiad_data.datasets.nlp_source import NLPCorpusSource
-# Import the same re-exports train_olympiad uses (avoids the two-MaskedTokenizer ambiguity).
-from olympiad_data.datasets import (
+from mmc.datasets.nlp_source import NLPCorpusSource
+# Import the same re-exports train_mmc uses (avoids the two-MaskedTokenizer ambiguity).
+from mmc.datasets import (
     ShardManager,
     ShardConfig,
     CurriculumSampler,
@@ -45,9 +45,9 @@ from olympiad_data.datasets import (
     MaskedTokenizer,
     get_tier_for_stage,
 )
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.language import create_spinner
-from olympiad_data.training.grading import (
+from mmc.core.formatter import ProblemFormatter
+from mmc.language import create_spinner
+from mmc.training.grading import (
     extract_answer_from_tags,
     extract_answer_from_minimal_format,
     compute_aime_accuracy,
@@ -75,7 +75,7 @@ SEED_BUILD_KWARGS: Dict[str, dict] = {
 
 # ── math full-vocab stack (curriculum tokenizer/shards WITHOUT CompactTokenizer) ──
 def build_math_stack(cfg: DictConfig):
-    """Full-vocab tokenizer + ShardManager (mirrors train_olympiad setup, no compact map)."""
+    """Full-vocab tokenizer + ShardManager (mirrors train_mmc setup, no compact map)."""
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

@@ -88,7 +88,7 @@ def parse_args() -> argparse.Namespace:
 
 def enumerate_stage_ids(restrict: List[str] | None) -> List[Any]:
     """All parent stages + non-deprecated substages, in curriculum order."""
-    from olympiad_data.curriculum.stages import (
+    from mmc.curriculum.stages import (
         STAGE_CONFIGS,
         SUBSTAGE_CONFIGS,
         _get_deprecated_stages,
@@ -117,7 +117,7 @@ def _max_var_concat_run() -> int:
     import re
 
     try:
-        import olympiad_data.generators.algebra.formula_substitution as fs
+        import mmc.generators.algebra.formula_substitution as fs
     except Exception:  # formula generators optional in some checkouts
         return 3
     max_run = 0
@@ -152,7 +152,7 @@ def algebra_symbol_token_ids(tokenizer: Any, max_depth: int | None = None) -> se
     of hoping -n is large enough. Batched tokenization keeps it to ~1 min.
     """
     try:
-        from olympiad_data.generators.algebra.formula_bank import VARIABLE_POOL
+        from mmc.generators.algebra.formula_bank import VARIABLE_POOL
     except Exception as exc:  # pragma: no cover - pool must exist; loud if not
         raise RuntimeError(f"cannot import VARIABLE_POOL for force-include: {exc}") from exc
 
@@ -213,10 +213,10 @@ def git_sha() -> str:
 def main() -> int:
     args = parse_args()
 
-    from olympiad_data.datasets.shard_manager import ShardManager, ShardConfig
-    from olympiad_data.language import create_spinner
-    from olympiad_data.core.constants import DEFAULT_GENERATION_DIFFICULTY
-    from olympiad_data.vocab import (
+    from mmc.datasets.shard_manager import ShardManager, ShardConfig
+    from mmc.language import create_spinner
+    from mmc.core.constants import DEFAULT_GENERATION_DIFFICULTY
+    from mmc.vocab import (
         build_augmented_tokenizer,
         build_vocab_map_arrays,
         force_include_token_ids,

@@ -22,14 +22,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets"))
 import _record_format_fixtures as rfx  # noqa: E402
 import _tool_variant_fixtures as tvfx  # noqa: E402
 
-from olympiad_data.core.record_format import RecordFormatConfig  # noqa: E402
-from olympiad_data.core.types import ReasoningStep, SpunProblem  # noqa: E402
-from olympiad_data.datasets.batching import collate_records  # noqa: E402
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler  # noqa: E402
-from olympiad_data.datasets.shard_manager import ShardManager  # noqa: E402
-from olympiad_data.datasets.tool_variants import ToolRecordPool  # noqa: E402
-from olympiad_data.training.answer_weighter import AnswerTokenWeighter  # noqa: E402
-from olympiad_data.training.teacher_forcing import (  # noqa: E402
+from mmc.core.record_format import RecordFormatConfig  # noqa: E402
+from mmc.core.types import ReasoningStep, SpunProblem  # noqa: E402
+from mmc.datasets.batching import collate_records  # noqa: E402
+from mmc.datasets.curriculum_sampler import CurriculumSampler  # noqa: E402
+from mmc.datasets.shard_manager import ShardManager  # noqa: E402
+from mmc.datasets.tool_variants import ToolRecordPool  # noqa: E402
+from mmc.training.answer_weighter import AnswerTokenWeighter  # noqa: E402
+from mmc.training.teacher_forcing import (  # noqa: E402
     TeacherForcingConfig,
     TeacherForcingTrainer,
     TrainingBatch,
@@ -42,7 +42,7 @@ ANSWER_WEIGHT = 10.0
 
 @functools.lru_cache(maxsize=None)
 def _think():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     return build_augmented_tokenizer(
         tokenizer_name=rfx.SMOLLM2, record_format=RecordFormatConfig(mode="think_boxed"), local_files_only=True
@@ -222,7 +222,7 @@ def test_sampler_batches_carry_the_shard_answer_mask():
 def test_gen_em_path_reads_gold_and_generation_from_the_boxed_span():
     """compute_aime_accuracy_batch with a think_boxed batch: gold answers come
     from the last \\boxed{} of the decoded record, not from <|A|> tags."""
-    from train_olympiad import compute_aime_accuracy_batch
+    from train_mmc import compute_aime_accuracy_batch
 
     tokenizer, formatter = _think()
     records = [r for r in _records() if r["channel"] == "dsl"]
@@ -247,8 +247,8 @@ def test_gen_em_path_reads_gold_and_generation_from_the_boxed_span():
 def test_shard_worker_rebuilds_the_think_format_and_matches_the_parent_shard():
     """The parallel warmup worker rebuilds tokenizer and formatter from the
     record_format config; its shard must equal the parent's, answer_mask too."""
-    from olympiad_data.datasets import shard_manager as sm
-    from olympiad_data.language import create_spinner
+    from mmc.datasets import shard_manager as sm
+    from mmc.language import create_spinner
 
     tokenizer, formatter = _think()
     config = sm.ShardConfig(shard_size=24, require_certification=False, certification_manifest=False,
@@ -274,14 +274,14 @@ def test_shard_worker_rebuilds_the_think_format_and_matches_the_parent_shard():
 def test_hydra_tree_flattens_the_record_format_and_weight_keys():
     from hydra import compose, initialize_config_dir
 
-    from olympiad_data.training.hydra_runtime import flatten_training_config, resolved_container
+    from mmc.training.hydra_runtime import flatten_training_config, resolved_container
 
     root = Path(__file__).resolve().parents[2]
 
     def flat(overrides):
         with initialize_config_dir(version_base="1.3", config_dir=str(root / "configs")):
             config = compose(config_name="train/morph_seed_512_math_v2",
-                             overrides=["runtime.output_dir=/tmp/olympiad-record-format-test", *overrides])
+                             overrides=["runtime.output_dir=/tmp/mmc-record-format-test", *overrides])
         return flatten_training_config(resolved_container(config))
 
     default = flat([])

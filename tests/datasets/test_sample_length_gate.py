@@ -17,7 +17,7 @@ These tests fail against that pre-repair behaviour. Each one either
 
 Both shard-generation paths are covered: the certified per-sample path
 (``require_certification=True``, which is the production default per
-``train_olympiad.py``) and the batched non-certified path.
+``train_mmc.py``) and the batched non-certified path.
 """
 from __future__ import annotations
 
@@ -27,9 +27,9 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from olympiad_data.datasets import shard_manager as shard_manager_module
-from olympiad_data.datasets.shard_manager import ShardConfig, ShardManager
-from olympiad_data.datasets.synthetic import (
+from mmc.datasets import shard_manager as shard_manager_module
+from mmc.datasets.shard_manager import ShardConfig, ShardManager
+from mmc.datasets.synthetic import (
     LengthGateTelemetry,
     SampleTooLongError,
     SyntheticMathDataset,
@@ -129,14 +129,14 @@ class _Spinner:
 
 def _install_stage(monkeypatch, generator) -> None:
     """Point the shard path at exactly one stub generator."""
-    from olympiad_data.generators.registry import GeneratorRegistry
+    from mmc.generators.registry import GeneratorRegistry
 
     monkeypatch.setattr(
         GeneratorRegistry,
         "for_stage",
         classmethod(lambda cls, stage, **kw: [generator]),
     )
-    from olympiad_data.datasets import sample_draw
+    from mmc.datasets import sample_draw
 
     monkeypatch.setattr(
         sample_draw,

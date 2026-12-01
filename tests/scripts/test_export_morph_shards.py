@@ -8,11 +8,11 @@ def test_rejected_certification_never_reaches_surface_or_tokenizer(monkeypatch):
         accepted=False,
         achieved_level=SimpleNamespace(value="C0"),
         required_level=SimpleNamespace(value="C1"),
-        policy_name="olympiad_certified",
+        policy_name="curriculum_certified",
         checks=[SimpleNamespace(id="trace_shape", status=SimpleNamespace(value="refuted"))],
     )
     monkeypatch.setattr(
-        "olympiad_data.certification.build_certification_report",
+        "mmc.certification.build_certification_report",
         lambda problem, policy: report,
     )
     problem = SimpleNamespace(problem_type="broken_fixture")
@@ -28,7 +28,7 @@ def test_rejected_certification_never_reaches_surface_or_tokenizer(monkeypatch):
         mx=None,
         mn=None,
         max_seq_len=512,
-        certification_policy="olympiad_certified",
+        certification_policy="curriculum_certified",
     )
 
     assert result["certification_rejected"] is True

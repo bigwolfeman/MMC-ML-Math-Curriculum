@@ -16,8 +16,8 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from olympiad_data.training.answer_weighter import AnswerTokenWeighter
-from olympiad_data.training.teacher_forcing import (
+from mmc.training.answer_weighter import AnswerTokenWeighter
+from mmc.training.teacher_forcing import (
     TeacherForcingConfig,
     TeacherForcingTrainer,
     TrainingBatch,

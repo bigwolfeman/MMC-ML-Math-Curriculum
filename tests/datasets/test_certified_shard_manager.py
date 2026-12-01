@@ -8,8 +8,8 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from olympiad_data.core.types import Domain, Problem, ReasoningStep
-from olympiad_data.datasets.shard_manager import ShardConfig, ShardManager
+from mmc.core.types import Domain, Problem, ReasoningStep
+from mmc.datasets.shard_manager import ShardConfig, ShardManager
 
 
 def _problem(problem_type: str = "certified_shard_probe") -> Problem:
@@ -175,16 +175,16 @@ def test_certified_shard_raises_on_certification_failure_without_tokenizing_or_e
     manager, tokenizer = _manager(tmp_path)
 
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
 
     def reject(problem, *, required_level=None, policy=None):
-        assert policy == "olympiad_certified"
+        assert policy == "curriculum_certified"
         raise RuntimeError("not certified")
 
     monkeypatch.setattr(
-        "olympiad_data.datasets.shard_manager._certify_problem_for_training",
+        "mmc.datasets.shard_manager._certify_problem_for_training",
         reject,
     )
 
@@ -202,12 +202,12 @@ def test_certified_shard_persists_manifest_for_only_accepted_samples(monkeypatch
     accepted_problem_types: list[str] = []
 
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
 
     def accept(problem, *, required_level=None, policy=None):
-        assert policy == "olympiad_certified"
+        assert policy == "curriculum_certified"
         accepted_problem_types.append(problem.problem_type)
         return CertifiedProblem(
             problem=problem,
@@ -227,7 +227,7 @@ def test_certified_shard_persists_manifest_for_only_accepted_samples(monkeypatch
         )
 
     monkeypatch.setattr(
-        "olympiad_data.datasets.shard_manager._certify_problem_for_training",
+        "mmc.datasets.shard_manager._certify_problem_for_training",
         accept,
     )
 
@@ -265,7 +265,7 @@ def test_certified_shard_uses_real_certifier_before_tokenization(monkeypatch, tm
     manager, tokenizer = _manager(tmp_path)
 
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
 
@@ -288,7 +288,7 @@ def test_certified_shard_uses_real_certifier_before_tokenization(monkeypatch, tm
 def test_string_stage_shard_state_regenerates_exact_next_samples(monkeypatch, tmp_path) -> None:
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
 
@@ -299,7 +299,7 @@ def test_string_stage_shard_state_regenerates_exact_next_samples(monkeypatch, tm
         )
 
     monkeypatch.setattr(
-        "olympiad_data.datasets.shard_manager._certify_problem_for_training", accept
+        "mmc.datasets.shard_manager._certify_problem_for_training", accept
     )
     first, _ = _manager(tmp_path / "first", shard_size=8)
     first.warmup(["2.1"], priority_stages=["2.1"])
@@ -342,7 +342,7 @@ def test_lazy_resume_only_regenerates_hot_stage(monkeypatch, tmp_path) -> None:
     """
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
 
@@ -353,7 +353,7 @@ def test_lazy_resume_only_regenerates_hot_stage(monkeypatch, tmp_path) -> None:
         )
 
     monkeypatch.setattr(
-        "olympiad_data.datasets.shard_manager._certify_problem_for_training", accept
+        "mmc.datasets.shard_manager._certify_problem_for_training", accept
     )
 
     stages = ["2.1", "3.1", "4.1"]
@@ -404,7 +404,7 @@ def test_lazy_resume_only_regenerates_hot_stage(monkeypatch, tmp_path) -> None:
 def test_consecutive_generation_epochs_are_fresh_and_reproducible(monkeypatch, tmp_path) -> None:
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     manager = ShardManager(
@@ -432,7 +432,7 @@ def test_consecutive_generation_epochs_are_fresh_and_reproducible(monkeypatch, t
 def test_depletion_regeneration_installs_fresh_epoch(monkeypatch, tmp_path) -> None:
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     manager = ShardManager(
@@ -461,7 +461,7 @@ def test_depletion_regeneration_installs_fresh_epoch(monkeypatch, tmp_path) -> N
 def test_legacy_fixed_shard_state_resumes_as_epoch_zero(monkeypatch, tmp_path) -> None:
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     original = ShardManager(
@@ -498,7 +498,7 @@ def test_legacy_fixed_shard_state_resumes_as_epoch_zero(monkeypatch, tmp_path) -
 def test_resume_preserves_next_epoch_for_an_evicted_stage(monkeypatch, tmp_path) -> None:
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     original = ShardManager(
@@ -537,7 +537,7 @@ def test_resume_preserves_next_epoch_for_an_evicted_stage(monkeypatch, tmp_path)
 def test_shard_cache_enforces_lru_cap(monkeypatch, tmp_path) -> None:
     generator = FixedGenerator(problem_type="lru_fixture")
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     manager = ShardManager(
@@ -563,7 +563,7 @@ def test_shard_cache_enforces_lru_cap(monkeypatch, tmp_path) -> None:
 def test_live_restore_reuses_resident_shard_without_generation(monkeypatch, tmp_path) -> None:
     generator = FixedGenerator(problem_type="live_restore_fixture")
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     manager = ShardManager(
@@ -602,7 +602,7 @@ def test_live_restore_reuses_resident_shard_without_generation(monkeypatch, tmp_
 def test_live_restore_regenerates_only_missing_snapshot_shards(monkeypatch, tmp_path) -> None:
     generator = FixedGenerator(problem_type="partial_live_restore_fixture")
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     manager = ShardManager(
@@ -641,7 +641,7 @@ def test_live_restore_regenerates_only_missing_snapshot_shards(monkeypatch, tmp_
 def test_live_restore_reconstructs_snapshot_epoch_after_regeneration(monkeypatch, tmp_path) -> None:
     generator = SeedEchoGenerator()
     monkeypatch.setattr(
-        "olympiad_data.generators.registry.GeneratorRegistry.for_stage",
+        "mmc.generators.registry.GeneratorRegistry.for_stage",
         lambda stage: [generator],
     )
     manager = ShardManager(

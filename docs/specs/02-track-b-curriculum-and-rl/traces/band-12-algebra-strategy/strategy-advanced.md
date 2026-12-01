@@ -13,7 +13,7 @@ predicate in this file is checked by `lint_records.py`.
 Band 12 repeats the band-7 themes at olympiad strength (hidden factorization,
 substitution, Vieta, symmetric values, parameter cases, conjugates, integer
 roots, reciprocal identities). The tool is Lean (bands 9-30, STYLE §6.1). Each
-op is in `src/olympiad_data/tool_records/ops/lean_algebra.py`; it computes the
+op is in `src/mmc/tool_records/ops/lean_algebra.py`; it computes the
 value from the question's spans and refuses a guess that disagrees
 (`value_disagrees`), then writes the statement and the proof a Mathlib user
 writes for the method the question names.
@@ -31,7 +31,7 @@ writes for the method the question names.
 | 12.7 | Root constraints | `polynomial_root_constraints_12_7` | 3 | the integer roots of a monic cubic, or its roots with multiplicity |
 | 12.8 | Identity construction | `identity_construction_12_8` | 2 | x² + 1/x² or x³ + 1/x³ from x + 1/x |
 
-The module is `src/olympiad_data/generators/algebra/strategy_advanced.py`.
+The module is `src/mmc/generators/algebra/strategy_advanced.py`.
 Each substage registers one generator (`GeneratorRegistry.for_stage`, checked
 2026-10-08), so the rows below are every lane the tool path draws (STYLE §6.5).
 

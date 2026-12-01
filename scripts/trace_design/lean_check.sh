@@ -6,7 +6,7 @@
 #
 # body.lean holds exactly what a model writes inside <|tool|>lean. If its
 # first non-blank line is an `import`, it runs as written (records carry their
-# own imports). Otherwise the pinned header (lean/OlympiadLean/Header.lean) is
+# own imports). Otherwise the pinned header (lean/MMCLean/Header.lean) is
 # prepended, for scratch exploration only. `#print axioms` is appended for
 # every `theorem`/`lemma` name found, so the output shows the axioms verifier
 # rule 3 inspects.
@@ -25,7 +25,7 @@
 set -euo pipefail
 
 repo=$(cd "$(dirname "$0")/../.." && pwd)
-host=${OLYMPIAD_LEAN_HOST:-lean-host}
+host=${MMC_LEAN_HOST:-lean-host}
 remote_proj=/mnt/bigdata/olympiad/lean
 
 if [[ ${1:-} == --env ]]; then
@@ -47,22 +47,22 @@ trap 'rm -f "$tmp"' EXIT
 if grep -m1 -v '^[[:space:]]*$' "$body" | grep -q '^import '; then
     cat "$body" > "$tmp"
 else
-    cat "$repo/lean/OlympiadLean/Header.lean" "$body" > "$tmp"
+    cat "$repo/lean/MMCLean/Header.lean" "$body" > "$tmp"
 fi
 printf '\n' >> "$tmp"
 grep -oE '^\s*(theorem|lemma)\s+[^ :({[]+' "$body" | awk '{print $2}' | while read -r name; do
     printf '#print axioms %s\n' "$name" >> "$tmp"
 done
 
-remote_file=/tmp/olympiad-lean-check/$(date +%s%N)-$$.lean
-ssh -o ConnectTimeout=15 "$host" "mkdir -p /tmp/olympiad-lean-check && cat > $remote_file" < "$tmp"
+remote_file=/tmp/mmc-lean-check/$(date +%s%N)-$$.lean
+ssh -o ConnectTimeout=15 "$host" "mkdir -p /tmp/mmc-lean-check && cat > $remote_file" < "$tmp"
 ssh -o ConnectTimeout=15 "$host" "bash -s" <<EOF
 export ELAN_HOME=/mnt/bigdata/lean/elan PATH=/mnt/bigdata/lean/elan/bin:\$PATH
 cd $remote_proj
 got=0
 while [ \$got = 0 ]; do
     for slot in 0 1 2 3; do
-        exec 9>/tmp/olympiad-lean-check/slot\$slot.lock
+        exec 9>/tmp/mmc-lean-check/slot\$slot.lock
         if flock -n 9; then got=1; break; fi
         exec 9>&-
     done

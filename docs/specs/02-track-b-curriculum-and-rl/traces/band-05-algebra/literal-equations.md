@@ -21,7 +21,7 @@ draw from 68 (Latin and Greek), so no fixed template could state them.
 
 ## 1. Substages covered
 
-All five substages of `src/olympiad_data/generators/algebra/literal_equations.py`.
+All five substages of `src/mmc/generators/algebra/literal_equations.py`.
 
 | id | name | generator | how it differs from the others |
 |---|---|---|---|

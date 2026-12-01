@@ -54,8 +54,8 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 # Seeds are fixed so a failure is reproducible, but detection itself is
 # probabilistic for offenders whose non-determinism is confined to one lane:

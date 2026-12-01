@@ -18,7 +18,7 @@ The harness is validated by (a) gold-answer parse self-checks and (b) non-degene
 inspection printed at the end.
 
 Run (AFTER training/SFT, on the freed GPU):
-  OLYMPIAD_REPO=$PWD PYTHONPATH=<MORPH> \
+  MMC_REPO=$PWD PYTHONPATH=<MORPH> \
     python scripts/eval_general_benchmarks.py \
       --ckpt <MORPH>/checkpoints/morph/<run>/step_N.pt \
       --config scripts/eval_configs/d512_math_seed.py \
@@ -355,7 +355,7 @@ def main() -> int:
         return 1
 
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     device = torch.device(args.device)
     cfg_mod = load_config_module(args.config)

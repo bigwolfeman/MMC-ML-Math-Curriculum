@@ -12,7 +12,7 @@
 
 ## What Was Built
 
-### 1. Core Module: `src/olympiad_data/runs/checkpointing.py` (394 lines)
+### 1. Core Module: `src/mmc/runs/checkpointing.py` (394 lines)
 
 Comprehensive checkpoint management and difficulty scheduling implementation:
 
@@ -82,8 +82,8 @@ Modified:
   .gitignore                              (2 lines changed)
 
 New files:
-  src/olympiad_data/runs/checkpointing.py (394 lines)
-  src/olympiad_data/runs/schema.py        (1007 lines, copied from master)
+  src/mmc/runs/checkpointing.py (394 lines)
+  src/mmc/runs/schema.py        (1007 lines, copied from master)
   tests/runs/test_checkpointing.py        (648 lines)
 ```
 

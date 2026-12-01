@@ -24,11 +24,11 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_breadth_b_pins.json").read_text())
 FILE = "band-76-79-breadth/verified-goal-breadth.md"
@@ -43,7 +43,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -310,7 +310,7 @@ def test_the_oracle_covers_every_record_lane(fam):
 def test_each_lane_accepts_the_answer_the_other_route_computes(drawer, fam, stage):
     """On the first 40 kept draws of seeds 1-400, plus every draw of an outcome the first 40 miss, sympy's answer is
     the DSL answer, and the lane builds the same record for both."""
-    from olympiad_data.tool_records import admission as AD
+    from mmc.tool_records import admission as AD
 
     (lane,) = [name for st, name in fam.blocks if st == stage]
     block = _lane(fam, stage, lane)

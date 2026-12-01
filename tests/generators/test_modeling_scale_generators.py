@@ -4,11 +4,11 @@ from decimal import Decimal, localcontext
 
 import pytest
 
-from olympiad_data.certification import certify_problem
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem
-from olympiad_data.generators.algebra import modeling_scale  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.certification import certify_problem
+from mmc.core.types import Domain
+from mmc.generators.base import Problem
+from mmc.generators.algebra import modeling_scale  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _max_decimal_places(problem) -> int:
@@ -261,10 +261,10 @@ def test_the_widest_6_22_5_sample_still_fits_512_tokens():
     """
 
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language.banks import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language.banks import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")
     tokenizer.add_special_tokens(create_special_tokens_dict())

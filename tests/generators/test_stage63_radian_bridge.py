@@ -4,12 +4,12 @@ import random
 import re
 from fractions import Fraction
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.core.types import Domain
-from olympiad_data.curriculum.stages import get_stage_config, get_substages
-from olympiad_data.generators.geometry import radian_bridge
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
+import mmc.generators  # noqa: F401
+from mmc.core.types import Domain
+from mmc.curriculum.stages import get_stage_config, get_substages
+from mmc.generators.geometry import radian_bridge
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
 
 
 DECIMAL_RE = re.compile(r"\d+\.\d+")

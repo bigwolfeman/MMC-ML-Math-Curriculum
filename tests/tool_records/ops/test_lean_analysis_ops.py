@@ -26,12 +26,12 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_analysis as LA  # noqa: F401  (registers the ops until ops/lean.py imports it)
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_analysis as LA  # noqa: F401  (registers the ops until ops/lean.py imports it)
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_analysis_pins.json").read_text())
 DIRS = ("band-32-linear-algebra", "band-65-66-optimization", "band-71-84-siblings")

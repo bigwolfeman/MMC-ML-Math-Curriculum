@@ -57,7 +57,7 @@ Python.
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds …` (the SmolLM2 counts it prints). The largest DSL records of seeds 1-400 are 182 (8.8), 319 (8.9, a `square_congruence` table at m = 24), 175 (8.10) and 183 (8.11) SmolLM2 tokens; 179, 303, 172 and 179 under the d512 StarCoder2 tokenizer (§11).
 
 ```text
-stage 8.8  generator boundary_residue_linear_8_8  class olympiad_data.generators.beside_siblings.number_theory_08.BoundaryResidueLinearGenerator
+stage 8.8  generator boundary_residue_linear_8_8  class mmc.generators.beside_siblings.number_theory_08.BoundaryResidueLinearGenerator
 
 ===== seed 1  tokens 154  answer '40'
 If $n \equiv 57 \pmod{58}$, find $n^2+19n \pmod{58}$.
@@ -87,7 +87,7 @@ If $n \equiv 999 \pmod{1,000}$, find $n^2+12n \pmod{1,000}$.
 ```
 
 ```text
-stage 8.9  generator integer_solvability_8_9  class olympiad_data.generators.beside_siblings.number_theory_08.IntegerSolvabilityGenerator
+stage 8.9  generator integer_solvability_8_9  class mmc.generators.beside_siblings.number_theory_08.IntegerSolvabilityGenerator
 
 ===== seed 1  tokens 155  answer 'no solution'
 Decide whether $x^2\equiv 5\pmod{7}$ has an integer solution.
@@ -150,7 +150,7 @@ no solution
 ```
 
 ```text
-stage 8.10  generator candidate_class_8_10  class olympiad_data.generators.beside_siblings.number_theory_08.CandidateClassGenerator
+stage 8.10  generator candidate_class_8_10  class mmc.generators.beside_siblings.number_theory_08.CandidateClassGenerator
 
 ===== seed 1  tokens 130  answer 'no'
 Is $10\mid 6(n-2)$ true for every $n\equiv 9\pmod{10}$?
@@ -180,7 +180,7 @@ yes
 ```
 
 ```text
-stage 8.11  generator euclid_param_check_8_11  class olympiad_data.generators.beside_siblings.number_theory_08.EuclidParamCheckGenerator
+stage 8.11  generator euclid_param_check_8_11  class mmc.generators.beside_siblings.number_theory_08.EuclidParamCheckGenerator
 
 ===== seed 1  tokens 118  answer 'not primitive'
 Do Euclid parameters $m=6, n=3$ produce a primitive triple?

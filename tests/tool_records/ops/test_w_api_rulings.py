@@ -15,11 +15,11 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import api_surface as API
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
+from mmc.tool_records import api_surface as API
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
 
 from op_draws import op_lane
 

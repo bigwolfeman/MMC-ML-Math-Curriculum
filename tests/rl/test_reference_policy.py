@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from olympiad_data.rl.reference_policy import (
+from mmc.rl.reference_policy import (
     assert_reference_policy_frozen,
     compute_reference_token_distribution_kl,
     compute_selected_token_kl,

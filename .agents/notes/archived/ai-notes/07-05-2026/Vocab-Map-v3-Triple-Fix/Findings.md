@@ -68,7 +68,7 @@ token above the first inserted id. Instead: full-id scatter via
 ## Resume
 Config now points at v3. Resume from the migrated ckpt at the crash stage:
 ```
-./.venv/bin/python src/train_olympiad.py --run morph_math \
+./.venv/bin/python src/train_mmc.py --run morph_math \
   --config configs/morph_seed_512_math.yaml --model morph_seed \
   --eval-every 400 --sample-every 800 --no-professor-forcing --no-lookback 1 \
   --resume checkpoints/morph_seed_512_math/final_step_617209_v3map.pt \

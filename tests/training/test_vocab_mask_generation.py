@@ -16,7 +16,7 @@ from torch import nn
 
 from models.base import apply_vocab_mask
 from models.hf_causal_lm.wrapper import create_hf_causal_lm
-from train_olympiad import _canvas_greedy_generate, _per_length_greedy_generate, _simple_generate
+from train_mmc import _canvas_greedy_generate, _per_length_greedy_generate, _simple_generate
 
 VOCAB = 100
 EOS = 0

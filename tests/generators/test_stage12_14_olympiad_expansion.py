@@ -1,10 +1,10 @@
 import random
 import re
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.algebra import olympiad_expansion  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.core.types import Domain
+from mmc.generators.algebra import olympiad_expansion  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 STAGE12_14_GENERATORS = {
@@ -144,7 +144,7 @@ def test_stage12_14_edge_and_legality_markers_surface():
 def test_stage14_expansion_answers_computed_and_certified():
     """14.9-16 rewrite: each stage EXECUTES its own surface (no shared +marker
     liturgy) with a computed, C2-certifiable answer that varies with the data."""
-    from olympiad_data.certification import CertificationLevel, build_certification_report
+    from mmc.certification import CertificationLevel, build_certification_report
 
     fe_exp = {
         "14.9": "substitution_dependency_graph_14_9",
@@ -208,7 +208,7 @@ def test_stage13_expansion_answers_are_computed_not_lane_constants():
 def test_stage13_expansion_certifies_c2_and_refutes_wrong_answer():
     from dataclasses import replace
 
-    from olympiad_data.certification import CertificationLevel, build_certification_report
+    from mmc.certification import CertificationLevel, build_certification_report
 
     for stage_id, name in _INEQ_EXPANSION.items():
         gen = GeneratorRegistry.get(name)

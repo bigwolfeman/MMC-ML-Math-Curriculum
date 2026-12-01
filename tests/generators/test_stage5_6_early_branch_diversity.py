@@ -1,7 +1,7 @@
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 FORBIDDEN_TRACE_MARKERS = (

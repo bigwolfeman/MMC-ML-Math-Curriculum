@@ -39,8 +39,8 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 400
 
@@ -366,10 +366,10 @@ def test_widened_instances_stay_inside_the_token_ceiling(stage):
     427 of 512 because it prints the whole DP row; 43.3 is 402.
     """
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     try:
         tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

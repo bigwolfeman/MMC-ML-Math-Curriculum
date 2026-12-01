@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import api_surface as A
+from mmc.tool_records import api_surface as A
 
 
 @pytest.fixture(scope="module")

@@ -1,6 +1,6 @@
 import pytest
 
-from olympiad_data.certification.coverage import audit_certification_coverage
+from mmc.certification.coverage import audit_certification_coverage
 
 
 def test_coverage_gate_accepts_repaired_stages_and_reports_exact_count():

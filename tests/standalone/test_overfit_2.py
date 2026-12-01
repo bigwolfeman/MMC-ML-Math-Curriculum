@@ -6,9 +6,9 @@ Tests all key components without requiring torch or full training setup.
 import sys
 sys.path.insert(0, 'src')
 
-from olympiad_data.curriculum.fixed_dataset import get_fixed_dataset, OVERFIT_2_PROBLEMS
-from olympiad_data.curriculum.stages import get_stage_config
-from olympiad_data.curriculum.state import CurriculumState, get_next_stage
+from mmc.curriculum.fixed_dataset import get_fixed_dataset, OVERFIT_2_PROBLEMS
+from mmc.curriculum.stages import get_stage_config
+from mmc.curriculum.state import CurriculumState, get_next_stage
 
 
 def test_fixed_dataset():
@@ -152,7 +152,7 @@ def main():
         print("The overfit-2 stage is ready to use!")
         print()
         print("To train:")
-        print("  python src/train_olympiad.py \\")
+        print("  python src/train_mmc.py \\")
         print("    --start-stage overfit-2 \\")
         print("    --batch-size 32 \\")
         print("    --max-seq-len 128")

@@ -151,7 +151,7 @@ lanes remain. Counts are measured at `5186f22` (2026-10-06).
 
 An op is one typed entry of the op registry.
 
-- **A Python op** (`src/olympiad_data/tool_records/ops/registry.py`, `Op`,
+- **A Python op** (`src/mmc/tool_records/ops/registry.py`, `Op`,
   `@register`) has a name, typed parameters (`Expr`, `Eq`, `Symbol`, `Int`,
   `Rational`, `Structure`, `Formula`, ...), a result type, one or more
   **emitters** (each one honest program shape: it returns statements and a

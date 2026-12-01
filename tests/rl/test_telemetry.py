@@ -2,17 +2,17 @@ from __future__ import annotations
 
 import json
 
-import olympiad_data.rl  # noqa: F401 - imports standard rollout registrations
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.rollout import (
+import mmc.rl  # noqa: F401 - imports standard rollout registrations
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.rollout import (
     RolloutExecutor,
     RolloutTask,
     ScriptedPolicyRuntime,
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.schema import TerminalStatus
-from olympiad_data.rl.telemetry import (
+from mmc.rl.schema import TerminalStatus
+from mmc.rl.telemetry import (
     AdaptationActionKind,
     EmaReducer,
     JsonlTelemetrySink,

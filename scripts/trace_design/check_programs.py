@@ -100,9 +100,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from olympiad_data.tool_records import api_surface as AS  # noqa: E402
-from olympiad_data.tool_records import comparator as C  # noqa: E402
-from olympiad_data.tool_records.canon_printer import canonical_python  # noqa: E402
+from mmc.tool_records import api_surface as AS  # noqa: E402
+from mmc.tool_records import comparator as C  # noqa: E402
+from mmc.tool_records.canon_printer import canonical_python  # noqa: E402
 
 MODULE_ROOTS = ("sympy.", "math.", "itertools.", "fractions.")
 # Calls the all-calls no-op test (family, admission) does not unwrap, with the reason.
@@ -181,7 +181,7 @@ def import_problem(tree: ast.AST) -> str | None:
 # The no-op steps (N-45) and how a question writes one: one home, shared with the compiler, which folds them out
 # of every op program (`tool_records.noop_steps`). What this checker still finds is a raw template's step or a
 # product with 0, which the compiler does not fold (the other factor would stop reaching the program).
-from olympiad_data.tool_records.noop_steps import dead_steps, question_writes_step, unit_literal  # noqa: E402,F401
+from mmc.tool_records.noop_steps import dead_steps, question_writes_step, unit_literal  # noqa: E402,F401
 
 
 def _negative_by_form(node: ast.AST) -> bool:
@@ -364,7 +364,7 @@ def check_items(items: list, workers: int = 2) -> list:
     """Every finding of every item: static checks, then one sandbox run of
     each statically clean program, then the no-op runs of each program that
     printed the answer in its form."""
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     findings, runnable = [], []
     for it in items:
@@ -422,8 +422,8 @@ def _wording(fam, stage: str, lane: str) -> frozenset:
 
 
 def family_items(paths: list) -> list:
-    from olympiad_data.tool_records import family as F
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import family as F
+    from mmc.tool_records import lane_spec as LS
 
     fam = F.load_family()
     items = []
@@ -444,7 +444,7 @@ def family_items(paths: list) -> list:
 
 
 def admission_items(dirs: list, stages: set | None, sample: int, shuffle_seed: int) -> list:
-    from olympiad_data.tool_records import family as F
+    from mmc.tool_records import family as F
 
     fam = F.load_family()
     rows = []
@@ -509,8 +509,8 @@ def draft_items(drafts: list) -> tuple:
             q, a = d["question"], d["answer"]
         else:
             if drawer is None:
-                from olympiad_data.tool_records.draw import Drawer
-                from olympiad_data.tool_records.family import load_family
+                from mmc.tool_records.draw import Drawer
+                from mmc.tool_records.family import load_family
 
                 drawer, fam = Drawer(), load_family()
             dr = drawer.draw_lane(str(d["stage"]), d["lane"], int(d["seed"]))
@@ -534,7 +534,7 @@ def host_problem(drawer, fam, cache: dict, stage: str, lane: str) -> str | None:
     """Why a (stage, lane) cannot host a Python draft, or None: its coverage
     row rules Python out, or its answer is constant on seeds 1-30 and no other
     lane of the stage shares its question template with another answer."""
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import lane_spec as LS
 
     py = fam.coverage_rows.get((stage, lane), {}).get("python")
     if py is not None and py.status in ("none", "beside"):

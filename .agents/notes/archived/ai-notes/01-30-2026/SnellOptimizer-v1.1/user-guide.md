@@ -13,7 +13,7 @@ The SnellOptimizer treats the loss landscape as an **optical medium** with spati
 ### SnellOptimizer v1.1 (Recommended)
 
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-ema-window 50 \
     --snell-n-mode learned \
@@ -25,7 +25,7 @@ python src/train_olympiad.py \
 ### SnellOptimizer v1.0 (Legacy)
 
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v1 \
     --snell-n-mode hybrid \
     --snell-strength 0.5 \
@@ -166,7 +166,7 @@ If true, we can use alignment (cosine similarity of gradient direction over time
 Enable the alignment diagnostic to **validate this hypothesis before implementing TrustOptimizer**:
 
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-alignment-diagnostic \
     --snell-diagnostic-k-percent 0.1 \
@@ -266,20 +266,20 @@ If alignment doesn't distinguish activity levels:
 
 ```bash
 # Baseline: AdamW
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --max-steps 100000 \
     --learning-rate 1e-3 \
     --wandb-run-name "baseline-adamw"
 
 # DeepNestedOptimizer
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --use-deep-nested-optimizer \
     --max-steps 100000 \
     --learning-rate 1e-3 \
     --wandb-run-name "baseline-nested"
 
 # Snell v1.0
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v1 \
     --snell-n-mode hybrid \
     --snell-strength 0.5 \
@@ -288,7 +288,7 @@ python src/train_olympiad.py \
     --wandb-run-name "snell-v1.0"
 
 # Snell v1.1
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-n-mode learned \
     --max-steps 100000 \
@@ -316,7 +316,7 @@ python src/train_olympiad.py \
 
 ```bash
 # v1.0 (wrong physics: dense → momentum)
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v1 \
     --snell-n-mode learned \
     --snell-strength 1.0 \
@@ -324,7 +324,7 @@ python src/train_olympiad.py \
     --wandb-run-name "physics-v1.0-wrong"
 
 # v1.1 (correct physics: dense → gradient)
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-n-mode learned \
     --max-steps 100000 \
@@ -344,7 +344,7 @@ python src/train_olympiad.py \
 
 ```bash
 for window in 25 50 100 200; do
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --snell-optimizer-v11 \
         --snell-ema-window $window \
         --max-steps 100000 \
@@ -371,7 +371,7 @@ done
 
 ```bash
 for threshold in 2.0 3.0 5.0; do
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --snell-optimizer-v11 \
         --snell-transition-threshold $threshold \
         --max-steps 100000 \
@@ -397,13 +397,13 @@ done
 
 ```bash
 # With transition detector
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --max-steps 100000 \
     --wandb-run-name "with-transition-detector"
 
 # Without transition detector
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --no-snell-transition-detector \
     --max-steps 100000 \
@@ -422,13 +422,13 @@ python src/train_olympiad.py \
 
 ```bash
 # With grok detector
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --max-steps 200000 \
     --wandb-run-name "with-grok-detector"
 
 # Without grok detector
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --no-snell-grok-detector \
     --max-steps 200000 \
@@ -448,7 +448,7 @@ python src/train_olympiad.py \
 
 ```bash
 for mode in learned gradient trajectory; do
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --snell-optimizer-v11 \
         --snell-n-mode $mode \
         --max-steps 100000 \
@@ -468,7 +468,7 @@ done
 **Goal**: Observe full grokking dynamics with Snell optimizer.
 
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-n-mode learned \
     --max-steps 500000 \
@@ -496,7 +496,7 @@ python src/train_olympiad.py \
 
 ```bash
 for interval in 100 500 1000; do
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --snell-optimizer-v11 \
         --snell-coarse-interval $interval \
         --max-steps 100000 \
@@ -518,13 +518,13 @@ done
 ```bash
 for lr in 5e-4 1e-3 2e-3 5e-3; do
     # AdamW baseline
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --learning-rate $lr \
         --max-steps 50000 \
         --wandb-run-name "adamw-lr-${lr}"
 
     # Snell v1.1
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --snell-optimizer-v11 \
         --learning-rate $lr \
         --max-steps 50000 \
@@ -545,7 +545,7 @@ done
 
 ```bash
 # Run alignment diagnostic during grokking
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-alignment-diagnostic \
     --snell-diagnostic-k-percent 0.1 \
@@ -555,7 +555,7 @@ python src/train_olympiad.py \
 
 # Sweep k% to find optimal tracking threshold
 for k in 0.01 0.05 0.1 0.5 1.0; do
-    python src/train_olympiad.py \
+    python src/train_mmc.py \
         --snell-optimizer-v11 \
         --snell-alignment-diagnostic \
         --snell-diagnostic-k-percent $k \
@@ -618,7 +618,7 @@ When comparing Snell runs to baselines:
 cd src/models && pip install -e .
 
 # Or add to PYTHONPATH
-export PYTHONPATH="${PYTHONPATH}:/path/to/Olympiad-AI/src"
+export PYTHONPATH="${PYTHONPATH}:/path/to/MMC/src"
 ```
 
 ### Loss diverges immediately

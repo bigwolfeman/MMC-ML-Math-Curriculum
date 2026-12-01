@@ -12,7 +12,7 @@
 #
 # Run EXACTLY like the baseline A/B so it's apples-to-apples (run config forces
 # LR 3e-4, batch 32, graduation 3, project MORPH-Math):
-#   ./.venv/bin/python src/train_olympiad.py --run morph_math \
+#   ./.venv/bin/python src/train_mmc.py --run morph_math \
 #     --config configs/morph_seed_512_math_nve0.yaml --model morph_seed
 
 model:

@@ -32,7 +32,7 @@ class WizardCLI:
         self.console.print()
         self.console.print(
             Panel(
-                "[bold cyan]Olympiad-AI Training Wizard[/]\n"
+                "[bold cyan]MMC Training Wizard[/]\n"
                 "[dim]Interactive CLI for building training commands[/]",
                 border_style="cyan",
                 padding=(1, 2),

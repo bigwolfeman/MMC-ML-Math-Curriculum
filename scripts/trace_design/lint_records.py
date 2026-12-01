@@ -92,8 +92,8 @@ SELF_TEST_V1 = HERE / "fixtures/broken_records_v1.md"
 # REVIEW-2 M-11: a per-user cache (mode 0700) whose entries carry an HMAC under
 # a key that lives outside the cache directory (mode 0600). A forged or edited
 # entry fails the MAC and is re-run, never read.
-DEFAULT_CACHE = Path(os.environ.get("TRACE_LINT_CACHE", Path.home() / ".cache/olympiad-trace-lint"))
-CACHE_KEY = Path(os.environ.get("TRACE_LINT_CACHE_KEY", Path.home() / ".config/olympiad-trace-lint/cache.key"))
+DEFAULT_CACHE = Path(os.environ.get("TRACE_LINT_CACHE", Path.home() / ".cache/mmc-trace-lint"))
+CACHE_KEY = Path(os.environ.get("TRACE_LINT_CACHE_KEY", Path.home() / ".config/mmc-trace-lint/cache.key"))
 
 os.environ.setdefault("CUDA_VISIBLE_DEVICES", "")
 os.environ.setdefault("OMP_NUM_THREADS", "1")
@@ -102,9 +102,9 @@ sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(HERE))
 
 import lanes as LN  # noqa: E402
-from olympiad_data.tool_records import api_surface as API  # noqa: E402
-from olympiad_data.tool_records.ops import compile as OC  # noqa: E402  Spec 03 op lanes (L99, L100)
-from olympiad_data.tool_records import emit as EM  # noqa: E402  Spec 03 T-405 L-3: Lean op-lane theorems
+from mmc.tool_records import api_surface as API  # noqa: E402
+from mmc.tool_records.ops import compile as OC  # noqa: E402  Spec 03 op lanes (L99, L100)
+from mmc.tool_records import emit as EM  # noqa: E402  Spec 03 T-405 L-3: Lean op-lane theorems
 import notation as NT  # noqa: E402
 from canon_printer import canonical_python  # noqa: E402
 from hash_scan import display_problems  # noqa: E402  L98: the one reader of printed display order
@@ -349,7 +349,7 @@ def is_dual(lanes: dict, stage: str, lane: str) -> bool:
 
 @functools.lru_cache(maxsize=1)
 def _repo_dual_lanes() -> frozenset:
-    from olympiad_data.tool_records import family as FAM
+    from mmc.tool_records import family as FAM
 
     fam = FAM.load_family()
     return frozenset(k for k in fam.blocks if fam.is_dual(*k))
@@ -364,13 +364,13 @@ def repo_lane_is_dual(stage: str, lane: str) -> bool:
 
 # ---------------------------------------------------------------- the typed comparator (STYLE §3, §7)
 #
-# One source: `olympiad_data.tool_records.comparator` (the admission path reads
+# One source: `mmc.tool_records.comparator` (the admission path reads
 # values with the same code). v2.1 kept a copy here and a parity test; v2.2
 # imports it (S22, 2026-09-26).
-from olympiad_data.core.record_format import TOOL_IDENTIFIER, identifier_tail, tool_question  # noqa: E402
-from olympiad_data.core.text_norm import fold_dashes  # noqa: E402
-from olympiad_data.datasets.sample_draw import DrawKeyCollision, check_draw_keys, stage_generator_names  # noqa: E402,F401
-from olympiad_data.tool_records.comparator import (  # noqa: E402,F401
+from mmc.core.record_format import TOOL_IDENTIFIER, identifier_tail, tool_question  # noqa: E402
+from mmc.core.text_norm import fold_dashes  # noqa: E402
+from mmc.datasets.sample_draw import DrawKeyCollision, check_draw_keys, stage_generator_names  # noqa: E402,F401
+from mmc.tool_records.comparator import (  # noqa: E402,F401
     RENDER_MINUS, THOUSANDS, ValueError_, _hashable, _is_int, _multimatch, _sympy, ambiguous_hyphens, canon,
     dsl_to_python, lean_hole_value, read_guess, read_stdout, same, same_form, seval, seval_rational_str, to_render_minus)
 
@@ -382,8 +382,8 @@ class Sampler:
         from sample_stage import build_tokenizer, count, hold_machine_lock
 
         self._lock = hold_machine_lock()
-        import olympiad_data.generators  # noqa: F401
-        from olympiad_data.generators.registry import GeneratorRegistry
+        import mmc.generators  # noqa: F401
+        from mmc.generators.registry import GeneratorRegistry
         from sample_stage import training_draw, training_problem, training_spin
 
         self.registry = GeneratorRegistry
@@ -715,7 +715,7 @@ def run_python_records(records: list, rep: Report, cache: "Cache") -> None:
     rule at its record is never executed (REVIEW-2 §3 row 15: an `import os;
     os.system(...)` body was caught by L22 and still ran). A sandbox that
     cannot start fails every body L51; nothing runs on the host."""
-    from olympiad_data.tool_records.pyexec import ExecutorError, PyExecutor
+    from mmc.tool_records.pyexec import ExecutorError, PyExecutor
 
     failed_at = {loc for loc, _, _ in rep.items}
     runnable = [r for r in records if where(r.path, r.line) not in failed_at]
@@ -1083,7 +1083,7 @@ def run_lean(body: str, host: str | None = None) -> dict:
         path = f.name
     env = dict(os.environ)
     if host:
-        env["OLYMPIAD_LEAN_HOST"] = host
+        env["MMC_LEAN_HOST"] = host
     try:
         p = subprocess.run([str(LEAN_CHECK), path], capture_output=True, text=True, timeout=900, env=env)
         out = p.stdout + p.stderr
@@ -2800,7 +2800,7 @@ def fill_phase(fills: dict, args, rep: Report) -> dict:
     stats = {"python_draws": 0, "python_programs": 0, "lean_probes": 0}
     py = fills.get("python", [])
     if py:
-        from olympiad_data.tool_records.pyexec import PyExecutor
+        from mmc.tool_records.pyexec import PyExecutor
 
         bodies = sorted({x[3] for x in py})
         stats["python_draws"], stats["python_programs"] = len(py), len(bodies)
@@ -2876,7 +2876,7 @@ def l96_form_rejects(py: list, formed: dict, rep: Report) -> None:
 
 
 def run_probes(probes: list, args, rep: Report) -> None:
-    from olympiad_data.tool_records import lean_batch as LB
+    from mmc.tool_records import lean_batch as LB
 
     items, owners = [], []
     for lane, st, seed, f, guess, q in probes:
@@ -4076,8 +4076,8 @@ def unit_checks() -> bool:
         mode = (Path(tmpd) / "c").stat().st_mode & 0o777
     cases.append(("REVIEW-2 M-11 (mutation 26) a cache entry edited to rc 0 fails its MAC and is re-run; the cache directory is mode 0700",
                   miss is None and forged.forged == 1 and mode == 0o700))
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401
+    from mmc.generators.registry import GeneratorRegistry
 
     reg = Sampler.__new__(Sampler)
     reg.registry, reg._cache = GeneratorRegistry, {}
@@ -4176,7 +4176,7 @@ def unit_checks() -> bool:
     lint_record_lane(rec93, {("9.9", "l", "python"): let_lane}, r, set(), {})
     cases.append(("v2.3 L93 on a record: a symbol the question does not write (W for G) fails the record",
                   any(rule == "L93" and "'W'" in m for _, rule, m in r.items)))
-    from olympiad_data.tool_records import comparator as CMP
+    from mmc.tool_records import comparator as CMP
     cases.append(("v2.3 lexpr: juxtaposed letters multiply (kl = k*l, not k*m), Greek after a digit, E and I are letters, an equation compares side by side",
                   CMP.same(CMP.read_guess("kl", "lexpr", None), CMP.read_stdout("k*l", "lexpr"), "lexpr")
                   and not CMP.same(CMP.read_guess("kl", "lexpr", None), CMP.read_stdout("k*m", "lexpr"), "lexpr")
@@ -4249,7 +4249,7 @@ def trained_count(question: str, tool: str, body: str, response: str) -> int:
     `trained_tokens`. L17, L91 and L92 count the stored tag form
     (`Sampler.count`) until a band migrates (Phase 6); a migrated band's checks
     count with this function, the response being the L85 run's stdout."""
-    from olympiad_data.tool_records import trained_form as TF
+    from mmc.tool_records import trained_form as TF
 
     return TF.trained_counts([(question, tool, body, response)])[0]
 
@@ -4257,7 +4257,7 @@ def trained_count(question: str, tool: str, body: str, response: str) -> int:
 def t405_cases() -> list:
     """Spec 03 T-405 (lean-recipes.md §5) and the T-210 token helper, on
     constructed inputs."""
-    from olympiad_data.tool_records.ops import lean as LEAN
+    from mmc.tool_records.ops import lean as LEAN
 
     cases = []
     # L-1: a guess number keeps its thousands comma; Lean writes it without

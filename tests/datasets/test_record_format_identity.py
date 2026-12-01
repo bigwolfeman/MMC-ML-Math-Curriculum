@@ -23,8 +23,8 @@ from pathlib import Path
 import pytest
 
 import _record_format_fixtures as fx
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.datasets.shard_manager import ShardManager
+from mmc.core.formatter import ProblemFormatter
+from mmc.datasets.shard_manager import ShardManager
 
 REPO = Path(__file__).resolve().parents[2]
 BASE_COMMIT = "58a0a0d"
@@ -36,7 +36,7 @@ GOLDEN_SHARD_TOKENIZE = ("17e834648609aa9e4a56a69937713f5f7f3b9cb35d82a1cc8f936c
 
 @functools.lru_cache(maxsize=None)
 def _tag_tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     return build_augmented_tokenizer(tokenizer_name=fx.SMOLLM2, local_files_only=True)
 
@@ -75,7 +75,7 @@ def test_tag_tokenizer_build_is_unchanged():
 def _formatter_at_base_commit():
     try:
         source = subprocess.run(
-            ["git", "show", f"{BASE_COMMIT}:src/olympiad_data/core/formatter.py"],
+            ["git", "show", f"{BASE_COMMIT}:src/mmc/core/formatter.py"],
             cwd=REPO, capture_output=True, check=True, text=True,
         ).stdout
     except (OSError, subprocess.CalledProcessError) as exc:
@@ -99,10 +99,10 @@ def _view(formatter, spun) -> tuple:
 
 
 def test_every_stage_formats_exactly_as_the_base_commit_formatter():
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.datasets.sample_draw import draw_sample
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.language import create_spinner
+    import mmc.generators  # noqa: F401
+    from mmc.datasets.sample_draw import draw_sample
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.language import create_spinner
 
     old = _formatter_at_base_commit()()
     new = ProblemFormatter()

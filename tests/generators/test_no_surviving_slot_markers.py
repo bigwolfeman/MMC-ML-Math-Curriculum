@@ -26,11 +26,11 @@ from pathlib import Path
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language.banks import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language.banks import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 # The training path builds the spinner from this exact object
 # (`datasets/synthetic.py`, `rl/source.py`), so spinning with it here is the
@@ -237,11 +237,11 @@ def test_quarantined_generators_are_unreachable() -> None:
     )
 
 
-SRC_ROOT = str(Path(olympiad_data.generators.__file__).resolve().parent)
+SRC_ROOT = str(Path(mmc.generators.__file__).resolve().parent)
 
 
 def _is_shipped(name: str) -> bool:
-    """Defined under `src/olympiad_data/generators/`, i.e. part of the corpus.
+    """Defined under `src/mmc/generators/`, i.e. part of the corpus.
 
     `GeneratorRegistry` is global and permanent, and several RL test modules
     register fixtures into it with a module-level decorator

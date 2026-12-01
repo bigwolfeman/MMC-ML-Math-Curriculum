@@ -20,7 +20,7 @@ like terms when it builds the expression), `sympy.expand`, `sympy.factor`, or
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/algebra_core.py`.
+The band-6 substages of `src/mmc/generators/algebra/algebra_core.py`.
 
 | id | name | generator |
 |---|---|---|

@@ -14,10 +14,10 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.core.record_format import lean_answer_marks
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
+from mmc.core.record_format import lean_answer_marks
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
 
 
 def lane(text: str):
@@ -286,12 +286,12 @@ op: square_nonresidue(n2, n3)"""
 def test_a_lean_area_module_registers_its_ops_on_load(tmp_path, monkeypatch):
     """`ops/lean_<area>.py` modules register their ops when `ops.lean` loads them (one loader; no
     edit of lean.py per area). A probe package with one area module and one non-area module."""
-    from olympiad_data.tool_records.ops import lean as L
+    from mmc.tool_records.ops import lean as L
     pkg = tmp_path / "probe_lean_pkg"
     pkg.mkdir()
     (pkg / "__init__.py").write_text("")
     (pkg / "lean_probe.py").write_text(
-        "from olympiad_data.tool_records.ops.lean import _lean_op\n"
+        "from mmc.tool_records.ops.lean import _lean_op\n"
         "@_lean_op('probe_area_op', ('m',), None, 'ℕ', 'loader probe')\n"
         "def _probe(args, value):\n    raise NotImplementedError\n")
     (pkg / "other.py").write_text("raise RuntimeError('a non-area module must not load')\n")
@@ -305,5 +305,5 @@ def test_a_lean_area_module_registers_its_ops_on_load(tmp_path, monkeypatch):
 
 def test_the_package_area_modules_are_loaded():
     import sys
-    from olympiad_data.tool_records.ops import lean as L
-    assert all(f"olympiad_data.tool_records.ops.{n}" in sys.modules for n in L.AREA_MODULES)
+    from mmc.tool_records.ops import lean as L
+    assert all(f"mmc.tool_records.ops.{n}" in sys.modules for n in L.AREA_MODULES)

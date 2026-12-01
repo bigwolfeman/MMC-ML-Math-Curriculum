@@ -17,13 +17,13 @@ from pathlib import Path
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.ir_bridge import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.ir_bridge import (
     IR_POOL_SOURCES,
     depth_bucket,
     load_ir_pool,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 CEILING = 512
 ROOT = Path(__file__).resolve().parents[2]
@@ -166,14 +166,14 @@ def test_no_record_loses_its_answer_block_to_truncation():
     """
 
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
+    from mmc.core.tokenizer import create_special_tokens_dict
 
     tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")
     tokenizer.add_special_tokens(create_special_tokens_dict())
 
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.language.banks import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.language.banks import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     # The real training path: spin, then format. Same as
     # `scripts/audit_token_budget.py`, so the two cannot disagree.
@@ -200,7 +200,7 @@ def test_no_record_loses_its_answer_block_to_truncation():
 def test_line_counts_match_the_declared_substage_bounds(stage):
     """`curriculum/stages.py` declares min_steps/max_steps per substage."""
 
-    from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
+    from mmc.curriculum.stages import SUBSTAGE_CONFIGS
 
     low, high = LINE_BOUNDS[stage]
     config = SUBSTAGE_CONFIGS[stage]
@@ -260,10 +260,12 @@ def test_the_mis_parse_signature_is_actually_excluded():
     ever passes back into the pool, band 85 is teaching wrong arithmetic.
     """
 
-    from olympiad_data.ir.normalize import derivation_defect
-    from olympiad_data.ir.serialize import record_from_dict
+    from mmc.ir.normalize import derivation_defect
+    from mmc.ir.serialize import record_from_dict
 
-    path = ROOT / "data/ir/gsm8k_v2/gsm8k_ir.train.jsonl"
+    from mmc.core.local_data import require_local_file
+
+    path = require_local_file(ROOT / "data/ir/gsm8k_v2/gsm8k_ir.train.jsonl", "build it with scripts/convert_gsm8k_to_ir.py")
     record = None
     with path.open() as handle:
         for line in handle:
@@ -291,8 +293,8 @@ def test_the_word_spinner_leaves_real_prose_alone():
     learned to rewrite words would corrupt real prose silently.
     """
 
-    from olympiad_data.language.banks import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.language.banks import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     spinner = WordSpinner(PHRASE_BANKS)
     for stage, name in LANES.items():

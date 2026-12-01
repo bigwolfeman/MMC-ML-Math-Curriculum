@@ -40,8 +40,8 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from olympiad_data.curriculum.stages import ALL_STAGE_CONFIGS  # noqa: E402
-from olympiad_data.datasets import curriculum_sampler as cs  # noqa: E402
+from mmc.curriculum.stages import ALL_STAGE_CONFIGS  # noqa: E402
+from mmc.datasets import curriculum_sampler as cs  # noqa: E402
 
 
 def canon(value: Any) -> Any:
@@ -138,7 +138,7 @@ def main() -> int:
     args = parser.parse_args()
 
     manifest = {
-        "schema": "olympiad-equivalence/data/1",
+        "schema": "mmc-equivalence/data/1",
         "label": args.label,
         "params": {"draws": args.draws, "seed": args.seed},
         "stages": {},

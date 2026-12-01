@@ -25,13 +25,13 @@ code, including the recent least-squares repairs.
 Regeneration command:
 
 ```
-PYTHONPATH=src .venv/bin/python /tmp/olympiad-v2-sample.py
+PYTHONPATH=src .venv/bin/python /tmp/mmc-v2-sample.py
 ```
 
 The command exited 0 and printed `Regenerated 88 examples across 22 selected
 stages`. This was qualitative sample extraction, not an experiment, training
 run, accuracy evaluation, or certification audit. The temporary script used
-Hydra 1.3.3. Its frozen config is in `/tmp/olympiad-v2-sample-run/.hydra/`.
+Hydra 1.3.3. Its frozen config is in `/tmp/mmc-v2-sample-run/.hydra/`.
 The durable script uses its adjacent `config.yaml`. Run it from the repo root
 with `PYTHONPATH=src .venv/bin/python generated_samples/v2_design_review_2026_09_05/regenerate.py`.
 The durable sample and full reproduction script/config are in

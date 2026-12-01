@@ -3,14 +3,14 @@ from pathlib import Path
 from hydra import compose, initialize_config_dir
 from omegaconf import OmegaConf
 
-from olympiad_data.curriculum.schedule_compose import (
+from mmc.curriculum.schedule_compose import (
     compose_schedule_fragments,
     real_sample_stages,
 )
-from olympiad_data.curriculum.breadth_siblings import HELD_SIBLINGS
-from olympiad_data.curriculum.phase_compose import production_coverage
-from olympiad_data.curriculum.stages import MAX_STAGE, SIBLING_STAGE_IDS
-from olympiad_data.vocab.runtime_resolver import enumerate_runtime_stage_ids
+from mmc.curriculum.breadth_siblings import HELD_SIBLINGS
+from mmc.curriculum.phase_compose import production_coverage
+from mmc.curriculum.stages import MAX_STAGE, SIBLING_STAGE_IDS
+from mmc.vocab.runtime_resolver import enumerate_runtime_stage_ids
 
 
 ROOT = Path(__file__).parents[2]

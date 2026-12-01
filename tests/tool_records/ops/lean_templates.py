@@ -10,9 +10,9 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.family import fenced_blocks
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.family import fenced_blocks
 
 FIXTURES = tuple(sorted((Path(__file__).parent / "fixtures").glob("lean_template_lanes_*.md")))
 

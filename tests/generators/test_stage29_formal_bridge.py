@@ -4,10 +4,10 @@ import json
 import random
 from pathlib import Path
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.curriculum.stages import get_stage_config
-from olympiad_data.generators import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.curriculum.stages import get_stage_config
+from mmc.generators import GeneratorRegistry
 
 
 FORBIDDEN_TRACE_TEXT = (
@@ -31,7 +31,7 @@ def _trace_text(problem) -> str:
 
 def _artifact_reference(problem) -> dict:
     """The pinned artifact, read from cert_payload (off-trace since 2026-09-04)."""
-    from olympiad_data.generators.cert_payload import decode_cert_payload
+    from mmc.generators.cert_payload import decode_cert_payload
 
     data = decode_cert_payload(problem.cert_payload)
     assert data and data["formal_artifacts"], problem.cert_payload
@@ -59,7 +59,7 @@ def test_stage29_substages_are_registered_and_policy_certified_at_honest_c1():
         assert names, stage
         problem = GeneratorRegistry.get(names[0]).generate()
 
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
         assert report.required_level is CertificationLevel.C1_ANSWER_ORACLE
         assert report.accepted, (stage, report.checks)

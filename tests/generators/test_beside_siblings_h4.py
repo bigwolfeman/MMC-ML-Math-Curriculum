@@ -16,11 +16,11 @@ from collections import Counter, defaultdict
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.generators.cert_payload import decode_cert_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.certifier import build_certification_report
+from mmc.generators.cert_payload import decode_cert_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 SEEDS = range(1, 401)
 
@@ -68,7 +68,7 @@ def test_certifies_at_c2_and_trace_validates(stage, draws):
     for p in draws[stage][:120]:
         report = verify_strategy_trace(tuple(s.content for s in p.steps))
         assert report.valid, report.errors
-        cert = build_certification_report(p, policy="olympiad_certified")
+        cert = build_certification_report(p, policy="curriculum_certified")
         assert cert.accepted, [(c.id, c.status.name, c.message) for c in cert.checks]
         assert not any(c.status.name == "REFUTED" for c in cert.checks)
         assert cert.achieved_level.name == "C2_PROOF_LEAF", cert.achieved_level
@@ -80,7 +80,7 @@ def test_oracle_refutes_a_perturbed_answer(stage, draws):
     wrong = re.sub(r"\d+", lambda m: str(int(m.group(0)) + 1), p.answer, count=1)
     assert wrong != p.answer
     report = build_certification_report(dataclasses.replace(p, answer=wrong, symbolic_answer=wrong),
-                                        policy="olympiad_certified")
+                                        policy="curriculum_certified")
     assert not report.accepted
     assert any(c.id.startswith("beside_") and c.status.name == "REFUTED" for c in report.checks)
 
@@ -158,8 +158,8 @@ def test_answers_use_sibling_notation(draws):
 
 
 def _formatted(problem, seed):
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.language import create_spinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.language import create_spinner
 
     return ProblemFormatter().format(create_spinner(seed=seed).spin_problem(problem)).text
 
@@ -167,7 +167,7 @@ def _formatted(problem, seed):
 @pytest.mark.parametrize("stage", sorted(STAGES))
 def test_dsl_record_fits_512_under_both_tokenizers(stage, draws):
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
+    from mmc.core.tokenizer import create_special_tokens_dict
 
     try:
         toks = []

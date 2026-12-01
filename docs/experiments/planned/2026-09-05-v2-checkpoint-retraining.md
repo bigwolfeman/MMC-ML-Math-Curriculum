@@ -4,7 +4,7 @@ Status: planned
 
 Date: 2026-09-05
 
-Specification: [Olympiad-AI V2](../../v2/README.md)
+Specification: [MMC V2](../../v2/README.md)
 
 ## Question
 

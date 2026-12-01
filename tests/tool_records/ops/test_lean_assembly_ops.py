@@ -26,13 +26,13 @@ from pathlib import Path
 import pytest
 from sympy.ntheory.residue_ntheory import quadratic_residues
 
-from olympiad_data.core.record_format import lean_answer_marks
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_assembly as A
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.core.record_format import lean_answer_marks
+from mmc.tool_records import comparator as C
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_assembly as A
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_assembly_pins.json").read_text())
 ASSEMBLY_OPS = sorted(n for n, o in LL.LEAN_OPS.items() if o.build.__module__ == A.__name__)

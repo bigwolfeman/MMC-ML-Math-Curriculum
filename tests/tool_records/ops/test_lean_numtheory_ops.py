@@ -25,13 +25,13 @@ from sympy.ntheory import factorint, multiplicity, n_order
 from sympy.ntheory.primetest import is_square
 from sympy.solvers.diophantine.diophantine import diop_DN
 
-from olympiad_data.core.record_format import lean_answer_marks
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_numtheory as N
-from olympiad_data.tool_records.ops import lean_proof as P
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.core.record_format import lean_answer_marks
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_numtheory as N
+from mmc.tool_records.ops import lean_proof as P
+from mmc.tool_records.ops import transcribe as T
 
 PIN_FILE = Path(__file__).parent / "fixtures" / "lean_numtheory_pins.json"
 PINS = json.loads(PIN_FILE.read_text()) if PIN_FILE.is_file() else []

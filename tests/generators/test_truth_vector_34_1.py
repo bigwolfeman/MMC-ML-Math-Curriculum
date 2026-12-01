@@ -23,9 +23,9 @@ from __future__ import annotations
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 STAGE = "34.1"
 REGISTRY_NAME = "boolean_logic_34_1"
@@ -162,7 +162,7 @@ def test_oracle_recomputes_the_vector_independently():
     from the generator's answer string -- a wrong row fails certification
     instead of certifying its own mistake."""
     for seed, problem in _problems(draws=200):
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (seed, problem.answer, report.achieved_level)
 
 

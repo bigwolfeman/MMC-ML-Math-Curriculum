@@ -6,9 +6,9 @@ from math import gcd
 
 import pytest
 
-from olympiad_data.certification import build_certification_report
-from olympiad_data.core.tokens import MAX_STEPS
-from olympiad_data.generators.fractions.simplify_v2 import (
+from mmc.certification import build_certification_report
+from mmc.core.tokens import MAX_STEPS
+from mmc.generators.fractions.simplify_v2 import (
     FractionSimplification2DigitGenerator,
     FractionSimplification3DigitGenerator,
     FractionSimplification4DigitGenerator,
@@ -131,7 +131,7 @@ def test_explicit_fraction_trace_passes_production_certification(generator_type)
     )
     report = build_certification_report(
         problem,
-        policy="olympiad_certified",
+        policy="curriculum_certified",
         use_z3=False,
     )
 

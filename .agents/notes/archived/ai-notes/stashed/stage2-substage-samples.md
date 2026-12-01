@@ -5,7 +5,7 @@ Current generator output for review.
 
 **Migration Note:** This document has been updated to reflect the Stage ID migration from letter-based format (2a, 2b, etc.) to decimal format (2.1, 2.2, etc.). All substage IDs now use the decimal notation for consistency.
 
-**Important:** Sample content in this document was generated before the migration was fully completed. Some sections may have sample content that doesn't match the current stage definition. Section headers and descriptions have been updated to match the current curriculum structure (as defined in `src/olympiad_data/curriculum/stages.py`), but sample problems have been preserved as-is for historical reference.
+**Important:** Sample content in this document was generated before the migration was fully completed. Some sections may have sample content that doesn't match the current stage definition. Section headers and descriptions have been updated to match the current curriculum structure (as defined in `src/mmc/curriculum/stages.py`), but sample problems have been preserved as-is for historical reference.
 
 ## Summary Table
 

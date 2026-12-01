@@ -31,7 +31,7 @@ TOOL_TOKENS = ["<|tool|>", "<|/tool|>"]  # Spec 02 §2.3
 
 
 def build_tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer(tokenizer_name=TOKENIZER, verbose=False)
     tokenizer.add_special_tokens({"additional_special_tokens": TOOL_TOKENS}, replace_additional_special_tokens=False)
@@ -49,7 +49,7 @@ def training_problem(generator, stage: str, seed: int, difficulty: float = 1.0):
     """The generator's instance of sample seed `seed`, as a training shard
     generates it (`datasets.sample_draw.generate_sample`: stage digit limits,
     `_rng=Random(seed)`)."""
-    from olympiad_data.datasets.sample_draw import generate_sample
+    from mmc.datasets.sample_draw import generate_sample
 
     return generate_sample(generator, stage=stage, difficulty=difficulty, rng=random.Random(seed))
 
@@ -58,10 +58,10 @@ def training_spin(problem, seed: int):
     """The spun problem of sample seed `seed`, as a training shard spins it
     (`datasets.sample_draw.spin_sample`, `spin_problem_deterministic`)."""
     global _SPINNER
-    from olympiad_data.datasets.sample_draw import spin_sample
+    from mmc.datasets.sample_draw import spin_sample
 
     if _SPINNER is None:
-        from olympiad_data.language import create_spinner
+        from mmc.language import create_spinner
 
         _SPINNER = create_spinner(seed=0)
     return spin_sample(_SPINNER, problem, sample_seed=seed)
@@ -77,9 +77,9 @@ def training_draw(generator, stage: str, seed: int, difficulty: float = 1.0) -> 
 
 
 def sample(stage_id: str, seeds: list[int], difficulty: float, show_payload: bool) -> None:
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.datasets.sample_draw import stage_generator_names
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.datasets.sample_draw import stage_generator_names
 
     try:
         names = stage_generator_names(stage_id)
@@ -109,7 +109,7 @@ def hold_machine_lock():
     """
     import fcntl
 
-    handle = open("/tmp/olympiad-trace-design-sampler.lock", "w")
+    handle = open("/tmp/mmc-trace-design-sampler.lock", "w")
     fcntl.flock(handle, fcntl.LOCK_EX)
     return handle
 

@@ -14,11 +14,11 @@ from __future__ import annotations
 import pytest
 from test_parity import parity_failures
 
-from olympiad_data.tool_records.admission import judge_python
-from olympiad_data.tool_records.ops import arith as A
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.admission import judge_python
+from mmc.tool_records.ops import arith as A
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import op_lane
 

@@ -1,11 +1,11 @@
 """
-Olympiad-AI Model Infrastructure.
+MMC Model Infrastructure.
 
 This module provides a unified interface for creating and managing
-model architectures for the Olympiad curriculum training system.
+model architectures for the MMC curriculum training system.
 
 Components:
-    OlympiadModel: Protocol defining the interface any model must implement
+    MMCModel: Protocol defining the interface any model must implement
     ModelRegistry: Central registry for model factories
 
 Available Models:
@@ -18,7 +18,7 @@ Shared building blocks:
     norms.RMSNorm: used by blueberry
 
 Example:
-    >>> from models import ModelRegistry, OlympiadModel
+    >>> from models import ModelRegistry, MMCModel
     >>>
     >>> # List available models
     >>> print(ModelRegistry.list_models())
@@ -35,12 +35,12 @@ Example:
     ... )
     >>>
     >>> # Verify protocol compliance
-    >>> isinstance(model, OlympiadModel)  # True
+    >>> isinstance(model, MMCModel)  # True
     >>> model.hidden_size  # 768
     >>> model.vocab_size   # 50000
 """
 
-from .base import OlympiadModel
+from .base import MMCModel
 from .registry import ModelRegistry
 
 # Import wrappers to register models with ModelRegistry
@@ -63,7 +63,7 @@ except ImportError as _morph_err:
     create_morph_seed = None
 
 __all__ = [
-    "OlympiadModel",
+    "MMCModel",
     "ModelRegistry",
     "BlueberryWrapper",
     "HFCausalLMWrapper",

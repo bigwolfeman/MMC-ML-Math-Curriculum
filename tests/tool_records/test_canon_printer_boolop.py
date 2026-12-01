@@ -13,7 +13,7 @@ import ast
 
 import pytest
 
-from olympiad_data.tool_records.canon_printer import canonical_python
+from mmc.tool_records.canon_printer import canonical_python
 
 CASES = [
     # (source, canonical print)

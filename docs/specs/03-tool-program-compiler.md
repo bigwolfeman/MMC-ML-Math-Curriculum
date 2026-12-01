@@ -96,7 +96,7 @@ draw (question, DSL answer)
 
 ### 3.3 The op table
 
-A package `src/olympiad_data/tool_records/ops/`. One registry, one entry per
+A package `src/mmc/tool_records/ops/`. One registry, one entry per
 op, each entry a typed object:
 
 - `name`, `params` (typed: `Expr`, `Eq`, `Symbol`, `Int`, `Rational`,

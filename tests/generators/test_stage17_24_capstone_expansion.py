@@ -1,11 +1,11 @@
 import random
 import re
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators import olympiad_capstone  # noqa: F401
-from olympiad_data.generators.algebra import olympiad_expansion  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators import olympiad_capstone  # noqa: F401
+from mmc.generators.algebra import olympiad_expansion  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 CAPSTONE_ROWS = (
@@ -186,7 +186,7 @@ def test_stage17_recognition_traces_reject_distractors_and_execute():
         for seed in (17, 91, 204):
             problem = GeneratorRegistry.get(name).generate(_rng=random.Random(seed))
             _assert_route_grammar(problem)
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
             assert report.accepted, (name, seed, report.checks)
             assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
 

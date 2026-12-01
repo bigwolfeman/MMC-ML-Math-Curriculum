@@ -3,7 +3,7 @@
 ## Project Location
 - Root: `<repo>`
 - Spec: `specs/1-generator-refactor/`
-- Source: `src/olympiad_data/generators/`
+- Source: `src/mmc/generators/`
 - Tests: `tests/generators/`
 
 ## PYTHONPATH Required
@@ -12,13 +12,13 @@ Always use: `PYTHONPATH=<repo>/src python3`
 ## What's Already Done
 
 ### Phase 1-4 (Complete)
-1. **Config Types** (`src/olympiad_data/generators/config/types.py`)
+1. **Config Types** (`src/mmc/generators/config/types.py`)
    - `OperandShape` - exact digit counts
    - `ShapeMatrix` - enumerated shapes with `is_commutative`
    - `DifficultyTier` - threshold->params mapping
    - `StageConfig` - complete stage configuration
 
-2. **Reasoning Strategies** (`src/olympiad_data/generators/reasoning/arithmetic.py`)
+2. **Reasoning Strategies** (`src/mmc/generators/reasoning/arithmetic.py`)
    - `CarryPatternStrategy` (addition)
    - `BorrowPatternStrategy` (subtraction)
    - `DistributiveStrategy` (multiplication)
@@ -27,11 +27,11 @@ Always use: `PYTHONPATH=<repo>/src python3`
    - `ModulusDecomposeStrategy` (modulus)
    - `SimpleComputeStrategy` (comparison)
 
-3. **BinaryOpGenerator** (`src/olympiad_data/generators/arithmetic/binary_op.py`)
+3. **BinaryOpGenerator** (`src/mmc/generators/arithmetic/binary_op.py`)
    - Base class for all v2 generators
    - Handles RNG threading, shape selection, commutation
 
-4. **Stage Configs** (`src/olympiad_data/generators/config/arithmetic_stages.py`)
+4. **Stage Configs** (`src/mmc/generators/config/arithmetic_stages.py`)
    - All arithmetic stage configurations defined
 
 ### Phase 5-6 (Partially Complete)
@@ -99,7 +99,7 @@ PYTHONPATH=<repo>/src pytest tests/generators/ -v
 PYTHONPATH=<repo>/src pytest tests/test_golden_contracts.py -v
 
 # Quick import check
-PYTHONPATH=<repo>/src python3 -c "from olympiad_data.generators.registry import GeneratorRegistry; print(GeneratorRegistry.list_all())"
+PYTHONPATH=<repo>/src python3 -c "from mmc.generators.registry import GeneratorRegistry; print(GeneratorRegistry.list_all())"
 ```
 
 ## 32 Generator Names (from substage_basic.py)

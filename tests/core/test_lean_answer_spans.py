@@ -29,7 +29,7 @@ import functools
 
 import pytest
 
-from olympiad_data.core.record_format import (
+from mmc.core.record_format import (
     LEAN_ANSWER_RULES,
     AnswerSpanError,
     LeanAnswerMarks,
@@ -186,7 +186,7 @@ def test_a_generated_program_is_read_at_the_gold_spans():
 
 @functools.lru_cache(maxsize=None)
 def _tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, _ = build_augmented_tokenizer(
         tokenizer_name="HuggingFaceTB/SmolLM2-135M", record_format=RecordFormatConfig(mode="think_boxed"),
@@ -371,10 +371,10 @@ def test_a_pattern_lane_routes_its_record_to_the_pattern_rule(stage, lane_name, 
     """`ops.lean.answer_marks` sends a pattern outcome, template or op lane, to `pattern_diff`: the value AND the
     token that parts the outcome from the lane's other outcome. Before T-013 the same draws were `value_hole`
     (the value only); the census in ignored/spec03/w-l2/census/ lists every row that moved."""
-    from olympiad_data.tool_records import emit as E
-    from olympiad_data.tool_records import family as F
-    from olympiad_data.tool_records import lane_spec as LS
-    from olympiad_data.tool_records.ops import lean as LL
+    from mmc.tool_records import emit as E
+    from mmc.tool_records import family as F
+    from mmc.tool_records import lane_spec as LS
+    from mmc.tool_records.ops import lean as LL
 
     fam = F.load_family([p for p in F.family_files() if "band-65-66" in str(p)])
     lane = fam.blocks[(stage, lane_name)]["lean"]

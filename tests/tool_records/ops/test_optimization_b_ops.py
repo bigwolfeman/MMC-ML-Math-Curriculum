@@ -25,16 +25,16 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import api_surface as API
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import optimization_b as OB
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import admission as A
+from mmc.tool_records import api_surface as API
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import optimization_b as OB
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import judge_every_variant, op_lane
 from test_parity import diversity_bar, parity_failures, parity_run
@@ -54,7 +54,7 @@ def ex():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -267,7 +267,7 @@ def test_the_arrow_path_answer_passes_the_hyphen_gate_and_compares(fam):
     ambiguous-hyphen gate (STYLE §3 m-5) stays strict: it still refuses the old `S-A-T`, and lets `S->A->T` pass.
     Through the lane's own `read:` line the answer equals itself and the program's printed pair, and differs from
     another path and another cost."""
-    from olympiad_data.tool_records import comparator as C
+    from mmc.tool_records import comparator as C
 
     assert C.ambiguous_hyphens("5 via S-A-T")  # the old form is still refused
     for text in ("5 via S->A->T", "10 via S->A->B->T"):

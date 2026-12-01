@@ -30,7 +30,7 @@ def find_training_pid():
     """Auto-detect the training process PID."""
     try:
         result = subprocess.run(
-            ["pgrep", "-f", "train_olympiad"],
+            ["pgrep", "-f", "train_mmc"],
             capture_output=True, text=True
         )
         pids = [p for p in result.stdout.strip().split('\n') if p]

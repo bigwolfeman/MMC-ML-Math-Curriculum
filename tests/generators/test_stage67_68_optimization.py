@@ -7,9 +7,9 @@ import random
 import re
 from fractions import Fraction
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.optimization import constrained_discrete as cd
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.optimization import constrained_discrete as cd
+from mmc.generators.registry import GeneratorRegistry
 
 _fmt = cd._fmt
 

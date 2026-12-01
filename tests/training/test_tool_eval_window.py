@@ -1,6 +1,6 @@
 """The tool channel's evaluation window (Spec 02 §8.1, C-13; Spec 03 T-211).
 
-``train_olympiad.run_tool_eval_window`` is the function the trainer calls at
+``train_mmc.run_tool_eval_window`` is the function the trainer calls at
 every evaluation window. These tests drive it with replay models that emit a
 fixed continuation for each prompt, through the trainer's own generation
 paths (the padded canvas and the batch-1 reference loop), on a real 2-stage
@@ -24,15 +24,15 @@ import pytest
 import torch
 import torch.nn as nn
 
-from olympiad_data.core.record_format import RecordFormatConfig
-from olympiad_data.datasets.tool_variants import ToolRecordPool, ToolRow
-from olympiad_data.training.tool_eval import (
+from mmc.core.record_format import RecordFormatConfig
+from mmc.datasets.tool_variants import ToolRecordPool, ToolRow
+from mmc.training.tool_eval import (
     LEAN_NO_KERNEL,
     PARSE_FAIL_CODES,
     ToolEvalConfig,
     heldout_tool_eval_set,
 )
-from train_olympiad import run_tool_eval_window
+from train_mmc import run_tool_eval_window
 
 POOL = Path(__file__).resolve().parent / "fixtures" / "tool_pool_2a"
 SMOLLM2 = "HuggingFaceTB/SmolLM2-135M"
@@ -42,7 +42,7 @@ HELDOUT = {"6.12.2": 6, "8.1": 4}  # rows whose split key is a multiple of 10 (`
 
 @pytest.fixture(scope="module")
 def env():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer(
         tokenizer_name=SMOLLM2, record_format=RecordFormatConfig(mode="think_boxed"), local_files_only=True
@@ -54,7 +54,7 @@ def env():
 
 @pytest.fixture(scope="module")
 def executor():
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     with PyExecutor(2) as ex:
         yield ex
@@ -270,7 +270,7 @@ def test_lean_rows_are_skipped_with_a_count_never_scored():
     eval_set = heldout_tool_eval_set(pool, ["9.9"], 1)
     assert [(i.seed, i.gold_response) for i in eval_set.items] == [(20, "4")]
     assert eval_set.skipped == {"9.9": {LEAN_NO_KERNEL: 2}} and eval_set.num_skipped == 2
-    from olympiad_data.training.tool_eval import tool_eval_metrics
+    from mmc.training.tool_eval import tool_eval_metrics
 
     only_lean = replace(eval_set, items=())
     m = tool_eval_metrics(only_lean, None, [])

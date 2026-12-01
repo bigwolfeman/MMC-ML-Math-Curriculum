@@ -19,11 +19,11 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_synth_pins.json").read_text())
 FILE = "band-21-geometry-proofs/synthesis-deep.md"
@@ -171,7 +171,7 @@ def test_a_degenerate_predicate_drops_the_draw_whose_answer_the_question_writes(
                                                                               kept):
     """STYLE §6.4: an instance whose answer is copyable on this draw only is `degenerate`. The dropped draw writes its
     answer as a number of the question; the kept draw of the same lane is admitted."""
-    from olympiad_data.tool_records import admission as AD
+    from mmc.tool_records import admission as AD
 
     block = fam.blocks[(stage, lane)]["lean"]
     assert re.search(rf"(?<![\d/,]){re.escape(answer)}(?![\d/,])", dropped), dropped
@@ -180,7 +180,7 @@ def test_a_degenerate_predicate_drops_the_draw_whose_answer_the_question_writes(
 
 
 def test_no_pin_is_a_draw_its_lane_drops(fam):
-    from olympiad_data.tool_records import admission as AD
+    from mmc.tool_records import admission as AD
 
     for pin in PINS:
         assert not AD.predicate_hit(_lane(fam, pin["stage"], pin["lane"]), _Draw(pin["question"])), pin["seed"]

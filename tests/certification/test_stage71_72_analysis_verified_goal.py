@@ -534,7 +534,7 @@ def test_breadth_payload_answer_tampering_is_refuted():
     from dataclasses import replace
 
     from _breadth_payload_fixture import breadth_problem
-    from olympiad_data.certification import build_certification_report
+    from mmc.certification import build_certification_report
 
     problem = breadth_problem(
         [_LIMIT_OK], stage="71.2", check_id="verified_analysis_sequences_exact"
@@ -552,7 +552,7 @@ def test_breadth_payload_answer_tampering_is_refuted():
 def test_breadth_payload_check_id_is_stage_bound():
     # A stage-72 problem carrying stage-71's check id must refute.
     from _breadth_payload_fixture import breadth_problem
-    from olympiad_data.certification import build_certification_report
+    from mmc.certification import build_certification_report
 
     problem = breadth_problem(
         [_LIMIT_OK], stage="72.1", check_id="verified_analysis_sequences_exact"

@@ -14,7 +14,7 @@ shape up to parameters. One family, one file.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/verified_goal_breadth.py`.
+Generator module: `src/mmc/generators/verified_goal_breadth.py`.
 The module also builds bands 71-73 and 75-84; those go to other files, so the
 coverage block lists the band-74 substages with `stages:` and no `module:`
 line. Every substage registers one generator (`verified_goal_74_N`) with one
@@ -137,7 +137,7 @@ None; no lane is built.
 
 ## 10. Lint
 
-`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-74-verified-goal/verified-goal-74.md` (2026-09-29, H4):
+`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-74-verified-goal/verified-goal-74.md` (2026-09-29, H4):
 
 ```text
 == coverage: {'rows': 10, 'record': 0, 'beside': 0, 'none': 10, 'lean_lanes': 0, 'python_draws': 0, 'python_programs': 0, 'lean_probes': 0}

@@ -18,12 +18,12 @@ import os
 import pytest
 from test_parity import diversity_bar, parity_failures, parity_run
 
-from olympiad_data.tool_records.ops import (  # noqa: F401  (registers the ops until compile.py imports them)
+from mmc.tool_records.ops import (  # noqa: F401  (registers the ops until compile.py imports them)
     arith,
     numtheory,
 )
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 N_INPUTS = int(os.environ.get("OPS_PARITY_N", "60"))
 MINE = sorted(op.name for op in R.all_ops() if op.module in {"arith", "numtheory"})

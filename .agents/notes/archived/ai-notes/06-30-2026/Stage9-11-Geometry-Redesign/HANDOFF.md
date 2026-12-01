@@ -37,12 +37,12 @@ Stage 11 is Geometry Synthesis and Coordinate Bridge:
 
 ## Files
 
-- `src/olympiad_data/generators/geometry/strategy_common.py`
-- `src/olympiad_data/generators/geometry/foundations_strategy.py`
-- `src/olympiad_data/generators/geometry/circle_strategy.py`
-- `src/olympiad_data/generators/geometry/synthesis_strategy.py`
-- `src/olympiad_data/generators/geometry/__init__.py`
-- `src/olympiad_data/curriculum/stages.py`
+- `src/mmc/generators/geometry/strategy_common.py`
+- `src/mmc/generators/geometry/foundations_strategy.py`
+- `src/mmc/generators/geometry/circle_strategy.py`
+- `src/mmc/generators/geometry/synthesis_strategy.py`
+- `src/mmc/generators/geometry/__init__.py`
+- `src/mmc/curriculum/stages.py`
 - `configs/runs/stage9_full.yaml`
 - `configs/runs/stage10_full.yaml`
 - `configs/runs/stage11_full.yaml`

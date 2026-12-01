@@ -5,10 +5,10 @@ from pathlib import Path
 import pytest
 import torch
 
-from olympiad_data.rl.preflight import preflight_rollout_tokenization
-from olympiad_data.rl.rollout import ScriptedPolicyRuntime
-from olympiad_data.rl.run_config import RLRunBundle, RLRunConfig, RLRunCounts
-from olympiad_data.rl.selection import (
+from mmc.rl.preflight import preflight_rollout_tokenization
+from mmc.rl.rollout import ScriptedPolicyRuntime
+from mmc.rl.run_config import RLRunBundle, RLRunConfig, RLRunCounts
+from mmc.rl.selection import (
     FixedRolloutTaskSelection,
     RLExperimentSelection,
     SelectionRef,

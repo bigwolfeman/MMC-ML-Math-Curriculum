@@ -7,10 +7,10 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
 
 RAW = """```lane
 stage: 6.2.1
@@ -75,7 +75,7 @@ def test_an_op_lane_goes_to_the_compiler_and_emits_the_same_program():
 
 def test_an_op_lane_gets_the_python_static_checks():
     """A compiled body goes through the same checks: L94 refuses a name the manifest drops."""
-    from olympiad_data.tool_records.ops import registry as R
+    from mmc.tool_records.ops import registry as R
 
     try:
         @R.register
@@ -135,7 +135,7 @@ def test_an_op_lane_rows_compiler_version_tracks_the_op_compiler(monkeypatch):
     """An op-lane program is a function of the op compiler, printer, transcriber
     and op modules (`OC.op_table_digest`); admission folds that digest into
     `compiler_version` for op-lane rows only (S3-PL need 07)."""
-    from olympiad_data.tool_records import admission as A
+    from mmc.tool_records import admission as A
 
     fam = F.load_family([F.TRACES / "band-06-algebra" / "algebra-core.md", F.TRACES / "band-06-algebra" / "modeling-scale.md"])
     op_lane = fam.lanes[("6.2.1", "foil_basic")]

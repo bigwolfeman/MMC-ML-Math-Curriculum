@@ -9,7 +9,7 @@ Stages 9-11 now have a canonical geometry trace surface:
 - Questions carry natural-language spin.
 - Traces use stable proof-state DSL lines plus symbolic equations.
 - Difficulty is fixed at `1.0`.
-- The first geometry validator slice exists in `src/olympiad_data/traces/geometry.py`.
+- The first geometry validator slice exists in `src/mmc/traces/geometry.py`.
 
 The validator is intentionally bounded. It is not Lean, Z3, or full theorem proving. It checks that the DSL surface is structurally honest and recomputes selected numeric invariants for current generated traces.
 
@@ -565,15 +565,15 @@ the training trace surface.
 
 Implementation files:
 
-- `src/olympiad_data/generators/algebra/strategy_advanced.py`
-- `src/olympiad_data/generators/algebra/inequality_strategy.py`
-- `src/olympiad_data/generators/algebra/functional_equation_strategy.py`
-- `src/olympiad_data/generators/combinatorics/strategy.py`
-- `src/olympiad_data/generators/number_theory/advanced_strategy.py`
-- `src/olympiad_data/generators/strategy_recognition.py`
-- `src/olympiad_data/generators/formalization_bridge.py`
-- `src/olympiad_data/generators/mixed_assembly.py`
-- `src/olympiad_data/traces/strategy.py`
+- `src/mmc/generators/algebra/strategy_advanced.py`
+- `src/mmc/generators/algebra/inequality_strategy.py`
+- `src/mmc/generators/algebra/functional_equation_strategy.py`
+- `src/mmc/generators/combinatorics/strategy.py`
+- `src/mmc/generators/number_theory/advanced_strategy.py`
+- `src/mmc/generators/strategy_recognition.py`
+- `src/mmc/generators/formalization_bridge.py`
+- `src/mmc/generators/mixed_assembly.py`
+- `src/mmc/traces/strategy.py`
 - `configs/runs/stage12_full.yaml`
 - `configs/runs/stage13_full.yaml`
 - `configs/runs/stage14_full.yaml`

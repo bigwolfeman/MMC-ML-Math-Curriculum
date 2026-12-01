@@ -14,11 +14,11 @@ from collections import Counter, defaultdict
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.generators.cert_payload import decode_cert_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.certifier import build_certification_report
+from mmc.generators.cert_payload import decode_cert_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 SEEDS = range(1, 401)
 STAGES = {
@@ -61,7 +61,7 @@ def test_registered_with_parent(stage):
 def test_certifies_c2_under_production_policy(stage, draws):
     for p in draws[stage][:150]:
         assert verify_strategy_trace(tuple(s.content for s in p.steps)).valid
-        rep = build_certification_report(p, policy="olympiad_certified")
+        rep = build_certification_report(p, policy="curriculum_certified")
         assert rep.accepted, (p.question_template, [(c.id, c.status.name, c.message) for c in rep.checks])
         assert rep.achieved_level.name == "C2_PROOF_LEAF"
         assert not any(c.status.name == "REFUTED" for c in rep.checks)
@@ -86,7 +86,7 @@ def test_oracle_refutes_a_wrong_answer(stage, draws):
         if wrong is None:
             wrong = "no solution" if not p.answer.isdigit() else str(int(p.answer) + 1)
         bad = dataclasses.replace(p, answer=wrong, symbolic_answer=wrong)
-        rep = build_certification_report(bad, policy="olympiad_certified")
+        rep = build_certification_report(bad, policy="curriculum_certified")
         assert not rep.accepted
         assert any(c.id.startswith("beside_") and c.status.name == "REFUTED" for c in rep.checks)
 
@@ -200,9 +200,9 @@ def test_16_24_every_pair_listed(draws):
 @pytest.mark.parametrize("stage", sorted(STAGES))
 def test_dsl_record_fits_512_under_both_tokenizers(stage):
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import create_spinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import create_spinner
 
     toks = []
     try:

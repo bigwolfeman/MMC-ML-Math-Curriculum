@@ -1,7 +1,7 @@
 from fractions import Fraction
 
-from olympiad_data.core.types import ReasoningStep
-from olympiad_data.traces import (
+from mmc.core.types import ReasoningStep
+from mmc.traces import (
     TraceOp,
     TraceStep,
     make_ax_plus_b_trace,
@@ -9,7 +9,7 @@ from olympiad_data.traces import (
     render_trace_text,
     verify_stage5_linear_trace,
 )
-from olympiad_data.traces.linear import LinearEquation, LinearExpression
+from mmc.traces.linear import LinearEquation, LinearExpression
 
 
 def test_linear_expression_parser_combines_terms():

@@ -402,7 +402,7 @@ atoms:
     prereqs: [ineq.means.am_gm_two_var, ineq.cs.cauchy_schwarz_two_term]
     status: gap
     covered_by: []
-    evidence: "No hits for 'nesbitt' anywhere under src/olympiad_data."
+    evidence: "No hits for 'nesbitt' anywhere under src/mmc."
 
   - id: ineq.means.minkowski_inequality
     name: Minkowski's inequality
@@ -413,7 +413,7 @@ atoms:
     prereqs: [ineq.basic.triangle_inequality_reals]
     status: gap
     covered_by: []
-    evidence: "No hits for 'minkowski' anywhere under src/olympiad_data."
+    evidence: "No hits for 'minkowski' anywhere under src/mmc."
 
   - id: ineq.means.bernoulli_inequality
     name: Bernoulli's inequality
@@ -424,7 +424,7 @@ atoms:
     prereqs: []
     status: gap
     covered_by: []
-    evidence: "No hits for 'bernoulli' anywhere under src/olympiad_data."
+    evidence: "No hits for 'bernoulli' anywhere under src/mmc."
 
   # =========================================================================
   # Cauchy-Schwarz / Engel / Hoelder
@@ -692,7 +692,7 @@ atoms:
     prereqs: [ineq.sos.majorization, ineq.sos.schur_inequality]
     status: gap
     covered_by: []
-    evidence: "No hits for 'muirhead' anywhere under src/olympiad_data."
+    evidence: "No hits for 'muirhead' anywhere under src/mmc."
 
   - id: ineq.sos.majorization
     name: Majorization ordering of sequences
@@ -704,7 +704,7 @@ atoms:
     prereqs: []
     status: gap
     covered_by: []
-    evidence: "No hits for 'majoriz' anywhere under src/olympiad_data."
+    evidence: "No hits for 'majoriz' anywhere under src/mmc."
 
   - id: ineq.sos.smoothing_mixing_variables
     name: Smoothing (mixing variables) — moving a pair toward equality
@@ -861,7 +861,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: "No hits for Ravi substitution (or the a=y+z pattern by name)
-      anywhere under src/olympiad_data."
+      anywhere under src/mmc."
 
   - id: ineq.subst.trigonometric_substitution
     name: Trigonometric substitution for constrained inequalities

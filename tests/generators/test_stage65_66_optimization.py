@@ -2,9 +2,9 @@ import random
 import re
 from collections import Counter
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.optimization import foundations_convex as FOUNDATIONS_CONVEX
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.optimization import foundations_convex as FOUNDATIONS_CONVEX
+from mmc.generators.registry import GeneratorRegistry
 
 
 ObjectiveDomainGates65_1 = FOUNDATIONS_CONVEX.ObjectiveDomainGates65_1

@@ -20,7 +20,7 @@ value, which an exact program cannot state: their lanes are `beside` or
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/modeling_scale.py`.
+The band-6 substages of `src/mmc/generators/algebra/modeling_scale.py`.
 
 | id | name | generator |
 |---|---|---|

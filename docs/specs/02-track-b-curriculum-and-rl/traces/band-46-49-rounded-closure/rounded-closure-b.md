@@ -28,7 +28,7 @@ N4).
 
 ## 1. Substages covered
 
-Every stage is one generator of `src/olympiad_data/generators/rounded_closure.py`
+Every stage is one generator of `src/mmc/generators/rounded_closure.py`
 (builders `_b_46_1` to `_b_49_6` of `rounded_closure_bandc.py`) with one
 lane, and every lane is its own template group. No question has a `$...$`
 span: the data are question numbers (`nN`) and bracket structures (`dN`).

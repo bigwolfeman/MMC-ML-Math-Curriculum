@@ -1,7 +1,7 @@
-"""Eager evaluation contract for the four-prelude MORPH Olympiad seed.
+"""Eager evaluation contract for the four-prelude MORPH MMC seed.
 
 All operator, quantization, and width settings are inherited from the historical
-4:0:4 d512 evaluator.  Only the topology changes: the production Olympiad seed
+4:0:4 d512 evaluator.  Only the topology changes: the production MMC seed
 has four prelude blocks and no core or coda blocks.
 """
 from __future__ import annotations

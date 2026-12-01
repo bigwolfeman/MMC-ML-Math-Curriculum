@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import sympy as sp
 
-from olympiad_data.symbolic.expr import ADD, CONST, FUN, MUL, NUM, POW, VAR, Expr
+from mmc.symbolic.expr import ADD, CONST, FUN, MUL, NUM, POW, VAR, Expr
 
 _FUN_MAP = {
     "sin": sp.sin, "cos": sp.cos, "tan": sp.tan,

@@ -2,9 +2,9 @@
 
 ## 1. Family map
 
-`src/olympiad_data/generators/formal_bridge.py` (380 lines; 10 substages, one
+`src/mmc/generators/formal_bridge.py` (380 lines; 10 substages, one
 lane each). Every trace consumes a **hash-pinned offline artifact**:
-`formal_artifact: path=src/olympiad_data/certification/fixtures/...;
+`formal_artifact: path=src/mmc/certification/fixtures/...;
 sha256=…; backend=z3|lean4; status=verified`, certified by
 `certification/formal_artifacts.py`.
 

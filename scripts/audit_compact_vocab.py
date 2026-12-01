@@ -20,10 +20,10 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from olympiad_data.core.constants import DEFAULT_GENERATION_DIFFICULTY  # noqa: E402
-from olympiad_data.datasets.shard_manager import ShardConfig, ShardManager  # noqa: E402
-from olympiad_data.language import create_spinner  # noqa: E402
-from olympiad_data.vocab import build_augmented_tokenizer, load_vocab_map  # noqa: E402
+from mmc.core.constants import DEFAULT_GENERATION_DIFFICULTY  # noqa: E402
+from mmc.datasets.shard_manager import ShardConfig, ShardManager  # noqa: E402
+from mmc.language import create_spinner  # noqa: E402
+from mmc.vocab import build_augmented_tokenizer, load_vocab_map  # noqa: E402
 
 from scripts.build_vocab_map import enumerate_stage_ids  # noqa: E402
 

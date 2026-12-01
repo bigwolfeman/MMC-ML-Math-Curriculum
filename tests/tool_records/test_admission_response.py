@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import emit as E
+from mmc.tool_records import admission as A
+from mmc.tool_records import emit as E
 
 LANE = "2.3/multiplication_1_2_digit"
 
@@ -32,7 +32,7 @@ def admitted(tmp_path_factory) -> list:
 
 
 def test_every_admitted_row_carries_its_bodys_stdout(admitted):
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     assert len(admitted) >= 5
     with PyExecutor(1) as ex:

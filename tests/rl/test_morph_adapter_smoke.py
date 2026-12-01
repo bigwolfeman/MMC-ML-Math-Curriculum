@@ -8,8 +8,8 @@ import pytest
 import yaml
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.rl import train_entrypoint
-from olympiad_data.rl.model_adapter import _load_checkpoint_state_dict_with_key
+from mmc.rl import train_entrypoint
+from mmc.rl.model_adapter import _load_checkpoint_state_dict_with_key
 
 
 VOCAB_MAP_DIR = Path("data/vocab_map/v3")

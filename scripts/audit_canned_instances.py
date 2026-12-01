@@ -81,12 +81,12 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-import olympiad_data.generators  # noqa: E402,F401
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS  # noqa: E402
-from olympiad_data.core.constants import (  # noqa: E402
+import mmc.generators  # noqa: E402,F401
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS  # noqa: E402
+from mmc.core.constants import (  # noqa: E402
     DEFAULT_GENERATION_DIFFICULTY,
 )
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
 
 # A generator yielding fewer than this fraction of distinct questions is
 # replaying rather than generating.

@@ -41,9 +41,9 @@ stage there waits for a generator fix; band 85 waits for nothing), is the home o
 # 1. The census, only when a census input moved (the staleness test says so): seeds 1-400 of 1,278 stages (every
 #    real stage of bands 2-84 and every deprecated parent there with a generator), difficulty 1.0, the training
 #    path (datasets.sample_draw.draw_sample, then ProblemFormatter.format), plus the certification of seeds 1-40
-#    (shard_manager's olympiad_certified policy). About 3 min on 2 workers. It writes the draws to
+#    (shard_manager's curriculum_certified policy). About 3 min on 2 workers. It writes the draws to
 #    ignored/none-ledger/census/ (gitignored) and the measurements to none-ledger.census.json (committed).
-flock /tmp/olympiad-phaseB-local-3.lock env OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= \
+flock /tmp/mmc-phaseB-local-3.lock env OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= \
   ./.venv/bin/python scripts/trace_design/none_ledger.py census --workers 2
 # 2. The ledger, the TSV and the holdout fragment: pure functions of the family files, the queue notes, the
 #    schedule and none-ledger.census.json. No draw; under 2 s.
@@ -116,7 +116,7 @@ wants the DSL answer weight off a copied value.
 - Held out of every DSL phase: 385 trained stages (366 old-schedule, 19 siblings). Old stages trained as DSL 1070 -> 704; siblings 180 -> 161.
 - Measured DSL triggers: 67 fire on 67 trained stages; 49 stages held for one (10 for that reason only).
 - Constant rows the DSL lane does not confirm (`tool_label`, not held): 4 rows over 4 stages.
-- Census inputs digest: `cbbb81a73efe1d0e` (the staleness test recomputes it).
+- Census inputs digest: `a17e5e4133cd7aa1` (the staleness test recomputes it).
 <!-- END summary -->
 
 ## 2. Classes

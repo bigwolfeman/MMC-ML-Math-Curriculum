@@ -15,7 +15,7 @@
 # If 2× rescues generation, the transplant-clean way to bank it is depth (needs a
 # small harness change to pass n_prelude/n_coda — they are factory-only today).
 #
-# IMPORTANT — how these keys reach the model (train_olympiad.py:2449-2473):
+# IMPORTANT — how these keys reach the model (train_mmc.py:2449-2473):
 #   The harness forwards ONLY d_model, n_heads, n_layers, d_ff, max_seq_len,
 #   window_size, dropout to ModelRegistry.create. The morph_seed factory, seeing
 #   d_model≠256, AUTO-derives channel_dims=(192,120,72), retention_heads=3,
@@ -106,7 +106,7 @@ logging:
   eval_every: 100
 
 wandb:
-  project: "olympiad-ai"
+  project: "mmc"
   tags:
     - "morph-seed"
     - "curriculum"

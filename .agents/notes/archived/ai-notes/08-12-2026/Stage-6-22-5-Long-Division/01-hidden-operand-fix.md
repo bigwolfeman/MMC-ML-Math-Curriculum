@@ -162,10 +162,10 @@ Read from `checkpoints/morph_seed_d512_repair_rerun_v2/final_step_10618484.pt`:
 
 ## Files
 
-* `src/olympiad_data/generators/algebra/modeling_scale.py` —
+* `src/mmc/generators/algebra/modeling_scale.py` —
   `_exact_division_digit_steps`, `_LARGE_LINEAR_MAX_SOLUTION`,
   `LargeLinearEquationGenerator.generate`
-* `src/olympiad_data/curriculum/stages.py` — 6.22.5 descriptor
+* `src/mmc/curriculum/stages.py` — 6.22.5 descriptor
   (`max_digits` 6→5, `min_steps/max_steps` 6-11 → 7-20)
 * `configs/atoms/foundations_and_elementary_algebra.yaml` —
   `alg.scale.large_linear_equation`

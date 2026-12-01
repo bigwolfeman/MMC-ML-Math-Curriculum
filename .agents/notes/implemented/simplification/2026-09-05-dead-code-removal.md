@@ -82,13 +82,13 @@ They are the only edits that touch core files, and they come first.
 |---|---|
 | `src/models/blueberry/blueberry_llm.py:22`, `blueberry_layers.py:21` | Move `RMSNorm` out of `titans_core/blocks/norms.py` into `src/models/norms.py` (or the existing shared layers module if one fits) and import it from there. One class, no behavior change. |
 | `src/models/__init__.py:46,49` | Delete the unguarded `titanmac_wrapper` and `mulberry` imports. Do not wrap them in `try/except`; a guard would hide the removal. |
-| `src/train_olympiad.py:139-140` | Delete the module-level `TitanMACConfig` and `TitanMAC` imports and every code path that uses them (the `--use-neural-memory`, `--titans-variant`, `--n-memory-layers`, `--memory-theta-lr`, `--memory-loss-weight`, `--segment-size`, `--n-memory-tokens` flags, the `memory_loss` term and its logging, the memory state hooks in evaluation). |
-| `src/train_olympiad.py:3576,3617,3650,3861,4111` | Delete the lazy optimizer and spectral imports with their flags: `--lagrangian-*`, `--trust-optimizer`, `--use-deep-nested-optimizer`, `--use-cms-updates`, `--meta-warmup-steps`, `--no-nested-accuracy-signal`. |
-| `src/olympiad_data/training/model_factory.py:32-34` | Delete the `titans_core` and `discriminator` imports and the `create_olympiad_model` return type that names them. |
+| `src/train_mmc.py:139-140` | Delete the module-level `TitanMACConfig` and `TitanMAC` imports and every code path that uses them (the `--use-neural-memory`, `--titans-variant`, `--n-memory-layers`, `--memory-theta-lr`, `--memory-loss-weight`, `--segment-size`, `--n-memory-tokens` flags, the `memory_loss` term and its logging, the memory state hooks in evaluation). |
+| `src/train_mmc.py:3576,3617,3650,3861,4111` | Delete the lazy optimizer and spectral imports with their flags: `--lagrangian-*`, `--trust-optimizer`, `--use-deep-nested-optimizer`, `--use-cms-updates`, `--meta-warmup-steps`, `--no-nested-accuracy-signal`. |
+| `src/mmc/training/model_factory.py:32-34` | Delete the `titans_core` and `discriminator` imports and the `create_mmc_model` return type that names them. |
 | `src/training/optimizer_factory.py:22,27,32` | Delete the guarded `DeepNestedOptimizer`, `TrustOptimizer`, `LagrangianOptimizer` imports and the `neural_memory.memory_mlp` parameter filter. AdamW fused and `AdEMAMixB1Zero` remain. |
-| `configs/olympiad_120m.yaml` | Delete `use_neural_memory`, `titans_variant`, `n_memory_layers`, `window_size`, `n_persistent`. |
+| `configs/mmc_120m.yaml` | Delete `use_neural_memory`, `titans_variant`, `n_memory_layers`, `window_size`, `n_persistent`. |
 
-Gate: `./.venv/bin/python -c "import models, train_olympiad"` succeeds with
+Gate: `./.venv/bin/python -c "import models, train_mmc"` succeeds with
 `src/titans_core` temporarily renamed, and `pytest tests/generators tests/rl tests/vocab tests/training -q`
 reports the same pass count as before the change.
 
@@ -113,11 +113,11 @@ The regression test file keeps every case that does not import
 `src/models/mulberry/` (6 files, 962 lines), `configs/mulberry_88m.yaml`,
 `src/train_diffusion.py`, `src/training/diffusion/`, `src/training/ar/`
 (7 files), `src/training/args/`, `src/training/curriculum/` (6 files, a
-name collision with the core `olympiad_data/curriculum/`, not the same
+name collision with the core `mmc/curriculum/`, not the same
 package), `src/training/morpheus/` (24 files, 16,064 lines, including
 `curriculum_plugins/` and the 207 KB `dataset_validation.zip`).
 
-`src/olympiad_data/training/professor_forcing.py` (1,741 lines) is the
+`src/mmc/training/professor_forcing.py` (1,741 lines) is the
 checkpoint loader, the `TrainingBatch` type and the teacher-forced loss as
 well as the discriminator path. Eight test files import it. It is not
 deleted in this change. Its adversarial branch (`discriminator.py`, the
@@ -150,19 +150,19 @@ verdict column says which it is.
 
 | Path | files | lines | src | tests | scripts | Verdict |
 |---|---:|---:|---:|---:|---:|---|
-| `olympiad_data/core/` | 11 | 4,234 | 179 | 77 | 10 | core |
-| `olympiad_data/traces/` | 13 | 3,628 | 30 | 36 | 0 | core |
-| `olympiad_data/language/` | 8 | 2,253 | 13 | 26 | 8 | core |
-| `olympiad_data/vocab/` | 5 | 2,028 | 7 | 6 | 15 | core |
-| `olympiad_data/utils/` | 4 | 743 | 7 | 0 | 0 | core |
-| `olympiad_data/runs/` | 7 | 3,739 | 3 | 9 | 1 | core (`train_olympiad.py`, `rl/selection.py`, `hydra_runtime.py`) |
-| `olympiad_data/mathlib/` | 4 | 906 | 2 | 2 | 0 | core (abstract-algebra generators and their oracle) |
+| `mmc/core/` | 11 | 4,234 | 179 | 77 | 10 | core |
+| `mmc/traces/` | 13 | 3,628 | 30 | 36 | 0 | core |
+| `mmc/language/` | 8 | 2,253 | 13 | 26 | 8 | core |
+| `mmc/vocab/` | 5 | 2,028 | 7 | 6 | 15 | core |
+| `mmc/utils/` | 4 | 743 | 7 | 0 | 0 | core |
+| `mmc/runs/` | 7 | 3,739 | 3 | 9 | 1 | core (`train_mmc.py`, `rl/selection.py`, `hydra_runtime.py`) |
+| `mmc/mathlib/` | 4 | 906 | 2 | 2 | 0 | core (abstract-algebra generators and their oracle) |
 | `models/registry.py` | 1 | 143 | 4 | 0 | 0 | core |
 | `models/base.py` | 1 | 144 | 3 | 0 | 0 | core |
 | `grow_seed_nlp.py` | 1 | 353 | 0 | 0 | 0 | **entry point.** `@hydra.main`; an entry point is run, never imported, so zero importers is the expected reading, not evidence of death. |
-| `olympiad_data/audit/` | 4 | 1,613 | 0 | 1 | 1 | **tooling.** `scripts/audit_generator_repetition.py` is the live harness behind the generator-repetition baseline. Not core, not dead. |
-| `olympiad_data/symbolic/` | 12 | 4,251 | 0 | 8 | 1 | **built, tested, unwired.** See below. |
-| `olympiad_data/math_tools/` | 2 | 304 | 0 | 0 | 0 | **dead, and a duplicate.** See below. |
+| `mmc/audit/` | 4 | 1,613 | 0 | 1 | 1 | **tooling.** `scripts/audit_generator_repetition.py` is the live harness behind the generator-repetition baseline. Not core, not dead. |
+| `mmc/symbolic/` | 12 | 4,251 | 0 | 8 | 1 | **built, tested, unwired.** See below. |
+| `mmc/math_tools/` | 2 | 304 | 0 | 0 | 0 | **dead, and a duplicate.** See below. |
 
 `src/training/shared/` was deleted in Step 2 on the maintainer's T008 ruling, and
 `src/models/hrm/` with `src/profile_dataloader.py` on his T009 ruling. The three
@@ -170,7 +170,7 @@ paths have no rows above because they no longer exist.
 
 #### Two verdicts the spec got wrong
 
-Spec 01 section 7 pre-declared all ten `olympiad_data` packages core "from
+Spec 01 section 7 pre-declared all ten `mmc` packages core "from
 imports". Two of them are not, and the measurement is what says so.
 
 **`math_tools/` is dead and duplicates `mathlib/`.** Zero importers in `src/`,
@@ -179,7 +179,7 @@ public functions), is a second implementation of what `mathlib/finite_groups.py`
 and `mathlib/finite_rings.py` (658 lines) already provide and the
 abstract-algebra generators actually use. The only mention anywhere was a false
 comment in `certification/oracles/abstract_algebra.py`, which said the oracle
-recomputes through `math_tools`; that file imports `olympiad_data.mathlib` and
+recomputes through `math_tools`; that file imports `mmc.mathlib` and
 never imported the other. The comment is corrected in this step and now points
 here. Last touched 2026-07-03.
 
@@ -204,7 +204,7 @@ it; the gap is a curriculum task, not a cleanup one.
 #### Recorded, not changed
 
 Two hard-coded tokenizer ids stay as they are (spec section 7):
-`src/olympiad_data/generators/ir_bridge.py:91` and `src/grow_seed_nlp.py:81`
+`src/mmc/generators/ir_bridge.py:91` and `src/grow_seed_nlp.py:81`
 both name `bigcode/starcoder2-15b` inline. Noted so the next reader knows there
 are two, not one.
 
@@ -228,7 +228,7 @@ Measured, not estimated.
 | Measure | Before Step 0 (`9f51b2b`) | After Step 5 |
 |---|---|---|
 | `src/` tracked Python lines | 306,145 | 238,477 |
-| `train_olympiad.py --help` lines | 443 (120 flags) | 209 |
+| `train_mmc.py --help` lines | 443 (120 flags) | 209 |
 | pytest, the six gate directories | 5,516 passed, 0 failed, +1 xfailed | 5,498 passed, 0 failed, +1 xfailed |
 | `pytest tests --co` | 6,465 collected, 0 errors | 6,441 collected, 0 errors |
 | Deleted-code grep hits outside the allowlist | -- | 0 |
@@ -268,7 +268,7 @@ is dead and duplicates `mathlib/` (deleted 2026-09-14 in the follow-up round);
 
 - **Delete in the audit's order.** Rejected. Step 1 of the audit deletes
   `src/titans_core/` first, which breaks `models/__init__.py`, `blueberry`,
-  `train_olympiad.py` and `model_factory.py` at import time.
+  `train_mmc.py` and `model_factory.py` at import time.
 - **Guard the blocking imports with `try/except` instead of removing them.**
   Rejected. That is the pattern that let `titans_jepa` and `morph_seed`
   imports fail silently. A deleted dependency should be a deleted import.
@@ -315,7 +315,7 @@ Kept from the original Risks section, with what actually happened.
   names are unaffected because the class moved rather than being renamed, and a
   `strict=True` load of an existing `blueberry` checkpoint confirmed it: 243
   tensors, 97 `*.scale` keys accepted.
-- The unclassified bucket was classified by a regex over `olympiad_data.<name>`
+- The unclassified bucket was classified by a regex over `mmc.<name>`
   and its relative forms. A dynamic import through `importlib` or a string would
   not be seen, and none was looked for.
 - The four RL smoke configs were repointed at migrated checkpoints but not

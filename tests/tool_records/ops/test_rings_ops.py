@@ -10,11 +10,11 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import op_lane
 from test_parity import N_INPUTS, diversity_bar, parity_failures, parity_run

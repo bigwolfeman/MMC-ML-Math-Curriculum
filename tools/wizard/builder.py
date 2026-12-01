@@ -14,7 +14,7 @@ class BuiltCommand:
 
     command: str  # Full command string
     flags: list[tuple[str, str, str]]  # (flag, value, explanation)
-    entry_point: str  # "train_olympiad" or "run_config"
+    entry_point: str  # "train_mmc" or "run_config"
     label: str = ""  # Optional label (for ablation: "with memory", "without memory")
 
 
@@ -29,7 +29,7 @@ class CommandBuilder:
 
         Returns a list because ablation presets generate multiple commands.
         """
-        entry_point = state.get("entry_point", "train_olympiad")
+        entry_point = state.get("entry_point", "train_mmc")
         is_ablation = state.get("is_ablation", False)
 
         if is_ablation:
@@ -37,11 +37,11 @@ class CommandBuilder:
         elif entry_point == "run_config":
             return [self._build_run_config(state)]
         else:
-            return [self._build_train_olympiad(state)]
+            return [self._build_train_mmc(state)]
 
-    def _build_train_olympiad(self, state: dict[str, Any], label: str = "") -> BuiltCommand:
-        """Build a python src/train_olympiad.py command."""
-        parts = ["python src/train_olympiad.py"]
+    def _build_train_mmc(self, state: dict[str, Any], label: str = "") -> BuiltCommand:
+        """Build a python src/train_mmc.py command."""
+        parts = ["python src/train_mmc.py"]
         flags: list[tuple[str, str, str]] = []
 
         # Ordered list of attrs to include (maintains readable command order)
@@ -109,14 +109,14 @@ class CommandBuilder:
         return BuiltCommand(
             command=command,
             flags=flags,
-            entry_point="train_olympiad",
+            entry_point="train_mmc",
             label=label,
         )
 
     def _build_run_config(self, state: dict[str, Any]) -> BuiltCommand:
         """Build a command using the run config system."""
         run_name = state.get("run", "")
-        parts = ["python src/train_olympiad.py", f"--run {run_name}"]
+        parts = ["python src/train_mmc.py", f"--run {run_name}"]
         flags: list[tuple[str, str, str]] = [
             ("--run", run_name, f"Run config: {run_name}"),
         ]
@@ -152,7 +152,7 @@ class CommandBuilder:
         if "wandb_run_name" not in state_with.get("_explicit", set()):
             state_with["wandb_run_name"] = "titanmac-with-memory"
         state_with.pop("is_ablation", None)
-        cmd_with = self._build_train_olympiad(state_with, label="WITH neural memory")
+        cmd_with = self._build_train_mmc(state_with, label="WITH neural memory")
 
         # Command 2: without memory
         state_without = dict(state)
@@ -163,7 +163,7 @@ class CommandBuilder:
         explicit = set(state_without.get("_explicit", set()))
         explicit.add("use_neural_memory")
         state_without["_explicit"] = explicit
-        cmd_without = self._build_train_olympiad(state_without, label="WITHOUT neural memory")
+        cmd_without = self._build_train_mmc(state_without, label="WITHOUT neural memory")
 
         return [cmd_with, cmd_without]
 

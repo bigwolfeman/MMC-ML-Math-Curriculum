@@ -86,8 +86,8 @@ Experiment A1 (2026-02-08):
 
 ### Training from Scratch
 ```bash
-python src/train_olympiad.py \
-  --config configs/olympiad_120m.yaml \
+python src/train_mmc.py \
+  --config configs/mmc_120m.yaml \
   --model titanmac \
   --memory-alpha-max 0.03 \
   --memory-surprise-scale 3.0
@@ -95,7 +95,7 @@ python src/train_olympiad.py \
 
 ### Resuming from Checkpoint
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
   --resume checkpoints/step_130000.pt \
   --memory-alpha-max 0.03 \
   --memory-surprise-scale 3.0
@@ -103,7 +103,7 @@ python src/train_olympiad.py \
 
 ### In Config File
 ```yaml
-# configs/olympiad_120m.yaml
+# configs/mmc_120m.yaml
 memory_alpha_min: 0.001
 memory_alpha_max: 0.03
 memory_surprise_scale: 3.0
@@ -146,7 +146,7 @@ If you need to test different hyperparameters:
 
 ### Quick Validation Test
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
   --resume checkpoints/step_130000.pt \
   --start-stage 2.12.1 \
   --end-stage 2.13 \
@@ -165,7 +165,7 @@ Expected: Clean progression through 2.12.1 → 2.12.2 → 2.12.3 with stable los
 - **Detailed ablation results**: `Ai-notes/02-08-2026/Surprise-Forgetting-Ablation/Ablation-Results.md`
 - **Implementation**: `src/titans_core/memory/neural_memory.py` (`_compute_surprise_alpha` method)
 - **Configuration**: `src/titans_core/config.py` (TitanMACConfig class)
-- **CLI integration**: `src/train_olympiad.py` (argument parser)
+- **CLI integration**: `src/train_mmc.py` (argument parser)
 - **WandB run**: https://wandb.ai/<entity>/neural-mem-ablation/runs/6sw1aijw
 
 ---

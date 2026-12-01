@@ -141,7 +141,7 @@ def test_83_8_every_link_is_one_operation():
 
 def test_instances_are_integer_covariance_and_even_gap():
     """The honest trace fits under 512 tokens only on these instances."""
-    from olympiad_data.generators import verified_goal_breadth_c4 as c4
+    from mmc.generators import verified_goal_breadth_c4 as c4
 
     for scale, p in c4._PM_ONE_INSTANCES + c4._ZERO_MEAN_INSTANCES:
         assert (Fraction(scale * scale) * (4 * p - 1)).denominator == 1, (scale, p)

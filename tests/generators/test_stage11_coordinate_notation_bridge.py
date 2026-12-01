@@ -4,12 +4,12 @@ import random
 import re
 from collections import Counter
 
-import olympiad_data.generators.geometry.coordinate_notation_bridge as bridge
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators.geometry.coordinate_notation_bridge as bridge
+from mmc.core.types import Domain
+from mmc.generators.registry import GeneratorRegistry
 
 
-from olympiad_data.generators.geometry.coordinate_notation_bridge import _HEADERS
+from mmc.generators.geometry.coordinate_notation_bridge import _HEADERS
 
 GENERATOR_NAME = "coordinate_set_notation_bridge_11_17"
 FORBIDDEN_TRACE_WORDS = (

@@ -9,7 +9,7 @@
 
 ## Overview
 
-Implement a two-tier rich logging system for the Olympiad-AI training pipeline:
+Implement a two-tier rich logging system for the MMC training pipeline:
 - **Rich Logging** (`--rich-logging N`): Moderate-cost features (eigenspectra, per-sample loss, problem metadata, reproducibility)
 - **Expensive Logging** (`--expensive-logging N`): High-cost features (spectral analysis, weight watcher, embeddings)
 
@@ -53,7 +53,7 @@ Both tiers use a blacklist model for selective disabling.
 ### Phase 2: Extraction & Integration (~6-8 hours)
 1. Implement `HiddenStateExtractor` with forward hooks
 2. Implement `ProblemMetadata` extractor
-3. Add CLI flags to `train_olympiad.py`
+3. Add CLI flags to `train_mmc.py`
 4. Integrate TensorStore into training loop
 5. Integrate reproducibility into checkpoints
 
@@ -67,7 +67,7 @@ Both tiers use a blacklist model for selective disabling.
 ## New Files
 
 ```
-src/olympiad_data/training/
+src/mmc/training/
 ├── logging_config.py      # NEW: CLI parsing, frequency resolution
 ├── tensor_store.py        # NEW: Zarr-based storage
 ├── embedding_extractor.py # NEW: Forward hook extraction
@@ -91,8 +91,8 @@ docs/
 
 ```
 requirements.txt           # Add zarr, numcodecs, safetensors
-src/train_olympiad.py      # Add CLI flags, integrate logging
-src/olympiad_data/runs/checkpointing.py  # Add reproducibility metadata
+src/train_mmc.py      # Add CLI flags, integrate logging
+src/mmc/runs/checkpointing.py  # Add reproducibility metadata
 ```
 
 ---

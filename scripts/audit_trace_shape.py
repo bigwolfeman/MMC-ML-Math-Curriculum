@@ -62,8 +62,8 @@ import sys
 import traceback
 from collections import defaultdict
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 # Numerals, including the U+2212 minus the trace renderers emit and comma
 # thousands separators, collapse to a single placeholder so that two draws of

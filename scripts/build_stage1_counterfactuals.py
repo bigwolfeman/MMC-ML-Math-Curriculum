@@ -10,9 +10,9 @@ from pathlib import Path
 import hydra
 from omegaconf import DictConfig, OmegaConf
 
-from olympiad_data.ir.counterfactuals import generate_value_counterfactuals
-from olympiad_data.ir.serialize import record_from_dict, record_to_dict
-from olympiad_data.ir.validators import certify_ir
+from mmc.ir.counterfactuals import generate_value_counterfactuals
+from mmc.ir.serialize import record_from_dict, record_to_dict
+from mmc.ir.validators import certify_ir
 
 
 ROOT = Path(__file__).resolve().parents[1]

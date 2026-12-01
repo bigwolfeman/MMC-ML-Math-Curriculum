@@ -7,7 +7,7 @@ with π or a cube root.
 """
 import sympy as sp
 
-from olympiad_data.tool_records import comparator as C
+from mmc.tool_records import comparator as C
 
 
 def _same(guess: str, printed: str) -> bool:

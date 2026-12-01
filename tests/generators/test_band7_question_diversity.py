@@ -48,11 +48,11 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.algebra import strategy_bridge
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.algebra import strategy_bridge
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 BAND_7 = ("7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7")
 BAND_12 = tuple(f"12.{i}" for i in range(1, 17))

@@ -319,8 +319,8 @@ Test fixture for verifying generator output.
 ### Dependencies
 - Python 3.10+ (dataclasses, type hints)
 - pytest for test framework
-- Existing `olympiad_data.generators.base` and `olympiad_data.generators.registry` modules
-- Existing `olympiad_data.core.digit_format` and `olympiad_data.core.symbol_spin` utilities
+- Existing `mmc.generators.base` and `mmc.generators.registry` modules
+- Existing `mmc.core.digit_format` and `mmc.core.symbol_spin` utilities
 
 ### Assumptions
 - Current generators are correct (golden references capture correct behavior)

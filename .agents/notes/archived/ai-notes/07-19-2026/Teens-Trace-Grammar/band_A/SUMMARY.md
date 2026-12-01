@@ -65,7 +65,7 @@ All exemplar arithmetic was additionally machine-verified with throwaway sympy/p
 - Questions state ALL data the trace uses; decoy operands removed (deep_strategy k).
 - Composite string answers (phi=…, tau=…; Python list reprs) split/normalized.
 
-## Oracle impact (grep `src/olympiad_data/certification/`)
+## Oracle impact (grep `src/mmc/certification/`)
 
 - algebra.py stage-12/13/14 checkers: mostly regex re-keying (given/goal formats); 13.8's
   checker upgrades from trusting the trace's `check: minimum=` to completing the square

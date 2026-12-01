@@ -28,9 +28,9 @@ import json
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-import olympiad_data.generators.verified_goal_breadth_c2 as c2
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+import mmc.generators.verified_goal_breadth_c2 as c2
+from mmc.generators.registry import GeneratorRegistry
 
 _CHARS = re.compile(r"^eval: s=\[([a-z](?:,[a-z])*)\], t=\[([a-z](?:,[a-z])*)\]$")
 _ROW = re.compile(r"^eval: D(\d+)=\[(\d+); (.*)\]$")

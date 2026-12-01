@@ -140,7 +140,7 @@ The model must infer "IH means induction hypothesis" from a two-letter ID. That
 is exactly the kind of unnamed structure we spent this week removing elsewhere.
 
 **Why this matters beyond tidiness — it is an RL requirement.** `proof_partial_credit`
-is one of the seven reward routes in `src/olympiad_data/rl/reward_routes.py`.
+is one of the seven reward routes in `src/mmc/rl/reward_routes.py`.
 Partial credit needs to know *which step did what*. Step-level verbs are what
 make credit assignable at the `<|k|>` boundaries the RL spec already uses.
 

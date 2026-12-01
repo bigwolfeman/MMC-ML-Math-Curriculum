@@ -15,7 +15,7 @@ seeds 1-400 (`ignored/spec03/w-i13/census.md`).
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/algebra/olympiad_expansion.py`, band 13 (13.9 to 13.16; the
+Generator module: `src/mmc/generators/algebra/olympiad_expansion.py`, band 13 (13.9 to 13.16; the
 module's bands 12 and 22 are other families). Each substage registers one generator. The generator draws the
 lane label (a stratum) apart from the question template, so every lane of a substage draws every template:
 one template group per substage, and one lane block per substage that lists all seven lanes. Draws of 400:

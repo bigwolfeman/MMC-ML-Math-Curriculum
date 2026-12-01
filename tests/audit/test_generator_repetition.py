@@ -17,9 +17,9 @@ import random
 
 import pytest
 
-from olympiad_data.generators.base import Domain, Problem, ProblemGenerator, ReasoningStep
+from mmc.generators.base import Domain, Problem, ProblemGenerator, ReasoningStep
 
-from olympiad_data.audit.detectors import (
+from mmc.audit.detectors import (
     dominant_template,
     find_adjacent_exact_duplicates,
     find_nonadjacent_exact_duplicates,
@@ -29,14 +29,14 @@ from olympiad_data.audit.detectors import (
     template_signature,
     unique_ratio,
 )
-from olympiad_data.audit.generator_repetition import (
+from mmc.audit.generator_repetition import (
     AuditConfig,
     WorkUnit,
     build_work_units,
     run_audit,
     run_work_unit,
 )
-from olympiad_data.audit.reporting import finding_to_dict
+from mmc.audit.reporting import finding_to_dict
 
 
 # --------------------------------------------------------------------------- #
@@ -400,7 +400,7 @@ REAL_CFG = AuditConfig(
 
 @pytest.mark.parametrize("stage", ["5.5.1", "5.5.2"])
 def test_repaired_stage55_has_no_duplicate_trace_lines(stage):
-    import olympiad_data.generators  # noqa: F401
+    import mmc.generators  # noqa: F401
 
     units = build_work_units([stage], REAL_CFG)
     findings, _ = run_audit(units, REAL_CFG, num_workers=1)
@@ -420,7 +420,7 @@ def test_repaired_stage55_has_no_duplicate_trace_lines(stage):
 
 
 def test_stage55_stable_across_worker_counts():
-    import olympiad_data.generators  # noqa: F401
+    import mmc.generators  # noqa: F401
 
     units = build_work_units(["5.5.1", "5.5.2"], REAL_CFG)
     serial, _ = run_audit(units, REAL_CFG, num_workers=1)
@@ -431,7 +431,7 @@ def test_stage55_stable_across_worker_counts():
 def test_compose_production_surface_smoke():
     from pathlib import Path
 
-    from olympiad_data.audit.generator_repetition import compose_production_surface
+    from mmc.audit.generator_repetition import compose_production_surface
 
     repo = Path(__file__).resolve().parents[2]
     stages, exclusions = compose_production_surface(

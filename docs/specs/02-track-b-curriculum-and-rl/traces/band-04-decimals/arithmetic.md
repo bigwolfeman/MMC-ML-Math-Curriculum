@@ -19,7 +19,7 @@ gone: every body now starts with `from fractions import Fraction` (STYLE.md §4.
 
 ## 1. Substages covered
 
-All 19 substages use one module, `src/olympiad_data/generators/decimals/arithmetic.py`,
+All 19 substages use one module, `src/mmc/generators/decimals/arithmetic.py`,
 and one question shape: `{{COMPUTE_QUERY}} $a <op> b$?`, two operands, one operator.
 
 | id | name | generator | how it differs from the others |

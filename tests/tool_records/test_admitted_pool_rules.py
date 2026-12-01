@@ -10,7 +10,7 @@ import random
 
 import pytest
 
-from olympiad_data.tool_records import pool_rules as PR
+from mmc.tool_records import pool_rules as PR
 
 
 def row(stage="2.1", lane="a", seed=1, tool="python", question="Q", body="print(1)", **extra):
@@ -55,7 +55,7 @@ def test_over_context_refuses_only_rows_longer_than_the_limit():
 
 
 def test_the_context_limit_is_the_model_configs():
-    from olympiad_data.tool_records import trained_form as TF
+    from mmc.tool_records import trained_form as TF
 
     assert TF.model_context_limit() == 8192  # SmolLM2-135M config.json max_position_embeddings
 

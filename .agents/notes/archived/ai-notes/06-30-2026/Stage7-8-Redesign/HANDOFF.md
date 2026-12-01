@@ -26,7 +26,7 @@ Substages:
 
 Generator module:
 
-- `src/olympiad_data/generators/algebra/strategy_bridge.py`
+- `src/mmc/generators/algebra/strategy_bridge.py`
 
 Run config:
 
@@ -46,7 +46,7 @@ Substages:
 
 Generator module:
 
-- `src/olympiad_data/generators/number_theory/strategy.py`
+- `src/mmc/generators/number_theory/strategy.py`
 
 Run config:
 
@@ -97,7 +97,7 @@ PYTHONPATH=src pytest tests/curriculum/test_stage_migration.py -q
 Compile/diff:
 
 ```text
-PYTHONPATH=src python -m compileall src/olympiad_data/generators/algebra/strategy_bridge.py src/olympiad_data/generators/number_theory/strategy.py src/olympiad_data/curriculum/stages.py tests/generators/test_stage7_strategy_bridge_generators.py tests/generators/test_stage8_number_theory_strategy_generators.py tests/generators/test_new_generators.py
+PYTHONPATH=src python -m compileall src/mmc/generators/algebra/strategy_bridge.py src/mmc/generators/number_theory/strategy.py src/mmc/curriculum/stages.py tests/generators/test_stage7_strategy_bridge_generators.py tests/generators/test_stage8_number_theory_strategy_generators.py tests/generators/test_new_generators.py
 exit 0
 
 git diff --check

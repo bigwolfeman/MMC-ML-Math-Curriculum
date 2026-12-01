@@ -1,6 +1,6 @@
 # Technical Analysis: OrderOfOperationsGenerator
 
-**File:** `<repo>/src/olympiad_data/generators/arithmetic/mixed.py`
+**File:** `<repo>/src/mmc/generators/arithmetic/mixed.py`
 **Class:** `OrderOfOperationsGenerator`
 **Registry Name:** `order_of_operations`
 **Stage:** 2
@@ -489,11 +489,11 @@ def test_order_of_operations_left_to_right():
 
 ## File References
 
-**Main file:** `<repo>/src/olympiad_data/generators/arithmetic/mixed.py`
+**Main file:** `<repo>/src/mmc/generators/arithmetic/mixed.py`
 - Lines 123-570: OrderOfOperationsGenerator class
 
 **Related files:**
-- `<repo>/src/olympiad_data/generators/arithmetic/substage_basic.py`
+- `<repo>/src/mmc/generators/arithmetic/substage_basic.py`
   - Lines 512-782: PemdasNegative2zc (has division!)
   - Lines 98-151: `_make_long_division_steps()` helper
 

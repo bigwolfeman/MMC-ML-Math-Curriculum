@@ -3,12 +3,12 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
-import olympiad_data.generators.calculus_foundations  # noqa: F401
-import olympiad_data.generators.linear_algebra  # noqa: F401
-import olympiad_data.generators.ml_math_bridge  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.base import Domain, Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators.calculus_foundations  # noqa: F401
+import mmc.generators.linear_algebra  # noqa: F401
+import mmc.generators.ml_math_bridge  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.base import Domain, Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 LINEAR_NAMES = tuple(
     f"stage32_{name}_{index}"
@@ -94,7 +94,7 @@ def test_stage32_33_linear_algebra_generators_policy_certify_c2():
         generator = GeneratorRegistry.get(name)
         for problem_type in (None, "edge"):
             problem = generator.generate(problem_type=problem_type, _rng=random.Random(seed))
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
 
             assert report.accepted, (name, problem.problem_type, report.checks)
             assert report.required_level is CertificationLevel.C2_PROOF_LEAF
@@ -113,7 +113,7 @@ def test_stage36_calculus_generators_policy_certify_c2():
         generator = GeneratorRegistry.get(name)
         for problem_type in (None, "edge"):
             problem = generator.generate(problem_type=problem_type, _rng=random.Random(seed))
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
 
             assert report.accepted, (name, problem.problem_type, report.checks)
             assert report.required_level is CertificationLevel.C2_PROOF_LEAF
@@ -132,7 +132,7 @@ def test_stage37_ml_math_generators_policy_certify_c2():
         generator = GeneratorRegistry.get(name)
         for problem_type in (None, "edge"):
             problem = generator.generate(problem_type=problem_type, _rng=random.Random(seed))
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
 
             assert report.accepted, (name, problem.problem_type, report.checks)
             assert report.required_level is CertificationLevel.C2_PROOF_LEAF
@@ -149,7 +149,7 @@ def test_linear_algebra_oracle_refutes_tampered_answer():
     problem = GeneratorRegistry.get("stage32_determinant_32_7").generate(_rng=random.Random(0))
     tampered = replace(problem, answer="999")
 
-    report = build_certification_report(tampered, policy="olympiad_certified")
+    report = build_certification_report(tampered, policy="curriculum_certified")
 
     assert not report.accepted
     # New grammar: the oracle keys its check on the payload family name.
@@ -160,7 +160,7 @@ def test_calculus_oracle_refutes_tampered_derivative():
     problem = GeneratorRegistry.get("stage36_derivative_power_36_3").generate(_rng=random.Random(0))
     tampered = replace(problem, answer="bad", symbolic_answer="bad")
 
-    report = build_certification_report(tampered, policy="olympiad_certified")
+    report = build_certification_report(tampered, policy="curriculum_certified")
 
     assert not report.accepted
     # New grammar: oracle keys its check on the payload family name.
@@ -174,7 +174,7 @@ def test_ml_math_oracle_refutes_tampered_confusion_metric():
     problem = generator.generate(problem_type=generator.problem_types[0], _rng=random.Random(0))
     tampered = replace(problem, answer="accuracy=1,precision=1,recall=1,f1=1")
 
-    report = build_certification_report(tampered, policy="olympiad_certified")
+    report = build_certification_report(tampered, policy="curriculum_certified")
 
     assert not report.accepted
     assert _statuses(report, "confusion_metrics") == ["refuted"]
@@ -202,7 +202,7 @@ def test_calculus_difference_quotient_denominator_zero_is_rejected_explicitly():
         symbolic_answer="rejected: denominator_zero",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert _statuses(report, "calculus_difference_quotient") == ["verified"]

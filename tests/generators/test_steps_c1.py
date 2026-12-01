@@ -20,11 +20,11 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  (registers every generator)
-import olympiad_data.generators.verified_goal_breadth as breadth
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators import verified_goal_steps as steps
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  (registers every generator)
+import mmc.generators.verified_goal_breadth as breadth
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators import verified_goal_steps as steps
+from mmc.traces.strategy import verify_strategy_trace
 
 DRAWS = 200
 STAGES = tuple(
@@ -456,8 +456,8 @@ _OVER_BUDGET = {
 @pytest.mark.slow
 def test_worst_case_token_budget():
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.language import PHRASE_BANKS, WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.language import PHRASE_BANKS, WordSpinner
 
     try:
         tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

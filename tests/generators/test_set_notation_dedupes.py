@@ -24,11 +24,11 @@ import re
 
 import pytest
 
-from olympiad_data.certification.oracles.abstract_algebra import _set as _set_oracle
-from olympiad_data.generators.abstract_algebra.groups import _set as _set_groups
-from olympiad_data.generators.abstract_algebra.rings import _set as _set_rings
-from olympiad_data.generators.registry import GeneratorRegistry
-import olympiad_data.generators  # noqa: F401  (populate the registry)
+from mmc.certification.oracles.abstract_algebra import _set as _set_oracle
+from mmc.generators.abstract_algebra.groups import _set as _set_groups
+from mmc.generators.abstract_algebra.rings import _set as _set_rings
+from mmc.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  (populate the registry)
 
 _COPIES = (("groups", _set_groups), ("rings", _set_rings), ("oracle", _set_oracle))
 

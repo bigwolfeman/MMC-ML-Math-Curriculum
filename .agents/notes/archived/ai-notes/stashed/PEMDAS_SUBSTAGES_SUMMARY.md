@@ -10,7 +10,7 @@ Implemented three substages for PEMDAS (Order of Operations) Stage 2.16, progres
 
 ### 1. Configuration Files
 
-#### `/src/olympiad_data/generators/config/arithmetic_stages/other.py`
+#### `/src/mmc/generators/config/arithmetic_stages/other.py`
 Added three new stage configurations:
 
 - **PEMDAS_1_2_DIGIT_1_CONFIG** (Stage 2.16.1)
@@ -30,7 +30,7 @@ Added three new stage configurations:
   - `allow_division: True`
   - `allow_parentheses: True` - parentheses now included
 
-#### `/src/olympiad_data/generators/config/arithmetic_stages/__init__.py`
+#### `/src/mmc/generators/config/arithmetic_stages/__init__.py`
 Added imports and exports for the three new configs:
 ```python
 PEMDAS_1_2_DIGIT_1_CONFIG
@@ -40,7 +40,7 @@ PEMDAS_1_2_DIGIT_3_CONFIG
 
 ### 2. Generator Implementation
 
-#### `/src/olympiad_data/generators/arithmetic/pemdas_v2.py`
+#### `/src/mmc/generators/arithmetic/pemdas_v2.py`
 
 **Modified base class `PEMDASGenerator.generate()` method:**
 - Changed default for `allow_division` from `True` to `False`
@@ -161,7 +161,7 @@ python show_advanced_2163.py
 
 All three substages are registered and accessible:
 ```python
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 gen1 = GeneratorRegistry.get("pemdas_1_2digit_1")  # 2.16.1
 gen2 = GeneratorRegistry.get("pemdas_1_2digit_2")  # 2.16.2

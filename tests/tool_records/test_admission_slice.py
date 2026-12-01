@@ -20,8 +20,8 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.tool_records import admission as A
+from mmc.tool_records import lane_spec as LS
 
 STAGES = "2.3/multiplication_1_2_digit,3.3/fraction_diff_denom_add_sub,4.4.3/decimal_mul_dec_by_int_1dp,8.3/controlled_gap_gcd,8.3/target_gcd_check"
 SEEDS = "1-60"
@@ -76,7 +76,7 @@ def test_wrong_binding_is_caught_by_execution():
     (`multiplicity(#1, #2 ** #3 - 1)`): a question-grounded but wrong program,
     which only execution can catch. (8.3 `target_gcd_check`, the old subject,
     is an op lane since T-603; 16.2 stays raw, `why-raw:` subscript residue.)"""
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     ctx = A.build_context((16, 16), {"python"}, 1.0)
     block = ctx.fam.lanes[("16.2", "lte_minus_one")]

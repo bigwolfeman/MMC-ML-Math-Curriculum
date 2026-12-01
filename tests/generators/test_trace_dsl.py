@@ -11,7 +11,7 @@ sys.path.insert(0, "src")
 
 import pytest
 
-from olympiad_data.generators.trace_dsl import Trace, TraceError, register_op
+from mmc.generators.trace_dsl import Trace, TraceError, register_op
 
 
 Q_F0 = "On integers, $f(a+b)=f(a)f(b)$ and $f(1)=-100$. If $f(1)\\ne0$, find $f(0)$."
@@ -178,7 +178,7 @@ class TestExtensibility:
     def test_registered_proof_band_op_usable(self, monkeypatch):
         # register_op writes the module registry; a copy keeps the validator from leaking into later tests
         # (it made a later 24.x draw whose `descent_step:` payload has no "measure" field fail, by test order).
-        from olympiad_data.generators import trace_dsl
+        from mmc.generators import trace_dsl
 
         monkeypatch.setattr(trace_dsl, "_OPS", dict(trace_dsl._OPS))
         register_op("descent_step", lambda p: None if "measure" in p else "needs measure fields")

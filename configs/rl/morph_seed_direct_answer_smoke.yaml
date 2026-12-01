@@ -24,7 +24,7 @@ run:
         difficulty: 1.0
         seed: 5101
         require_certification: true
-        certification_policy: olympiad_certified
+        certification_policy: curriculum_certified
         use_z3: false
     counts:
       sample: 2
@@ -138,7 +138,7 @@ train:
 
 wandb:
   enable: true
-  project: olympiad-ai-rl
+  project: mmc-rl
   mode: offline
   tags:
     - rl

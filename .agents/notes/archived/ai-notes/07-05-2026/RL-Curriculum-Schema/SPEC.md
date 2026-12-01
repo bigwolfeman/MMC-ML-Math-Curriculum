@@ -65,28 +65,28 @@ specified in `TELEMETRY_ADAPTATION.md`.
 - `configs/runs/*.yaml`: curriculum ordering, bundle pseudo-substages,
   `sample_stages`, `eval_stages`, mixed/sequential modes, lookback exclusions,
   completion gates.
-- `src/olympiad_data/runs/schema.py`: validated run config objects and bundle
+- `src/mmc/runs/schema.py`: validated run config objects and bundle
   handling.
-- `src/olympiad_data/generators/registry.py`: generator lookup by stage, domain,
+- `src/mmc/generators/registry.py`: generator lookup by stage, domain,
   and registry name.
-- `src/olympiad_data/generators/base.py`: practical source `Problem` contract
+- `src/mmc/generators/base.py`: practical source `Problem` contract
   used by modern generators.
-- `src/olympiad_data/traces/strategy.py`: existing strategy trace surface and
+- `src/mmc/traces/strategy.py`: existing strategy trace surface and
   solver-obligation extraction.
-- `src/olympiad_data/traces/tools/obligations.py`: normalized verifier
+- `src/mmc/traces/tools/obligations.py`: normalized verifier
   obligations.
-- `src/olympiad_data/traces/tools/z3_backend.py`: lightweight exact/Z3-backed
+- `src/mmc/traces/tools/z3_backend.py`: lightweight exact/Z3-backed
   gates.
-- `src/olympiad_data/certification/policy.py`: C0-C4 certification requirements
+- `src/mmc/certification/policy.py`: C0-C4 certification requirements
   by stage and problem type.
-- `src/olympiad_data/certification/certifier.py`: fail-closed certification
+- `src/mmc/certification/certifier.py`: fail-closed certification
   report builder.
-- `src/olympiad_data/datasets/shard_manager.py`: certification-aware sampling
+- `src/mmc/datasets/shard_manager.py`: certification-aware sampling
   and manifest/quarantine concepts.
 
-Important caveat: `src/olympiad_data/core/types.py` has an older `Problem`
+Important caveat: `src/mmc/core/types.py` has an older `Problem`
 validator that only accepts stages 1-18. The RL compiler should initially use
-`olympiad_data.generators.base.Problem` and treat a future `Problem` unification
+`mmc.generators.base.Problem` and treat a future `Problem` unification
 as a separate refactor.
 
 ## Package Boundary
@@ -94,7 +94,7 @@ as a separate refactor.
 The later implementation should live in a separate package:
 
 ```text
-src/olympiad_data/rl/
+src/mmc/rl/
   __init__.py
   schema.py          # dataclasses / validation for typed IR
   compiler.py        # typed IR -> compiled graph/task artifacts
@@ -914,7 +914,7 @@ shard:
   enabled: true
   shard_size: 2048
   require_certification: true
-  certification_policy: "olympiad_certified"
+  certification_policy: "curriculum_certified"
   min_certification_level: "C2_proof_leaf"
   max_certification_attempts: 8
   write_manifest: true

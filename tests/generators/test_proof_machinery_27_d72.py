@@ -18,8 +18,8 @@ from collections import Counter
 import pytest
 import sympy as sp
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.generators import GeneratorRegistry as R
+import mmc.generators  # noqa: F401
+from mmc.generators import GeneratorRegistry as R
 
 DRAWS = 400
 

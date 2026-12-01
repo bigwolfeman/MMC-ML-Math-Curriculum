@@ -1,8 +1,8 @@
 import random
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.number_theory import strategy  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.number_theory import strategy  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 GENERATOR_BOUNDS = {

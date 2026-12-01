@@ -53,7 +53,7 @@ not enough to emit a body:
 
 ### Where the code lives
 
-A new package `src/olympiad_data/tool_records/`:
+A new package `src/mmc/tool_records/`:
 
 | module | holds |
 |---|---|
@@ -89,7 +89,7 @@ emitter reads the same information from two interim sources, both marked for
 deletion when the lane block carries it:
 
 - the binding lock `configs/tool_channels/bindings.lock.json`, written by
-  `python -m olympiad_data.tool_records.admission bind` (below);
+  `python -m mmc.tool_records.admission bind` (below);
 - lane-level `type:` / `read:`, read from the lane's exemplar records (the
   emitter refuses a lane whose exemplars disagree).
 
@@ -312,7 +312,7 @@ a stage" below):
 
 ## Measured (the first slice, 2026-09-26)
 
-Code: `src/olympiad_data/tool_records/`, tests `tests/tool_records/`, lock
+Code: `src/mmc/tool_records/`, tests `tests/tool_records/`, lock
 `configs/tool_channels/bindings.lock.json`, interim Lean proofs
 `configs/tool_channels/interim_lean_proofs.json`. Family files as they stood
 during wave 2 (W2A and W2C were editing bands 6, 8 and 16; the lock and the

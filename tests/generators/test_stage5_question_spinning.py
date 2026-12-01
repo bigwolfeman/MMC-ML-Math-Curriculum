@@ -1,8 +1,8 @@
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
+import mmc.generators  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
 
 
 def _spun_questions(generator_name: str, *, math_seeds=range(20), spin_count: int = 12) -> list[str]:

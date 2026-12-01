@@ -3,9 +3,9 @@ from __future__ import annotations
 import pytest
 import yaml
 
-import olympiad_data.rl  # noqa: F401 - registers standard RL selections
-from olympiad_data.rl.experiment import compile_selected_experiment
-from olympiad_data.rl.selection import load_rl_selection, resolve_rl_config_path
+import mmc.rl  # noqa: F401 - registers standard RL selections
+from mmc.rl.experiment import compile_selected_experiment
+from mmc.rl.selection import load_rl_selection, resolve_rl_config_path
 
 
 def _write_yaml(tmp_path, data):

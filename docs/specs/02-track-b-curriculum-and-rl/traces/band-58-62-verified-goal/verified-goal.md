@@ -41,7 +41,7 @@ the stage whose name fits the computation; the others are `none`.
 ## 1. Substages covered
 
 Every stage is one generator `verified_goal_<band>_<k>` of
-`src/olympiad_data/generators/verified_goal.py` with one lane, and every lane
+`src/mmc/generators/verified_goal.py` with one lane, and every lane
 is its own template group. The spin frames (a verb, a preposition and an
 optional `Using exact finite checks,`) all state the question core, so no
 lane has an `exclude:` line. Five stages are deprecated parents (58.2, 59.2,

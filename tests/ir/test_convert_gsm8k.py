@@ -7,8 +7,8 @@ NOT papered over with the gold answer.
 """
 import pytest
 
-from olympiad_data.ir import certify_ir
-from olympiad_data.ir.convert_gsm8k import (
+from mmc.ir import certify_ir
+from mmc.ir.convert_gsm8k import (
     GSM8KConversionError,
     gsm8k_to_ir,
     parse_calc_steps,
@@ -142,8 +142,8 @@ def test_rounding_chain_rejects():
 def test_serialization_round_trips_and_stays_certified():
     import json
 
-    from olympiad_data.ir.render import render_trace
-    from olympiad_data.ir.serialize import record_from_dict, record_to_dict
+    from mmc.ir.render import render_trace
+    from mmc.ir.serialize import record_from_dict, record_to_dict
 
     q = ("Natalia sold clips to 48 of her friends in April, and then she sold half "
          "as many clips in May. How many clips did Natalia sell altogether?")

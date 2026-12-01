@@ -4,7 +4,7 @@ import json
 
 import numpy as np
 
-from olympiad_data.datasets.pretokenized_mixture import PretokenizedMixtureSource
+from mmc.datasets.pretokenized_mixture import PretokenizedMixtureSource
 
 
 def _write_shard(path, documents):

@@ -2,7 +2,7 @@
 # Quick test of overfit-2a stage
 
 echo "Testing overfit-2a stage loading..."
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --start-stage overfit-2a \
     --batch-size 4 \
     --steps 10 \

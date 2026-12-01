@@ -26,16 +26,16 @@ pytest tests/test_golden_contracts.py -v
 ### 2. Understand Current Architecture
 
 Key files to review:
-- `src/olympiad_data/generators/base.py` - ProblemGenerator ABC
-- `src/olympiad_data/generators/registry.py` - Registration system
-- `src/olympiad_data/generators/arithmetic/substage_basic.py` - Current 29 generators
+- `src/mmc/generators/base.py` - ProblemGenerator ABC
+- `src/mmc/generators/registry.py` - Registration system
+- `src/mmc/generators/arithmetic/substage_basic.py` - Current 29 generators
 
 ### 3. New File Locations
 
 After refactor, code will be organized as:
 
 ```
-src/olympiad_data/generators/
+src/mmc/generators/
 ├── config/
 │   ├── __init__.py
 │   ├── types.py              # OperandShape, StageConfig, DifficultyTier
@@ -109,7 +109,7 @@ pytest tests/test_golden_contracts.py -v
 pytest tests/test_shape_coverage.py -v
 
 # Run with coverage
-pytest --cov=olympiad_data.generators
+pytest --cov=mmc.generators
 ```
 
 ### Verifying Migration

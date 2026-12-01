@@ -1,11 +1,11 @@
 [project]
-name = "olympiad-ai"
-id = "olympiad-ai"
+name = "mmc"
+id = "mmc"
 description = ""
 
 [coderag]
 # Set to your project root path (absolute or relative)
-indexed_root = "/path/to/olympiad-ai"
+indexed_root = "/path/to/mmc"
 include = ["src/**/*.py", "lib/**/*.py", "tests/**/*.py"]
 exclude = ["**/node_modules/**", "**/__pycache__/**", "**/.git/**"]
 languages = ["python", "typescript", "javascript"]

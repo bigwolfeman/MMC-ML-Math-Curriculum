@@ -1,4 +1,4 @@
-# Olympiad-AI Codebase Refactor & De-junking Audit
+# MMC Codebase Refactor & De-junking Audit
 **Audit Date:** August 28, 2026  
 **Scope:** Non-destructive audit for full codebase refactor.  
 **Objective:** Identify all legacy, experimental, and extraneous components to remove or deprecate, while cleanly defining the core curriculum generators, curriculum loading/data pipeline, RL substrate, and model growth architecture.
@@ -7,7 +7,7 @@
 
 ## Executive Summary & Guiding Architectural Principles
 
-Per the research pivot established on **2026-07-26** (documented in `CLAUDE.md`), the goal of **Olympiad-AI** is:
+Per the research pivot established on **2026-07-26** (documented in `CLAUDE.md`), the goal of **MMC** is:
 > Generate a high-SNR synthetic mathematics curriculum to seed mathematical reasoning in a compact dense transformer model (`morph_seed`), which is subsequently grown into a 1–4B parameter instruction-following model (`src/growth/`).
 
 All prior research hypotheses centered on **Neural Long-Term Memory (Titans / TitanMAC)**, **Learned Optimization / Symplectic Integrators (Lagrangian, Snell, DMGD, Deep Nested)**, and **Adversarial Sequence Training (Professor Forcing)** have been dropped. 
@@ -18,7 +18,7 @@ This audit catalogs all junk and legacy code across the repository and categoriz
 
 ## 1. Custom & Experimental Optimizers to Remove ("Stupid Optimizers")
 
-The codebase contains numerous meta-learned, physics-inspired, and multi-scale optimizers located primarily in `src/titans_core/opt/` (and its duplicate `src/models/titans_core/opt/`), `src/training/optimizer_factory.py`, and `src/train_olympiad.py`.
+The codebase contains numerous meta-learned, physics-inspired, and multi-scale optimizers located primarily in `src/titans_core/opt/` (and its duplicate `src/models/titans_core/opt/`), `src/training/optimizer_factory.py`, and `src/train_mmc.py`.
 
 ### 1.1 Inventory of Optimizers to Remove
 
@@ -38,7 +38,7 @@ The codebase contains numerous meta-learned, physics-inspired, and multi-scale o
   * Remove dynamic imports of `DeepNestedOptimizer`, `TrustOptimizer`, `LagrangianOptimizer`.
   * Remove `_get_adamw_params()` filter that explicitly checked for `neural_memory.memory_mlp`.
   * Simplify factory to standard PyTorch `AdamW` (with fused CUDA support) and optional `AdEMAMixB1Zero` (for MORPH seed pretraining).
-* **`src/train_olympiad.py`**:
+* **`src/train_mmc.py`**:
   * Remove CLI flags: `--use-deep-nested-optimizer`, `--use-cms-updates`, `--meta-warmup-steps`, `--no-nested-accuracy-signal`, `--trust-optimizer`, `--lagrangian-optimizer`, `--lagrangian-warmup`, `--lagrangian-dissipation`, `--lagrangian-velocity-clamp`, `--lagrangian-mlp-hidden`.
 
 ---
@@ -62,7 +62,7 @@ All components implementing the Titans paper (arXiv:2501.00663), neural associat
 | `scripts/memory_ablation_examples.sh`<br>`scripts/verify/VERIFY-MEMORY-FIX.sh`<br>`scripts/verify/VERIFY-FIXES.sh` | Shell harnesses for neural memory ablations and regression verification. | **DELETE** |
 
 ### 2.2 Hooks and References in Active Training Code
-* **`src/train_olympiad.py`**:
+* **`src/train_mmc.py`**:
   * Remove memory CLI flags: `--use-neural-memory`, `--titans-variant`, `--n-memory-layers`, `--memory-theta-lr`, `--memory-loss-weight`, `--segment-size`, `--n-memory-tokens`.
   * Remove auxiliary memory loss calculation: `loss = ce_loss + memory_loss_weight * memory_loss`.
   * Remove `train/memory_loss` logging.
@@ -71,7 +71,7 @@ All components implementing the Titans paper (arXiv:2501.00663), neural associat
   * Remove `model.neural_memory.reset_momentum()` calls on stage transitions.
 * **`src/training/ar/eval_metrics.py` & `generation.py`**:
   * Remove `memory_mlp.state_dict()` save/restore logic around evaluation loops and `generate_mac`.
-* **`configs/olympiad_120m.yaml`**:
+* **`configs/mmc_120m.yaml`**:
   * Remove `use_neural_memory`, `titans_variant`, `n_memory_layers`, `window_size`, `n_persistent`.
 
 ---
@@ -82,17 +82,17 @@ All components implementing the Titans paper (arXiv:2501.00663), neural associat
 
 | Path / Mode | Source Files | Description & Clean-Up Plan |
 |---|---|---|
-| **Professor Forcing (GAN / Discriminator)** | `src/olympiad_data/training/professor_forcing.py`<br>`src/olympiad_data/training/discriminator.py`<br>`src/olympiad_data/training/model_factory.py:202` | **Remove/Deprecate:** Adversarial training path with BiGRU+MLP discriminator, Gumbel-Softmax free-running hidden states, and generator adversarial loss. Pure teacher forcing is the standard for pretraining curriculum. |
-| **Student Forcing (Free-running AR NLL)** | `src/olympiad_data/training/professor_forcing.py:1162`<br>`src/training/ar/forcing_modes.py`<br>CLI: `--student-forcing`, `--hyper-mode` in `train_olympiad.py` | **Remove/Deprecate:** Standalone free-running NLL loss mode. Free-running evaluation belongs strictly in RL rollouts (`src/olympiad_data/rl/`). |
-| **JEPA Mode** | `src/training/ar/jepa.py`<br>CLI: `--jepa` in `train_olympiad.py` | **Remove:** L2 representation prediction training step. |
+| **Professor Forcing (GAN / Discriminator)** | `src/mmc/training/professor_forcing.py`<br>`src/mmc/training/discriminator.py`<br>`src/mmc/training/model_factory.py:202` | **Remove/Deprecate:** Adversarial training path with BiGRU+MLP discriminator, Gumbel-Softmax free-running hidden states, and generator adversarial loss. Pure teacher forcing is the standard for pretraining curriculum. |
+| **Student Forcing (Free-running AR NLL)** | `src/mmc/training/professor_forcing.py:1162`<br>`src/training/ar/forcing_modes.py`<br>CLI: `--student-forcing`, `--hyper-mode` in `train_mmc.py` | **Remove/Deprecate:** Standalone free-running NLL loss mode. Free-running evaluation belongs strictly in RL rollouts (`src/mmc/rl/`). |
+| **JEPA Mode** | `src/training/ar/jepa.py`<br>CLI: `--jepa` in `train_mmc.py` | **Remove:** L2 representation prediction training step. |
 | **Discrete Token Diffusion** | `src/train_diffusion.py`<br>`src/training/diffusion/*`<br>`src/models/mulberry/`<br>`configs/mulberry_88m.yaml` | **Deprecate / Segregate:** 88M parameter non-autoregressive flow matching / discrete diffusion experiment. Does not belong in autoregressive pretraining pipeline. |
 
 ### 3.2 Dead Legacy Training Framework (`src/training/`)
-The older `src/training/` framework has been superseded by `src/olympiad_data/training/` and `src/olympiad_data/curriculum/`:
+The older `src/training/` framework has been superseded by `src/mmc/training/` and `src/mmc/curriculum/`:
 * **`src/training/morpheus/`**: Contains abandoned multi-engine training loops (`sequential_train.py`, `train.py`, `act_loss_integration_example.py`, `gradient_curriculum-fixed.py`).
 * **`src/training/ar/`**: Contains duplicate/dead AR training utilities.
-* **`src/training/curriculum/`**: Superseded by `src/olympiad_data/curriculum/`.
-* **`src/training/args/`**: Superseded by Hydra configs and `src/olympiad_data/runs/`.
+* **`src/training/curriculum/`**: Superseded by `src/mmc/curriculum/`.
+* **`src/training/args/`**: Superseded by Hydra configs and `src/mmc/runs/`.
 
 ---
 
@@ -106,13 +106,13 @@ The older `src/training/` framework has been superseded by `src/olympiad_data/tr
 | `diagnostics/` | One-off troubleshooting scripts (`check_prompt_length.py`, `check_vram_discrepancy.py`, `debug_config_trace.py`, etc.). | **DELETE** |
 | `docs/` | Completely empty directory (actual documentation is in `documentation/`). | **DELETE** |
 | `specs/` | Completed historical specifications (`1-generator-refactor/`, `2-logging-refactor/`, `3-diffusion-training/`). | **ARCHIVE** |
-| Multiple Training Entrypoints | `train_olympiad.py`, `train_curriculum.py`, `train_with_run_config.py`, `train_diffusion.py`, `training/morpheus/train.py`. | **CONSOLIDATE** into single clean entrypoint (`train_with_run_config.py` / `train_olympiad.py`). |
+| Multiple Training Entrypoints | `train_mmc.py`, `train_curriculum.py`, `train_with_run_config.py`, `train_diffusion.py`, `training/morpheus/train.py`. | **CONSOLIDATE** into single clean entrypoint (`train_with_run_config.py` / `train_mmc.py`). |
 
 ---
 
 ## 5. What is CORE (Strictly Preserved)
 
-These subsystems constitute the real, active Olympiad-AI engine and must NOT be damaged or removed:
+These subsystems constitute the real, active MMC engine and must NOT be damaged or removed:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────────────────────┐
@@ -145,7 +145,7 @@ These subsystems constitute the real, active Olympiad-AI engine and must NOT be 
 3. **Step 3: Remove Dead Training Framework**
    * Remove `src/training/morpheus/`, `src/training/ar/`, `src/training/curriculum/`, `src/training/args/`.
    * Keep clean `src/training/optimizer_factory.py` (with AdamW / AdEMAMix only).
-4. **Step 4: Prune CLI Flags & Non-Teacher-Forcing Wiring in `train_olympiad.py`**
+4. **Step 4: Prune CLI Flags & Non-Teacher-Forcing Wiring in `train_mmc.py`**
    * Remove Professor Forcing, Student Forcing, JEPA, Titans, and custom optimizer flags.
    * Retain pure teacher-forced curriculum training on `morph_seed` / `blueberry`.
 5. **Step 5: Clean Test Suite**

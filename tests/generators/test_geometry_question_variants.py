@@ -1,7 +1,7 @@
 import re
 import random
 
-from olympiad_data.generators.geometry.question_variants import (
+from mmc.generators.geometry.question_variants import (
     TheoremRecognitionGenerator,
     all_theorem_question_templates,
     all_theorem_question_variants,
@@ -9,8 +9,8 @@ from olympiad_data.generators.geometry.question_variants import (
     theorem_keys,
     variants_for_theorem,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
 
 
 TRACE_DSL_PREFIXES = (

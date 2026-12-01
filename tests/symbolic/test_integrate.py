@@ -6,7 +6,7 @@ differentiates our antiderivatives as an offline oracle."""
 import pytest
 import sympy as sp
 
-from olympiad_data.symbolic import (
+from mmc.symbolic import (
     E, HALF, NEG_ONE, ONE, TWO, ZERO,
     NotIntegrable, add, antiderivative, antiderivative_ledger,
     definite_integral_ledger, derivative, div, exp, fun,
@@ -141,7 +141,7 @@ class TestDefiniteAndImproper:
         # every f the strategy chain accepts; partial-fraction results
         # differentiate to a SUM of simple fractions, so the comparison is
         # semantic — the same one the FTC gate itself uses)
-        from olympiad_data.symbolic.ratfunc import equivalent
+        from mmc.symbolic.ratfunc import equivalent
         for f in (fun("sin", mul(num(3), x)), mul(x, exp(x)),
                   pow_(add(pow_(x, TWO), NEG_ONE), NEG_ONE)):
             F = antiderivative(f)

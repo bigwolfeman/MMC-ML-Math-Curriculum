@@ -63,8 +63,8 @@ from canon_printer import canonical_python  # noqa: E402
 from lint_records import (  # noqa: E402
     EOS, RECORD_RE, Sampler, expected_question, fenced_blocks, parse_phrases, split_header, strip_phrase, to_render_minus)
 
-from olympiad_data.tool_records import lane_spec as LS  # noqa: E402
-from olympiad_data.tool_records.ops import compile as OC  # noqa: E402
+from mmc.tool_records import lane_spec as LS  # noqa: E402
+from mmc.tool_records.ops import compile as OC  # noqa: E402
 
 MOVED = {"type", "read", "hole"}  # lane keys since STYLE.md v2.2 (§8.1)
 _BLOCKS: dict = {}

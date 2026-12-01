@@ -17,7 +17,7 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.ir.proof.prop import (
+from mmc.ir.proof.prop import (
     MAX_DOMAIN_SIZE,
     And,
     Compare,
@@ -113,7 +113,7 @@ def test_word_alias_does_not_eat_an_identifier_containing_it() -> None:
 def test_congruence_modulus_group_is_not_swallowed_as_arithmetic() -> None:
     """``(mod m)`` opens a paren but belongs to the congruence, not the operand."""
 
-    from olympiad_data.ir.expr import render_expression
+    from mmc.ir.expr import render_expression
 
     node = parse_prop("n ^ 2 ≡ 0 (mod 4)")
     assert isinstance(node, Congruent)
@@ -341,7 +341,7 @@ def test_evaluation_raises_rather_than_guessing(text: str, env, why: str) -> Non
 
 
 def test_missing_binding_raises() -> None:
-    from olympiad_data.ir.expr import IREvaluationError
+    from mmc.ir.expr import IREvaluationError
 
     with pytest.raises((PropEvaluationError, IREvaluationError)):
         evaluate_prop(parse_prop("n ≥ 0"), {})

@@ -17,12 +17,12 @@ formatter), this measures:
                         distinct masked trace shapes; reported, not gated: a verdict
                         branch computed from the data is one question template with
                         two shapes, which the contract allows
-* ``cert_fail``         draws that fail ``olympiad_certified`` certification
+* ``cert_fail``         draws that fail ``curriculum_certified`` certification
 * ``tok_sc2``           worst DSL record length, StarCoder2 tokenizer + EOS (the
                         d512 512 ceiling), and ``tok_smol`` with SmolLM2
 
 Usage:
-    OMP_NUM_THREADS=1 flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python \\
+    OMP_NUM_THREADS=1 flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python \\
         scripts/audit_sibling_gates.py 71.11 71.12 --seeds 400 --json out.json
     ... scripts/audit_sibling_gates.py --all
 """
@@ -86,18 +86,18 @@ def main() -> None:
     ap.add_argument("--no-tokens", action="store_true")
     args = ap.parse_args()
 
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.certification.certifier import build_certification_report
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.generators.verified_goal_siblings import SIBLINGS
-    from olympiad_data.language import create_spinner
+    import mmc.generators  # noqa: F401
+    from mmc.certification.certifier import build_certification_report
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.generators.verified_goal_siblings import SIBLINGS
+    from mmc.language import create_spinner
 
     stages = sorted(SIBLINGS, key=lambda s: tuple(int(x) for x in s.split("."))) if args.all else args.stages
     tok_sc2 = tok_smol = None
     if not args.no_tokens:
         import transformers
-        from olympiad_data.core.tokenizer import create_special_tokens_dict
+        from mmc.core.tokenizer import create_special_tokens_dict
 
         tok_sc2 = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")
         tok_sc2.add_special_tokens(create_special_tokens_dict())
@@ -135,7 +135,7 @@ def main() -> None:
             leak += bool(hits)
             leak2 += bool([f for f in hits if len(f.replace("-", "")) >= 2])
             if not args.no_cert:
-                report = build_certification_report(problem, policy="olympiad_certified")
+                report = build_certification_report(problem, policy="curriculum_certified")
                 if not report.accepted:
                     cert_fail += 1
                     if len(cert_errors) < 3:

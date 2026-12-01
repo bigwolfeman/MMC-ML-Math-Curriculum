@@ -6,8 +6,8 @@ Two builders, one skill ("pick the legal opening move"), two dialects:
 
 | Stages | Builder | Mechanism |
 |---|---|---|
-| 17.1–17.7 | `src/olympiad_data/generators/strategy_recognition.py` (`_recognition_steps`, :138–166; per-stage classes :209–597) | binary/ternary lane choice; trace skeleton is 9 fixed lines from `_CANONICAL_TRACE_PAYLOADS` (:59–135) |
-| 17.8–17.15 | `src/olympiad_data/generators/olympiad_capstone.py` (spec table :199–278, question templates :371) | "first-move" flashcards keyed by `lane=edge/repair/handoff` + decorative `n` |
+| 17.1–17.7 | `src/mmc/generators/strategy_recognition.py` (`_recognition_steps`, :138–166; per-stage classes :209–597) | binary/ternary lane choice; trace skeleton is 9 fixed lines from `_CANONICAL_TRACE_PAYLOADS` (:59–135) |
+| 17.8–17.15 | `src/mmc/generators/olympiad_capstone.py` (spec table :199–278, question templates :371) | "first-move" flashcards keyed by `lane=edge/repair/handoff` + decorative `n` |
 
 Cert oracle: `certification/oracles/mixed.py` (`stage17_mixed_strategy_*`, gated
 `stage.startswith("17.")`, :119–120). It parses `given: candidates=...; true=...; false=...`,

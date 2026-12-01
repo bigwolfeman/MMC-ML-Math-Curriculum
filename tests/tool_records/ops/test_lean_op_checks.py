@@ -15,10 +15,10 @@ from __future__ import annotations
 import pytest
 from test_lean_builders import crt_checks, op_crt, op_right_angle, op_square_of_divisor  # noqa: F401
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops.transcribe import transcribe
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops.transcribe import transcribe
 
 
 @pytest.fixture(scope="module")
@@ -30,7 +30,7 @@ def family():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

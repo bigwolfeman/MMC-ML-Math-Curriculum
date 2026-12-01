@@ -8,7 +8,7 @@ Compare TitanMAC vs Blueberry overfitting on stages 2a-2i (checkpoint at 2f).
 - **Timeout**: 2 hours (7200 seconds)
 - **Max time per model**: 4 hours
 - **VLT thread**: `overnight-stage2-overfit`
-- **Wandb project**: `olympiad-stage2-overfit`
+- **Wandb project**: `mmc-stage2-overfit`
 
 ## Run Order
 1. **Blueberry first** (baseline we know works)
@@ -18,10 +18,10 @@ Compare TitanMAC vs Blueberry overfitting on stages 2a-2i (checkpoint at 2f).
 
 ### Blueberry Run
 ```bash
-python src/train_olympiad.py --config configs/olympiad_120m.yaml \
+python src/train_mmc.py --config configs/mmc_120m.yaml \
   --fr-seq-len 64 --model blueberry --batch-size 128 --max-seq-len 128 \
   --no-preview --start-stage 2a --difficulty 1.0 --sample-every 400 \
-  --aime-magnitude --eval-every 400 --wandb-project olympiad-stage2-overfit \
+  --aime-magnitude --eval-every 400 --wandb-project mmc-stage2-overfit \
   --no-professor-forcing --no-lookback 1 --answer-weight 15.0 \
   --sharp-logits --focal-gamma 2.0 --margin 1.0 --deep-nested \
   --wandb-name "blueberry-stage2-overfit"
@@ -29,10 +29,10 @@ python src/train_olympiad.py --config configs/olympiad_120m.yaml \
 
 ### TitanMAC Run
 ```bash
-python src/train_olympiad.py --config configs/olympiad_120m.yaml \
+python src/train_mmc.py --config configs/mmc_120m.yaml \
   --fr-seq-len 64 --model titanmac --batch-size 128 --max-seq-len 128 \
   --no-preview --start-stage 2a --difficulty 1.0 --sample-every 400 \
-  --aime-magnitude --eval-every 400 --wandb-project olympiad-stage2-overfit \
+  --aime-magnitude --eval-every 400 --wandb-project mmc-stage2-overfit \
   --no-professor-forcing --no-lookback 1 --answer-weight 15.0 \
   --sharp-logits --focal-gamma 2.0 --margin 1.0 --deep-nested \
   --wandb-name "titanmac-stage2-overfit"

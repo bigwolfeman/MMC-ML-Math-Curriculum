@@ -18,7 +18,7 @@ the function and computes the feature from its definition with sympy.
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/function_behavior.py`.
+The band-6 substages of `src/mmc/generators/algebra/function_behavior.py`.
 
 | id | name | generator |
 |---|---|---|

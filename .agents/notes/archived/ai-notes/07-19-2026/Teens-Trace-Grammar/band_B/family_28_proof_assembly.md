@@ -2,7 +2,7 @@
 
 ## 1. Family map
 
-`src/olympiad_data/generators/olympiad_capstone.py`, branches 28.1 :893 through
+`src/mmc/generators/olympiad_capstone.py`, branches 28.1 :893 through
 28.15 (one branch per substage; shared question scaffolding with the 17.8/18.9/
 19.10 flashcard machinery). TRACES.md §2.2 moves this content (ex-24.x) here
 **unchanged** — so the *position* is settled; the content inherits every defect

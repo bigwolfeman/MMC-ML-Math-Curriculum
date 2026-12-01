@@ -6,14 +6,14 @@ import numpy as np
 import pytest
 import torch
 
-from olympiad_data.vocab.compact_extend import (
+from mmc.vocab.compact_extend import (
     append_texts_to_vocab_map,
     expand_adamw_optimizer_state_vocab_in_memory,
     expand_compact_checkpoint_vocab,
     expand_compact_checkpoint_state_in_memory,
     missing_full_token_ids,
 )
-from olympiad_data.vocab.compact_tokenizer import load_vocab_map
+from mmc.vocab.compact_tokenizer import load_vocab_map
 
 
 class TinyTokenizer:

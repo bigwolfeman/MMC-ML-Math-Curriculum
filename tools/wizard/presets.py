@@ -12,7 +12,7 @@ class Preset:
     name: str
     description: str
     overrides: dict[str, object]  # attr -> value overrides for WizardState
-    entry_point: str  # "train_olympiad" or "run_config"
+    entry_point: str  # "train_mmc" or "run_config"
     explanation: str  # Detailed explanation of why these values
 
 
@@ -30,7 +30,7 @@ PRESETS: dict[str, Preset] = {
             "sample_every": 20,
             "eval_every": 50,
         },
-        entry_point="train_olympiad",
+        entry_point="train_mmc",
         explanation=(
             "Minimal run to verify everything loads and trains. "
             "No WandB, small batch, few steps. Stage 0 (basic addition) "
@@ -76,7 +76,7 @@ PRESETS: dict[str, Preset] = {
             "eval_every": 400,
             "sample_every": 400,
         },
-        entry_point="train_olympiad",
+        entry_point="train_mmc",
         explanation=(
             "Generates TWO commands: one with --use-neural-memory and one with "
             "--no-neural-memory. Both use the same hyperparameters for fair comparison. "
@@ -87,7 +87,7 @@ PRESETS: dict[str, Preset] = {
         name="Resume from Checkpoint",
         description="Continue training from a saved checkpoint",
         overrides={},  # Will prompt for checkpoint path
-        entry_point="train_olympiad",
+        entry_point="train_mmc",
         explanation=(
             "Loads model weights, optimizer state, and training progress from a checkpoint. "
             "LR scheduler is recreated with correct step offset to avoid warmup restart."
@@ -103,7 +103,7 @@ PRESETS: dict[str, Preset] = {
             "no_wandb": True,
             "no_professor_forcing": True,
         },
-        entry_point="train_olympiad",
+        entry_point="train_mmc",
         explanation=(
             "Uses --test-mode (small model) and --dummy-data (skip curriculum). "
             "Fastest possible run for testing code changes. No real training happens."
@@ -119,7 +119,7 @@ PRESETS: dict[str, Preset] = {
             "sharp_logits": True,
             "difficulty": 1.0,
         },
-        entry_point="train_olympiad",
+        entry_point="train_mmc",
         explanation=(
             "Trains on a single stage until max_steps. No graduation, so the model "
             "stays focused. Good defaults for answer weighting and focal loss."

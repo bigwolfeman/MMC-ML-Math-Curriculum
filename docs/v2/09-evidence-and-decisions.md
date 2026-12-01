@@ -36,11 +36,11 @@ which shortcut the trained model uses.
 |---|---|
 | [Pretraining contract](../../CLAUDE.md) | Canonical traces, method selection in RL, separate NL curriculum and token-budget constraints already govern the project. |
 | [Shape audit](../../scripts/audit_trace_shape.py) | Compares mostly verb sequences, uses raw question templates and only a subset of registry enumeration. It is insufficient for D02. |
-| [Trace builder](../../src/olympiad_data/generators/trace_dsl.py) | Validates structure and restricts assume/fix scope; it is not a general proof-state executor. |
-| [Proof IR status](../../src/olympiad_data/ir/proof/CLAUDE.md) | Rule registry, discharge engine, validators, renderer and migrations are listed as unbuilt. |
-| [Default RL rollout](../../src/olympiad_data/rl/rollout.py) | Default gates compare final answers; the action-named parser aliases the answer parser. |
-| [RL phase schema](../../src/olympiad_data/rl/schema.py) and [compiler](../../src/olympiad_data/rl/compiler.py) | Typed-env enum naming does not implement its phase union and runtime path. |
-| [Checkpoint loader](../../src/olympiad_data/training/professor_forcing.py) | Fresh optimizer policy retains other training state; mismatch resizing and non-strict loading need a stricter V2 import path. |
+| [Trace builder](../../src/mmc/generators/trace_dsl.py) | Validates structure and restricts assume/fix scope; it is not a general proof-state executor. |
+| [Proof IR status](../../src/mmc/ir/proof/CLAUDE.md) | Rule registry, discharge engine, validators, renderer and migrations are listed as unbuilt. |
+| [Default RL rollout](../../src/mmc/rl/rollout.py) | Default gates compare final answers; the action-named parser aliases the answer parser. |
+| [RL phase schema](../../src/mmc/rl/schema.py) and [compiler](../../src/mmc/rl/compiler.py) | Typed-env enum naming does not implement its phase union and runtime path. |
+| [Checkpoint loader](../../src/mmc/training/professor_forcing.py) | Fresh optimizer policy retains other training state; mismatch resizing and non-strict loading need a stricter V2 import path. |
 | [Repair curriculum](../../configs/curriculum/stage1_repair_rerun_2026_08_02.yaml) | Documents stale progress causing silent stage skipping and supports all-stage retention replay. |
 | [Historical Hydra snapshot](../../outputs/2026-08-26/07-54-30/resolved_config.yaml) | Provides local prior launch metadata, not proof of the current intended source checkpoint. |
 

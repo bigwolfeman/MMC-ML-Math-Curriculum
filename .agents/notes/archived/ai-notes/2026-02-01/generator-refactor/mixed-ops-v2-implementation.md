@@ -12,7 +12,7 @@ Successfully implemented config-driven v2 generators for mixed operation problem
 ## Files Created/Modified
 
 ### New Files
-1. **`src/olympiad_data/generators/arithmetic/mixed_v2.py`** (445 lines)
+1. **`src/mmc/generators/arithmetic/mixed_v2.py`** (445 lines)
    - `MixedOpsGenerator` base class
    - Operation-specific generation methods (add, sub, mul, div)
    - Detailed multiplication reasoning steps
@@ -22,14 +22,14 @@ Successfully implemented config-driven v2 generators for mixed operation problem
      - `MixedAllOps2pV2` - Stage 2p
 
 ### Modified Files
-1. **`src/olympiad_data/generators/config/arithmetic_stages.py`**
+1. **`src/mmc/generators/config/arithmetic_stages.py`**
    - Added `MIXED_2N_CONFIG` - Mixed add/sub (3-4 digit)
    - Added `MIXED_2O_CONFIG` - Mixed all ops (3-digit)
    - Added `MIXED_2P_CONFIG` - Mixed all ops (4-digit)
    - Added configs to `__all__` exports
 
-2. **`src/olympiad_data/generators/arithmetic/__init__.py`**
-   - Uncommented `from olympiad_data.generators.arithmetic import mixed_v2`
+2. **`src/mmc/generators/arithmetic/__init__.py`**
+   - Uncommented `from mmc.generators.arithmetic import mixed_v2`
    - Enables automatic registration on module import
 
 ## Architecture

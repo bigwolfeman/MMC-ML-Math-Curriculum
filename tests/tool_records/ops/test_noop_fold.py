@@ -5,9 +5,9 @@ variant it cannot fold honestly steps aside. The Vieta emitter of `poly_from_roo
 """
 from __future__ import annotations
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
+from mmc.tool_records import emit as E
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
 
 from op_draws import op_lane
 

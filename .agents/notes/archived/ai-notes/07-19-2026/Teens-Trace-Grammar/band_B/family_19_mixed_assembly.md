@@ -4,8 +4,8 @@
 
 | Stages | Builder |
 |---|---|
-| 19.1–19.9 | `src/olympiad_data/generators/mixed_assembly.py` (per-substage classes :220–774; production validator `validate_proof_assembly_steps` :75–140) |
-| 19.10–19.18 | `src/olympiad_data/generators/olympiad_capstone.py` (branches: 19.10 :663, 19.11 :696, 19.12 :729, 19.13 :764, 19.14 :801, 19.15 :830, 19.16 :859, 19.17 :279/:575, 19.18 :623) |
+| 19.1–19.9 | `src/mmc/generators/mixed_assembly.py` (per-substage classes :220–774; production validator `validate_proof_assembly_steps` :75–140) |
+| 19.10–19.18 | `src/mmc/generators/olympiad_capstone.py` (branches: 19.10 :663, 19.11 :696, 19.12 :729, 19.13 :764, 19.14 :801, 19.15 :830, 19.16 :859, 19.17 :279/:575, 19.18 :623) |
 
 Answer entropy (triage): varied — 19.2 (20), 19.3 (15), 19.4 (7), 19.5 (10);
 collapsed — 19.1, 19.6–19.18 all emit ONE answer.

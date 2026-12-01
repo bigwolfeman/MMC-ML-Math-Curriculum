@@ -9,7 +9,7 @@
 
 ## TL;DR
 
-The hardcoded `prompt_len = 30` in `src/train_olympiad.py:1150` includes the **scratchpad reasoning steps** in the prompt during evaluation. The model sees the solution and just completes it, instead of generating from scratch.
+The hardcoded `prompt_len = 30` in `src/train_mmc.py:1150` includes the **scratchpad reasoning steps** in the prompt during evaluation. The model sees the solution and just completes it, instead of generating from scratch.
 
 **Result:** All gen_em, eval_loss, and gen_answerable metrics are artificially inflated and meaningless.
 
@@ -17,7 +17,7 @@ The hardcoded `prompt_len = 30` in `src/train_olympiad.py:1150` includes the **s
 
 ## The Bug
 
-**Location:** `src/train_olympiad.py`, line 1150
+**Location:** `src/train_mmc.py`, line 1150
 
 **Current Code:**
 ```python
@@ -93,7 +93,7 @@ When you test manually with just the question, the model is **out of distributio
 
 ### Quick Fix (Recommended)
 
-Replace line 1150 in `src/train_olympiad.py`:
+Replace line 1150 in `src/train_mmc.py`:
 
 ```python
 # BEFORE (BROKEN):
@@ -189,7 +189,7 @@ Code comment: "Use first 30 tokens as prompt (question portion)"
    python diagnose_prompt_length.py --dataset overfit-0 --problem 0
    ```
 
-2. ⬜ **Apply the fix** to `src/train_olympiad.py:1150`
+2. ⬜ **Apply the fix** to `src/train_mmc.py:1150`
 
 3. ⬜ **Verify fix works**
    ```bash
@@ -219,7 +219,7 @@ Code comment: "Use first 30 tokens as prompt (question portion)"
 - `<repo>/Ai-notes/01-24-2026/HOW-TO-USE-DIAGNOSTIC.md` - Usage guide
 
 ### Needs Modification
-- `<repo>/src/train_olympiad.py` - Line 1150 (apply fix)
+- `<repo>/src/train_mmc.py` - Line 1150 (apply fix)
 
 ---
 

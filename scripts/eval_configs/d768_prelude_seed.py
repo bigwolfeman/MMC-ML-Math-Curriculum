@@ -1,4 +1,4 @@
-"""Eval config for the d768 prelude-only Olympiad seed (matches the forgetting-run model
+"""Eval config for the d768 prelude-only MMC seed (matches the forgetting-run model
 + quant stack exactly). Exports target_config() and apply_quant() per eval_math_checkpoint.py.
 """
 def target_config():

@@ -14,7 +14,7 @@
 ## Phase 1: Schema Changes
 
 ### T1.1 - Add chain fields to RunConfig dataclass
-**File**: `src/olympiad_data/runs/schema.py`
+**File**: `src/mmc/runs/schema.py`
 **Status**: [ ] Pending
 
 Add new fields to `RunConfig`:
@@ -34,7 +34,7 @@ carry_optimizer_state: bool = True       # Keep optimizer/scheduler state across
 ---
 
 ### T1.2 - Add ExecutionState tracking
-**File**: `src/olympiad_data/runs/schema.py` (or new file)
+**File**: `src/mmc/runs/schema.py` (or new file)
 **Status**: [ ] Pending
 
 ```python
@@ -63,7 +63,7 @@ Ensure new fields round-trip correctly:
 ## Phase 2: Execution Logic
 
 ### T2.1 - Identify main execution loop location
-**File**: `src/train_olympiad.py` or `src/olympiad_data/runs/executor.py`
+**File**: `src/train_mmc.py` or `src/mmc/runs/executor.py`
 **Status**: [ ] Pending
 
 Find where "all stages complete" is detected. This is the hook point.
@@ -157,7 +157,7 @@ If `carry_optimizer_state=False`:
 ## Phase 4: CLI & Logging
 
 ### T4.1 - Add CLI flags
-**File**: Argparse section of `train_olympiad.py`
+**File**: Argparse section of `train_mmc.py`
 **Status**: [ ] Pending
 
 ```

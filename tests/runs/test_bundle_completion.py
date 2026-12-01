@@ -1,4 +1,4 @@
-from olympiad_data.runs.schema import (
+from mmc.runs.schema import (
     CheckpointStrategy,
     CompletionCriteria,
     RunConfig,
@@ -7,7 +7,7 @@ from olympiad_data.runs.schema import (
 
 
 def test_train_completion_trackers_are_keyed_by_bundle_id():
-    from train_olympiad import create_completion_trackers
+    from train_mmc import create_completion_trackers
 
     config = RunConfig(
         name="bundle_completion",
@@ -38,7 +38,7 @@ def test_train_completion_trackers_are_keyed_by_bundle_id():
 def test_run_config_start_stage_beats_model_config_default():
     from argparse import Namespace
 
-    from train_olympiad import resolve_effective_start_stage
+    from train_mmc import resolve_effective_start_stage
 
     config = RunConfig(
         name="bundle_start",
@@ -69,7 +69,7 @@ def test_run_config_start_stage_beats_model_config_default():
 def test_explicit_cli_start_stage_beats_run_config():
     from argparse import Namespace
 
-    from train_olympiad import resolve_effective_start_stage
+    from train_mmc import resolve_effective_start_stage
 
     config = RunConfig(
         name="bundle_start",
@@ -91,8 +91,8 @@ def test_explicit_cli_start_stage_beats_run_config():
 
 
 def test_run_config_bundle_graduation_advances_in_run_order():
-    from train_olympiad import advance_curriculum_stage_for_run_config
-    from olympiad_data.curriculum.state import CurriculumState
+    from train_mmc import advance_curriculum_stage_for_run_config
+    from mmc.curriculum.state import CurriculumState
 
     config = RunConfig(
         name="bundle_graduation",

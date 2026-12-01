@@ -4,7 +4,7 @@ Status: implemented
 
 ## Problem
 
-The RL stack in `src/olympiad_data/rl/` could not score a tool record. It read answers only through
+The RL stack in `src/mmc/rl/` could not score a tool record. It read answers only through
 `math_answer_v1` and a `\boxed{}` parser, and the tool records (Spec 03) have no box: the answer target of a Python
 record is its `<tool_response>`, and the answer of a Lean record is a value inside its theorem statement. Under the
 old RL normalizer, 54,824 of 123,417 admitted Python responses (44.4%) did not equal their own DSL answer
@@ -14,7 +14,7 @@ W8; `ignored/spec03/audit/q-mix/report.md`).
 
 ## Decision
 
-`src/olympiad_data/rl/answers.py` is the one answer reader for every RL route that judges an answer.
+`src/mmc/rl/answers.py` is the one answer reader for every RL route that judges an answer.
 
 - `read_answer` reads four shapes: a DSL record's `\boxed{}`; a Python tool record's `<tool_response>`; a Lean tool
   record's program; and a possible observe-then-answer record's final `\boxed{}` after the last response block. A

@@ -2,7 +2,7 @@
 
 ## Family map
 
-- File: `src/olympiad_data/generators/algebra/inequality_strategy.py` (one class per stage,
+- File: `src/mmc/generators/algebra/inequality_strategy.py` (one class per stage,
   `_Stage13Base`; registrations :138, :232, :306, :359, :435, :503, :572, :646).
 - 13.1 AM-GM direct (`positive_reciprocal_minimum`, `weighted_am_gm_minimum`, `homogenized_ratio_minimum`)
 - 13.2 Cauchy/Engel (`weighted_two_variable_minimum`, `three_variable_engel_minimum`)

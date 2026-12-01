@@ -71,7 +71,7 @@ The codebase has more complete PEMDAS generators for advanced stages:
 
 ## File Location
 
-`<repo>/src/olympiad_data/generators/arithmetic/mixed.py`
+`<repo>/src/mmc/generators/arithmetic/mixed.py`
 
 Lines 123-570: OrderOfOperationsGenerator class
 

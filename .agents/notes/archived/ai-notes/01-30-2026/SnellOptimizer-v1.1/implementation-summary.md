@@ -221,7 +221,7 @@ for batch in dataloader:
 
 ## Next Steps
 
-The user mentioned they will handle CLI arguments separately for `train_olympiad.py`.
+The user mentioned they will handle CLI arguments separately for `train_mmc.py`.
 
 ### Suggested CLI Arguments (from implementation plan)
 

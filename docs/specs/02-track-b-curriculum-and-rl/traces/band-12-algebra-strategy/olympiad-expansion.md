@@ -13,7 +13,7 @@ predicate in this file is checked by `lint_records.py`.
 The eight band-12 expansion stages each draw four lanes (`edge`, `core`,
 `precondition`, `alternate`) of one question family; the lanes share their
 templates, so each stage has one lane block. The tool is Lean (bands 9-30,
-STYLE §6.1); the ops are in `src/olympiad_data/tool_records/ops/lean_algebra.py`
+STYLE §6.1); the ops are in `src/mmc/tool_records/ops/lean_algebra.py`
 (shared with [strategy-advanced.md](strategy-advanced.md)). Each op computes
 the value or the verdict from the question and refuses a guess that disagrees.
 
@@ -30,7 +30,7 @@ the value or the verdict from the question and refuses a guess that disagrees.
 | 12.15 | Algebraic invariants | `algebraic_invariants_12_15` | the fewest ±2 moves from a to b |
 | 12.16 | Multi-lemma chain | `multi_lemma_algebra_chain_12_16` | r⁴ + s⁴ from r + s and rs |
 
-The module is `src/olympiad_data/generators/algebra/olympiad_expansion.py`,
+The module is `src/mmc/generators/algebra/olympiad_expansion.py`,
 which also registers stages of bands 13, 14 and 22 (their own family files);
 the coverage block lists the band-12 stages. Each of 12.9-12.16 registers one
 generator (`GeneratorRegistry.for_stage`, checked 2026-10-08), so the rows

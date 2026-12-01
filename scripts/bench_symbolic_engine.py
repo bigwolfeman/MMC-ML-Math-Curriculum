@@ -22,7 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from olympiad_data.symbolic import (  # noqa: E402
+from mmc.symbolic import (  # noqa: E402
     E, NEG_ONE, ONE, TWO, ZERO,
     add, antiderivative_ledger, definite_integral_ledger, derivative_ledger,
     fun, mul, num, pow_, taylor_ledger, var,

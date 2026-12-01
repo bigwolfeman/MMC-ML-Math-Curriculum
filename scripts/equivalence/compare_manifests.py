@@ -117,9 +117,9 @@ def main() -> int:
         print(f"schema mismatch: {schema} vs {after.get('schema')}")
         return 1
 
-    if schema.startswith("olympiad-equivalence/data"):
+    if schema.startswith("mmc-equivalence/data"):
         return compare_data(before, after, args.max_report)
-    if schema.startswith("olympiad-equivalence/probe"):
+    if schema.startswith("mmc-equivalence/probe"):
         return compare_probe(before, after)
     print(f"unknown schema: {schema}")
     return 1

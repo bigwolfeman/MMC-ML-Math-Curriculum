@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-End-to-end test of the olympiad_data library pipeline.
+End-to-end test of the mmc library pipeline.
 
 Tests: Generator → Spinner → Formatter
 """
@@ -8,29 +8,29 @@ Tests: Generator → Spinner → Formatter
 import sys
 sys.path.insert(0, "src")
 
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.arithmetic.addition import (
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.arithmetic.addition import (
     SingleDigitAdditionGenerator,
     MultiDigitAdditionGenerator,
 )
-from olympiad_data.generators.arithmetic.subtraction import (
+from mmc.generators.arithmetic.subtraction import (
     SingleDigitSubtractionGenerator,
     MultiDigitSubtractionGenerator,
 )
-from olympiad_data.generators.arithmetic.multiplication import (
+from mmc.generators.arithmetic.multiplication import (
     SingleDigitMultiplicationGenerator,
     MultiDigitMultiplicationGenerator,
 )
-from olympiad_data.generators.arithmetic.division import (
+from mmc.generators.arithmetic.division import (
     SingleDigitDivisionGenerator,
     MultiDigitDivisionGenerator,
 )
-from olympiad_data.generators.arithmetic.mixed import OrderOfOperationsGenerator
+from mmc.generators.arithmetic.mixed import OrderOfOperationsGenerator
 
-from olympiad_data.language.spinner import WordSpinner
-from olympiad_data.language.banks import PHRASE_BANKS
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.core.types import Domain, Problem, SpunProblem, ReasoningStep
+from mmc.language.spinner import WordSpinner
+from mmc.language.banks import PHRASE_BANKS
+from mmc.core.formatter import ProblemFormatter
+from mmc.core.types import Domain, Problem, SpunProblem, ReasoningStep
 
 
 def test_registry():

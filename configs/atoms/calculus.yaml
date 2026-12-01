@@ -57,7 +57,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      Grepped `asymptot`, `infty`, `infinity` across all of src/olympiad_data/generators/*.py;
+      Grepped `asymptot`, `infty`, `infinity` across all of src/mmc/generators/*.py;
       the only "asymptot" hit (verified_goal_breadth_c2.py:857, "asymptotically_stable")
       is dynamical-systems fixed-point stability, unrelated to limit behavior at
       infinity. No stage computes a limit as x→±∞ or classifies a vertical

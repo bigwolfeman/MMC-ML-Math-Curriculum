@@ -28,7 +28,7 @@ Sections below this line describe the superseded per-line reward design; read th
 
 Replace outcome-only RLVR reward with a **two-channel reward**: (outcome exactness) + (per-line deterministic grading of the generated trace against the canonical trace DSL). Each generated line gets a score from a checker cascade — *parses → legal op → grounded → semantically sound* — and each line's score becomes a **token-span credit event**, giving GRPO per-line advantages instead of one scalar broadcast over the whole trajectory.
 
-Why this is unusually cheap for us: the reward function mostly exists. `trace_dsl.py` is the validator substrate, `src/olympiad_data/rl/` is a full GRPO scaffolding (~8.9k lines) whose `CreditEvent`s already carry token spans, and `CompiledRolloutSource` retains `raw_problem` + `certification_report` + `cert_payload` at reward time. The learned-PRM literature's central pain — noisy step labels, reward-model drift, judge unreliability — does not exist for a deterministic checker. Our threat model is narrower and different: **spec-gap hacking** (legal-but-vacuous lines), which our existing no-op/groundedness tooling directly addresses.
+Why this is unusually cheap for us: the reward function mostly exists. `trace_dsl.py` is the validator substrate, `src/mmc/rl/` is a full GRPO scaffolding (~8.9k lines) whose `CreditEvent`s already carry token spans, and `CompiledRolloutSource` retains `raw_problem` + `certification_report` + `cert_payload` at reward time. The learned-PRM literature's central pain — noisy step labels, reward-model drift, judge unreliability — does not exist for a deterministic checker. Our threat model is narrower and different: **spec-gap hacking** (legal-but-vacuous lines), which our existing no-op/groundedness tooling directly addresses.
 
 ---
 
@@ -58,17 +58,17 @@ Caveats: the 2026 papers (VPRM, VeriGate, Save-the-Good-Prefix, StepCodeReasoner
 
 Read directly this session (✅ = verified by my own read):
 
-- ✅ `src/olympiad_data/generators/trace_dsl.py` — builder/validator, NOT a parser. Reusable internals: `_OPS` registry (17 ops + `register_op`), `_needs_relation` payload validator, `_prose_run` (>3 consecutive words = prose), `_NUMBER`/`_literals`, `_CITE`, `_validate_groundedness` (incremental known-literal set; given/goal may not introduce literals; others must show a relational symbol), `_validate_citations`, structural rules in `build()` (first=given, one goal in first 3, last=answer, check/qed required, ≤max_lines). All pure string logic. Raises `TraceError` on first violation — RL needs tolerant per-line mode.
-- ✅ `src/olympiad_data/rl/reward_routes.py` — `RewardRouteId` enum + signal dataclasses + scorer registry, `RewardBounds.clamp`, `PROOF_PARTIAL_CREDIT` (weighted certified-checkpoint fraction) is the nearest cousin of our route.
-- ✅ `src/olympiad_data/rl/loss.py` — `build_grpo_rollout_batch`: one row per `CreditEvent`, token mask from `TokenSpan`, group-normalized advantages ((r−mean)/std), `clipped_policy_gradient_loss` (PPO-clip over credited tokens). `GroupKeyKind ∈ {recipe_stage, route}` only.
-- ✅ `src/olympiad_data/rl/schema.py` — `CreditEvent(route, value, policy, phase, mask, token_span)`; `TokenSpan(..., mask_tags)`; `TokenLogprobTrace` with model/tokenizer fingerprints; `SourceProvenance(recipe_id, stage_id, problem_type, seed)` — **no per-task id** (gap).
-- ✅ `src/olympiad_data/rl/rollout.py` (partial) — `RolloutTask(recipe_id, problem, answer, stage_id, problem_type, seed)`, `PolicyRuntime` protocol, `ParseResult`.
+- ✅ `src/mmc/generators/trace_dsl.py` — builder/validator, NOT a parser. Reusable internals: `_OPS` registry (17 ops + `register_op`), `_needs_relation` payload validator, `_prose_run` (>3 consecutive words = prose), `_NUMBER`/`_literals`, `_CITE`, `_validate_groundedness` (incremental known-literal set; given/goal may not introduce literals; others must show a relational symbol), `_validate_citations`, structural rules in `build()` (first=given, one goal in first 3, last=answer, check/qed required, ≤max_lines). All pure string logic. Raises `TraceError` on first violation — RL needs tolerant per-line mode.
+- ✅ `src/mmc/rl/reward_routes.py` — `RewardRouteId` enum + signal dataclasses + scorer registry, `RewardBounds.clamp`, `PROOF_PARTIAL_CREDIT` (weighted certified-checkpoint fraction) is the nearest cousin of our route.
+- ✅ `src/mmc/rl/loss.py` — `build_grpo_rollout_batch`: one row per `CreditEvent`, token mask from `TokenSpan`, group-normalized advantages ((r−mean)/std), `clipped_policy_gradient_loss` (PPO-clip over credited tokens). `GroupKeyKind ∈ {recipe_stage, route}` only.
+- ✅ `src/mmc/rl/schema.py` — `CreditEvent(route, value, policy, phase, mask, token_span)`; `TokenSpan(..., mask_tags)`; `TokenLogprobTrace` with model/tokenizer fingerprints; `SourceProvenance(recipe_id, stage_id, problem_type, seed)` — **no per-task id** (gap).
+- ✅ `src/mmc/rl/rollout.py` (partial) — `RolloutTask(recipe_id, problem, answer, stage_id, problem_type, seed)`, `PolicyRuntime` protocol, `ParseResult`.
 
 Agent-reported (spot-check before building on them):
 
 - `rl/` also has: `policy_runtime.py` (`TorchPolicyRuntime.generate` + `_score_completion_logprobs`), `source.py` (`compile_source_tasks` retains `raw_problem` + `certification_report`), `reference_policy.py` (KL anchor), `curriculum.py`, `trainer.py`, `training_loop.py`, `security.py` (answer-echo check), `dsl/graph.py` (declarative RolloutBuilder).
 - Certification: `certification/certifier.py` — C0–C4 levels; stages 0–5 → `verify_elementary_trace` (SHAPE ONLY), 6–8/63–70 → `verify_computational_trace` (shape only), domain oracles skipped for elementary/computational bands. **C1 for compute band = metadata self-consistency, not recompute.** Oracles recompute from `Problem.cert_payload` (b64 structured inputs), not from the question text; `oracles/number_theory.py` is the sound-recompute exemplar. Known unsoundness: coverage-only `branch_exhaustive` (proof_graph.py:556, z3_backend.py:154) never verifies arithmetic.
-- No-op detectors: `src/olympiad_data/audit/detectors.py::find_semantic_noops` (add_zero/sub_zero/mul_one/div_one/restate_unchanged; pure function over line strings) + `scratchpad/trace_snr/snr_audit.py` (operation-aware identity detection with LaTeX normalization; lift-and-shift quality).
+- No-op detectors: `src/mmc/audit/detectors.py::find_semantic_noops` (add_zero/sub_zero/mul_one/div_one/restate_unchanged; pure function over line strings) + `scratchpad/trace_snr/snr_audit.py` (operation-aware identity detection with LaTeX normalization; lift-and-shift quality).
 - Trace format: `core/tokens.py` — `<|S|>`, `<|/S|>`, `<|A|>`, `<|/A|>`, step tokens `<|0|>`–`<|9|>` **wrapping modulo 10** at MAX_STEPS=40; `core/formatter.py::_format_structured` renders `<|k|> op: payload` lines. Splitter precedents: `audit/detectors.py:34` step-token prefix regex; `grading.py:413` `extract_answer_from_tags`.
 - DSL coverage: 23 generator files import trace_dsl (bands 12–17, 19–20, 23, 30–49, capstone). NOT canonical: 18, 21, 24–29 (oracle-parsed proof surface, foldable via `register_op`), 41–49A, 58–62, word_problems, react_bridge. **Stages 0–11 use the older bare-equation scratchpad style — no `op:` prefixes at all.**
 
@@ -76,7 +76,7 @@ Agent-reported (spot-check before building on them):
 
 ## 4. Grader architecture
 
-New module: `src/olympiad_data/rl/trace_grading.py` (+ refactor inside trace_dsl.py). Everything deterministic, no model in the loop.
+New module: `src/mmc/rl/trace_grading.py` (+ refactor inside trace_dsl.py). Everything deterministic, no model in the loop.
 
 ### 4.0 trace_dsl refactor (P0)
 
@@ -268,7 +268,7 @@ Gates: (a) steps-to-95% on-policy solve rate per stage — dense arms should dom
 ## 11. Open items / honestly unverified
 
 - All `rl/` package internals beyond reward_routes/loss/schema/rollout(partial) are agent-reported — spot-verify `source.py`, `trainer.py`, `policy_runtime.py`, `curriculum.py` before P3/P4. In particular whether the trainer currently *runs* end-to-end or is scaffolding-complete-but-unwired.
-- Whether `TorchPolicyRuntime` handles TitanMAC/MORPH memory-state save/restore across rollouts (the eval path needed explicit handling at train_olympiad.py:2779).
+- Whether `TorchPolicyRuntime` handles TitanMAC/MORPH memory-state save/restore across rollouts (the eval path needed explicit handling at train_mmc.py:2779).
 - Compute-band trace lines: exact grammar inventory (carry vectors `C:0011100`, borrow vectors, decimal shift/restore) — the Profile A evaluator must cover ALL line forms stages 2–8 emit, else uncovered forms silently cap at L2 (grep the generators + formatter fixtures first).
 - 2026 lit numbers (VPRM +6.4 F1 etc.) are abstract-level reads.
 - Oracle adapter feasibility for Profile B is design-level; the "substitute steps into a Problem copy" path has not been prototyped.

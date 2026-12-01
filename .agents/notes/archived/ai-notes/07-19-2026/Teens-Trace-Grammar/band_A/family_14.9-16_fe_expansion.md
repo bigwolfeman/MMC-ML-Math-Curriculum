@@ -2,7 +2,7 @@
 
 ## Family map
 
-- Builder: `src/olympiad_data/generators/algebra/olympiad_expansion.py:488` (`_fe_builder`);
+- Builder: `src/mmc/generators/algebra/olympiad_expansion.py:488` (`_fe_builder`);
   registered :1104 with 8 lanes (`core/edge/domain/degenerate/finite/surj/unique/reject` =
   `_STAGE14_FE_TYPES` :131).
 - Working-tree baseline: the computed-value conversion (`_FE_COMPUTED_STAGES` :474 — answers

@@ -1,10 +1,10 @@
 import random
 import re
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.combinatorics import deep_strategy  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.core.types import Domain
+from mmc.generators.combinatorics import deep_strategy  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 STAGE15_20_GENERATORS = {

@@ -25,11 +25,11 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_linalg_pins.json").read_text())
 FILES = ["band-33-linear-algebra/linear-algebra-2.md", "band-37-ml-math/ml-math.md"]
@@ -43,7 +43,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -315,7 +315,7 @@ ORACLE = [("33.3", "stage33_change_basis"), ("33.4", "stage33_eigenvalues"), ("3
 def test_each_op_accepts_the_value_sympy_computes(drawer, fam, stage, lane):
     """On the first 40 admitted draws of seeds 1-400, the op builds its statement for sympy's value (it would raise
     `value_disagrees` otherwise), and the statement holds the same numbers as the record of the DSL guess."""
-    from olympiad_data.tool_records import admission as A
+    from mmc.tool_records import admission as A
 
     block = _lane(fam, stage, lane)
     checked = 0
@@ -354,7 +354,7 @@ def test_each_eigenvector_and_diagonalization_verdict_agrees_with_sympy(drawer, 
     """33.5: yes iff v ≠ 0 and A v = λ v; 33.6: yes iff A = P D P⁻¹, by sympy's inverse."""
     for stage, lane in (("33.5", "stage33_eigenvector"), ("33.6", "stage33_diagonalization")):
         block = _lane(fam, stage, lane)
-        from olympiad_data.tool_records import admission as A
+        from mmc.tool_records import admission as A
 
         for seed in range(1, 401):
             dr = drawer.draw_lane(stage, lane, seed)
@@ -375,7 +375,7 @@ def test_every_exclude_drops_its_frame_and_keeps_more_than_half(drawer, fam):
     """Each `exclude:` (Lean and Python blocks of both files) fires on at least one draw of seeds 1-400 and on fewer
     than half of them (L66), and every draw it drops opens with the frame it names (`Solve this` or `Compute this`),
     whose question names the topic and not what to compute."""
-    from olympiad_data.tool_records import admission as A
+    from mmc.tool_records import admission as A
 
     # a lane block has an `exclude:` exactly when its coverage row OF THE SAME TOOL says what it excludes (a dual lane,
     # Maintainer ruling 6: 32.9, 32.12 and 33.2-33.14 hold a Lean and a Python block, each checked on its own)

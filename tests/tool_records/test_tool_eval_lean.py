@@ -13,8 +13,8 @@ import os
 
 import pytest
 
-from olympiad_data.core.record_format import RecordFormatConfig
-from olympiad_data.training.tool_eval import LeanChecker, LeanGold, score_tool_generations
+from mmc.core.record_format import RecordFormatConfig
+from mmc.training.tool_eval import LeanChecker, LeanGold, score_tool_generations
 
 FMT = RecordFormatConfig(mode="think_boxed").bind("<|endoftext|>")
 QUESTION = "An injective function satisfies $f(9x-7)=f(-x+9)$. Solve for $x$."

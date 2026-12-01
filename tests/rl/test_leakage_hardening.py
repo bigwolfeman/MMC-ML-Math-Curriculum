@@ -7,22 +7,22 @@ from dataclasses import replace
 import pytest
 import yaml
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ProblemGenerator, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.rollout import (
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ProblemGenerator, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.rollout import (
     RolloutExecutor,
     RolloutTask,
     ScriptedPolicyRuntime,
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.runner import _write_rollout_records, run_rollout_batch
-from olympiad_data.rl.schema import TerminalStatus
-from olympiad_data.rl.selection import SourceSelection, load_rl_selection
-from olympiad_data.rl.source import compile_source_tasks
-from olympiad_data.rl.telemetry import extract_events
+from mmc.rl.runner import _write_rollout_records, run_rollout_batch
+from mmc.rl.schema import TerminalStatus
+from mmc.rl.selection import SourceSelection, load_rl_selection
+from mmc.rl.source import compile_source_tasks
+from mmc.rl.telemetry import extract_events
 
 
 SECRET_ANSWER = "SECRET-GOLD"

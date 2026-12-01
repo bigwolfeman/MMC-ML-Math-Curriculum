@@ -9,7 +9,7 @@ import os
 
 import pytest
 
-from olympiad_data.tool_records import lean_batch as LB
+from mmc.tool_records import lean_batch as LB
 
 GOOD = "import Mathlib\ntheorem t : 2 + 2 = 4 := by\n  norm_num"
 BAD = "import Mathlib\ntheorem t : 2 + 2 = 5 := by\n  norm_num"
@@ -64,8 +64,8 @@ def test_16_9_wrong_guesses_are_rejected_by_the_kernel():
     """The emitted 16.9 record for the right guess checks (t, u, r1); the
     same question with a wrong residue, a wrong modulus or the wrong label
     fails in Lean. This is what makes a Lean pass imply a right guess."""
-    from olympiad_data.tool_records import emit as E
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import emit as E
+    from mmc.tool_records import lane_spec as LS
 
     from lane_fixtures import CRT_LANE, Q
 
@@ -84,8 +84,8 @@ def test_vacuous_hypotheses_fail_the_witness():
     """STYLE §5.3 non-vacuity: a verdict record whose other label is its
     negation, over unsatisfiable hypotheses, proves itself; its witness `w`
     is what fails."""
-    from olympiad_data.tool_records import emit as E
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import emit as E
+    from mmc.tool_records import lane_spec as LS
 
     block = "\n".join([
         "stage: 9.9", "lane: a b", "tool: lean", "kind: verdict",
@@ -238,7 +238,7 @@ def test_duplicates_are_checked_once_and_answered_in_order(tmp_path):
 
 
 def test_the_trainers_lean_checker_goes_through_the_cache(tmp_path, monkeypatch):
-    from olympiad_data.training.tool_eval import LeanChecker
+    from mmc.training.tool_eval import LeanChecker
 
     run = _Runner()
     monkeypatch.setattr(LB, "run_batch", run)

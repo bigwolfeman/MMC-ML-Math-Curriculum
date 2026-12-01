@@ -5,15 +5,15 @@ from dataclasses import replace
 
 import pytest
 
-from olympiad_data.generators.geometry import (  # noqa: F401
+from mmc.generators.geometry import (  # noqa: F401
     circle_strategy,
     foundations_strategy,
     missing_topics,
     question_variants,
     synthesis_strategy,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces import GeometryTraceValidationReport, verify_geometry_trace
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces import GeometryTraceValidationReport, verify_geometry_trace
 
 
 CANONICAL_STAGE9_10_11_GENERATORS = (

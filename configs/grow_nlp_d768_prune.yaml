@@ -54,7 +54,7 @@ prune:
   compact_step: 40000           # carve/compact after pruning long-stable; 10k steps post-carve to settle
 
 wandb:
-  project: olympiad-ai
+  project: mmc
   entity: null
   mode: online
   tags: [morph-seed, grow, nlp-forgetting, prune, compact, d768, prelude-only, cayley-fix]

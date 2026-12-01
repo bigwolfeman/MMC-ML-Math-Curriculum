@@ -20,7 +20,7 @@ no sympy set.
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/case_reasoning.py`.
+The band-6 substages of `src/mmc/generators/algebra/case_reasoning.py`.
 
 | id | name | generator |
 |---|---|---|

@@ -1,4 +1,4 @@
-"""The run config logs the shape of the model that was built (train_olympiad._logged_model_shape).
+"""The run config logs the shape of the model that was built (train_mmc._logged_model_shape).
 
 An HF model takes its shape from its checkpoint config; the generic
 ``d_model``/``n_layers``/``n_heads`` arguments never reach it. The trainer
@@ -12,7 +12,7 @@ from types import SimpleNamespace
 import torch
 
 from models.hf_causal_lm.wrapper import create_hf_causal_lm
-from train_olympiad import _logged_model_shape
+from train_mmc import _logged_model_shape
 
 GENERIC = SimpleNamespace(d_model=768, n_layers=12, n_heads=12)
 

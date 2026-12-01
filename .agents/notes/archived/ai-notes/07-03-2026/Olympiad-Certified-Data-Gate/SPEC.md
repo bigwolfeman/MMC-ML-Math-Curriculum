@@ -86,7 +86,7 @@ certified data.
 Add a certification module:
 
 ```text
-src/olympiad_data/certification/
+src/mmc/certification/
   __init__.py
   levels.py
   report.py
@@ -176,7 +176,7 @@ Behavior:
 Current risk surface:
 
 ```text
-src/olympiad_data/curriculum/sampler.py
+src/mmc/curriculum/sampler.py
 ```
 
 `_generate_problem(...)` currently catches exceptions and returns `None`.
@@ -203,7 +203,7 @@ When `certification_required=True`:
 Current risk surface:
 
 ```text
-src/olympiad_data/datasets/shard_manager.py
+src/mmc/datasets/shard_manager.py
 ```
 
 `generate_single_sample(...)` catches exceptions and returns a padding sample
@@ -251,9 +251,9 @@ Manifest shape:
 Also inspect and gate:
 
 ```text
-src/olympiad_data/datasets/synthetic.py
-src/olympiad_data/datasets/curriculum_sampler.py
-src/olympiad_data/curriculum/mixer.py
+src/mmc/datasets/synthetic.py
+src/mmc/datasets/curriculum_sampler.py
+src/mmc/curriculum/mixer.py
 ```
 
 Any path that can generate and tokenize a `Problem` must either:
@@ -273,7 +273,7 @@ test.
 Implement in:
 
 ```text
-src/olympiad_data/certification/oracles/
+src/mmc/certification/oracles/
   arithmetic.py
   algebra.py
   combinatorics.py
@@ -315,7 +315,7 @@ and transformation are reduced to a checked algebraic certificate.
 Existing backend:
 
 ```text
-src/olympiad_data/traces/tools/z3_backend.py
+src/mmc/traces/tools/z3_backend.py
 ```
 
 Existing obligation kinds:
@@ -370,7 +370,7 @@ formal/.generated/
 Add a backend:
 
 ```text
-src/olympiad_data/traces/tools/lean_backend.py
+src/mmc/traces/tools/lean_backend.py
 ```
 
 Backend contract:
@@ -589,13 +589,13 @@ Default policy:
 legacy_default:
   no hard gate unless configured
 
-olympiad_certified:
+curriculum_certified:
   12-16: C1/C2 by problem type
   17-19: C2/C3 by problem type
   20-24: C2 minimum, C3 for assembly
 ```
 
-Training configs should opt into `olympiad_certified` before any late-stage
+Training configs should opt into `curriculum_certified` before any late-stage
 training.
 
 ## CLI / Audit Tools
@@ -603,9 +603,9 @@ training.
 Add scripts or module entry points:
 
 ```text
-python -m olympiad_data.certification.audit --stage 24 --samples 1000 --min C3
-python -m olympiad_data.certification.audit --range 12.9:24.15 --samples 100
-python -m olympiad_data.certification.mutate --stage 23 --samples 200
+python -m mmc.certification.audit --stage 24 --samples 1000 --min C3
+python -m mmc.certification.audit --range 12.9:24.15 --samples 100
+python -m mmc.certification.mutate --stage 23 --samples 200
 ```
 
 Audit output:
@@ -638,7 +638,7 @@ tests/certification/test_stage_policy.py
 Must prove:
 
 - `UNKNOWN`, `UNAVAILABLE`, and `ERROR` reject when required.
-- Stage 20-24 require C2/C3 under `olympiad_certified`.
+- Stage 20-24 require C2/C3 under `curriculum_certified`.
 - rejected reports include actionable backend messages.
 
 ### Oracle Tests
@@ -778,7 +778,7 @@ Goal: make certified late-stage data trainable.
 
 Tasks:
 
-1. Turn on `olympiad_certified` in the intended data-generation config.
+1. Turn on `curriculum_certified` in the intended data-generation config.
 2. Generate audit reports for target stages.
 3. Review acceptance/rejection histograms.
 4. Only then run training.

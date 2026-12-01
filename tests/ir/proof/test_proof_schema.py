@@ -16,14 +16,14 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.ir.proof.prop import (
+from mmc.ir.proof.prop import (
     FiniteSet,
     IntRange,
     Residues,
     parse_prop,
     render_prop,
 )
-from olympiad_data.ir.proof.schema import (
+from mmc.ir.proof.schema import (
     Case,
     CaseSplit,
     Hypothesis,
@@ -35,7 +35,7 @@ from olympiad_data.ir.proof.schema import (
     node_name,
     node_prop,
 )
-from olympiad_data.ir.schema import Provenance, ProvenanceKind, Relation
+from mmc.ir.schema import Provenance, ProvenanceKind, Relation
 
 QUESTION = "Prove that n^3 mod 9 lies in {0,1,8} for every integer n."
 

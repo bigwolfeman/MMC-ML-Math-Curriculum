@@ -3,7 +3,7 @@ tests/training/shared/test_scheduler.py
 ========================================
 
 Behavioral baseline tests for the LR scheduler created by
-``create_lr_scheduler`` in train_olympiad.py.
+``create_lr_scheduler`` in train_mmc.py.
 
 These tests lock in the EXISTING behavior of the scheduler so that any
 refactoring of the training loop can be validated against them.
@@ -36,7 +36,7 @@ _SRC = Path(__file__).parent.parent.parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from train_olympiad import create_lr_scheduler  # noqa: E402
+from train_mmc import create_lr_scheduler  # noqa: E402
 
 
 # ===========================================================================
@@ -230,7 +230,7 @@ class TestSchedulerResume:
     """
     Tests for the resume bug fix.
 
-    The fix (in train_olympiad.py ~line 2876-2888):
+    The fix (in train_mmc.py ~line 2876-2888):
       1. Re-create the scheduler fresh with create_lr_scheduler().
       2. Set scheduler.last_epoch = start_step - 1
       3. Set scheduler._step_count = start_step
@@ -253,7 +253,7 @@ class TestSchedulerResume:
         # Original: run from step 0 to step 50
         lr_original = _lr_at_step(resume_step, warmup_steps=warmup_steps, total_steps=total_steps)
 
-        # Resumed: fresh scheduler + fix from train_olympiad.py
+        # Resumed: fresh scheduler + fix from train_mmc.py
         param = torch.zeros(1, requires_grad=True)
         opt = torch.optim.Adam([param], lr=BASE_LR)
         sched = create_lr_scheduler(opt, warmup_steps=warmup_steps, total_steps=total_steps)

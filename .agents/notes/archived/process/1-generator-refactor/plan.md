@@ -61,7 +61,7 @@ Create pytest test that:
 
 ### Task 1.1: Create Config Types Module
 
-**File**: `src/olympiad_data/generators/config/types.py`
+**File**: `src/mmc/generators/config/types.py`
 
 Implement:
 - `OperandShape` dataclass
@@ -76,7 +76,7 @@ Implement:
 
 ### Task 1.2: Create Reasoning Strategy Protocol
 
-**File**: `src/olympiad_data/generators/reasoning/__init__.py`
+**File**: `src/mmc/generators/reasoning/__init__.py`
 
 Implement:
 - `ReasoningStrategy` protocol
@@ -88,7 +88,7 @@ Implement:
 
 ### Task 1.3: Extract Carry Pattern Strategy
 
-**File**: `src/olympiad_data/generators/reasoning/arithmetic.py`
+**File**: `src/mmc/generators/reasoning/arithmetic.py`
 
 Extract from `substage_basic.py`:
 - `_compute_carry_pattern()` helper
@@ -101,7 +101,7 @@ Extract from `substage_basic.py`:
 
 ### Task 1.4: Extract Borrow Pattern Strategy
 
-**File**: `src/olympiad_data/generators/reasoning/arithmetic.py`
+**File**: `src/mmc/generators/reasoning/arithmetic.py`
 
 Extract from `substage_basic.py`:
 - `_compute_borrow_pattern()` helper
@@ -113,7 +113,7 @@ Extract from `substage_basic.py`:
 
 ### Task 1.5: Extract Distributive Strategy
 
-**File**: `src/olympiad_data/generators/reasoning/arithmetic.py`
+**File**: `src/mmc/generators/reasoning/arithmetic.py`
 
 Extract multiplication reasoning:
 - `DistributiveStrategy` with configurable decomposition depth
@@ -124,7 +124,7 @@ Extract multiplication reasoning:
 
 ### Task 1.6: Extract Verify Factorization Strategy
 
-**File**: `src/olympiad_data/generators/reasoning/arithmetic.py`
+**File**: `src/mmc/generators/reasoning/arithmetic.py`
 
 Extract division reasoning:
 - `VerifyFactorizationStrategy`
@@ -136,7 +136,7 @@ Extract division reasoning:
 
 ### Task 1.7: Add RNG Parameter to Base Class
 
-**File**: `src/olympiad_data/generators/base.py`
+**File**: `src/mmc/generators/base.py`
 
 Modify `ProblemGenerator.generate()` signature:
 - Add `_rng: Optional[random.Random] = None`
@@ -150,7 +150,7 @@ Modify `ProblemGenerator.generate()` signature:
 
 ### Task 1.8: Add Shape Parameters to Base Class
 
-**File**: `src/olympiad_data/generators/base.py`
+**File**: `src/mmc/generators/base.py`
 
 Add to `generate()` signature:
 - `operand_shape: Optional[OperandShape] = None`
@@ -162,7 +162,7 @@ Add to `generate()` signature:
 
 ### Task 1.9: Create BinaryOpGenerator Base
 
-**File**: `src/olympiad_data/generators/arithmetic/binary_op.py`
+**File**: `src/mmc/generators/arithmetic/binary_op.py`
 
 Implement base class:
 - Constructor takes `stage_id`, `config`, `strategy`
@@ -176,13 +176,13 @@ Implement base class:
 
 ### Task 1.10: Create Config Module Init
 
-**File**: `src/olympiad_data/generators/config/__init__.py`
+**File**: `src/mmc/generators/config/__init__.py`
 
 Export all config types.
 
 ### Task 1.11: Create Reasoning Module Init
 
-**File**: `src/olympiad_data/generators/reasoning/__init__.py`
+**File**: `src/mmc/generators/reasoning/__init__.py`
 
 Export all strategies.
 
@@ -194,7 +194,7 @@ Export all strategies.
 
 ### Task 2.1: Define Addition Stage Configs
 
-**File**: `src/olympiad_data/generators/config/addition_stages.py`
+**File**: `src/mmc/generators/config/addition_stages.py`
 
 Define configs for:
 - `ADDITION_2A_CONFIG`: 1-2 digit
@@ -212,7 +212,7 @@ Include:
 
 ### Task 2.2: Create Addition Generator V2
 
-**File**: `src/olympiad_data/generators/arithmetic/addition_v2.py`
+**File**: `src/mmc/generators/arithmetic/addition_v2.py`
 
 Implement:
 - `AdditionGenerator(BinaryOpGenerator)` with `_compute = lambda a, b: a + b`

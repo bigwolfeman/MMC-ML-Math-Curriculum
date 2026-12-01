@@ -66,7 +66,7 @@ More concretely:
 The implementation package should include declaration/builder modules:
 
 ```text
-src/olympiad_data/rl/
+src/mmc/rl/
   dsl/
     __init__.py
     graph.py        # RolloutBuilder, phase refs, predicates
@@ -114,7 +114,7 @@ The builder API should feel declarative but produce the same typed IR from
 Example:
 
 ```python
-from olympiad_data.rl.dsl import rollout
+from mmc.rl.dsl import rollout
 
 
 @rollout("reflect_retry_reward_v1")
@@ -292,7 +292,7 @@ rollout:
 Loss functions should be Python, not YAML.
 
 ```python
-from olympiad_data.rl.dsl import loss
+from mmc.rl.dsl import loss
 
 
 @loss("reflection_help_grpo_v1")
@@ -312,7 +312,7 @@ Python code.
 ## Custom Gates And Parsers
 
 ```python
-from olympiad_data.rl.dsl import gate, parser
+from mmc.rl.dsl import gate, parser
 
 
 @gate("answer_exact")
@@ -333,7 +333,7 @@ stable IDs.
 Standard telemetry profiles can be Python declarations too.
 
 ```python
-from olympiad_data.rl.dsl import telemetry_profile
+from mmc.rl.dsl import telemetry_profile
 
 
 @telemetry_profile("rl_default")

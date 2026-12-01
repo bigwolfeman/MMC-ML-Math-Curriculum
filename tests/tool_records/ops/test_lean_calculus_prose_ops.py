@@ -19,10 +19,10 @@ from fractions import Fraction
 import pytest
 import sympy
 
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_calculus as LC
-from olympiad_data.tool_records.ops import transcribe as T
-from olympiad_data.utils import exact_polynomial as xp
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_calculus as LC
+from mmc.tool_records.ops import transcribe as T
+from mmc.utils import exact_polynomial as xp
 
 N = 1000
 X = sympy.Symbol("x")
@@ -134,7 +134,7 @@ def test_the_ops_take_prose_references():
 def test_a_digit_after_two_dots_is_an_interval_bound_and_after_one_dot_a_projection():
     """`lane_spec.lean_numbers` grounds the numbers of a statement (L31). Before W-READ the `4` of
     `(0 : ℝ)..4` was skipped as if it were the projection `x.4`, so every 36.9 record was `ungrounded`."""
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import lane_spec as LS
     assert LS.lean_numbers("(∫ x in (0 : ℝ)..4, (3 * x)) = 24") == ["0", "4", "3", "24"]
     assert LS.lean_numbers("(∫ x in (-2 : ℝ)..1..5, x)") == ["2", "1", "5"]
     assert LS.lean_numbers("p.1 + q.2 = h1 + x₁") == []

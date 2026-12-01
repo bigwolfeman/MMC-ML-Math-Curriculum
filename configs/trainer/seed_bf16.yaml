@@ -11,7 +11,7 @@ answer_weight: 5.0
 # C-08: it follows the DSL answer weight.
 tool_answer_weight: ${.answer_weight}
 seq_len: 512
-# Token-budget batching (src/olympiad_data/datasets/batching.py). Off keeps
+# Token-budget batching (src/mmc/datasets/batching.py). Off keeps
 # fixed batches of batch_size. On, each training batch obeys
 # B * T_padded <= max_tokens, where T_padded is the batch max length rounded up
 # to length_quantum (256 = the MORPH seed's own pad multiple, so the budget
@@ -62,7 +62,7 @@ curriculum_holdout_batch_size: 25
 curriculum_holdout_max_gen_tokens: 512
 curriculum_holdout_seed_offset: 1592650257
 # Tool-channel evaluation (Spec 02 §8.1, C-13; Spec 03 T-211;
-# src/olympiad_data/training/tool_eval.py). At every eval_every window of a run
+# src/mmc/training/tool_eval.py). At every eval_every window of a run
 # with a tool pool, greedy generation from up to tool_eval_rows_per_stage
 # held-out Python rows of each eval member (split key % holdout_modulus == 0,
 # `tool_variants.is_heldout_row`), programs run on one PyExecutor for the run; logs tool/exec_acc,

@@ -1,9 +1,9 @@
 import random
 import re
 
-import olympiad_data.generators.algebra.case_reasoning as case_reasoning
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators.algebra.case_reasoning as case_reasoning
+from mmc.core.types import Domain
+from mmc.generators.registry import GeneratorRegistry
 
 
 GENERATOR_EXPECTATIONS = [

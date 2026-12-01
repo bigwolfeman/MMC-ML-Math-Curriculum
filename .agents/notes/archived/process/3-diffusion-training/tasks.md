@@ -5,7 +5,7 @@
 **Total Tasks:** 87
 **User Stories:** US1 (AR Regression Safety), US2 (Diffusion Training), US3 (Diffusion Evaluation), US4 (End-to-End Validation)
 
-**Testing Philosophy:** Every extraction must be validated by both unit tests (proving the extracted module works in isolation) and pipeline tests (proving train_olympiad.py still behaves identically). Regression testing is not a final phase — it gates every extraction step.
+**Testing Philosophy:** Every extraction must be validated by both unit tests (proving the extracted module works in isolation) and pipeline tests (proving train_mmc.py still behaves identically). Regression testing is not a final phase — it gates every extraction step.
 
 **Testing Standards:**
 - All GPU tests must use `@pytest.mark.gpu` + `@pytest.mark.skipif(not torch.cuda.is_available(), reason="Requires CUDA")`
@@ -18,12 +18,12 @@
 
 ## Phase 1: Setup — Shared Utility Extraction + Unit Tests
 
-**Goal:** Extract pure utility functions from train_olympiad.py into training/shared/. Each extraction is paired with a unit test proving the extracted function matches the original.
+**Goal:** Extract pure utility functions from train_mmc.py into training/shared/. Each extraction is paired with a unit test proving the extracted function matches the original.
 
-**Gate:** `pytest tests/training/shared/ -v` passes AND `python src/train_olympiad.py --max-steps 5 --no-wandb --start-stage 0 --batch-size 4` still works.
+**Gate:** `pytest tests/training/shared/ -v` passes AND `python src/train_mmc.py --max-steps 5 --no-wandb --start-stage 0 --batch-size 4` still works.
 
 ### Extraction
-- [ ] T001 [P] Fill `load_config()` from train_olympiad.py lines 1272-1327 into `src/training/shared/config.py`
+- [ ] T001 [P] Fill `load_config()` from train_mmc.py lines 1272-1327 into `src/training/shared/config.py`
 - [ ] T002 [P] Fill `setup_backends()` (lines 59-87) and `setup_device()` (lines 2301-2333) into `src/training/shared/device.py`
 - [ ] T003 [P] Fill `create_lr_scheduler()` from lines 1584-1616 into `src/training/shared/scheduler.py`
 - [ ] T004 [P] Fill `compute_gradient_concentration()` from lines 1741-1856 into `src/training/shared/gradient_tools.py`
@@ -45,7 +45,7 @@
 
 ## Phase 2: Foundational — Checkpointing, Logging, Curriculum + Tests
 
-**Goal:** Extract complex shared modules. Each gets unit tests AND the rewiring of train_olympiad.py includes a pipeline regression test.
+**Goal:** Extract complex shared modules. Each gets unit tests AND the rewiring of train_mmc.py includes a pipeline regression test.
 
 **Gate:** `pytest tests/training/ -v` passes AND full 10-step pipeline test passes.
 
@@ -57,7 +57,7 @@
 - [ ] T022 Save a checkpoint fixture using CURRENT pre-refactor code to `tests/training/fixtures/pre_refactor_checkpoint.pt` for backward-compatibility testing
 
 ### Logging
-- [ ] T023 [P] Import and re-export `init_wandb` from `olympiad_data.training.wandb_logger` in `src/training/shared/logging.py`
+- [ ] T023 [P] Import and re-export `init_wandb` from `mmc.training.wandb_logger` in `src/training/shared/logging.py`
 - [ ] T024 [P] Implement `log_base_metrics()`, `log_curriculum_metrics()`, `log_optimizer_metrics()` in `src/training/shared/logging.py`
 - [ ] T025 [P] Write `tests/training/shared/test_logging.py` — re-exported init_wandb is callable, metric helpers accept expected dict shapes, no duplicate wandb calls
 
@@ -93,7 +93,7 @@
 
 ## Phase 3: [US1] AR Regression Safety — Rewire + Pipeline Tests
 
-**Goal:** Replace inline code in train_olympiad.py with imports from extracted modules. Validate via both unit-level import checks and full pipeline execution. Explicitly verify that every known bug fix survives the refactor.
+**Goal:** Replace inline code in train_mmc.py with imports from extracted modules. Validate via both unit-level import checks and full pipeline execution. Explicitly verify that every known bug fix survives the refactor.
 
 **Gate:** All pipeline regression tests pass. Checkpoint round-trip works. All forcing modes work. All known-fix regression tests pass.
 
@@ -101,15 +101,15 @@
 - [ ] T040 [US1] Capture pre-refactor baseline: run 50 steps on stage 2.1 (batch=32, no-wandb, seed=42, deterministic=True), record loss at steps 10/20/30/40/50, gradient norms, LR values, and config hash to `tests/training/baselines/stage2_1_50step.json`
 
 ### Rewiring (each followed by quick sanity check)
-- [ ] T041 [US1] Replace inline utility definitions in train_olympiad.py with imports from `training.shared` (config, device, scheduler, gradient_tools, dummy_data, progress, grad_accumulation) — run 5-step sanity check
-- [ ] T042 [US1] Replace `GracefulKiller` and checkpoint save/load in train_olympiad.py with imports from `training.shared.checkpointing` — verify checkpoint save/load cycle
-- [ ] T043 [US1] Replace WandB init and metric logging in train_olympiad.py with imports from `training.shared.logging` — verify no import errors
-- [ ] T044 [US1] Replace curriculum system creation in train_olympiad.py with `create_curriculum_system()` from `training.curriculum.system` — run 5-step training with curriculum
-- [ ] T045 [US1] Replace stage parsing utilities in train_olympiad.py with imports from `training.curriculum.stages`
-- [ ] T046 [US1] Replace `create_completion_trackers()` in train_olympiad.py with import from `training.curriculum.completion`
-- [ ] T047 [US1] Replace batch fetching logic in train_olympiad.py with `fetch_batch()` from `training.curriculum.batch_loader`
+- [ ] T041 [US1] Replace inline utility definitions in train_mmc.py with imports from `training.shared` (config, device, scheduler, gradient_tools, dummy_data, progress, grad_accumulation) — run 5-step sanity check
+- [ ] T042 [US1] Replace `GracefulKiller` and checkpoint save/load in train_mmc.py with imports from `training.shared.checkpointing` — verify checkpoint save/load cycle
+- [ ] T043 [US1] Replace WandB init and metric logging in train_mmc.py with imports from `training.shared.logging` — verify no import errors
+- [ ] T044 [US1] Replace curriculum system creation in train_mmc.py with `create_curriculum_system()` from `training.curriculum.system` — run 5-step training with curriculum
+- [ ] T045 [US1] Replace stage parsing utilities in train_mmc.py with imports from `training.curriculum.stages`
+- [ ] T046 [US1] Replace `create_completion_trackers()` in train_mmc.py with import from `training.curriculum.completion`
+- [ ] T047 [US1] Replace batch fetching logic in train_mmc.py with `fetch_batch()` from `training.curriculum.batch_loader`
 - [ ] T048 [US1] Replace both graduation paths (lines 3352-3513 + 4246-4349) with `check_and_graduate()` from `training.curriculum.graduation`
-- [ ] T049 [US1] Replace all 3 optimizer creation sites in train_olympiad.py with `create_optimizer()` from `training.optimizer_factory`
+- [ ] T049 [US1] Replace all 3 optimizer creation sites in train_mmc.py with `create_optimizer()` from `training.optimizer_factory`
 
 ### Pipeline Regression Tests
 - [ ] T050 [US1] Write `tests/training/test_ar_pipeline_regression.py` — @gpu @timeout(120) — run 50 steps on stage 2.1 (seed=42, deterministic), compare loss trend to baseline, assert losses match within 1e-2 relative tolerance, verify config hash matches baseline
@@ -134,7 +134,7 @@
 - [ ] T056 [US1] Write `tests/training/test_checkpoint_backward_compat.py` — @gpu — load fixture checkpoint from T022 (`pre_refactor_checkpoint.pt`) with refactored code, verify all fields present (model weights, optimizer state, scheduler state, curriculum state), run 5 steps from loaded checkpoint without error
 
 ### Full Pipeline Regression
-- [ ] T057 [US1] Run full 200-step regression: `python src/train_olympiad.py --max-steps 200 --start-stage 2.1 --batch-size 32 --no-wandb --seed 42` — @gpu @timeout(600) — verify loss curve trend, eval produces accuracy metric, no NaN/Inf in any logged value
+- [ ] T057 [US1] Run full 200-step regression: `python src/train_mmc.py --max-steps 200 --start-stage 2.1 --batch-size 32 --no-wandb --seed 42` — @gpu @timeout(600) — verify loss curve trend, eval produces accuracy metric, no NaN/Inf in any logged value
 
 ## Phase 4: [US2] Diffusion Training — Mulberry Model + Training Script
 

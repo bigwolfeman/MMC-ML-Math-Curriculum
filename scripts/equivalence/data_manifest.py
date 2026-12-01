@@ -17,7 +17,7 @@ Two layers are recorded per stage.
     deterministic word spin, formatter, tokenizer. This is what training eats.
 
 The seeding replicates ``ShardManager._generate_shard``
-(``src/olympiad_data/datasets/shard_manager.py:902-933``) exactly, so the
+(``src/mmc/datasets/shard_manager.py:902-933``) exactly, so the
 generator layer draws what training draws.
 
 Usage:
@@ -41,10 +41,10 @@ from typing import Any
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-import olympiad_data.generators  # noqa: F401,E402  (registers every generator)
-from olympiad_data.core.constants import DEFAULT_GENERATION_DIFFICULTY  # noqa: E402
-from olympiad_data.curriculum.stages import ALL_STAGE_CONFIGS, get_stage_config  # noqa: E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: F401,E402  (registers every generator)
+from mmc.core.constants import DEFAULT_GENERATION_DIFFICULTY  # noqa: E402
+from mmc.curriculum.stages import ALL_STAGE_CONFIGS, get_stage_config  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
 
 # Matches ShardManager's epoch stride (shard_manager.py:929).
 EPOCH_STRIDE = 0x9E3779B97F4A7C15
@@ -186,10 +186,10 @@ def build_full_layer(seed: int, shard_size: int):
     """Production path: generator, deterministic spin, formatter, tokenizer."""
     from transformers import AutoTokenizer
 
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.datasets.shard_manager import ShardConfig, ShardManager
-    from olympiad_data.datasets.tokenizer import MaskedTokenizer
-    from olympiad_data.language import PHRASE_BANKS, WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.datasets.shard_manager import ShardConfig, ShardManager
+    from mmc.datasets.tokenizer import MaskedTokenizer
+    from mmc.language import PHRASE_BANKS, WordSpinner
 
     tokenizer = AutoTokenizer.from_pretrained(
         "bigcode/starcoder2-15b", local_files_only=True
@@ -243,7 +243,7 @@ def main() -> int:
     )
 
     manifest: dict[str, Any] = {
-        "schema": "olympiad-equivalence/data/1",
+        "schema": "mmc-equivalence/data/1",
         "params": {
             "n": args.n,
             "seed": args.seed,

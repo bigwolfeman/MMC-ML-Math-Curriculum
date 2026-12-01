@@ -1257,7 +1257,7 @@ The pilot's C-19 to C-23 are resolved in [STYLE.md Appendix A.3](../STYLE.md#a3-
 ## 11. Not verified
 
 - Lint run, v2.2, 2026-09-26 (W-LA), with Lean on the 3070:
-  `OMP_NUM_THREADS=1 flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py band-32-linear-algebra/linear-algebra-1.md band-32-linear-algebra/linear-algebra-1-rank.md band-32-linear-algebra/linear-algebra-1-decision-lanes.md --jobs 1`
+  `OMP_NUM_THREADS=1 flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py band-32-linear-algebra/linear-algebra-1.md band-32-linear-algebra/linear-algebra-1-rank.md band-32-linear-algebra/linear-algebra-1-decision-lanes.md --jobs 1`
   printed `SUMMARY FAIL (v2 rules): admissible records 87 (87 pass, 0 fail;
   python 12/12, lean 75/75), beside design exemplars (NOT admissible) 10/10,
   controls 0/0, violations 1`, exit 1. It kernel-checked 186 Lean bodies with
@@ -1268,7 +1268,7 @@ The pilot's C-19 to C-23 are resolved in [STYLE.md Appendix A.3](../STYLE.md#a3-
   for that. None exists; S22 escalates it (decision-lanes §10 item 1). The
   v2.1 runs below are history.
 - Lint run, the gate for the three band-32 files, v2.1, 2026-09-26 (W2E):
-  `OMP_NUM_THREADS=1 flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 --no-cache`
+  `OMP_NUM_THREADS=1 flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 --no-cache`
   on the three files together printed `SUMMARY PASS (v2 rules): admissible
   records 95 (95 pass, 0 fail; python 20/20, lean 75/75), beside design
   exemplars (NOT admissible) 0/0, controls 0/0, violations 0`, exit 0. The run

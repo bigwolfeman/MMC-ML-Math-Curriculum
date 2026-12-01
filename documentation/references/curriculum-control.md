@@ -1,6 +1,6 @@
 # Curriculum Control
 
-How training selects stages, mixes batches, and graduates. The live implementation is in `train_olympiad.py`; `RunExecutor` packages the same pattern for tests but is not the primary entry.
+How training selects stages, mixes batches, and graduates. The live implementation is in `train_mmc.py`; `RunExecutor` packages the same pattern for tests but is not the primary entry.
 
 ## Control plane
 
@@ -28,7 +28,7 @@ flowchart TD
 
 Loader: `runs/loader.py`. Example: `configs/runs/stage2_full.yaml`.
 
-Entry: `python src/train_olympiad.py --run stage2_full`
+Entry: `python src/train_mmc.py --run stage2_full`
 
 ## Three meanings of "stage"
 
@@ -49,7 +49,7 @@ These often share the same string (e.g. `"2.1"`) but serve different jobs. See [
 - Resolves legacy letter IDs via `LEGACY_STAGE_MAP`
 - Random choice among matching generators → `generate(difficulty=…)`
 
-Import side effect: `olympiad_data.generators` subpackages must be imported for registration.
+Import side effect: `mmc.generators` subpackages must be imported for registration.
 
 ## Batch mixing
 

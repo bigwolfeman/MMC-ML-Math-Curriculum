@@ -29,9 +29,9 @@ import random
 import re
 from fractions import Fraction
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-import olympiad_data.generators.verified_goal_breadth_c3 as c3
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+import mmc.generators.verified_goal_breadth_c3 as c3
+from mmc.generators.registry import GeneratorRegistry
 
 STAGE = "77.6"
 MINUS = "−"

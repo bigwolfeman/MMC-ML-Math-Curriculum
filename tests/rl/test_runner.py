@@ -4,16 +4,16 @@ import json
 
 import pytest
 
-from olympiad_data.certification import CertificationLevel, CertificationReport
-from olympiad_data.certification.errors import CertificationError
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ProblemGenerator, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.rl.experiment import compile_experiment_tasks
-from olympiad_data.rl.rollout import PolicyOutput, ScriptedPolicyRuntime
-from olympiad_data.rl.runner import run_rollout_batch, run_rollout_bundle
-from olympiad_data.rl.schema import TerminalStatus, TokenLogprobTrace
-from olympiad_data.rl.selection import load_rl_selection
+from mmc.certification import CertificationLevel, CertificationReport
+from mmc.certification.errors import CertificationError
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ProblemGenerator, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.rl.experiment import compile_experiment_tasks
+from mmc.rl.rollout import PolicyOutput, ScriptedPolicyRuntime
+from mmc.rl.runner import run_rollout_batch, run_rollout_bundle
+from mmc.rl.schema import TerminalStatus, TokenLogprobTrace
+from mmc.rl.selection import load_rl_selection
 
 
 @GeneratorRegistry.register("rl_runner_secret_fixture", override=True)
@@ -226,7 +226,7 @@ def test_runner_raises_on_source_certification_failure_without_artifacts(tmp_pat
         accepted=False,
         checks=(),
     )
-    monkeypatch.setattr("olympiad_data.rl.source.build_certification_report", lambda *args, **kwargs: rejected)
+    monkeypatch.setattr("mmc.rl.source.build_certification_report", lambda *args, **kwargs: rejected)
     selection_path = _write_selection(tmp_path, require_certification=True)
     output_dir = tmp_path / "failed-artifacts"
 

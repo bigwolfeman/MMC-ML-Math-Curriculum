@@ -38,9 +38,9 @@ By parent:
 ## Repairs Present In Worktree
 
 Files changed in this band:
-- `src/olympiad_data/generators/formal_bridge.py`
-- `src/olympiad_data/generators/imo_lite_stage30.py`
-- `src/olympiad_data/generators/olympiad_capstone.py`
+- `src/mmc/generators/formal_bridge.py`
+- `src/mmc/generators/imo_lite_stage30.py`
+- `src/mmc/generators/olympiad_capstone.py`
 
 Repair type:
 - Added compact frame banks for fixed formal-artifact and IMO-lite proof

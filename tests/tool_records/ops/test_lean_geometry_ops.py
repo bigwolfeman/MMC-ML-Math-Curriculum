@@ -20,11 +20,11 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_geometry as G
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_geometry as G
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_geometry_pins.json").read_text())
 GEO_BANDS = {"9", "10", "11", "13"}
@@ -141,7 +141,7 @@ def test_a_figure_must_use_exactly_the_numbers_it_takes():
 
 
 def _num(text: str):
-    from olympiad_data.tool_records.ops import transcribe as T
+    from mmc.tool_records.ops import transcribe as T
 
     return T.transcribe(f"Let $a={text}$.").ref("n1")
 
@@ -229,7 +229,7 @@ VRARE = {  # outcomes no draw of seeds 1-400 gives (beside lanes: the old lane d
 
 
 def _vbuild(pin):
-    from olympiad_data.tool_records.ops import transcribe as T
+    from mmc.tool_records.ops import transcribe as T
 
     atoms = T.transcribe(pin["question"])
     return G.VERDICTS[pin["op"]].build([atoms.ref(r) for r in pin["refs"]], pin["outcome"], [])
@@ -270,7 +270,7 @@ def test_a_verdict_figure_refuses_an_outcome_it_does_not_decide_and_a_hole():
     pin = next(p for p in VPINS if p["op"] == "right_angle_verdict")
     with pytest.raises(LL.LeanOpError, match="decides 'right angle' or 'not a right angle', not 'acute'"):
         _vbuild({**pin, "outcome": "acute"})
-    from olympiad_data.tool_records.ops import transcribe as T
+    from mmc.tool_records.ops import transcribe as T
 
     args = [T.transcribe(pin["question"]).ref(r) for r in pin["refs"]]
     with pytest.raises(LL.LeanOpError, match="no holes; the lane gives 1"):

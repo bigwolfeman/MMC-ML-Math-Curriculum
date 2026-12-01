@@ -57,7 +57,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 import torch  # noqa: E402
 import yaml  # noqa: E402
 
-from olympiad_data.curriculum.schedule_compose import compose_schedule_fragments  # noqa: E402
+from mmc.curriculum.schedule_compose import compose_schedule_fragments  # noqa: E402
 
 
 def scheduled_stage_ids(curriculum_path: Path) -> list[str]:

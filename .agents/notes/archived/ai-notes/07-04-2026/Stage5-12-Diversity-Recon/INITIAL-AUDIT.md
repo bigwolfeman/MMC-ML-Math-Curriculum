@@ -14,7 +14,7 @@ Date: 2026-07-04
 - Training-path check:
   - `ShardManager` and `SyntheticDataset` spin problems before formatting.
   - Raw `{{COMPUTE_QUERY}}` / `{{SOLVE_QUERY}}` slots in generator output are not a main shard-training leak.
-  - Old `olympiad_data.training.trainer` can still use raw `question_template` if called without a formatter; that path should not be used for current training.
+  - Old `mmc.training.trainer` can still use raw `question_template` if called without a formatter; that path should not be used for current training.
 
 ## Natural-Sample Baseline
 

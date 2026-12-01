@@ -180,7 +180,7 @@ else:
 
 Reset `momentum_S` every N steps. This clears the decaying S accumulation without touching
 the learned MLP weights. The momentum buffer restarting from zero is fine — it refills
-immediately from fresh gradients. This mirrors what Olympiad-AI does at stage transitions.
+immediately from fresh gradients. This mirrors what MMC does at stage transitions.
 
 ```python
 # In training loop:
@@ -192,7 +192,7 @@ if step > 0 and step % MOMENTUM_RESET_INTERVAL == 0:
 
 **DO NOT call `reset_memory()`** — that re-randomizes the MLP weights, destroying all
 learned associative patterns and causing catastrophic mode collapse (confirmed 2026-02-07
-in Olympiad-AI, see comment in `train_olympiad.py:3429`).
+in MMC, see comment in `train_mmc.py:3429`).
 
 ### Fix 4: Weight Norm Monitoring + Wandb
 
@@ -243,5 +243,5 @@ NEXT call to `update()`. Must modify the cache, not the params.
 
 - `docs/neural-memory-hyperparameters.md` — hyperparameter constraints for memory stability
 - `docs/NEURAL_MEMORY_INVESTIGATION.md` — earlier investigation history
-- `src/train_olympiad.py:3429` — stage-transition momentum reset (NOT weight reset)
+- `src/train_mmc.py:3429` — stage-transition momentum reset (NOT weight reset)
 - TitanBoard CLAUDE.md: `memory_theta_lr=0.001` (0.01 causes cascade collapse from loss spikes)

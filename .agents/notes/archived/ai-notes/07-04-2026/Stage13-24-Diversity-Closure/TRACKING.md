@@ -126,10 +126,10 @@ Dominant warning classes:
 
 Band B write scopes:
 
-- Worker B1: `src/olympiad_data/generators/strategy_recognition.py`, `tests/generators/test_stage17_mixed_strategy_recognition.py`.
-- Worker B2: `src/olympiad_data/generators/formalization_bridge.py`, `src/olympiad_data/generators/mixed_assembly.py`, `tests/generators/test_stage18_formalization_bridge.py`, `tests/generators/test_stage19_mixed_assembly.py`.
-- Worker B3: `src/olympiad_data/generators/combinatorics/deep_strategy.py`, `src/olympiad_data/generators/geometry/synthesis_deep.py`, Stage 20/21 focused tests.
-- Worker B4: `src/olympiad_data/generators/algebra/olympiad_expansion.py`, `src/olympiad_data/generators/number_theory/theorem_families.py`, `src/olympiad_data/generators/olympiad_capstone.py`, Stage 17/22/23/24 focused tests.
+- Worker B1: `src/mmc/generators/strategy_recognition.py`, `tests/generators/test_stage17_mixed_strategy_recognition.py`.
+- Worker B2: `src/mmc/generators/formalization_bridge.py`, `src/mmc/generators/mixed_assembly.py`, `tests/generators/test_stage18_formalization_bridge.py`, `tests/generators/test_stage19_mixed_assembly.py`.
+- Worker B3: `src/mmc/generators/combinatorics/deep_strategy.py`, `src/mmc/generators/geometry/synthesis_deep.py`, Stage 20/21 focused tests.
+- Worker B4: `src/mmc/generators/algebra/olympiad_expansion.py`, `src/mmc/generators/number_theory/theorem_families.py`, `src/mmc/generators/olympiad_capstone.py`, Stage 17/22/23/24 focused tests.
 
 Band B final gates should mirror Band A:
 
@@ -269,8 +269,8 @@ Interpretation:
 
 Files likely involved:
 
-- `src/olympiad_data/generators/algebra/inequality_strategy.py`
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
+- `src/mmc/generators/algebra/inequality_strategy.py`
+- `src/mmc/generators/algebra/olympiad_expansion.py`
 
 Needed lanes:
 
@@ -286,8 +286,8 @@ Needed lanes:
 
 Files likely involved:
 
-- `src/olympiad_data/generators/algebra/functional_equation_strategy.py`
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
+- `src/mmc/generators/algebra/functional_equation_strategy.py`
+- `src/mmc/generators/algebra/olympiad_expansion.py`
 
 Needed lanes:
 
@@ -304,8 +304,8 @@ Needed lanes:
 
 Files likely involved:
 
-- `src/olympiad_data/generators/combinatorics/strategy.py`
-- `src/olympiad_data/generators/combinatorics/deep_strategy.py`
+- `src/mmc/generators/combinatorics/strategy.py`
+- `src/mmc/generators/combinatorics/deep_strategy.py`
 
 Needed lanes:
 
@@ -322,7 +322,7 @@ Needed lanes:
 
 Files likely involved:
 
-- `src/olympiad_data/generators/number_theory/strategy.py`
+- `src/mmc/generators/number_theory/strategy.py`
 - possible certification/oracle support for spot checks.
 
 Needed lanes:
@@ -341,7 +341,7 @@ Needed lanes:
 
 Use subagents for bounded audit and implementation slices. Each subagent must:
 
-- read `src/olympiad_data/generators/CLAUDE.md`;
+- read `src/mmc/generators/CLAUDE.md`;
 - avoid reverting unrelated work;
 - report exact files changed;
 - run a relevant audit/test command and report the command plus result;

@@ -8,7 +8,7 @@ asserts the honest contract:
 - traces are built through ``trace_dsl.Trace`` (route:/use: tactic, grounded
   literals, no legacy strategy markers);
 - single-leaf lanes (19.1/2/3/4/6/9) answer the certified numeric value and
-  certify at C2 under the strict olympiad_certified policy;
+  certify at C2 under the strict curriculum_certified policy;
 - multi-leaf assemblies (19.5/7/8) certify at C3, and 19.5's answer consumes
   BOTH the distance leaf and the CRT leaf (AB^2 + (x mod m1·m2));
 - oracle tampers are refuted (No-Theater: the checks fail when the math is
@@ -19,13 +19,13 @@ import dataclasses
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401  (register generators)
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  (register generators)
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.registry import GeneratorRegistry
 
 
-# stage -> (generator name, domain, certification level under olympiad_certified)
+# stage -> (generator name, domain, certification level under curriculum_certified)
 STAGE19 = {
     "19.1": ("aime_algebra_19_1", Domain.ALGEBRA, CertificationLevel.C2_PROOF_LEAF),
     "19.2": ("aime_number_theory_19_2", Domain.NUMBER_THEORY, CertificationLevel.C2_PROOF_LEAF),
@@ -119,7 +119,7 @@ def _independent_answer(stage: str, p) -> str:
 
 
 def _replace_step(problem, old: str, new: str):
-    from olympiad_data.generators.base import ReasoningStep
+    from mmc.generators.base import ReasoningStep
 
     steps = tuple(
         ReasoningStep(content=new, operation=step.operation) if step.content == old else step
@@ -161,7 +161,7 @@ def test_stage19_problem_types_are_reachable_and_certified():
         for seed, ptype in enumerate(gen.problem_types, start=1300):
             p = gen.generate(problem_type=ptype, _rng=random.Random(seed))
             assert p.problem_type == ptype
-            report = build_certification_report(p, policy="olympiad_certified")
+            report = build_certification_report(p, policy="curriculum_certified")
             assert report.accepted, (name, ptype, report.checks)
             assert report.achieved_level is level, (name, ptype, report.achieved_level)
 
@@ -203,7 +203,7 @@ def test_stage19_certifies_at_expected_level_broadly():
         gen = GeneratorRegistry.get(name)
         for seed in range(100):
             p = gen.generate(_rng=random.Random(seed))
-            report = build_certification_report(p, policy="olympiad_certified")
+            report = build_certification_report(p, policy="curriculum_certified")
             assert report.accepted, (name, report.checks)
             assert report.achieved_level is level, (name, report.achieved_level)
 
@@ -223,7 +223,7 @@ def test_stage19_mixed_handoff_answer_consumes_both_leaves_and_is_c3():
     gen = GeneratorRegistry.get("mixed_two_domain_19_5")
     for seed in range(80):
         p = gen.generate(_rng=random.Random(seed))
-        report = build_certification_report(p, policy="olympiad_certified")
+        report = build_certification_report(p, policy="curriculum_certified")
         assert report.accepted, report.checks
         assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY
         # answer = AB^2 + (x mod m1 m2): a genuine function of BOTH leaves.
@@ -243,7 +243,7 @@ def test_stage19_1_wrong_affine_value_is_refuted():
     p = GeneratorRegistry.get("aime_algebra_19_1").generate(_rng=random.Random(0))
     leaf = next(s.content for s in p.steps if s.content.startswith("prove_leaf:"))
     bad = _replace_step(p, leaf, leaf.rsplit("value=", 1)[0] + "value=999,999")
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
     assert not report.accepted
     assert any(c.id == "algebra_affine_value" and c.status.value == "refuted" for c in report.checks)
 
@@ -252,7 +252,7 @@ def test_stage19_5_broken_distance_leaf_is_refuted():
     p = GeneratorRegistry.get("mixed_two_domain_19_5").generate(_rng=random.Random(0))
     check = next(s.content for s in p.steps if s.content.startswith("check: AB^2="))
     bad = _replace_step(p, check, "check: AB^2=1")
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
     assert not report.accepted
     assert any(c.id == "geometry_coordinate_distance" and c.status.value == "refuted" for c in report.checks)
 
@@ -264,7 +264,7 @@ def test_stage19_7_quadratic_residue_that_is_a_square_is_refuted():
     check = next(s.content for s in p.steps if "expected_refutation=quadratic_residue" in s.content)
     # target 1 IS a quadratic residue mod 4 -> the refutation claim is false.
     bad = _replace_step(p, check, re.sub(r"target=\d+", "target=1", check))
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
     assert not report.accepted
     assert any(
         c.id == "nt_quadratic_residue_contradiction" and c.status.value == "refuted"
@@ -279,7 +279,7 @@ def test_stage19_4_wrong_subset_count_is_refuted():
         problem_type="small_set_subset_assembly", _rng=random.Random(3)
     )
     bad = dataclasses.replace(p, answer=str(int(p.answer.replace(",", "")) + 1), numeric_answer=None)
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
     assert not report.accepted
     assert any(
         c.id == "combinatorics_exact_count" and c.status.value == "refuted" for c in report.checks
@@ -290,7 +290,7 @@ def test_stage19_9_wrong_cyclic_angle_sum_is_refuted():
     p = GeneratorRegistry.get("proof_olympiad_geometry_19_9").generate(_rng=random.Random(0))
     derive = next(s.content for s in p.steps if s.content.startswith("derive_property:"))
     bad = _replace_step(p, derive, derive.rsplit("=", 1)[0] + "=179")
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
     assert not report.accepted
     angle = next(c for c in report.checks if c.id == "geometry_cyclic_angle_relation")
     assert angle.status.value == "refuted"

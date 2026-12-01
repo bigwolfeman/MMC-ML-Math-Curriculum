@@ -41,7 +41,7 @@ This separation allows adding new stages without writing new classes - just defi
 Defines exact digit counts for binary operations.
 
 ```python
-from olympiad_data.generators.config.types import OperandShape
+from mmc.generators.config.types import OperandShape
 
 # 4-digit + 3-digit
 shape = OperandShape(a_digits=4, b_digits=3)
@@ -54,14 +54,14 @@ min_val, max_val = shape.value_range(4)  # (1000, 9999)
 commuted = shape.commuted()  # OperandShape(3, 4)
 ```
 
-**File**: `src/olympiad_data/generators/config/types.py`
+**File**: `src/mmc/generators/config/types.py`
 
 ### ShapeMatrix
 
 Complete enumeration of required shapes for a stage.
 
 ```python
-from olympiad_data.generators.config.types import ShapeMatrix, OperandShape
+from mmc.generators.config.types import ShapeMatrix, OperandShape
 
 # Commutative operation (addition, multiplication)
 add_matrix = ShapeMatrix(
@@ -99,7 +99,7 @@ print(sub_matrix.total_variants)  # 2
 Maps difficulty thresholds to parameter ranges.
 
 ```python
-from olympiad_data.generators.config.types import DifficultyTier
+from mmc.generators.config.types import DifficultyTier
 
 # Easy tier (difficulty 0.0 - 0.25)
 easy = DifficultyTier(
@@ -121,8 +121,8 @@ Tiers must be ordered by threshold (ascending) and the final tier should have `t
 Complete configuration for a curriculum stage.
 
 ```python
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.config.types import (
+from mmc.core.types import Domain
+from mmc.generators.config.types import (
     StageConfig, ShapeMatrix, OperandShape, DifficultyTier
 )
 
@@ -156,14 +156,14 @@ variants = ADDITION_2H_CONFIG.get_shape_variants()
 # Returns all (shape, is_commuted) pairs for complete coverage
 ```
 
-**File**: `src/olympiad_data/generators/config/arithmetic_stages.py`
+**File**: `src/mmc/generators/config/arithmetic_stages.py`
 
 ### BinaryOpGenerator
 
 Abstract base class for all `a OP b` generators.
 
 ```python
-from olympiad_data.generators.arithmetic.binary_op import BinaryOpGenerator
+from mmc.generators.arithmetic.binary_op import BinaryOpGenerator
 
 class AdditionGenerator(BinaryOpGenerator):
     """Addition generator using config-driven architecture."""
@@ -188,7 +188,7 @@ The base class handles:
 - Difficulty tier parameter lookup
 - Problem construction with reasoning steps
 
-**File**: `src/olympiad_data/generators/arithmetic/binary_op.py`
+**File**: `src/mmc/generators/arithmetic/binary_op.py`
 
 ---
 
@@ -197,7 +197,7 @@ The base class handles:
 ### Directory Structure
 
 ```
-src/olympiad_data/generators/
+src/mmc/generators/
 ├── config/
 │   ├── __init__.py           # Exports all config types
 │   ├── types.py              # OperandShape, ShapeMatrix, DifficultyTier, StageConfig
@@ -247,7 +247,7 @@ Adding a new arithmetic stage requires 3 steps:
 Create or update configurations in `arithmetic_stages.py`:
 
 ```python
-# src/olympiad_data/generators/config/arithmetic_stages.py
+# src/mmc/generators/config/arithmetic_stages.py
 
 ADDITION_5DIGIT_CONFIG = StageConfig(
     stage_id="2s",                     # New stage ID
@@ -284,9 +284,9 @@ __all__ = [
 Add a registration class in the appropriate generator module:
 
 ```python
-# src/olympiad_data/generators/arithmetic/addition_v2.py
+# src/mmc/generators/arithmetic/addition_v2.py
 
-from olympiad_data.generators.config.arithmetic_stages import ADDITION_5DIGIT_CONFIG
+from mmc.generators.config.arithmetic_stages import ADDITION_5DIGIT_CONFIG
 
 @GeneratorRegistry.register("addition_5digit_2s")
 class Addition5DigitV2(AdditionGenerator):
@@ -304,7 +304,7 @@ Create a test to verify the generator works correctly:
 # tests/test_addition_5digit.py
 
 import random
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 def test_addition_5digit_generates_correctly():
     gen = GeneratorRegistry.get("addition_5digit_2s")
@@ -330,11 +330,11 @@ Reasoning strategies encapsulate how to generate solution steps. They follow the
 ### Step 1: Implement the Protocol
 
 ```python
-# src/olympiad_data/generators/reasoning/custom.py
+# src/mmc/generators/reasoning/custom.py
 
 from typing import Any, Dict, Tuple
-from olympiad_data.core.types import ReasoningStep
-from olympiad_data.generators.reasoning import ReasoningStrategy
+from mmc.core.types import ReasoningStep
+from mmc.generators.reasoning import ReasoningStrategy
 
 class MyCustomStrategy:
     """Custom reasoning strategy for special operations."""
@@ -367,7 +367,7 @@ class MyCustomStrategy:
 ```python
 # In your generator class
 
-from olympiad_data.generators.reasoning.custom import MyCustomStrategy
+from mmc.generators.reasoning.custom import MyCustomStrategy
 
 @GeneratorRegistry.register("my_custom_generator")
 class MyCustomGenerator(BinaryOpGenerator):
@@ -398,7 +398,7 @@ class MyCustomGenerator(BinaryOpGenerator):
 | `ModulusDecomposeStrategy` | Modulus | setup, decomposition, result |
 | `SimpleComputeStrategy` | Comparison, etc. | setup, result |
 
-**File**: `src/olympiad_data/generators/reasoning/arithmetic.py`
+**File**: `src/mmc/generators/reasoning/arithmetic.py`
 
 ---
 
@@ -411,7 +411,7 @@ The `GeneratorRegistry` manages all generator registrations and provides lookup 
 Generators are registered using a decorator:
 
 ```python
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 @GeneratorRegistry.register("addition_substage_2a")
 class AdditionSubstage2a(AdditionGenerator):
@@ -422,7 +422,7 @@ class AdditionSubstage2a(AdditionGenerator):
 ### Retrieval
 
 ```python
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 # Get a generator instance
 gen = GeneratorRegistry.get("addition_substage_2a")
@@ -471,7 +471,7 @@ division_4digit_2m       # 4-digit division
 
 ```python
 # This works exactly the same before and after refactor
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 gen = GeneratorRegistry.get("addition_substage_2a")
 problem = gen.generate(difficulty=0.5)
@@ -483,7 +483,7 @@ If you previously subclassed generator classes directly from `substage_basic.py`
 
 **Before (v1)**:
 ```python
-from olympiad_data.generators.arithmetic.substage_basic import AdditionSubstage2a
+from mmc.generators.arithmetic.substage_basic import AdditionSubstage2a
 
 class MyCustomAddition(AdditionSubstage2a):
     def generate(self, **kwargs):
@@ -494,9 +494,9 @@ class MyCustomAddition(AdditionSubstage2a):
 
 **After (v2)**:
 ```python
-from olympiad_data.generators.arithmetic.addition_v2 import AdditionGenerator
-from olympiad_data.generators.config.arithmetic_stages import ADDITION_2A_CONFIG
-from olympiad_data.generators.reasoning.arithmetic import CarryPatternStrategy
+from mmc.generators.arithmetic.addition_v2 import AdditionGenerator
+from mmc.generators.config.arithmetic_stages import ADDITION_2A_CONFIG
+from mmc.generators.reasoning.arithmetic import CarryPatternStrategy
 
 class MyCustomAddition(AdditionGenerator):
     def __init__(self):
@@ -514,7 +514,7 @@ The v2 architecture provides new capabilities:
 
 ```python
 import random
-from olympiad_data.generators.config.types import OperandShape
+from mmc.generators.config.types import OperandShape
 
 gen = GeneratorRegistry.get("addition_substage_2a")
 
@@ -559,12 +559,12 @@ def test_determinism():
 
 | Component | Path |
 |-----------|------|
-| Config types | `src/olympiad_data/generators/config/types.py` |
-| Stage configs | `src/olympiad_data/generators/config/arithmetic_stages.py` |
-| Reasoning strategies | `src/olympiad_data/generators/reasoning/arithmetic.py` |
-| Base class | `src/olympiad_data/generators/arithmetic/binary_op.py` |
-| Addition generator | `src/olympiad_data/generators/arithmetic/addition_v2.py` |
-| Registry | `src/olympiad_data/generators/registry.py` |
+| Config types | `src/mmc/generators/config/types.py` |
+| Stage configs | `src/mmc/generators/config/arithmetic_stages.py` |
+| Reasoning strategies | `src/mmc/generators/reasoning/arithmetic.py` |
+| Base class | `src/mmc/generators/arithmetic/binary_op.py` |
+| Addition generator | `src/mmc/generators/arithmetic/addition_v2.py` |
+| Registry | `src/mmc/generators/registry.py` |
 
 ### Common Patterns
 

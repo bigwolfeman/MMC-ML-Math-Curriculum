@@ -261,8 +261,8 @@ Both tiers use a blacklist model where enabling the master flag turns on all fea
 
 - Existing WandB integration (`wandb_logger.py`)
 - Existing spectral analysis (`hessian_spectral.py`, `weight_spectral.py`)
-- Generator registry and config system (`olympiad_data/generators/`)
-- Checkpoint system (`olympiad_data/runs/checkpointing.py`)
+- Generator registry and config system (`mmc/generators/`)
+- Checkpoint system (`mmc/runs/checkpointing.py`)
 
 ---
 

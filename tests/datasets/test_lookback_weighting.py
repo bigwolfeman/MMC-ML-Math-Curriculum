@@ -1,7 +1,7 @@
 import torch
 import pytest
 
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
 
 
 class TinyShardManager:

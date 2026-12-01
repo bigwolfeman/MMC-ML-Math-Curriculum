@@ -67,7 +67,7 @@ Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --se
 16.18:
 
 ```text
-stage 16.18  generator nt_recognition_distractors_16_18  class olympiad_data.generators.number_theory.theorem_families.NtRecognitionDistractorsGenerator
+stage 16.18  generator nt_recognition_distractors_16_18  class mmc.generators.number_theory.theorem_families.NtRecognitionDistractorsGenerator
 ===== seed 1  tokens 150  answer 'p=2 LTE branch'
 Reject the theorem whose preconditions do not match the givens task=valuation; prime=2, base=11, exponent=2.
 <|S|>
@@ -118,7 +118,7 @@ p=2 LTE branch
 23.7:
 
 ```text
-stage 23.7  generator infinite_descent_ii_23_7  class olympiad_data.generators.number_theory.theorem_families.InfiniteDescentIiGenerator
+stage 23.7  generator infinite_descent_ii_23_7  class mmc.generators.number_theory.theorem_families.InfiniteDescentIiGenerator
 ===== seed 1  tokens 140  answer '5'
 Apply the even descent descent gate to y=10 (multiplier 2) and give the smaller y'.
 <|S|>
@@ -175,7 +175,7 @@ Use the checked divisor gate to descend from y=16 for multiplier 2.
 23.12, re-sampled after the D-73 fix (W-GEN, 2026-10-06, the same command on base `a72d90e` plus the fix):
 
 ```text
-stage 23.12  generator 0 nt_multi_lemma_assembly_23_12  class olympiad_data.generators.number_theory.theorem_families.NtMultiLemmaAssemblyGenerator
+stage 23.12  generator 0 nt_multi_lemma_assembly_23_12  class mmc.generators.number_theory.theorem_families.NtMultiLemmaAssemblyGenerator
 
 ===== seed 1  generator 0 nt_multi_lemma_assembly_23_12  lane residue_then_descent  tokens 207  answer 'no positive-integer solutions'
 Build the theorem-family proof ledger for lane residue then descent, data positive integers x,y satisfy x^2=3y^2.

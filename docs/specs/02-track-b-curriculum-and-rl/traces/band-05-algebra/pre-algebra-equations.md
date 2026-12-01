@@ -23,7 +23,7 @@ The large stages' answers are skewed to the boundary values ±1,000, 9,999 and
 
 ## 1. Substages covered
 
-The 16 substages are the equation half of `src/olympiad_data/generators/algebra/pre_algebra.py`.
+The 16 substages are the equation half of `src/mmc/generators/algebra/pre_algebra.py`.
 Its substitution substages 5.1.1-5.1.4 are in
 [pre-algebra-substitution.md](pre-algebra-substitution.md); the two files split
 the module by `stages:` (STYLE.md §8.3, L77).

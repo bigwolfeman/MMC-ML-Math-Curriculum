@@ -31,10 +31,10 @@ Focused gates run:
 
 ```bash
 PYTHONPATH=src .venv/bin/python -m py_compile \
-  src/olympiad_data/generators/geometry/foundations_strategy.py \
-  src/olympiad_data/generators/geometry/circle_strategy.py \
-  src/olympiad_data/generators/geometry/synthesis_strategy.py \
-  src/olympiad_data/generators/geometry/missing_topics.py
+  src/mmc/generators/geometry/foundations_strategy.py \
+  src/mmc/generators/geometry/circle_strategy.py \
+  src/mmc/generators/geometry/synthesis_strategy.py \
+  src/mmc/generators/geometry/missing_topics.py
 
 PYTHONPATH=src .venv/bin/python -m pytest -q \
   tests/generators/test_stage9_10_11_geometry_strategy.py \

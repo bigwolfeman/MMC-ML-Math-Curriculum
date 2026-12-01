@@ -19,18 +19,18 @@ import pytest
 import yaml
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     band_of,
     compose_phases,
     load_old_schedule,
     load_tool_groups,
     old_schedule_stages,
 )
-from olympiad_data.curriculum.schedule_compose import real_sample_stages
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
-from olympiad_data.datasets.tool_variants import ToolRecordPool
-from olympiad_data.runs.schema import StageMix, StageSpec
-from olympiad_data.training.hydra_runtime import build_run_config, resolved_container
+from mmc.curriculum.schedule_compose import real_sample_stages
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.datasets.tool_variants import ToolRecordPool
+from mmc.runs.schema import StageMix, StageSpec
+from mmc.training.hydra_runtime import build_run_config, resolved_container
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
@@ -69,7 +69,7 @@ def _run(name: str, pool_dir: Path, *extra: str):
             overrides=[
                 f"curriculum={name}",
                 f"curriculum.tool_pool.dir={pool_dir}",
-                "runtime.output_dir=/tmp/olympiad-tool-groups-test",
+                "runtime.output_dir=/tmp/mmc-tool-groups-test",
                 *extra,
             ],
         )

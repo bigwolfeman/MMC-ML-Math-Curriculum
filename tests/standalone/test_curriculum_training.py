@@ -26,27 +26,27 @@ import pytest
 # Add src to path
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from olympiad_data.curriculum.metrics import (
+from mmc.curriculum.metrics import (
     StageMetrics,
     WINDOW_SIZE,
     GROK_LOSS_THRESHOLD,
     GROK_WINDOW_SIZE,
     EVAL_WINDOW_SIZE,
 )
-from olympiad_data.curriculum.state import (
+from mmc.curriculum.state import (
     CurriculumState,
     GRADUATION_THRESHOLD,
     REGRESSION_THRESHOLD,
     get_next_stage,
 )
-from olympiad_data.curriculum.sampler import CurriculumSampler, TrainingBatch
-from olympiad_data.curriculum.checkpoint import (
+from mmc.curriculum.sampler import CurriculumSampler, TrainingBatch
+from mmc.curriculum.checkpoint import (
     save_curriculum_checkpoint,
     load_curriculum_checkpoint,
     checkpoint_exists,
     get_checkpoint_info,
 )
-from olympiad_data.training.grading import (
+from mmc.training.grading import (
     normalize_answer,
     extract_answer,
     compute_correctness,

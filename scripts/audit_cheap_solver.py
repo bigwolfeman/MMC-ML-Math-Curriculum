@@ -41,10 +41,10 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-import olympiad_data.generators  # noqa: E402,F401
-from olympiad_data.core.text_norm import fold_dashes  # noqa: E402
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS  # noqa: E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: E402,F401
+from mmc.core.text_norm import fold_dashes  # noqa: E402
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
 
 NUM = re.compile(r"-?\d+(?:/\d+)?")
 THRESHOLD = 0.50
@@ -80,7 +80,7 @@ def scheduled_stages() -> list[str]:
     try:
         from training.test_hydra_stage1_runtime import ROOT, _resolved
 
-        from olympiad_data.training.hydra_runtime import build_run_config
+        from mmc.training.hydra_runtime import build_run_config
 
         run = build_run_config(_resolved(), config_root=ROOT / "configs")
         return sorted(

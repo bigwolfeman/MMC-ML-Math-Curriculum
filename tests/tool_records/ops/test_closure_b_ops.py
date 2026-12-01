@@ -20,14 +20,14 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import api_surface as API
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records.ops import closure_b
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import admission as A
+from mmc.tool_records import api_surface as API
+from mmc.tool_records import family as F
+from mmc.tool_records.ops import closure_b
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import judge_every_variant, op_lane
 from test_parity import diversity_bar, parity_failures, parity_run
@@ -45,7 +45,7 @@ def ex():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -186,8 +186,8 @@ def test_parity_catches_a_reference_that_keeps_the_repeat(ex):
 def test_the_lane_reads_the_dsl_answer_as_the_printed_tuple(lane):
     """`orbit=[3, 0, 4];length=3` is the record's `([3, 0, 4], 3)` under the typing admission judges with; the
     comparator refuses a wrong length and a reordered orbit."""
-    from olympiad_data.tool_records import comparator as C
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import comparator as C
+    from mmc.tool_records import lane_spec as LS
 
     guess = "orbit=[3, 0, 4];length=3"
     typ, read = OC.compile_lane(lane, _question([4, 0, 2, 0, 3], 3), guess, LS.DrawKey(STAGE, LANE, 1)).typing

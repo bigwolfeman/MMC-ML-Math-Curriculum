@@ -33,7 +33,7 @@ This spec covers the gap between:
 Use this exact objective for the production hardening goal loop:
 
 ```text
-Harden the Olympiad-AI RL environment from smoke-trainable v0 to a verified
+Harden the MMC RL environment from smoke-trainable v0 to a verified
 MORPH-ready RL harness. Implement replay-safe old logprob capture, full MORPH
 seed load smoke gates, production Hydra/W&B configs, checkpoint/resume,
 old-policy/reference/KL semantics, verifier-backed reward shaping, multi-step
@@ -730,24 +730,24 @@ PYTHONPATH=src .venv/bin/python -m pytest -q tests/generators tests/certificatio
 
 Core:
 
-- `src/olympiad_data/rl/rollout.py`
-- `src/olympiad_data/rl/policy_runtime.py`
-- `src/olympiad_data/rl/schema.py`
-- `src/olympiad_data/rl/trainer.py`
-- `src/olympiad_data/rl/loss.py`
-- `src/olympiad_data/rl/model_adapter.py`
-- `src/olympiad_data/rl/train_entrypoint.py`
-- `src/olympiad_data/rl/runner.py`
-- `src/olympiad_data/rl/telemetry.py`
-- `src/olympiad_data/rl/curriculum.py`
+- `src/mmc/rl/rollout.py`
+- `src/mmc/rl/policy_runtime.py`
+- `src/mmc/rl/schema.py`
+- `src/mmc/rl/trainer.py`
+- `src/mmc/rl/loss.py`
+- `src/mmc/rl/model_adapter.py`
+- `src/mmc/rl/train_entrypoint.py`
+- `src/mmc/rl/runner.py`
+- `src/mmc/rl/telemetry.py`
+- `src/mmc/rl/curriculum.py`
 
 New likely modules:
 
-- `src/olympiad_data/rl/checkpointing.py`
-- `src/olympiad_data/rl/reference_policy.py`
-- `src/olympiad_data/rl/reports.py`
-- `src/olympiad_data/rl/batching.py`
-- `src/olympiad_data/rl/workers.py`
+- `src/mmc/rl/checkpointing.py`
+- `src/mmc/rl/reference_policy.py`
+- `src/mmc/rl/reports.py`
+- `src/mmc/rl/batching.py`
+- `src/mmc/rl/workers.py`
 
 Configs:
 

@@ -18,7 +18,7 @@ The admission numbers are in the W-OPT67 gate file (N4).
 
 ## 1. Substages covered
 
-All in `src/olympiad_data/generators/optimization/constrained_discrete.py`.
+All in `src/mmc/generators/optimization/constrained_discrete.py`.
 Every stage registers one generator with four lanes.
 
 | id | name | generator | tool | what the record states or prints |

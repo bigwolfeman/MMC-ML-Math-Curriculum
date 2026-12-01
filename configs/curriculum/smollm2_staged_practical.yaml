@@ -64,7 +64,7 @@ post_stage1:
 
 certification:
   required: true
-  policy: olympiad_certified
+  policy: curriculum_certified
   manifest: true
   manifest_dir: data/certification_manifests/smollm2_staged
   quarantine_dir: data/certification_quarantine/smollm2_staged

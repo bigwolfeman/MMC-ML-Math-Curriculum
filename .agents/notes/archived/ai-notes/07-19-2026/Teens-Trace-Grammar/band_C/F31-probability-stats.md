@@ -4,7 +4,7 @@
 
 One builder `_build` dispatched by stage string; single shared skeleton in
 `_Stage31Base.generate`.
-- File: `src/olympiad_data/generators/probability_stats.py`
+- File: `src/mmc/generators/probability_stats.py`
 - Builder: `_build` (line 177), trace skeleton lines 140–164, specs lines 469–485.
 - Stages: 31.1 finite probability, 31.2 union, 31.3 conditional, 31.4 Bayes,
   31.5 independence, 31.6 expectation, 31.7 variance, 31.8 binomial,

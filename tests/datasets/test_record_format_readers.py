@@ -17,8 +17,8 @@ import torch
 
 import _reader_golden as G
 import _record_format_fixtures as fx
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.core.record_format import MODE_THINK_BOXED, RecordFormatConfig, last_boxed_content
+from mmc.core.formatter import ProblemFormatter
+from mmc.core.record_format import MODE_THINK_BOXED, RecordFormatConfig, last_boxed_content
 
 THINK = RecordFormatConfig(mode=MODE_THINK_BOXED)
 EOS = "<|endoftext|>"
@@ -34,14 +34,14 @@ GOLDEN_TOKEN_WEIGHTER = "d51f93343313334396274c5b79ff8e428f80fc86b3ce536f28b88c9
 
 @functools.lru_cache(maxsize=None)
 def _tag_tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     return build_augmented_tokenizer(tokenizer_name=fx.SMOLLM2, local_files_only=True)[0]
 
 
 @functools.lru_cache(maxsize=None)
 def _think_tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     return build_augmented_tokenizer(tokenizer_name=fx.SMOLLM2, record_format=THINK, local_files_only=True)[0]
 
@@ -52,13 +52,13 @@ def _think_tokenizer():
 
 
 def test_tag_mode_views_are_byte_identical_to_head():
-    from olympiad_data.ir import views
+    from mmc.ir import views
 
     assert G.views_digest(views) == GOLDEN_VIEWS
 
 
 def test_tag_mode_ladder_is_byte_identical_to_head():
-    from olympiad_data.ir import eval_ladder, views
+    from mmc.ir import eval_ladder, views
 
     assert G.ladder_digest(eval_ladder, views) == GOLDEN_LADDER
 
@@ -70,8 +70,8 @@ def test_tag_mode_math_eval_is_byte_identical_to_head():
 
 
 def test_tag_mode_synthetic_tokenization_is_byte_identical_to_head():
-    from olympiad_data.datasets import synthetic
-    from olympiad_data.datasets.tokenizer import MaskedTokenizer
+    from mmc.datasets import synthetic
+    from mmc.datasets.tokenizer import MaskedTokenizer
 
     formatter = ProblemFormatter()
     formatted = []
@@ -86,7 +86,7 @@ def test_tag_mode_synthetic_tokenization_is_byte_identical_to_head():
 
 
 def test_tag_mode_token_weighter_is_byte_identical_to_head():
-    from olympiad_data.training import token_weights
+    from mmc.training import token_weights
 
     assert G.token_weighter_digest(token_weights, _tag_tokenizer()) == GOLDEN_TOKEN_WEIGHTER
 
@@ -97,8 +97,8 @@ def test_tag_mode_token_weighter_is_byte_identical_to_head():
 
 
 def test_think_views_are_dsl_records_with_the_answer_in_the_last_box():
-    from olympiad_data.ir.render import render_trace
-    from olympiad_data.ir.views import ViewKind, render_answer_only_views, render_views
+    from mmc.ir.render import render_trace
+    from mmc.ir.views import ViewKind, render_answer_only_views, render_views
 
     for surf in G.ir_surfaces(range(10)):
         docs = render_views(surf.record, alt_record=surf.alt, record_format=FMT)
@@ -122,8 +122,8 @@ def test_think_views_are_dsl_records_with_the_answer_in_the_last_box():
 
 
 def test_think_ladder_prompts_and_scores_through_the_box():
-    from olympiad_data.ir import eval_ladder
-    from olympiad_data.ir.views import ViewKind, render_view
+    from mmc.ir import eval_ladder
+    from mmc.ir.views import ViewKind, render_view
 
     items, texts = [], []
     for surf in G.ir_surfaces(range(6)):
@@ -218,7 +218,7 @@ def test_math_eval_boxed_mask_refuses_a_record_without_a_box():
 
 
 def test_rl_record_parser_is_strict_and_reads_nested_braces():
-    from olympiad_data.rl.rollout import default_parsers, record_answer_parser
+    from mmc.rl.rollout import default_parsers, record_answer_parser
 
     parse = record_answer_parser(THINK)
     ok = parse("<think>\n1+1\n</think>\n\\boxed{\\frac{1}{2}}", {"answer": "answer", "text": "completion_text"})
@@ -241,14 +241,14 @@ def test_rl_record_parser_is_strict_and_reads_nested_braces():
     ],
 )
 def test_rl_prose_parser_reads_the_last_balanced_box(text, expected):
-    from olympiad_data.rl.rollout import math_answer_parser
+    from mmc.rl.rollout import math_answer_parser
 
     parsed = math_answer_parser(text, {"answer": "answer"})
     assert parsed.ok and parsed.artifacts["answer"] == expected
 
 
 def test_rl_run_config_carries_the_record_format():
-    from olympiad_data.rl.run_config import RLRunConfig
+    from mmc.rl.run_config import RLRunConfig
 
     base = {"schema_version": 1, "name": "x", "selection": "sel", "counts": {"sample": 1, "eval": 1},
             "output_root": "out"}
@@ -267,11 +267,11 @@ def test_rl_run_config_carries_the_record_format():
 def test_synthetic_dataset_tokenizes_think_records_like_the_shards():
     from types import SimpleNamespace
 
-    from olympiad_data.datasets.shard_manager import ShardManager
-    from olympiad_data.datasets.synthetic import SyntheticMathDataset
-    from olympiad_data.datasets.tokenizer import MaskedTokenizer
+    from mmc.datasets.shard_manager import ShardManager
+    from mmc.datasets.synthetic import SyntheticMathDataset
+    from mmc.datasets.tokenizer import MaskedTokenizer
 
-    tokenizer = MaskedTokenizer(_think_tokenizer(), tier=10, olympiad_vocabulary=False)
+    tokenizer = MaskedTokenizer(_think_tokenizer(), tier=10, structure_vocabulary=False)
     formatter = ProblemFormatter(format_mode=MODE_THINK_BOXED, record_format=FMT)
     dataset = SyntheticMathDataset(tokenizer=tokenizer, curriculum_mixer=None, word_spinner=None,
                                    formatter=formatter, max_seq_len=512)
@@ -293,7 +293,7 @@ def test_synthetic_dataset_tokenizes_think_records_like_the_shards():
 
 
 def test_token_weighter_reads_the_record_tokens_in_think_mode():
-    from olympiad_data.training.token_weights import TokenWeighter
+    from mmc.training.token_weights import TokenWeighter
 
     tok = _think_tokenizer()
     weighter = TokenWeighter(tok, record_format=FMT)

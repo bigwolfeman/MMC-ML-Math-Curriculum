@@ -19,11 +19,11 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as L
-from olympiad_data.tool_records.ops import lean_algebra as LA
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as L
+from mmc.tool_records.ops import lean_algebra as LA
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "w_b7_pins.json").read_text())
 FILES = ("band-07-algebra-strategy/strategy-bridge.md", "band-12-algebra-strategy/strategy-advanced.md",

@@ -13,11 +13,11 @@ import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
-from olympiad_data.datasets.curriculum_sampler import (  # noqa: E402
+from mmc.datasets.curriculum_sampler import (  # noqa: E402
     CurriculumSampler,
     SamplerConfig,
 )
-from olympiad_data.datasets.nlp_source import NLPCorpusSource  # noqa: E402
+from mmc.datasets.nlp_source import NLPCorpusSource  # noqa: E402
 
 MATH_LEN = 8
 NLP_LEN = 12

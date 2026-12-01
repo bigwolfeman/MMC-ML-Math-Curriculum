@@ -1,7 +1,7 @@
 """Spec 03 T-210: token counts of the trained form, with the trainer's tokenizer.
 
 * `trained_form.trained_tokenizer` is the tokenizer the trainer builds for a
-  SmolLM2 think_boxed run: `train_olympiad.create_curriculum_training_system`
+  SmolLM2 think_boxed run: `train_mmc.create_curriculum_training_system`
   calls `vocab.build_augmented_tokenizer(tokenizer_name=config["tokenizer_base"],
   format_mode=..., record_format=RecordFormatConfig.from_mapping(config["record_format"]))`,
   and the trainer's tool rows are the ids of `ToolRecordPool`. On real admitted
@@ -18,9 +18,9 @@ import json
 
 import pytest
 
-from olympiad_data.core.record_format import RecordFormatConfig
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import trained_form as TF
+from mmc.core.record_format import RecordFormatConfig
+from mmc.tool_records import admission as A
+from mmc.tool_records import trained_form as TF
 
 LANE = "2.3/multiplication_1_2_digit"
 
@@ -37,9 +37,9 @@ def pool(tmp_path_factory):
 
 def trainer_tokenizer():
     """The trainer's tokenizer call for a SmolLM2 think_boxed run, line for line
-    (`train_olympiad.py`, section "1-2. Base tokenizer + record tokens"), with
+    (`train_mmc.py`, section "1-2. Base tokenizer + record tokens"), with
     the flat keys `hydra_runtime.flatten_training_config` writes."""
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     config = {"tokenizer_base": "HuggingFaceTB/SmolLM2-135M", "record_format": {"mode": "think_boxed"}}
     record_format_config = RecordFormatConfig.from_mapping(config.get("record_format"))
@@ -54,7 +54,7 @@ def test_the_model_config_names_the_trainer_base():
 
 
 def test_trained_ids_are_the_ids_the_trainer_feeds(pool):
-    from olympiad_data.datasets.tool_variants import ToolRecordPool
+    from mmc.datasets.tool_variants import ToolRecordPool
 
     out, rows, _ = pool
     tok, formatter = trainer_tokenizer()

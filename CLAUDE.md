@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Olympiad-AI generates a synthetic mathematics curriculum whose job is to **seed
+MMC generates a synthetic mathematics curriculum whose job is to **seed
 the math ability of a general model**. A small seed is trained on this
 curriculum and then **grown into a 1-4B parameter model that is fully trained on
 NLP and instruction following**. The math ability planted here has to survive
@@ -90,7 +90,7 @@ Corollaries:
 ### Two consumers, not one: pretraining AND the RL stack
 
 The generators, certification oracles and trainer serve **both** a pretraining
-corpus and a full RL system in **`src/olympiad_data/rl/`** — a rollout-graph IR
+corpus and a full RL system in **`src/mmc/rl/`** — a rollout-graph IR
 with its own DSL (`rl/dsl/`), compiler, schema, gates, credit masks, phase
 predicates, telemetry-driven curriculum controller, and seven reward routes in
 `reward_routes.py`: `final_answer_exactness`, `proof_partial_credit`,
@@ -189,10 +189,10 @@ pytest tests/ -v --tb=short
 pytest tests/runs/test_checkpointing.py -v
 
 # Training (main entry point)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --start-stage 0
+python src/train_mmc.py --config configs/mmc_120m.yaml --start-stage 0
 
 # Quick smoke test
-python src/train_olympiad.py --answer-weight 10.0 --max-steps 100 --start-stage 0 --batch-size 32 --no-wandb
+python src/train_mmc.py --answer-weight 10.0 --max-steps 100 --start-stage 0 --batch-size 32 --no-wandb
 ```
 
 ## Architecture Overview
@@ -206,10 +206,10 @@ python src/train_olympiad.py --answer-weight 10.0 --max-steps 100 --start-stage 
 - `src/models/norms.py`: `RMSNorm`, used by both. It moved here from the deleted
   Titans tree in Spec 01 Step 0; the state-dict keys did not change, so old
   blueberry checkpoints still load with `strict=True`.
-- Models expose `OlympiadModel` protocol (hidden_size, vocab_size, forward,
+- Models expose `MMCModel` protocol (hidden_size, vocab_size, forward,
   forward_with_hidden_states)
 
-**Data Generation (`src/olympiad_data/`):**
+**Data Generation (`src/mmc/`):**
 - `generators/`: Problem generators by domain (arithmetic, algebra, geometry, etc.)
   - V2 generators use config-driven architecture with `OperandShape`, `ShapeMatrix`, `StageConfig`
   - Generators register via `@register("name")` decorator to `GeneratorRegistry`
@@ -232,10 +232,10 @@ ProblemGenerator.generate() → Problem → (WordSpinner) → SpunProblem →
 
 The run config system separates concerns:
 - **Run config** (`configs/runs/*.yaml`): Training orchestration (stages, completion criteria, checkpointing)
-- **Model config** (`configs/olympiad_120m.yaml`): Architecture hyperparameters
+- **Model config** (`configs/mmc_120m.yaml`): Architecture hyperparameters
 - **Stage config** (in code): What problems each stage generates
 
-Key classes in `src/olympiad_data/runs/`:
+Key classes in `src/mmc/runs/`:
 - `RunConfig`, `StageSpec`: Define training runs
 - `CompletionCriteria`: aime_accuracy, steps, or loss modes
 - `CheckpointManager`: Handles checkpoint timing per strategy
@@ -312,7 +312,7 @@ real prose that motivated the exercise. The rulings dissolve both.
 **Consequence for the proof IR:** its justification is bands 24–28 (59 proof
 stages with no structured record), NOT "so we can import AIME". MATH-500 is 500
 problems and AIME is 90 — those are **eval sets**, not seeds. Their value here
-is as an archetype reference. See `src/olympiad_data/ir/proof/CLAUDE.md`.
+is as an archetype reference. See `src/mmc/ir/proof/CLAUDE.md`.
 
 ## ⚠️ KNOWN CURRICULUM DEFECTS — AUDITED 2026-07-24, FIX DEFERRED
 
@@ -633,7 +633,7 @@ The current Stage 11 geometry additions are acceptable theorem-execution seeds, 
 
 **Teacher Forcing:** The only training mode. One forward pass on ground-truth
 inputs, a weighted negative log-likelihood, one optimizer step
-(`src/olympiad_data/training/teacher_forcing.py`). The adversarial variant this
+(`src/mmc/training/teacher_forcing.py`). The adversarial variant this
 was named for, and the student-forcing, fast and hyper modes beside it, were
 deleted in Spec 01 Step 2. A config that still carries a `professor_forcing:`
 block is rejected by name rather than silently downgraded.
@@ -643,14 +643,24 @@ class and do not load. Convert one with
 `scripts/migrate_checkpoint_trainer_config.py`; it writes a `.migrated.pt`
 beside the original and verifies every kept tensor.
 
+**The package was `olympiad_data` until 2026-11-30** (now `mmc`; note
+`.agents/notes/implemented/architecture/2026-11-30-package-rename-to-mmc.md`).
+Older checkpoints pickle `olympiad_data.*` and load through the import alias in
+`mmc/legacy_names.py`, the one home of every pre-rename spelling. Never write a
+new artifact under an old name.
+
+**Tests that need locally built data** (band 85 IR pool, ReAct sources) skip on
+a clone without it: loaders raise `mmc.core.local_data.LocalDataMissing` and
+`tests/conftest.py` reports it as a skip. A training run still fails loudly.
+
 ## Configuration Files
 
-- `configs/olympiad_120m.yaml`: Main model config (~120M params)
+- `configs/mmc_120m.yaml`: Main model config (~120M params)
 - `configs/runs/`: Run configuration presets (stage2_debug, stage2_full, etc.)
 - `configs/curriculum/smollm2_staged_{ideal,practical}.yaml`: the SmolLM2
   phased schedules (A DSL pass, B tool pass per band, C recovery; practical =
   B only, no replay). Held-out loss graduation and step caps; see
-  `src/olympiad_data/curriculum/CLAUDE.md` and `src/olympiad_data/runs/CLAUDE.md`.
+  `src/mmc/curriculum/CLAUDE.md` and `src/mmc/runs/CLAUDE.md`.
   Every new sibling stage must be listed in a sibling fragment, or
   `tests/curriculum/test_schedule_compose.py` names it as unscheduled.
 - `requirements.txt`: Python dependencies

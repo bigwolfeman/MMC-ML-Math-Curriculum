@@ -2,7 +2,7 @@
 
 ## Family map
 
-- File: `src/olympiad_data/generators/algebra/strategy_advanced.py` (one class per stage, all
+- File: `src/mmc/generators/algebra/strategy_advanced.py` (one class per stage, all
   sharing `_Stage12Base`; registered `@GeneratorRegistry.register` at :224, :297, :421, :494,
   :546, :629, :696, :811).
 - 12.1 hidden factorization (`hidden_factorization`, `hidden_difference_square`)

@@ -19,7 +19,7 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.tool_records import lane_spec as LS
 
 ROOT = Path(__file__).resolve().parents[2]
 FAM = ROOT / "docs/specs/02-track-b-curriculum-and-rl/traces"
@@ -79,7 +79,7 @@ def test_the_over_cap_answer_test_reads_numerals_not_digits():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

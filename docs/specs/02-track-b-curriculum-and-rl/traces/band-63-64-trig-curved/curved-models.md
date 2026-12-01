@@ -120,7 +120,7 @@ The two lanes of 64.9 that share one template group (`hyperboloid_membership`,
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py 64.8 --seeds 1` (working tree on `d8278a3`).
 
 ```text
-stage 64.8  generator 0 hyperbolic_disk_half_plane_64_8  class olympiad_data.generators.geometry.curved_geometry_bridge.HyperbolicDiskHalfPlaneGenerator
+stage 64.8  generator 0 hyperbolic_disk_half_plane_64_8  class mmc.generators.geometry.curved_geometry_bridge.HyperbolicDiskHalfPlaneGenerator
 
 ===== seed 1  generator 0 hyperbolic_disk_half_plane_64_8  lane disk_diameter_distance  tokens 188  answer 'ln(121)'
 In $D$, find distance from $−5/6$ to $5/6$.

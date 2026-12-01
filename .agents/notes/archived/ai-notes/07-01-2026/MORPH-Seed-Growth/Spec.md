@@ -69,7 +69,7 @@ transplant is only function-preserving if the quantized forward is what got trai
 - Optimizer regime differs (Olympiad harness AdamW bf16 vs cloud 8-bit AdamW) —
   acceptable: optimizer does not affect the forward function.
 
-## 3. Masked vocabulary subsystem (Olympiad-AI changes)
+## 3. Masked vocabulary subsystem (MMC changes)
 
 - **Histogram**: token-frequency scan over generated shards from ALL stages (0-12,
   large sample) → used-token set. Always include: all 17 special tokens, all digit/
@@ -79,11 +79,11 @@ transplant is only function-preserving if the quantized forward is what got trai
   single encoding choke point. Remap input_ids and labels identically; −100 untouched;
   remap pad/eos ids.
 - **Tokenizer wrapper** exposing compact `len()` (defeats the vocab-mismatch guard at
-  train_olympiad.py:2918 which otherwise silently rebuilds the model at 49169),
+  train_mmc.py:2918 which otherwise silently rebuilds the model at 49169),
   compact-aware `decode` (inverse map before real decode), compact special-token ids
   (AnswerTokenWeighter resolves <|A|>/<|/A|> through it).
 - **Known landmines** (from harness audit): hardcoded `s_token_id = 49152`
-  (train_olympiad.py:1980, fallback branch); `vocab_mask` sized len(tokenizer) —
+  (train_mmc.py:1980, fallback branch); `vocab_mask` sized len(tokenizer) —
   rebuild in compact space; OOV policy = hard assert at encode time (synthetic data
   is enumerable; assert-and-regenerate-mask beats silent UNK).
 - Bonus: softmax over ~4k instead of 49k = faster steps + no gradient wasted
@@ -112,7 +112,7 @@ transplant is only function-preserving if the quantized forward is what got trai
 - max_seq_len: start 512; log shard `actual_max` at late stages before trusting it
   (no per-stage caps exist; geometry/proof traces could exceed 512 → truncation).
 
-## 5. Growth operator (transplant tool — lives in Olympiad-AI, e.g. `src/growth/`)
+## 5. Growth operator (transplant tool — lives in MMC, e.g. `src/growth/`)
 
 Convention: **symmetric 1/√k clone** (duplicate ×k, scale 1/√k) — forced by the
 Lorentz embedding (preserves per-token ‖space‖² → time coordinate and acosh coeff

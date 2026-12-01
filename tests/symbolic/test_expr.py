@@ -4,12 +4,12 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.symbolic import (
+from mmc.symbolic import (
     E, HALF, NEG_ONE, ONE, PI, TWO, ZERO,
     add, div, exp, expand, eval_at, fun, mul, neg, num, poly_coeffs,
     poly_expr, pow_, render, sqrt, sub, var,
 )
-from olympiad_data.symbolic.ratfunc import ratsimp
+from mmc.symbolic.ratfunc import ratsimp
 
 x = var("x")
 y = var("y")

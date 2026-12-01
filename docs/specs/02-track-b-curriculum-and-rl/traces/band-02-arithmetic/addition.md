@@ -76,7 +76,7 @@ The body is the question's expression with the operands in question order. The q
 the operands without thousands separators (`2033 + 361`), so the literals are the question digits. The guess
 is the DSL answer, commas kept (`2,394`); the comparator folds them.
 
-**Sweep, seeds 1-400.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l2/harness.py`,
+**Sweep, seeds 1-400.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l2/harness.py`,
 not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its
 `exclude:`/`degenerate:` predicates to every draw of seeds 1-400, emitted every kept draw with
 `tool_records.emit.emit` (the admission emitter), ran the body, and compared the printed value with the

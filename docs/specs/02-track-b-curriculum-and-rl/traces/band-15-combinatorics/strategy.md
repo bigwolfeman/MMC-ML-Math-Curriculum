@@ -48,7 +48,7 @@ the hypotheses, which v1 checked only in Python.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/combinatorics/strategy.py`. Each
+Generator module: `src/mmc/generators/combinatorics/strategy.py`. Each
 substage draws one of its lanes uniformly at random.
 
 | id | name | generator (registry name) | lanes (`problem_type`) | how it differs from the others |

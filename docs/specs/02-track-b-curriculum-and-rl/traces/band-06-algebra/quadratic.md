@@ -23,7 +23,7 @@ polynomial and keep status `record`.
 
 ## 1. Substages covered
 
-All five generators live in `src/olympiad_data/generators/algebra/quadratic.py`.
+All five generators live in `src/mmc/generators/algebra/quadratic.py`.
 Every question comes from one template bank (`_qquestion`, :688): `Solve $P = 0$.`,
 `Determine the solution set for $P = 0$.`, `Resolve the quadratic equation $P = 0$.`,
 `Find all roots of $P = 0$.`

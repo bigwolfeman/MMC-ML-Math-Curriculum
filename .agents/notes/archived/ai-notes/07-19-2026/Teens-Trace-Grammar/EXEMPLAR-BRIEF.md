@@ -18,7 +18,7 @@ analysis: `trace-grammar-proposal.md` in this directory — **read it first**.
 
 1. `Ai-notes/07-19-2026/Teens-Trace-Grammar/trace-grammar-proposal.md` — the
    grammar, rules, worked rewrites. Your exemplars must build under it.
-2. `src/olympiad_data/generators/trace_dsl.py` — the enforcing builder. Read
+2. `src/mmc/generators/trace_dsl.py` — the enforcing builder. Read
    the validators; an exemplar that would fail `Trace.build()` is wrong.
    (Closed vocab; prose guard ≥4 consecutive words; groundedness: every
    numeric literal must be in the question, in {0,1,2}, or introduced on a
@@ -29,7 +29,7 @@ analysis: `trace-grammar-proposal.md` in this directory — **read it first**.
    stage for YOUR bands. `INDEX.md` and `triage.json` there tell you distinct
    answer counts (1 = collapsed) and prose fractions.
 4. The generator source for your bands (find via
-   `grep -rn "your_stage" src/olympiad_data/generators/`). Most stages share
+   `grep -rn "your_stage" src/mmc/generators/`). Most stages share
    builder functions (e.g. one `_ineq_builder` emits all of 13.9–13.16) —
    **work per builder-family, not per substage**.
 5. `Ai-notes/07-10-2026/Stage-25-28-Proof-Design/TRACES.md` — the designed
@@ -58,7 +58,7 @@ One markdown file per builder-family containing:
 5. **Coverage report** — skills in this band with POOR coverage, stages that
    need MORE substages, and substages that teach nothing (candidates for
    folding). The maintainer explicitly wants this surfaced.
-6. **Cert-oracle notes** — grep `src/olympiad_data/certification/` for oracles
+6. **Cert-oracle notes** — grep `src/mmc/certification/` for oracles
    touching your stages; state which trace lines each oracle parses and what
    the new surface means for it (KEEP-PARSEABLE / ORACLE-UPDATE / NEW-OP).
    Known trap: the FE oracle only checks `answer:` line == problem.answer —

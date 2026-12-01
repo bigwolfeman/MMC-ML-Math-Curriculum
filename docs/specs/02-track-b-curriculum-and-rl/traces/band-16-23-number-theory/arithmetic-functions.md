@@ -89,7 +89,7 @@ Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --se
 16.12:
 
 ```text
-stage 16.12  generator multiplicative_functions_16_12  class olympiad_data.generators.number_theory.theorem_families.MultiplicativeFunctionsGenerator
+stage 16.12  generator multiplicative_functions_16_12  class mmc.generators.number_theory.theorem_families.MultiplicativeFunctionsGenerator
 ===== seed 1  tokens 143  answer 'phi=1, tau=1, sigma=1'
 Evaluate the arithmetic-function triple attached to n=1.
 <|S|>
@@ -129,7 +129,7 @@ phi=20, tau=3, sigma=31
 16.17:
 
 ```text
-stage 16.17  generator padic_edge_cases_16_17  class olympiad_data.generators.number_theory.theorem_families.PadicEdgeCasesGenerator
+stage 16.17  generator padic_edge_cases_16_17  class mmc.generators.number_theory.theorem_families.PadicEdgeCasesGenerator
 ===== seed 1  tokens 117  answer 'undefined'
 Audit the valuation preconditions before resolving prime=5, value=0.
 <|S|>

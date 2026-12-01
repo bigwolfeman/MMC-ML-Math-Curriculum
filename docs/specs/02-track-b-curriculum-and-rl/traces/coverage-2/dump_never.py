@@ -6,8 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "src"))
-import olympiad_data.generators  # noqa: F401,E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: F401,E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
 
 cov, out = sys.argv[1], sys.argv[2]
 

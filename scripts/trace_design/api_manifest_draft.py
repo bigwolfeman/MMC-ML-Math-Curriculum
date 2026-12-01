@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from olympiad_data.tool_records import api_surface as A  # noqa: E402
+from mmc.tool_records import api_surface as A  # noqa: E402
 
 SURVEY = ROOT / "ignored/api-surface"
 

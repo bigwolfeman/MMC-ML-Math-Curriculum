@@ -48,7 +48,7 @@ train:
 
 wandb:
   enable: false
-  project: olympiad-ai-rl
+  project: mmc-rl
   mode: disabled
   tags:
     - rl

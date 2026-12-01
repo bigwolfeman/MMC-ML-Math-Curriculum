@@ -6,9 +6,9 @@
 ## Current State (65/67 tasks complete)
 
 ### Completed Infrastructure
-- `src/olympiad_data/generators/config/` - OperandShape, ShapeMatrix, StageConfig dataclasses
-- `src/olympiad_data/generators/reasoning/` - ReasoningStrategy protocol and implementations
-- `src/olympiad_data/generators/arithmetic/binary_op.py` - BinaryOpGenerator base class
+- `src/mmc/generators/config/` - OperandShape, ShapeMatrix, StageConfig dataclasses
+- `src/mmc/generators/reasoning/` - ReasoningStrategy protocol and implementations
+- `src/mmc/generators/arithmetic/binary_op.py` - BinaryOpGenerator base class
 - All v2 generators: addition_v2.py, subtraction_v2.py, multiplication_v2.py, division_v2.py, modulus_v2.py, comparison_v2.py, mixed_v2.py, negative_v2.py
 - tests/golden/*.json - 32 golden reference files
 - tests/test_golden_contracts.py - Golden contract verification
@@ -36,21 +36,21 @@ Fix: Split into:
 ## Key Files
 
 ### Config Files
-- `src/olympiad_data/generators/config/types.py` - Core dataclasses
-- `src/olympiad_data/generators/config/arithmetic_stages.py` - Stage configurations (NEEDS SPLIT)
+- `src/mmc/generators/config/types.py` - Core dataclasses
+- `src/mmc/generators/config/arithmetic_stages.py` - Stage configurations (NEEDS SPLIT)
 
 ### V2 Generators
-- `src/olympiad_data/generators/arithmetic/addition_v2.py`
-- `src/olympiad_data/generators/arithmetic/subtraction_v2.py`
-- `src/olympiad_data/generators/arithmetic/multiplication_v2.py`
-- `src/olympiad_data/generators/arithmetic/division_v2.py`
-- `src/olympiad_data/generators/arithmetic/modulus_v2.py`
-- `src/olympiad_data/generators/arithmetic/comparison_v2.py`
-- `src/olympiad_data/generators/arithmetic/mixed_v2.py`
-- `src/olympiad_data/generators/arithmetic/negative_v2.py`
+- `src/mmc/generators/arithmetic/addition_v2.py`
+- `src/mmc/generators/arithmetic/subtraction_v2.py`
+- `src/mmc/generators/arithmetic/multiplication_v2.py`
+- `src/mmc/generators/arithmetic/division_v2.py`
+- `src/mmc/generators/arithmetic/modulus_v2.py`
+- `src/mmc/generators/arithmetic/comparison_v2.py`
+- `src/mmc/generators/arithmetic/mixed_v2.py`
+- `src/mmc/generators/arithmetic/negative_v2.py`
 
 ### Old V1 Generator
-- `src/olympiad_data/generators/arithmetic/substage_basic.py` (5728 lines - NEEDS CLEANUP)
+- `src/mmc/generators/arithmetic/substage_basic.py` (5728 lines - NEEDS CLEANUP)
 
 ### Test Files
 - `tests/test_golden_contracts.py` - Golden reference verification
@@ -65,14 +65,14 @@ cd <repo>
 PYTHONPATH=src pytest tests/test_golden_contracts.py -v
 
 # Check line counts
-wc -l src/olympiad_data/generators/arithmetic/substage_basic.py
-wc -l src/olympiad_data/generators/config/arithmetic_stages.py
+wc -l src/mmc/generators/arithmetic/substage_basic.py
+wc -l src/mmc/generators/config/arithmetic_stages.py
 
 # Regenerate golden refs
 PYTHONPATH=src python scripts/generate_golden_refs.py
 
 # List registered generators
-PYTHONPATH=src python3 -c "from olympiad_data.generators.registry import GeneratorRegistry; print(list(GeneratorRegistry.list_all()))"
+PYTHONPATH=src python3 -c "from mmc.generators.registry import GeneratorRegistry; print(list(GeneratorRegistry.list_all()))"
 ```
 
 ## Task File Location

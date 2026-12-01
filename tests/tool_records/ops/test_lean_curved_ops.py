@@ -24,11 +24,11 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_curved_pins.json").read_text())
 FILES = ["band-63-64-trig-curved/trig-radian.md", "band-63-64-trig-curved/projective-affine.md",
@@ -291,13 +291,13 @@ ORACLE_OPS = ("unit_circle_point", "reference_angle_signs", "incidence_value", "
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
 
 def _guess_value(block, answer: str):
-    from olympiad_data.tool_records import comparator as C
+    from mmc.tool_records import comparator as C
 
     typ = block.get("type").split(" ")[0] if block.get("type") else "expr"
     text = answer.split("; ")[0]

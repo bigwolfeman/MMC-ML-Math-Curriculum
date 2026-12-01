@@ -92,9 +92,9 @@ The bundle lives at `ignored/equivalence/probe_bundle_13811201.pt`, outside git.
   seconds, so 64 draws is affordable if a step looks risky.
 - **Not the certification oracles.** The manifest hashes what the generator
   emits, not what the certifier decides about it.
-- **Not the RL rollout path.** `src/olympiad_data/rl/` is exercised by its tests
+- **Not the RL rollout path.** `src/mmc/rl/` is exercised by its tests
   only. Step 2 does probe its checkpoint loader (`--via rl_adapter`), which is
   the one function in that package the cleanup touches; the rollout graph,
   reward routes and gates are not probed.
-- **Not the real training entry point.** `train_olympiad.py` is gated by import,
+- **Not the real training entry point.** `train_mmc.py` is gated by import,
   `--help` and its tests, not by a training step.

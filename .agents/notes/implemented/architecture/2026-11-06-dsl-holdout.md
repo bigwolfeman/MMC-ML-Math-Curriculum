@@ -114,7 +114,7 @@ members), replay pool 704, sibling members 161, tool members 569, Phase C 865.
   `none_ledger.py ledger`; the fragment updates itself.
 - A wave that changes a generator or a none row cannot land without regenerating: the staleness test fails and
   prints the command. The commands are in the tool's docstring ("BEFORE A WAVE LANDS") and
-  `src/olympiad_data/curriculum/CLAUDE.md`.
+  `src/mmc/curriculum/CLAUDE.md`.
 - `tests/curriculum/test_dsl_holdout.py` fails when a held stage is in any list a DSL row is drawn from, when a
   phase does not fall by exactly the held stages, when a tool stage changes, or when the fragment and the ledger
   disagree.

@@ -13,7 +13,7 @@
 
 - **[P]**: different files, no dependency on an unfinished task in the same story.
 - **[Story]**: US1 = Step 0, US2 = Step 1, US3 = Step 2, US4 = Step 3, US5 = Step 4, US6 = Step 5.
-- Line numbers are anchors measured at `5576411`/`7cb34f6`. Locate flags by name (A15). Every `train_olympiad.py` line number shifts as you delete; work top-down within a file or re-grep before each edit.
+- Line numbers are anchors measured at `5576411`/`7cb34f6`. Locate flags by name (A15). Every `train_mmc.py` line number shifts as you delete; work top-down within a file or re-grep before each edit.
 
 ## Path conventions
 
@@ -28,7 +28,7 @@ Single project. `src/`, `tests/`, `configs/`, `scripts/` at the repo root. Pytho
 - [x] T001 Confirm a clean tree and record HEAD: `git status --porcelain` empty; `git rev-parse --short HEAD` written into `docs/specs/01-code-cleanup.md` §9.3 "Before Step 0" row header.
 - [x] T002 Make the gate scripts executable: `chmod +x docs/specs/01-code-cleanup/contracts/*.sh`.
 - [x] T003 Run `docs/specs/01-code-cleanup/contracts/gate.sh > /tmp/claude-1000/gate-baseline.txt` and copy the pytest pass/fail/skip line, the `--help` line count, the `src/` line count (expect 306,145) and the whole-tree collection error count into `docs/specs/01-code-cleanup.md` §9.3 "Before Step 0". List each baseline collection error by file under the table.
-- [x] T004 [P] Save the flag inventory: `./.venv/bin/python src/train_olympiad.py --help > /tmp/claude-1000/help-baseline.txt` and count flags with `grep -c '^  --' /tmp/claude-1000/help-baseline.txt`; write the count into §9.3.
+- [x] T004 [P] Save the flag inventory: `./.venv/bin/python src/train_mmc.py --help > /tmp/claude-1000/help-baseline.txt` and count flags with `grep -c '^  --' /tmp/claude-1000/help-baseline.txt`; write the count into §9.3.
 - [x] T005 [P] Confirm the two checkpoint inputs exist on disk and record size and mtime in `docs/specs/01-code-cleanup/research.md` R18: `ls -l checkpoint-blueberry-stage-2/final_step_261201.pt checkpoints/morph_seed_d512_warmup_all_v2_newgrammar/final_step_6858801.pt`.
 - [x] T006 [P] Re-run the reachability tool from the session scratchpad (`reach.py`, R1) against HEAD and diff its output with `reach_output.txt`; any new edge into a delete-list module is added to spec §1.2 before US1 starts.
 
@@ -41,7 +41,7 @@ Single project. `src/`, `tests/`, `configs/`, `scripts/` at the repo root. Pytho
 **Purpose**: the three decisions the spec reserves for the maintainer, presented with the facts attached.
 
 - [x] T007 Ask the maintainer to confirm the Track A baseline checkpoint path, recommending `checkpoints/morph_seed_d512_warmup_all_v2_newgrammar/final_step_6858801.pt` with the R6 facts (step 6,858,801 is the schedule close; pickled config class; untrained discriminator state). Record the answer in `docs/specs/01-code-cleanup.md` §5.3.
-- [x] T008 Ask the maintainer for the `src/training/shared/` verdict with the R7/R16 facts (zero importers; the `tests/training/shared/` files test `train_olympiad.py`), recommending delete. Record the answer in `.agents/notes/proposed/simplification/2026-09-05-dead-code-removal.md` under Step 4.
+- [x] T008 Ask the maintainer for the `src/training/shared/` verdict with the R7/R16 facts (zero importers; the `tests/training/shared/` files test `train_mmc.py`), recommending delete. Record the answer in `.agents/notes/proposed/simplification/2026-09-05-dead-code-removal.md` under Step 4.
 - [x] T009 Ask the maintainer for the `src/models/hrm/` and `src/profile_dataloader.py` verdicts with the R16 facts (hrm: registered, tested by `tests/models/test_hrm.py`, selected by no config, last commit 2026-01-17; profile_dataloader: zero importers, zero tests). Record the answers in the same note.
 
 **Checkpoint**: three answers recorded. T007 and T008 gate US3; T009 gates US5.
@@ -64,23 +64,23 @@ Single project. `src/`, `tests/`, `configs/`, `scripts/` at the repo root. Pytho
 ### Sever `models/__init__.py` and the model factory (spec §3.2, §3.3, A1)
 
 - [x] T014 [US1] In `src/models/__init__.py` delete line 46 (`titanmac_wrapper` import), line 49 (`mulberry` import), the guarded `titans_jepa` block at 52-58, and the `__all__` entries at 82 and 84. Leave the guarded `morph_seed` block at 60-72 unchanged.
-- [x] T015 [US1] In `src/olympiad_data/training/model_factory.py` delete lines 30-34 (`sys.path.insert`, two `titans_core` imports, the `discriminator` import) and the bodies 79-99, 135-163, 165-194 (`create_discriminator`), 195-263, 265-310 (`create_small_model`, TitanMAC-only per A1). If nothing importable remains, delete the file and its `training/__init__.py` re-exports instead of leaving an empty module; say which in the commit.
-- [x] T016 [US1] In `src/olympiad_data/training/__init__.py` delete the discriminator imports at 62-65, the `model_factory` re-exports at 93-103 that no longer exist, and the `__all__` entries at 124-125 and 144-147.
+- [x] T015 [US1] In `src/mmc/training/model_factory.py` delete lines 30-34 (`sys.path.insert`, two `titans_core` imports, the `discriminator` import) and the bodies 79-99, 135-163, 165-194 (`create_discriminator`), 195-263, 265-310 (`create_small_model`, TitanMAC-only per A1). If nothing importable remains, delete the file and its `training/__init__.py` re-exports instead of leaving an empty module; say which in the commit.
+- [x] T016 [US1] In `src/mmc/training/__init__.py` delete the discriminator imports at 62-65, the `model_factory` re-exports at 93-103 that no longer exist, and the `__all__` entries at 124-125 and 144-147.
 
-### `train_olympiad.py` imports and flags (spec §3.4, §3.5, Appendix A, A1-A3)
+### `train_mmc.py` imports and flags (spec §3.4, §3.5, Appendix A, A1-A3)
 
-- [x] T017 [US1] In `src/train_olympiad.py` delete the imports at 139-140 (`TitanMACConfig`, `TitanMAC`), `ProfessorForcingDiscriminator` (109) and `create_olympiad_model` (112) from the block at 107-119, the JEPA lazy-loader globals and `load_jepa_components()` at 243-273, and the unguarded lazy `titans_core.attn.windowed_attention` import at 3395 with the block that uses it.
+- [x] T017 [US1] In `src/train_mmc.py` delete the imports at 139-140 (`TitanMACConfig`, `TitanMAC`), `ProfessorForcingDiscriminator` (109) and `create_mmc_model` (112) from the block at 107-119, the JEPA lazy-loader globals and `load_jepa_components()` at 243-273, and the unguarded lazy `titans_core.attn.windowed_attention` import at 3395 with the block that uses it.
 - [x] T018 [US1] Delete the whole `memory_group` (1494-1729) and every consumer block in Appendix A.3 tagged `memory`: 2835-2841, 2846-2867, 3031-3047, 3097-3105, 3131-3132, 3439-3484, 3505, 3512, 3516-3519, 3586-3590, 3681-3699, 3741-3856 (`compute_memory_health`), 4064, 4071, 4090-4098, 5060-5066, 5381-5384, 5592-5594.
 - [x] T019 [US1] Delete the optimizer and spectral flags located by name (`--use-deep-nested-optimizer`, `--use-cms`, `--meta-update-freq`, `--no-accuracy-signal`, `--spectral-analysis`, `--trust-optimizer`, `--trust-min-lr`, `--trust-max-lr`, `--trust-warmup-steps`, `--trust-alignment-decay`, `--trust-decay`, `--lagrangian-optimizer` and its five sub-flags, `--weight-watcher`, `--weight-watcher-freq`) and their consumers: 2582-2586, 2616-2623, 2630, 3568-3570, 3572-3611, 3613-3644, 3646-3680, 3858-3868, 4086, 4110-4127, 5166-5170, 5340-5341, 5618-5621, 5680-5688, 5692-5705, 5706-5716, 5718-5722, and the comment at 4694.
 - [x] T020 [US1] Delete the adversarial flags by name (`--no-professor-forcing`, `--fr-seq-len`, `--lambda-adv`, `--disc-acc-low`, `--disc-acc-high`, `--gumbel-temp`, `--disc-lr`) and their consumers: the display lines 521, 539-541, 595; `resolve_professor_forcing_enabled` and its use at 1942-1951 (A10); the discriminator construction 3538-3543, 3549-3552, 3561; the adversarial config arguments at 3898-3913 and the dict rebuild at 4014-4016; 3877-3906 and 3924-3931 only where they reference the discriminator. Keep the two `ProfessorForcingTrainer(...)` calls at 3924 and 4130 with `enabled=False` (A3).
 - [x] T021 [US1] Delete the mutually exclusive group at 1254-1272 (`--student-forcing`, `--fast-mode`, `--hyper-mode`, A2), the `current_forcing_mode` selection at 4655-4671, the graduation switch at 5087-5104, and the dispatch branches at 4809-4813 and 4844-4848 so that `trainer.train_step(batch, use_amp=use_amp)` is the only call; delete the rest of 4629-4685 and 4785-4847 that exists only for those modes.
 - [x] T022 [US1] Delete `--test-mode` (1243) and its reads at 3372, 3415-3421 (the `create_small_model` call), 4018, 4041 and 4354 (A1); `--dummy-data` stays.
 - [x] T023 [US1] Delete the JEPA blocks: `train_step_jepa` 2529-2650, 3412-3413, 3524-3535, 3545-3552, 3681-3686, 3870-3876, 3935-3950, 4087-4089, 4128-4148, 4303-4322, 4349, 4629-4652, 4678-4696, 4731-4759, 4785-4805, 5129, 5183-5198, 5770-5860, 6023-6070.
-- [x] T024 [US1] In `src/olympiad_data/training/hydra_runtime.py` delete the `no_professor_forcing` derivation at 174 and add, before the `flat.pop("forcing", None)` at 189, a validation that `trainer.forcing` is `"teacher"` (default) and raises `ValueError` naming the key for any other value (A10, spec §3.5).
+- [x] T024 [US1] In `src/mmc/training/hydra_runtime.py` delete the `no_professor_forcing` derivation at 174 and add, before the `flat.pop("forcing", None)` at 189, a validation that `trainer.forcing` is `"teacher"` (default) and raises `ValueError` naming the key for any other value (A10, spec §3.5).
 
 ### Configs (spec §3.7, A5)
 
-- [x] T025 [P] [US1] In `configs/olympiad_120m.yaml` delete `n_persistent` (23), lines 39-46 (`use_neural_memory` through `memory_rampup_steps`) and the tag at 172. Do not touch the `professor_forcing:` block.
+- [x] T025 [P] [US1] In `configs/mmc_120m.yaml` delete `n_persistent` (23), lines 39-46 (`use_neural_memory` through `memory_rampup_steps`) and the tag at 172. Do not touch the `professor_forcing:` block.
 - [x] T026 [P] [US1] In `configs/blueberry_d512_match.yaml` delete `use_neural_memory` (31) only.
 
 ### Tests that assert deleted behaviour (spec §4 as amended, A6; R12)
@@ -125,28 +125,28 @@ Single project. `src/`, `tests/`, `configs/`, `scripts/` at the repo root. Pytho
 
 ### Deletions (spec §5.1 as amended)
 
-- [x] T038 [US3] `git rm -r src/models/mulberry configs/mulberry_88m.yaml src/train_diffusion.py src/training/diffusion src/training/ar src/training/args src/training/curriculum src/training/morpheus src/olympiad_data/training/discriminator.py src/train_curriculum.py`.
+- [x] T038 [US3] `git rm -r src/models/mulberry configs/mulberry_88m.yaml src/train_diffusion.py src/training/diffusion src/training/ar src/training/args src/training/curriculum src/training/morpheus src/mmc/training/discriminator.py src/train_curriculum.py`.
 - [x] T039 [US3] `git rm -r src/training/optimizer_factory.py src/training/shared src/training/__init__.py` (A4; subject to T008). Confirm afterwards that `src/training/` does not exist.
 - [x] T040 [P] [US3] `git rm scripts/profiling/profile_hrm.py scripts/profiling/profile_blueberry.py scripts/profiling/profile_blueberry_compiled.py` (A13).
 - [x] T041 [P] [US3] `git rm tests/training/conftest_pipeline.py` (A9); confirm with `grep -rn "trainer_and_model\|curriculum_system" tests` that no consumer exists.
 
 ### The trainer module (spec §5.2, Appendix B, A7, A8)
 
-- [x] T042 [US3] `git mv src/olympiad_data/training/professor_forcing.py src/olympiad_data/training/teacher_forcing.py`.
+- [x] T042 [US3] `git mv src/mmc/training/professor_forcing.py src/mmc/training/teacher_forcing.py`.
 - [x] T043 [US3] In `teacher_forcing.py` delete by Appendix B: line 41 (discriminator import); the adversarial fields 173-215 of the config dataclass (keep 171 `enabled`, 193 `max_grad_norm`, 200 `ce_chunk_elems`, 217-222 `sharp_logits`, `focal_gamma`, `margin*`); `get_training_mode` 598-614; the discriminator half of `step_optimizers` 668-678; 845-849 (memory loss); 863-938; 940-962; 1075-1092; 1097-1105; 1136-1141; `train_step_student_forcing` 1155-1341; `eval_step` 1342-1400 whole (A7); `create_professor_forcing_trainer` 1668-1741 whole (A7). Rename `_prof_inner_step` to `_inner_step`; keep its `forward_with_hidden_states` call at 691 (A8).
-- [x] T044 [US3] Rename `ProfessorForcingConfig` to `TeacherForcingConfig` and `ProfessorForcingTrainer` to `TeacherForcingTrainer` in `teacher_forcing.py`, and update every importer: `src/olympiad_data/training/__init__.py:67-73` (drop the `create_professor_forcing_trainer` re-export), `src/olympiad_data/rl/model_adapter.py:305`, `src/train_olympiad.py` (the two construction sites and the import block), `tests/training/conftest_pipeline.py` is already gone, `tests/training/test_runtime_vocab_checkpoint_load.py:7`, and the path literal at `tests/training/test_known_fix_regressions.py:44`.
-- [x] T045 [US3] In `teacher_forcing.py` `load_checkpoint` (1431-1616) add old-checkpoint detection: catch the unpickling error whose message names `olympiad_data.training.professor_forcing` (`pickle.UnpicklingError` under `weights_only=True`, `ModuleNotFoundError`/`AttributeError` otherwise) and re-raise with the migration script's name. Do not put the old class path as a literal in this file (spec §5.3 rule 2, §2.3).
-- [x] T046 [US3] Remove `forward_free_running` from the `OlympiadModel` protocol in `src/models/base.py:49-174` and from `src/models/blueberry_wrapper.py`, `src/models/morph_seed_wrapper.py`, `src/models/hrm_wrapper.py`; delete `test_shapes_and_mask` in `tests/models/test_morph_seed.py` (301-) and record it as one deleted test (A8). Keep `forward_with_hidden_states` everywhere.
+- [x] T044 [US3] Rename `ProfessorForcingConfig` to `TeacherForcingConfig` and `ProfessorForcingTrainer` to `TeacherForcingTrainer` in `teacher_forcing.py`, and update every importer: `src/mmc/training/__init__.py:67-73` (drop the `create_professor_forcing_trainer` re-export), `src/mmc/rl/model_adapter.py:305`, `src/train_mmc.py` (the two construction sites and the import block), `tests/training/conftest_pipeline.py` is already gone, `tests/training/test_runtime_vocab_checkpoint_load.py:7`, and the path literal at `tests/training/test_known_fix_regressions.py:44`.
+- [x] T045 [US3] In `teacher_forcing.py` `load_checkpoint` (1431-1616) add old-checkpoint detection: catch the unpickling error whose message names `mmc.training.professor_forcing` (`pickle.UnpicklingError` under `weights_only=True`, `ModuleNotFoundError`/`AttributeError` otherwise) and re-raise with the migration script's name. Do not put the old class path as a literal in this file (spec §5.3 rule 2, §2.3).
+- [x] T046 [US3] Remove `forward_free_running` from the `MMCModel` protocol in `src/models/base.py:49-174` and from `src/models/blueberry_wrapper.py`, `src/models/morph_seed_wrapper.py`, `src/models/hrm_wrapper.py`; delete `test_shapes_and_mask` in `tests/models/test_morph_seed.py` (301-) and record it as one deleted test (A8). Keep `forward_with_hidden_states` everywhere.
 
 ### Configs and the live `load_config` (spec §5.5 as amended, A5, A12)
 
-- [x] T047 [US3] In `src/train_olympiad.py` `load_config` (1754; the `professor_forcing` case at 1769-1770) flatten `teacher_forcing:` instead, and raise `ValueError` naming the rename if a `professor_forcing:` block is present.
-- [x] T048 [P] [US3] In `configs/olympiad_120m.yaml` and the eleven `configs/morph_seed_*.yaml` that carry the block: keep `enabled` and `max_grad_norm`, delete the thirteen adversarial keys listed in §5.5, rename the block `teacher_forcing:`, and delete `training.fr_seq_len` and `training.disc_lr`. In `configs/blueberry_d512_match.yaml:33-34` rename the block only.
-- [x] T049 [US3] Rewrite `tests/training/shared/test_config.py:179-186` (`test_professor_forcing_section_flattened_without_prefix`) to assert a teacher-forced key flattens from `teacher_forcing:` and that a `professor_forcing:` block raises. The import at line 37 (`from train_olympiad import load_config`) is already the right target.
+- [x] T047 [US3] In `src/train_mmc.py` `load_config` (1754; the `professor_forcing` case at 1769-1770) flatten `teacher_forcing:` instead, and raise `ValueError` naming the rename if a `professor_forcing:` block is present.
+- [x] T048 [P] [US3] In `configs/mmc_120m.yaml` and the eleven `configs/morph_seed_*.yaml` that carry the block: keep `enabled` and `max_grad_norm`, delete the thirteen adversarial keys listed in §5.5, rename the block `teacher_forcing:`, and delete `training.fr_seq_len` and `training.disc_lr`. In `configs/blueberry_d512_match.yaml:33-34` rename the block only.
+- [x] T049 [US3] Rewrite `tests/training/shared/test_config.py:179-186` (`test_professor_forcing_section_flattened_without_prefix`) to assert a teacher-forced key flattens from `teacher_forcing:` and that a `professor_forcing:` block raises. The import at line 37 (`from train_mmc import load_config`) is already the right target.
 
 ### Checkpoint migration and the probe (spec §5.3, §5.4, A11)
 
-- [x] T050 [US3] Write `scripts/migrate_checkpoint_trainer_config.py`: a temporary `pickle.Unpickler.find_class` override that maps `olympiad_data.training.professor_forcing.ProfessorForcingConfig` to `TeacherForcingConfig`; drop the deleted fields, `discriminator_state_dict` and the discriminator optimizer state; write atomically to `<path>.migrated.pt` (temp file + rename); print the field diff and the dropped tensor counts (expect 14). This file is the only place the old class path appears.
+- [x] T050 [US3] Write `scripts/migrate_checkpoint_trainer_config.py`: a temporary `pickle.Unpickler.find_class` override that maps `mmc.training.professor_forcing.ProfessorForcingConfig` to `TeacherForcingConfig`; drop the deleted fields, `discriminator_state_dict` and the discriminator optimizer state; write atomically to `<path>.migrated.pt` (temp file + rename); print the field diff and the dropped tensor counts (expect 14). This file is the only place the old class path appears.
 - [x] T051 [US3] Migrate the confirmed Track A baseline (T007) and record `sha256sum` of the output in the commit message.
 - [x] T052 [US3] G-probe: on the old branch `old/2026-09-05-pre-lean-refactor`, load the unmigrated baseline and run a fixed 32-record probe (seeded, saved to `/tmp/claude-1000/probe-32.pt` with the records and the logits); on the working tree load the migrated copy through `rl/model_adapter.py` and through `teacher_forcing.load_checkpoint(strict=True)` and compare logits exactly (`torch.equal`). Paste the result into the commit message.
 
@@ -185,7 +185,7 @@ Single project. `src/`, `tests/`, `configs/`, `scripts/` at the repo root. Pytho
 
 - [x] T060 [US5] In `.agents/notes/proposed/simplification/2026-09-05-dead-code-removal.md` under Step 4, record the verdict per path: core by import for `runs/`, `core/`, `language/`, `symbolic/`, `traces/`, `vocab/`, `mathlib/`, `utils/`, `audit/`, `math_tools/`, `grow_seed_nlp.py`; the R16 facts and the maintainer's answers for `models/hrm/`, `profile_dataloader.py` (and `training/shared/`, already acted on in US3).
 - [x] T061 [US5] Apply T009: if delete, `git rm -r src/models/hrm src/models/hrm_wrapper.py tests/models/test_hrm.py` and drop the `hrm` registration/import from `src/models/__init__.py`; `git rm src/profile_dataloader.py`. Record deleted test counts.
-- [x] T062 [US5] Record, without changing, the two `bigcode/starcoder2-15b` hard-codes at `src/olympiad_data/generators/ir_bridge.py:91` and `src/grow_seed_nlp.py:81` in the note (spec §7).
+- [x] T062 [US5] Record, without changing, the two `bigcode/starcoder2-15b` hard-codes at `src/mmc/generators/ir_bridge.py:91` and `src/grow_seed_nlp.py:81` in the note (spec §7).
 - [x] T063 [US5] Run `docs/specs/01-code-cleanup/contracts/gate.sh`; commit `cleanup step 4: classify remaining src files; record verdicts`.
 
 **Checkpoint**: Step 4 committed.
@@ -213,7 +213,7 @@ Single project. `src/`, `tests/`, `configs/`, `scripts/` at the repo root. Pytho
 ## Final phase: polish and cross-cutting
 
 - [x] T070 [P] Push a vlt entry to thread `v2-scratchpad-channels` with the six commit hashes, the before/after counts from §9.3, and any deviation from the spec that arose during execution.
-- [x] T071 [P] Update the memory file `~/.claude/projects/-mnt-sda1-Projects-00NN-Olympiad-AI/memory/track-b-rl-preparation-curriculum.md` with "Spec 01 executed" and the final commit, so Spec 02 work starts from the right tree.
+- [x] T071 [P] Update the memory file `~/.claude/projects/-mnt-sda1-Projects-00NN-MMC/memory/track-b-rl-preparation-curriculum.md` with "Spec 01 executed" and the final commit, so Spec 02 work starts from the right tree.
 - [x] T072 Delete the scratchpad copies of `reach.py` and the research reports only after `docs/specs/01-code-cleanup/research.md` has been re-read against the final tree; if a finding was wrong in execution, amend research.md first.
 
 ---
@@ -231,7 +231,7 @@ Stories are sequential by construction. What is parallel is inside a story (the 
 
 ## Parallel execution examples
 
-- **US1**: T011 + T012 + T025 + T026 in one pass (four files, no shared state); T014 + T015 + T016 as a second pass; T017-T023 must be one editor on `train_olympiad.py`, top-down, re-grepping line numbers after each deletion.
+- **US1**: T011 + T012 + T025 + T026 in one pass (four files, no shared state); T014 + T015 + T016 as a second pass; T017-T023 must be one editor on `train_mmc.py`, top-down, re-grepping line numbers after each deletion.
 - **US3**: T040 + T041 + T048 in parallel with T042-T045; T046 in parallel with both; T050 can be written while T043 is in progress, since it only needs the new class name.
 - **US6**: T064 + T065 in parallel; T066 after them (the glossary reads the tree, not the docs).
 

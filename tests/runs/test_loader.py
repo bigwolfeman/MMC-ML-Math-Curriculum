@@ -1,5 +1,5 @@
 """
-Tests for olympiad_data.runs.loader
+Tests for mmc.runs.loader
 
 Test coverage:
 - Config path resolution in standard locations
@@ -15,13 +15,13 @@ from pathlib import Path
 import pytest
 import yaml
 
-from olympiad_data.runs import (
+from mmc.runs import (
     RunConfig,
     CompletionCriteria,
     CheckpointStrategy,
     StageSpec,
 )
-from olympiad_data.runs.loader import (
+from mmc.runs.loader import (
     resolve_config_path,
     load_run_config,
     merge_cli_overrides,
@@ -448,7 +448,7 @@ class TestAddRunArguments:
             ])
 
     def test_optional_run_argument(self):
-        """Should have optional --run argument (for compatibility with train_olympiad.py legacy mode)."""
+        """Should have optional --run argument (for compatibility with train_mmc.py legacy mode)."""
         parser = argparse.ArgumentParser()
         add_run_arguments(parser)
 

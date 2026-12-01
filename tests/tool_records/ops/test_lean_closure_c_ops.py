@@ -27,12 +27,12 @@ import sympy
 from sympy.ntheory.modular import solve_congruence
 from sympy.solvers.diophantine.diophantine import diop_DN
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import admission as A
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_closure_c_pins.json").read_text())
 FILE = "band-50-52-rounded-closure/rounded-closure-c.md"
@@ -48,7 +48,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

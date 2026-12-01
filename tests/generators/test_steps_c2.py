@@ -25,12 +25,12 @@ from itertools import product as iter_product
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every cluster
-import olympiad_data.generators.verified_goal_breadth as breadth
-from olympiad_data.generators import verified_goal_steps_c2 as c2
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_steps import _RENDERERS, render_checks
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  registers every cluster
+import mmc.generators.verified_goal_breadth as breadth
+from mmc.generators import verified_goal_steps_c2 as c2
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_steps import _RENDERERS, render_checks
+from mmc.traces.strategy import verify_strategy_trace
 
 _ROOTS = (75, 76, 77)
 _DRAWS = 220
@@ -84,7 +84,7 @@ _BANNED = (
 
 def test_rendered_lines_are_pure_notation_and_single_glyph():
     """No prose, no ASCII hyphen in a line body, and a valid DSL prefix."""
-    from olympiad_data.traces.strategy import STRATEGY_DSL_PREFIXES
+    from mmc.traces.strategy import STRATEGY_DSL_PREFIXES
 
     for root, spec in _specs():
         for seed in range(_DRAWS):
@@ -486,7 +486,7 @@ def test_renderers_do_not_mutate_the_checks_record():
 # :235). A trace over the ceiling loses its <|A|> region entirely, so the model
 # never sees the answer and the stage emits MALFORMED_ANSWER_TAGS. The target
 # is <= 400 tokens worst-case, measured on the real path: WordSpinner ->
-# ProblemFormatter._format_structured -> StarCoder2 + the 17 olympiad special
+# ProblemFormatter._format_structured -> StarCoder2 + the 17 structure
 # tokens, plus the EOS the dataset appends.
 #
 # Seven substages cannot meet 400 and the cause is NOT the derivation style --
@@ -548,10 +548,10 @@ _TOLERATED = {"76.1": 465, "76.2": 410, "76.4": 410, "77.7": 425,
 @pytest.mark.parametrize("seeds", [24])
 def test_training_sequence_token_budget(seeds):
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     try:
         tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

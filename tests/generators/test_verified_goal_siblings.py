@@ -18,15 +18,15 @@ from pathlib import Path
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  (registers every generator)
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.certification.oracles._answer_bind import expected_answer
-from olympiad_data.certification.oracles.verified_goal import _CHECK_IDS
-from olympiad_data.curriculum.breadth_siblings import HELD_SIBLINGS, SIBLING_STAGES
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.base import Problem
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_siblings import SIBLING_CHECK_IDS, SIBLINGS, draw_sibling
+import mmc.generators  # noqa: F401  (registers every generator)
+from mmc.certification.certifier import build_certification_report
+from mmc.certification.oracles._answer_bind import expected_answer
+from mmc.certification.oracles.verified_goal import _CHECK_IDS
+from mmc.curriculum.breadth_siblings import HELD_SIBLINGS, SIBLING_STAGES
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.base import Problem
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_siblings import SIBLING_CHECK_IDS, SIBLINGS, draw_sibling
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts" / "trace_design"))
@@ -84,7 +84,7 @@ def test_sibling_check_ids_match_the_oracle():
 @pytest.mark.parametrize("stage", STAGES)
 def test_sibling_draws_certify_and_bind(stage):
     for problem in _draws(stage):
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
         assert report.accepted, (stage, problem.answer, report.checks)
         spec = SIBLINGS[stage]
         bound = expected_answer(stage, _checks(problem))
@@ -110,7 +110,7 @@ def test_a_wrong_answer_is_refuted(stage):
         cert_payload="b64:" + base64.urlsafe_b64encode(
             json.dumps(payload, sort_keys=True, separators=(",", ":")).encode()).decode(),
     )
-    assert not build_certification_report(tampered, policy="olympiad_certified").accepted
+    assert not build_certification_report(tampered, policy="curriculum_certified").accepted
 
 
 # Answer fields that may equal a question number because the theorem is an
@@ -360,7 +360,7 @@ def test_81_15_answer_is_a_real_homeomorphism_verdict():
 
 def test_81_15_oracle_refutes_a_count_only_key():
     """COV-C seed 8: |T_X|=|T_Y|=3 but {0} is open in X and no single point is open in Y."""
-    from olympiad_data.certification.oracles._ops_siblings import OPS
+    from mmc.certification.oracles._ops_siblings import OPS
 
     op = OPS["finite_homeomorphism"]
     check = {"op": "finite_homeomorphism", "points": [0, 1, 2],
@@ -378,7 +378,7 @@ def test_81_15_oracle_refutes_a_count_only_key():
         payload["answer"] = "not_homeomorphic"
 
     tampered = _with_payload(problem, flip)
-    assert not build_certification_report(tampered, policy="olympiad_certified").accepted
+    assert not build_certification_report(tampered, policy="curriculum_certified").accepted
 
 
 def test_80_13_window_does_not_predict_the_verdict():
@@ -453,13 +453,13 @@ _OUTPUT_TAMPERS = {
 def test_new_instance_oracle_recomputes_every_output(stage):
     op, tampers = _OUTPUT_TAMPERS[stage]
     for problem in _sib_draws(stage, 30):
-        assert build_certification_report(problem, policy="olympiad_certified").accepted
+        assert build_certification_report(problem, policy="curriculum_certified").accepted
         for field, corrupt in tampers.items():
             def mutate(payload, field=field, corrupt=corrupt):
                 check = next(c for c in payload["checks"] if c["op"] == op)
                 check[field] = corrupt(check.get(field))
             tampered = _with_payload(problem, mutate)
-            report = build_certification_report(tampered, policy="olympiad_certified")
+            report = build_certification_report(tampered, policy="curriculum_certified")
             assert not report.accepted, (stage, field, problem.question_template)
 
 

@@ -42,7 +42,7 @@ import re
 
 import pytest
 
-import olympiad_data.generators.abstract_algebra.assembly as _assembly
+import mmc.generators.abstract_algebra.assembly as _assembly
 
 _DIGITS = re.compile(r"\d+")
 
@@ -84,8 +84,8 @@ def test_the_composed_question_still_grounds_the_given_line(stage):
     passes iff `surface` really is the single source of the instance -- the
     other half of the contract the docstring in `_spin` states.
     """
-    from olympiad_data.generators.registry import GeneratorRegistry
-    import olympiad_data.generators  # noqa: F401  (populate the registry)
+    from mmc.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401  (populate the registry)
 
     generator = GeneratorRegistry.for_stage(stage)[0]
     rng = random.Random(4041)

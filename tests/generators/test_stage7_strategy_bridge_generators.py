@@ -1,11 +1,11 @@
 import random
 import re
 
-import olympiad_data.generators.algebra.strategy_bridge as strategy_bridge
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+import mmc.generators.algebra.strategy_bridge as strategy_bridge
+from mmc.core.types import Domain
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 
 GENERATOR_EXPECTATIONS = [

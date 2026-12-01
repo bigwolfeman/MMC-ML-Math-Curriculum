@@ -1,13 +1,13 @@
 from __future__ import annotations
 
-from olympiad_data.rl.batching import (
+from mmc.rl.batching import (
     BatchGenerationValue,
     BatchedPromptRequest,
     SequentialPolicyRuntimeAdapter,
     group_prompt_requests,
     run_batched_prompt_requests,
 )
-from olympiad_data.rl.rollout import PolicyOutput
+from mmc.rl.rollout import PolicyOutput
 
 
 def _request(

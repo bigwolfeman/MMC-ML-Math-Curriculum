@@ -48,7 +48,7 @@ Everything below is measured on the 5090, d768 prelude-only seed, mb32 seq512, b
    count as majflt, not read()). Runs start fast on warm page cache, decay as the shuffled
    doc order goes cold (5.3 → 2.2 sps by step 1600), and demand-paging 21GB at 4KB/fault
    would take ~21h to warm — it never recovers. **Fix: shard copied to NVMe**
-   (`Olympiad-AI/data/pretok_local/owt`, gitignored) and the `morph_pretok_transition/owt`
+   (`MMC/data/pretok_local/owt`, gitignored) and the `morph_pretok_transition/owt`
    symlink re-pointed; run checkpoint dir also symlinked to NVMe (2GB torch.save was
    stalling 13-20s per save on HDD). Verified: sps stable/rising 4.6→5.0 through step 2200
    across 3 evals + ckpt. **Rule: never memmap training data from the HDD volume.**

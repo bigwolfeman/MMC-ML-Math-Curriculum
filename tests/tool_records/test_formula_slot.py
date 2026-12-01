@@ -19,12 +19,12 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.core.boolean_expr import eval_expr
-from olympiad_data.tool_records import api_surface as A
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.core.boolean_expr import eval_expr
+from mmc.tool_records import api_surface as A
+from mmc.tool_records import comparator as C
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.pyexec import PyExecutor
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/trace_design"))
@@ -63,7 +63,7 @@ def lane_block(text: str):
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

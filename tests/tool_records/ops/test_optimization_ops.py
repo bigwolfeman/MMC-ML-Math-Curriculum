@@ -23,15 +23,15 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import api_surface as API
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import optimization  # noqa: F401  (the module under test)
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import admission as A
+from mmc.tool_records import api_surface as API
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import optimization  # noqa: F401  (the module under test)
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import judge_every_variant, op_lane
 from test_parity import diversity_bar, parity_failures, parity_run
@@ -55,7 +55,7 @@ def ex():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

@@ -8,8 +8,8 @@ from pathlib import Path
 from hydra import compose, initialize_config_dir
 from omegaconf import OmegaConf
 
-from olympiad_data.certification.coverage import audit_certification_coverage
-from olympiad_data.curriculum.schedule_compose import (
+from mmc.certification.coverage import audit_certification_coverage
+from mmc.curriculum.schedule_compose import (
     compose_schedule_fragments,
     real_sample_stages,
 )

@@ -14,14 +14,14 @@ from pathlib import Path
 import pytest
 import yaml
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     bundle_old_stages,
     compose_phases,
     load_dsl_bundles,
     load_old_schedule,
     old_schedule_stages,
 )
-from olympiad_data.curriculum.schedule_compose import real_sample_stages
+from mmc.curriculum.schedule_compose import real_sample_stages
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
@@ -32,7 +32,7 @@ FRAGMENT = "runs/smollm2_r11_dsl_bundles.yaml"
 def _old_members() -> list[str]:
     """The old-schedule stages the SmolLM2 schedules train: the old schedule minus the retired stages (band 85,
     configs/runs/smollm2_retired_stages.yaml)."""
-    from olympiad_data.curriculum.phase_compose import load_retired_stages
+    from mmc.curriculum.phase_compose import load_retired_stages
 
     retired = load_retired_stages("runs/smollm2_retired_stages.yaml", CONFIGS)
     return [m for m in real_sample_stages(old_schedule_stages(load_old_schedule(CONFIGS, OLD), CONFIGS))

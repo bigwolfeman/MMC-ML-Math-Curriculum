@@ -2,7 +2,7 @@
 
 ## Family map
 
-- File: `src/olympiad_data/generators/combinatorics/strategy.py` (one class per stage;
+- File: `src/mmc/generators/combinatorics/strategy.py` (one class per stage;
   registrations :144, :258, :372, :483, :594, :715, :828, :936, :1077).
 - 15.1 complement counting (3 lanes), 15.2 double counting (3), 15.3 bijections (3),
   15.4 recurrence states (3), 15.5 invariants (3), 15.6 extremal principle (3),

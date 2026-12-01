@@ -11,7 +11,7 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records.pyexec import MEMORY_BYTES, RLIMITS, PyExecutor
+from mmc.tool_records.pyexec import MEMORY_BYTES, RLIMITS, PyExecutor
 
 
 @pytest.fixture(scope="module")

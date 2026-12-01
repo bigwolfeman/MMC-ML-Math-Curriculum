@@ -22,9 +22,9 @@ Sampling rule:
 ## Repairs Made
 
 Files changed:
-- `src/olympiad_data/generators/algebra/algebra_core.py`
-- `src/olympiad_data/generators/algebra/algebra_advanced.py`
-- `src/olympiad_data/generators/algebra/sequences_v2.py`
+- `src/mmc/generators/algebra/algebra_core.py`
+- `src/mmc/generators/algebra/algebra_advanced.py`
+- `src/mmc/generators/algebra/sequences_v2.py`
 
 Repairs:
 - Added compact local prompt frame helpers for expansion, factoring, systems,

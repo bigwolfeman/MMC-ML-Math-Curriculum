@@ -46,7 +46,7 @@ def generate(self, difficulty=0.5, _rng=None) -> Problem:
 
 ### 2. Symbol Spin System
 
-**Location**: `src/olympiad_data/core/symbol_spin.py`
+**Location**: `src/mmc/core/symbol_spin.py`
 
 **Design Pattern**:
 - Fixed UTF-8 symbols for scratchpad (no variation in reasoning steps)
@@ -93,7 +93,7 @@ def get_difficulty_params(self, difficulty: float) -> Dict[str, Any]:
 
 ### 4. Problem Dataclass Structure
 
-**Location**: `src/olympiad_data/core/types.py` (lines 176-298)
+**Location**: `src/mmc/core/types.py` (lines 176-298)
 
 ```python
 @dataclass(frozen=True, slots=True)
@@ -118,7 +118,7 @@ class Problem:
 
 ### 5. Registry System
 
-**Location**: `src/olympiad_data/generators/registry.py`
+**Location**: `src/mmc/generators/registry.py`
 
 **Key Mechanics**:
 - Decorator `@GeneratorRegistry.register(name)` stores **class**, not instance

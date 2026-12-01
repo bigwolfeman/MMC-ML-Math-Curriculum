@@ -18,7 +18,7 @@ The `generate_reasoning()` method in both `Multiplication3Digit2j` and `Multipli
 ## Solution Implemented
 
 ### Files Modified
-- `<repo>/src/olympiad_data/generators/arithmetic/substage_basic.py`
+- `<repo>/src/mmc/generators/arithmetic/substage_basic.py`
   - `Multiplication4Digit2l.generate_reasoning()` (lines 1595-1667)
   - `Multiplication3Digit2j.generate_reasoning()` (lines 1324-1374)
 

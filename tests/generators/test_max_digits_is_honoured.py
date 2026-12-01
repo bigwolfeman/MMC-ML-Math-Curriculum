@@ -37,9 +37,9 @@ from __future__ import annotations
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 12
 

@@ -46,8 +46,8 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 # Matches `scripts/audit_canned_instances.py`'s small checkpoint, so a number
 # measured here is directly comparable to one the audit prints.

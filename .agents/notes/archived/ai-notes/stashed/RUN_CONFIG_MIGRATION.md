@@ -99,10 +99,10 @@ python src/train_with_run_config.py --run stage2_phase1
 
 ### Programmatic Conversion
 
-Use the `LEGACY_STAGE_MAP` in `olympiad_data.curriculum.checkpoint`:
+Use the `LEGACY_STAGE_MAP` in `mmc.curriculum.checkpoint`:
 
 ```python
-from olympiad_data.curriculum.checkpoint import migrate_stage_id
+from mmc.curriculum.checkpoint import migrate_stage_id
 
 legacy_id = "2a"
 new_id = migrate_stage_id(legacy_id)
@@ -205,22 +205,22 @@ If you have existing checkpoints with legacy stage IDs (2a, 2b, etc.), migrate t
 
 ```bash
 # Dry run (preview changes)
-python -m olympiad_data.runs.migration \
+python -m mmc.runs.migration \
     --input checkpoints/curriculum_state.json \
     --dry-run
 
 # Migrate to new file
-python -m olympiad_data.runs.migration \
+python -m mmc.runs.migration \
     --input checkpoints/curriculum_state.json \
     --output checkpoints/curriculum_state_migrated.json
 
 # Migrate in-place
-python -m olympiad_data.runs.migration \
+python -m mmc.runs.migration \
     --input checkpoints/curriculum_state.json \
     --in-place
 
 # Migrate entire directory
-python -m olympiad_data.runs.migration \
+python -m mmc.runs.migration \
     --directory checkpoints/ \
     --in-place
 ```
@@ -239,7 +239,7 @@ The migration tool updates:
 
 ```bash
 cp -r checkpoints checkpoints_backup
-python -m olympiad_data.runs.migration --directory checkpoints --in-place
+python -m mmc.runs.migration --directory checkpoints --in-place
 ```
 
 ---
@@ -258,7 +258,7 @@ ValueError: Stage not found: 2a
 
 ```bash
 # Migrate checkpoint
-python -m olympiad_data.runs.migration --input checkpoint.json --in-place
+python -m mmc.runs.migration --input checkpoint.json --in-place
 
 # Or update config to use new IDs
 python src/train_with_run_config.py --run stage2_full --start-stage 2.1
@@ -309,7 +309,7 @@ cd src
 python train_with_run_config.py --run stage2_phase1
 
 # Correct (project root)
-cd /path/to/Olympiad-AI
+cd /path/to/MMC
 python src/train_with_run_config.py --run stage2_phase1
 ```
 
@@ -388,7 +388,7 @@ python src/train_with_run_config.py \
 ## Migration Checklist
 
 - [ ] Backup existing checkpoints
-- [ ] Migrate checkpoint files if needed (`python -m olympiad_data.runs.migration`)
+- [ ] Migrate checkpoint files if needed (`python -m mmc.runs.migration`)
 - [ ] Update stage IDs in any custom scripts (2a → 2.1)
 - [ ] Choose or create a run config YAML
 - [ ] Test with `--run stage2_debug` first
@@ -399,10 +399,10 @@ python src/train_with_run_config.py \
 
 ## Getting Help
 
-- **Source Code**: `src/olympiad_data/runs/`
+- **Source Code**: `src/mmc/runs/`
 - **Examples**: `configs/runs/`
 - **Tests**: `tests/runs/test_integration.py`
-- **Schema Reference**: `src/olympiad_data/runs/schema.py`
+- **Schema Reference**: `src/mmc/runs/schema.py`
 
 For questions or issues, check:
 1. This migration guide

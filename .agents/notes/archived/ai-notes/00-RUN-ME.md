@@ -9,8 +9,8 @@ The commands that actually work, kept where they can't get lost.
 Blueberry baseline, resume into stage 5, log to `imo-4`:
 
 ```bash
-python src/train_olympiad.py \
-  --config configs/olympiad_120m.yaml \
+python src/train_mmc.py \
+  --config configs/mmc_120m.yaml \
   --fr-seq-len 64 \
   --model blueberry \
   --batch-size 22 \
@@ -33,7 +33,7 @@ python src/train_olympiad.py \
 ### Flag legend (verified against `--help`)
 | Flag | Meaning |
 |---|---|
-| `--config configs/olympiad_120m.yaml` | ~120M model architecture config |
+| `--config configs/mmc_120m.yaml` | ~120M model architecture config |
 | `--model blueberry` | vanilla dense transformer baseline (no neural memory) |
 | `--fr-seq-len 64` | free-running seq length for professor forcing |
 | `--batch-size 22` | batch size |
@@ -66,7 +66,7 @@ the fish/system `python` is CPU-only torch and silently fails `morph_seed` regis
 
 **Full curriculum, stages 2.1 → 10.9** (d512 seed, v2 vocab map, compile on):
 ```bash
-./.venv/bin/python src/train_olympiad.py \
+./.venv/bin/python src/train_mmc.py \
   --run morph_math \
   --config configs/morph_seed_512_math.yaml \
   --model morph_seed
@@ -76,7 +76,7 @@ the fish/system `python` is CPU-only torch and silently fails `morph_seed` regis
 
 **Stage 2 only** (arithmetic, → `MORPH-Math`):
 ```bash
-./.venv/bin/python src/train_olympiad.py \
+./.venv/bin/python src/train_mmc.py \
   --run morph_math_stage2 \
   --config configs/morph_seed_512_math.yaml \
   --model morph_seed
@@ -85,7 +85,7 @@ the fish/system `python` is CPU-only torch and silently fails `morph_seed` regis
 **Smoke test** (fast, → `MORPH-Math-Test`) — add a scratch config with `compile_mode: "off"`
 for eager (steps in seconds instead of minutes of warmup):
 ```bash
-./.venv/bin/python src/train_olympiad.py \
+./.venv/bin/python src/train_mmc.py \
   --run morph_math_test \
   --config configs/morph_seed_512_math.yaml \
   --model morph_seed --max-steps 30

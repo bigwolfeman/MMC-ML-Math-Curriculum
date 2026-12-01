@@ -18,7 +18,7 @@ substitutes the argument (6.16.1) or solves the equation (6.16.2).
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/piecewise.py`.
+The band-6 substages of `src/mmc/generators/algebra/piecewise.py`.
 
 | id | name | generator |
 |---|---|---|

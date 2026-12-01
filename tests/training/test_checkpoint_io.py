@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 import torch
 
-from olympiad_data.training import checkpoint_io
-from olympiad_data.training.checkpoint_io import (
+from mmc.training import checkpoint_io
+from mmc.training.checkpoint_io import (
     atomic_torch_save,
     prune_periodic_checkpoints,
 )

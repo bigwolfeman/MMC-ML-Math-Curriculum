@@ -1,4 +1,4 @@
-"""Contract tests for token-budget batching (olympiad_data/datasets/batching.py).
+"""Contract tests for token-budget batching (mmc/datasets/batching.py).
 
 Each test names the clause of the contract it checks. The sampler-level tests
 drive the real CurriculumSampler over a fake shard manager whose record lengths
@@ -13,14 +13,14 @@ from collections import Counter
 import pytest
 import torch
 
-from olympiad_data.datasets.batching import (
+from mmc.datasets.batching import (
     DynamicBatchingConfig,
     TokenBudgetPlan,
     WindowedTokenBudgetBatcher,
     collate_records,
 )
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
-from olympiad_data.training.checkpoint_io import atomic_torch_save, load_training_checkpoint
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.training.checkpoint_io import atomic_torch_save, load_training_checkpoint
 
 
 # ---------------------------------------------------------------------------

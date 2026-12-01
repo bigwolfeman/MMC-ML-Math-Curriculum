@@ -33,9 +33,9 @@ import re
 import sys
 from collections import Counter, defaultdict
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
 
 _INT = re.compile(r"^[−-]?\d[\d,]*$")
 _RATIONAL = re.compile(r"^[−-]?\d+/\d+$")

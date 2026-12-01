@@ -268,8 +268,8 @@ rg -n "Olympiad|Trace-Variety|stage 2|stage 3|stage 4|variety" ~/.codex/memories
 cat ~/.agents/skills/rlm-context/SKILL.md
 sed -n '1,220p' Ai-notes/07-03-2026/Trace-Variety-Audit/PLAN.md
 sed -n '221,520p' Ai-notes/07-03-2026/Trace-Variety-Audit/PLAN.md
-sed -n '1,220p' src/olympiad_data/generators/CLAUDE.md
-sed -n '221,520p' src/olympiad_data/generators/CLAUDE.md
+sed -n '1,220p' src/mmc/generators/CLAUDE.md
+sed -n '221,520p' src/mmc/generators/CLAUDE.md
 git status --short --branch
 ```
 
@@ -279,8 +279,8 @@ Registry listing:
 
 ```bash
 PYTHONPATH=src python - <<'PY'
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
 parents = [2,3,4]
 for p in parents:
     print('PARENT', p)
@@ -332,8 +332,8 @@ Compile check for touched files:
 
 ```bash
 PYTHONPATH=src python -m compileall -q \
-  src/olympiad_data/generators/fractions/advanced_v2.py \
-  src/olympiad_data/generators/fractions/negative_v2.py
+  src/mmc/generators/fractions/advanced_v2.py \
+  src/mmc/generators/fractions/negative_v2.py
 ```
 
 Exit: `0`.

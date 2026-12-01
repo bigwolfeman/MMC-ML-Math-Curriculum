@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.core.record_format import (
+from mmc.core.record_format import (
     AnswerSpanError,
     RecordFormatConfig,
     ResponseSpanError,
@@ -51,7 +51,7 @@ def _rows() -> dict:
 
 @pytest.fixture(scope="module")
 def stdouts():
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     rows = _rows()
     with PyExecutor(1) as ex:

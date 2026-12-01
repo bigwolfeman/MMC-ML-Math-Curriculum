@@ -54,8 +54,8 @@ from fractions import Fraction
 import pytest
 import sympy
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 X = sympy.Symbol("x")
 
@@ -480,7 +480,7 @@ def test_the_gate_fails_against_the_pre_repair_generator(monkeypatch) -> None:
     `_Stage6FoilDiversityGenerator._factors` branch), restored onto the live
     class so the failure is the real one and not a straw man.
     """
-    from olympiad_data.generators.algebra import polynomials
+    from mmc.generators.algebra import polynomials
 
     old_shapes = ("zero_constant", "unit_coefficient", "minus_unit_coefficient",
                   "repeated_factor", "cancelling_middle", "fraction_constants",

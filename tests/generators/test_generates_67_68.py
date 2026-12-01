@@ -27,8 +27,8 @@ from __future__ import annotations
 import random
 from collections import Counter
 
-from olympiad_data.generators.optimization import constrained_discrete as cd
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.optimization import constrained_discrete as cd
+from mmc.generators.registry import GeneratorRegistry
 
 
 STAGES = (

@@ -78,7 +78,7 @@ through the training path and fails on any false equality.
   lines and pieces with letters or `[ ]`. A line written outside that reading
   needs brackets.
 - The default test draws seeds 0-9 of every generator of the 1,255 scheduled
-  stages (about 7 s). `OLYMPIAD_FULL_EQUALITY=1 pytest -m slow` draws 0-199.
+  stages (about 7 s). `MMC_FULL_EQUALITY=1 pytest -m slow` draws 0-199.
 - Over seeds 1-400 of every generator of every scheduled stage, 63 stages change
   traces, no question changes, certification is identical (522,790 pass, 1,210
   fail before and after), and only 6.16.2 changes answers (90 draws, each now the

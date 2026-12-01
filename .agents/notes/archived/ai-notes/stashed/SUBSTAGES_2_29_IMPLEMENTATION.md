@@ -13,7 +13,7 @@ Implementation of negative mixed operations with 4-5 digit numbers, broken into 
 ## Implementation Details
 
 ### Location
-File: `src/olympiad_data/generators/arithmetic/substage_basic.py`
+File: `src/mmc/generators/arithmetic/substage_basic.py`
 
 ### Generator Classes
 
@@ -150,7 +150,7 @@ Answer: −7,312
 
 ### Direct instantiation:
 ```python
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 gen1 = GeneratorRegistry.get("negative_mixed_2.29.1")
 gen2 = GeneratorRegistry.get("negative_mixed_2.29.2")
@@ -161,7 +161,7 @@ problem = gen1.generate(difficulty=0.5)
 
 ### Stage lookup:
 ```python
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 generators = GeneratorRegistry.for_stage("2.29.1", instantiate=True)
 ```

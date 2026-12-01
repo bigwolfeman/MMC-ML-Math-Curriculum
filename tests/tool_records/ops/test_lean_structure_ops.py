@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 
 def _d1(question: str):
@@ -96,7 +96,7 @@ def test_the_set_ops_refuse_a_value_that_is_not_the_extremum(op, question, value
 
 
 def test_the_26_1_and_26_7_lanes_are_op_lanes_on_the_structure():
-    from olympiad_data.tool_records import family as F
+    from mmc.tool_records import family as F
 
     fam = F.load_family([p for p in F.family_files() if "band-24-27" in str(p)])
     for stage, op in (("26.1", "least_of_set"), ("26.7", "greatest_of_set")):

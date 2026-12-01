@@ -65,7 +65,7 @@ Added a config knob `n_ve` to control the number of value-embedding tables:
   `min(3, n_prelude)`; explicit int caps it. Line 533 honors it. Backward-compat
   (None reproduces the pinned growth seed bit-identically).
 - `MorphSeedConfig.n_ve: Optional[int] = None` + threaded into `to_morph_config()`.
-- **GOTCHA (footgun):** train_olympiad.py forwards morph_seed model-config keys
+- **GOTCHA (footgun):** train_mmc.py forwards morph_seed model-config keys
   through a WHITELIST `_MORPH_SEED_CFG_KEYS` (line 176). Any model.* yaml key NOT
   in that tuple is SILENTLY DROPPED — the model falls back to factory defaults.
   Had to add "n_ve" there. First launch built n_ve=3 (130.3M throwaway / would-be
@@ -228,7 +228,7 @@ also re-proves the GLA fix end-to-end w/ fused kernels). pad-64 vs pad-256 diffe
 HCA block at pad 384) fwd+bwd clean.
 
 SHIPPED: `seq_pad_multiple: 64` across configs/morph_seed_512_math*.yaml.
-END-TO-END (real train_olympiad path, fp_noret, 150-step smoke): **~2,400 samples/s,
+END-TO-END (real train_mmc path, fp_noret, 150-step smoke): **~2,400 samples/s,
 was ~830 → 2.9×**. Morph now ~85% of blueberry's in-training speed.
 Remaining 2.24× machinery gap = MORPH-repo work: HC kernel cost, CCA kernels, the
 ~3k-launch elementwise tail (torch.compile still blocked by window-kernel/dynamo issue).

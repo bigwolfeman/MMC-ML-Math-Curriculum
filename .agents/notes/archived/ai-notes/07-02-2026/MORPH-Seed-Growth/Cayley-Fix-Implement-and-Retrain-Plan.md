@@ -87,7 +87,7 @@ on `proj`).
 the broken mixers and cannot be hot-swapped)
 - Fresh d512 seed from scratch: `configs/morph_seed_512.yaml`, same regime (ternary backbone,
   int6 embed, compact vocab v1). Launch (venv!): `DISABLE_FUSED_KERNELS=1 ./.venv/bin/python
-  src/train_olympiad.py --config configs/morph_seed_512.yaml --model morph_seed --start-stage 0`.
+  src/train_mmc.py --config configs/morph_seed_512.yaml --model morph_seed --start-stage 0`.
 - WATCH FOR (success = the bug is gone):
   1. All 4 prelude blocks training (periodic gradflow probe) — the headline check.
   2. Activation norms bounded throughout (no explosion).

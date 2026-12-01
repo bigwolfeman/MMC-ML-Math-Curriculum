@@ -1,4 +1,4 @@
-"""Main entry point for the Olympiad-AI Training Wizard.
+"""Main entry point for the MMC Training Wizard.
 
 Usage:
     python tools/wizard/main.py

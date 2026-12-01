@@ -8,7 +8,7 @@
 # ±0.5γ crossings). Predict: fp morph GROKS stage 2.1 to ~1.0 like blueberry. Also
 # measures the fake-quant speed tax for free (samples/s vs ternary arm).
 #
-#   ./.venv/bin/python src/train_olympiad.py --run morph_math \
+#   ./.venv/bin/python src/train_mmc.py --run morph_math \
 #     --config configs/morph_seed_512_math_fp.yaml --model morph_seed \
 #     --max-steps 4200
 

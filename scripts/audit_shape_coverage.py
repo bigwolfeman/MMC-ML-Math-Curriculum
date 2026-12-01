@@ -25,14 +25,14 @@ import sys
 
 sys.path.insert(0, "src")
 
-from olympiad_data.ir.expr import (
+from mmc.ir.expr import (
     expression_skeleton,
     free_variables,
     parse_expression,
 )
-from olympiad_data.ir.schema import IRRecord
-from olympiad_data.ir.serialize import record_from_dict
-from olympiad_data.ir.split import dag_shape_key
+from mmc.ir.schema import IRRecord
+from mmc.ir.serialize import record_from_dict
+from mmc.ir.split import dag_shape_key
 
 #: Worklist lands beside the phase doc so the doc's reference never dangles.
 # Output goes to ignored/ , not into the frozen note archive: this script
@@ -94,7 +94,7 @@ def main() -> None:
     print(f"GSM8K: {sum(gsm_rows.values())} rows, {len(gsm_rows)} distinct shapes")
 
     # ---- 2. what our IR-native generator emits --------------------------
-    from olympiad_data.generators.word_problems import build_ir_problem
+    from mmc.generators.word_problems import build_ir_problem
 
     ours = collections.Counter()
     ours_text: dict[str, str] = {}

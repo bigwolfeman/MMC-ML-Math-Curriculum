@@ -27,10 +27,10 @@ import sys
 from collections import Counter
 from fractions import Fraction
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.core.text_norm import fold_dashes
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.core.text_norm import fold_dashes
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
 
 # A maximal numeric atom: an optional sign, digits, optionally /digits.
 # Commas inside numbers (1,000) are stripped before matching.

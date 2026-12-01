@@ -3,8 +3,8 @@ from __future__ import annotations
 import pytest
 import torch
 
-from olympiad_data.rl.policy_runtime import PolicyRuntime, TorchPolicyRuntime
-from olympiad_data.rl.rollout import PolicyOutput
+from mmc.rl.policy_runtime import PolicyRuntime, TorchPolicyRuntime
+from mmc.rl.rollout import PolicyOutput
 
 
 class ToyTokenizer:

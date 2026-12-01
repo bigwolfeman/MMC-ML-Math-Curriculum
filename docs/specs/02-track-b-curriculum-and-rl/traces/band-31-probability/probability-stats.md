@@ -19,7 +19,7 @@ shape up to parameters. One family, one file.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/probability_stats.py`. Each
+Generator module: `src/mmc/generators/probability_stats.py`. Each
 substage registers exactly one generator and draws exactly one lane
 (`problem_type`); confirmed by `dump_lanes.py --list-module probability_stats.py`
 and `--module probability_stats.py --seeds 60`.
@@ -829,7 +829,7 @@ T-605 (W-CP, 2026-10-01), in a worktree at HEAD `29984ba` with only the
 T-605 files changed, the four band-15 files, band 20 and this file in one run:
 
 ```text
-$ OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/olympiad-phaseB-local.lock \
+$ OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/mmc-phaseB-local.lock \
     ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 \
     band-15-combinatorics/*.md band-20-combinatorics/deep-strategy.md band-31-probability/probability-stats.md
   band-31-probability/probability-stats.md: python 29/29 pass, lean 0/0 pass, beside exemplars 0/0 pass, controls 0/0 pass

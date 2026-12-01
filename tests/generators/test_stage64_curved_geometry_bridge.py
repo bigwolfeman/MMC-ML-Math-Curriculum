@@ -3,11 +3,11 @@ import re
 from collections import Counter
 from fractions import Fraction
 
-from olympiad_data.core.types import Domain
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.geometry import curved_geometry_bridge  # noqa: F401
-from olympiad_data.generators.geometry.curved_geometry_bridge import _fmt_pi
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.geometry import curved_geometry_bridge  # noqa: F401
+from mmc.generators.geometry.curved_geometry_bridge import _fmt_pi
+from mmc.generators.registry import GeneratorRegistry
 
 
 # Step counts are bounded by the DECLARED curriculum contract for each stage

@@ -3,17 +3,17 @@ from __future__ import annotations
 from collections import Counter
 import random
 
-import olympiad_data.generators.boolean_logic  # noqa: F401
-import olympiad_data.generators.calculus_foundations  # noqa: F401
-import olympiad_data.generators.discrete_structures  # noqa: F401
-import olympiad_data.generators.linear_algebra  # noqa: F401
-import olympiad_data.generators.ml_math_bridge  # noqa: F401
-import olympiad_data.generators.probability_stats  # noqa: F401
-from olympiad_data.curriculum.stages import get_stage_config
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators.boolean_logic  # noqa: F401
+import mmc.generators.calculus_foundations  # noqa: F401
+import mmc.generators.discrete_structures  # noqa: F401
+import mmc.generators.linear_algebra  # noqa: F401
+import mmc.generators.ml_math_bridge  # noqa: F401
+import mmc.generators.probability_stats  # noqa: F401
+from mmc.curriculum.stages import get_stage_config
+from mmc.generators.registry import GeneratorRegistry
 
 from ._line_budgets import line_budget
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.traces.strategy import verify_strategy_trace
 
 
 EXPECTED = {

@@ -95,7 +95,7 @@ C-14 (a shadow is a `record` there, with the shadow named).
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py 63.5 --seeds 1` (working tree on `d8278a3`).
 
 ```text
-stage 63.5  generator 0 unit_circle_exact_63_5  class olympiad_data.generators.geometry.radian_bridge.UnitCircleExactGenerator
+stage 63.5  generator 0 unit_circle_exact_63_5  class mmc.generators.geometry.radian_bridge.UnitCircleExactGenerator
 
 ===== seed 1  generator 0 unit_circle_exact_63_5  lane first_quadrant  tokens 134  answer '(√3/2,1/2)'
 Determine the unit-circle coordinate $(cos t,sin t)$ at $t=π/6$.

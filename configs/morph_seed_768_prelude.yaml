@@ -18,7 +18,7 @@
 # width) — this is a forgetting-study EXPERIMENT, not the pinned transplant seed.
 #
 # Usage:
-#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/train_olympiad.py \
+#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/train_mmc.py \
 #       --config configs/morph_seed_768_prelude.yaml --model morph_seed \
 #       --start-stage 2 --end-stage 3 --max-steps 20000
 
@@ -125,7 +125,7 @@ logging:
 # WandB
 # =============================================================================
 wandb:
-  project: "olympiad-ai"
+  project: "mmc"
   tags:
     - "morph-seed"
     - "curriculum"

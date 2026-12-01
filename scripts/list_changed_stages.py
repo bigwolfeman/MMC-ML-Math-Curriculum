@@ -53,11 +53,11 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 def fingerprint(draws: int) -> dict[str, str]:
     """Hash of (spun question, trace, answer) over fixed seeds, per substage."""
     sys.path.insert(0, str(Path.cwd() / "src"))
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.language import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.language import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     result: dict[str, str] = {}
     for stage in sorted(SUBSTAGE_CONFIGS):
@@ -176,8 +176,8 @@ def main() -> int:
         sys.path.insert(0, str(PROJECT_ROOT / "src"))
         import yaml
 
-        import olympiad_data.generators  # noqa: F401
-        from olympiad_data.curriculum.schedule_compose import (
+        import mmc.generators  # noqa: F401
+        from mmc.curriculum.schedule_compose import (
             compose_schedule_fragments,
             real_sample_stages,
         )

@@ -18,14 +18,14 @@ import random
 import re
 from fractions import Fraction
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS, get_stage_config
-from olympiad_data.generators.base import ReasoningStep
-from olympiad_data.generators import rounded_closure_bandc as bandc
-from olympiad_data.generators.rounded_closure_bandc import BUILDERS as BANDC_BUILDERS
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS, get_stage_config
+from mmc.generators.base import ReasoningStep
+from mmc.generators import rounded_closure_bandc as bandc
+from mmc.generators.rounded_closure_bandc import BUILDERS as BANDC_BUILDERS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 def _root(stage: str) -> int:
@@ -117,10 +117,10 @@ def test_bandc_41_49_emit_new_grammar_traces():
             assert marker not in trace, (stage, marker)
 
 
-def test_bandc_41_49_certify_c2_under_olympiad_policy():
+def test_bandc_41_49_certify_c2_under_curriculum_policy():
     for index, stage in enumerate(MIGRATED, start=1):
         problem = _gen(stage).generate(_rng=random.Random(51000 + index))
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (stage, report.required_level, report.achieved_level, report.checks)
         assert report.required_level is CertificationLevel.C2_PROOF_LEAF, stage
         assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF, stage
@@ -160,7 +160,7 @@ def test_bandc_oracle_refutes_tampered_answer():
     for stage in ("41.1", "42.2", "44.3", "46.5", "48.1", "49.6"):
         problem = _gen(stage).generate(_rng=random.Random(123))
         tampered = replace(problem, answer=problem.answer + "_X", symbolic_answer=problem.answer + "_X")
-        report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
         assert not report.accepted, stage
         assert any(
             c.id == "rounded_closure" and c.status.value == "refuted" for c in report.checks
@@ -191,7 +191,7 @@ def test_bandc_oracle_refutes_semantic_payload_tampering():
         payload = _bandc_payload(problem)
         mutate(payload)
         tampered = replace(problem, cert_payload=_reencode(payload))
-        report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
         assert not report.accepted, (stage, payload)
         assert any(
             c.id == "rounded_closure" and c.status.value == "refuted" for c in report.checks
@@ -236,10 +236,10 @@ def test_stage50_57_generators_emit_policy_clean_valid_traces():
             assert marker not in trace, (stage, marker, trace)
 
 
-def test_stage50_57_generators_certify_under_olympiad_policy():
+def test_stage50_57_generators_certify_under_curriculum_policy():
     for index, stage in enumerate(LEGACY, start=1):
         problem = _gen(stage).generate(_rng=random.Random(51000 + index))
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (stage, report.required_level, report.achieved_level, report.checks)
         # Legacy 50-57 certify at C2 (single-leaf b64 leaves; 51.6's single-leaf
         # assembly was relabeled C3->C2 with the band-C .6 lanes per the honest-C3
@@ -287,7 +287,7 @@ def test_stage50_57_emit_topic_specific_payloads():
         assert op in check_ops, (stage, check_ops)
         assert surface_token in problem.question_template or surface_token in trace, (stage, trace)
 
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (stage, report.checks)
 
 
@@ -311,7 +311,7 @@ def test_stage50_57_variants_stay_in_payload_not_trace_surface():
 
             assert "variant=" not in problem.question_template
             assert "variant=" not in trace
-            report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+            report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
             assert report.accepted, (stage, seed, report.checks)
 
         assert len(variants) >= 3, (stage, variants)
@@ -332,7 +332,7 @@ def test_stage53_56_57_oracles_refute_semantic_tampering():
             if check["op"] == op:
                 mutate(check)
         tampered = _replace_rounded_payload(problem, payload)
-        report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
         assert not report.accepted, (generator_name, payload, report.checks)
         assert any(
             check.id == "rounded_closure" and check.status.value == "refuted"
@@ -363,7 +363,7 @@ def test_bandd_52_55_microstage_semantic_tampering():
         payload = _bandc_payload(problem)
         mutate(payload)
         tampered = replace(problem, cert_payload=_reencode(payload))
-        report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
         assert not report.accepted, (stage, payload)
         assert any(
             c.id == "rounded_closure" and c.status.value == "refuted" for c in report.checks

@@ -1,4 +1,4 @@
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.traces.strategy import verify_strategy_trace
 
 
 def test_semantic_validator_rejects_incomplete_branch_exhaustive_marker():

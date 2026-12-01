@@ -11,10 +11,10 @@ from dataclasses import dataclass
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records import lean_batch as LB
+from mmc.tool_records import admission as A
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records import lean_batch as LB
 
 
 def lane_of(text: str):
@@ -104,7 +104,7 @@ def test_lean_warning_other_than_unused_variable_rejects():
 def test_generator_digest_follows_a_helper_module_change():
     """The digest hashes the draws, so a change in a shared bank (not the
     generator's own module) changes it."""
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     dr = Drawer(1.0)
     before = dr.generator_digest("2.3", seeds=8)

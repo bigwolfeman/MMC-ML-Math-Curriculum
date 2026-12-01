@@ -13,11 +13,11 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import verified_goal as vg
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_notation import MINUS
-from olympiad_data.generators.verified_goal_leaf_steps_geo import _dist2, _dot_diff, _power
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import verified_goal as vg
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_notation import MINUS
+from mmc.generators.verified_goal_leaf_steps_geo import _dist2, _dot_diff, _power
 
 
 def _last_value(line: str) -> int:

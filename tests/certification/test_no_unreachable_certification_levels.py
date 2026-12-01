@@ -24,10 +24,11 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import build_certification_report
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.core.local_data import LocalDataMissing
 
 # The 14 that were broken. Named explicitly so a regression names itself rather
 # than showing up as an anonymous count.
@@ -49,7 +50,7 @@ def test_formerly_unreachable_assembly_stages_certify(stage):
         pytest.skip(f"{stage} has no registered generator")
     for seed in range(4):
         problem = gen.generate(_rng=random.Random(seed))
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (
             stage, seed, report.required_level, report.achieved_level,
             "required a level it cannot reach",
@@ -92,10 +93,12 @@ def test_no_registered_stage_requires_an_unreachable_level():
             continue
         try:
             problem = gen.generate(_rng=random.Random(0))
+        except LocalDataMissing:  # a file-backed stage on a clone without its local data
+            continue
         except Exception as exc:  # a stage that cannot generate is also broken
             failures.append((stage, f"generate raised {type(exc).__name__}: {exc}"))
             continue
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         if not report.accepted:
             failures.append((stage, f"required={report.required_level} achieved={report.achieved_level}"))
     assert not failures, f"{len(failures)} stages cannot certify: {failures[:12]}"

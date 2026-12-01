@@ -24,7 +24,7 @@ shape up to parameters. One family, one file.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/algebra/functional_equation_strategy.py`
+Generator module: `src/mmc/generators/algebra/functional_equation_strategy.py`
 (`dump_lanes.py --list-module algebra/functional_equation_strategy.py`: 14.1
 to 14.8). Each substage registers one generator. Lanes and draw counts are
 seeds 1-400.
@@ -602,7 +602,7 @@ the orchestrator's repair queue (run-first policy); none is fixed here.
 
 ## 10. Lint
 
-`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-14-functional-equations/functional-equation-strategy.md` (2026-09-29, H4):
+`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-14-functional-equations/functional-equation-strategy.md` (2026-09-29, H4):
 
 ```text
 == coverage: {'rows': 24, 'record': 3, 'beside': 0, 'none': 21, 'lean_lanes': 3, 'python_draws': 0, 'python_programs': 0, 'lean_probes': 55}

@@ -27,7 +27,7 @@ Status: design, measured on real draws. Author: S3-3M, 2026-09-30. Serves T-301,
 - 94 ops agree on 3 or more real draws. `is_primitive_triple`, `euclid_recover` ran only on repaired question wording (Q-c): no real draw of their lanes transcribes.
 - 4767 of 4827 templates (98.76%) map to an op (§4); the other 60 are named with the reason.
 - Each op is checked against the maintainer's standard (2026-09-30): "Is this something that meshes into the existing LLM ecosystem well? Would Anthropic ship this?" Shapes that exist only to pass a lint were not kept (§5).
-- Re-run: `OMP_NUM_THREADS=1 flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python ignored/spec03/op_table/run_table.py --draws 10`, then `mapping.py`, `api_view.py`, `demos.py` (same lock), `gen_doc.py`.
+- Re-run: `OMP_NUM_THREADS=1 flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python ignored/spec03/op_table/run_table.py --draws 10`, then `mapping.py`, `api_view.py`, `demos.py` (same lock), `gen_doc.py`.
 
 ## 1. The 111 patterns
 
@@ -4594,7 +4594,7 @@ print(Fraction(#q1, #q2))
 ### Q-l (transcriber). A hyphen before a number in prose is read as a minus
 
 - Wrong: 15.4 "a length-9 board" gives the number −9. For `transcriber-residue.md`.
-- Where: docs/specs/02-track-b-curriculum-and-rl/traces/band-15-combinatorics/strategy.md:1498 (15.4 monomer_domino_tilings); the defect is in the transcriber (src/olympiad_data/tool_records/ops/transcribe.py), not the question.
+- Where: docs/specs/02-track-b-curriculum-and-rl/traces/band-15-combinatorics/strategy.md:1498 (15.4 monomer_domino_tilings); the defect is in the transcriber (src/mmc/tool_records/ops/transcribe.py), not the question.
 
 ## 6. What this table does not verify
 

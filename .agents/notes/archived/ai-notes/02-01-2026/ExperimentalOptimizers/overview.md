@@ -33,7 +33,7 @@ Uses a 2D classification of parameters based on:
 
 ### CLI Usage
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --trust-optimizer \
     --trust-min-lr 0.3 \
     --trust-max-lr 2.0 \
@@ -69,7 +69,7 @@ Uses Snell's Law physics analogy:
 
 ### CLI Usage
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer \
     --snell-meta-lr 1e-4 \
     [other args]
@@ -99,7 +99,7 @@ Implements Nested Learning (NeurIPS 2025):
 
 ### CLI Usage
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --nested-optimizer \
     [other args]
 ```

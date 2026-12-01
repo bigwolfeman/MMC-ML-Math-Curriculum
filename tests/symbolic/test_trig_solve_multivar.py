@@ -6,7 +6,7 @@ from fractions import Fraction
 import pytest
 import sympy as sp
 
-from olympiad_data.symbolic import (
+from mmc.symbolic import (
     E, HALF, NEG_ONE, ONE, PI, TWO, ZERO,
     add, angle_addition_ledger, chain_rule_ledger, critical_points_ledger,
     directional_derivative_ledger, div, double_angle_ledger,

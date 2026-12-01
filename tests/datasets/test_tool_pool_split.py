@@ -11,8 +11,8 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.datasets.tool_variants import ToolRecordPool, admitted_stage_split, is_heldout_row
-from olympiad_data.tool_records import pool_rules as PR
+from mmc.datasets.tool_variants import ToolRecordPool, admitted_stage_split, is_heldout_row
+from mmc.tool_records import pool_rules as PR
 
 from test_tool_pool_lean import POOL, think_tokenizer
 

@@ -63,26 +63,26 @@ def test_a_changed_coverage_row_makes_the_gate_fail(census, monkeypatch):
 
 def test_a_moved_census_input_changes_the_digest(tmp_path, monkeypatch):
     before = NL.census_inputs_digest()
-    fake = tmp_path / "src/olympiad_data/generators"
+    fake = tmp_path / "src/mmc/generators"
     fake.mkdir(parents=True)
     (fake / "x.py").write_text("A = 1\n")
-    helper = tmp_path / "src/olympiad_data/symbolic/h.py"  # outside CENSUS_INPUTS, but imported by the census
+    helper = tmp_path / "src/mmc/symbolic/h.py"  # outside CENSUS_INPUTS, but imported by the census
     helper.parent.mkdir(parents=True)
     helper.write_text("B = 1\n")
     monkeypatch.setattr(NL, "ROOT", tmp_path)
-    one = NL.census_inputs_digest(loaded=["src/olympiad_data/symbolic/h.py"])
+    one = NL.census_inputs_digest(loaded=["src/mmc/symbolic/h.py"])
     (fake / "x.py").write_text("A = 2\n")
-    two = NL.census_inputs_digest(loaded=["src/olympiad_data/symbolic/h.py"])
+    two = NL.census_inputs_digest(loaded=["src/mmc/symbolic/h.py"])
     helper.write_text("B = 2\n")
-    three = NL.census_inputs_digest(loaded=["src/olympiad_data/symbolic/h.py"])
+    three = NL.census_inputs_digest(loaded=["src/mmc/symbolic/h.py"])
     assert len({before, one, two, three}) == 4
     assert NL.census_inputs_digest(loaded=[]) != three  # the recorded import closure is part of the digest
 
 
 def test_the_census_records_its_executed_import_closure(census):
     files = census["input_files"]
-    assert "src/olympiad_data/generators/registry.py" in files
-    assert "src/olympiad_data/certification/__init__.py" in files
+    assert "src/mmc/generators/registry.py" in files
+    assert "src/mmc/certification/__init__.py" in files
     assert all(f.startswith("src/") and f.endswith(".py") for f in files)
 
 
@@ -234,7 +234,7 @@ def test_stage_measures_and_flags(tmp_path):
 
 
 def test_the_holdout_fragment_the_tool_writes_loads_in_the_composer():
-    from olympiad_data.curriculum.phase_compose import load_dsl_holdout
+    from mmc.curriculum.phase_compose import load_dsl_holdout
 
     old, siblings = NL.trained_stages()
     ledger = {"inputs": "x", "held": {

@@ -530,7 +530,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rin "exponent\|\\bpow(" src/olympiad_data/generators/arithmetic/*.py`
+      `grep -rin "exponent\|\\bpow(" src/mmc/generators/arithmetic/*.py`
       returns zero hits. No `^` operator, no repeated-multiplication builder,
       anywhere in the 16 files inspected for band 2.
     notes: Very likely lives in a later band (algebra/number theory) — flagging as a scope boundary, not a defect, pending confirmation from whichever band owns it.
@@ -558,7 +558,7 @@ atoms:
     prereqs: [ar.place_value]
     status: gap
     covered_by: []
-    evidence: "`grep -in round( src/olympiad_data/generators/arithmetic/*.py` returns zero hits."
+    evidence: "`grep -in round( src/mmc/generators/arithmetic/*.py` returns zero hits."
 
   - id: ar.estimation
     name: Estimation via rounding before computing
@@ -568,7 +568,7 @@ atoms:
     prereqs: [ar.rounding]
     status: gap
     covered_by: []
-    evidence: "`grep -in estimat src/olympiad_data/generators/arithmetic/*.py` returns zero hits."
+    evidence: "`grep -in estimat src/mmc/generators/arithmetic/*.py` returns zero hits."
 
   - id: ar.number_line_reasoning
     name: Number-line / geometric model of signed-number magnitude and order
@@ -599,8 +599,8 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rln "edge_case\|rollover\|boundary" src/olympiad_data/generators/arithmetic/
-      src/olympiad_data/generators/config/arithmetic_stages/` returns only
+      `grep -rln "edge_case\|rollover\|boundary" src/mmc/generators/arithmetic/
+      src/mmc/generators/config/arithmetic_stages/` returns only
       comparison_v2.py (which weights "close" and "equal" comparison pairs, a
       different concern — see `ar.comparison`). `BinaryOpGenerator._generate_operand`
       (binary_op.py:126-150) is uniform `rng.randint(min_val, max_val)` over
@@ -893,7 +893,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rn "complex fraction\|nested fraction\|ComplexFraction" src/olympiad_data/`
+      `grep -rn "complex fraction\|nested fraction\|ComplexFraction" src/mmc/`
       returns zero hits. No stage in bands 3 or 4 presents a fraction with a
       fraction inside its numerator or denominator; ordinary division (3.5)
       always takes two already-flat fractions as input.
@@ -1158,8 +1158,8 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rn "percent\|Percent\|PERCENT" src/olympiad_data/generators/fractions/
-      src/olympiad_data/generators/decimals/ src/olympiad_data/generators/word_problems.py`
+      `grep -rn "percent\|Percent\|PERCENT" src/mmc/generators/fractions/
+      src/mmc/generators/decimals/ src/mmc/generators/word_problems.py`
       returns zero hits. No generator in band 3 or band 4 ever mentions percent,
       and `word_problems.py` (stage 2.95, outside this band) does not either.
     notes: >
@@ -1171,7 +1171,7 @@ atoms:
       word problem, but never poses "convert p% to a decimal/fraction" as its
       own question — so the base conversion atom is still absent even though
       a downstream application of it exists. No `percent_*.py` file anywhere
-      under `src/olympiad_data/generators/`.
+      under `src/mmc/generators/`.
 
   - id: dec.rate.ratio_and_proportion
     name: Solve a ratio or proportion (a:b = c:d, solve for the unknown term)
@@ -1188,8 +1188,8 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rn "ratio\|proportion\|Ratio\|Proportion" src/olympiad_data/generators/fractions/
-      src/olympiad_data/generators/decimals/` returns zero hits. No stage in
+      `grep -rn "ratio\|proportion\|Ratio\|Proportion" src/mmc/generators/fractions/
+      src/mmc/generators/decimals/` returns zero hits. No stage in
       bands 3/4 poses an a:b::c:? style problem or asks to solve for an
       unknown term in a proportion.
     notes: >
@@ -2255,7 +2255,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rni "extraneous" src/olympiad_data/` returns ZERO hits across the
+      `grep -rni "extraneous" src/mmc/` returns ZERO hits across the
       entire package. 6.8.1's executed traces end at `result:` with no
       verification line (unlike every band-5 equation builder, which emits a
       `check` step). The instances are constructed to have valid solutions, so
@@ -2751,7 +2751,7 @@ atoms:
       **DEAD-CODE FINDING (report loudly):** the registry name "arith_seq" is
       registered TWICE. `sequences_v2.py:86` `ArithSeqGenerator` (no
       `override=True`) registers first via
-      `algebra/__init__.py:24 import olympiad_data.generators.algebra.sequences_v2`
+      `algebra/__init__.py:24 import mmc.generators.algebra.sequences_v2`
       — its own docstring (`sequences_v2.py:4-6`) calls itself "Fresh rewrite
       — the v1 generators (sequences.py, series.py) have wrong stage IDs,
       crash bugs, NLP in scratchpads." `sequences.py:171`
@@ -3741,8 +3741,8 @@ atoms:
       labels stage id **17.12** as **"Graph vs Counting Choice"**
       ("Translate to graph form only when graph predicates are legal") — a
       concept for which **no generator exists anywhere in the codebase**
-      (`grep -rn "graph" src/olympiad_data/generators/strategy_*.py
-      src/olympiad_data/generators/olympiad_capstone.py` returns nothing
+      (`grep -rn "graph" src/mmc/generators/strategy_*.py
+      src/mmc/generators/olympiad_capstone.py` returns nothing
       matching this description). Meanwhile `curriculum/stages.py:7010`
       labels stage id **17.9** as **"FE First Substitution"**
       ("Choose the first functional-equation substitution under domain

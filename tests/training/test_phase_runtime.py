@@ -17,16 +17,16 @@ import torch
 import torch.nn.functional as F
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.datasets.tool_variants import ToolVariantConfig
-from olympiad_data.runs.outcomes import read_stage_outcomes, record_stage_outcome
-from olympiad_data.training.heldout import heldout_token_nll
-from olympiad_data.training.hydra_runtime import (
+from mmc.datasets.tool_variants import ToolVariantConfig
+from mmc.runs.outcomes import read_stage_outcomes, record_stage_outcome
+from mmc.training.heldout import heldout_token_nll
+from mmc.training.hydra_runtime import (
     flatten_training_config,
     resolved_container,
     validate_resolved_training_config,
     validate_stage1_data,
 )
-from olympiad_data.training.phase_runtime import web_text_preflight
+from mmc.training.phase_runtime import web_text_preflight
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -35,7 +35,7 @@ def _phased(name: str = "smollm2_staged_ideal") -> dict:
     with initialize_config_dir(version_base="1.3", config_dir=str(ROOT / "configs")):
         config = compose(
             config_name="train/morph_seed_512_math_v2",
-            overrides=[f"curriculum={name}", "runtime.output_dir=/tmp/olympiad-phase-runtime-test"],
+            overrides=[f"curriculum={name}", "runtime.output_dir=/tmp/mmc-phase-runtime-test"],
         )
     resolved = resolved_container(config)
     # The phased curriculum owns the web text and has no Stage 1 evaluator.

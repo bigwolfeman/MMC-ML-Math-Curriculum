@@ -2,7 +2,7 @@
 
 ## 1. Family map
 
-`src/olympiad_data/generators/number_theory/theorem_families.py` — one class per
+`src/mmc/generators/number_theory/theorem_families.py` — one class per
 substage (NonCoprimeCrt :184, ModularInverseGcd :300, EulerFermatWilson :379,
 MultiplicativeFunctions :467, QuadraticResidues :571, Pell :688, SumTwoSquares
 :811, ExponentialDiophantine :922, PadicEdge :1006, descent/vieta/multi-lemma

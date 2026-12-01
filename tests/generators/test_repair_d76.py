@@ -18,10 +18,10 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.datasets.sample_draw import generate_sample
-from olympiad_data.generators.number_theory import strategy as S
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.datasets.sample_draw import generate_sample
+from mmc.generators.number_theory import strategy as S
+from mmc.generators.registry import GeneratorRegistry
 
 SEEDS = range(1, 401)
 _NUM = r"(\d{1,3}(?:,\d{3})*)"

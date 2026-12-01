@@ -21,12 +21,12 @@ surface banks. I did not spin scratchpad/proof traces.
 
 ## Files Changed
 
-- `src/olympiad_data/generators/number_theory/strategy.py`
+- `src/mmc/generators/number_theory/strategy.py`
   - Added a compact `_question(...)` helper.
   - Added prompt-frame banks to all Stage 8 substages.
   - Preserved trace bodies and answer logic.
 
-- `src/olympiad_data/generators/number_theory/theorem_families.py`
+- `src/mmc/generators/number_theory/theorem_families.py`
   - Added missing third prompt frames to non-coprime CRT and modular gcd gates.
   - Made Euler/Fermat/Wilson, multiplicative functions, quadratic residues, Pell,
     sum-of-two-squares, exponential Diophantine, p-adic, recognition, CRT graph,

@@ -11,7 +11,7 @@ tree; the measurement scripts are named at each claim.
 
 ## 1. Why this exists
 
-`src/olympiad_data/ir/` turns a GSM8K word problem into a typed record that
+`src/mmc/ir/` turns a GSM8K word problem into a typed record that
 **computes** its own answer, and certifies it by re-executing the DAG and
 perturbing every input. It works: 25,162 records in the band-85 pool, 151 tests
 green, zero trace-shape conflicts over 1,500 draws per lane.

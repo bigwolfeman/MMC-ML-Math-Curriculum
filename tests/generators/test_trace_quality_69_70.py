@@ -1,7 +1,7 @@
 """Trace-quality gates for stages 69.1-69.7 and 70.1-70.6.
 
 The 2026-07-25 rebuild of
-``src/olympiad_data/generators/optimization/numerical_sequential.py`` fixed
+``src/mmc/generators/optimization/numerical_sequential.py`` fixed
 three defects across the whole band (see that module's docstring). These tests
 are what keep them fixed:
 
@@ -35,11 +35,11 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.certification import build_certification_report
-from olympiad_data.core.text_norm import fold_dashes
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_dsl import _FREE_LITERALS, _literals, _produces
-import olympiad_data.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.core.text_norm import fold_dashes
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_dsl import _FREE_LITERALS, _literals, _produces
+import mmc.generators  # noqa: F401  registers every generator
 
 
 STAGES = {
@@ -196,7 +196,7 @@ def test_certifies(stage):
     bad = 0
     for seed in range(300):
         problem = gen.generate(_rng=random.Random(seed))
-        if not build_certification_report(problem, policy="olympiad_certified", use_z3=False).accepted:
+        if not build_certification_report(problem, policy="curriculum_certified", use_z3=False).accepted:
             bad += 1
     assert bad == 0, (stage, bad)
 

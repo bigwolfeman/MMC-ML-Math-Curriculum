@@ -2,7 +2,7 @@
 
 Stage 2 covers all arithmetic operations from 1-digit basics through 8-digit PEMDAS with negatives. It contains 7 phases with 32+ active substages.
 
-Defined in: `src/olympiad_data/curriculum/stages.py` (`SUBSTAGE_CONFIGS` dict)
+Defined in: `src/mmc/curriculum/stages.py` (`SUBSTAGE_CONFIGS` dict)
 
 ---
 

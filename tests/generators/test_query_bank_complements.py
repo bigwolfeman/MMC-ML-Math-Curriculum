@@ -63,10 +63,10 @@ from typing import Dict, List, Tuple
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401 -- populates GeneratorRegistry
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
-from olympiad_data.language.banks.queries import QUERY_BANKS
+import mmc.generators  # noqa: F401 -- populates GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
+from mmc.language.banks.queries import QUERY_BANKS
 
 SRC_ROOT = Path(__file__).resolve().parents[2] / "src"
 

@@ -3,9 +3,9 @@ from __future__ import annotations
 import random
 import re
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.geometry import complex_plane_bridge
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.geometry import complex_plane_bridge
+from mmc.generators.registry import GeneratorRegistry
 
 
 GENERATOR_NAME = "complex_plane_notation_bridge_11_18"

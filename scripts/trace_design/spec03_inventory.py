@@ -1,6 +1,6 @@
 """Spec 03 T-104 / T-105 inventory of the lane blocks (the Python templates and the Lean blocks).
 
-    OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/olympiad-phaseB-local.lock \
+    OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/mmc-phaseB-local.lock \
         ./.venv/bin/python scripts/trace_design/spec03_inventory.py [--seeds 6]
 
 Writes
@@ -26,9 +26,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from olympiad_data.tool_records import api_surface as AS  # noqa: E402
-from olympiad_data.tool_records import lane_spec as LS  # noqa: E402
-from olympiad_data.tool_records.family import load_family  # noqa: E402
+from mmc.tool_records import api_surface as AS  # noqa: E402
+from mmc.tool_records import lane_spec as LS  # noqa: E402
+from mmc.tool_records.family import load_family  # noqa: E402
 
 OUT = ROOT / "ignored/spec03"
 
@@ -180,7 +180,7 @@ def main() -> int:
           f"callables {len(set().union(*map(set, pats)))}")
 
     # ---- question words from real draws
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     drawer = Drawer()
     q_by_pat = collections.defaultdict(list)

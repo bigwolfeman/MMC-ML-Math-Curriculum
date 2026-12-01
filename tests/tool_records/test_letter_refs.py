@@ -12,10 +12,10 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import comparator as C
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.pyexec import PyExecutor
 
 SOLVE_LANE = """stage: 5.8.1
 lane: literal_add_target_left literal_sub_minuend

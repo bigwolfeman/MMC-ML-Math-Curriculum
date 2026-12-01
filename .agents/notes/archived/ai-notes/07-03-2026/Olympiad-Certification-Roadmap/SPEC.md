@@ -14,8 +14,8 @@ Measured with:
 ```bash
 PYTHONPATH=src .venv/bin/python - <<'PY'
 from collections import Counter
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 ranges = [(12,1,16),(13,1,16),(14,1,16),(15,1,18),(16,1,18),(17,1,15),(18,1,16),(19,1,18),(20,1,15),(21,1,15),(22,1,12),(23,1,12),(24,1,15)]
 for st,a,b in ranges:
@@ -27,7 +27,7 @@ for st,a,b in ranges:
         gen=GeneratorRegistry.get(names[0])
         sub_acc=0
         for seed in range(3):
-            r=build_certification_report(gen.generate(seed=seed), policy='olympiad_certified')
+            r=build_certification_report(gen.generate(seed=seed), policy='curriculum_certified')
             total += 1
             accepted += int(r.accepted)
             sub_acc += int(r.accepted)
@@ -820,8 +820,8 @@ Verifier:
 
 Files likely touched:
 
-- `src/olympiad_data/certification/oracles/algebra.py`
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
+- `src/mmc/certification/oracles/algebra.py`
+- `src/mmc/generators/algebra/olympiad_expansion.py`
 - Stage 18/19/24 generators as needed.
 
 Acceptance:
@@ -833,8 +833,8 @@ Acceptance:
 
 Files likely touched:
 
-- `src/olympiad_data/certification/certifier.py`
-- `src/olympiad_data/certification/oracles/proof_graph.py`
+- `src/mmc/certification/certifier.py`
+- `src/mmc/certification/oracles/proof_graph.py`
 - number theory contradiction tests.
 
 Acceptance:
@@ -847,7 +847,7 @@ Acceptance:
 
 Files likely touched:
 
-- `src/olympiad_data/certification/oracles/geometry.py`
+- `src/mmc/certification/oracles/geometry.py`
 - Stage 21 generators.
 - Stage 24.5/24.11 tests.
 
@@ -860,7 +860,7 @@ Acceptance:
 
 Files likely touched:
 
-- `src/olympiad_data/certification/oracles/algebra.py` or new `functional_equations.py`.
+- `src/mmc/certification/oracles/algebra.py` or new `functional_equations.py`.
 - Stage 18/19/22/24 FE generators.
 
 Acceptance:
@@ -874,7 +874,7 @@ Acceptance:
 
 Files likely touched:
 
-- `src/olympiad_data/certification/oracles/number_theory.py`
+- `src/mmc/certification/oracles/number_theory.py`
 - Stage 23 generators.
 
 Acceptance:

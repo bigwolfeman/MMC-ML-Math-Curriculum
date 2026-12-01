@@ -3,7 +3,7 @@
 Companion to `Spec.md` (architecture/design). This file enumerates every change to
 both repos: files, signatures, config keys, tests, and ordering. MORPH changes are
 deliberately minimal (2 small functional patches + doc rot); everything else lives
-in Olympiad-AI.
+in MMC.
 
 ---
 
@@ -50,11 +50,11 @@ stale structure trees, deprecation narration, base.yaml number drift
 (carve@20000/route@21000 prose vs 29000/30000 actual), command discrepancies.
 Doc-only; report + uncommitted diff for review.
 
-**That is the entire MORPH diff.** Everything below is Olympiad-AI.
+**That is the entire MORPH diff.** Everything below is MMC.
 
 ---
 
-## Part B — Olympiad-AI changes
+## Part B — MMC changes
 
 ### O1. `morph_seed` model package — `src/models/morph_seed/`
 
@@ -144,10 +144,10 @@ a comment, NOT a hard dep (path install).
   build args). Versioned dir — maps are immutable once a seed trains on them.
 - Prints coverage report (tokens seen ≥1, ≥10; V_c estimate expected 2-6k).
 
-**`src/olympiad_data/vocab/compact_tokenizer.py`** (new): `CompactTokenizer`
+**`src/mmc/vocab/compact_tokenizer.py`** (new): `CompactTokenizer`
 - Wraps the augmented base tokenizer + loaded maps.
 - `__len__` → V_c (this is what defeats the model-recreate guard at
-  train_olympiad.py:2918 — `effective_vocab_size = len(tokenizer)` at :1588).
+  train_mmc.py:2918 — `effective_vocab_size = len(tokenizer)` at :1588).
 - `__call__`/`encode` → full encode then remap; **hard assert on OOV-of-map** with a
   clear error naming the offending token (synthetic data is enumerable; silent UNK is
   banned). `-100` never remapped.
@@ -161,10 +161,10 @@ a comment, NOT a hard dep (path install).
   (verified: span masking uses offsets, not ids).
 
 **Integration diffs (small, enumerated):**
-1. `src/train_olympiad.py` `create_curriculum_training_system` (~:1413-1470):
+1. `src/train_mmc.py` `create_curriculum_training_system` (~:1413-1470):
    if config key `vocab_map` set, wrap the augmented tokenizer in CompactTokenizer
    before it is handed to MaskedTokenizer/ShardManager. Single insertion point.
-2. `src/train_olympiad.py:1980`: replace hardcoded `s_token_id = 49152` with
+2. `src/train_mmc.py:1980`: replace hardcoded `s_token_id = 49152` with
    tokenizer lookup of `<|S|>` (correct in both full and compact modes — a bugfix
    regardless of this project).
 3. `ShardManager._tokenize`: NO change needed if CompactTokenizer wraps encode
@@ -275,5 +275,5 @@ Ai-notes is the durable record until fixed.
 ## Part D — Explicitly NOT changing
 - MORPH forward semantics, kernels, configs (beyond the two guards).
 - Olympiad curriculum/generators/stages (data engine untouched by this workstream).
-- No Hydra retrofit of train_olympiad.py in this pass (pre-existing argparse+YAML;
+- No Hydra retrofit of train_mmc.py in this pass (pre-existing argparse+YAML;
   wandb logging of full resolved config is already present and stays mandatory).

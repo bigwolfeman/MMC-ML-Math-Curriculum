@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Export olympiad curriculum problems as MORPH pretokenized shards.
+Export MMC curriculum problems as MORPH pretokenized shards.
 
 Emits a MORPH ``_Source`` directory (morph/training/curriculum_data.py) that can
 be interleaved as a weighted ``reasoning_midtrain`` replay source in MORPH
@@ -119,7 +119,7 @@ def enumerate_export_stages(parents: List[int],
     Deprecated substages / parents are dropped. Explicit substage ids are
     appended verbatim (deprecation is the caller's call for those).
     """
-    from olympiad_data.curriculum.stages import (
+    from mmc.curriculum.stages import (
         STAGE_CONFIGS,
         SUBSTAGE_CONFIGS,
         _get_deprecated_stages,
@@ -173,7 +173,7 @@ def _mix_seed(base_seed: int, stage_id: str, doc_idx: int, salt: int) -> int:
 
 
 def _stage_digits(stage_id: str) -> Tuple[Optional[int], Optional[int]]:
-    from olympiad_data.datasets.shard_manager import get_stage_config
+    from mmc.datasets.shard_manager import get_stage_config
     try:
         sc = get_stage_config(_stage_key(stage_id))
         return getattr(sc, "max_digits", None), getattr(sc, "min_digits", None)
@@ -190,7 +190,7 @@ def _make_doc(manager, generators, stage_id, doc_idx, base_seed, difficulty,
     """
     import random
 
-    from olympiad_data.training.grading import extract_answer_from_tags
+    from mmc.training.grading import extract_answer_from_tags
 
     generator = random.Random(_mix_seed(base_seed, stage_id, doc_idx, 0)).choice(generators)
     grng = random.Random(_mix_seed(base_seed, stage_id, doc_idx, 1))
@@ -203,7 +203,7 @@ def _make_doc(manager, generators, stage_id, doc_idx, base_seed, difficulty,
         problem = generator.generate(difficulty=difficulty, max_digits=mx, min_digits=mn)
     certification = None
     if certification_policy is not None:
-        from olympiad_data.certification import build_certification_report
+        from mmc.certification import build_certification_report
 
         report = build_certification_report(
             problem, policy=certification_policy
@@ -254,9 +254,9 @@ _WK: Dict[str, Any] = {}
 def _worker_init(tokenizer_name: str, format_mode: str, seed: int,
                  docs_per_substage: int, max_seq_len: int) -> None:
     sys.path.insert(0, str(REPO_ROOT / "src"))
-    from olympiad_data.datasets.shard_manager import ShardManager, ShardConfig
-    from olympiad_data.language import create_spinner
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.datasets.shard_manager import ShardManager, ShardConfig
+    from mmc.language import create_spinner
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer(
         tokenizer_name=tokenizer_name, format_mode=format_mode, verbose=False,
@@ -276,7 +276,7 @@ def _gen_chunk(item: Tuple) -> Optional[Dict[str, Any]]:
     Token data goes via disk (not IPC) so this scales to billions of tokens."""
     (stage_id, start, count, base_seed, difficulty, max_seq_len, tmp_dir,
      certification_policy) = item
-    from olympiad_data.generators.registry import GeneratorRegistry
+    from mmc.generators.registry import GeneratorRegistry
 
     manager = _WK["manager"]
     generators = GeneratorRegistry.for_stage(_stage_key(stage_id))
@@ -361,7 +361,7 @@ def parse_args() -> argparse.Namespace:
                         "balance; output is byte-identical regardless of chunk/worker count.")
     p.add_argument(
         "--certification-policy",
-        default="olympiad_certified",
+        default="curriculum_certified",
         help="fail-closed certification policy; use 'none' only for an explicitly "
              "uncertified diagnostic export",
     )
@@ -431,9 +431,9 @@ def main() -> int:
         else str(args.certification_policy)
     )
 
-    from olympiad_data.datasets.shard_manager import ShardManager, ShardConfig
-    from olympiad_data.language import create_spinner
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.datasets.shard_manager import ShardManager, ShardConfig
+    from mmc.language import create_spinner
+    from mmc.vocab import build_augmented_tokenizer
 
     out_dir = (REPO_ROOT / args.out) if not Path(args.out).is_absolute() else Path(args.out)
     out_parent = out_dir.parent
@@ -483,9 +483,9 @@ def main() -> int:
     # --workers. Token data streams through per-chunk temp segment files (disk, not IPC)
     # so this scales to billions of tokens.
     # ------------------------------------------------------------------
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.core.constants import DEFAULT_GENERATION_DIFFICULTY
-    from olympiad_data.datasets.shard_manager import normalize_generation_difficulty
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.core.constants import DEFAULT_GENERATION_DIFFICULTY
+    from mmc.datasets.shard_manager import normalize_generation_difficulty
 
     difficulty = normalize_generation_difficulty(DEFAULT_GENERATION_DIFFICULTY)
 
@@ -502,10 +502,10 @@ def main() -> int:
         "code_sha256": {
             "exporter": _sha256(Path(__file__)),
             "certifier": _sha256(
-                REPO_ROOT / "src/olympiad_data/certification/certifier.py"
+                REPO_ROOT / "src/mmc/certification/certifier.py"
             ),
             "geometry_validator": _sha256(
-                REPO_ROOT / "src/olympiad_data/traces/geometry.py"
+                REPO_ROOT / "src/mmc/traces/geometry.py"
             ),
         },
     }

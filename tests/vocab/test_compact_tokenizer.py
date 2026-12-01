@@ -10,9 +10,9 @@ import numpy as np
 import pytest
 import torch
 
-from conftest import OLYMPIAD_SAMPLES
+from conftest import MMC_SAMPLES
 
-from olympiad_data.vocab import (
+from mmc.vocab import (
     CompactTokenizer,
     CompactVocabOOVError,
     load_vocab_map,
@@ -70,20 +70,20 @@ class TestSizeSurface:
 # ===========================================================================
 
 class TestRoundTrip:
-    @pytest.mark.parametrize("idx", range(len(OLYMPIAD_SAMPLES)))
+    @pytest.mark.parametrize("idx", range(len(MMC_SAMPLES)))
     def test_encode_matches_base_through_map(
         self, idx, base_tokenizer, compact_tokenizer, map_dir
     ):
         vm = load_vocab_map(map_dir)
-        text = OLYMPIAD_SAMPLES[idx]
+        text = MMC_SAMPLES[idx]
         base_ids = base_tokenizer.encode(text, add_special_tokens=True)
         compact_ids = compact_tokenizer.encode(text, add_special_tokens=True)
         assert len(compact_ids) == len(base_ids)
         assert vm.compact_to_full[compact_ids].tolist() == base_ids
 
-    @pytest.mark.parametrize("idx", range(len(OLYMPIAD_SAMPLES)))
+    @pytest.mark.parametrize("idx", range(len(MMC_SAMPLES)))
     def test_decode_identity(self, idx, base_tokenizer, compact_tokenizer):
-        text = OLYMPIAD_SAMPLES[idx]
+        text = MMC_SAMPLES[idx]
         base_ids = base_tokenizer.encode(text, add_special_tokens=True)
         compact_ids = compact_tokenizer.encode(text, add_special_tokens=True)
         assert compact_tokenizer.decode(compact_ids) == base_tokenizer.decode(base_ids)
@@ -91,7 +91,7 @@ class TestRoundTrip:
     def test_call_matches_encode_and_offsets_passthrough(
         self, base_tokenizer, compact_tokenizer
     ):
-        text = OLYMPIAD_SAMPLES[0]
+        text = MMC_SAMPLES[0]
         enc = compact_tokenizer(
             text, return_tensors=None, return_offsets_mapping=True,
             add_special_tokens=True,
@@ -105,7 +105,7 @@ class TestRoundTrip:
         assert list(enc["offset_mapping"]) == list(base_enc["offset_mapping"])
 
     def test_tensor_remap(self, base_tokenizer, compact_tokenizer):
-        text = OLYMPIAD_SAMPLES[2]
+        text = MMC_SAMPLES[2]
         enc = compact_tokenizer(text, return_tensors="pt")
         assert isinstance(enc["input_ids"], torch.Tensor)
         base_enc = base_tokenizer(text, return_tensors="pt")
@@ -115,7 +115,7 @@ class TestRoundTrip:
 
     def test_shard_manager_tokenize_shape(self, compact_tokenizer):
         """The exact __call__ signature ShardManager._tokenize uses works."""
-        text = OLYMPIAD_SAMPLES[3]
+        text = MMC_SAMPLES[3]
         enc = compact_tokenizer(
             text, return_tensors=None, return_offsets_mapping=True,
             add_special_tokens=True,
@@ -207,7 +207,7 @@ class TestSpecialTokens:
         assert all(0 <= i < len(compact_tokenizer) for i in ids)
 
     def test_s_token_lookup_replaces_hardcode(self, base_tokenizer, compact_tokenizer):
-        """The train_olympiad.py:1980 bugfix path: <|S|> via lookup, not 49152."""
+        """The train_mmc.py:1980 bugfix path: <|S|> via lookup, not 49152."""
         assert base_tokenizer.convert_tokens_to_ids("<|S|>") == 49152
         compact_s = compact_tokenizer.convert_tokens_to_ids("<|S|>")
         assert compact_s != 49152
@@ -239,7 +239,7 @@ class TestVocabDict:
 
     def test_answer_weighter_resolves_tags(self, compact_tokenizer):
         """AnswerTokenWeighter finds <|A|>/<|/A|> through the wrapper."""
-        from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+        from mmc.training.answer_weighter import AnswerTokenWeighter
 
         weighter = AnswerTokenWeighter(compact_tokenizer, answer_weight=10.0)
         vocab = compact_tokenizer.get_vocab()
@@ -249,7 +249,7 @@ class TestVocabDict:
 
     def test_answer_weighter_weights_answer_region(self, compact_tokenizer):
         """End-to-end: weights land on tokens between compact tag ids."""
-        from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+        from mmc.training.answer_weighter import AnswerTokenWeighter
 
         weighter = AnswerTokenWeighter(
             compact_tokenizer, answer_weight=10.0, default_weight=1.0
@@ -280,7 +280,7 @@ class TestMaskSurface:
 
     def test_masked_tokenizer_wraps_compact(self, compact_tokenizer):
         """MaskedTokenizer over CompactTokenizer: mask sized V_c, no new tokens."""
-        from olympiad_data.datasets.tokenizer import MaskedTokenizer
+        from mmc.datasets.tokenizer import MaskedTokenizer
 
         size_before = len(compact_tokenizer)
         masked = MaskedTokenizer(compact_tokenizer, tier=2)
@@ -296,13 +296,13 @@ class TestMaskSurface:
 
     def test_masked_tokenizer_base_accessor(self, compact_tokenizer):
         """ShardManager unwraps exactly one layer: gets the CompactTokenizer."""
-        from olympiad_data.datasets.tokenizer import MaskedTokenizer
+        from mmc.datasets.tokenizer import MaskedTokenizer
 
         masked = MaskedTokenizer(compact_tokenizer, tier=10)
         assert masked.get_base_tokenizer() is compact_tokenizer
 
     def test_tier10_generation_mask_is_full_vocabulary(self, compact_tokenizer):
-        from olympiad_data.datasets.tokenizer import MaskedTokenizer
+        from mmc.datasets.tokenizer import MaskedTokenizer
 
         masked = MaskedTokenizer(compact_tokenizer, tier=10)
         mask = masked.get_vocab_mask()

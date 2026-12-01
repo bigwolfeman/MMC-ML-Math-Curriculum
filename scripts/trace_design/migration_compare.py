@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 
-from olympiad_data.tool_records.api_surface import program_shape  # noqa: E402
+from mmc.tool_records.api_surface import program_shape  # noqa: E402
 
 
 def pool_dirs(path: Path) -> list[Path]:

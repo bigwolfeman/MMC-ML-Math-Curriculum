@@ -1,7 +1,7 @@
 """
-MorphSeed wrapper and factory for the Olympiad-AI model registry.
+MorphSeed wrapper and factory for the MMC model registry.
 
-Wraps a MORPHTransformer (built from MorphSeedConfig) behind the OlympiadModel
+Wraps a MORPHTransformer (built from MorphSeedConfig) behind the MMCModel
 protocol so the seed trains in the standard curriculum harness
 (`--model morph_seed`). MORPH's own quant passes (ternary QAT scope=backbone,
 int6 embedding QAT) are applied at construction so the seed trains in the
@@ -78,7 +78,7 @@ os.environ.setdefault("DISABLE_FUSED_KERNELS", "1")
 
 # MUST also precede any cudnn convolution/SDPA call in this process (env var is
 # read lazily on first cudnn handle use, not cached at torch import — verified
-# empirically 2026-07-03). train_olympiad.py's setup_cudnn_flash_attention()
+# empirically 2026-07-03). train_mmc.py's setup_cudnn_flash_attention()
 # sets TORCH_CUDNN_V8_API_DISABLED=1 process-wide for TitanMAC's windowed
 # flash-SDPA on the 5090 (added 2026-01-17, unrelated to MORPH). Side effect:
 # disabling the v8 API also disables cuDNN's fast grouped/depthwise conv
@@ -96,7 +96,7 @@ os.environ.setdefault("DISABLE_FUSED_KERNELS", "1")
 # workaround was pure downside for this model.
 #
 # PLACEMENT: popped in MorphSeedWrapper.__init__ (not at module import) — this
-# module is imported by the model registry in EVERY train_olympiad run, and a
+# module is imported by the model registry in EVERY train_mmc run, and a
 # module-level pop would strip TitanMAC runs of the workaround they need. Only
 # an actual morph_seed build (one model family per process — see
 # docs/runtime-invariants.md §1 in the MORPH repo) may clear it. The env var is
@@ -112,7 +112,7 @@ from ..registry import ModelRegistry
 
 class MorphSeedWrapper(nn.Module):
     """
-    OlympiadModel-protocol wrapper around a quantized MORPHTransformer seed.
+    MMCModel-protocol wrapper around a quantized MORPHTransformer seed.
 
     Responsibilities:
         1. Build MORPHTransformer from MorphSeedConfig and apply MORPH's own
@@ -431,7 +431,7 @@ def create_morph_seed(
     """
     Factory for the MORPH seed model.
 
-    Tolerates and ignores the TitanMAC kwargs train_olympiad.py always passes
+    Tolerates and ignores the TitanMAC kwargs train_mmc.py always passes
     (n_layers, n_persistent, use_block_sparse, block_size, causal,
     attention_dropout, tie_weights, use_neural_memory, gradient_checkpointing,
     memory_*, titans_variant, segment_size, n_memory_tokens, n_memory_layers,

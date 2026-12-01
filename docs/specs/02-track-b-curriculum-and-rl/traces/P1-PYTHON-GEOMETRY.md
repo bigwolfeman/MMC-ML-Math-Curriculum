@@ -60,7 +60,7 @@ changed. Scratch evidence (not in the repo): `/tmp/claude-1000/p1x/`
 - Ground truth: 9.1 valid iff all angles > 0 and the sum is 180. 9.3 valid iff
   that and `∠B = ∠C`.
 - Runs: `./.venv/bin/python`, sympy 1.14.0, `OMP_NUM_THREADS=1`, one process,
-  under `flock /tmp/olympiad-phaseB-local.lock`. The decision harness runs
+  under `flock /tmp/mmc-phaseB-local.lock`. The decision harness runs
   each step in process with a 10 s alarm (the STYLE §4.4 limit) and counts
   sympy `evalf` calls. Full programs run as a `python -c` subprocess (sympy
   import included) with a 60 s limit.

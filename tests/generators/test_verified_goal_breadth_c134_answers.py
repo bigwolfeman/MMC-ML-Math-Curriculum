@@ -7,7 +7,7 @@ module. A transcription slip that lands in the payload and the answer together
 survives all of that.
 
 So this file recomputes every answer from the `surface` string alone, in plain
-Python, importing nothing from `olympiad_data` except the registry needed to
+Python, importing nothing from `mmc` except the registry needed to
 draw a problem: no generator helper, no oracle op, no answer binder. If a
 widened draw range ever produces an instance whose stated answer is not the one
 the stated question implies, this is what says so.
@@ -26,8 +26,8 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 300
 

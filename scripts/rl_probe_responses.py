@@ -59,7 +59,7 @@ def main():
     args = ap.parse_args()
 
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     device = torch.device(args.device)
     cfg = load_config_module(args.config)

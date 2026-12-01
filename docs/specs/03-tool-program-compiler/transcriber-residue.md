@@ -1,7 +1,7 @@
 # Transcriber residue (Spec 03, T-222, gate S3-G2)
 
 Status: MEASURED 2026-09-30 at HEAD `1549522` plus the uncommitted
-`src/olympiad_data/tool_records/ops/transcribe.py`. Owner: S3-2B.
+`src/mmc/tool_records/ops/transcribe.py`. Owner: S3-2B.
 T-225 follow-ups (S3-2T) re-measured 2026-09-30 at HEAD `cd4a720` plus the
 working tree: see "T-225 follow-ups" below; the tables above it are the
 T-222 measurement, unchanged except where that section says. W-TR (T-608)
@@ -17,8 +17,8 @@ lane keeps a raw template with `why-raw:`, spec §3.7).
 ## The gate
 
 ```
-PYTHONPATH=src OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/olympiad-phaseB-local.lock \
-  ./.venv/bin/python -m olympiad_data.tool_records.ops.transcribe gate \
+PYTHONPATH=src OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/mmc-phaseB-local.lock \
+  ./.venv/bin/python -m mmc.tool_records.ops.transcribe gate \
   --bands 2-6 --stages 14.3,34.3,35.1,35.3,35.11,38.3 --seeds 1-400 --jobs 2 \
   --known tests/tool_records/ops/known_answer_defects.json \
   --out ignored/spec03/transcribe_gate
@@ -216,9 +216,9 @@ What moved:
 
 ## Mutation log (T-224, T-225)
 
-`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python
+`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python
 tests/tool_records/ops/mutate_transcribe.py --out <file>`. Each mutation runs in an isolated copy of
-`src/olympiad_data` against `tests/tool_records/ops/test_transcribe.py`; M53-M55 mutate
+`src/mmc` against `tests/tool_records/ops/test_transcribe.py`; M53-M55 mutate
 `lane_spec.py` (the fourth field of the entry).
 
 - Working tree (without `patch/lane_spec.patch`): **52 of 52 killed** (M01-M52),
@@ -334,8 +334,8 @@ fixed (old generators are frozen).
 ### Gate, before and after
 
 ```
-PYTHONPATH=src OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/olympiad-phaseB-local-2.lock timeout 3000 \
-  ./.venv/bin/python -m olympiad_data.tool_records.ops.transcribe gate --bands 2-84 --seeds 1-400 --jobs 2 \
+PYTHONPATH=src OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/mmc-phaseB-local-2.lock timeout 3000 \
+  ./.venv/bin/python -m mmc.tool_records.ops.transcribe gate --bands 2-84 --seeds 1-400 --jobs 2 \
   --known tests/tool_records/ops/known_answer_defects.json --out <dir>
 ```
 

@@ -1,9 +1,9 @@
 import random
 
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.generators.geometry import circle_strategy  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
+from mmc.core.formatter import ProblemFormatter
+from mmc.generators.geometry import circle_strategy  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
 
 
 STAGE10_CIRCLE_GENERATORS = {

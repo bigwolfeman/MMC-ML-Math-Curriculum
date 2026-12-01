@@ -14,9 +14,9 @@ from types import SimpleNamespace
 
 import pytest
 
-import olympiad_data.rl  # noqa: F401 - imports standard rollout registrations
-from olympiad_data.core.record_format import MODE_THINK_BOXED, RecordFormatConfig
-from olympiad_data.rl.answers import (
+import mmc.rl  # noqa: F401 - imports standard rollout registrations
+from mmc.core.record_format import MODE_THINK_BOXED, RecordFormatConfig
+from mmc.rl.answers import (
     AnswerKey,
     AnswerKeyError,
     AnswerParseFailure,
@@ -30,9 +30,9 @@ from olympiad_data.rl.answers import (
     read_answer,
     reader_format,
 )
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.reward_routes import RewardRouteId, RewardSignalBundle, score_reward_route
-from olympiad_data.rl.rollout import (
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.reward_routes import RewardRouteId, RewardSignalBundle, score_reward_route
+from mmc.rl.rollout import (
     RolloutExecutor,
     RolloutTask,
     ScriptedPolicyRuntime,
@@ -40,8 +40,8 @@ from olympiad_data.rl.rollout import (
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.schema import Artifact, ArtifactType, GateStatus, TerminalStatus, Visibility
-from olympiad_data.training.grading import normalize_answer
+from mmc.rl.schema import Artifact, ArtifactType, GateStatus, TerminalStatus, Visibility
+from mmc.training.grading import normalize_answer
 
 ROWS = json.loads((Path(__file__).parent / "data" / "tool_answer_rows.json").read_text(encoding="utf-8"))["rows"]
 PY = sorted(name for name, row in ROWS.items() if row["tool"] == "python")
@@ -311,7 +311,7 @@ def test_executor_rewards_a_python_tool_record_through_tool_record_v1():
     phases["answer"] = type(phases["answer"])(**{**_fields(phases["answer"]), "parser": "tool_record_v1"})
     from dataclasses import replace
 
-    from olympiad_data.rl.compiler import RolloutGraphCompiler
+    from mmc.rl.compiler import RolloutGraphCompiler
 
     graph = RolloutGraphCompiler(
         registered_gates=frozenset(default_gates()), registered_parsers=frozenset(default_parsers())
@@ -336,7 +336,7 @@ def _fields(obj):
 
 
 def _admission_verdict(row, response):
-    from olympiad_data.tool_records import admission
+    from mmc.tool_records import admission
 
     res = {"rc": 0, "err": "", "exc": "", "out": response + "\n"}
     code, _ = admission.judge_python(res, SimpleNamespace(answer=row["dsl_answer"]), (row["type"], row.get("read")))

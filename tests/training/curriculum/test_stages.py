@@ -2,13 +2,13 @@
 """
 Tests for stage parsing and comparison utilities.
 
-These functions live in src/train_olympiad.py (a script, not a module), so they
+These functions live in src/train_mmc.py (a script, not a module), so they
 are imported directly from their underlying dependencies. The three functions
 under test — parse_stage_id, stage_to_numeric, stage_reached_end — are defined
-at module level in train_olympiad.py and depend only on:
+at module level in train_mmc.py and depend only on:
 
-    - olympiad_data.curriculum.stages.SUBSTAGE_CONFIGS
-    - olympiad_data.curriculum.stages.LEGACY_STAGE_MAP
+    - mmc.curriculum.stages.SUBSTAGE_CONFIGS
+    - mmc.curriculum.stages.LEGACY_STAGE_MAP
 
 The functions are copied verbatim here (see _parse_stage_id, _stage_to_numeric,
 _stage_reached_end) so we test the exact logic without importing the full 4000+
@@ -33,18 +33,18 @@ _SRC = Path(__file__).parent.parent.parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS, LEGACY_STAGE_MAP
-from olympiad_data.curriculum.state import StageId
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS, LEGACY_STAGE_MAP
+from mmc.curriculum.state import StageId
 
 # ---------------------------------------------------------------------------
-# Local copies of the functions under test (mirroring train_olympiad.py ~365-489)
+# Local copies of the functions under test (mirroring train_mmc.py ~365-489)
 # These are tested rather than the original to avoid importing the full script.
 # ---------------------------------------------------------------------------
 
 
 def _parse_stage_id(stage_str: str) -> StageId:
     """
-    Mirrors parse_stage_id() from train_olympiad.py lines ~365-401.
+    Mirrors parse_stage_id() from train_mmc.py lines ~365-401.
 
     Parses a stage string into int (for pure integer stages) or str (for
     sub-stages and decimal notation).
@@ -78,7 +78,7 @@ def _parse_stage_id(stage_str: str) -> StageId:
 
 def _stage_to_numeric(stage: StageId) -> float:
     """
-    Mirrors stage_to_numeric() from train_olympiad.py lines ~404-469.
+    Mirrors stage_to_numeric() from train_mmc.py lines ~404-469.
 
     Converts any stage identifier to a float for ordering comparisons.
     """
@@ -122,7 +122,7 @@ def _stage_to_numeric(stage: StageId) -> float:
 
 def _stage_reached_end(current: StageId, end: StageId) -> bool:
     """
-    Mirrors stage_reached_end() from train_olympiad.py lines ~472-489.
+    Mirrors stage_reached_end() from train_mmc.py lines ~472-489.
 
     Returns True when current >= end (end stage is an exclusive boundary).
     """

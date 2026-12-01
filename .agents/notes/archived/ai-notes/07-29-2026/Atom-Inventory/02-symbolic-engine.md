@@ -1,4 +1,4 @@
-# Symbolic Derivation Engine — `src/olympiad_data/symbolic/` (2026-07-29)
+# Symbolic Derivation Engine — `src/mmc/symbolic/` (2026-07-29)
 
 Supersedes `utils/exact_polynomial.py` for **new** work (that module and all
 its callers are untouched — the curriculum freeze holds). Unblocks the ~27

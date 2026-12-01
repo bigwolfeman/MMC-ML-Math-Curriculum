@@ -16,7 +16,7 @@ sys.path.insert(0, str(Path(__file__).parent / "src"))
 
 import torch
 from transformers import AutoTokenizer
-from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+from mmc.training.answer_weighter import AnswerTokenWeighter
 
 
 def test_answer_weighter():

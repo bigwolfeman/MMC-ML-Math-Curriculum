@@ -1,5 +1,5 @@
 """Gates for the Olympiad copy of the hardware-adaptive data placement module
-(src/olympiad_data/datasets/data_placement.py — sync twin of MORPH's
+(src/mmc/datasets/data_placement.py — sync twin of MORPH's
 morph/training/data_placement.py) and its wiring into NLPCorpusSource.
 
 The full policy/prefetch suite lives in the MORPH repo (tests/test_data_placement.py);
@@ -14,12 +14,12 @@ import numpy as np
 import pytest
 import torch
 
-from olympiad_data.datasets.data_placement import (
+from mmc.datasets.data_placement import (
     DataRuntimeConfig,
     TokenStore,
     decide_tier,
 )
-from olympiad_data.datasets.nlp_source import NLPCorpusSource
+from mmc.datasets.nlp_source import NLPCorpusSource
 
 GB = 1 << 30
 

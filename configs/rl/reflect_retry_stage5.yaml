@@ -16,5 +16,5 @@ source:
   difficulty: 1.0
   seed: 5001
   require_certification: true
-  certification_policy: olympiad_certified
+  certification_policy: curriculum_certified
   use_z3: false

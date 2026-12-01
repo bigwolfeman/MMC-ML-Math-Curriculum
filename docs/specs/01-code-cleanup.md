@@ -23,9 +23,9 @@ Plan: [01-code-cleanup/plan.md](01-code-cleanup/plan.md), with the research that
 | A7 | §5.2, App. B | `eval_step` and `create_professor_forcing_trainer` have no callers; deleted, not rewritten or renamed | R5 |
 | A8 | §5.2 | `forward_with_hidden_states` stays (used by the kept `_prof_inner_step`); `forward_free_running` is removed with one morph_seed test | R4 |
 | A9 | §5.2 | `tests/training/conftest_pipeline.py` has no consumer; deleted whole | R11 |
-| A10 | §5.2 | `resolve_professor_forcing_enabled` is defined in `train_olympiad.py:1942-1950`, not in the trainer module | R12 |
+| A10 | §5.2 | `resolve_professor_forcing_enabled` is defined in `train_mmc.py:1942-1950`, not in the trainer module | R12 |
 | A11 | §5.3 | the checkpoint pickles the config class and carries an untrained discriminator state; the migration drops both; baseline candidate named | R6 |
-| A12 | §5.5 | the live `load_config` is `train_olympiad.py:1754`; the `src/training/shared/config.py` copy is dead and deleted by A4 | R8 |
+| A12 | §5.5 | the live `load_config` is `train_mmc.py:1754`; the `src/training/shared/config.py` copy is dead and deleted by A4 | R8 |
 | A13 | §5.1 | all three profiling scripts are deleted (two use the removed `forward_free_running`) | R15 |
 | A14 | §6.1 | the two root checkpoint directories have zero tracked files; disk cleanup only, and the blueberry one is a Step 0 gate input | R17 |
 | A15 | App. A | A.2 flag line numbers drifted 1-12 lines; locate flags by name | R14 |
@@ -45,7 +45,7 @@ Plan: [01-code-cleanup/plan.md](01-code-cleanup/plan.md), with the research that
 | 7 | Step 4: classify the 107 unclassified files |
 | 8 | Step 5: documentation |
 | 9 | Commit plan, rollback, acceptance |
-| A | Full line-anchored surgery map for `train_olympiad.py` |
+| A | Full line-anchored surgery map for `train_mmc.py` |
 | B | Full function map for `professor_forcing.py` |
 
 ---
@@ -64,16 +64,16 @@ The 2026-08-28 audit's order deletes `src/titans_core/` first. That breaks the c
 
 | # | Core file | Import | Guarded |
 |---|---|---|---|
-| 1 | `src/train_olympiad.py:139` | `from titans_core.config import TitanMACConfig` | no |
-| 2 | `src/train_olympiad.py:140` | `from titans_core.models.titanmac import TitanMAC` | no |
+| 1 | `src/train_mmc.py:139` | `from titans_core.config import TitanMACConfig` | no |
+| 2 | `src/train_mmc.py:140` | `from titans_core.models.titanmac import TitanMAC` | no |
 | 3 | `src/models/blueberry/blueberry_llm.py:22` | `from titans_core.blocks.norms import RMSNorm` | no |
 | 4 | `src/models/blueberry/blueberry_layers.py:21` | `from titans_core.blocks.norms import RMSNorm` | no |
-| 5 | `src/olympiad_data/training/model_factory.py:30-33` | `sys.path.insert` plus two `titans_core` imports | no |
+| 5 | `src/mmc/training/model_factory.py:30-33` | `sys.path.insert` plus two `titans_core` imports | no |
 | 6 | `src/models/__init__.py:46,49` | `titanmac_wrapper`, `mulberry` | no (the `titans_jepa` and `morph_seed` imports at `:52-58` and `:60-72` are guarded) |
 
-Correction to the note: the surgery map found `models/__init__.py` is not an import-time blocker for `train_olympiad` itself because the registry resolves lazily at `:184-188`; it is a blocker for anything that imports the `models` package, which includes the RL adapter and every test that touches a model. It stays in Step 0.
+Correction to the note: the surgery map found `models/__init__.py` is not an import-time blocker for `train_mmc` itself because the registry resolves lazily at `:184-188`; it is a blocker for anything that imports the `models` package, which includes the RL adapter and every test that touches a model. It stays in Step 0.
 
-A seventh, unguarded lazy import inside `main()` was found that neither note lists: `train_olympiad.py:3395` `titans_core.attn.windowed_attention`. It goes in Step 0.
+A seventh, unguarded lazy import inside `main()` was found that neither note lists: `train_mmc.py:3395` `titans_core.attn.windowed_attention`. It goes in Step 0.
 
 ### 1.3 What this spec does not do
 
@@ -98,7 +98,7 @@ Measured 2026-09-05: `5517 tests collected in 1.60s`, zero collection errors. Co
 Also record:
 
 ```
-./.venv/bin/python src/train_olympiad.py --help | wc -l
+./.venv/bin/python src/train_mmc.py --help | wc -l
 git ls-files src | grep '\.py$' | xargs wc -l | tail -1
 ./.venv/bin/python -m pytest tests -q --co 2>&1 | tail -3
 ```
@@ -106,9 +106,9 @@ git ls-files src | grep '\.py$' | xargs wc -l | tail -1
 The second command gives 306,145 (the `'src/**/*.py'` glob form misses files at one directory depth and reports 296,812; do not use it). The third collects every one of the 21 test directories, not only the six gate directories, and records the collection-error count; a later step may not raise it. Errors that exist at baseline are listed in §9.3 by file so a new one is distinguishable.
 ### 2.2 Gate after every step
 
-1. `./.venv/bin/python -c "import sys; sys.path.insert(0,'src'); import models, train_olympiad, olympiad_data.training, olympiad_data.rl"` exits 0.
+1. `./.venv/bin/python -c "import sys; sys.path.insert(0,'src'); import models, train_mmc, mmc.training, mmc.rl"` exits 0.
 2. The pytest run of §2.1 reports the baseline pass count minus the tests this step deleted, and zero new failures. The deleted-test count is stated in the step's commit message.
-3. `./.venv/bin/python src/train_olympiad.py --help` exits 0 and lists none of the flags the step removed (grep for each flag name).
+3. `./.venv/bin/python src/train_mmc.py --help` exits 0 and lists none of the flags the step removed (grep for each flag name).
 4. `./.venv/bin/python -m pytest tests -q --co 2>&1 | tail -3` reports no more collection errors than the baseline, and no error names a kept module.
 5. `git status` clean after the commit.
 6. **`docs/specs/01-code-cleanup/contracts/equivalence.sh` exits 0** (added 2026-09-13). It re-generates the curriculum's output and compares it, digest by digest, against the baseline frozen at `9f51b2b` in `01-code-cleanup/equivalence/`: 16 problems per stage from the raw generator and 16 rows of token ids through the full `ShardManager` path over 1,208 stages; every `StageConfig` field and the lookback graph; and a strict load plus fixed forward pass of the MORPH seed checkpoint at step 13,811,201. Gates 1-5 prove the tests still pass. This one proves §1.3's promise that curriculum output did not move. A step that fails it is a defect in the step; the baseline is not re-taken to make it pass. Scope and limits: `01-code-cleanup/equivalence/README.md`.
@@ -119,15 +119,15 @@ The second command gives 306,145 (the `'src/**/*.py'` glob form misses files at 
 grep -rn "titans_core\|titanmac\|titans_jepa\|mulberry\|morpheus\|professor_forcing\|ProfessorForcing\|discriminator\|lagrangian\|snell_optimizer\|trust_optimizer\|deep_nested\|dmgd\|train_diffusion" src tests configs scripts --include='*.py' --include='*.yaml' --include='*.sh'
 ```
 
-returns nothing except `scripts/migrate_checkpoint_trainer_config.py` (§5.3) and the string literal inside it. This is achievable only because (a) `teacher_forcing.py` does not hold the old class path: its loader detects an old checkpoint by catching the unpickling error that names the missing module, not by matching a literal (§5.3 rule 2); and (b) `hydra_runtime.py` stops deriving `no_professor_forcing` in Step 0 (§3.5). If the implementer finds a third hit that must stay, the allowlist is amended here with the reason, not silently. `src/` tracked Python drops by at least 62,543 lines. `src/train_olympiad.py --help` output shrinks by the flag count in Appendix A.
+returns nothing except `scripts/migrate_checkpoint_trainer_config.py` (§5.3) and the string literal inside it. This is achievable only because (a) `teacher_forcing.py` does not hold the old class path: its loader detects an old checkpoint by catching the unpickling error that names the missing module, not by matching a literal (§5.3 rule 2); and (b) `hydra_runtime.py` stops deriving `no_professor_forcing` in Step 0 (§3.5). If the implementer finds a third hit that must stay, the allowlist is amended here with the reason, not silently. `src/` tracked Python drops by at least 62,543 lines. `src/train_mmc.py --help` output shrinks by the flag count in Appendix A.
 
 **Amendment A16 (2026-09-14, during Step 2): the raw pattern over-matches, and the allowlist grows by three categories.** Run as written it returns 20 hits at Step 2, of which exactly zero are surviving dead code. `contracts/final-grep.sh` now encodes the corrected rule; the categories and their reasons:
 
-1. **The rename rejection in `src/train_olympiad.py::load_config`.** T047 requires a config that still carries `professor_forcing:` to raise a `ValueError` naming the rename. A check for a key cannot be written without the key. The spec asks for both this and a zero-hit grep, so one of them has to bend; the check is the one with a user-visible purpose.
+1. **The rename rejection in `src/train_mmc.py::load_config`.** T047 requires a config that still carries `professor_forcing:` to raise a `ValueError` naming the rename. A check for a key cannot be written without the key. The spec asks for both this and a zero-hit grep, so one of them has to bend; the check is the one with a user-visible purpose.
 2. **Negative tests that assert a name is gone.** `tests/training/shared/test_config.py` (the `professor_forcing:` block raises), `tests/training/test_hydra_stage1_runtime.py` (`no_professor_forcing` is absent from the flattened config, and `forcing: professor` raises), `tests/models/test_morph_seed.py` (`test_no_titanmac_attrs`, `test_create_with_titanmac_junk_kwargs`). Deleting these hits means deleting the tests that prove the deletion held.
-3. **`discriminator` as an ordinary English word in curriculum content.** `configs/atoms/discrete_algebra.yaml`, `configs/atoms/foundations_and_elementary_algebra.yaml`, `src/olympiad_data/generators/proof_machinery_b3a.py`, `scripts/audit_magic_steps.py`, `tests/certification/test_{ir_trace_oracle,mixed_oracles}.py` all use it to mean "the fact that tells two cases apart". The pattern is narrowed to the code identifiers that were actually deleted: `ProfessorForcingDiscriminator`, `discriminator_state_dict`, `disc_optimizer`, `create_discriminator`, `training.discriminator`, `from .discriminator`.
+3. **`discriminator` as an ordinary English word in curriculum content.** `configs/atoms/discrete_algebra.yaml`, `configs/atoms/foundations_and_elementary_algebra.yaml`, `src/mmc/generators/proof_machinery_b3a.py`, `scripts/audit_magic_steps.py`, `tests/certification/test_{ir_trace_oracle,mixed_oracles}.py` all use it to mean "the fact that tells two cases apart". The pattern is narrowed to the code identifiers that were actually deleted: `ProfessorForcingDiscriminator`, `discriminator_state_dict`, `disc_optimizer`, `create_discriminator`, `training.discriminator`, `from .discriminator`.
 
-Everything else the sweep found at Step 2 was real and was fixed, not allowlisted: `src/models/registry.py` and `src/olympiad_data/training/config.py` still named `titanmac` in docstrings and in a live default (`model_type: str = "titanmac"`).
+Everything else the sweep found at Step 2 was real and was fixed, not allowlisted: `src/models/registry.py` and `src/mmc/training/config.py` still named `titanmac` in docstrings and in a live default (`model_type: str = "titanmac"`).
 
 ---
 
@@ -149,17 +149,17 @@ The other importers of `titans_core.blocks.norms` (`mulberry_layers.py:28`, the 
 
 Delete line 46 (`from .titanmac_wrapper import create_titanmac, TitanMACWrapper`), line 49 (`from .mulberry import MulberryWrapper, create_mulberry`), the guarded block at 52-58 (`titans_jepa`), and the corresponding `__all__` entries at 82 and 84. Keep the guarded `morph_seed` block at 60-72 as it is; this spec does not judge that guard.
 
-### 3.3 `src/olympiad_data/training/model_factory.py`
+### 3.3 `src/mmc/training/model_factory.py`
 
-Delete lines 30-33 (`sys.path.insert` and the two `titans_core` imports) and the bodies that use them: 79-99, 135-163, 195-263, 265-310. `create_discriminator` at 165-194 dies with Step 2 but is deleted here because it imports `discriminator` at line 34. `create_small_model` (265-309) hard-codes `TitanMACConfig`/`TitanMAC` and always builds a discriminator; it is TitanMAC-only (A1). Delete it. Its only caller is `train_olympiad.py:3417` inside `if args.test_mode:` (3415-3421); delete the `--test-mode` flag (1243) and its other four reads at 3372, 4018, 4041 and 4354 with it. `--dummy-data` remains the no-curriculum smoke path.
+Delete lines 30-33 (`sys.path.insert` and the two `titans_core` imports) and the bodies that use them: 79-99, 135-163, 195-263, 265-310. `create_discriminator` at 165-194 dies with Step 2 but is deleted here because it imports `discriminator` at line 34. `create_small_model` (265-309) hard-codes `TitanMACConfig`/`TitanMAC` and always builds a discriminator; it is TitanMAC-only (A1). Delete it. Its only caller is `train_mmc.py:3417` inside `if args.test_mode:` (3415-3421); delete the `--test-mode` flag (1243) and its other four reads at 3372, 4018, 4041 and 4354 with it. `--dummy-data` remains the no-curriculum smoke path.
 
-`src/olympiad_data/training/__init__.py`: delete the discriminator imports at 62-65, the `model_factory` re-exports at 93-103 that no longer exist, and the `__all__` entries at 124-125 and 144-147 that name them.
+`src/mmc/training/__init__.py`: delete the discriminator imports at 62-65, the `model_factory` re-exports at 93-103 that no longer exist, and the `__all__` entries at 124-125 and 144-147 that name them.
 
-### 3.4 `src/train_olympiad.py`, imports
+### 3.4 `src/train_mmc.py`, imports
 
-Delete lines 139-140. In the `from olympiad_data.training import (...)` block at 107-119, delete `ProfessorForcingDiscriminator` (109) and `create_olympiad_model` (112). Delete the JEPA lazy-loader globals and `load_jepa_components()` at 243-273. Delete the unguarded lazy import at 3395 and the block that uses it.
+Delete lines 139-140. In the `from mmc.training import (...)` block at 107-119, delete `ProfessorForcingDiscriminator` (109) and `create_mmc_model` (112). Delete the JEPA lazy-loader globals and `load_jepa_components()` at 243-273. Delete the unguarded lazy import at 3395 and the block that uses it.
 
-### 3.5 `src/train_olympiad.py`, flags and consumers
+### 3.5 `src/train_mmc.py`, flags and consumers
 
 Delete every flag and consumer block in Appendix A. The appendix is the contract; this section summarizes the groups.
 
@@ -182,13 +182,13 @@ Step 0 boundary for the trainer wiring (A3): within 3877-3931 and 4014-4016 dele
 
 ### 3.6 `src/training/optimizer_factory.py` (void, A4)
 
-Nothing imports this file. `train_olympiad.py` builds fused `AdamW` and `AdEMAMixB1Zero` inline at 2436-2520 and never touches `optimizer_factory.py`; the same is true of every file under `src/training/shared/`. No edit here; the whole `src/training/` package is deleted in Step 2 (§5.1). The `neural_memory.memory_mlp` parameter filter that matters is the one in `train_olympiad.py` at 3681-3699, already in Appendix A.
+Nothing imports this file. `train_mmc.py` builds fused `AdamW` and `AdEMAMixB1Zero` inline at 2436-2520 and never touches `optimizer_factory.py`; the same is true of every file under `src/training/shared/`. No edit here; the whole `src/training/` package is deleted in Step 2 (§5.1). The `neural_memory.memory_mlp` parameter filter that matters is the one in `train_mmc.py` at 3681-3699, already in Appendix A.
 
 ### 3.7 Configs
 
-`configs/olympiad_120m.yaml`: delete `n_persistent` (23), lines 39-46 (`use_neural_memory`, `enable_test_time_memory`, `memory_theta_lr`, `memory_gate_max`, `memory_alpha_max`, `memory_surprise_scale`, `memory_warmup_steps`, `memory_rampup_steps`), and the tag at 172. `configs/blueberry_d512_match.yaml:31`: delete `use_neural_memory` (its only memory key; line 33 is the `professor_forcing:` header, A5). `configs/mulberry_88m.yaml` is deleted whole in Step 2.
+`configs/mmc_120m.yaml`: delete `n_persistent` (23), lines 39-46 (`use_neural_memory`, `enable_test_time_memory`, `memory_theta_lr`, `memory_gate_max`, `memory_alpha_max`, `memory_surprise_scale`, `memory_warmup_steps`, `memory_rampup_steps`), and the tag at 172. `configs/blueberry_d512_match.yaml:31`: delete `use_neural_memory` (its only memory key; line 33 is the `professor_forcing:` header, A5). `configs/mulberry_88m.yaml` is deleted whole in Step 2.
 
-The `professor_forcing:` blocks (in `olympiad_120m.yaml:51-92` and the eleven `morph_seed_*` configs) are not touched in this step. The `--lambda-adv` and sibling flags still exist until Step 2, and `tests/training/shared/test_config.py:179-186` asserts that `professor_forcing.lambda_adv` flattens to the top level, so editing the block here would fail the Step 0 gate. The block edit and rename are wholly in §5.5.
+The `professor_forcing:` blocks (in `mmc_120m.yaml:51-92` and the eleven `morph_seed_*` configs) are not touched in this step. The `--lambda-adv` and sibling flags still exist until Step 2, and `tests/training/shared/test_config.py:179-186` asserts that `professor_forcing.lambda_adv` flattens to the top level, so editing the block here would fail the Step 0 gate. The block edit and rename are wholly in §5.5.
 
 ### 3.8 Step 0 gate
 
@@ -199,7 +199,7 @@ mv src/titans_core /tmp/claude-1000/step0-quarantine/titans_core
 mv src/models/titans_core /tmp/claude-1000/step0-quarantine/models_titans_core
 mv src/titans_jepa /tmp/claude-1000/step0-quarantine/titans_jepa
 mv src/models/mulberry /tmp/claude-1000/step0-quarantine/mulberry
-./.venv/bin/python -c "import sys; sys.path.insert(0,'src'); import models, train_olympiad, olympiad_data.training, olympiad_data.rl"
+./.venv/bin/python -c "import sys; sys.path.insert(0,'src'); import models, train_mmc, mmc.training, mmc.rl"
 ```
 
 Then move them back, run the §2.2 gate, commit. The quarantine proves Step 1 is safe before it runs.
@@ -254,10 +254,10 @@ Commit: `cleanup step 2: teacher forcing only; delete diffusion, morpheus, legac
 | `src/training/diffusion/` | 5 | 483 | |
 | `src/training/ar/` | 7 | 481 | `forcing_modes.py`, `jepa.py`, `eval_metrics.py`, `generation.py` and the package |
 | `src/training/args/` | 5 | 224 | |
-| `src/training/curriculum/` | 6 | 1,116 | not the core `olympiad_data/curriculum/`; name collision only |
+| `src/training/curriculum/` | 6 | 1,116 | not the core `mmc/curriculum/`; name collision only |
 | `src/training/morpheus/` | 24 | 16,064 | includes `curriculum_plugins/` (5 files, 3,889 lines, zero importers) and `dataset_validation.zip` (207 KB) |
-| `src/training/optimizer_factory.py`, `src/training/shared/` (11 files), `src/training/__init__.py` | 13 | | zero importers anywhere (A4); `tests/training/shared/*.py` stay because they test `train_olympiad.py` and `professor_forcing.py` by name coincidence, not this package. The `shared/` deletion waits for the maintainer's word (§7). |
-| `src/olympiad_data/training/discriminator.py` | 1 | 272 | |
+| `src/training/optimizer_factory.py`, `src/training/shared/` (11 files), `src/training/__init__.py` | 13 | | zero importers anywhere (A4); `tests/training/shared/*.py` stay because they test `train_mmc.py` and `professor_forcing.py` by name coincidence, not this package. The `shared/` deletion waits for the maintainer's word (§7). |
+| `src/mmc/training/discriminator.py` | 1 | 272 | |
 | `src/train_curriculum.py` | 1 | 420 | zero importers |
 | `scripts/profiling/profile_hrm.py`, `profile_blueberry.py`, `profile_blueberry_compiled.py` | 3 | | `profile_hrm.py:57-79` constructs the discriminator; the two blueberry scripts call `forward_free_running`, removed by A8. All three deleted (A13). The live profiler is `scripts/profiling/attach_profiler.py`. |
 | `tests/training/conftest_pipeline.py` | 1 | | its fixtures `trainer_and_model` and `curriculum_system` have no consumer (A9) |
@@ -271,28 +271,28 @@ Rename the file with `git mv` so history follows. Then cut it down by Appendix B
 
 Keep (a) types and checkpoint I/O, (b) the teacher-forced step and loss, and delete (c) adversarial, (d) student forcing, (e) memory loss.
 
-Concretely, delete: line 41 (discriminator import); `ProfessorForcingConfig` fields 173-215 (adversarial) while keeping `enabled` (171), `max_grad_norm` (193), `ce_chunk_elems` (200), `sharp_logits`, `focal_gamma`, `margin*` (217-222); `get_training_mode` 598-614; the discriminator half of `step_optimizers` 668-678; 845-849 (memory loss); 863-938 (free-running, discriminator scores, adversarial loss); 940-962 (discriminator accuracy EMA); 1075-1092 (discriminator backward); 1097-1105 (PF-only cache clear); 1136-1141 (PF metrics); 1155-1341 (`train_step_student_forcing`); `eval_step` 1342-1400 whole (it has no caller in `src/` or `tests/`, A7); `create_professor_forcing_trainer` 1668-1741 whole (never called: `train_olympiad.py` constructs the trainer directly at 3924 and 4130, and the only other reference is the `training/__init__.py` re-export, which goes too, A7).
+Concretely, delete: line 41 (discriminator import); `ProfessorForcingConfig` fields 173-215 (adversarial) while keeping `enabled` (171), `max_grad_norm` (193), `ce_chunk_elems` (200), `sharp_logits`, `focal_gamma`, `margin*` (217-222); `get_training_mode` 598-614; the discriminator half of `step_optimizers` 668-678; 845-849 (memory loss); 863-938 (free-running, discriminator scores, adversarial loss); 940-962 (discriminator accuracy EMA); 1075-1092 (discriminator backward); 1097-1105 (PF-only cache clear); 1136-1141 (PF metrics); 1155-1341 (`train_step_student_forcing`); `eval_step` 1342-1400 whole (it has no caller in `src/` or `tests/`, A7); `create_professor_forcing_trainer` 1668-1741 whole (never called: `train_mmc.py` constructs the trainer directly at 3924 and 4130, and the only other reference is the `training/__init__.py` re-export, which goes too, A7).
 
 Rename symbols and update every importer in the same commit:
 
 | Old | New | Importers to update |
 |---|---|---|
-| `ProfessorForcingConfig` | `TeacherForcingConfig` | `training/__init__.py:67-73`; `rl/model_adapter.py:305`; `tests/training/conftest_pipeline.py:73`; `tests/training/test_runtime_vocab_checkpoint_load.py:7`; `train_olympiad.py` |
+| `ProfessorForcingConfig` | `TeacherForcingConfig` | `training/__init__.py:67-73`; `rl/model_adapter.py:305`; `tests/training/conftest_pipeline.py:73`; `tests/training/test_runtime_vocab_checkpoint_load.py:7`; `train_mmc.py` |
 | `ProfessorForcingTrainer` | `TeacherForcingTrainer` | same set |
 | `TrainingBatch` | unchanged | `tests/training/conftest.py:153,182`; `test_grading_termination.py:8`; `shared/test_batch_types.py:38` |
 | `materialize_metrics`, `align_causal_labels` | unchanged | `training/__init__.py`; `tests/training/test_causal_loss_alignment.py:5` |
-| `resolve_professor_forcing_enabled` (defined in `train_olympiad.py:1942-1950`, A10) | deleted | `tests/training/test_hydra_stage1_runtime.py:17` (import) and `:75-77` (the one call): drop the import, replace the call with an assertion on the flattened `forcing` handling, and add a negative test that `forcing: professor` raises `ValueError` from `hydra_runtime` (nothing in that file exercises a non-teacher value today) |
+| `resolve_professor_forcing_enabled` (defined in `train_mmc.py:1942-1950`, A10) | deleted | `tests/training/test_hydra_stage1_runtime.py:17` (import) and `:75-77` (the one call): drop the import, replace the call with an assertion on the flattened `forcing` handling, and add a negative test that `forcing: professor` raises `ValueError` from `hydra_runtime` (nothing in that file exercises a non-teacher value today) |
 
 `tests/training/conftest_pipeline.py` is deleted whole (A9, §5.1). The config-block rename and its test are in §5.5.
 
-The `OlympiadModel` protocol in `src/models/base.py:49-174` requires `forward_with_hidden_states` and `forward_free_running`. After this step nothing calls `forward_free_running`; remove it from the protocol and from every wrapper (`blueberry_wrapper.py`, `morph_seed_wrapper.py`, `hrm_wrapper.py`) and delete the one test of it (§5.1). `forward_with_hidden_states` **stays** (A8): the three loss functions at 329-591 take logits only, but the kept `_prof_inner_step` (685-702) calls it unconditionally at 691 on the `OLYMPIAD_TORCH_PROF=1` profiling path.
+The `MMCModel` protocol in `src/models/base.py:49-174` requires `forward_with_hidden_states` and `forward_free_running`. After this step nothing calls `forward_free_running`; remove it from the protocol and from every wrapper (`blueberry_wrapper.py`, `morph_seed_wrapper.py`, `hrm_wrapper.py`) and delete the one test of it (§5.1). `forward_with_hidden_states` **stays** (A8): the three loss functions at 329-591 take logits only, but the kept `_prof_inner_step` (685-702) calls it unconditionally at 691 on the `MMC_TORCH_PROF=1` profiling path.
 
 ### 5.3 Track A checkpoint compatibility
 
 Track A checkpoints pickle a `ProfessorForcingConfig` instance (that is why `rl/model_adapter.py:305` registers it under `torch.serialization.safe_globals`). After the rename, loading such a checkpoint fails on the old class path. Two rules:
 
 1. No compatibility alias module. A `professor_forcing.py` that re-exports the new names is a wrapper that wraps nothing and it would keep the old name alive in every import.
-2. A one-shot migration script, `scripts/migrate_checkpoint_trainer_config.py`, loads a checkpoint with a temporary unpickler that maps `olympiad_data.training.professor_forcing.ProfessorForcingConfig` to `TeacherForcingConfig`, drops the deleted fields, drops `discriminator_state_dict` and the discriminator optimizer state (present in every Track A checkpoint, never trained: 14 tensors, `disc_accuracy_ema=0.5`, A11), re-saves atomically to a new path, and prints the field diff and the dropped tensor counts. Verified need (A11): `save_checkpoint` stores the live dataclass, and `weights_only=True` on the baseline candidate fails with `UnsupportedGlobal: ...ProfessorForcingConfig`. The loader in `teacher_forcing.py` detects an old checkpoint by catching the unpickling error (`pickle.UnpicklingError` under `weights_only=True`, or `ModuleNotFoundError`/`AttributeError` otherwise) whose message names a module that no longer exists, and re-raises with the script's name. It does not contain the old class path as a literal; only the migration script does, which is what keeps the §2.3 grep clean. The Track A baseline checkpoint is migrated as part of this step and the migrated copy's hash is recorded in the commit. Candidate (A11): `checkpoints/morph_seed_d512_warmup_all_v2_newgrammar/final_step_6858801.pt` (559,682,704 bytes; step 6,858,801 is where the Track A schedule closed). The maintainer confirms the path before the migration runs.
+2. A one-shot migration script, `scripts/migrate_checkpoint_trainer_config.py`, loads a checkpoint with a temporary unpickler that maps `mmc.training.professor_forcing.ProfessorForcingConfig` to `TeacherForcingConfig`, drops the deleted fields, drops `discriminator_state_dict` and the discriminator optimizer state (present in every Track A checkpoint, never trained: 14 tensors, `disc_accuracy_ema=0.5`, A11), re-saves atomically to a new path, and prints the field diff and the dropped tensor counts. Verified need (A11): `save_checkpoint` stores the live dataclass, and `weights_only=True` on the baseline candidate fails with `UnsupportedGlobal: ...ProfessorForcingConfig`. The loader in `teacher_forcing.py` detects an old checkpoint by catching the unpickling error (`pickle.UnpicklingError` under `weights_only=True`, or `ModuleNotFoundError`/`AttributeError` otherwise) whose message names a module that no longer exists, and re-raises with the script's name. It does not contain the old class path as a literal; only the migration script does, which is what keeps the §2.3 grep clean. The Track A baseline checkpoint is migrated as part of this step and the migrated copy's hash is recorded in the commit. Candidate (A11): `checkpoints/morph_seed_d512_warmup_all_v2_newgrammar/final_step_6858801.pt` (559,682,704 bytes; step 6,858,801 is where the Track A schedule closed). The maintainer confirms the path before the migration runs.
 
 **Amendment A17 (2026-09-14, during Step 2): the baseline, the blast radius and the write mode all changed.**
 
@@ -302,7 +302,7 @@ Track A checkpoints pickle a `ProfessorForcingConfig` instance (that is why `rl/
 
 *The write mode.* the maintainer's ruling: sibling file, not in place. Each source keeps its bytes; the migration writes `<name>.migrated.pt` beside it, and the four RL smoke configs, both `grow_nlp` configs and `tests/rl/test_morph_adapter_smoke.py` are repointed. The script takes several paths at once, and re-reads each written file and compares every kept tensor against the source before publishing it (177, 355, 678, 372 and 243 tensors respectively, all equal).
 
-*One shared reader, not three copies.* `teacher_forcing.load_checkpoint`, `rl/model_adapter._torch_load_checkpoint` and `growth/transplant.load_seed_state_dict` each had their own idea of how to read one of our checkpoints, and only two of the three worked. They now all call `olympiad_data.training.checkpoint_io.load_training_checkpoint`, which allowlists exactly one class and raises an error naming the migration script otherwise. The §2.3 rule still holds: that function does not spell the old class path either.
+*One shared reader, not three copies.* `teacher_forcing.load_checkpoint`, `rl/model_adapter._torch_load_checkpoint` and `growth/transplant.load_seed_state_dict` each had their own idea of how to read one of our checkpoints, and only two of the three worked. They now all call `mmc.training.checkpoint_io.load_training_checkpoint`, which allowlists exactly one class and raises an error naming the migration script otherwise. The §2.3 rule still holds: that function does not spell the old class path either.
 
 *A file hash is not a stable identity.* `torch.save` is not byte-reproducible across runs; migrating the same source twice gave two different file sha256 values. What is stable, and what the gate compares, is the state-dict digest: `e90efeb9cbb47cc529a69fb2c93c89e8f221c4f6b26e1572496b0ea9afbf7a71`, identical from the original checkpoint and from the migrated copy.
 
@@ -314,9 +314,9 @@ Track A checkpoints pickle a `ProfessorForcingConfig` instance (that is why `rl/
 
 In the same commit as §5.2, so the config key and the module name change together:
 
-- Thirteen configs carry the block (A5): `configs/olympiad_120m.yaml:51-92`, the eleven `morph_seed_*` configs (identical 15-key block), and `configs/blueberry_d512_match.yaml:33-34` (`enabled` only). In each: keep `enabled` and `max_grad_norm`; delete `lambda_adv`, `disc_acc_low`, `disc_acc_high`, `disc_acc_ema_decay`, `gumbel_temperature`, `fr_seq_len_ratio` (never read by code), `disc_hidden_size`, `disc_dropout`, `disc_label_smoothing`, `min_disc_score`, `max_adv_loss`, `adaptive_lambda`, `lambda_decay_at_acc`; rename the block `teacher_forcing:`.
-- Two adversarial keys live outside the block under `training:` in all twelve non-blueberry configs and are deleted too: `fr_seq_len` (e.g. `olympiad_120m.yaml:103`) and `disc_lr` (`:107`).
-- The live flattening loader is `train_olympiad.py:1754` (`load_config`, called at 3330; the `professor_forcing` case is 1769-1770). The copy at `src/training/shared/config.py:18` is byte-identical and dead; it goes with `src/training/` (A4, A12). Update the live one to flatten `teacher_forcing:`; a config that still carries a `professor_forcing:` block raises `ValueError` naming the rename, so no old config is silently ignored. `tests/training/shared/test_config.py:37` imports `load_config` from `train_olympiad`, which is why it is the test for this edit.
+- Thirteen configs carry the block (A5): `configs/mmc_120m.yaml:51-92`, the eleven `morph_seed_*` configs (identical 15-key block), and `configs/blueberry_d512_match.yaml:33-34` (`enabled` only). In each: keep `enabled` and `max_grad_norm`; delete `lambda_adv`, `disc_acc_low`, `disc_acc_high`, `disc_acc_ema_decay`, `gumbel_temperature`, `fr_seq_len_ratio` (never read by code), `disc_hidden_size`, `disc_dropout`, `disc_label_smoothing`, `min_disc_score`, `max_adv_loss`, `adaptive_lambda`, `lambda_decay_at_acc`; rename the block `teacher_forcing:`.
+- Two adversarial keys live outside the block under `training:` in all twelve non-blueberry configs and are deleted too: `fr_seq_len` (e.g. `mmc_120m.yaml:103`) and `disc_lr` (`:107`).
+- The live flattening loader is `train_mmc.py:1754` (`load_config`, called at 3330; the `professor_forcing` case is 1769-1770). The copy at `src/training/shared/config.py:18` is byte-identical and dead; it goes with `src/training/` (A4, A12). Update the live one to flatten `teacher_forcing:`; a config that still carries a `professor_forcing:` block raises `ValueError` naming the rename, so no old config is silently ignored. `tests/training/shared/test_config.py:37` imports `load_config` from `train_mmc`, which is why it is the test for this edit.
 - `tests/training/shared/test_config.py:179-186` (`test_professor_forcing_section_flattened_without_prefix`, which asserts `lambda_adv` flattens) is rewritten to assert a teacher-forced key flattens from `teacher_forcing:` and that `professor_forcing:` raises.
 
 ---
@@ -341,13 +341,13 @@ Commit: `cleanup step 3: delete root-level scratch scripts and stale entry point
 
 ## 7. Step 4: classify the unclassified
 
-107 files, 33,189 lines, in `src/olympiad_data/{audit,core,language,mathlib,math_tools,runs,symbolic,traces,utils,vocab}`, `src/olympiad_data/training/` minus the two files handled above, `src/models/{hrm,base.py,registry.py}`, `src/training/{shared,optimizer_factory.py}`, `src/grow_seed_nlp.py`, `src/profile_dataloader.py`.
+107 files, 33,189 lines, in `src/mmc/{audit,core,language,mathlib,math_tools,runs,symbolic,traces,utils,vocab}`, `src/mmc/training/` minus the two files handled above, `src/models/{hrm,base.py,registry.py}`, `src/training/{shared,optimizer_factory.py}`, `src/grow_seed_nlp.py`, `src/profile_dataloader.py`.
 
-Verdicts already supportable from imports: `runs/` (imported by `train_olympiad.py`, and CLAUDE.md names it core), `core/`, `language/`, `symbolic/`, `traces/`, `vocab/`, `mathlib/`, `utils/`, `audit/`, `math_tools/` are core. `optimizer_factory.py` is dead (A4), not core. `grow_seed_nlp.py` is the Track A growth entry point and stays.
+Verdicts already supportable from imports: `runs/` (imported by `train_mmc.py`, and CLAUDE.md names it core), `core/`, `language/`, `symbolic/`, `traces/`, `vocab/`, `mathlib/`, `utils/`, `audit/`, `math_tools/` are core. `optimizer_factory.py` is dead (A4), not core. `grow_seed_nlp.py` is the Track A growth entry point and stays.
 
-Needs a verdict from the maintainer, with the facts attached (research R16): `src/models/hrm/` (registered as `hrm`, last commits 2026-01-12/17, tested by `tests/models/test_hrm.py`, selected by no config; his call); `src/training/shared/` (11 files, zero importers in `src/`, `tests/` or `scripts/`; the four `tests/training/shared/*.py` files import from `train_olympiad` and `professor_forcing`, not from this package; `gradient_tools.py:164-170` has a guarded `weight_spectral` import; recommended: delete, and its Step 2 deletion waits for his yes); `src/profile_dataloader.py` (zero importers, zero tests; recommended: delete). The implementer files the facts in the dead-code note and does not delete without the verdict.
+Needs a verdict from the maintainer, with the facts attached (research R16): `src/models/hrm/` (registered as `hrm`, last commits 2026-01-12/17, tested by `tests/models/test_hrm.py`, selected by no config; his call); `src/training/shared/` (11 files, zero importers in `src/`, `tests/` or `scripts/`; the four `tests/training/shared/*.py` files import from `train_mmc` and `professor_forcing`, not from this package; `gradient_tools.py:164-170` has a guarded `weight_spectral` import; recommended: delete, and its Step 2 deletion waits for his yes); `src/profile_dataloader.py` (zero importers, zero tests; recommended: delete). The implementer files the facts in the dead-code note and does not delete without the verdict.
 
-Also in this step: `src/olympiad_data/generators/ir_bridge.py:91` and `src/grow_seed_nlp.py:81` hardcode `bigcode/starcoder2-15b`. Neither is a deletion; both are recorded here because Track B replaces the tokenizer and the Track A growth script must keep working. Leave them; Spec 02 does not touch them.
+Also in this step: `src/mmc/generators/ir_bridge.py:91` and `src/grow_seed_nlp.py:81` hardcode `bigcode/starcoder2-15b`. Neither is a deletion; both are recorded here because Track B replaces the tokenizer and the Track A growth script must keep working. Leave them; Spec 02 does not touch them.
 
 Commit: `cleanup step 4: classify remaining src files; record verdicts`.
 
@@ -379,7 +379,7 @@ Six commits on `feature/new`, one per step, each with the gate output in the mes
 | Measure | Before Step 0 | After Step 5 |
 |---|---|---|
 | pytest pass / fail / skip (§2.1 directories) | 5516 / 0 / 0 (+1 xfailed), 154 s, re-measured at `9f51b2b` 2026-09-13 | 5498 / 0 / 0 (+1 xfailed), 161 s |
-| `train_olympiad.py --help` lines | 443 (120 flags) | 209 |
+| `train_mmc.py --help` lines | 443 (120 flags) | 209 |
 | `src/` tracked Python lines | 306,145 | 238,477 (−67,668) |
 | Final grep (§2.3) hits outside the A16 allowlist | | 0 |
 | Track A baseline checkpoint migrated, state-dict digest | | `e90efeb9cbb47cc529a69fb2c93c89e8f221c4f6b26e1572496b0ea9afbf7a71`, identical before and after; the FILE digest is not reproducible (A17) |
@@ -402,7 +402,7 @@ Every gate in §2.2 passed at every step, §2.3 passed at the end, §9.3 filled 
 
 ---
 
-## Appendix A. `src/train_olympiad.py` surgery map
+## Appendix A. `src/train_mmc.py` surgery map
 
 Line-anchored, from the 2026-09-05 sweep. Flag rows give the `add_argument` line; consumer rows give every block that reads the flag or the object it creates. **A.2 line numbers drifted by 1-12 lines when checked on 2026-09-06 (rewrapped help strings inside `memory_group`; the group's own bounds 1494-1729 are exact). Locate every flag by name, `grep -n -- '--flag-name'`, and treat A.2's numbers as a reading aid. A.1 and A.3 were exact at every one of ~60 spot checks (A15).**
 
@@ -410,7 +410,7 @@ Line-anchored, from the 2026-09-05 sweep. Flag rows give the `add_argument` line
 
 | Lines | Content | Action |
 |---|---|---|
-| 107-119 | `from olympiad_data.training import (...)` | delete `ProfessorForcingDiscriminator` (109), `create_olympiad_model` (112); rename the trainer symbols per §5.2 |
+| 107-119 | `from mmc.training import (...)` | delete `ProfessorForcingDiscriminator` (109), `create_mmc_model` (112); rename the trainer symbols per §5.2 |
 | 139 | `from titans_core.config import TitanMACConfig` | delete |
 | 140 | `from titans_core.models.titanmac import TitanMAC` | delete |
 | 243-273 | JEPA lazy-loader globals and `load_jepa_components()` | delete |
@@ -527,7 +527,7 @@ Line-anchored, from the 2026-09-05 sweep. Flag rows give the `add_argument` line
 
 ### A.4 Survivors named here so they are not deleted by mistake
 
-`argparse`, torch, `olympiad_data.training.grading`, `checkpoint_io`, `runs`, `datasets`, `curriculum.*`, `language`, `core.formatter` imports (41-66, 120-137, 202-218); `ProfessorForcingConfig`/`Trainer`/`TrainingBatch`/`TokenWeighter`/`count_parameters`/`print_model_summary`/wandb symbols (renamed per §5.2); the answer weighter wiring at 4329-4340; the `<|S|>` id resolution at 2958-2960; the config reads at 1769-1770.
+`argparse`, torch, `mmc.training.grading`, `checkpoint_io`, `runs`, `datasets`, `curriculum.*`, `language`, `core.formatter` imports (41-66, 120-137, 202-218); `ProfessorForcingConfig`/`Trainer`/`TrainingBatch`/`TokenWeighter`/`count_parameters`/`print_model_summary`/wandb symbols (renamed per §5.2); the answer weighter wiring at 4329-4340; the `<|S|>` id resolution at 2958-2960; the config reads at 1769-1770.
 
 ## Appendix B. `professor_forcing.py` function map
 

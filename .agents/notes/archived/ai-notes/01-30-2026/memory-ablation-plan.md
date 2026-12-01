@@ -52,7 +52,7 @@ Implement `--memory-layers` flag to specify which layers get memory injection.
 
 ### Required Code Changes
 
-1. **Add `--memory-layers` flag** (train_olympiad.py)
+1. **Add `--memory-layers` flag** (train_mmc.py)
    ```python
    parser.add_argument("--memory-layers", type=str, default="all",
        help="Comma-separated layer indices for memory (e.g., '2,15') or 'all'")
@@ -67,7 +67,7 @@ Implement `--memory-layers` flag to specify which layers get memory injection.
    ```bash
    #!/bin/bash
    for variant in baseline MAC MAG MAL; do
-       python src/train_olympiad.py \
+       python src/train_mmc.py \
            --substage 2a \
            --titans-variant $variant \
            --max-steps 4000 \

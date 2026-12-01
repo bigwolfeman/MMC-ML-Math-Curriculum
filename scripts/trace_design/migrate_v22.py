@@ -47,8 +47,8 @@ sys.path.insert(0, str(HERE))
 
 import lanes as LN  # noqa: E402
 from canon_printer import canonical_python  # noqa: E402
-from olympiad_data.tool_records import comparator as C  # noqa: E402
-from olympiad_data.tool_records import family as F  # noqa: E402
+from mmc.tool_records import comparator as C  # noqa: E402
+from mmc.tool_records import family as F  # noqa: E402
 
 FENCE = re.compile(r"^(`{3,})(.*)$")
 NUM_TOKEN = re.compile(r"(?<![\w.#?$₀-₉'])-?\d+(?:\.\d+)?(?![\w₀-₉])")
@@ -907,7 +907,7 @@ def main() -> int:
     ap.add_argument("--check", action="store_true", help="report only; write nothing")
     ap.add_argument("--report", help="write the per-block report here (markdown)")
     args = ap.parse_args()
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     files = [Path(f).resolve() for f in args.files] or F.family_files()
     bank = F.parse_phrases()

@@ -28,8 +28,8 @@ import os  # noqa: E402
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, f"{REPO}/src")
 
-import olympiad_data.generators  # noqa: F401,E402  (fires @register)
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: F401,E402  (fires @register)
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
 
 ROOTS = {24, 25, 26, 27}
 N = 64

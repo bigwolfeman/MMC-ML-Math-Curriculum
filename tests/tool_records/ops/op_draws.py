@@ -12,12 +12,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from olympiad_data.core.record_format import response_of_stdout
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.admission import judge_python, judge_response
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
+from mmc.core.record_format import response_of_stdout
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.admission import judge_python, judge_response
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
 
 
 def op_lane(stage: str, lane: str, *lines: str):

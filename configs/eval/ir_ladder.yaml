@@ -5,12 +5,12 @@
 # keeping the labels would produce runs that claim to measure v2 and do not.
 # A v3 ladder gets its own config with v3 labels; it is not a one-line edit here.
 checkpoint: ${oc.env:MORPH_ROOT,../MORPH}/checkpoints/morph/transition-phase-a-d512-v1/step_61000.pt
-model_config: ${oc.env:OLYMPIAD_REPO,.}/scripts/eval_configs/d512_math_seed.py
+model_config: ${oc.env:MMC_REPO,.}/scripts/eval_configs/d512_math_seed.py
 morph_root: ${oc.env:MORPH_ROOT,../MORPH}
 
 data:
-  train_ir: ${oc.env:OLYMPIAD_REPO,.}/data/ir/gsm8k_v2/gsm8k_ir.train.jsonl
-  eval_ir: ${oc.env:OLYMPIAD_REPO,.}/data/ir/gsm8k_v2/gsm8k_ir.dev.jsonl
+  train_ir: ${oc.env:MMC_REPO,.}/data/ir/gsm8k_v2/gsm8k_ir.train.jsonl
+  eval_ir: ${oc.env:MMC_REPO,.}/data/ir/gsm8k_v2/gsm8k_ir.dev.jsonl
   limit: null
 
 eval:

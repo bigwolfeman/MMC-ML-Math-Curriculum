@@ -11,7 +11,7 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.ir import (
+from mmc.ir import (
     Fact,
     IRRecord,
     IRSchemaError,
@@ -59,7 +59,7 @@ def span(question: str, text: str) -> Provenance:
 
 
 def literal(question: str, value: Fraction | int) -> RelationLiteral:
-    from olympiad_data.ir.provenance import infer_literal_provenance
+    from mmc.ir.provenance import infer_literal_provenance
 
     exact = Fraction(value)
     provenance = infer_literal_provenance(exact, question)
@@ -197,7 +197,7 @@ class TestValuesAndExpressions:
             assert canonicalize_expression(once) == once
 
     def test_expression_rejects_garbage(self):
-        from olympiad_data.ir import IRSyntaxError
+        from mmc.ir import IRSyntaxError
 
         for bad in ("a +", "import os", "__x__", "foo(1)", "a @ b", ""):
             with pytest.raises(IRSyntaxError):
@@ -334,7 +334,7 @@ class TestRender:
         assert parsed.proof_steps == ("10 ÷ 2 = 5",)
 
     def test_parse_rejects_junk_and_disorder(self):
-        from olympiad_data.ir import IRParseError
+        from mmc.ir import IRParseError
 
         with pytest.raises(IRParseError):
             parse_trace("given: a = 5\nblah blah prose\nanswer: 5")

@@ -1,11 +1,11 @@
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators import olympiad_capstone  # noqa: F401
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators import olympiad_capstone  # noqa: F401
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _problem(

@@ -14,9 +14,9 @@ from typing import Any, List
 
 import torch
 
-from olympiad_data.datasets.batching import DynamicBatchingConfig
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
-from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+from mmc.datasets.batching import DynamicBatchingConfig
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.training.answer_weighter import AnswerTokenWeighter
 
 A_START, A_END = 1000, 1001
 
@@ -180,7 +180,7 @@ TOOL_TOKENS = ["<|tool|>", "<|/tool|>"]
 def tool_tokenizer():
     """SmolLM2 + formatter tokens + the two tool tokens: the admission tokenizer
     (tool_records/draw.py builds it the same way)."""
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, _ = build_augmented_tokenizer(tokenizer_name=SMOLLM2)
     tokenizer.add_special_tokens({"additional_special_tokens": TOOL_TOKENS},
@@ -191,7 +191,7 @@ def tool_tokenizer():
 @functools.lru_cache(maxsize=None)
 def plain_tokenizer(name: str):
     """The trainer tokenizer as built today: base + formatter tokens, no tool tokens."""
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, _ = build_augmented_tokenizer(tokenizer_name=name)
     return tokenizer

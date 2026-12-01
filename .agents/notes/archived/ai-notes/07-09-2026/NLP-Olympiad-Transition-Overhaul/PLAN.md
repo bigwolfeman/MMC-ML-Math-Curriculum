@@ -41,7 +41,7 @@ proof_steps[]    # canonical symbolic transformations
 answer
 ```
 
-> **Implemented 2026-07-10** as `src/olympiad_data/ir/` (schema, safe expression
+> **Implemented 2026-07-10** as `src/mmc/ir/` (schema, safe expression
 > executor, validators, split keys; tests in `tests/ir/`). Spec refinements made
 > during implementation, each to remove an ambiguity found while building:
 >
@@ -226,7 +226,7 @@ isolating the value of aligned traces.
 1. Replace the invalid answer-conditioned math `gen_em` with true free-running and oracle-prefix
    evaluators; preserve the old metric under an honest `answer_given_gold_reasoning` name.
 2. Add the typed IR schema, executor, validators, and split keys.
-   **DONE 2026-07-10:** `src/olympiad_data/ir/` (see module CLAUDE.md); 49 tests in
+   **DONE 2026-07-10:** `src/mmc/ir/` (see module CLAUDE.md); 49 tests in
    `tests/ir/test_typed_ir.py`. `render_prefix(record, OraclePrefixLevel.*)` emits
    the item-1 oracle-prefix ladder rungs directly.
 3. Convert GSM8K calculator annotations and current synthetic word problems into certified IR;
@@ -241,7 +241,7 @@ isolating the value of aligned traces.
    **DONE** claim below is retained as implementation history, not as a valid data gate.
 
    **IMPLEMENTED (2026-07-10), but semantic certification is incomplete:**
-   `src/olympiad_data/ir/convert_gsm8k.py` lifts each
+   `src/mmc/ir/convert_gsm8k.py` lifts each
    `<<expr=result>>` (n-ary, leading-`+`, leading-dot decimals handled) into an IRRecord;
    operands resolve prior-result > grounded-fact > literal (number-words like "half"/"per hour"
    stay literals, never ungrounded facts). Materializer `scripts/convert_gsm8k_to_ir.py` ->
@@ -256,7 +256,7 @@ isolating the value of aligned traces.
    math logic item 4 forbids).
 4. Add paired renderers to the common data path so remaining olympiad generators can emit natural,
    semantic-IR, explanation, and formal views without duplicating mathematical logic.
-   **DONE 2026-07-10:** `src/olympiad_data/ir/views.py` — the 5 synchronized views as renderers
+   **DONE 2026-07-10:** `src/mmc/ir/views.py` — the 5 synchronized views as renderers
    over a certified IRRecord (NATURAL / NATURAL_ALT / EXPLANATION / FORMAL / DIRECT), plus the
    matched answer-only control projection. `word_problems.py::build_ir_problem` emits IR NATIVELY
    (9 families; facts carry exact interpolation-time spans; answers/proof_steps from the executor

@@ -22,7 +22,7 @@ if str(_SRC) not in sys.path:
 
 
 # Olympiad-style strings covering questions, scratchpad traces and answers.
-OLYMPIAD_SAMPLES = [
+MMC_SAMPLES = [
     "$47 + 38$?\n<|S|>\n<|0|> 47 + 38\n<|1|> C:0110\n<|2|> 85\n<|/S|>\n<|A|>85<|/A|>",
     "$1,000 - 258$?\n<|S|>\n<|0|> B:0110\n<|1|> 742\n<|/S|>\n<|A|>742<|/A|>",
     "$7x - 18 = 3x + 14$\n<|S|>\n<|0|> 7x - 3x = 14 + 18\n<|1|> 4x = 32\n"
@@ -41,7 +41,7 @@ OLYMPIAD_SAMPLES = [
 @pytest.fixture(scope="session")
 def base_tokenizer():
     """Real augmented StarCoder2 tokenizer (identical to training)."""
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer()
     tokenizer._test_formatter = formatter  # stash for map building
@@ -50,15 +50,15 @@ def base_tokenizer():
 
 @pytest.fixture(scope="session")
 def map_dir(base_tokenizer, tmp_path_factory) -> Path:
-    """Compact vocab map built from OLYMPIAD_SAMPLES + force-includes."""
-    from olympiad_data.vocab import (
+    """Compact vocab map built from MMC_SAMPLES + force-includes."""
+    from mmc.vocab import (
         build_vocab_map_arrays,
         force_include_token_ids,
         save_vocab_map,
     )
 
     histogram = np.zeros(len(base_tokenizer), dtype=np.int64)
-    for text in OLYMPIAD_SAMPLES:
+    for text in MMC_SAMPLES:
         ids = base_tokenizer.encode(text, add_special_tokens=True)
         histogram += np.bincount(ids, minlength=len(base_tokenizer))
 
@@ -78,6 +78,6 @@ def map_dir(base_tokenizer, tmp_path_factory) -> Path:
 @pytest.fixture(scope="session")
 def compact_tokenizer(base_tokenizer, map_dir):
     """CompactTokenizer wrapping the real tokenizer + built map."""
-    from olympiad_data.vocab import CompactTokenizer
+    from mmc.vocab import CompactTokenizer
 
     return CompactTokenizer(base_tokenizer, map_dir)

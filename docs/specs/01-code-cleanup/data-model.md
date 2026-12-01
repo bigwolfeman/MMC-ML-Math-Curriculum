@@ -30,13 +30,13 @@ An import from kept code into a DeleteItem.
 | `lazy` | bool (inside a function body) |
 | `severed_in` | Step 0 edit that removes it (spec §3.x) |
 
-Nine edges at HEAD (R1): six unguarded module-level (the spec's six), one unguarded lazy (`train_olympiad.py:3395`), two unguarded module-level into `discriminator.py` (`training/__init__.py:62`, `professor_forcing.py:41`) whose `severed_in` is Step 2. Invariant: after Step 0, every edge whose `to` is a Step 1 item has been severed; after Step 2, all nine.
+Nine edges at HEAD (R1): six unguarded module-level (the spec's six), one unguarded lazy (`train_mmc.py:3395`), two unguarded module-level into `discriminator.py` (`training/__init__.py:62`, `professor_forcing.py:41`) whose `severed_in` is Step 2. Invariant: after Step 0, every edge whose `to` is a Step 1 item has been severed; after Step 2, all nine.
 
 ### KeptRoot
 
 A module the reachability walk starts from; the definition of "core".
 
-`src/models/__init__.py`, `src/train_olympiad.py`, `src/grow_seed_nlp.py`, `src/olympiad_data/generators/__init__.py`, `src/olympiad_data/rl/`, `src/olympiad_data/training/__init__.py`, `src/olympiad_data/certification/`, `src/olympiad_data/curriculum/`, `src/olympiad_data/datasets/`.
+`src/models/__init__.py`, `src/train_mmc.py`, `src/grow_seed_nlp.py`, `src/mmc/generators/__init__.py`, `src/mmc/rl/`, `src/mmc/training/__init__.py`, `src/mmc/certification/`, `src/mmc/curriculum/`, `src/mmc/datasets/`.
 
 Invariant: the set does not change during the cleanup. A new root would mean the cleanup changed what the project is.
 
@@ -62,7 +62,7 @@ Thirteen files carry `professor_forcing:` (R9). Invariant: after Step 2 no confi
 
 | id | expected |
 |---|---|
-| G-import | `import models, train_olympiad, olympiad_data.training, olympiad_data.rl` exits 0 |
+| G-import | `import models, train_mmc, mmc.training, mmc.rl` exits 0 |
 | G-pytest | passed == baseline_passed − tests_deleted_this_step; failed == baseline_failed; no new failure id |
 | G-help | `--help` exits 0; no removed flag name appears |
 | G-collect | collection errors over `tests/` ≤ baseline; none names a kept module |

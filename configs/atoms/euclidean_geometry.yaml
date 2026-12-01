@@ -177,7 +177,7 @@ atoms:
     evidence: >
       Corpus-wide grep for `SSS|SAS|ASA|AAS|HL\b` and
       `side_angle_side|angle_side_angle|side_side_side|hypotenuse_leg` across
-      `src/olympiad_data/generators/` returns zero hits naming a congruence
+      `src/mmc/generators/` returns zero hits naming a congruence
       criterion. The one near-miss, circle_strategy.py:1064-1069
       `radius_to_tangent_congruence` / `△OPA≅△OPB`, asserts a congruence
       conclusion via a comment/label without ever stating which criterion
@@ -1255,7 +1255,7 @@ atoms:
     covered_by: []
     evidence: >
       Corpus-wide grep for `ellipse|parabola|hyperbola|conic` (case-
-      insensitive) across `src/olympiad_data/generators/` returns zero hits.
+      insensitive) across `src/mmc/generators/` returns zero hits.
       Only the circle among the conics has an equation generator
       (`extended_geometry.py` `CircleEquationGenerator`, legacy/de-indexed
       per `geometry/__init__.py`, plus the active 58.1/58.4 coordinate

@@ -27,7 +27,7 @@ def main():
     ap.add_argument("--tokenizer", default="bigcode/starcoder2-15b")
     args = ap.parse_args()
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
     dev = torch.device(args.device)
     cfg = load_config_module(args.config); config = cfg.target_config()
     model = MORPHTransformer(config)

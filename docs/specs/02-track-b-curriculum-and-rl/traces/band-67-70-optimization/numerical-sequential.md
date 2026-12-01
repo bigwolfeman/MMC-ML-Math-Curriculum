@@ -19,7 +19,7 @@ The admission numbers are in the W-OPT67 gate file (N4).
 
 ## 1. Substages covered
 
-All in `src/olympiad_data/generators/optimization/numerical_sequential.py`.
+All in `src/mmc/generators/optimization/numerical_sequential.py`.
 Every stage registers one generator.
 
 | id | name | generator | tool | what the record states or prints |

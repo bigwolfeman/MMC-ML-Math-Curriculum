@@ -1,7 +1,7 @@
 import importlib
 
-from olympiad_data.traces.strategy import verify_strategy_trace
-from olympiad_data.traces.tools import VerificationStatus
+from mmc.traces.strategy import verify_strategy_trace
+from mmc.traces.tools import VerificationStatus
 
 
 VALID_STAGE12_TRACE = (
@@ -258,7 +258,7 @@ def test_strategy_validator_require_z3_rejects_unavailable_backend(monkeypatch):
     # separate interpreter that would import the real z3, so disable isolation
     # here to exercise the require_z3 + unavailable rejection logic directly.
     # (test_z3_isolation.py covers the isolated worker's own UNAVAILABLE path.)
-    monkeypatch.setenv("OLYMPIAD_Z3_ISOLATION", "0")
+    monkeypatch.setenv("MMC_Z3_ISOLATION", "0")
     real_import_module = importlib.import_module
 
     def import_without_z3(name, package=None):

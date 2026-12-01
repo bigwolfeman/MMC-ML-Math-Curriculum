@@ -14,8 +14,8 @@ from __future__ import annotations
 import pytest
 import sympy as sp
 
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import transcribe as T
 
 I = sp.I
 n, x, t = sp.symbols("n x t")
@@ -23,7 +23,7 @@ n, x, t = sp.symbols("n x t")
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

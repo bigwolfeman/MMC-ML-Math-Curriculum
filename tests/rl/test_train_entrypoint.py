@@ -7,7 +7,7 @@ import pytest
 from hydra import compose, initialize_config_dir
 from omegaconf import OmegaConf
 
-from olympiad_data.rl import train_entrypoint
+from mmc.rl import train_entrypoint
 
 NEW_MORPH_SMOKE_CONFIGS = (
     "morph_seed_direct_answer_smoke",
@@ -40,7 +40,7 @@ def _valid_config() -> dict:
         "train": {"max_steps": 1, "report": {"enable": False}},
         "wandb": {
             "enable": False,
-            "project": "olympiad-ai-rl",
+            "project": "mmc-rl",
             "mode": "disabled",
             "tags": ["rl", "smoke"],
         },
@@ -115,7 +115,7 @@ def test_wandb_init_receives_full_resolved_config_when_enabled(monkeypatch):
     cfg = _valid_config()
     cfg["wandb"] = {
         "enable": True,
-        "project": "olympiad-ai-rl",
+        "project": "mmc-rl",
         "mode": "offline",
         "tags": ["rl", "smoke"],
     }
@@ -140,7 +140,7 @@ def test_wandb_init_receives_full_resolved_config_when_enabled(monkeypatch):
 
     assert run is not None
     assert len(calls) == 1
-    assert calls[0]["project"] == "olympiad-ai-rl"
+    assert calls[0]["project"] == "mmc-rl"
     assert calls[0]["run_name"] == "entrypoint-fixture-001"
     assert calls[0]["offline"] is True
     assert calls[0]["tags"] == ["rl", "smoke"]
@@ -171,7 +171,7 @@ def test_wandb_init_receives_full_resolved_morph_smoke_config_when_enabled(monke
 
     assert run is not None
     assert len(calls) == 1
-    assert calls[0]["project"] == "olympiad-ai-rl"
+    assert calls[0]["project"] == "mmc-rl"
     assert calls[0]["run_name"] == "morph-seed-reflect-retry-smoke-001"
     assert calls[0]["offline"] is True
     assert calls[0]["tags"] == ["rl", "morph-seed", "reflect-retry", "smoke"]
@@ -239,7 +239,7 @@ def test_entrypoint_writes_report_logs_wandb_and_saves_checkpoint(monkeypatch, t
     }
     cfg["wandb"] = {
         "enable": True,
-        "project": "olympiad-ai-rl",
+        "project": "mmc-rl",
         "mode": "offline",
         "tags": ["rl", "entrypoint"],
     }
@@ -313,8 +313,8 @@ def test_entrypoint_writes_report_logs_wandb_and_saves_checkpoint(monkeypatch, t
     monkeypatch.setattr(train_entrypoint, "run_rollout_bundle", fake_run_rollout_bundle)
     monkeypatch.setattr(train_entrypoint, "build_trainer", fake_build_trainer)
     monkeypatch.setattr(train_entrypoint, "init_wandb", lambda **kwargs: FakeWandbRun())
-    monkeypatch.setattr("olympiad_data.rl.reports.write_run_report", fake_write_run_report)
-    monkeypatch.setattr("olympiad_data.rl.checkpointing.save_rl_checkpoint", fake_save_rl_checkpoint)
+    monkeypatch.setattr("mmc.rl.reports.write_run_report", fake_write_run_report)
+    monkeypatch.setattr("mmc.rl.checkpointing.save_rl_checkpoint", fake_save_rl_checkpoint)
 
     result = train_entrypoint.run_rl_training(OmegaConf.create(cfg))
 
@@ -354,7 +354,7 @@ def test_entrypoint_runs_tokenization_preflight_before_rollouts(monkeypatch):
         return rollout_result
 
     monkeypatch.setattr(train_entrypoint, "build_policy_runtime", lambda **kwargs: runtime)
-    monkeypatch.setattr("olympiad_data.rl.preflight.preflight_rollout_tokenization", fake_preflight)
+    monkeypatch.setattr("mmc.rl.preflight.preflight_rollout_tokenization", fake_preflight)
     monkeypatch.setattr(train_entrypoint, "run_rollout_bundle", fake_run_rollout_bundle)
 
     result = train_entrypoint.run_rl_training(OmegaConf.create(cfg))

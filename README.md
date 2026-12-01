@@ -629,11 +629,11 @@ python scripts/trace_design/sample_stage.py 12.3 --seeds 0 1 2
 # Regenerate the per-substage reference pages
 PYTHONPATH=src python scripts/generate_stage_glossary.py --all --clean
 
-# Run the tests
+# Run the tests (band-85 and ReAct tests skip unless their locally built data is present)
 pytest tests/ -q
 
 # 100-step smoke run of the trainer (no wandb)
-python src/train_olympiad.py --answer-weight 10.0 --max-steps 100 --start-stage 0 --batch-size 32 --no-wandb
+python src/train_mmc.py --answer-weight 10.0 --max-steps 100 --start-stage 0 --batch-size 32 --no-wandb
 ```
 
 ### Checkpoints
@@ -653,11 +653,11 @@ hf download bigwolfe/mmc-checkpoints morph_seed_d512_step_13811201.pt --local-di
 ### Build the tool-record pool
 
 The pool is generated data, so it is not in git. The command below builds it. Python records run locally. Lean
-records need a Lean 4 + Mathlib project (see `lean/`) on a host you can `ssh` to. Set `OLYMPIAD_LEAN_HOST` to that
+records need a Lean 4 + Mathlib project (see `lean/`) on a host you can `ssh` to. Set `MMC_LEAN_HOST` to that
 host, or name it `lean-host` in `~/.ssh/config`.
 
 ```bash
-python -m olympiad_data.tool_records.admission admit --bands 2-84 --seeds 1-400 \
+python -m mmc.tool_records.admission admit --bands 2-84 --seeds 1-400 \
   --tools python,lean --workers 2 --lean-jobs 2 --out data/tool_pool/spec03_b2-84
 ```
 
@@ -670,12 +670,12 @@ The current pool holds 249,439 records over 2,692 lanes: 122,908 Python and 126,
 
 | Path | Contents |
 |---|---|
-| `src/olympiad_data/generators/` | The generators, by domain |
-| `src/olympiad_data/certification/` | Certification oracles and formal-artifact fixtures |
-| `src/olympiad_data/tool_records/` | Tool-record emitter, op compiler, admission, Lean batch runner |
-| `src/olympiad_data/curriculum/`, `runs/` | Stage configs, schedule composition, run orchestration |
-| `src/olympiad_data/rl/` | The RL stack: rollout-graph IR, its DSL, gates, credit masks, reward routes |
-| `src/olympiad_data/training/` | Teacher-forcing trainer, answer-token weighting, evaluation |
+| `src/mmc/generators/` | The generators, by domain |
+| `src/mmc/certification/` | Certification oracles and formal-artifact fixtures |
+| `src/mmc/tool_records/` | Tool-record emitter, op compiler, admission, Lean batch runner |
+| `src/mmc/curriculum/`, `runs/` | Stage configs, schedule composition, run orchestration |
+| `src/mmc/rl/` | The RL stack: rollout-graph IR, its DSL, gates, credit masks, reward routes |
+| `src/mmc/training/` | Teacher-forcing trainer, answer-token weighting, evaluation |
 | `src/models/` | `morph_seed` (the d512 seed) and `blueberry` (a dense baseline) |
 | `configs/` | Hydra configs for models, curricula, runs and evals |
 | `scripts/` | Audit harnesses (`audit_*.py`), trace-design tools, data builders |

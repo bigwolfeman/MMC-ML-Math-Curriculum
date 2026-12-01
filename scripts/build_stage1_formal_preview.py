@@ -9,7 +9,7 @@ from pathlib import Path
 import hydra
 from omegaconf import DictConfig, OmegaConf
 
-from olympiad_data.curriculum.schedule_compose import (
+from mmc.curriculum.schedule_compose import (
     compose_schedule_fragments,
     real_sample_stages,
 )

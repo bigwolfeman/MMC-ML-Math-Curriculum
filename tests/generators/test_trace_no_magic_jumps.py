@@ -27,9 +27,9 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_dsl import Trace, TraceError
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_dsl import Trace, TraceError
 
 # Stages rebuilt around the honest-derivation contract. Every one of these had a
 # real defect; each is listed so a regression names the stage rather than a count.
@@ -93,7 +93,7 @@ def test_strict_grounding_accepts_reduction_to_lowest_terms():
 
 def test_literal_extractor_does_not_fuse_list_separators():
     """`[−16/3,146/9]` is two values; reading `3,146` as one hid the real one."""
-    from olympiad_data.generators.trace_dsl import _literals
+    from mmc.generators.trace_dsl import _literals
     assert _literals("[[8/3,−16/3],[−16/3,146/9]]") == {"8", "3", "16", "146", "9"}
     # Genuine grouped thousands still parse as one number.
     assert _literals("1,000+2,500=3,500") == {"1000", "2500", "3500"}
@@ -108,7 +108,7 @@ def test_integer_vector_entries_count_as_known_once_shown():
     later line citing an element of a vector the trace already showed is not
     rejected as unstated.
     """
-    from olympiad_data.generators.trace_dsl import _grounded_literals
+    from mmc.generators.trace_dsl import _grounded_literals
     assert {"80", "144"} <= _grounded_literals("Ax=[80,144]")
     assert {"34", "51", "63", "144"} <= _grounded_literals("AB=[[34,−51],[−63,144]]")
     assert "12345" in _grounded_literals("12,345 items")

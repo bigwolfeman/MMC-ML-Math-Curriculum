@@ -27,7 +27,7 @@ instances (§8 B-4), which does not block a record.
 
 ## 1. Substages covered
 
-All four substages of `src/olympiad_data/generators/algebra/formula_substitution.py`.
+All four substages of `src/mmc/generators/algebra/formula_substitution.py`.
 
 | id | name | generator | how it differs from the others |
 |---|---|---|---|

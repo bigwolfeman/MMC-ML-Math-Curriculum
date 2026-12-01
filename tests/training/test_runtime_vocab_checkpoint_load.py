@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 import pytest
 
-from olympiad_data.training.teacher_forcing import (
+from mmc.training.teacher_forcing import (
     TeacherForcingConfig,
     TeacherForcingTrainer,
 )

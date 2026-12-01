@@ -16,7 +16,7 @@ seeds 1-400 (`ignored/spec03/w-i22/census.md`, `ignored/spec03/w-i22/span_census
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/algebra/olympiad_expansion.py`, band 22 (22.1 to 22.12; the
+Generator module: `src/mmc/generators/algebra/olympiad_expansion.py`, band 22 (22.1 to 22.12; the
 module's bands 12, 13 and 14 are other families). Each substage registers one generator, `_stage22_builder`
 (:1294). The generator draws the lane label apart from the question template, so every lane of a substage draws
 every template: one template group per substage, and one lane block per record substage lists all six lanes.

@@ -15,10 +15,10 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import comparator as C
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.pyexec import PyExecutor
 
 # The pilot lane blocks of docs/.../band-35-discrete/discrete-structures.md, byte for byte.
 SET_OPS = """stage: 35.1
@@ -68,7 +68,7 @@ def lane_block(text: str):
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -301,7 +301,7 @@ def test_the_pilot_answers_are_not_constant(draws):
 # ---------------------------------------------------------------- the shape key (v2.6 §4.2)
 
 def test_one_template_is_one_shape_over_every_draw(draws):
-    from olympiad_data.tool_records import api_surface as A
+    from mmc.tool_records import api_surface as A
 
     for st, text in PILOTS.items():
         lane = lane_block(text)

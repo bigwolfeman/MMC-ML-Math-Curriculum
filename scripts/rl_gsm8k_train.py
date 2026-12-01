@@ -34,15 +34,15 @@ if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
 from eval_math_checkpoint import load_config_module, load_checkpoint, resolve_answer_ids
 
-from olympiad_data.rl.rollout import (
+from mmc.rl.rollout import (
     RolloutExecutor, RolloutTask, PolicyOutput, ParseResult,
     default_parsers, default_gates, _find_candidate_answer, _find_task,
 )
-from olympiad_data.rl.dsl.graph import RolloutBuilder
-from olympiad_data.rl.schema import (
+from mmc.rl.dsl.graph import RolloutBuilder
+from mmc.rl.schema import (
     TokenLogprobTrace, GateCheck, GateStatus, Artifact,
 )
-from olympiad_data.rl.trainer import run_rl_optimizer_step, RLTrainingConfig
+from mmc.rl.trainer import run_rl_optimizer_step, RLTrainingConfig
 
 _NUM = re.compile(r"-?\d[\d,]*(?:\.\d+)?")
 _ANS_TAG = re.compile(r"<\|A\|>\s*(-?\d[\d,]*(?:\.\d+)?)")
@@ -283,7 +283,7 @@ def main():
     args = ap.parse_args()
 
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     device = torch.device(args.device)
     cfg = load_config_module(args.config)

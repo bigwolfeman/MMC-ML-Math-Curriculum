@@ -7,16 +7,16 @@ from pathlib import Path
 
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.core.record_format import RecordFormatConfig
-from olympiad_data.training.hydra_runtime import flatten_training_config, resolved_container
-from olympiad_data.training.tool_eval import ToolEvalConfig
+from mmc.core.record_format import RecordFormatConfig
+from mmc.training.hydra_runtime import flatten_training_config, resolved_container
+from mmc.training.tool_eval import ToolEvalConfig
 
 ROOT = Path(__file__).resolve().parents[2]
 
 
 def _flat(name: str) -> dict:
     with initialize_config_dir(version_base="1.3", config_dir=str(ROOT / "configs")):
-        config = compose(config_name=name, overrides=["runtime.output_dir=/tmp/olympiad-pilot-config-test"])
+        config = compose(config_name=name, overrides=["runtime.output_dir=/tmp/mmc-pilot-config-test"])
     return flatten_training_config(resolved_container(config))
 
 

@@ -55,10 +55,10 @@ from __future__ import annotations
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401 -- populates GeneratorRegistry
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
-from olympiad_data.language.banks.queries import QUERY_BANKS, CONVERT_QUERY
+import mmc.generators  # noqa: F401 -- populates GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
+from mmc.language.banks.queries import QUERY_BANKS, CONVERT_QUERY
 
 SLOT_PATTERN = re.compile(r"\{\{(\w+)\}\}")
 SENTENCE_END_CHARS = ".!?:"

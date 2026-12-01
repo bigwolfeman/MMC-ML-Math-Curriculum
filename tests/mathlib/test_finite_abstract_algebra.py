@@ -4,8 +4,8 @@ import random
 
 import pytest
 
-from olympiad_data.mathlib import polynomials_mod as poly
-from olympiad_data.mathlib.finite_groups import (
+from mmc.mathlib import polynomials_mod as poly
+from mmc.mathlib.finite_groups import (
     cyclic_group,
     quotient_group,
     symmetric_group,
@@ -13,7 +13,7 @@ from olympiad_data.mathlib.finite_groups import (
     validate_group_isomorphism,
     validate_subgroup,
 )
-from olympiad_data.mathlib.finite_rings import (
+from mmc.mathlib.finite_rings import (
     multiples_ideal_zn,
     quotient_ring,
     validate_field,

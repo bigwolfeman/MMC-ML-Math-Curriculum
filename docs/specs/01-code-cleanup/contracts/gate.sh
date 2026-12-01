@@ -14,7 +14,7 @@ GATE_DIRS="tests/generators tests/rl tests/vocab tests/training tests/ir tests/c
 echo "== gate @ $(git rev-parse --short HEAD) $(date -Is)"
 
 echo "-- G-import"
-if $PY -c "import sys; sys.path.insert(0,'src'); import models, train_olympiad, olympiad_data.training, olympiad_data.rl"; then
+if $PY -c "import sys; sys.path.insert(0,'src'); import models, train_mmc, mmc.training, mmc.rl"; then
   echo "G-import: exit 0"
 else
   echo "G-import: FAILED (exit $?)"
@@ -24,7 +24,7 @@ echo "-- G-pytest ($GATE_DIRS)"
 $PY -m pytest $GATE_DIRS -q -p no:cacheprovider 2>&1 | tail -3
 
 echo "-- G-help"
-if $PY src/train_olympiad.py --help > /tmp/claude-1000/gate-help.txt 2>&1; then
+if $PY src/train_mmc.py --help > /tmp/claude-1000/gate-help.txt 2>&1; then
   echo "G-help: exit 0, $(wc -l < /tmp/claude-1000/gate-help.txt) lines"
   for f in "$@"; do
     if grep -q -- "$f" /tmp/claude-1000/gate-help.txt; then echo "G-help: FAILED, removed flag still listed: $f"; fi

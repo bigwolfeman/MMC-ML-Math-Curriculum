@@ -97,7 +97,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1` (working tree on `94d1225`).
 
 ```text
-stage 11.18  generator 0 complex_plane_notation_bridge_11_18  class olympiad_data.generators.geometry.complex_plane_bridge.ComplexPlaneNotationBridgeGenerator
+stage 11.18  generator 0 complex_plane_notation_bridge_11_18  class mmc.generators.geometry.complex_plane_bridge.ComplexPlaneNotationBridgeGenerator
 
 ===== seed 1  generator 0 complex_plane_notation_bridge_11_18  lane modulus_bridge  tokens 109  answer '10'
 For z=-8-6i, compute modulus.

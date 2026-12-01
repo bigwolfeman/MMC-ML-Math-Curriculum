@@ -40,7 +40,7 @@ The implementation must therefore include explicit capability checks. No backend
 Add a small formal backend layer under:
 
 ```text
-src/olympiad_data/traces/tools/
+src/mmc/traces/tools/
   __init__.py
   obligations.py
   z3_backend.py
@@ -50,8 +50,8 @@ src/olympiad_data/traces/tools/
 Keep existing structural validators in:
 
 ```text
-src/olympiad_data/traces/strategy.py
-src/olympiad_data/traces/geometry.py
+src/mmc/traces/strategy.py
+src/mmc/traces/geometry.py
 ```
 
 The validator flow should become:
@@ -158,7 +158,7 @@ Do not wire Z3 into every generator immediately.
 
 First implementation targets:
 
-- `src/olympiad_data/traces/strategy.py`
+- `src/mmc/traces/strategy.py`
   - Add optional `semantic_backend` argument or sibling function `verify_strategy_trace_semantic`.
 - `tests/traces/test_strategy_validator.py`
   - Add backend result tests with intentionally false obligations.

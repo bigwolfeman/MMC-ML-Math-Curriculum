@@ -822,44 +822,44 @@ Prefer small reusable pure-Python engines before generator-specific logic.
 
 Suggested modules:
 
-- `src/olympiad_data/certification/oracles/probability_stats.py`
-- `src/olympiad_data/certification/oracles/linear_algebra.py`
-- `src/olympiad_data/certification/oracles/boolean_logic.py`
-- `src/olympiad_data/certification/oracles/discrete_structures.py`
-- `src/olympiad_data/certification/oracles/calculus.py`
-- `src/olympiad_data/certification/oracles/ml_math.py`
-- `src/olympiad_data/certification/oracles/abstract_algebra.py`
+- `src/mmc/certification/oracles/probability_stats.py`
+- `src/mmc/certification/oracles/linear_algebra.py`
+- `src/mmc/certification/oracles/boolean_logic.py`
+- `src/mmc/certification/oracles/discrete_structures.py`
+- `src/mmc/certification/oracles/calculus.py`
+- `src/mmc/certification/oracles/ml_math.py`
+- `src/mmc/certification/oracles/abstract_algebra.py`
 
 Suggested utility modules:
 
-- `src/olympiad_data/mathlib/rational_matrix.py`
-- `src/olympiad_data/mathlib/finite_sets.py`
-- `src/olympiad_data/mathlib/boolean_expr.py`
-- `src/olympiad_data/mathlib/finite_groups.py`
-- `src/olympiad_data/mathlib/finite_rings.py`
-- `src/olympiad_data/mathlib/polynomials_mod.py`
+- `src/mmc/mathlib/rational_matrix.py`
+- `src/mmc/mathlib/finite_sets.py`
+- `src/mmc/mathlib/boolean_expr.py`
+- `src/mmc/mathlib/finite_groups.py`
+- `src/mmc/mathlib/finite_rings.py`
+- `src/mmc/mathlib/polynomials_mod.py`
 
 If `mathlib` conflicts semantically with Lean Mathlib naming, use
-`src/olympiad_data/math_tools/` instead. The key is to avoid duplicating exact
+`src/mmc/math_tools/` instead. The key is to avoid duplicating exact
 matrix/group/ring logic in generators and oracles.
 
 ## Generator Modules To Add
 
 Suggested modules:
 
-- `src/olympiad_data/generators/probability_stats.py`
-- `src/olympiad_data/generators/linear_algebra.py`
-- `src/olympiad_data/generators/boolean_logic.py`
-- `src/olympiad_data/generators/discrete_structures.py`
-- `src/olympiad_data/generators/calculus_foundations.py`
-- `src/olympiad_data/generators/ml_math_bridge.py`
-- `src/olympiad_data/generators/abstract_algebra/groups.py`
-- `src/olympiad_data/generators/abstract_algebra/rings.py`
-- `src/olympiad_data/generators/abstract_algebra/assembly.py`
+- `src/mmc/generators/probability_stats.py`
+- `src/mmc/generators/linear_algebra.py`
+- `src/mmc/generators/boolean_logic.py`
+- `src/mmc/generators/discrete_structures.py`
+- `src/mmc/generators/calculus_foundations.py`
+- `src/mmc/generators/ml_math_bridge.py`
+- `src/mmc/generators/abstract_algebra/groups.py`
+- `src/mmc/generators/abstract_algebra/rings.py`
+- `src/mmc/generators/abstract_algebra/assembly.py`
 
-Register all new generators in `src/olympiad_data/generators/__init__.py`.
+Register all new generators in `src/mmc/generators/__init__.py`.
 
-Add curriculum config entries in `src/olympiad_data/curriculum/stages.py`:
+Add curriculum config entries in `src/mmc/curriculum/stages.py`:
 
 - Stage 31: Probability and Statistics
 - Stage 32: Linear Algebra I
@@ -1106,9 +1106,9 @@ Add a histogram script over stages 31-40:
 ```bash
 PYTHONPATH=src uv run python - <<'PY'
 import random
-import olympiad_data.generators  # noqa
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 failed = []
 total = 0
@@ -1126,7 +1126,7 @@ for major in range(31, 41):
                     problem_type=problem_type,
                     _rng=random.Random(310000 + major * 100 + sub + offset),
                 )
-                report = build_certification_report(problem, policy="olympiad_certified")
+                report = build_certification_report(problem, policy="curriculum_certified")
                 total += 1
                 if not report.accepted:
                     failed.append((stage, name, problem_type, report.achieved_level, report.required_level))

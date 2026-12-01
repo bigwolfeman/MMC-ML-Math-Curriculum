@@ -2,14 +2,14 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from olympiad_data.core.constants import DEFAULT_GENERATION_DIFFICULTY
-from olympiad_data.core.types import Domain, Problem, ReasoningStep
-from olympiad_data.curriculum.mixer import CurriculumMixer
-from olympiad_data.curriculum.sampler import CurriculumSampler
-from olympiad_data.generators.arithmetic.addition import SingleDigitAdditionGenerator
-from olympiad_data.generators.base import Problem as BaseProblem
-from olympiad_data.generators.base import ReasoningStep as BaseReasoningStep
-from olympiad_data.runs.schema import (
+from mmc.core.constants import DEFAULT_GENERATION_DIFFICULTY
+from mmc.core.types import Domain, Problem, ReasoningStep
+from mmc.curriculum.mixer import CurriculumMixer
+from mmc.curriculum.sampler import CurriculumSampler
+from mmc.generators.arithmetic.addition import SingleDigitAdditionGenerator
+from mmc.generators.base import Problem as BaseProblem
+from mmc.generators.base import ReasoningStep as BaseReasoningStep
+from mmc.runs.schema import (
     CheckpointStrategy,
     CompletionCriteria,
     RunConfig,

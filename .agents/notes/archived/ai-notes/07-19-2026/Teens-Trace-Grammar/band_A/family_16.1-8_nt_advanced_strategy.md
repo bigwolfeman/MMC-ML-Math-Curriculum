@@ -2,7 +2,7 @@
 
 ## Family map
 
-- File: `src/olympiad_data/generators/number_theory/advanced_strategy.py` (one class per stage;
+- File: `src/mmc/generators/number_theory/advanced_strategy.py` (one class per stage;
   registrations :235, :326, :451, :603, :711, :842, :975, :1142).
 - 16.1 modular obstruction (3 lanes), 16.2 valuation/LTE (4), 16.3 orders/Euler/Fermat/Wilson (5),
   16.4 infinite descent (4), 16.5 Vieta jumping (4), 16.6 gcd normalization (4),

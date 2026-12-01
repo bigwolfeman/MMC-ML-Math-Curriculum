@@ -1,12 +1,12 @@
-# MORPH ⇄ Olympiad-AI Interop Contract
+# MORPH ⇄ MMC Interop Contract
 
 Both repos publish independently. Everything that crosses the boundary is listed here;
-if it isn't listed, it must not be assumed. The canonical copy lives in MORPH at `docs/olympiad-interop.md`; this is the Olympiad-AI twin
+if it isn't listed, it must not be assumed. The canonical copy lives in MORPH at `docs/olympiad-interop.md`; this is the MMC twin
 — keep them in sync.
 
 ## Relationship
 
-Olympiad-AI generates synthetic olympiad-math curriculum data and trains small "seed"
+MMC generates synthetic olympiad-math curriculum data and trains small "seed"
 models on it. MORPH consumes both:
 
 1. **Data**: olympiad math as a pretok curriculum source (seed training data AND
@@ -14,7 +14,7 @@ models on it. MORPH consumes both:
 2. **Weights**: a graduated Olympiad seed as `training.init_from` for a MORPH run
    (weights only; fresh optimizer, step reset to 0).
 
-Olympiad-AI in turn consumes MORPH's cached OWT pretok shard for its own
+MMC in turn consumes MORPH's cached OWT pretok shard for its own
 continual-pretraining / forgetting probes (`NLPCorpusSource`).
 
 ## 1. Pretok shard format (the data contract)
@@ -33,7 +33,7 @@ is in `curriculum.allowed_source_roles` (default `pretrain_bulk`, `reasoning_mid
 Producers: MORPH `scripts/pretokenize.py` (OWT etc.), Olympiad
 `scripts/export_morph_shards.py` (math pools; also writes an `eval_holdout.jsonl`
 sibling that never enters a shard). Consumers: MORPH `morph/training/curriculum_data.py`,
-Olympiad `src/olympiad_data/datasets/nlp_source.py`.
+Olympiad `src/mmc/datasets/nlp_source.py`.
 
 uint16 caps vocab at 65,535 — fine for both tokenizers below.
 
@@ -59,7 +59,7 @@ anything less means the model config doesn't match the seed dump.
 
 | var | meaning | used by |
 |---|---|---|
-| `OLYMPIAD_REPO` | path to an Olympiad-AI checkout | MORPH configs that reference olympiad data/seeds (e.g. `forget_olympiad_seed768.yaml`) |
+| `MMC_REPO` | path to an MMC checkout | MORPH configs that reference olympiad data/seeds (e.g. `forget_olympiad_seed768.yaml`) |
 | `MORPH_REPO` | path to a MORPH checkout | Olympiad `nlp_source.py` default OWT dir (`$MORPH_REPO/data/pretok/owt`), grow_nlp configs |
 | `MORPH_OWT_DIR` | direct override of the OWT shard dir | Olympiad `nlp_source.py` |
 | `MORPH_DATA_PLACEMENT` / `MORPH_DATA_RAM_FRAC` / `MORPH_DATA_RAM_RESERVE_GB` / `MORPH_DATA_PROBE` / `MORPH_DATA_PREFETCH` | data-placement runtime knobs (see `docs/data-placement-design.md`) | **both repos** (shared names by design) |
@@ -69,7 +69,7 @@ unchanged on the origin machine and are overridable everywhere else.
 
 ## 5. Sync-twin module
 
-`morph/training/data_placement.py` ⇄ `src/olympiad_data/datasets/data_placement.py`
+`morph/training/data_placement.py` ⇄ `src/mmc/datasets/data_placement.py`
 are byte-identical below their docstrings (each repo must be self-contained; neither
 imports the other). If you touch one, apply the same diff to the other. Each repo's
 test suite gates its own copy (`tests/test_data_placement.py` /

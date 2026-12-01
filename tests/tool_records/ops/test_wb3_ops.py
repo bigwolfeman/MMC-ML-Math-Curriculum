@@ -12,15 +12,15 @@ from test_numtheory_ops import lane_of
 from test_parity_arith_nt import _with_extra_emitter
 from test_parity import parity_failures
 
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import numtheory
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import numtheory
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

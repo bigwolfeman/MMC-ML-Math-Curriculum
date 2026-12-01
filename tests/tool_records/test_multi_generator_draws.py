@@ -19,9 +19,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from olympiad_data.datasets import sample_draw as SD
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.tool_records import admission as A
+from mmc.datasets import sample_draw as SD
+from mmc.generators.registry import GeneratorRegistry
+from mmc.tool_records import admission as A
 
 MULTI = ["2.14", "3.2", "6.2.1", "6.10.1", "6.12.3"]
 SINGLE = ["2.3", "8.3"]
@@ -30,7 +30,7 @@ SEEDS = range(1, 41)
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

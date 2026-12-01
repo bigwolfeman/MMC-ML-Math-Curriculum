@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import api_surface as A
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.tool_records import api_surface as A
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/trace_design"))

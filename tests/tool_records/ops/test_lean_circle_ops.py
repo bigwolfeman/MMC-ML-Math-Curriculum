@@ -18,10 +18,10 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_circle_pins.json").read_text())
 FILES = ("band-09-geometry/missing-topics.md", "band-10-circle-geometry/circle-strategy.md",
@@ -142,7 +142,7 @@ def test_an_op_refuses_a_figure_that_does_not_exist(fam, stage, lane, question, 
 def test_the_degenerate_predicates_drop_exactly_the_draws_the_ops_refuse(fam):
     """A `degenerate:` predicate is the op's own refusal, written where admission reads it: no admitted draw of a
     pinned lane is refused, and the pins of a lane with a predicate are draws it admits."""
-    from olympiad_data.tool_records import admission as AD
+    from mmc.tool_records import admission as AD
 
     class _D:
         def __init__(self, q):
@@ -205,7 +205,7 @@ def test_a_degenerate_predicate_drops_the_draw_whose_answer_the_question_writes(
                                                                               kept):
     """STYLE §6.4: an instance whose answer is copyable on this draw only is `degenerate`. The dropped draw writes its
     answer as a number of the question; the kept draw of the same lane is admitted."""
-    from olympiad_data.tool_records import admission as AD
+    from mmc.tool_records import admission as AD
 
     class _D:
         def __init__(self, q):

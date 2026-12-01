@@ -29,7 +29,7 @@ post_stage1:
   persistent_auxiliary_weight: 0.0
 certification:
   required: true
-  policy: olympiad_certified
+  policy: curriculum_certified
   manifest: true
   manifest_dir: data/certification_manifests/stage1_joint
   quarantine_dir: data/certification_quarantine/stage1_joint

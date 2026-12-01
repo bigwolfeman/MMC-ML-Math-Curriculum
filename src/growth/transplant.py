@@ -2,7 +2,7 @@
 
 Pipeline (see .agents/notes/archived/ai-notes/07-01-2026/MORPH-Seed-Growth/Spec.md §5):
 
-1. Load seed checkpoint (Olympiad trainer format or raw state_dict), strip
+1. Load seed checkpoint (MMC trainer format or raw state_dict), strip
    torch parametrization key names (quant STE shadows are the live weights).
 2. Width-clone every seed tensor via clone_rules (symmetric 1/sqrt(k)).
 3. Vocab scatter: compact seed rows -> true full-vocab positions; unseen rows
@@ -34,7 +34,7 @@ import numpy as np
 import torch
 from torch import Tensor
 
-from olympiad_data.training.checkpoint_io import load_training_checkpoint
+from mmc.training.checkpoint_io import load_training_checkpoint
 
 from .clone_rules import GrowthSpec, grow_state_dict
 

@@ -22,10 +22,10 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "datasets"))
 import _tool_variant_fixtures as fx  # noqa: E402
 
-from olympiad_data.datasets.batching import collate_records  # noqa: E402
-from olympiad_data.datasets.tool_variants import ToolRecordPool, ToolVariantConfig  # noqa: E402
-from olympiad_data.training.answer_weighter import AnswerTokenWeighter  # noqa: E402
-from olympiad_data.training.teacher_forcing import (  # noqa: E402
+from mmc.datasets.batching import collate_records  # noqa: E402
+from mmc.datasets.tool_variants import ToolRecordPool, ToolVariantConfig  # noqa: E402
+from mmc.training.answer_weighter import AnswerTokenWeighter  # noqa: E402
+from mmc.training.teacher_forcing import (  # noqa: E402
     TeacherForcingConfig,
     TeacherForcingTrainer,
     TrainingBatch,
@@ -175,14 +175,14 @@ def test_train_step_passes_the_batch_channels_to_the_weighter():
 
 def test_hydra_tree_flattens_the_tool_keys():
     from hydra import compose, initialize_config_dir
-    from olympiad_data.training.hydra_runtime import flatten_training_config, resolved_container
+    from mmc.training.hydra_runtime import flatten_training_config, resolved_container
 
     root = Path(__file__).resolve().parents[2]
 
     def flat(overrides):
         with initialize_config_dir(version_base="1.3", config_dir=str(root / "configs")):
             config = compose(config_name="train/morph_seed_512_math_v2",
-                             overrides=["runtime.output_dir=/tmp/olympiad-tool-test", *overrides])
+                             overrides=["runtime.output_dir=/tmp/mmc-tool-test", *overrides])
         return flatten_training_config(resolved_container(config))
 
     default = flat([])
@@ -199,7 +199,7 @@ def test_hydra_tree_flattens_the_tool_keys():
 
 
 def test_model_context_limit_reads_both_model_families():
-    from train_olympiad import _model_context_limit
+    from train_mmc import _model_context_limit
 
     assert _model_context_limit(SimpleNamespace(seed_config=SimpleNamespace(max_seq_len=512))) == 512
     assert _model_context_limit(SimpleNamespace(config=SimpleNamespace(max_seq_len=2048))) == 2048

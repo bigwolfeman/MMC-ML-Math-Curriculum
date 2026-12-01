@@ -15,7 +15,7 @@ import ast
 
 import pytest
 
-from olympiad_data.tool_records.canon_printer import canonical_python
+from mmc.tool_records.canon_printer import canonical_python
 
 CHANGED = [
     # (source, canonical print): a comparison under `not` keeps its parentheses

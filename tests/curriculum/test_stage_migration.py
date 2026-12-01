@@ -15,11 +15,11 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.curriculum.checkpoint import (
+from mmc.curriculum.checkpoint import (
     migrate_checkpoint_stage_ids,
     save_curriculum_checkpoint,
 )
-from olympiad_data.curriculum.stages import (
+from mmc.curriculum.stages import (
     STAGE_CONFIGS,
     LEGACY_STAGE_MAP,
     SUBSTAGE_CONFIGS,
@@ -27,7 +27,7 @@ from olympiad_data.curriculum.stages import (
     normalize_stage_id,
     get_substage_config,
 )
-from olympiad_data.curriculum.state import CurriculumState
+from mmc.curriculum.state import CurriculumState
 
 
 class TestLegacyStageMap:

@@ -1,9 +1,9 @@
 from dataclasses import replace
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 
 def test_stage20_15_multi_lemma_assembly_certifies_only_bound_leaves():
@@ -11,7 +11,7 @@ def test_stage20_15_multi_lemma_assembly_certifies_only_bound_leaves():
         _rng=random.Random(0)
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY
@@ -34,7 +34,7 @@ def test_stage20_partition_oracle_refutes_bad_distinct_odd_count():
     )
     bad = replace(problem, answer="5", symbolic_answer="5", numeric_answer=5.0)
 
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
 
     assert not report.accepted
     assert any(

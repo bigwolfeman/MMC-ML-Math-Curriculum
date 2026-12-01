@@ -31,7 +31,7 @@ from collections import defaultdict
 
 import pytest
 
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 3000
 

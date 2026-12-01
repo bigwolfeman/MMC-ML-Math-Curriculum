@@ -24,12 +24,12 @@ import random
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import op_lane
 

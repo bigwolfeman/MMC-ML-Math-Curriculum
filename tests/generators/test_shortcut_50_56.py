@@ -16,7 +16,7 @@ Two kinds of assertions, mirroring the sibling 62-70/38-47 shortcut suites:
     against sympy, a library the generator's hand-rolled cofactor/Jordan-
     block construction never calls.
 
-Also gates certification (0 failures, olympiad_certified policy, no z3) since
+Also gates certification (0 failures, curriculum_certified policy, no z3) since
 54.1/54.2.2 changed their cert_payload shape (2x2 -> 3x3) and the matching
 oracle recompute in certification/oracles/rounded_closure.py had to change
 with them.
@@ -39,10 +39,10 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from audit_cheap_solver import STRATEGIES, _numbers  # noqa: E402
 
-import olympiad_data.generators  # noqa: E402,F401
-from olympiad_data.certification import build_certification_report  # noqa: E402
-from olympiad_data.core.text_norm import fold_dashes  # noqa: E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: E402,F401
+from mmc.certification import build_certification_report  # noqa: E402
+from mmc.core.text_norm import fold_dashes  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
 
 SAMPLES = 1500
 # True (large-n) worst-class rates after the fix top out around 33-35% for
@@ -364,7 +364,7 @@ def test_certification_zero_failures(stage):
     failures = []
     for seed in range(150):
         p = gen.generate(_rng=random.Random(seed))
-        report = build_certification_report(p, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(p, policy="curriculum_certified", use_z3=False)
         if not report.accepted:
             failures.append((seed, report.checks))
     assert not failures, (stage, failures[:3])

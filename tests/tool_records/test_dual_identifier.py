@@ -30,9 +30,9 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.core import record_format as RF
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.core import record_format as RF
+from mmc.tool_records import admission as A
+from mmc.tool_records import lane_spec as LS
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/trace_design"))
@@ -134,7 +134,7 @@ def _admit(tmp_path: Path, tools: tuple, run_tools: str) -> tuple:
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

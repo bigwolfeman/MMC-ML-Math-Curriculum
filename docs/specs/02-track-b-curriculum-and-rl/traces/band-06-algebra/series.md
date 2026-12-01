@@ -19,7 +19,7 @@ the term a1 + k d over `range(n)`, or the term a1 + (k - 1) d by
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/series.py`.
+The band-6 substages of `src/mmc/generators/algebra/series.py`.
 
 | id | name | generator |
 |---|---|---|

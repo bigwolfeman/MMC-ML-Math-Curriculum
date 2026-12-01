@@ -46,12 +46,12 @@ import random
 import re
 import sys
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.core.formatter import ProblemFormatter
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 TRACE_RE = re.compile(r"<\|S\|>(.*?)<\|/A\|>", re.S)
 STEP_TOKEN_RE = re.compile(r"<\|\d\|>\s*")

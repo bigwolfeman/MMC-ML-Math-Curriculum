@@ -2,13 +2,13 @@
 
 **Date**: 2026-01-26
 **Status**: ✅ COMPLETE
-**Modified Files**: 1 (`src/train_olympiad.py`)
+**Modified Files**: 1 (`src/train_mmc.py`)
 
 ---
 
 ## Deliverables
 
-### ✅ 1. Modified train_olympiad.py
+### ✅ 1. Modified train_mmc.py
 
 Added 11 neural memory ablation arguments in a dedicated "Memory Configuration" argument group:
 
@@ -37,7 +37,7 @@ All arguments integrate seamlessly with existing config system.
 
 ### ✅ 2. Configuration Display
 
-Added memory configuration logging (lines 1833-1853 in train_olympiad.py):
+Added memory configuration logging (lines 1833-1853 in train_mmc.py):
 
 ```
 [*] Neural Memory: ENABLED
@@ -62,22 +62,22 @@ Or for baseline:
 
 **Baseline**:
 ```bash
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --no-neural-memory
+python src/train_mmc.py --config configs/mmc_120m.yaml --no-neural-memory
 ```
 
 **MAC Variant**:
 ```bash
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --titans-variant MAC
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --titans-variant MAC
 ```
 
 **Static Memory** (Engram-like):
 ```bash
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --memory-theta-lr 0.0
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --memory-theta-lr 0.0
 ```
 
 **Custom Parameters**:
 ```bash
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory \
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory \
     --titans-variant MAC --n-memory-layers 4 --segment-size 256 --n-memory-tokens 16 \
     --memory-forget-hidden 64 --memory-decay-hidden 64 --d-memory 384 \
     --no-triton --enable-test-time-memory
@@ -145,16 +145,16 @@ Created 3 documentation files in `Ai-notes/01-26-2026/Engram-Paper-Analysis/`:
 
 ```bash
 # Baseline
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --no-neural-memory
+python src/train_mmc.py --config configs/mmc_120m.yaml --no-neural-memory
 
 # MAC
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --titans-variant MAC
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --titans-variant MAC
 
 # MAG
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --titans-variant MAG
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --titans-variant MAG
 
 # MAL (expected worst)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --titans-variant MAL
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --titans-variant MAL
 ```
 
 **Expected**: MAC > MAG > MAL (Engram: "memory cannot replace computation")
@@ -163,10 +163,10 @@ python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-me
 
 ```bash
 # Dynamic memory
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --memory-theta-lr 0.01
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --memory-theta-lr 0.01
 
 # Static memory (Engram-like)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --memory-theta-lr 0.0
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --memory-theta-lr 0.0
 ```
 
 **Hypothesis**: Static may be competitive for deterministic math.
@@ -175,16 +175,16 @@ python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-me
 
 ```bash
 # Shallow MLP (1 layer)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --n-memory-layers 1
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --n-memory-layers 1
 
 # Default (2 layers)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --n-memory-layers 2
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --n-memory-layers 2
 
 # Deep (3 layers)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --n-memory-layers 3
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --n-memory-layers 3
 
 # Very deep (4 layers)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml --use-neural-memory --n-memory-layers 4
+python src/train_mmc.py --config configs/mmc_120m.yaml --use-neural-memory --n-memory-layers 4
 ```
 
 **Expected**: Diminishing returns beyond 2 layers.
@@ -225,8 +225,8 @@ The implementation was verified by code review:
 Run a short training session to verify end-to-end:
 
 ```bash
-python src/train_olympiad.py \
-    --config configs/olympiad_120m.yaml \
+python src/train_mmc.py \
+    --config configs/mmc_120m.yaml \
     --test-mode \
     --max-steps 10 \
     --no-wandb \

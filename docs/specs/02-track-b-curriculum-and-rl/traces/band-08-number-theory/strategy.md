@@ -33,7 +33,7 @@ questions by template skeleton (digits replaced by `#`):
 
 ## 1. Substages covered
 
-All seven generators live in `src/olympiad_data/generators/number_theory/strategy.py`.
+All seven generators live in `src/mmc/generators/number_theory/strategy.py`.
 Each draws a `problem_type` (the lane) with the instance RNG; the question
 template is a second RNG draw. The lane is not visible in the question.
 
@@ -119,7 +119,7 @@ module sets one.
 ### 3.1 Seeds 1, 2, 3 (every substage)
 
 ```text
-stage 8.1  generator residue_class_cases_8_1  class olympiad_data.generators.number_theory.strategy.ResidueClassCasesGenerator
+stage 8.1  generator residue_class_cases_8_1  class mmc.generators.number_theory.strategy.ResidueClassCasesGenerator
 
 ===== seed 1  tokens 102  answer '0'
 Reduce $n^2+n$ modulo 9 from the boundary class $n\equiv 8$.
@@ -165,7 +165,7 @@ Reduce $n^2+n$ modulo 10 from the boundary class $n\equiv 9$.
 ```
 
 ```text
-stage 8.2  generator modular_contradiction_8_2  class olympiad_data.generators.number_theory.strategy.ModularContradictionGenerator
+stage 8.2  generator modular_contradiction_8_2  class mmc.generators.number_theory.strategy.ModularContradictionGenerator
 
 ===== seed 1  tokens 121  answer 'no integer solutions'
 Reject integer solutions to $x^2+y^2=51$ using residues.
@@ -210,7 +210,7 @@ no integer solutions
 ```
 
 ```text
-stage 8.3  generator gcd_euclidean_structure_8_3  class olympiad_data.generators.number_theory.strategy.GcdEuclideanStructureGenerator
+stage 8.3  generator gcd_euclidean_structure_8_3  class mmc.generators.number_theory.strategy.GcdEuclideanStructureGenerator
 
 ===== seed 1  tokens 79  answer '1'
 Compute the invariant gcd of consecutive shifts $n+5$ and $n+6$.
@@ -256,7 +256,7 @@ Compute the invariant gcd of consecutive shifts $n+9$ and $n+10$.
 ```
 
 ```text
-stage 8.4  generator 0 prime_valuation_8_4  class olympiad_data.generators.number_theory.strategy.PrimeValuationGenerator
+stage 8.4  generator 0 prime_valuation_8_4  class mmc.generators.number_theory.strategy.PrimeValuationGenerator
 
 ===== seed 1  generator 0 prime_valuation_8_4  lane divisibility_threshold  tokens 128  answer 'yes'
 Decide whether $2^{8}$ divides $4,608^{1}\cdot18^{1}$.
@@ -304,7 +304,7 @@ no
 ```
 
 ```text
-stage 8.5  generator divisibility_constraints_8_5  class olympiad_data.generators.number_theory.strategy.DivisibilityConstraintsGenerator
+stage 8.5  generator divisibility_constraints_8_5  class mmc.generators.number_theory.strategy.DivisibilityConstraintsGenerator
 
 ===== seed 1  tokens 107  answer '\\{0\\}'
 Solve the zero-shift divisibility constraint $57\mid 4n$ modulo 57.
@@ -350,7 +350,7 @@ Lift the residue class forced by $14\mid 7n$.
 ```
 
 ```text
-stage 8.6  generator diophantine_family_8_6  class olympiad_data.generators.number_theory.strategy.DiophantineFamilyGenerator
+stage 8.6  generator diophantine_family_8_6  class mmc.generators.number_theory.strategy.DiophantineFamilyGenerator
 
 ===== seed 1  tokens 83  answer 'no integer solutions'
 Solve in integers: $18x+27y=92$.
@@ -395,7 +395,7 @@ no integer solutions
 ```
 
 ```text
-stage 8.7  generator pythagorean_param_8_7  class olympiad_data.generators.number_theory.strategy.PythagoreanParamGenerator
+stage 8.7  generator pythagorean_param_8_7  class mmc.generators.number_theory.strategy.PythagoreanParamGenerator
 
 ===== seed 1  tokens 136  answer 'm = 25, n = 16'
 Use $c\pm a_o$ to find $(m,n)$ for $(369,800,881)$.
@@ -443,7 +443,7 @@ m = 11, n = 6
 ### 3.2 Extra seeds for the verdict lanes
 
 ```text
-stage 8.1  generator residue_class_cases_8_1  class olympiad_data.generators.number_theory.strategy.ResidueClassCasesGenerator
+stage 8.1  generator residue_class_cases_8_1  class mmc.generators.number_theory.strategy.ResidueClassCasesGenerator
 
 ===== seed 5  tokens 107  answer 'yes'
 Is there an integer $x$ with $x^2\equiv 9\pmod{10}$?
@@ -483,7 +483,7 @@ Reduce $n^2$ modulo 13 from the negative residue $n\equiv -3$.
 ```
 
 ```text
-stage 8.2  generator modular_contradiction_8_2  class olympiad_data.generators.number_theory.strategy.ModularContradictionGenerator
+stage 8.2  generator modular_contradiction_8_2  class mmc.generators.number_theory.strategy.ModularContradictionGenerator
 
 ===== seed 5  tokens 103  answer 'no solution'
 Decide solvability of the linear congruence $12x\equiv 10\pmod{18}$.
@@ -511,7 +511,7 @@ no solution
 ```
 
 ```text
-stage 8.3  generator gcd_euclidean_structure_8_3  class olympiad_data.generators.number_theory.strategy.GcdEuclideanStructureGenerator
+stage 8.3  generator gcd_euclidean_structure_8_3  class mmc.generators.number_theory.strategy.GcdEuclideanStructureGenerator
 
 ===== seed 5  tokens 119  answer 'no'
 Accept or reject gcd 2 for $n+87$ and $n+95$ when $n \equiv 0 \pmod{8}$.
@@ -551,7 +551,7 @@ Find the fixed gcd of $n+96$ and $n+99$ when $n \equiv 1 \pmod{3}$.
 ```
 
 ```text
-stage 8.4  generator 0 prime_valuation_8_4  class olympiad_data.generators.number_theory.strategy.PrimeValuationGenerator
+stage 8.4  generator 0 prime_valuation_8_4  class mmc.generators.number_theory.strategy.PrimeValuationGenerator
 
 ===== seed 5  generator 0 prime_valuation_8_4  lane divisibility_threshold  tokens 126  answer 'no'
 Decide whether $5^{10}$ divides $1,250^{2}\cdot3^{2}$.
@@ -581,7 +581,7 @@ yes
 ```
 
 ```text
-stage 8.5  generator divisibility_constraints_8_5  class olympiad_data.generators.number_theory.strategy.DivisibilityConstraintsGenerator
+stage 8.5  generator divisibility_constraints_8_5  class mmc.generators.number_theory.strategy.DivisibilityConstraintsGenerator
 
 ===== seed 5  tokens 123  answer 'yes'
 Verify that $n\equiv 29\pmod{56}$ satisfies $56\mid 18(n-1)$.
@@ -609,7 +609,7 @@ no
 ```
 
 ```text
-stage 8.6  generator diophantine_family_8_6  class olympiad_data.generators.number_theory.strategy.DiophantineFamilyGenerator
+stage 8.6  generator diophantine_family_8_6  class mmc.generators.number_theory.strategy.DiophantineFamilyGenerator
 
 ===== seed 5  tokens 126  answer '(-110, 2)'
 Use Bezout coefficients to produce a particular solution of $18x+999y=18$.
@@ -637,7 +637,7 @@ x = 27t, y = -100t
 ```
 
 ```text
-stage 8.7  generator pythagorean_param_8_7  class olympiad_data.generators.number_theory.strategy.PythagoreanParamGenerator
+stage 8.7  generator pythagorean_param_8_7  class mmc.generators.number_theory.strategy.PythagoreanParamGenerator
 
 ===== seed 5  tokens 112  answer 'n = 13'
 Find Euclid's smaller parameter from odd leg 155 and hypotenuse 493.

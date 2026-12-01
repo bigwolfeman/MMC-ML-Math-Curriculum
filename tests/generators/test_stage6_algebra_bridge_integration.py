@@ -1,9 +1,9 @@
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.curriculum.stages import get_substage_config
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
+import mmc.generators  # noqa: F401
+from mmc.curriculum.stages import get_substage_config
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
 
 
 NEW_STAGE6_GENERATORS = {

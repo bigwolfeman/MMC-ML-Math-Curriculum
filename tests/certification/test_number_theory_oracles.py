@@ -1,11 +1,11 @@
 import random
 from dataclasses import replace
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _problem(
@@ -690,7 +690,7 @@ def test_generated_stage23_prime_square_descent_reaches_c3_assembly():
         _rng=random.Random(23),
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
     assert report.accepted, report.checks
     assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY
@@ -714,7 +714,7 @@ def test_generated_stage16_number_theory_problem_types_reach_c2():
             for offset, problem_type in enumerate(gen.problem_types):
                 for seed in (0, 16, 1600 + stage_index + offset):
                     problem = gen.generate(problem_type=problem_type, _rng=random.Random(seed))
-                    report = build_certification_report(problem, policy="olympiad_certified")
+                    report = build_certification_report(problem, policy="curriculum_certified")
 
                     assert report.accepted, (stage, name, problem_type, seed, report.checks)
                     assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
@@ -776,7 +776,7 @@ def test_prime_square_descent_refutes_composite_scale_factor():
         "given: positive integers x,y satisfy x^2=4y^2",
     )
 
-    report = build_certification_report(bad, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(bad, policy="curriculum_certified", use_z3=False)
 
     assert not report.accepted
     descent = _check_id(report, "nt_prime_square_descent")

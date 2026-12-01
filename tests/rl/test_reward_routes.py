@@ -4,7 +4,7 @@ from math import isfinite
 
 import pytest
 
-from olympiad_data.rl.reward_routes import (
+from mmc.rl.reward_routes import (
     DEFAULT_REWARD_ROUTES,
     FailureSummaryUseSignal,
     NumericVerifierDistanceSignal,
@@ -18,7 +18,7 @@ from olympiad_data.rl.reward_routes import (
     score_reward_route,
     score_reward_routes,
 )
-from olympiad_data.rl.schema import GateStatus, Visibility
+from mmc.rl.schema import GateStatus, Visibility
 
 
 def _gate(phase: str, status: GateStatus, *, visible_to_policy: bool = False) -> VerifierGateSignal:

@@ -3,7 +3,7 @@ from __future__ import annotations
 import pytest
 import torch
 
-from olympiad_data.rl.model_adapter import (
+from mmc.rl.model_adapter import (
     AdapterCheckpointError,
     ModelAdapterConfig,
     build_policy_runtime,

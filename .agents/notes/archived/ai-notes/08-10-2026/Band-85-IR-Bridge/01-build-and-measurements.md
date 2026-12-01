@@ -31,8 +31,8 @@ check, `ungrounded relation literal`, which rejects 3,543 rows. Use v2.
 
 ## What was built
 
-- `src/olympiad_data/generators/ir_bridge.py` — 5 lanes, file-backed, `_rng` → record.
-- `src/olympiad_data/certification/ir_trace.py` — band-85 verifier.
+- `src/mmc/generators/ir_bridge.py` — 5 lanes, file-backed, `_rng` → record.
+- `src/mmc/certification/ir_trace.py` — band-85 verifier.
 - `configs/runs/stage85_ir_bridge_bundled.yaml` — schedule fragment, chained into
   the 4 `stage1_joint_then_full*` curricula (NOT into the dated repair configs;
   those enumerate a repair, and band 85 is not one).

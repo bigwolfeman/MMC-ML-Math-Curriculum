@@ -22,7 +22,7 @@ shape up to parameters. One family, one file.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/boolean_logic.py`
+Generator module: `src/mmc/generators/boolean_logic.py`
 (`dump_lanes.py --list-module boolean_logic.py`: 34.1 to 34.12). Every
 substage registers one generator with one lane.
 
@@ -322,7 +322,7 @@ None. The question states no number: the row order is in words.
 
 ## 10. Lint
 
-`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-34-logic/boolean-logic.md` (2026-10-06, W-R2; one run over the band-34 and band-38 family files together, so SUMMARY counts both and the per-file line is this file):
+`OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-34-logic/boolean-logic.md` (2026-10-06, W-R2; one run over the band-34 and band-38 family files together, so SUMMARY counts both and the per-file line is this file):
 
 ```text
 SUMMARY PASS (v2 rules): admissible records 15 (15 pass, 0 fail; python 15/15, lean 0/0), beside design exemplars (NOT admissible) 0/0, controls 0/0, violations 0

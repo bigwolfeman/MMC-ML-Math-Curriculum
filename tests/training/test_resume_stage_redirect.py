@@ -21,7 +21,7 @@ from __future__ import annotations
 
 import pytest
 
-from train_olympiad import resolve_resume_stage_redirect
+from train_mmc import resolve_resume_stage_redirect
 
 SCHEDULE = frozenset({"32.7", "32.8", "32.9", "37.4", "37.5"})
 

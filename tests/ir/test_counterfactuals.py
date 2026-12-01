@@ -1,12 +1,15 @@
 import json
 
-from olympiad_data.ir.counterfactuals import generate_value_counterfactuals
-from olympiad_data.ir.serialize import record_from_dict
-from olympiad_data.ir.validators import certify_ir
+from mmc.ir.counterfactuals import generate_value_counterfactuals
+from mmc.ir.serialize import record_from_dict
+from mmc.ir.validators import certify_ir
 
 
 def test_gsm8k_value_counterfactuals_remain_grounded_and_executable():
-    with open("data/ir/gsm8k_v2/gsm8k_ir.train.jsonl", encoding="utf-8") as handle:
+    from mmc.core.local_data import require_local_file
+
+    source = require_local_file("data/ir/gsm8k_v2/gsm8k_ir.train.jsonl", "build it with scripts/convert_gsm8k_to_ir.py")
+    with open(source, encoding="utf-8") as handle:
         records = [record_from_dict(json.loads(next(handle))) for _ in range(64)]
 
     candidates = [

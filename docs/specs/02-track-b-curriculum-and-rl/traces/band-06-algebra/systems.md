@@ -17,7 +17,7 @@ coefficients (6.6.4). The program states both equations and prints the
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/systems.py`.
+The band-6 substages of `src/mmc/generators/algebra/systems.py`.
 
 | id | name | generator |
 |---|---|---|

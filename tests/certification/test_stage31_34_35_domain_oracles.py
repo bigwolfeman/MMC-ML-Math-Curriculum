@@ -3,11 +3,11 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
-import olympiad_data.generators.boolean_logic  # noqa: F401
-import olympiad_data.generators.discrete_structures  # noqa: F401
-import olympiad_data.generators.probability_stats  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators.boolean_logic  # noqa: F401
+import mmc.generators.discrete_structures  # noqa: F401
+import mmc.generators.probability_stats  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 
 STAGE_IDS = tuple(
@@ -40,7 +40,7 @@ def test_stage31_34_35_generated_domains_certify_positive_and_edge_cases():
     for stage_id in STAGE_IDS:
         for edge in (False, True):
             problem = _problem(stage_id, edge=edge)
-            report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+            report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
             assert report.accepted, (stage_id, edge, report.checks)
             assert report.achieved_level in {
@@ -51,14 +51,14 @@ def test_stage31_34_35_generated_domains_certify_positive_and_edge_cases():
 
 def test_stage31_probability_stats_refutes_wrong_answer_and_keeps_denominator_zero_explicit():
     edge_problem = _problem("31.3", edge=True)
-    edge_report = build_certification_report(edge_problem, policy="olympiad_certified", use_z3=False)
+    edge_report = build_certification_report(edge_problem, policy="curriculum_certified", use_z3=False)
     exact = _first_check(edge_report, "probability_stats_exact")
     assert edge_problem.answer == "undefined"
     assert edge_report.accepted
     assert "leaf_answer=undefined" in exact.details
 
     tampered = replace(edge_problem, answer="0")
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
     assert not report.accepted
     assert _first_check(report, "probability_stats_exact").status.value == "refuted"
 
@@ -84,12 +84,12 @@ def test_stage34_boolean_logic_refutes_wrong_answer_and_covers_boundary_logic():
     )
 
     for problem in (*by_answer.values(), vacuous):
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (problem.stage, problem.answer, report.checks)
 
     taut = by_answer["tautology"]
     tampered = replace(taut, answer="contradiction", symbolic_answer="contradiction")
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
     assert not report.accepted
     assert _first_check(report, "boolean_logic_exact").status.value == "refuted"
 
@@ -104,12 +104,12 @@ def test_stage35_discrete_structures_refutes_wrong_answer_and_covers_empty_parti
     assert {"partition", "not_partition"} <= set(by_answer)
 
     for problem in by_answer.values():
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         assert report.accepted, (problem.answer, report.checks)
 
     good = by_answer["partition"]
     tampered = replace(good, answer="not_partition", symbolic_answer="not_partition")
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
     assert not report.accepted
     assert _first_check(report, "discrete_structures_exact").status.value == "refuted"
 
@@ -125,7 +125,7 @@ def test_stage31_34_35_assembly_leaves_bind_external_certificates_for_c3():
     )
     for stage_id, leaf_checks in cases:
         problem = _problem(stage_id)
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         graph = _first_check(report, "proof_leaf_certificates")
 
         assert report.accepted, (stage_id, report.checks)

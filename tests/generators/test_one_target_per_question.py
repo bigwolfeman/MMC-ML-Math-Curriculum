@@ -15,9 +15,9 @@ import collections
 
 import pytest
 
-from olympiad_data.datasets.sample_draw import draw_sample
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import create_spinner
+from mmc.datasets.sample_draw import draw_sample
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import create_spinner
 
 SEEDS = range(1, 401)
 STAGES = (

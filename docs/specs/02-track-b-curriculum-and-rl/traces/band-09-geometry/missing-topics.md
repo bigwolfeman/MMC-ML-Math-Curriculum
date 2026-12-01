@@ -56,7 +56,7 @@ points of `EuclideanSpace ℝ (Fin 2)`: distances, `Sbtw`, unoriented angles
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1 2` (working tree on `a5a25a8`).
 
 ```text
-stage 9.8  generator 0 heron_exact_area_9_8  class olympiad_data.generators.geometry.missing_topics.HeronExactAreaGenerator
+stage 9.8  generator 0 heron_exact_area_9_8  class mmc.generators.geometry.missing_topics.HeronExactAreaGenerator
 
 ===== seed 1  generator 0 heron_exact_area_9_8  lane semiperimeter  tokens 126  answer '150'
 Before applying Heron's formula to sides $99$, $100$, $101$, what is the semiperimeter.
@@ -90,7 +90,7 @@ Triangle $ABC$ has integer-area side lengths $13$, $14$, and $15$. Recover its e
 ```
 
 ```text
-stage 9.9  generator 0 angle_bisector_theorem_9_9  class olympiad_data.generators.geometry.missing_topics.AngleBisectorTheoremGenerator
+stage 9.9  generator 0 angle_bisector_theorem_9_9  class mmc.generators.geometry.missing_topics.AngleBisectorTheoremGenerator
 
 ===== seed 1  generator 0 angle_bisector_theorem_9_9  lane recover_ab  tokens 119  answer '9'
 Angle bisector $AD$ gives $BD=18$, $DC=20$, and $AC=10$. Solve for $AB$.

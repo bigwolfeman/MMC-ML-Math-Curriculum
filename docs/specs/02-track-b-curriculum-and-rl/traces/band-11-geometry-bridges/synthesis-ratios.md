@@ -100,7 +100,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1` (working tree on `94d1225`).
 
 ```text
-stage 11.1  generator 0 ceva_ratio_11_1  class olympiad_data.generators.geometry.synthesis_strategy.CevaRatioGenerator
+stage 11.1  generator 0 ceva_ratio_11_1  class mmc.generators.geometry.synthesis_strategy.CevaRatioGenerator
 
 ===== seed 1  generator 0 ceva_ratio_11_1  lane ceva_reject_product  tokens 148  answer 'reject concurrence'
 Three cevians are claimed concurrent with ratios $BD/DC=2/3$, $CE/EA=100/99$, $AF/FB=497/200$. Recover the claim.

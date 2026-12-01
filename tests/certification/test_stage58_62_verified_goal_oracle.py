@@ -3,11 +3,11 @@ from __future__ import annotations
 from dataclasses import replace
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _problem(steps: tuple[str, ...]) -> Problem:
@@ -25,7 +25,7 @@ def _problem(steps: tuple[str, ...]) -> Problem:
 def test_stage58_62_verified_goal_payload_binds_proof_assembly_leaf():
     problem = GeneratorRegistry.get("verified_goal_62_5").generate(_rng=random.Random(625))
 
-    report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
     assert report.accepted
     assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY
@@ -68,7 +68,7 @@ def test_stage58_62_visible_answer_tampering_is_refuted():
     problem = GeneratorRegistry.get("verified_goal_59_2_1").generate(_rng=random.Random(5921))
     tampered = replace(problem, answer="wrong")
 
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
 
     assert not report.accepted
     assert any(

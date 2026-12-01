@@ -21,7 +21,7 @@ The module splits over two files:
 
 ## 1. Substages covered
 
-All in `src/olympiad_data/generators/optimization/foundations_convex.py`.
+All in `src/mmc/generators/optimization/foundations_convex.py`.
 
 | id | name | generator | how it differs from the others |
 |---|---|---|---|

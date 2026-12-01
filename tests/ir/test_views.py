@@ -17,9 +17,9 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.core.tokens import TokenConfig
-from olympiad_data.generators.word_problems import _IR_FAMILIES, build_ir_problem
-from olympiad_data.ir import (
+from mmc.core.tokens import TokenConfig
+from mmc.generators.word_problems import _IR_FAMILIES, build_ir_problem
+from mmc.ir import (
     Fact,
     IRRecord,
     Provenance,
@@ -30,7 +30,7 @@ from olympiad_data.ir import (
     execute_record,
     format_number,
 )
-from olympiad_data.ir.views import (
+from mmc.ir.views import (
     ViewKind,
     render_explanation,
     render_formal_question,
@@ -77,14 +77,14 @@ class TestViewFormatIdentity:
         """The assembled doc text must be byte-identical to what the real
         training formatter produces for the same question/steps/answer —
         this is the anti-drift lock between views.py and formatter.py."""
-        from olympiad_data.core.formatter import ProblemFormatter
-        from olympiad_data.core.types import SpunProblem
-        from olympiad_data.generators.base import (
+        from mmc.core.formatter import ProblemFormatter
+        from mmc.core.types import SpunProblem
+        from mmc.generators.base import (
             Domain,
             Problem,
             ReasoningStep,
         )
-        from olympiad_data.ir.render import render_trace
+        from mmc.ir.render import render_trace
 
         rec = _sample_record()
         doc = render_view(rec, ViewKind.NATURAL)
@@ -149,7 +149,7 @@ class TestExplanationIsProofDerived:
     def test_unexecutable_record_raises(self):
         from dataclasses import replace
 
-        from olympiad_data.ir.executor import IRExecutionError
+        from mmc.ir.executor import IRExecutionError
 
         rec = _sample_record()
         bad = replace(

@@ -1,6 +1,6 @@
 """The SmolLM2 phased schedules: ideal (A, B, C) and practical (B only).
 
-Composer: src/olympiad_data/curriculum/phase_compose.py. The production tool
+Composer: src/mmc/curriculum/phase_compose.py. The production tool
 pool is not built yet, so every composition here reads a fixture pool written
 to tmp_path (``_write_pool``): the composer reads only its file stems, row
 seeds and split keys. A fixture row's split key is its seed in hex, so a row is
@@ -15,7 +15,7 @@ import pytest
 import yaml
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     band_of,
     compose_phases,
     old_schedule_stages,
@@ -23,9 +23,9 @@ from olympiad_data.curriculum.phase_compose import (
     schedule_coverage,
     sibling_fragment_members,
 )
-from olympiad_data.curriculum.schedule_compose import real_sample_stages
-from olympiad_data.curriculum.stages import SIBLING_STAGE_IDS
-from olympiad_data.training.hydra_runtime import build_run_config, resolved_container
+from mmc.curriculum.schedule_compose import real_sample_stages
+from mmc.curriculum.stages import SIBLING_STAGE_IDS
+from mmc.training.hydra_runtime import build_run_config, resolved_container
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
@@ -36,7 +36,7 @@ HOLDOUT = "runs/smollm2_dsl_holdout.yaml"
 def _old_members() -> list[str]:
     """The old-schedule stages the SmolLM2 schedules train: the old schedule minus the retired stages (band 85,
     configs/runs/smollm2_retired_stages.yaml)."""
-    from olympiad_data.curriculum.phase_compose import load_retired_stages
+    from mmc.curriculum.phase_compose import load_retired_stages
 
     retired = load_retired_stages("runs/smollm2_retired_stages.yaml", CONFIGS)
     return [m for m in real_sample_stages(old_schedule_stages(load_old_schedule(CONFIGS, OLD), CONFIGS))
@@ -88,7 +88,7 @@ def _run(name: str, pool_dir: Path, *extra: str):
             overrides=[
                 f"curriculum={name}",
                 f"curriculum.tool_pool.dir={pool_dir}",
-                "runtime.output_dir=/tmp/olympiad-phase-compose-test",
+                "runtime.output_dir=/tmp/mmc-phase-compose-test",
                 *extra,
             ],
         )
@@ -283,7 +283,7 @@ def test_coverage_audit_names_unscheduled_duplicated_and_excluded_stages():
 
 
 def test_every_registered_sibling_is_in_a_production_fragment_or_held():
-    from olympiad_data.curriculum.breadth_siblings import HELD_SIBLINGS
+    from mmc.curriculum.breadth_siblings import HELD_SIBLINGS
 
     for name in ("smollm2_staged_ideal", "smollm2_staged_practical"):
         missing = sorted(set(SIBLING_STAGE_IDS) - set(_siblings(name)) - set(HELD_SIBLINGS))
@@ -312,7 +312,7 @@ def _run_doc(replay_stages):
 
 
 def test_run_config_replays_only_stages_trained_earlier():
-    from olympiad_data.runs.schema import RunConfig
+    from mmc.runs.schema import RunConfig
 
     run = RunConfig.from_dict(_run_doc(["2.1"]))
     assert run.get_stage_mixes()["bundle.B.2.tool"].replay_stages == ["2.1"]
@@ -331,14 +331,14 @@ def test_run_config_replays_only_stages_trained_earlier():
     ],
 )
 def test_stage_mix_rejects_inconsistent_shares(kwargs, match):
-    from olympiad_data.runs.schema import StageMix
+    from mmc.runs.schema import StageMix
 
     with pytest.raises(ValueError, match=match):
         StageMix(**kwargs)
 
 
 def test_a_slice_keeps_replay_and_lookback_of_the_stages_trained_before_it():
-    from olympiad_data.runs.schema import RunConfig
+    from mmc.runs.schema import RunConfig
 
     run = RunConfig.from_dict(_run_doc(["2.1"]))
     sliced = run.slice_stages("bundle.B.2.tool")

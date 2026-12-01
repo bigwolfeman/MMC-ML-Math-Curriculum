@@ -4,22 +4,22 @@ from dataclasses import replace
 
 import pytest
 
-from olympiad_data.certification import CertificationLevel, CertificationReport
-from olympiad_data.certification.errors import CertificationError
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ProblemGenerator, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.rollout import (
+from mmc.certification import CertificationLevel, CertificationReport
+from mmc.certification.errors import CertificationError
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ProblemGenerator, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.rollout import (
     RolloutExecutor,
     RolloutTask,
     ScriptedPolicyRuntime,
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.selection import FixedRolloutTaskSelection, SourceSelection
-from olympiad_data.rl.source import compile_source_tasks
-from olympiad_data.rl.telemetry import extract_events
+from mmc.rl.selection import FixedRolloutTaskSelection, SourceSelection
+from mmc.rl.source import compile_source_tasks
+from mmc.rl.telemetry import extract_events
 
 
 @GeneratorRegistry.register("rl_fixture_addition", override=True)
@@ -162,7 +162,7 @@ def test_certification_rejection_emits_no_task(monkeypatch):
         checks=(),
     )
 
-    monkeypatch.setattr("olympiad_data.rl.source.build_certification_report", lambda *args, **kwargs: rejected)
+    monkeypatch.setattr("mmc.rl.source.build_certification_report", lambda *args, **kwargs: rejected)
 
     with pytest.raises(CertificationError, match="rl_fixture_addition"):
         compile_source_tasks(

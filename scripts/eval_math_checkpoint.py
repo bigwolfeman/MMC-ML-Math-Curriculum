@@ -444,7 +444,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--out-json", default=None, help="write metrics json here")
     p.add_argument("--wandb-run", default=None,
                    help="existing wandb run id to log metrics into")
-    p.add_argument("--wandb-project", default="olympiad-morph-eval")
+    p.add_argument("--wandb-project", default="mmc-morph-eval")
     p.add_argument("--wandb-name", default=None,
                    help="create a named W&B evaluation run (mutually compatible with no --wandb-run)")
     p.add_argument("--wandb-group", default=None)
@@ -467,7 +467,7 @@ def main() -> int:
         return 1
 
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     device = torch.device(args.device)
 

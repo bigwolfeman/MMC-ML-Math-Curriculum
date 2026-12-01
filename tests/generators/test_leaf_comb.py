@@ -14,11 +14,11 @@ import itertools
 import math
 import random
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import verified_goal as vg
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_leaf_steps import MINUS, num, render_leaf_groups
-from olympiad_data.generators.verified_goal_leaf_steps_comb import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import verified_goal as vg
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_leaf_steps import MINUS, num, render_leaf_groups
+from mmc.generators.verified_goal_leaf_steps_comb import (
     _burnside,
     _catalan,
     _dec,
@@ -27,7 +27,7 @@ from olympiad_data.generators.verified_goal_leaf_steps_comb import (
     _parity_partition,
     _regular_edges,
 )
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.traces.strategy import verify_strategy_trace
 
 
 def _leaf(op: str, value, **args) -> dict:

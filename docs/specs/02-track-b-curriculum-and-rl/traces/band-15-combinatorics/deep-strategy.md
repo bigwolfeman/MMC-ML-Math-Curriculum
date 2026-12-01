@@ -26,7 +26,7 @@ Spec: [Spec 02](../../../02-track-b-curriculum-and-rl.md). Author: W2-B4 (2026-0
 A **trace family** is a set of substages whose tool record has the same shape
 up to parameters (digit counts, value ranges). One family, one file.
 
-`src/olympiad_data/generators/combinatorics/deep_strategy.py` is ONE module
+`src/mmc/generators/combinatorics/deep_strategy.py` is ONE module
 that registers two disjoint units (STYLE.md L77): its band-15 substages
 (15.10-15.18, `_stage15_builder`) and its band-20 substages (20.1-20.15,
 `_stage20_builder`), each a fully self-contained set. This file is the
@@ -38,7 +38,7 @@ ruling, 2026-09-29).
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/combinatorics/deep_strategy.py`.
+Generator module: `src/mmc/generators/combinatorics/deep_strategy.py`.
 Every substage in this file shares the SAME four `problem_type` labels
 (`formula`, `edge`, `small_oracle`, `witness`) and the SAME builder function
 per substage (`_c15_10`..`_c15_18`); the builder never branches on
@@ -1429,7 +1429,7 @@ correction of an old one.
 |---|---|---|---|
 | B-1 | 15.10 `formula`, `edge`, `small_oracle`, `witness` (D-74, maintainer go-ahead 2026-10-06) | The generator draws n up to 26 (60% of draws at n ≤ 7, so the exclude drops under half of a lane's draws, STYLE.md §6.4). `decide` over `Equiv.Perm (Fin n)` stays within the 10 s kernel budget only up to n = 7, so the Lean lane excludes n > 7 and the Python lane admits it. A Lean statement that is not decided by enumeration would admit every draw. | lean_check.sh on the 3070, 2026-10-06: `Equiv.Perm (Fin 8)`, `σ 0 ≠ 0`, 41.5 s wall (import floor 3.4 s) |
 | N-1 | 15.12 `stars_bars_bounds` | box count is letter-encoded (`a+b+c+d=t`), no slot counts letters | maintainer ruling 2026-09-29; numeral-explicit share ≈30% of draws, under the §6.4 half floor |
-| N-2 | 15.15 `expectation_linearity` | three incompatible closed forms (constant 1 / ⌊n/6⌋ / ⌊n/2⌋) share one problem_type set and no question template; a lane block is one template, and splitting into per-stratum blocks fails because `exclude:`/`degenerate:` predicates from any block of a lane reject that draw for every block sharing the lane name (`lint_block_draws`, admission is unioned across blocks, not partitioned) | read `scripts/trace_design/lint_records.py:2233-2280`, `src/olympiad_data/tool_records/lane_spec.py:494` (`LANE_KEYS_MANY` scopes `degenerate`/`exclude` per block, but admission bookkeeping is per lane name); confirmed by reasoning through the two-block construction, not by an attempted-and-failed lint run |
+| N-2 | 15.15 `expectation_linearity` | three incompatible closed forms (constant 1 / ⌊n/6⌋ / ⌊n/2⌋) share one problem_type set and no question template; a lane block is one template, and splitting into per-stratum blocks fails because `exclude:`/`degenerate:` predicates from any block of a lane reject that draw for every block sharing the lane name (`lint_block_draws`, admission is unioned across blocks, not partitioned) | read `scripts/trace_design/lint_records.py:2233-2280`, `src/mmc/tool_records/lane_spec.py:494` (`LANE_KEYS_MANY` scopes `degenerate`/`exclude` per block, but admission bookkeeping is per lane name); confirmed by reasoning through the two-block construction, not by an attempted-and-failed lint run |
 
 ## 9. Conventions
 

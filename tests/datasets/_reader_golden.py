@@ -26,7 +26,7 @@ def _sha(blob: str) -> str:
 
 
 def ir_surfaces(seeds) -> List[Any]:
-    from olympiad_data.generators.word_problems import build_ir_problem
+    from mmc.generators.word_problems import build_ir_problem
 
     return [build_ir_problem(random.Random(seed), f"golden{seed}") for seed in seeds]
 

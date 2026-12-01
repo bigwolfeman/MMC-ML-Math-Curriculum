@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-from olympiad_data.rl.curriculum import CurriculumController, CurriculumControllerConfig
-from olympiad_data.rl.schema import GateStatus, PhaseKind, PhaseStatus, TerminalStatus
-from olympiad_data.rl.telemetry import AdaptationActionKind, TelemetryEvent, TelemetryEventType
+from mmc.rl.curriculum import CurriculumController, CurriculumControllerConfig
+from mmc.rl.schema import GateStatus, PhaseKind, PhaseStatus, TerminalStatus
+from mmc.rl.telemetry import AdaptationActionKind, TelemetryEvent, TelemetryEventType
 
 
 def _event(event_type: TelemetryEventType, payload: dict[str, object], *, event_id: str) -> TelemetryEvent:

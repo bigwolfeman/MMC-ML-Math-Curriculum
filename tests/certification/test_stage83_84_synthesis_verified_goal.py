@@ -298,9 +298,9 @@ def test_stage83_multi_leaf_assembly_reaches_c3():
     import base64
     import json
 
-    from olympiad_data.certification import CertificationLevel, build_certification_report
-    from olympiad_data.core.types import Domain
-    from olympiad_data.generators.base import Problem, ReasoningStep
+    from mmc.certification import CertificationLevel, build_certification_report
+    from mmc.core.types import Domain
+    from mmc.generators.base import Problem, ReasoningStep
 
     answer = "max_var=3/2"
     surface = "support={(1,1),(-1,-1),(1,-1),(-1,1)}, probs={3/8,3/8,1/8,1/8}"

@@ -23,7 +23,7 @@
  ],
  "model_cfg_sha256": "2f0d3deb80b3da41205be203bc99d56a302375599fd5288e8398736372ad8bd8",
  "param_count": 40307192,
- "schema": "olympiad-equivalence/probe/1",
+ "schema": "mmc-equivalence/probe/1",
  "state_dict_sha256": "e90efeb9cbb47cc529a69fb2c93c89e8f221c4f6b26e1572496b0ea9afbf7a71",
  "tensor_count": 177,
  "torch_version": "2.11.0.dev20260130+cu128"

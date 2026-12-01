@@ -827,7 +827,7 @@ atoms:
     prereqs: [da.auto.dfa_simulation]
     status: gap
     covered_by: []
-    evidence: Grepped `pumping` across the entire `src/olympiad_data` tree (not just generators) — zero hits anywhere.
+    evidence: Grepped `pumping` across the entire `src/mmc` tree (not just generators) — zero hits anywhere.
     notes: "75.4's a^n b^n grammar (discrete_algebra.yaml's CFG atom) is the textbook language that the pumping lemma proves is non-regular; the corpus teaches one half of that classic pairing and not the other."
 
   - id: algo.automata.regular_language_closure_properties
@@ -866,7 +866,7 @@ atoms:
     prereqs: [da.auto.dfa_simulation]
     status: gap
     covered_by: []
-    evidence: Grepped `turing|decidab|halting` across the entire `src/olympiad_data` tree — the only "decidable" hit is `proof_machinery_b3a.py:170,1009`'s "Proof of Negation, Decidable Bottom", an unrelated number-theory proof-machinery label, not a Turing-machine/decidability atom.
+    evidence: Grepped `turing|decidab|halting` across the entire `src/mmc` tree — the only "decidable" hit is `proof_machinery_b3a.py:170,1009`'s "Proof of Negation, Decidable Bottom", an unrelated number-theory proof-machinery label, not a Turing-machine/decidability atom.
     notes: ""
 
   # ==========================================================================

@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.curriculum.stages import MAX_STAGE, get_stage_config
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.curriculum.stages import MAX_STAGE, get_stage_config
+from mmc.generators.registry import GeneratorRegistry
 
 
 EXPECTED_STAGE30 = {

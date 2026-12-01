@@ -81,7 +81,7 @@ compatibility shim until every generator accepts context.
 Add a new package:
 
 ```text
-src/olympiad_data/traces/
+src/mmc/traces/
   __init__.py
   dsl.py
   policies.py
@@ -141,13 +141,13 @@ DEPRECATED_DIFFICULTY = 1.0
 Possible location:
 
 ```text
-src/olympiad_data/core/generation.py
+src/mmc/core/generation.py
 ```
 
 or, if we want to keep it closer to generator code:
 
 ```text
-src/olympiad_data/generators/constants.py
+src/mmc/generators/constants.py
 ```
 
 Acceptance gate:
@@ -162,13 +162,13 @@ Goal: all runtime generation uses `1.0`.
 
 Change active paths:
 
-- `src/train_olympiad.py`;
+- `src/train_mmc.py`;
 - `src/training/curriculum/system.py`;
-- `src/olympiad_data/curriculum/sampler.py`;
-- `src/olympiad_data/curriculum/mixer.py`;
-- `src/olympiad_data/datasets/shard_manager.py`;
-- `src/olympiad_data/datasets/curriculum_sampler.py`;
-- `src/olympiad_data/datasets/synthetic.py`;
+- `src/mmc/curriculum/sampler.py`;
+- `src/mmc/curriculum/mixer.py`;
+- `src/mmc/datasets/shard_manager.py`;
+- `src/mmc/datasets/curriculum_sampler.py`;
+- `src/mmc/datasets/synthetic.py`;
 - tests and scripts that are intended to represent current behavior.
 
 Policy:
@@ -386,7 +386,7 @@ Smallest useful non-training slice:
 
 1. Add canonical difficulty constant.
 2. Change active Stage 5 sampling scripts/tests to use `1.0`.
-3. Add `src/olympiad_data/traces/dsl.py`.
+3. Add `src/mmc/traces/dsl.py`.
 4. Add a SymPy verifier for one equation family: `ax+b=c`.
 5. Convert one Stage 5 generator family (`5.3.1`/`5.3.2`) to emit check lines
    through the trace DSL.

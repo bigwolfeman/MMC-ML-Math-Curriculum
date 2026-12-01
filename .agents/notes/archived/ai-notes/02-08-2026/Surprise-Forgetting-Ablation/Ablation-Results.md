@@ -143,10 +143,10 @@ memory_eta_fixed: 0.95       # Unchanged
 ## Implementation Details
 
 ### Code Changes Required
-1. **CLI Arguments** (train_olympiad.py, lines ~1240-1280):
+1. **CLI Arguments** (train_mmc.py, lines ~1240-1280):
    - Added `--memory-alpha-min`, `--memory-alpha-max`, `--memory-surprise-scale`, `--memory-eta-fixed`
 
-2. **Config Threading** (train_olympiad.py, lines ~2364-2390):
+2. **Config Threading** (train_mmc.py, lines ~2364-2390):
    - Thread CLI args through to model config dict
    - Added print statement for visibility
 
@@ -191,7 +191,7 @@ memory_eta_fixed: 0.95       # Unchanged
 
 ### Recommended Action
 **Update project defaults** to use proven hyperparameters:
-- `configs/olympiad_120m.yaml`: Set new memory params as defaults
+- `configs/mmc_120m.yaml`: Set new memory params as defaults
 - `src/titans_core/config.py`: Update default values in TitanMACConfig
 - Documentation: Update CLAUDE.md with optimal settings
 
@@ -202,7 +202,7 @@ memory_eta_fixed: 0.95       # Unchanged
 - **Root cause analysis**: `memory/MEMORY.md` (Surprise-Modulated Forgetting section)
 - **Implementation**: `src/titans_core/memory/neural_memory.py` (_compute_surprise_alpha method)
 - **Config**: `src/titans_core/config.py` (memory parameters)
-- **Training**: `src/train_olympiad.py` (CLI args and config threading)
+- **Training**: `src/train_mmc.py` (CLI args and config threading)
 
 ---
 
@@ -212,8 +212,8 @@ To reproduce this experiment:
 
 ```bash
 # Start from checkpoint
-python src/train_olympiad.py \
-  --config configs/olympiad_120m.yaml \
+python src/train_mmc.py \
+  --config configs/mmc_120m.yaml \
   --model titanmac \
   --batch-size 32 \
   --max-seq-len 330 \

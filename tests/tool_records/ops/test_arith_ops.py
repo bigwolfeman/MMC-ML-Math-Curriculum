@@ -14,12 +14,12 @@ from __future__ import annotations
 import pytest
 from op_draws import judge_every_variant, op_lane
 
-from olympiad_data.tool_records.ops import (
+from mmc.tool_records.ops import (
     arith,  # noqa: F401  (registers the ops until compile.py imports it)
 )
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 RELATION = ("type: record", "read: $0 < $1 => ($0, '<', $1)", "read: $0 > $1 => ($0, '>', $1)",
             "read: $0 = $1 => ($0, '=', $1)")
@@ -169,7 +169,7 @@ EVAL_AT_CASES = [("5.1.1", "sub_linear_sm", (), (1, 2, 3, 5)), ("5.11.1", "func_
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

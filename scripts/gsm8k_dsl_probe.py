@@ -7,7 +7,7 @@ native trace through `<|A|> N <|/A|>`, extract N, compare to gold. Prints full d
 we can SEE whether the model (a) engages its DSL solver and (b) parses the word-problem narrative.
 
 NOT a benchmark harness — a diagnostic. Run small on CPU during a GPU-busy window:
-  OLYMPIAD_REPO=... PYTHONPATH=<MORPH> python scripts/gsm8k_dsl_probe.py \
+  MMC_REPO=... PYTHONPATH=<MORPH> python scripts/gsm8k_dsl_probe.py \
     --ckpt <ck> --config scripts/eval_configs/d512_math_seed.py --limit 20 --device cpu --no-bf16
 """
 from __future__ import annotations
@@ -64,7 +64,7 @@ def main():
     args = p.parse_args()
 
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
     from datasets import load_dataset
 
     device = torch.device(args.device)

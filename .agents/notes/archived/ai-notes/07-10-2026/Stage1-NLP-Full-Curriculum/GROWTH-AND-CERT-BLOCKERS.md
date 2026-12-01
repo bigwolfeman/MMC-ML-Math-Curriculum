@@ -109,7 +109,7 @@ Required executable gates before seed training:
 ## 3. What the curriculum certification findings mean
 
 "Admit" meant that generated samples passed the current production
-`olympiad_certified` policy. "Quarantine" meant the generator exists but its
+`curriculum_certified` policy. "Quarantine" meant the generator exists but its
 samples failed that policy. It must be repaired before the full run, not omitted
 indefinitely. "Skip 25-28" meant those parent-stage numbers are intentionally
 absent from the current curriculum; they are a numbering gap, not four failing
@@ -117,7 +117,7 @@ generators. The final schedule should encode them as reserved IDs so operators d
 not mistake the gap for accidental omission.
 
 Current production danger: `ShardConfig.require_certification` defaults to false
-and `train_olympiad.py` does not override it. Therefore generator tests can pass
+and `train_mmc.py` does not override it. Therefore generator tests can pass
 while the actual trainer silently consumes uncertified traces.
 
 ## 4. Exact certification failures

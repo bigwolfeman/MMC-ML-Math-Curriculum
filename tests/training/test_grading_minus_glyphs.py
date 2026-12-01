@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.training.grading import normalize_answer
+from mmc.training.grading import normalize_answer
 
 # (ascii, unicode) pairs that must compare equal after normalization.
 EQUIVALENT = [

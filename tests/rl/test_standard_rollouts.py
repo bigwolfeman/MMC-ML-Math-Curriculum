@@ -2,17 +2,17 @@ from __future__ import annotations
 
 import pytest
 
-import olympiad_data.rl  # noqa: F401 - imports standard rollout registrations
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.dsl.registry import rollout_registry
-from olympiad_data.rl.rollout import (
+import mmc.rl  # noqa: F401 - imports standard rollout registrations
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.dsl.registry import rollout_registry
+from mmc.rl.rollout import (
     RolloutExecutor,
     RolloutTask,
     ScriptedPolicyRuntime,
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.schema import CreditMask, PhaseKind, PhaseStatus, TerminalStatus
+from mmc.rl.schema import CreditMask, PhaseKind, PhaseStatus, TerminalStatus
 
 
 NEW_ROLLOUT_IDS = (

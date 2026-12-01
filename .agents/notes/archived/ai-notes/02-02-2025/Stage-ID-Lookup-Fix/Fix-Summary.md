@@ -27,7 +27,7 @@ This occurred because:
 
 ## Solution
 
-Modified `<repo>/src/olympiad_data/generators/registry.py` to add bidirectional stage ID conversion in the `for_stage()` method.
+Modified `<repo>/src/mmc/generators/registry.py` to add bidirectional stage ID conversion in the `for_stage()` method.
 
 ### Changes Made
 
@@ -79,17 +79,17 @@ Tested all 66 entries in `LEGACY_STAGE_MAP`:
 
 ## Files Modified
 
-- `<repo>/src/olympiad_data/generators/registry.py`
+- `<repo>/src/mmc/generators/registry.py`
   - `for_stage()` method: Added bidirectional stage ID conversion
 
 ## Related Files
 
-- `<repo>/src/olympiad_data/curriculum/stages.py`
+- `<repo>/src/mmc/curriculum/stages.py`
   - Contains `LEGACY_STAGE_MAP` (mapping letter -> numeric)
   - `is_substage()` and `get_stage_config()` expect numeric format
 
-- `<repo>/src/olympiad_data/datasets/shard_manager.py`
+- `<repo>/src/mmc/datasets/shard_manager.py`
   - Line 439: Calls `GeneratorRegistry.for_stage(stage)` with numeric IDs
 
-- `<repo>/src/olympiad_data/generators/arithmetic/comparison_v2.py`
+- `<repo>/src/mmc/generators/arithmetic/comparison_v2.py`
   - Example generator registered with letter ID: `Comparison2v(stage="2v")`

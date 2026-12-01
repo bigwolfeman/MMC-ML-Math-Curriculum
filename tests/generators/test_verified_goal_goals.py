@@ -22,10 +22,10 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  -- registers every generator
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_steps import GOAL_JOIN, _GOALS, _RENDERERS
+import mmc.generators  # noqa: F401  -- registers every generator
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_steps import GOAL_JOIN, _GOALS, _RENDERERS
 
 DRAWS = 12
 GOAL_BUDGET = 32  # characters; see renders() -- these traces sit on the 512 ceiling

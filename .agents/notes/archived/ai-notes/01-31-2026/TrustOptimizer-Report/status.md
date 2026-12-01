@@ -61,12 +61,12 @@ This makes sense when you think about it:
 ### Files Created/Modified
 - `src/titans_core/opt/trust_optimizer.py` - NEW
 - `src/titans_core/opt/__init__.py` - Added TrustOptimizer export
-- `src/train_olympiad.py` - Added CLI args and integration
+- `src/train_mmc.py` - Added CLI args and integration
 - Synced to `src/models/titans_core/opt/`
 
 ### CLI Usage
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --trust-optimizer \
     --trust-min-lr 0.3 \
     --trust-max-lr 2.0 \
@@ -128,8 +128,8 @@ src/titans_core/opt/
 ## Quick Test Command
 
 ```bash
-python src/train_olympiad.py \
-    --config configs/olympiad_120m.yaml \
+python src/train_mmc.py \
+    --config configs/mmc_120m.yaml \
     --fr-seq-len 64 --model blueberry --batch-size 64 \
     --max-seq-len 200 --start-stage 2a --end-stage 2c \
     --difficulty 1.0 --sample-every 400 --aime-magnitude \

@@ -1,6 +1,6 @@
 import torch
 
-from olympiad_data.datasets.curriculum_sampler import (
+from mmc.datasets.curriculum_sampler import (
     CurriculumSampler,
     SamplerBatch,
     SamplerConfig,

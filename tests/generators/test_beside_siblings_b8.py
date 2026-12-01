@@ -20,12 +20,12 @@ from collections import Counter, defaultdict
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.certification.oracles import beside_siblings as oracle
-from olympiad_data.generators.cert_payload import decode_cert_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.computational import verify_computational_trace
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.certifier import build_certification_report
+from mmc.certification.oracles import beside_siblings as oracle
+from mmc.generators.cert_payload import decode_cert_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.computational import verify_computational_trace
 
 SEEDS = range(1, 401)
 STAGES = {
@@ -62,7 +62,7 @@ def test_certifies_and_independent_recompute_agrees(stage, draws):
     for problem in draws[stage][:200]:
         report = verify_computational_trace(problem)
         assert report.valid, report.errors
-        cert = build_certification_report(problem, policy="olympiad_certified")
+        cert = build_certification_report(problem, policy="curriculum_certified")
         assert cert.accepted, [(c.id, c.status.name, c.message) for c in cert.checks]
         result = oracle.certify(problem, report)
         statuses = [c.status.name for c in result.checks]
@@ -168,9 +168,9 @@ def test_8_11_draws_valid_and_both_invalid_kinds(draws):
 @pytest.mark.parametrize("stage", list(STAGES))
 def test_dsl_record_fits_512_under_both_tokenizers(stage):
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import create_spinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import create_spinner
 
     counters = []
     try:

@@ -50,9 +50,9 @@ Pipeline coupling, measured on `feature/new` at `0db7d8a`:
 
 | Fact | Where |
 |---|---|
-| Special tokens are string lookups at runtime; grading is pure text; there is no on-disk tokenized shard cache and no tokenizer digest. | `core/tokens.py:286`, `answer_weighter.py:74-89`, `train_olympiad.py:2958-2960`, `training/grading.py` |
+| Special tokens are string lookups at runtime; grading is pure text; there is no on-disk tokenized shard cache and no tokenizer digest. | `core/tokens.py:286`, `answer_weighter.py:74-89`, `train_mmc.py:2958-2960`, `training/grading.py` |
 | StarCoder2 and 49,169 are CLI and YAML defaults, overridable, except `morph_seed_config.py:82` `pad_token_id=0`, `generators/ir_bridge.py:91` and `grow_seed_nlp.py:81`, which hardcode the name. | listed |
-| No Hugging Face `AutoModelForCausalLM` wrapper exists anywhere. The `OlympiadModel` protocol requires `forward_with_hidden_states` and `forward_free_running`, which are professor-forcing hooks. | `models/base.py:49-174`, `training/professor_forcing.py:255,691,876` |
+| No Hugging Face `AutoModelForCausalLM` wrapper exists anywhere. The `MMCModel` protocol requires `forward_with_hidden_states` and `forward_free_running`, which are professor-forcing hooks. | `models/base.py:49-174`, `training/professor_forcing.py:255,691,876` |
 | The RL policy runtime is architecture-agnostic and already reads Hugging Face output objects. The adapter loads `torch` state dicts only. | `rl/policy_runtime.py:144-176,285-294`, `rl/model_adapter.py:302-337` |
 | Bundles exist and can mix hundreds of generators, but member weighting is uniform; there is no per-member weight field. Graduation is bundle-level. | `runs/schema.py:394-560`, `curriculum_sampler.py:771-782`, `runs/completion.py:161-171` |
 | `ShardConfig.max_seq_len=512`; `MAX_STEPS=40` is a hard ceiling in the trace DSL; RL phase `max_tokens` is mostly 512. | `shard_manager.py:136`, `core/tokens.py:65`, `trace_dsl.py:298,337`, `rl/standard_rollouts.py` |

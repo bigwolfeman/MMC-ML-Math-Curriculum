@@ -403,18 +403,18 @@ Status: implemented as new stages `41-57` after Stage 40.
 
 Implemented artifacts:
 
-- `src/olympiad_data/curriculum/stages.py`
+- `src/mmc/curriculum/stages.py`
   - Raised `MAX_STAGE` to `57`.
   - Added parent `StageConfig` entries for stages `41-57`.
   - Added `103` substages across rounded coverage closure.
-- `src/olympiad_data/generators/rounded_closure.py`
+- `src/mmc/generators/rounded_closure.py`
   - Registers one generator per `41.x-57.x` substage.
   - Uses finite structured payloads, canonical compact strategy traces, and case families for `standard`, `zero`, `one`, `boundary`, `wide`, and `reject`.
-- `src/olympiad_data/certification/oracles/rounded_closure.py`
+- `src/mmc/certification/oracles/rounded_closure.py`
   - Decodes `check: rounded_closure data=b64:...`.
   - Recomputes finite primitive checks: sum, equality, intervals, fractions, sign gates, mod, gcd, and set equality.
   - Emits `certifies_leaf=L_rc` so assembly substages can be promoted through the existing proof graph oracle.
-- `src/olympiad_data/certification/policy.py`
+- `src/mmc/certification/policy.py`
   - Adds C2 policy for stages `41-57`.
   - Promotes explicit rounded assembly substages to C3.
 - `configs/runs/stage41_57_rounded_closure_bundled.yaml`

@@ -1,9 +1,9 @@
 import pytest
 
-import olympiad_data.certification.oracles as oracle_loader
-from olympiad_data.certification.oracles import run_domain_oracles
-from olympiad_data.generators.base import Domain, Problem, ReasoningStep
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.certification.oracles as oracle_loader
+from mmc.certification.oracles import run_domain_oracles
+from mmc.generators.base import Domain, Problem, ReasoningStep
+from mmc.traces.strategy import verify_strategy_trace
 
 
 def _problem() -> Problem:
@@ -28,14 +28,14 @@ def test_oracle_loader_does_not_swallow_broken_installed_module(monkeypatch):
     real_import_module = oracle_loader.import_module
 
     def fake_find_spec(module_name):
-        if module_name == "olympiad_data.certification.oracles.algebra":
+        if module_name == "mmc.certification.oracles.algebra":
             return object()
-        if module_name.startswith("olympiad_data.certification.oracles."):
+        if module_name.startswith("mmc.certification.oracles."):
             return None
         return oracle_loader.util.find_spec(module_name)
 
     def fake_import_module(module_name):
-        if module_name == "olympiad_data.certification.oracles.algebra":
+        if module_name == "mmc.certification.oracles.algebra":
             raise ImportError("broken oracle dependency")
         return real_import_module(module_name)
 

@@ -77,8 +77,8 @@ if [ ! -f "$LATEST_CKPT" ]; then
 fi
 
 # 4. Launch Training
-echo "[*] Starting Olympiad-AI training..."
-exec python3 src/train_olympiad.py --hydra \
+echo "[*] Starting MMC training..."
+exec python3 src/train_mmc.py --hydra \
     trainer.eval_every=400 \
     trainer.sample_every=800 \
     trainer.batch_size=48 \

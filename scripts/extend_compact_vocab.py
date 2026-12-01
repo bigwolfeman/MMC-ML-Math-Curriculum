@@ -26,8 +26,8 @@ from pathlib import Path
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from olympiad_data.vocab import build_augmented_tokenizer  # noqa: E402
-from olympiad_data.vocab.compact_extend import (  # noqa: E402
+from mmc.vocab import build_augmented_tokenizer  # noqa: E402
+from mmc.vocab.compact_extend import (  # noqa: E402
     append_texts_to_vocab_map,
     expand_compact_checkpoint_vocab,
     missing_full_token_ids,

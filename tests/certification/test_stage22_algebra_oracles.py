@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators import olympiad_capstone  # noqa: F401
-from olympiad_data.generators.algebra import olympiad_expansion  # noqa: F401
-from olympiad_data.generators.base import Domain, Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators import olympiad_capstone  # noqa: F401
+from mmc.generators.algebra import olympiad_expansion  # noqa: F401
+from mmc.generators.base import Domain, Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 
 STAGE22_GENERATORS = {
@@ -92,7 +92,7 @@ def test_generated_stage22_proof_samples_expose_exactly_one_honest_c2_leaf():
 def test_generated_stage22_branch_leaf_is_policy_certified_c2():
     problem = GeneratorRegistry.get("multi_branch_proof_assembly_22_12").generate(_rng=random.Random(0))
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted
     assert report.required_level is CertificationLevel.C2_PROOF_LEAF
@@ -105,7 +105,7 @@ def test_generated_stage22_leaves_are_policy_certified_c2():
     for seed, (stage, name) in enumerate(STAGE22_GENERATORS.items()):
         problem = GeneratorRegistry.get(name).generate(_rng=random.Random(seed))
 
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
 
         assert report.accepted, (name, report.checks)
         assert report.required_level is CertificationLevel.C2_PROOF_LEAF
@@ -306,7 +306,7 @@ def test_generated_stage24_algebra_and_inequality_slices_are_policy_certified_c2
                 _rng=random.Random(seed),
             )
 
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
 
             assert problem.stage == stage
             assert report.accepted, (name, problem_type, report.checks)

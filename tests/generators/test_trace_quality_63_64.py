@@ -33,9 +33,9 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_dsl import _literals, _produces
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_dsl import _literals, _produces
 
 STAGES_63 = ["63.1", "63.2", "63.3", "63.4", "63.5", "63.6", "63.7"]
 STAGES_64 = ["64.1", "64.2", "64.3", "64.4", "64.5", "64.6"]

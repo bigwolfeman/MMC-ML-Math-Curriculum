@@ -20,10 +20,10 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.family import TRACES, load_family
-from olympiad_data.tool_records.ops import lean as LL
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.family import TRACES, load_family
+from mmc.tool_records.ops import lean as LL
 
 PIN_FILE = Path(__file__).parent / "fixtures" / "lean_inequality_pins.json"
 PINS = json.loads(PIN_FILE.read_text())
@@ -77,7 +77,7 @@ def test_the_pins_cover_every_op_line_and_outcome_of_both_families():
 
 
 def test_every_op_of_the_module_has_a_pin():
-    from olympiad_data.tool_records.ops import lean_inequality as M
+    from mmc.tool_records.ops import lean_inequality as M
 
     ops = {name for name, op in LL.LEAN_OPS.items() if op.build.__module__ == M.__name__}
     pinned = set()

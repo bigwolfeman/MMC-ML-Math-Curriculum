@@ -3,7 +3,7 @@
 Built 2026-10-06 at `af9c0ac` (pinned worktree), on the workstation with Lean on the 3070:
 
 ```
-./.venv/bin/python -m olympiad_data.tool_records.admission admit --bands 2-84 --seeds 1-400 \
+./.venv/bin/python -m mmc.tool_records.admission admit --bands 2-84 --seeds 1-400 \
   --tools python,lean --workers 2 --lean-jobs 2 --out data/tool_pool/spec03_b2-84 --cache <verdict cache>
 ```
 

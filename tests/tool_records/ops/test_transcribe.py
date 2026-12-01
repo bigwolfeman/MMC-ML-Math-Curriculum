@@ -20,15 +20,15 @@ from fractions import Fraction
 import pytest
 import sympy as sp
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import comparator as C
+from mmc.tool_records.ops import transcribe as T
 
 x, y, n = sp.symbols("x y n")
 
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -395,7 +395,7 @@ def test_injective_functional_equation_with_declared_function(drawer):
 
 def test_a_prose_hyphen_before_a_number_is_no_minus(drawer):
     # T-225 C1 (lane_spec `_is_prose_hyphen`): a word glued to a number by `-` in prose is a positive number
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import lane_spec as LS
 
     d = draw(drawer, "15.4", 46)  # D-74 widened 15.4: seed 3 drew this board before 2026-10-06
     assert "a length-9 board" in d.question and d.answer == "55"
@@ -658,7 +658,7 @@ def test_keyword_letters_check_holds_before_and_after_the_vn_reader_skips_keywor
     # change) reads the letters o, r. The letters check must pass under both vN readers.
     import re
 
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import lane_spec as LS
 
     s, _, _ = span_of(drawer, "6.12.5", 1, "3y − 5 < −8 or 3y − 5 > 22")
     assert s.words == ("or",) and T.verify_span(s) == []
@@ -709,7 +709,7 @@ def test_gate_detail_names_a_huge_value_by_its_size(drawer):
 def test_every_span_kind_has_an_op_input_type():
     """A Python op lane resolves a span reference through `compile.atom_type`; a span kind it does not know would raise
     KeyError at admission (a crash, not a reject). W-TR's kinds need the `compile.py`/`printer.py` part of its patch."""
-    from olympiad_data.tool_records.ops import compile as C
+    from mmc.tool_records.ops import compile as C
 
     a = T.transcribe("Over ${−1,0,1}$, compute $\\arg\\max x^2$. Let $x\\in{1,2}$ and $D=\\{z:x+y\\le1\\}$.")
     assert [(m.kind, C.atom_type(m).name) for m in a.math] == [

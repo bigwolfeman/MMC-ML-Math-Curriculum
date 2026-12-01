@@ -12,11 +12,11 @@ sys.path.insert(0, "src")
 import torch
 from transformers import AutoTokenizer
 
-from olympiad_data.datasets.shard_manager import ShardManager, ShardConfig
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
-from olympiad_data.language.spinner import WordSpinner
-from olympiad_data.language.banks import PHRASE_BANKS
-from olympiad_data.core.formatter import ProblemFormatter
+from mmc.datasets.shard_manager import ShardManager, ShardConfig
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.language.spinner import WordSpinner
+from mmc.language.banks import PHRASE_BANKS
+from mmc.core.formatter import ProblemFormatter
 
 
 def test_curriculum_with_dynamic_padding():

@@ -2,7 +2,7 @@
 
 **Date:** 2026-02-17
 **Author:** the maintainer + Claude Opus 4.6
-**Project:** Olympiad-AI
+**Project:** MMC
 **Status:** Feasibility Assessment
 
 ---
@@ -13,7 +13,7 @@ This report investigates the feasibility of a novel optimizer architecture that 
 
 The idea is architecturally sound and draws on well-established prior work in each constituent area. Learned optimizers (Andrychowicz et al. 2016, VeLO 2022, muLO 2024) have demonstrated that MLPs can match or exceed hand-designed optimizers. Lagrangian/Hamiltonian neural networks (Cranmer et al. 2020, Greydanus et al. 2019) provide rigorous physics-informed inductive biases that improve generalization and stability. The residual-feedback component is genuinely novel -- no prior work directly feeds model activations back to the optimizer as first-class input -- but closely parallels biological neuromodulation (Backpropamine, Miconi et al. 2019) and the self-referential weight matrix tradition (Schmidhuber, Irie et al. 2022).
 
-The primary risks are: (a) stability of the coupled dynamical system created by residual feedback, (b) memory/compute overhead of meta-training via unrolled differentiation at 115M parameters, and (c) the historical track record of L2O showing diminishing returns at scale (VeLO's 4000 TPU-months yielded marginal gains over Adam). However, the Olympiad-AI project has a unique advantage: the existing TitanMAC neural memory already implements inner-loop gradient descent on MLP weights, the Snell optimizer already uses an MLP to predict optimization dynamics, and the UnrolledMetaTrainer already handles k-step unrolled differentiation. These components reduce the implementation gap substantially. A minimal experiment is feasible on the current hardware (RTX 5090, 32GB VRAM, 115M param model) with careful memory management.
+The primary risks are: (a) stability of the coupled dynamical system created by residual feedback, (b) memory/compute overhead of meta-training via unrolled differentiation at 115M parameters, and (c) the historical track record of L2O showing diminishing returns at scale (VeLO's 4000 TPU-months yielded marginal gains over Adam). However, the MMC project has a unique advantage: the existing TitanMAC neural memory already implements inner-loop gradient descent on MLP weights, the Snell optimizer already uses an MLP to predict optimization dynamics, and the UnrolledMetaTrainer already handles k-step unrolled differentiation. These components reduce the implementation gap substantially. A minimal experiment is feasible on the current hardware (RTX 5090, 32GB VRAM, 115M param model) with careful memory management.
 
 ---
 
@@ -480,7 +480,7 @@ meta_optimizer.step()
 ### 6.4 Phase 4: Full Integration (1 week)
 
 If Phases 1-3 show promise, integrate with the full training pipeline:
-- Hook into train_olympiad.py alongside existing Adam optimizer
+- Hook into train_mmc.py alongside existing Adam optimizer
 - Add WandB logging for Lagrangian energy, velocity norms, residual statistics
 - Test through full curriculum (Stages 2.1 through 2.12)
 - Compare against baseline Adam runs
@@ -550,7 +550,7 @@ All experiments should control:
 **Risk:** The integration touches multiple systems (optimizer, forward pass hooks, meta-training loop, logging) and introduces subtle bugs.
 
 **Mitigation:**
-- Build standalone first (separate script, not integrated into train_olympiad.py)
+- Build standalone first (separate script, not integrated into train_mmc.py)
 - Add assertions: energy should decrease monotonically (within noise), velocity should be bounded
 - Use the existing test infrastructure (pytest tests/) for regression testing
 - Keep the Lagrangian MLP as a drop-in replacement for Adam, not a modification to it
@@ -615,7 +615,7 @@ All experiments should control:
 
 ## Appendix A: Connection to Existing Codebase
 
-### Relevant existing components in Olympiad-AI:
+### Relevant existing components in MMC:
 
 | Component | File | Relevance |
 |---|---|---|

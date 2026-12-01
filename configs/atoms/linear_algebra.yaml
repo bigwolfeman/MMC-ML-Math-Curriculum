@@ -247,7 +247,7 @@ atoms:
     covered_by: []
     evidence: >
       No hits for block-matrix partitioning anywhere in
-      src/olympiad_data/generators/ (checked linear_algebra.py,
+      src/mmc/generators/ (checked linear_algebra.py,
       rounded_closure_bandc.py, ml_math_bridge.py).
 
   - id: la.mat.commutator
@@ -1164,7 +1164,7 @@ atoms:
     prereqs: [la.eig.eigenvectors, la.app.linear_recurrence_matrix_powers]
     status: gap
     covered_by: []
-    evidence: "No hits for 'markov'/'stochastic matrix'/'steady state'/'transition matrix' anywhere under src/olympiad_data/."
+    evidence: "No hits for 'markov'/'stochastic matrix'/'steady state'/'transition matrix' anywhere under src/mmc/."
 
   - id: la.app.linear_map_kernel_image
     name: Linear maps as functions (image and kernel)

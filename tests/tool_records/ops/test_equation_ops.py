@@ -10,10 +10,10 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import comparator as C
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import first_program, judge_every_variant, most_variants, op_lane
 
@@ -117,7 +117,7 @@ CASES = [
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

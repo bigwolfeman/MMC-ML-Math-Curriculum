@@ -27,7 +27,7 @@ pass it and are Lean records; 36.5 and 36.6 are still `none` (§8 B-8).
 
 ## 1. Substages covered
 
-Every stage is one class of `src/olympiad_data/generators/calculus_foundations.py`
+Every stage is one class of `src/mmc/generators/calculus_foundations.py`
 (`_SPECS`, one builder per stage). Each stage has two lanes, `stage36_<x>`
 (about 325 of 400 draws) and `stage36_<x>_edge` (about 75): the same
 builder, and two more frames ("Edge case — …", "Boundary …:") on the edge

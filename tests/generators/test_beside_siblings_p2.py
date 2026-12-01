@@ -16,11 +16,11 @@ from collections import Counter, defaultdict
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.generators.cert_payload import decode_cert_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.certifier import build_certification_report
+from mmc.generators.cert_payload import decode_cert_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 SEEDS = range(1, 401)
 STAGES = {
@@ -64,7 +64,7 @@ def test_registered_with_parent(stage):
 def test_certifies_at_c2_under_production_policy(stage, draws):
     for problem in draws[stage][:200]:
         assert verify_strategy_trace(tuple(s.content for s in problem.steps)).valid
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
         refuted = [(c.id, c.message) for c in report.checks if c.status.name == "REFUTED"]
         assert report.accepted and not refuted, (problem.question_template, refuted)
         assert report.achieved_level.name == "C2_PROOF_LEAF", [(c.id, c.status.name) for c in report.checks]
@@ -78,7 +78,7 @@ def test_oracle_refutes_a_wrong_answer(stage, draws):
              "midpoint(M, A, B)": "¬midpoint(M, A, B)", "¬midpoint(M, A, B)": "midpoint(M, A, B)"}
     bad_answer = wrong.get(problem.answer) or {"26.16": "{1, 2}", "26.18": "(1, 2)"}.get(stage) or str(int(problem.answer) + 1)
     bad = dataclasses.replace(problem, answer=bad_answer, symbolic_answer=bad_answer)
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
     assert not report.accepted
     assert any(c.id.startswith("beside_") and c.status.name == "REFUTED" for c in report.checks)
 
@@ -194,8 +194,8 @@ def test_root_flip_pair_is_the_other_root(draws):
 
 
 def _formatted(problem, seed):
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.language import create_spinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.language import create_spinner
 
     return ProblemFormatter().format(create_spinner(seed=seed).spin_problem(problem)).text
 
@@ -203,7 +203,7 @@ def _formatted(problem, seed):
 @pytest.mark.parametrize("stage", list(STAGES))
 def test_dsl_record_fits_512_under_both_tokenizers(stage, draws):
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
+    from mmc.core.tokenizer import create_special_tokens_dict
 
     counters = []
     try:

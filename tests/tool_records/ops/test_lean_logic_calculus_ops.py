@@ -25,13 +25,13 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_calculus as LC
-from olympiad_data.tool_records.ops import lean_logic as LG
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_calculus as LC
+from mmc.tool_records.ops import lean_logic as LG
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_logic_calculus_pins.json").read_text())
 FILES = ["band-34-logic/proof-verbs.md", "band-36-calculus/calculus-foundations.md"]
@@ -173,7 +173,7 @@ def test_a_question_in_another_data_shape_selects_no_op_line(fam):
 
 
 def test_the_template_without_a_question_core_is_excluded(fam):
-    from olympiad_data.tool_records import admission as AD
+    from mmc.tool_records import admission as AD
 
     class _D:
         question, answer = "Compute this sequences and Convergence Intuition. Values: a_n=n/(n+1), c=7/10.", "3"

@@ -5,8 +5,8 @@ WHY THIS SCRIPT EXISTS
 ``--start-stage`` / ``run.resume_from_stage`` DO NOT roll a resume back. On the
 resume path the checkpoint wins outright::
 
-    train_olympiad.py:4099   curriculum_state.load_state_dict(resume_extra_state["curriculum_state"])
-    train_olympiad.py:4116   redirect fires only when the checkpoint's stage is
+    train_mmc.py:4099   curriculum_state.load_state_dict(resume_extra_state["curriculum_state"])
+    train_mmc.py:4116   redirect fires only when the checkpoint's stage is
                              ABSENT from the runtime schedule
 
 Since the restored stage is in the schedule, the redirect never fires and the
@@ -40,7 +40,7 @@ WHAT IT CHANGES (and nothing else)
 
 Weights, optimizer state and ``global_step`` are untouched: this rewinds the
 curriculum, not the model. The LR scheduler is not stored in the checkpoint at
-all and is rebuilt from ``global_step`` on resume (train_olympiad.py:3894), so
+all and is rebuilt from ``global_step`` on resume (train_mmc.py:3894), so
 it needs nothing here.
 
 The input file is never modified -- the result is written to a new path.
@@ -66,7 +66,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 import torch  # noqa: E402
 import yaml  # noqa: E402
 
-from olympiad_data.curriculum.schedule_compose import compose_schedule_fragments  # noqa: E402
+from mmc.curriculum.schedule_compose import compose_schedule_fragments  # noqa: E402
 
 # Progress fields to clear. Everything else in a tracker is policy (mode,
 # target, timeout_steps, loss_window_size) and must survive the rollback.
@@ -91,7 +91,7 @@ def scheduled_stage_ids(curriculum_path: Path) -> list[str]:
     schedule than the one about to train, and this script's whole job is to
     make a silent mismatch visible.
     """
-    from olympiad_data.training.hydra_runtime import resolve_restrict_to
+    from mmc.training.hydra_runtime import resolve_restrict_to
 
     config_root = curriculum_path.parent.parent
     curriculum = yaml.safe_load(curriculum_path.read_text())

@@ -29,11 +29,11 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_vgoal_pins.json").read_text())
 FILE = "band-58-62-verified-goal/verified-goal.md"
@@ -51,7 +51,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -164,7 +164,7 @@ def test_the_degree_sequence_op_refuses_the_other_outcome(fam, question, guess):
 
 def test_the_degree_sequence_witness_has_the_stated_degrees():
     """Havel-Hakimi's edge list realizes the sequence; a non-graphical sequence gets no list."""
-    from olympiad_data.tool_records.ops.lean_vgoal import _havel_hakimi
+    from mmc.tool_records.ops.lean_vgoal import _havel_hakimi
 
     for deg in ([1, 3, 1, 1], [3, 1, 1, 3, 4, 4, 2], [0, 0, 0, 0], [6, 6, 6, 6, 6, 6, 6], [2, 2, 2, 2]):
         edges = _havel_hakimi(deg)

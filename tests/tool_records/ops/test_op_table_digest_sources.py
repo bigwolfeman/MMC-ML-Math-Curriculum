@@ -9,10 +9,10 @@ import inspect
 
 import pytest
 
-from olympiad_data.tool_records.ops import compile as OC
+from mmc.tool_records.ops import compile as OC
 
 
-@pytest.mark.parametrize("module", ["olympiad_data.tool_records.canon_printer", "olympiad_data.tool_records.noop_steps"])
+@pytest.mark.parametrize("module", ["mmc.tool_records.canon_printer", "mmc.tool_records.noop_steps"])
 def test_the_digest_moves_when_a_program_writing_module_changes(monkeypatch, module):
     OC.op_table_digest.cache_clear()
     before = OC.op_table_digest()

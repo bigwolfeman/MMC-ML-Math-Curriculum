@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records.ops import compile as OC  # noqa: F401  registers the seed ops
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops.printer import parse_type as T
+from mmc.tool_records.ops import compile as OC  # noqa: F401  registers the seed ops
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops.printer import parse_type as T
 
 
 def test_the_seed_ops_are_registered_with_the_spec_fields():

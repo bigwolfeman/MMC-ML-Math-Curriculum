@@ -7,9 +7,9 @@ has a positive certification test and at least one REFUTE test.
 
 from __future__ import annotations
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ReasoningStep
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ReasoningStep
 
 
 def _problem(
@@ -57,7 +57,7 @@ _FORALL_INTRO_STEPS = (
 def test_nd_schema_certifies_forall_intro_with_fresh_eigenvariable():
     problem = _problem(steps=_FORALL_INTRO_STEPS, answer="forall introduced", stage="24.7")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_nd_schema")
     assert check.status.value == "verified", check.details
@@ -68,7 +68,7 @@ def test_nd_schema_refutes_escaped_eigenvariable():
     steps = tuple(step.replace("n0", "n") for step in _FORALL_INTRO_STEPS)
     problem = _problem(steps=steps, answer="forall introduced", stage="24.7")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_nd_schema")
     assert check.status.value == "refuted"
@@ -80,7 +80,7 @@ def test_nd_schema_refutes_open_goal_at_qed():
     steps = tuple(step for step in _FORALL_INTRO_STEPS if not step.startswith("check: nd_close"))
     problem = _problem(steps=steps, answer="forall introduced", stage="24.7")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_nd_schema")
     assert check.status.value == "refuted"
@@ -122,7 +122,7 @@ _RAA_STEPS = (
 def test_classical_raa_typing_verifies_on_certified_c2_trace():
     problem = _problem(steps=_RAA_STEPS, answer="n==0 mod 2", stage="25.3")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_contradiction_type")
     assert check.status.value == "verified", check.details
@@ -136,7 +136,7 @@ def test_classical_raa_refutes_missing_discharge_line():
     steps = tuple(step for step in _RAA_STEPS if "by raa_discharge" not in step)
     problem = _problem(steps=steps, answer="n==0 mod 2 by contradiction", stage="25.3")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_contradiction_type")
     assert check.status.value == "refuted"
@@ -159,7 +159,7 @@ def test_proof_of_negation_refutes_undeclared_discharged_hypothesis():
         stage="24.9",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_contradiction_type")
     assert check.status.value == "refuted"
@@ -182,7 +182,7 @@ def test_contradiction_tag_alone_grants_no_level():
         stage="24.9",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "formal_contradiction_type").status.value == "verified"
     assert report.achieved_level is CertificationLevel.C0_SHAPE_VALID
@@ -210,7 +210,7 @@ _REFUTATION_STEPS = (
 def test_refutation_witness_recomputes_polynomial_and_factorization():
     problem = _problem(steps=_REFUTATION_STEPS, answer="refuted by n=40", stage="25.5")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_refutation_witness")
     assert check.status.value == "verified", check.details
@@ -222,7 +222,7 @@ def test_refutation_witness_refutes_wrong_value():
     steps = tuple(step.replace("value=1681", "value=1680") for step in _REFUTATION_STEPS)
     problem = _problem(steps=steps, answer="refuted by n=40", stage="25.5")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_refutation_witness")
     assert check.status.value == "refuted"
@@ -234,7 +234,7 @@ def test_refutation_witness_refutes_bad_factorization():
     steps = tuple(step.replace("cofactor=41", "cofactor=40") for step in _REFUTATION_STEPS)
     problem = _problem(steps=steps, answer="refuted by n=40", stage="25.5")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_refutation_witness")
     assert check.status.value == "refuted"
@@ -258,7 +258,7 @@ _EXISTENCE_STEPS = (
 def test_existence_witness_certifies_with_witness_before_claim():
     problem = _problem(steps=_EXISTENCE_STEPS, answer="witness found", stage="24.8")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_witness_check")
     assert check.status.value == "verified", check.details
@@ -271,7 +271,7 @@ def test_existence_witness_refutes_witness_after_claim():
     steps.insert(7, construct)  # construct now after the witness_holds check line
     problem = _problem(steps=tuple(steps), answer="witness found", stage="24.8")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_witness_check")
     assert check.status.value == "refuted"
@@ -298,7 +298,7 @@ _UNFOLD_STEPS = (
 def test_unfold_chain_certifies_single_substitution_steps():
     problem = _problem(steps=_UNFOLD_STEPS, answer="unfolded", stage="24.10")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_unfold_check")
     assert check.status.value == "verified", check.details
@@ -320,7 +320,7 @@ def test_unfold_chain_refutes_double_substitution_in_one_line():
         stage="24.10",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_unfold_check")
     assert check.status.value == "refuted"
@@ -334,7 +334,7 @@ def test_unfold_chain_refutes_wrong_substitution_result():
     )
     problem = _problem(steps=steps, answer="unfolded", stage="24.10")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "formal_unfold_check").status.value == "refuted"
     assert not report.accepted
@@ -359,7 +359,7 @@ _REWRITE_STEPS = (
 def test_rewrite_chain_certifies_polynomial_identical_edges():
     problem = _problem(steps=_REWRITE_STEPS, answer="4*a*b", stage="24.4")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_rewrite_chain")
     assert check.status.value == "verified", check.details
@@ -373,7 +373,7 @@ def test_rewrite_chain_refutes_non_identical_edge():
     )
     problem = _problem(steps=steps, answer="4*a*b", stage="24.4")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_rewrite_chain")
     assert check.status.value == "refuted"
@@ -406,7 +406,7 @@ def test_euclid_witness_recomputes_product_primality_and_remainders():
         numeric_answer=31.0,
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "nt_euclid_witness")
     assert check.status.value == "verified", check.details
@@ -417,7 +417,7 @@ def test_euclid_witness_refutes_wrong_product():
     steps = tuple(step.replace("N=31", "N=30").replace("+1=31", "+1=30") for step in _EUCLID_STEPS)
     problem = _problem(steps=steps, answer="30", stage="25.14", numeric_answer=30.0)
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "nt_euclid_witness")
     assert check.status.value == "refuted"
@@ -434,7 +434,7 @@ def test_euclid_witness_refutes_composite_list_entry():
     )
     problem = _problem(steps=steps, answer="25", stage="25.14", numeric_answer=25.0)
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "nt_euclid_witness")
     assert check.status.value == "refuted"

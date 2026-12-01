@@ -31,9 +31,9 @@ morph = pytest.importorskip("morph", reason="morph package not installed")
 
 import morph.model.attention as _morph_attention
 
-from models import ModelRegistry, OlympiadModel
+from models import ModelRegistry, MMCModel
 from models.morph_seed import MorphSeedConfig, MorphSeedWrapper, create_morph_seed
-from olympiad_data.training.model_factory import verify_model_config
+from mmc.training.model_factory import verify_model_config
 
 
 @pytest.fixture(autouse=True)
@@ -86,7 +86,7 @@ def tiny_model(**overrides) -> MorphSeedWrapper:
 
 
 TITANMAC_JUNK_KWARGS = dict(
-    # the full kwarg surface train_olympiad.py:2404-2428 always passes
+    # the full kwarg surface train_mmc.py:2404-2428 always passes
     n_layers=12,
     n_persistent=0,
     use_block_sparse=False,
@@ -454,7 +454,7 @@ class TestRegistry:
 
     def test_protocol_isinstance(self):
         model = tiny_model()
-        assert isinstance(model, OlympiadModel)
+        assert isinstance(model, MMCModel)
 
 
 # ─────────────────────────────────────────────────────────────────────────────

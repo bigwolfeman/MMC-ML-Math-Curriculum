@@ -14,8 +14,8 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.core.record_format import RecordFormatConfig, response_of_stdout
-from olympiad_data.training.tool_eval import score_tool_generations
+from mmc.core.record_format import RecordFormatConfig, response_of_stdout
+from mmc.training.tool_eval import score_tool_generations
 
 ROWS = Path(__file__).resolve().parents[1] / "core" / "fixtures" / "design_guide_rows.jsonl"
 FMT = RecordFormatConfig(mode="think_boxed").bind("<|endoftext|>")
@@ -23,7 +23,7 @@ FMT = RecordFormatConfig(mode="think_boxed").bind("<|endoftext|>")
 
 @pytest.fixture(scope="module")
 def executor():
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     with PyExecutor(1) as ex:
         yield ex

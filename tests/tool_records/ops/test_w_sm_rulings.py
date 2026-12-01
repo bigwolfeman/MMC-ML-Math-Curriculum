@@ -17,21 +17,21 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import printer as PR
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import comparator as C
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import printer as PR
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import judge_every_variant, op_lane
 
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -269,7 +269,7 @@ def test_solve_at_reference_is_the_hand_value():
 def test_the_generator_writes_an_exact_multiple_of_pi_that_the_comparator_reads(coef, text, stdout):
     """`_coef_symbol` (5.9.3): no seed of 1-400 draws a fractional coefficient today (r is a multiple of 3 in the
     sphere lane), so the fraction branch is pinned here; the DSL text must read as the program's print."""
-    from olympiad_data.generators.algebra.formula_substitution import _coef_symbol
+    from mmc.generators.algebra.formula_substitution import _coef_symbol
 
     assert _coef_symbol(coef, "π") == text
     g = C.read_guess(text, "expr", None)

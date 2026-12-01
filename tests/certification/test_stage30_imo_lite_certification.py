@@ -4,10 +4,10 @@ import random
 import re
 from dataclasses import replace
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.base import ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.base import ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 
 STAGE30_NAMES = tuple(
@@ -61,7 +61,7 @@ def test_stage30_registered_substages_certify_at_honest_tier():
                 _rng=random.Random(3000 + index),
             )
 
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
 
             assert report.accepted, (problem.stage, problem.problem_type, report.checks)
             assert report.required_level is expected
@@ -81,7 +81,7 @@ def test_stage30_c3_assembly_policy_cannot_be_weakened_below_c3():
         report = build_certification_report(
             problem,
             required_level="C0",
-            policy="olympiad_certified",
+            policy="curriculum_certified",
         )
 
         assert report.accepted, stage
@@ -90,7 +90,7 @@ def test_stage30_c3_assembly_policy_cannot_be_weakened_below_c3():
 
 
 def _tier(problem):
-    report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
     return report.achieved_level, report.accepted
 
 
@@ -182,7 +182,7 @@ def test_stage30_single_leaf_c2_requires_recomputed_value_not_assertion():
     problem = GeneratorRegistry.get(name).generate(_rng=random.Random(30))
     tampered = _rewrite_problem(problem, f"image_radius={problem.answer}", "image_radius=999,999,999")
 
-    report = build_certification_report(tampered, policy="olympiad_certified")
+    report = build_certification_report(tampered, policy="curriculum_certified")
 
     assert not report.accepted
     leaf_check = _check(report, "geometry_inversion_formula")
@@ -198,7 +198,7 @@ def test_stage30_wrong_external_certificate_refuses_assembly():
         "verified_by: L_nt <- simple_graph_degree",
     )
 
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
 
     assert not report.accepted
     leaf_check = _check(report, "proof_leaf_certificates")

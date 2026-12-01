@@ -5,8 +5,8 @@ from dataclasses import replace
 import pytest
 import torch
 
-from olympiad_data.rl.loss import build_grpo_rollout_batch, clipped_policy_gradient_loss
-from olympiad_data.rl.schema import (
+from mmc.rl.loss import build_grpo_rollout_batch, clipped_policy_gradient_loss
+from mmc.rl.schema import (
     CreditEvent,
     CreditMask,
     RolloutRecord,

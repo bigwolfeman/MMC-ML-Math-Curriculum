@@ -28,7 +28,7 @@ shape up to parameters. One family, one file.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/discrete_structures.py`. Each
+Generator module: `src/mmc/generators/discrete_structures.py`. Each
 substage registers exactly one generator and draws exactly one lane
 (confirmed by `dump_lanes.py --list-module discrete_structures.py`).
 
@@ -507,7 +507,7 @@ None. Every number a band-35 pilot question states is inside a structure
 ## 10. Lint
 
 ```text
-$ OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/olympiad-phaseB-local.lock \
+$ OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PYTHONPATH=src flock /tmp/mmc-phaseB-local.lock \
     ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 \
     docs/specs/02-track-b-curriculum-and-rl/traces/band-35-discrete/discrete-structures.md
 == coverage: {'rows': 13, 'record': 3, 'beside': 0, 'none': 10, 'lean_lanes': 0, 'python_draws': 1600, 'python_programs': 1166, 'lean_probes': 0}

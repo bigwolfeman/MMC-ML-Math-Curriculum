@@ -97,7 +97,7 @@ answer.
 - Tokenizer: SmolLM2-135M with the formatter's special tokens and
   `<|tool|>`, `<|/tool|>`, built by `sample_stage.build_tokenizer`.
 - All runs: `./.venv/bin/python`, CPU, `OMP_NUM_THREADS=1`, under
-  `flock /tmp/olympiad-phaseB-local.lock` and the sampler lock. Total CPU
+  `flock /tmp/mmc-phaseB-local.lock` and the sampler lock. Total CPU
   time about 2 minutes.
 - Tactics: the first word of each tactic segment (split on `;` and `<;>`,
   focus dots removed) and every word after `by`. Lemma or constant names:

@@ -58,7 +58,7 @@ _NUM = re.compile(r"[−-]?\d[\d,]*(?:\.\d+)?(?:/\d+)?")
 
 
 def _payload(problem) -> dict:
-    from olympiad_data.generators.cert_payload import decode_cert_payload
+    from mmc.generators.cert_payload import decode_cert_payload
 
     data = decode_cert_payload(getattr(problem, "cert_payload", None))
     return data or {}
@@ -95,7 +95,7 @@ def starcoder_counter():
     """The d512 seed's tokenizer (StarCoder2 + the formatter's special tokens),
     the one `tests/generators/test_token_budget_repair.py` holds to 512."""
     import transformers
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
+    from mmc.core.tokenizer import create_special_tokens_dict
 
     tok = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")
     tok.add_special_tokens(create_special_tokens_dict())
@@ -205,8 +205,8 @@ def main() -> None:
     from sample_stage import build_tokenizer, hold_machine_lock
 
     _lock = hold_machine_lock()  # noqa: F841
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401
+    from mmc.generators.registry import GeneratorRegistry
     tokenizer, formatter = build_tokenizer()
     sc = starcoder_counter()
     results = [measure(s, args.seeds, tokenizer, formatter, GeneratorRegistry, sc) for s in args.stages]

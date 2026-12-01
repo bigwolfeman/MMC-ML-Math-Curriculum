@@ -1,5 +1,5 @@
 """
-Tests for olympiad_data.runs.schema
+Tests for mmc.runs.schema
 
 Test coverage:
 - Stage ID validation (decimal, integer, legacy letter formats)
@@ -19,14 +19,14 @@ from pathlib import Path
 import pytest
 import yaml
 
-from olympiad_data.runs.schema import (
+from mmc.runs.schema import (
     validate_stage_id,
     CompletionCriteria,
     CheckpointStrategy,
     StageSpec,
     RunConfig,
 )
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
 
 
 # =============================================================================

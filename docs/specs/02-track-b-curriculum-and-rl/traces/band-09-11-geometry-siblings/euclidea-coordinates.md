@@ -52,7 +52,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds …` (working tree on `37151f2`).
 
 ```text
-stage 11.20  generator circumcentre_lattice_11_20  class olympiad_data.generators.geometry.euclidea_coordinates.CircumcentreGenerator
+stage 11.20  generator circumcentre_lattice_11_20  class mmc.generators.geometry.euclidea_coordinates.CircumcentreGenerator
 
 ===== seed 1  tokens 389  answer '(−2, −5)'
 A circle passes through $A=(2, −3)$, $B=(2, −7)$ and $C=(−4, −1)$. Compute its centre $O$.
@@ -108,7 +108,7 @@ Find the radius of the circle through $A=(−4, 1)$, $B=(16, 1)$ and $C=(2, 15)$
 2√29
 <|/A|>
 
-stage 11.21  generator perpendicular_bisector_11_21  class olympiad_data.generators.geometry.euclidea_coordinates.PerpendicularBisectorGenerator
+stage 11.21  generator perpendicular_bisector_11_21  class mmc.generators.geometry.euclidea_coordinates.PerpendicularBisectorGenerator
 
 ===== seed 1  tokens 217  answer '93/20'
 The point $P=(x, 0)$ on the $x$-axis is equidistant from $A=(9, −7)$ and $B=(−1, −6)$. Find $x$.
@@ -146,7 +146,7 @@ Decide whether the point $P=(−10, 1)$ lies on the perpendicular bisector of $A
 not on perpendicular bisector
 <|/A|>
 
-stage 11.22  generator reflection_in_line_11_22  class olympiad_data.generators.geometry.euclidea_coordinates.ReflectionInLineGenerator
+stage 11.22  generator reflection_in_line_11_22  class mmc.generators.geometry.euclidea_coordinates.ReflectionInLineGenerator
 
 ===== seed 1  tokens 286  answer '(9, −13)'
 Find the mirror image $P'$ of the point $P=(−5, 1)$ in the line $AB$, where $A=(4, −4)$ and $B=(6, −2)$.
@@ -190,7 +190,7 @@ The line through $A=(−1, 0)$ and $B=(8, 3)$ is a mirror. Compute the reflectio
 (31/5, 2/5)
 <|/A|>
 
-stage 11.23  generator parallelogram_law_11_23  class olympiad_data.generators.geometry.euclidea_coordinates.ParallelogramLawGenerator
+stage 11.23  generator parallelogram_law_11_23  class mmc.generators.geometry.euclidea_coordinates.ParallelogramLawGenerator
 
 ===== seed 1  tokens 211  answer '√643'
 In parallelogram $ABCD$, $AB=11$, $BC=15$ and $AC=7$. Compute the other diagonal $BD$.
@@ -229,7 +229,7 @@ In rhombus $ABCD$, $AC=24$ and $BD=12$. How long is the side $AB$?
 6√5
 <|/A|>
 
-stage 11.24  generator heron_shortest_path_11_24  class olympiad_data.generators.geometry.euclidea_coordinates.HeronShortestPathGenerator
+stage 11.24  generator heron_shortest_path_11_24  class mmc.generators.geometry.euclidea_coordinates.HeronShortestPathGenerator
 
 ===== seed 1  tokens 259  answer '26'
 For $P=(−5, 9)$ and $Q=(5, 15)$, compute the minimum of $PX+XQ$ over all points $X$ of the $x$-axis.

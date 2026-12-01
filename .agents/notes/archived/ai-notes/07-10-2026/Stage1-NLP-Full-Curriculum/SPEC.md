@@ -1,7 +1,7 @@
 # MORPH d512: Stage 1 NLP Alignment and Full Olympiad Curriculum
 
 Status: implementation specification; **not launch-ready yet**  
-VLT: `olympiad-ai/stage1-nlp-full-curriculum`
+VLT: `mmc/stage1-nlp-full-curriculum`
 
 ## Decision
 
@@ -192,7 +192,7 @@ resume.
 
 ## Hydra and W&B source of truth
 
-The current `src/train_olympiad.py` argparse/YAML flattener and hand-selected
+The current `src/train_mmc.py` argparse/YAML flattener and hand-selected
 W&B config dictionary are not sufficient for this run.
 
 Refactor the training body behind a `train(cfg: DictConfig)` entry and introduce a

@@ -4,8 +4,8 @@ form scan of the bands 2-6 admission snapshot (2026-09-29) and the B2 design
 drafts. Where a sign sits is notation and passes."""
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import comparator as C
+from mmc.tool_records import admission as A
+from mmc.tool_records import comparator as C
 
 # (guess in DSL notation, program stdout, type, the lane's `read:` line)
 SAME_FORM = [
@@ -63,7 +63,7 @@ def test_admission_rejects_a_print_in_another_form():
 
 
 def _block(form_reject: str):
-    from olympiad_data.tool_records import lane_spec as LS
+    from mmc.tool_records import lane_spec as LS
     return LS.Lane(path="t.md", line=1, header={"stage": "6.3.1", "lane": "factor_gcf other", "tool": "python",
                                                 "form-reject": form_reject})
 

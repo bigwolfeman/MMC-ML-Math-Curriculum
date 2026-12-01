@@ -59,13 +59,13 @@ This will create new golden references that match the v2 output, providing a reg
 
 ## Registry Verification
 ```python
->>> from olympiad_data.generators.registry import GeneratorRegistry
+>>> from mmc.generators.registry import GeneratorRegistry
 >>> g = GeneratorRegistry.get('multiplication_substage_2c')
 >>> type(g).__name__
 'Multiplication2cV2'  # Confirms v2 is active
 ```
 
 ## Files Modified
-- `/src/olympiad_data/generators/arithmetic/multiplication_v2.py` - Registration names changed
-- `/src/olympiad_data/generators/arithmetic/substage_basic.py` - Old registrations commented out
+- `/src/mmc/generators/arithmetic/multiplication_v2.py` - Registration names changed
+- `/src/mmc/generators/arithmetic/substage_basic.py` - Old registrations commented out
 - `/specs/1-generator-refactor/tasks.md` - T044 marked complete

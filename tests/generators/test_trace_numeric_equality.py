@@ -21,7 +21,7 @@ generator, seed and line.
 
 * Default run: seeds 0..9 of every generator of every scheduled stage
   (about 13,000 draws, 6 s on one core).
-* Full run: ``OLYMPIAD_FULL_EQUALITY=1 pytest -m slow tests/generators/test_trace_numeric_equality.py``
+* Full run: ``MMC_FULL_EQUALITY=1 pytest -m slow tests/generators/test_trace_numeric_equality.py``
   draws seeds 0..199 (263,000 draws, about 90 s on one core; the script
   ``python scripts/audit_numeric_equality.py --seeds 200 --workers 2`` does it in about 60 s).
 
@@ -35,7 +35,7 @@ import os
 
 import pytest
 
-from olympiad_data.core.types import Domain, Problem, ReasoningStep
+from mmc.core.types import Domain, Problem, ReasoningStep
 from scripts import audit_numeric_equality as gate
 
 DEFAULT_SEEDS = range(10)
@@ -133,8 +133,8 @@ class _FalseNewton:
 def test_gate_fails_a_stage_whose_generator_emits_a_false_line(monkeypatch):
     """The integrated path (registry -> draw -> check) must report the stage,
     not only the unit checker. Certification is off: the fixture has no oracle."""
-    from olympiad_data.generators.registry import GeneratorRegistry
-    import olympiad_data.datasets.sample_draw as sample_draw
+    from mmc.generators.registry import GeneratorRegistry
+    import mmc.datasets.sample_draw as sample_draw
 
     monkeypatch.setattr(sample_draw, "stage_generator_names", lambda stage: ["fixture_newton"])
     monkeypatch.setattr(GeneratorRegistry, "get", staticmethod(lambda name: _FalseNewton()))
@@ -176,6 +176,6 @@ def test_every_scheduled_stage_prints_only_true_equalities():
 
 
 @pytest.mark.slow
-@pytest.mark.skipif(not os.environ.get("OLYMPIAD_FULL_EQUALITY"), reason="full run: set OLYMPIAD_FULL_EQUALITY=1")
+@pytest.mark.skipif(not os.environ.get("MMC_FULL_EQUALITY"), reason="full run: set MMC_FULL_EQUALITY=1")
 def test_every_scheduled_stage_prints_only_true_equalities_full():
     _sweep(FULL_SEEDS)

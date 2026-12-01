@@ -3,7 +3,7 @@
 ## 1. Family map
 
 ONE builder emits all fifteen substages:
-`src/olympiad_data/generators/combinatorics/deep_strategy.py::_stage20_builder`
+`src/mmc/generators/combinatorics/deep_strategy.py::_stage20_builder`
 (:309–541), spec table `_STAGE20` (:567–583). The same file's `_stage15_builder`
 serves 15.10–15.18 — **implementation wave: changes here must not regress 15.x**
 (band A scope).

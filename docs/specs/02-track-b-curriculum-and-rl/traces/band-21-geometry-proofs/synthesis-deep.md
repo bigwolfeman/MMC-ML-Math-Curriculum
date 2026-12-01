@@ -93,7 +93,7 @@ are Mathlib's own.
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py 21.10 --seeds 1` (working tree on `94d1225`).
 
 ```text
-stage 21.10  generator 0 incenter_excenter_21_10  class olympiad_data.generators.geometry.synthesis_deep.IncenterExcenterGenerator
+stage 21.10  generator 0 incenter_excenter_21_10  class mmc.generators.geometry.synthesis_deep.IncenterExcenterGenerator
 
 ===== seed 1  generator 0 incenter_excenter_21_10  lane excenter_angle  tokens 263  answer '1°'
 find the excenter angle; first verify angle bisectors defined. Data: angle(A)=178°.

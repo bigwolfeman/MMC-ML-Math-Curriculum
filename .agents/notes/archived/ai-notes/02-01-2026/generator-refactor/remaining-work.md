@@ -126,12 +126,12 @@ PYTHONPATH=src pytest tests/test_golden_contracts.py -v
 PYTHONPATH=src pytest tests/test_golden_contracts.py::test_golden_contract[addition_substage_2a] -v
 
 # Check generator registration
-PYTHONPATH=src python3 -c "from olympiad_data.generators.registry import GeneratorRegistry; print(GeneratorRegistry.list_all())"
+PYTHONPATH=src python3 -c "from mmc.generators.registry import GeneratorRegistry; print(GeneratorRegistry.list_all())"
 
 # Test v2 generator
 PYTHONPATH=src python3 -c "
-from olympiad_data.generators.arithmetic.addition_v2 import AdditionGenerator
-from olympiad_data.generators.config.arithmetic_stages import ADDITION_2A_CONFIG
+from mmc.generators.arithmetic.addition_v2 import AdditionGenerator
+from mmc.generators.config.arithmetic_stages import ADDITION_2A_CONFIG
 import random
 
 gen = AdditionGenerator(ADDITION_2A_CONFIG)

@@ -30,11 +30,11 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every cluster
-import olympiad_data.generators.verified_goal_breadth as breadth
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_steps import render_checks
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  registers every cluster
+import mmc.generators.verified_goal_breadth as breadth
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_steps import render_checks
+from mmc.traces.strategy import verify_strategy_trace
 
 _ROOTS = (78, 79, 80)
 _CASES = ("standard", "zero", "one", "boundary", "wide", "reject")
@@ -487,7 +487,7 @@ def test_every_stage_emits_a_derivation_that_varies():
 
 # Character proxy for the 400-token training ceiling (seq_len 512, right
 # truncation in datasets/synthetic.py drops the answer region on overrun).
-# Measured with the StarCoder2 tokenizer plus the 17 olympiad special tokens,
+# Measured with the StarCoder2 tokenizer plus the 17 structure tokens,
 # a passing c3 trace runs ~2.6 chars/token, so 400 tokens is ~1040 chars of
 # question+steps. This guard only pins the stages that are currently inside
 # the budget -- the ones listed in _OVER_BUDGET are known-over and tracked
@@ -557,8 +557,8 @@ TOKEN_BUDGET_CEILING = {
 @pytest.mark.slow
 def test_worst_case_token_budget():
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.language import PHRASE_BANKS, WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.language import PHRASE_BANKS, WordSpinner
 
     try:
         tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

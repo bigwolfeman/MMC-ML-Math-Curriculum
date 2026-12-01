@@ -64,7 +64,7 @@ Comparator type `int`. The answer takes 15 values in seeds 1-400; the most frequ
 
 The body is `a % b`: Python's `%` on nonnegative integers is the question's `mod`.
 
-**Sweep, seeds 1-400.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l2/harness.py`,
+**Sweep, seeds 1-400.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l2/harness.py`,
 not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its
 `exclude:`/`degenerate:` predicates to every draw of seeds 1-400, emitted every kept draw with
 `tool_records.emit.emit` (the admission emitter), ran the body, and compared the printed value with the

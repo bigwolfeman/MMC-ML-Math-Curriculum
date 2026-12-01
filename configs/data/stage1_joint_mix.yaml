@@ -1,5 +1,5 @@
 tokenizer: bigcode/starcoder2-15b
-# Record format (src/olympiad_data/core/record_format.py). `tags` is the
+# Record format (src/mmc/core/record_format.py). `tags` is the
 # <|S|>/<|k|>/<|A|> record this run trains. `think_boxed` is the SmolLM2 record:
 # trace lines in think_open/think_close without step numbers, the answer in
 # answer_wrapper, then the base tokenizer's own EOS; tool records use

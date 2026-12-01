@@ -6,7 +6,7 @@ Date: 2026-09-26. Owner: the maintainer. Author: Claude (agent A2). vlt thread
 `trace-design`. Experiment:
 [padding and tokens per step](../../../../docs/experiments/failures/2026-09-26-dynamic-batching-padding.md)
 (filed under failures because two predictions missed; the design result
-holds). Code: `src/olympiad_data/datasets/batching.py`.
+holds). Code: `src/mmc/datasets/batching.py`.
 
 Proposed, not implemented: the code is in and tested, but it is off by
 default (`trainer.dynamic_batching.enabled: false`) and no GPU run has used
@@ -16,7 +16,7 @@ it. It moves to `implemented/` when the maintainer turns it on for a run.
 
 Training batches have a fixed record count B, padded to the longest record
 in the batch. The real batching point is `CurriculumSampler.get_batch`; the
-`collate_fn` in `train_olympiad.py` serves only the dummy-data path. A batch
+`collate_fn` in `train_mmc.py` serves only the dummy-data path. A batch
 costs `B * T_max`, so one long record sets the cost of the whole batch.
 The maintainer's ruling (2026-09-26): Spec 02 tool records stay as short as possible,
 some exceed 512 tokens, and they are not dropped; batching must adapt so the

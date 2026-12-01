@@ -24,11 +24,11 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 FILE = "band-72-75-breadth/verified-goal-72-75.md"
 STAGES = ("72.12", "72.15", "72.16", "72.17", "72.18", "72.19", "72.20", "73.10", "73.14")
@@ -44,7 +44,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -61,7 +61,7 @@ def _emit(fam, stage, seed, question, guess):
 
 def _data(drawer, stage, seed) -> dict:
     """The generator's one check record (`cert_payload`, base64 JSON), drawn as the training path draws."""
-    from olympiad_data.datasets.sample_draw import draw_sample
+    from mmc.datasets.sample_draw import draw_sample
 
     problem, _ = draw_sample(drawer.generator(stage, 0), drawer._spin, stage=stage, difficulty=1.0, sample_seed=seed)
     payload = problem.cert_payload

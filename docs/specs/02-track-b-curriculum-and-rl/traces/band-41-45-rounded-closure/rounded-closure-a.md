@@ -33,7 +33,7 @@ not change them.
 
 ## 1. Substages covered
 
-Every stage is one builder of `src/olympiad_data/generators/rounded_closure_bandc.py`
+Every stage is one builder of `src/mmc/generators/rounded_closure_bandc.py`
 (through `rounded_closure.py`), one generator `rounded_closure_<band>_<k>` with
 one lane, and every lane is its own template group. The spin frames
 (`rounded_closure_bandc.spin`) all state the question core, so no lane has an

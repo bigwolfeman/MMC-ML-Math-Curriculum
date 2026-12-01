@@ -14,13 +14,13 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import build_certification_report
-from olympiad_data.certification.ir_trace import is_ir_bridge_certification_stage
-from olympiad_data.certification.levels import CertificationLevel
-from olympiad_data.core.types import ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.tools import VerificationStatus
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.certification.ir_trace import is_ir_bridge_certification_stage
+from mmc.certification.levels import CertificationLevel
+from mmc.core.types import ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.tools import VerificationStatus
 
 LANES = (
     "ir_bridge_gsm8k_85_1",
@@ -48,7 +48,7 @@ def _problem(name: str, seed: int):
 
 
 def _report(problem):
-    return build_certification_report(problem, policy="olympiad_certified")
+    return build_certification_report(problem, policy="curriculum_certified")
 
 
 def _refuted(report):
@@ -134,7 +134,7 @@ def test_a_fact_less_record_still_routes_to_the_full_trace_lane():
     0.5% of the pool is fact-less, so this is small but permanent.
     """
 
-    from olympiad_data.generators.ir_bridge import load_ir_pool
+    from mmc.generators.ir_bridge import load_ir_pool
 
     fact_less = [
         record
@@ -145,12 +145,12 @@ def test_a_fact_less_record_still_routes_to_the_full_trace_lane():
     assert fact_less, "no fact-less records in the pool; this test needs restating"
     assert len(fact_less) < 2000, "fact-less records should be a small minority"
 
-    from olympiad_data.certification.ir_trace import verify_ir_trace
-    from olympiad_data.generators.cert_payload import encode_cert_payload
-    from olympiad_data.ir.render import render_trace
-    from olympiad_data.ir.serialize import record_to_dict
-    from olympiad_data.generators.base import Problem
-    from olympiad_data.core.types import Domain
+    from mmc.certification.ir_trace import verify_ir_trace
+    from mmc.generators.cert_payload import encode_cert_payload
+    from mmc.ir.render import render_trace
+    from mmc.ir.serialize import record_to_dict
+    from mmc.generators.base import Problem
+    from mmc.core.types import Domain
 
     for record in fact_less[:20]:
         steps = tuple(
@@ -215,7 +215,7 @@ def test_the_strategy_validator_would_have_rejected_every_clean_trace():
     a silent no-op branch.
     """
 
-    from olympiad_data.traces.strategy import verify_strategy_trace
+    from mmc.traces.strategy import verify_strategy_trace
 
     problem = _problem("ir_bridge_gsm8k_85_1", 7)
     assert not verify_strategy_trace(problem.steps, use_z3=False).valid

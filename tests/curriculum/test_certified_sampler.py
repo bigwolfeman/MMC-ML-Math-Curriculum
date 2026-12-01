@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from olympiad_data.core.types import Domain, Problem, ReasoningStep
-from olympiad_data.curriculum.sampler import CurriculumSampler
+from mmc.core.types import Domain, Problem, ReasoningStep
+from mmc.curriculum.sampler import CurriculumSampler
 
 
 def _problem(problem_type: str = "certified_probe", stage: int = 2) -> Problem:
@@ -60,7 +60,7 @@ def test_certified_sampler_raises_on_certification_failure_without_fallback(monk
         return []
 
     def reject(problem, *, required_level=None, policy=None):
-        assert policy == "olympiad_certified"
+        assert policy == "curriculum_certified"
         raise RuntimeError("oracle rejected")
 
     sampler = CurriculumSampler(
@@ -71,7 +71,7 @@ def test_certified_sampler_raises_on_certification_failure_without_fallback(monk
     )
     monkeypatch.setattr(sampler, "_get_generators_for_stage", fake_generators)
     monkeypatch.setattr(
-        "olympiad_data.curriculum.sampler._certify_problem_for_training",
+        "mmc.curriculum.sampler._certify_problem_for_training",
         reject,
     )
 
@@ -89,7 +89,7 @@ def test_certified_sampler_returns_only_accepted_problem(monkeypatch) -> None:
     reports: list[object] = []
 
     def accept(problem, *, required_level=None, policy=None):
-        assert policy == "olympiad_certified"
+        assert policy == "curriculum_certified"
         report = SimpleNamespace(required_level=required_level, accepted=True)
         reports.append(report)
         return CertifiedProblem(problem=problem, report=report)
@@ -102,7 +102,7 @@ def test_certified_sampler_returns_only_accepted_problem(monkeypatch) -> None:
     )
     monkeypatch.setattr(sampler, "_get_generators_for_stage", lambda stage: [generator])
     monkeypatch.setattr(
-        "olympiad_data.curriculum.sampler._certify_problem_for_training",
+        "mmc.curriculum.sampler._certify_problem_for_training",
         accept,
     )
 

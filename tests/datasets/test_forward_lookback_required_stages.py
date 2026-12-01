@@ -21,7 +21,7 @@ set by construction), and it is drawn from the current-focus bucket.
 """
 from __future__ import annotations
 
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
 
 
 class _Shards:

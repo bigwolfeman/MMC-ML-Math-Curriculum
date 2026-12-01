@@ -65,7 +65,7 @@ Kept roots the reachability tool walks from (R1):
 
 ```text
 src/
-├── train_olympiad.py                 # edited in Steps 0 and 2 (Appendix A)
+├── train_mmc.py                 # edited in Steps 0 and 2 (Appendix A)
 ├── grow_seed_nlp.py                  # kept, untouched
 ├── models/
 │   ├── __init__.py                   # Step 0 (§3.2)
@@ -74,7 +74,7 @@ src/
 │   ├── blueberry/                    # Step 0: two import lines
 │   ├── *_wrapper.py                  # Step 2: drop forward_free_running
 │   └── hrm/                          # Step 4 verdict (the maintainer)
-├── olympiad_data/
+├── mmc/
 │   ├── training/
 │   │   ├── professor_forcing.py      # Step 2: git mv -> teacher_forcing.py, cut by Appendix B (+R5)
 │   │   ├── model_factory.py          # Step 0 (§3.3, R3)
@@ -104,7 +104,7 @@ scripts/                              # Steps 1-2 deletions; Step 2 adds migrate
 |---|---|---|
 | Gate-suite pytest | 5516 passed, 0 failed, 1 xfailed, 49 warnings, 156.47 s | `./.venv/bin/python -m pytest tests/generators tests/rl tests/vocab tests/training tests/ir tests/certification -q -p no:cacheprovider` |
 | Whole-tree collection | 6465 tests collected, 0 collection errors, 21 test directories | `./.venv/bin/python -m pytest tests -q --co -p no:cacheprovider` |
-| `train_olympiad.py --help` | exit 0, 443 lines, 120 flags | `./.venv/bin/python src/train_olympiad.py --help`; flags = lines matching `^  --` |
+| `train_mmc.py --help` | exit 0, 443 lines, 120 flags | `./.venv/bin/python src/train_mmc.py --help`; flags = lines matching `^  --` |
 | `src/` tracked Python | 306,145 lines | `git ls-files src \| grep '\.py$' \| xargs wc -l` |
 | Python / torch / pytest | 3.11.14 / 2.11.0.dev20260130+cu128, CUDA available / 9.0.2 | `./.venv/bin/python -c "import sys, torch, pytest; ..."` |
 | Track A baseline candidate | `checkpoints/morph_seed_d512_warmup_all_v2_newgrammar/final_step_6858801.pt`, 559,682,704 bytes, mtime 2026-07-31 02:44 | `ls -l` |

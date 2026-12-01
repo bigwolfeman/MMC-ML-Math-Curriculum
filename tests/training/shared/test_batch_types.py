@@ -3,7 +3,7 @@ tests/training/shared/test_batch_types.py
 ==========================================
 
 Behavioral baseline tests for the ``TrainingBatch`` dataclass defined in
-``src/olympiad_data/training/teacher_forcing.py``.
+``src/mmc/training/teacher_forcing.py``.
 
 TrainingBatch is the core data-transfer object between the data pipeline and
 the training step functions.  It is a plain ``@dataclass`` with three fields:
@@ -35,7 +35,7 @@ _SRC = Path(__file__).parent.parent.parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from olympiad_data.training.teacher_forcing import TrainingBatch  # noqa: E402
+from mmc.training.teacher_forcing import TrainingBatch  # noqa: E402
 
 
 # ===========================================================================

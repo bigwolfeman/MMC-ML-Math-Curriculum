@@ -13,7 +13,7 @@
 # stays on v1; reconcile V_c before growing a MORPH-Math seed to cloud.
 #
 # Usage (curriculum run driven by a run config):
-#   ./.venv/bin/python src/train_olympiad.py --run morph_math \
+#   ./.venv/bin/python src/train_mmc.py --run morph_math \
 #     --config configs/morph_seed_512_math.yaml --model morph_seed
 
 model:
@@ -53,7 +53,7 @@ model:
                              #   recompile-thrash) on 5090/curriculum. torch.compile
                              #   thrashes/hangs on variable curriculum shapes at this
                              #   size; the window kernel breaks compile anyway, so we
-                             #   run kernels eager. train_olympiad sets
+                             #   run kernels eager. train_mmc sets
                              #   DISABLE_FUSED_KERNELS=0 from these two keys.
   seq_pad_multiple: 64   # was 256 (HCA m=256 rule). 2026-07-03: pad length is now a
                          # pure perf knob — GLA is per-token (causality fix) and the

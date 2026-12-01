@@ -323,7 +323,7 @@ Audit command used:
 
 ```bash
 PYTHONPATH=src python - <<'PY'
-from olympiad_data.generators import GeneratorRegistry
+from mmc.generators import GeneratorRegistry
 for name, cls in sorted(GeneratorRegistry._generators.items()):
     gen = cls()
     if str(gen.stage).startswith('5'):

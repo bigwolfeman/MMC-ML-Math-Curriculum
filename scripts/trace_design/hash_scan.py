@@ -273,7 +273,7 @@ def read_rows(dirs: list, stages: set | None = None) -> list:
 
 
 def run_bodies(bodies: list, hashseed: int, workers: int) -> dict:
-    from olympiad_data.tool_records.pyexec import PyExecutor
+    from mmc.tool_records.pyexec import PyExecutor
 
     with PyExecutor(workers, hashseed=hashseed) as ex:
         return dict(zip(bodies, ex.run_many(bodies)))

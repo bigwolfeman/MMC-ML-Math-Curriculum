@@ -30,7 +30,7 @@ to parameters (digit counts, value ranges). One family, one file.
 
 ## 1. Substages covered
 
-The module is `src/olympiad_data/generators/geometry/foundations_strategy.py`. Each substage is one generator class. The generator draws a `problem_type` (the lane) at random, and each lane has exactly one question template (measured over seeds 1-400: the only variation inside a lane is the numbers, the unit `°` or `π`, and the query verb). So the question wording fixes the lane, and the lane fixes the Lean template.
+The module is `src/mmc/generators/geometry/foundations_strategy.py`. Each substage is one generator class. The generator draws a `problem_type` (the lane) at random, and each lane has exactly one question template (measured over seeds 1-400: the only variation inside a lane is the numbers, the unit `°` or `π`, and the query verb). So the question wording fixes the lane, and the lane fixes the Lean template.
 
 | id | name | generator | lanes | how it differs from the others |
 |---|---|---|---:|---|
@@ -139,7 +139,7 @@ Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --se
 ### 3.1 Stage 9.1
 
 ```text
-stage 9.1  generator angle_chase_triangle_9_1  class olympiad_data.generators.geometry.foundations_strategy.AngleChaseTriangleGenerator
+stage 9.1  generator angle_chase_triangle_9_1  class mmc.generators.geometry.foundations_strategy.AngleChaseTriangleGenerator
 
 ===== seed 1  tokens 154  answer '87°'
 In △ABC, exterior angle at $C$ is $89°$ and one remote interior angle is $2°$. Find the other remote angle.
@@ -199,7 +199,7 @@ In right △ABC with $∠C=90°$ and $∠A=78°$, determine $∠B$.
 ### 3.2 Stage 9.2
 
 ```text
-stage 9.2  generator parallel_angle_chase_9_2  class olympiad_data.generators.geometry.foundations_strategy.ParallelAngleChaseGenerator
+stage 9.2  generator parallel_angle_chase_9_2  class mmc.generators.geometry.foundations_strategy.ParallelAngleChaseGenerator
 
 ===== seed 1  tokens 125  answer '31°'
 Lines $l$ and $m$ are parallel. Alternate interior $∠1=31°$. Determine $∠2$.
@@ -253,7 +253,7 @@ Parallel lines cut by a transversal have alternate exterior $∠1=30°$. Find $�
 ### 3.3 Stage 9.3
 
 ```text
-stage 9.3  generator isosceles_angle_chase_9_3  class olympiad_data.generators.geometry.foundations_strategy.IsoscelesAngleChaseGenerator
+stage 9.3  generator isosceles_angle_chase_9_3  class mmc.generators.geometry.foundations_strategy.IsoscelesAngleChaseGenerator
 
 ===== seed 1  tokens 166  answer '162°'
 In isosceles △ABC with $AB=AC$, exterior angle at $B$ is $171°$. Find $∠A$.
@@ -313,7 +313,7 @@ In isosceles △ABC, $AB=AC$ and $∠C=78°$. Determine $∠B$.
 ### 3.4 Stage 9.4
 
 ```text
-stage 9.4  generator right_triangle_altitude_9_4  class olympiad_data.generators.geometry.foundations_strategy.RightTriangleAltitudeGenerator
+stage 9.4  generator right_triangle_altitude_9_4  class mmc.generators.geometry.foundations_strategy.RightTriangleAltitudeGenerator
 
 ===== seed 1  tokens 134  answer '16'
 A right-triangle altitude to the hypotenuse is $12$ and one hypotenuse segment is $9$. Find the other segment.
@@ -373,7 +373,7 @@ valid altitude
 ### 3.5 Stage 9.5
 
 ```text
-stage 9.5  generator similar_triangle_ratio_9_5  class olympiad_data.generators.geometry.foundations_strategy.SimilarTriangleRatioGenerator
+stage 9.5  generator similar_triangle_ratio_9_5  class mmc.generators.geometry.foundations_strategy.SimilarTriangleRatioGenerator
 
 ===== seed 1  tokens 203  answer '3,500'
 In $△ABC$, draw $DE\parallel BC$. If $AD/AB=99/100$ and $DE=3,465$, determine $BC$.
@@ -433,7 +433,7 @@ reject correspondence
 ### 3.6 Stage 9.6
 
 ```text
-stage 9.6  generator area_ratio_common_height_9_6  class olympiad_data.generators.geometry.foundations_strategy.AreaRatioCommonHeightGenerator
+stage 9.6  generator area_ratio_common_height_9_6  class mmc.generators.geometry.foundations_strategy.AreaRatioCommonHeightGenerator
 
 ===== seed 1  tokens 187  answer '1,000'
 Triangles $ABD$ and $CBD$ share their altitude to $AC$. If $AB/BC=99/100$ and $[ABD]=990$, determine $[CBD]$.
@@ -493,7 +493,7 @@ Two triangles share a base. Their heights have ratio $99/100$, and the second ar
 ### 3.7 Stage 9.7
 
 ```text
-stage 9.7  generator special_right_triangle_9_7  class olympiad_data.generators.geometry.foundations_strategy.SpecialRightTriangleGenerator
+stage 9.7  generator special_right_triangle_9_7  class mmc.generators.geometry.foundations_strategy.SpecialRightTriangleGenerator
 
 ===== seed 1  tokens 153  answer '150+75√2'
 A $45°$-$45°$-$90°$ triangle has leg $75$. Determine its exact perimeter.
@@ -5099,7 +5099,7 @@ Family-specific conventions beyond STYLE.md:
 
 ## 11. Not verified
 
-- **Lint.** `flock /tmp/olympiad-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-09-geometry/foundations-strategy.md` (2026-09-26, W2B, working tree on `f80e82e`, STYLE.md v2.1, Lean on the 3070, 22 of 258 Lean bodies run fresh, the rest cached) printed `SUMMARY PASS (v2 rules): admissible records 114 (114 pass, 0 fail; python 0/0, lean 114/114), beside design exemplars (NOT admissible) 34/34, controls 0/0, violations 0`, exit 0. It warned about the 6 beside lanes over 512 tokens (§5.8). The v2 lint of G2 (on `3aecfb7`) is superseded; under v2.1 the file first failed 32 violations (16 L31 on the `∠2` label, 16 L56 missing `witness:`).
+- **Lint.** `flock /tmp/mmc-phaseB-local.lock ./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 docs/specs/02-track-b-curriculum-and-rl/traces/band-09-geometry/foundations-strategy.md` (2026-09-26, W2B, working tree on `f80e82e`, STYLE.md v2.1, Lean on the 3070, 22 of 258 Lean bodies run fresh, the rest cached) printed `SUMMARY PASS (v2 rules): admissible records 114 (114 pass, 0 fail; python 0/0, lean 114/114), beside design exemplars (NOT admissible) 34/34, controls 0/0, violations 0`, exit 0. It warned about the 6 beside lanes over 512 tokens (§5.8). The v2 lint of G2 (on `3aecfb7`) is superseded; under v2.1 the file first failed 32 violations (16 L31 on the `∠2` label, 16 L56 missing `witness:`).
 - **What the linter does not check.** L56 draw checks run only for `record` lanes, so the beside verdict tables are checked on their exemplars only. Non-vacuity is now checked (`witness:`, L56), but only at the exemplar instances; a sibling draw whose hypotheses cannot hold (for example a 9.2 angle of 180°) is not covered.
 - **Draws outside the sweep.** Each value lane's `u` and body were kernel-checked on up to 25 distinct bodies per lane (the largest by token count first), 0 errors, axioms clean (scratch harness, 2026-09-26). Lanes with fewer distinct bodies were checked on all of them. Draws beyond those 25 are covered by the template only.
 - **Beside exemplars.** The 34 bodies and the 16 `witness` theorems kernel-check (lint above). No sibling generator exists; the questions are G2's wording.

@@ -32,7 +32,7 @@ witness step; a value set too high fails the bound step (the controls in §5).
 
 ## 1. Substages covered
 
-The module is `src/olympiad_data/generators/algebra/inequality_strategy.py`: 8
+The module is `src/mmc/generators/algebra/inequality_strategy.py`: 8
 substages, 8 generator classes, 16 lanes. Every lane asks for an attained
 extremum and answers with its value (an integer or `p/q`). All 8 substages are
 in this one family and the module is not split.
@@ -107,7 +107,7 @@ is `None` for every draw of this module.
 ### 13.1
 
 ```text
-stage 13.1  generator am_gm_direct_13_1  class olympiad_data.generators.algebra.inequality_strategy.AmGmDirectGenerator
+stage 13.1  generator am_gm_direct_13_1  class mmc.generators.algebra.inequality_strategy.AmGmDirectGenerator
 
 ===== seed 1  tokens 195  answer '22'
 For $x>0$, find the minimum of $x + 121/x$.
@@ -200,7 +200,7 @@ For positive $x$, find the attainable AM-GM floor of $2x + 64/x^2$.
 ### 13.2
 
 ```text
-stage 13.2  generator cauchy_engel_13_2  class olympiad_data.generators.algebra.inequality_strategy.CauchyEngelGenerator
+stage 13.2  generator cauchy_engel_13_2  class mmc.generators.algebra.inequality_strategy.CauchyEngelGenerator
 
 ===== seed 1  tokens 221  answer '20'
 For positive $x,y$ summing to 10, minimize $x^2/2 + y^2/3$.
@@ -278,7 +278,7 @@ Apply the 3-variable Engel form to minimize $x^2/6 + y^2/3 + z^2/1$ under $x+y+z
 ### 13.3
 
 ```text
-stage 13.3  generator rearrangement_ordering_13_3  class olympiad_data.generators.algebra.inequality_strategy.RearrangementOrderingGenerator
+stage 13.3  generator rearrangement_ordering_13_3  class mmc.generators.algebra.inequality_strategy.RearrangementOrderingGenerator
 
 ===== seed 1  tokens 189  answer '91'
 For ordered triples $(−7,−1,9)$ and $(−6,5,6)$, find the maximum paired-product sum.
@@ -352,7 +352,7 @@ Given sorted triples $(2,7,11)$ and $(−9,−2,5)$, find the minimum possible s
 ### 13.4
 
 ```text
-stage 13.4  generator monotonic_bound_13_4  class olympiad_data.generators.algebra.inequality_strategy.MonotonicBoundGenerator
+stage 13.4  generator monotonic_bound_13_4  class mmc.generators.algebra.inequality_strategy.MonotonicBoundGenerator
 
 ===== seed 1  tokens 164  answer '-32'
 After checking the slope sign, maximize $7x+24$ on $[-20,-8]$.
@@ -423,7 +423,7 @@ For the negative interval $[-13,-2]$, find the attained maximum of $1/x$.
 ### 13.5
 
 ```text
-stage 13.5  generator equality_case_tracking_13_5  class olympiad_data.generators.algebra.inequality_strategy.EqualityCaseTrackingGenerator
+stage 13.5  generator equality_case_tracking_13_5  class mmc.generators.algebra.inequality_strategy.EqualityCaseTrackingGenerator
 
 ===== seed 1  tokens 182  answer '289/2'
 Given real $x+y=17$, find the minimum of $x^2+y^2$.
@@ -497,7 +497,7 @@ For $x+y+z=3$, where is $x^2+y^2+z^2$ smallest and what is its value?
 ### 13.6
 
 ```text
-stage 13.6  generator symmetric_reduction_13_6  class olympiad_data.generators.algebra.inequality_strategy.SymmetricReductionInequalityGenerator
+stage 13.6  generator symmetric_reduction_13_6  class mmc.generators.algebra.inequality_strategy.SymmetricReductionInequalityGenerator
 
 ===== seed 1  tokens 249  answer '289/4'
 For real $x,y$ with $x+y=17$, find the maximum of $xy$.
@@ -575,7 +575,7 @@ Find the equal-variable maximum of $xy+yz+zx$ at $x+y+z=12$, $x,y,z\ge 0$.
 ### 13.7
 
 ```text
-stage 13.7  generator interval_splitting_13_7  class olympiad_data.generators.algebra.inequality_strategy.IntervalSplittingGenerator
+stage 13.7  generator interval_splitting_13_7  class mmc.generators.algebra.inequality_strategy.IntervalSplittingGenerator
 
 ===== seed 1  tokens 214  answer '19'
 Compare endpoint distances from the corner to maximize $|x+16|$ on $[-35,-13]$.
@@ -635,7 +635,7 @@ Check both pieces of $|x+9|$ and select the endpoint on $[-28,9]$.
 ### 13.8
 
 ```text
-stage 13.8  generator prove_extremum_13_8  class olympiad_data.generators.algebra.inequality_strategy.ProveExtremumGenerator
+stage 13.8  generator prove_extremum_13_8  class mmc.generators.algebra.inequality_strategy.ProveExtremumGenerator
 
 ===== seed 1  tokens 171  answer '12'
 Find the minimum of $x^2-14x+61$ and where it occurs.

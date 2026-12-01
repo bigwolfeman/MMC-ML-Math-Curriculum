@@ -15,7 +15,7 @@ import textwrap
 
 import pytest
 
-from olympiad_data.traces.tools import (
+from mmc.traces.tools import (
     VerificationStatus,
     crt_compatibility,
     finite_function_table_consistency,
@@ -24,7 +24,7 @@ from olympiad_data.traces.tools import (
     verify_obligation,
     verify_obligation_isolated,
 )
-from olympiad_data.traces.tools import z3_isolated
+from mmc.traces.tools import z3_isolated
 
 pytest.importorskip("z3")
 
@@ -128,9 +128,9 @@ def test_worker_unavailable_status_passes_through(tmp_path):
 
 
 def test_isolation_toggle_falls_back_in_process(monkeypatch):
-    """OLYMPIAD_Z3_ISOLATION=0 runs in-process (no worker spawned)."""
+    """MMC_Z3_ISOLATION=0 runs in-process (no worker spawned)."""
 
-    monkeypatch.setenv("OLYMPIAD_Z3_ISOLATION", "0")
+    monkeypatch.setenv("MMC_Z3_ISOLATION", "0")
     assert not z3_isolated.isolation_enabled()
     result = verify_obligation_isolated(crt_compatibility(((2, 5), (3, 7))))
     assert result.status is VerificationStatus.VERIFIED

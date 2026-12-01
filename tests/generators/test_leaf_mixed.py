@@ -13,10 +13,10 @@ from __future__ import annotations
 
 import random
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import verified_goal as vg
-from olympiad_data.generators.verified_goal_leaf_steps import render_leaves
-from olympiad_data.generators.verified_goal_leaf_steps_mixed import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import verified_goal as vg
+from mmc.generators.verified_goal_leaf_steps import render_leaves
+from mmc.generators.verified_goal_leaf_steps_mixed import (
     _add,
     _crt2,
     _divide,

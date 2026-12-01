@@ -20,7 +20,7 @@ Core architecture for **data generation**, **training orchestration**, and the *
 - **Envelope** — formatter structure tokens (`` `<|S|>` ``, step markers, `` `<|A|>` ``) shared by every trace.
 - **Content dialect** — what each `ReasoningStep.content` line looks like (bare math, Stage‑5 ops, Teens `op:`, strategy/geometry prefixes, IR surface).
 - **Typed IR** — structured source records (`IRRecord`, Proof IR) that *render into* the envelope; not a separate scratchpad format.
-- **Model (black box)** — any `OlympiadModel` from `ModelRegistry`; architecture and optimizer choice are not documented here.
+- **Model (black box)** — any `MMCModel` from `ModelRegistry`; architecture and optimizer choice are not documented here.
 
 ## Diagram vs API split
 
@@ -34,7 +34,7 @@ Do not put full op catalogs in architecture diagrams. See [Trace DSL API](trace-
 ## Explicitly out of scope
 
 - Model variants (TitanMAC, Blueberry, HRM), optimizers, professor forcing / JEPA as primary flows
-- RL stack (`src/olympiad_data/rl/`), MORPH, diffusion trainers
+- RL stack (`src/mmc/rl/`), MORPH, diffusion trainers
 - Band‑85 `ir_bridge` as a stage generator (deprecated)
 - NL-curriculum shape-coverage arc (separate run; see `.agents/notes/archived/ai-notes/08-21-2026/NL-Curriculum-Phase/`)
 - Known curriculum defect ledger (see `.agents/notes/archived/ai-notes/07-24-2026/Curriculum-Trace-Audit/`)
@@ -48,4 +48,4 @@ Do not put full op catalogs in architecture diagrams. See [Trace DSL API](trace-
 
 ## Entry point
 
-Training starts at `src/train_olympiad.py` with an optional run config (`--run stage2_full` → `configs/runs/*.yaml`).
+Training starts at `src/train_mmc.py` with an optional run config (`--run stage2_full` → `configs/runs/*.yaml`).

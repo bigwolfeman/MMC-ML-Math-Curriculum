@@ -4,7 +4,7 @@
 
 ```bash
 cd <repo>
-PYTHONPATH=src ./.venv/bin/python src/train_olympiad.py --hydra
+PYTHONPATH=src ./.venv/bin/python src/train_mmc.py --hydra
 ```
 
 The source of truth is `configs/train/morph_seed_512_math_v2.yaml`. The Hydra
@@ -12,7 +12,7 @@ tree freezes the nested d512 architecture, AdEMAMix, Stage 1 mixture, exact
 150M non-padding token budget, evaluation milestones, W&B identity, and the
 complete Stage 2.1 through 70.6 schedule.
 
-`src/train_olympiad.py` is the only training executable. Stage 1 is the first
+`src/train_mmc.py` is the only training executable. Stage 1 is the first
 special-case `StageSpec`: its data source is the named pretraining mixture and
 its completion mode is `token_budget`; optimizer, checkpointing, W&B, resume,
 evaluation, and stage advancement use the same production trainer as every
@@ -46,7 +46,7 @@ later stage. The former `src/train_stage1_curriculum.py` adapter was removed.
 ## Resume
 
 ```bash
-PYTHONPATH=src ./.venv/bin/python src/train_olympiad.py --hydra \
+PYTHONPATH=src ./.venv/bin/python src/train_mmc.py --hydra \
   +trainer.resume=/absolute/path/to/checkpoint.pt
 ```
 

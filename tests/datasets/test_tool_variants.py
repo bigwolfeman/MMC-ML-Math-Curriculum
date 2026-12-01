@@ -27,8 +27,8 @@ import pytest
 import torch
 
 import _tool_variant_fixtures as fx
-from olympiad_data.datasets.batching import DynamicBatchingConfig, collate_records
-from olympiad_data.datasets.tool_variants import (
+from mmc.datasets.batching import DynamicBatchingConfig, collate_records
+from mmc.datasets.tool_variants import (
     TOOL_SOURCE_NAME,
     ToolRecordPool,
     ToolVariantConfig,
@@ -102,7 +102,7 @@ def _expected_rows(stage: str) -> dict:
 def _pool_covering_neighbours(tmp_path):
     """Rows for 2.3 AND every review/preview stage of 2.3 (relabelled copies),
     so a sampler that drew tool rows outside the current slice would find some."""
-    from olympiad_data.datasets.curriculum_sampler import _get_next_stage, _get_previous_stages
+    from mmc.datasets.curriculum_sampler import _get_next_stage, _get_previous_stages
 
     rows = fx.real_rows("2.3")
     others = [str(s) for s in _get_previous_stages("2.3")] + [str(_get_next_stage("2.3"))]

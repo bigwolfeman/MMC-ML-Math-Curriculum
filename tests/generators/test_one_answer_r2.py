@@ -22,9 +22,9 @@ from collections import Counter
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.core.boolean_expr import eval_expr, parse_expr, variables
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.core.boolean_expr import eval_expr, parse_expr, variables
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 600
 

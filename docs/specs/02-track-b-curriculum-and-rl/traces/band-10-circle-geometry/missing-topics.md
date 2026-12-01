@@ -95,7 +95,7 @@ hypothesis that the question does not give.
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1` (working tree on `a5a25a8`).
 
 ```text
-stage 10.8  generator 0 external_secant_tangent_angle_10_8  class olympiad_data.generators.geometry.missing_topics.ExternalSecantTangentAngleGenerator
+stage 10.8  generator 0 external_secant_tangent_angle_10_8  class mmc.generators.geometry.missing_topics.ExternalSecantTangentAngleGenerator
 
 ===== seed 1  generator 0 external_secant_tangent_angle_10_8  lane recover_near_arc  tokens 125  answer '356°'
 A tangent-secant exterior angle is $1°$ and the far arc is $358°$. Solve for the near arc.
@@ -114,7 +114,7 @@ A tangent-secant exterior angle is $1°$ and the far arc is $358°$. Solve for t
 ```
 
 ```text
-stage 10.10  generator 0 radian_native_bridge_10_10  class olympiad_data.generators.geometry.missing_topics.RadianNativeBridgeGenerator
+stage 10.10  generator 0 radian_native_bridge_10_10  class mmc.generators.geometry.missing_topics.RadianNativeBridgeGenerator
 
 ===== seed 1  generator 0 radian_native_bridge_10_10  lane exact_cos_ratio_recovery  tokens 103  answer '√3/2'
 Given $t=π/6$ rad, what is exact $cos(t)$.

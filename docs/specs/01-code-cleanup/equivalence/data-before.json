@@ -9,7 +9,7 @@
   "stage_count": 1208
  },
  "rollup": "10f1d0b4f1e49c4b762fcb2b39dc22007900f020ac7fc5e9e3b1277f9cd227ad",
- "schema": "olympiad-equivalence/data/1",
+ "schema": "mmc-equivalence/data/1",
  "stages": {
   "-2": {
    "full": {

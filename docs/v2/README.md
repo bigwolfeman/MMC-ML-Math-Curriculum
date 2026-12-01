@@ -1,4 +1,4 @@
-# Olympiad-AI V2 specification
+# MMC V2 specification
 
 Status: specified, implementation not started
 
@@ -9,7 +9,7 @@ Owner: the maintainer
 ## Purpose
 
 V2 teaches reusable atomic mathematical actions to a language model. The main
-training path starts from the existing Olympiad-AI checkpoint and retrains it
+training path starts from the existing MMC checkpoint and retrains it
 on a corrected, expanded curriculum. A second consumer uses the mathematical
 actions in an executable RL environment. Formal proofs use Lean for validity.
 Computational lessons retain compact symbolic traces and exact checking.

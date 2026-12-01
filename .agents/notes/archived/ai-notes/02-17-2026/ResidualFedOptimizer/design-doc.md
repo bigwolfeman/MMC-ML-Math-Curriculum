@@ -101,7 +101,7 @@ update = (1 - alpha) * adam_update + alpha * lagrangian_update
 
 ## 3. Integration Points
 
-### train_olympiad.py
+### train_mmc.py
 - CLI args: `--lagrangian-optimizer`, `--lagrangian-warmup-steps`, `--lagrangian-rampup-steps`, `--lagrangian-use-residuals`, `--lagrangian-velocity-clamp`, `--lagrangian-mlp-hidden`
 - Instantiation: new `elif use_lagrangian:` branch in optimizer setup (~line 2560)
 - Logging: `lagrangian/energy`, `lagrangian/velocity_norm`, `lagrangian/alpha`, `lagrangian/r_*` metrics
@@ -131,13 +131,13 @@ update = (1 - alpha) * adam_update + alpha * lagrangian_update
 
 ```bash
 # Basic usage
-python src/train_olympiad.py --lagrangian-optimizer --start-stage 0
+python src/train_mmc.py --lagrangian-optimizer --start-stage 0
 
 # With residual feedback (Phase 2)
-python src/train_olympiad.py --lagrangian-optimizer --lagrangian-use-residuals
+python src/train_mmc.py --lagrangian-optimizer --lagrangian-use-residuals
 
 # Full config
-python src/train_olympiad.py \
+python src/train_mmc.py \
   --lagrangian-optimizer \
   --lagrangian-warmup-steps 500 \
   --lagrangian-rampup-steps 500 \
@@ -164,6 +164,6 @@ python src/train_olympiad.py \
 ```
 src/titans_core/opt/lagrangian_optimizer.py     # Primary implementation
 src/models/titans_core/opt/lagrangian_optimizer.py  # Synced copy
-src/train_olympiad.py                           # CLI + instantiation + logging
-src/olympiad_data/training/professor_forcing.py # Residual capture hook
+src/train_mmc.py                           # CLI + instantiation + logging
+src/mmc/training/professor_forcing.py # Residual capture hook
 ```

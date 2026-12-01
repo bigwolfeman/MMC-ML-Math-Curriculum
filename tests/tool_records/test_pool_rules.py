@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     PRODUCTION_CURRICULA,
     compose_phases,
     load_curriculum_doc,
@@ -22,9 +22,9 @@ from olympiad_data.curriculum.phase_compose import (
     production_trained_stages,
     scheduled_stages,
 )
-from olympiad_data.curriculum.stages import _get_deprecated_stages
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import instances as I
+from mmc.curriculum.stages import _get_deprecated_stages
+from mmc.tool_records import admission as A
+from mmc.tool_records import instances as I
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
@@ -70,7 +70,7 @@ def test_instance_ignores_step_tokens_and_needs_a_scratchpad():
 
 
 def test_the_drawer_stamps_every_draw_with_its_instance():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     dr = Drawer(1.0)
     d = dr.draw("5.9.3", 6)

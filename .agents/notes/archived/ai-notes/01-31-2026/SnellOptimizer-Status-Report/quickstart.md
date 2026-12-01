@@ -4,7 +4,7 @@
 
 ### RECOMMENDED: trajectory mode (beats baseline)
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-n-mode trajectory \
     --no-neural-memory \
@@ -13,7 +13,7 @@ python src/train_olympiad.py \
 
 ### ALSO GOOD: gradient mode
 ```bash
-python src/train_olympiad.py \
+python src/train_mmc.py \
     --snell-optimizer-v11 \
     --snell-n-mode gradient \
     --no-neural-memory \

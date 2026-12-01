@@ -34,8 +34,8 @@ sys.path.insert(0, f"{REPO}/src")
 sys.path.insert(0, f"{REPO}/tests/certification")
 
 import _breadth_payload_fixture as fix  # noqa: E402
-from olympiad_data.certification import build_certification_report  # noqa: E402
-from olympiad_data.certification.oracles import verified_goal as vg  # noqa: E402
+from mmc.certification import build_certification_report  # noqa: E402
+from mmc.certification.oracles import verified_goal as vg  # noqa: E402
 
 TEST_MODULES = [
     "test_stage71_72_analysis_verified_goal",

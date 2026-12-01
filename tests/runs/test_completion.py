@@ -14,7 +14,7 @@ Tests cover:
 
 import pytest
 
-from olympiad_data.runs.completion import (
+from mmc.runs.completion import (
     CompletionTracker,
     CompletionResult,
     create_tracker,

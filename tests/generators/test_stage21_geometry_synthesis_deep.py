@@ -2,11 +2,11 @@ import random
 import re
 from fractions import Fraction
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.geometry import synthesis_deep  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import STRATEGY_DSL_PREFIXES, verify_strategy_trace
-import olympiad_data.generators.geometry.synthesis_deep as synthesis_deep
+from mmc.core.types import Domain
+from mmc.generators.geometry import synthesis_deep  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import STRATEGY_DSL_PREFIXES, verify_strategy_trace
+import mmc.generators.geometry.synthesis_deep as synthesis_deep
 
 
 STAGE21_GENERATORS = {

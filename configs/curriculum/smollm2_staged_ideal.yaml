@@ -1,8 +1,8 @@
 # SmolLM2 staged curriculum, IDEAL run: Phase A (DSL pass), Phase B (tool
 # pass), Phase C (recovery). Phase D (RL) is out of scope.
 # Agent Note: .agents/notes/proposed/architecture/2026-09-27-smollm2-staged-curriculum.md
-# Composer: src/olympiad_data/curriculum/phase_compose.py
-# Runtime:  src/olympiad_data/training/phase_runtime.py (called by hydra_runtime)
+# Composer: src/mmc/curriculum/phase_compose.py
+# Runtime:  src/mmc/training/phase_runtime.py (called by hydra_runtime)
 #
 # Everything new trains after the old schedule (the maintainer, 2026-09-27). The old
 # schedule is NOT copied here: `old_schedule` points at the old production
@@ -58,7 +58,7 @@ sibling_fragments:
 
 # The admitted tool pool (Spec 03 T-609, built 2026-10-06 at af9c0ac; 164,191
 # rows, Python 109,566, Lean 54,625). Rebuild it with
-#   ./.venv/bin/python -m olympiad_data.tool_records.admission admit \
+#   ./.venv/bin/python -m mmc.tool_records.admission admit \
 #     --bands 2-84 --seeds 1-400 --tools python,lean --workers 2 --lean-jobs 2 \
 #     --out data/tool_pool/spec03_b2-84
 # (Lean runs on the 3070). Band 85 is out of the tool pass (R-6). The composer
@@ -171,7 +171,7 @@ post_stage1:
 
 certification:
   required: true
-  policy: olympiad_certified
+  policy: curriculum_certified
   manifest: true
   manifest_dir: data/certification_manifests/smollm2_staged
   quarantine_dir: data/certification_quarantine/smollm2_staged

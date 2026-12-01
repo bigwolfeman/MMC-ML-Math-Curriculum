@@ -9,9 +9,9 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records.ops import printer as PR
-from olympiad_data.tool_records.ops.printer import PrinterError, TypeSyntaxError, parse_type
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.ops import printer as PR
+from mmc.tool_records.ops.printer import PrinterError, TypeSyntaxError, parse_type
+from mmc.tool_records.pyexec import PyExecutor
 from scripts.trace_design.hash_scan import display_problems
 
 

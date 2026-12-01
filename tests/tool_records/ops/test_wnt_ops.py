@@ -12,10 +12,10 @@ from __future__ import annotations
 import pytest
 from op_draws import judge_every_variant, op_lane
 
-from olympiad_data.tool_records.family import load_family
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.family import load_family
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 # (stage, lane, seeds): one seed per question template of the lane at seeds 1-400, and for 16.19 the n = 0 draws.
 # The lanes of the new ops, and the lanes whose typing W-NT changed (8.3, 16.8, 16.10).
@@ -34,7 +34,7 @@ CASES = [
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

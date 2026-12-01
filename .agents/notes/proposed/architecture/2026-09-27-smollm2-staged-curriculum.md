@@ -8,7 +8,7 @@ Date: 2026-09-27. Owner: the maintainer. Author: Claude (orchestrator). vlt thre
 
 ## Problem
 
-Spec 02 trains `HuggingFaceTB/SmolLM2-135M` on the Olympiad curriculum and on
+Spec 02 trains `HuggingFaceTB/SmolLM2-135M` on the MMC curriculum and on
 tool records (a variant question, a Python or Lean body, a guess). Four facts
 force a new run design:
 
@@ -146,7 +146,7 @@ curriculum config, not only the old one.
   byte-identical to HEAD 58a0a0d: golden digests captured from the HEAD
   modules in `tests/datasets/test_record_format_readers.py`. The trainer's
   eval and debug generation now run on CPU (`training/vram_probe.py`;
-  `tests/training/test_cpu_eval_path.py` drives `train_olympiad.py` end to end
+  `tests/training/test_cpu_eval_path.py` drives `train_mmc.py` end to end
   on CPU through `hf_causal_lm`). The certified-holdout eval block has no
   `except Exception` any more: an eval error stops the run instead of being
   printed and skipped, because graduation reads that block (tested by an

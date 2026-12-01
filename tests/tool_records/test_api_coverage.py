@@ -13,7 +13,7 @@ import json
 import sys
 from pathlib import Path
 
-from olympiad_data.tool_records import api_surface as A
+from mmc.tool_records import api_surface as A
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/trace_design"))

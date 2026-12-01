@@ -23,7 +23,7 @@ whose draws are copies more often than not (§8 B-3).
 
 ## 1. Substages covered
 
-The four substages are the substitution half of `src/olympiad_data/generators/algebra/pre_algebra.py`.
+The four substages are the substitution half of `src/mmc/generators/algebra/pre_algebra.py`.
 Its other 16 substages (5.2.1-5.7.2, equation solving) are in
 [pre-algebra-equations.md](pre-algebra-equations.md); the two files split the
 module by `stages:` (STYLE.md §8.3, L77).

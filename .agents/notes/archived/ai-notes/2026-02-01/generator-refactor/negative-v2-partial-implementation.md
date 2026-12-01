@@ -10,7 +10,7 @@ Implemented the first 3 of 9 negative number operation generators following the 
 
 ## Files Created
 
-### 1. `/src/olympiad_data/generators/arithmetic/negative_v2.py`
+### 1. `/src/mmc/generators/arithmetic/negative_v2.py`
 
 New module containing three generator classes:
 
@@ -53,7 +53,7 @@ New module containing three generator classes:
 - **Reasoning**: 2-step (comparison + result)
 - **Configuration**: Uses NEGATIVE_COMPARISON_2ZA_CONFIG
 
-### 2. `/src/olympiad_data/generators/config/arithmetic_stages.py`
+### 2. `/src/mmc/generators/config/arithmetic_stages.py`
 
 Added three StageConfig definitions:
 

@@ -15,8 +15,8 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops.lean_proof import signed_ints
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops.lean_proof import signed_ints
 
 _SPEC = importlib.util.spec_from_file_location(
     "check_op_concepts", Path(__file__).resolve().parents[3] / "scripts" / "trace_design" / "check_op_concepts.py")

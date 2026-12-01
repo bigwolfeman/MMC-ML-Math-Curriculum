@@ -91,7 +91,7 @@ answer_type: expr
 
 Comparator type `expr` (sympy equality after `simplify` of the difference). The generators build the coefficient lists `p`, `q`, `quotient`, `dividend` (algebra_advanced.py:2444-2460, 2513-2516, 2570, 2629-2641) and print them; a sibling emits those lists as the IR facts.
 
-**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 15 lane blocks over 20 record lanes, 5286 draws, 61 dropped by a predicate, 5225 filled, emitted, run and compared, 0 mismatches, 0 fill errors. 3 beside blocks were each checked the same way on its one corrected question.
+**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 15 lane blocks over 20 record lanes, 5286 draws, 61 dropped by a predicate, 5225 filled, emitted, run and compared, 0 mismatches, 0 fill errors. 3 beside blocks were each checked the same way on its one corrected question.
 
 ## 5. Tool records
 

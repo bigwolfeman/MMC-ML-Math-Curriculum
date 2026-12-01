@@ -2,15 +2,15 @@ from __future__ import annotations
 
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.certification.oracles import verified_check
-from olympiad_data.certification.oracles import proof_graph
-from olympiad_data.core.types import Domain
-from olympiad_data.generators import olympiad_capstone  # noqa: F401
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.certification.oracles import verified_check
+from mmc.certification.oracles import proof_graph
+from mmc.core.types import Domain
+from mmc.generators import olympiad_capstone  # noqa: F401
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 def _problem(
@@ -59,7 +59,7 @@ def test_generated_stage18_formal_atoms_reach_certified_levels_where_supported()
         name = GeneratorRegistry.for_stage(stage, instantiate=False)[0]
         problem = GeneratorRegistry.get(name).generate(_rng=random.Random(18))
 
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
 
         assert report.accepted, (stage, report.checks)
         assert report.achieved_level is expected_level
@@ -104,7 +104,7 @@ def test_generated_stage19_short_assemblies_reach_c3_where_supported():
         name = GeneratorRegistry.for_stage(stage, instantiate=False)[0]
         problem = GeneratorRegistry.get(name).generate(_rng=random.Random(19))
 
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
 
         assert report.accepted, (stage, report.checks)
         assert report.achieved_level is expected_level
@@ -205,7 +205,7 @@ def test_stage24_imo_lite_full_trace_self_attested_artifact_grants_no_c4():
         _rng=random.Random(24)
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.achieved_level is CertificationLevel.C1_ANSWER_ORACLE
@@ -226,7 +226,7 @@ def test_generated_stage24_case_split_is_honest_c2_not_decorative_c3():
         _rng=random.Random(24)
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.required_level is CertificationLevel.C2_PROOF_LEAF

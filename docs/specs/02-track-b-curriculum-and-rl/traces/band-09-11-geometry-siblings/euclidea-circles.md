@@ -54,7 +54,7 @@ not an arithmetic shadow.
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1 2` (working tree on `37151f2`).
 
 ```text
-stage 10.14  generator tangent_length_power_10_14  class olympiad_data.generators.geometry.euclidea_circles.TangentLengthPowerGenerator
+stage 10.14  generator tangent_length_power_10_14  class mmc.generators.geometry.euclidea_circles.TangentLengthPowerGenerator
 
 ===== seed 1  tokens 182  answer '70'
 $PT$ is tangent at $T$ to the circle with centre $O$ and radius $24$. If $OP=74$, how long is $PT$?
@@ -92,7 +92,7 @@ From a point $P$ outside a circle with centre $O$ and radius $15$, $OP=39$. The 
 36
 <|/A|>
 
-stage 10.15  generator chord_midpoint_distance_10_15  class olympiad_data.generators.geometry.euclidea_circles.ChordMidpointDistanceGenerator
+stage 10.15  generator chord_midpoint_distance_10_15  class mmc.generators.geometry.euclidea_circles.ChordMidpointDistanceGenerator
 
 ===== seed 1  tokens 215  answer '140'
 In a circle of radius $74$ centred at $O$, the chord $AB$ has midpoint $M$ with $OM=24$. How long is $AB$?
@@ -134,7 +134,7 @@ Chord $AB$ of a circle with centre $O$ and radius $39$ has midpoint $M$, and $OM
 72
 <|/A|>
 
-stage 10.16  generator thales_diameter_10_16  class olympiad_data.generators.geometry.euclidea_circles.ThalesDiameterGenerator
+stage 10.16  generator thales_diameter_10_16  class mmc.generators.geometry.euclidea_circles.ThalesDiameterGenerator
 
 ===== seed 1  tokens 175  answer '70'
 A circle has diameter $AB=74$. A point $C$ on the circle satisfies $CA=24$. How long is $CB$?
@@ -172,7 +172,7 @@ $AB=39$ is a diameter of a circle, and $C$ is a point of the circle with $CA=15$
 36
 <|/A|>
 
-stage 10.17  generator incircle_tangent_length_10_17  class olympiad_data.generators.geometry.euclidea_circles.IncircleTangentLengthGenerator
+stage 10.17  generator incircle_tangent_length_10_17  class mmc.generators.geometry.euclidea_circles.IncircleTangentLengthGenerator
 
 ===== seed 1  tokens 250  answer '12'
 $△ABC$ has sides $BC=13$, $CA=13$ and $AB=24$. The inscribed circle touches $BC$ at $D$, $CA$ at $E$ and $AB$ at $F$. How long is $AF$?
@@ -214,7 +214,7 @@ The incircle of $△ABC$ touches $BC$, $CA$ and $AB$ at $D$, $E$ and $F$. If $BC
 10
 <|/A|>
 
-stage 10.18  generator right_angle_dot_product_10_18  class olympiad_data.generators.geometry.euclidea_circles.RightAngleDotProductGenerator
+stage 10.18  generator right_angle_dot_product_10_18  class mmc.generators.geometry.euclidea_circles.RightAngleDotProductGenerator
 
 ===== seed 1  tokens 232  answer 'right angle'
 Is $∠ACB$ a right angle for $A=(−6, 0)$, $B=(−5, 7)$ and $C=(−3, 6)$? Decide.
@@ -256,7 +256,7 @@ Decide whether $C=(3, −6)$ lies on the circle with diameter $AB$, where $A=(�
 right angle
 <|/A|>
 
-stage 10.19  generator intersecting_chords_faithful_10_19  class olympiad_data.generators.geometry.euclidea_circles.IntersectingChordsGenerator
+stage 10.19  generator intersecting_chords_faithful_10_19  class mmc.generators.geometry.euclidea_circles.IntersectingChordsGenerator
 
 ===== seed 1  tokens 150  answer '45'
 Chords $AB$ and $CD$ of a circle meet at $P$. If $PA=18$, $PB=10$ and $PC=4$, find $PD$.

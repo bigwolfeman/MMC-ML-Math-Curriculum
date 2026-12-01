@@ -2,9 +2,9 @@
 
 Stage 3 covers all fraction operations from simplification through negative fractions. It contains 6 phases with 15+ active substages.
 
-Defined in: `src/olympiad_data/curriculum/stages.py` (`SUBSTAGE_CONFIGS` dict)
-Generators: `src/olympiad_data/generators/fractions/` (V2 config-driven)
-Configs: `src/olympiad_data/generators/config/fraction_stages/`
+Defined in: `src/mmc/curriculum/stages.py` (`SUBSTAGE_CONFIGS` dict)
+Generators: `src/mmc/generators/fractions/` (V2 config-driven)
+Configs: `src/mmc/generators/config/fraction_stages/`
 
 ---
 

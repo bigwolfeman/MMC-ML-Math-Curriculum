@@ -26,8 +26,8 @@ from fractions import Fraction
 
 from types import SimpleNamespace
 
-from olympiad_data.generators.optimization import foundations_convex as FC
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.optimization import foundations_convex as FC
+from mmc.generators.registry import GeneratorRegistry
 
 
 MINUS = "\u2212"

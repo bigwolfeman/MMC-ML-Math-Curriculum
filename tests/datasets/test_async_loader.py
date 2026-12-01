@@ -7,7 +7,7 @@ import time
 import pytest
 import torch
 
-from olympiad_data.datasets.async_loader import AsyncCurriculumLoader
+from mmc.datasets.async_loader import AsyncCurriculumLoader
 
 
 @dataclass

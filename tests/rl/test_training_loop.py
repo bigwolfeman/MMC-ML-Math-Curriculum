@@ -7,8 +7,8 @@ from typing import Any, Mapping
 import pytest
 import torch
 
-from olympiad_data.rl.curriculum import CurriculumController, CurriculumControllerConfig
-from olympiad_data.rl.schema import (
+from mmc.rl.curriculum import CurriculumController, CurriculumControllerConfig
+from mmc.rl.schema import (
     CreditEvent,
     CreditMask,
     PhaseExecutionRecord,
@@ -19,7 +19,7 @@ from olympiad_data.rl.schema import (
     TerminalStatus,
     TokenSpan,
 )
-from olympiad_data.rl.training_loop import RLTrainingLoopConfig, run_rl_training_loop
+from mmc.rl.training_loop import RLTrainingLoopConfig, run_rl_training_loop
 
 
 @dataclass(frozen=True, slots=True)

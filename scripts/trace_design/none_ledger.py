@@ -11,13 +11,13 @@ the same way.
 
 BEFORE A WAVE LANDS (run from the repository root, CPU only; every later worker follows this):
 
-1. A census input moved: any file under `src/olympiad_data/generators/`, `language/`, `core/`, `vocab/`,
+1. A census input moved: any file under `src/mmc/generators/`, `language/`, `core/`, `vocab/`,
    `certification/` or `traces/`, `datasets/sample_draw.py`, `curriculum/stages.py`, or any other source file the
    census imported (`input_files` of the census JSON: the executed import closure). A generator or renderer fix, a
    new stage, a spinner bank, a certifier key. `check` says so. Rerun the census (about 5 min on 2 workers, under
    a CPU lock; it redraws every stage), then the ledger:
 
-       flock /tmp/olympiad-phaseB-local-3.lock env OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= \
+       flock /tmp/mmc-phaseB-local-3.lock env OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= \
            ./.venv/bin/python scripts/trace_design/none_ledger.py census --workers 2
        ./.venv/bin/python scripts/trace_design/none_ledger.py ledger
 
@@ -85,14 +85,14 @@ CENSUS_VERSION = 3
 # change to any of them makes the committed census stale (`census_inputs_digest`). The schedule composers are not
 # inputs unless a generator imports them: which stages train is read at ledger time.
 CENSUS_INPUTS = (
-    "src/olympiad_data/generators",
-    "src/olympiad_data/language",
-    "src/olympiad_data/core",
-    "src/olympiad_data/vocab",
-    "src/olympiad_data/certification",
-    "src/olympiad_data/traces",
-    "src/olympiad_data/datasets/sample_draw.py",
-    "src/olympiad_data/curriculum/stages.py",
+    "src/mmc/generators",
+    "src/mmc/language",
+    "src/mmc/core",
+    "src/mmc/vocab",
+    "src/mmc/certification",
+    "src/mmc/traces",
+    "src/mmc/datasets/sample_draw.py",
+    "src/mmc/curriculum/stages.py",
 )
 # Certification is slow (z3, recompute oracles), so the census certifies the first CERT_SEEDS seeds of every
 # generator of every stage, not all 400. A shard sample fails after 3 failed attempts and stops the run, so a stage
@@ -112,9 +112,9 @@ def census_stages() -> list[str]:
     """Every stage the census draws: the runtime stage ids of bands 2-84 (old stages and registered siblings) and
     the deprecated parents of those bands that still have a generator (a deprecated parent keeps coverage rows).
     Read from the registry, never from the family files, so a new none row never changes the census."""
-    from olympiad_data.curriculum.stages import _get_deprecated_stages
-    from olympiad_data.datasets.sample_draw import stage_generator_names
-    from olympiad_data.vocab.runtime_resolver import enumerate_runtime_stage_ids
+    from mmc.curriculum.stages import _get_deprecated_stages
+    from mmc.datasets.sample_draw import stage_generator_names
+    from mmc.vocab.runtime_resolver import enumerate_runtime_stage_ids
 
     stages = {str(s) for s in enumerate_runtime_stage_ids(list(BANDS)) if "." in str(s)}
     for parent in _get_deprecated_stages():
@@ -177,8 +177,8 @@ def body_digest(text: str) -> str:
 def draw_stage(stage: str, spinner, formatter) -> list[dict]:
     """Seeds 1-400 of every generator of `stage`, as a training shard draws them. A generator error is a row
     with `error` (data, never hidden)."""
-    from olympiad_data.datasets.sample_draw import draw_sample, stage_generator_names
-    from olympiad_data.generators.registry import GeneratorRegistry
+    from mmc.datasets.sample_draw import draw_sample, stage_generator_names
+    from mmc.generators.registry import GeneratorRegistry
 
     out = []
     names = stage_generator_names(stage)
@@ -210,11 +210,11 @@ def draw_stage(stage: str, spinner, formatter) -> list[dict]:
 
 def certification_outcome(problem) -> str:
     """"ok", or the certification error (type and message), for one drawn problem: the call a training shard makes
-    before it trains a sample (`shard_manager._certify_problem_for_training`, policy `olympiad_certified`)."""
-    from olympiad_data.datasets.shard_manager import _certify_problem_for_training
+    before it trains a sample (`shard_manager._certify_problem_for_training`, policy `curriculum_certified`)."""
+    from mmc.datasets.shard_manager import _certify_problem_for_training
 
     try:
-        _certify_problem_for_training(problem, required_level=None, policy="olympiad_certified")
+        _certify_problem_for_training(problem, required_level=None, policy="curriculum_certified")
     except Exception as exc:  # noqa: BLE001  a certification failure is the datum
         return f"{type(exc).__name__}: {exc}"[:240]
     return "ok"
@@ -222,9 +222,9 @@ def certification_outcome(problem) -> str:
 
 def _census_worker(args: tuple) -> tuple:
     index, workers, stages, out_dir = args
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.language import create_spinner
-    from olympiad_data.vocab import build_augmented_tokenizer
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.language import create_spinner
+    from mmc.vocab import build_augmented_tokenizer
 
     spinner = create_spinner(seed=0)  # the deterministic spin reads only the banks
     _tok, formatter = build_augmented_tokenizer(tokenizer_name="HuggingFaceTB/SmolLM2-135M", verbose=False)
@@ -338,7 +338,7 @@ def load_census(stage: str, census: Path = CENSUS) -> list[dict]:
 
 def none_rows():
     """Every `none` coverage row of every family file, in file then row order."""
-    from olympiad_data.tool_records.family import family_files, fenced_blocks, parse_coverage
+    from mmc.tool_records.family import family_files, fenced_blocks, parse_coverage
 
     rows = []
     for path in family_files():
@@ -436,7 +436,7 @@ def words(text: str) -> str:
 
 
 def _norm(text: str) -> str:
-    from olympiad_data.core.text_norm import fold_dashes
+    from mmc.core.text_norm import fold_dashes
 
     text = fold_dashes(text).replace("$", "").replace("\\,", "").replace("\\!", "")
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", text)  # thousands commas
@@ -547,7 +547,7 @@ def false_equalities(lines: list[str]) -> tuple[int, list[dict]]:
 def dsl_instance(draw: dict) -> str:
     """One DSL instance: W-D83's `instance_key` body over the census draw (`tool_records.instances`: one-letter
     names renamed by first appearance; the answer as written)."""
-    from olympiad_data.tool_records.instances import canonical_names
+    from mmc.tool_records.instances import canonical_names
 
     return canonical_names("\n".join(draw.get("s") or [])) + "\0" + draw["a"]
 
@@ -1364,12 +1364,12 @@ def trained_stages() -> tuple[list[str], list[str]]:
     retired stages (`retired_stages`), and the sibling fragments' members."""
     import yaml
 
-    from olympiad_data.curriculum.phase_compose import (
+    from mmc.curriculum.phase_compose import (
         load_old_schedule, old_schedule_stages, sibling_fragment_members,
     )
-    from olympiad_data.curriculum.schedule_compose import real_sample_stages
+    from mmc.curriculum.schedule_compose import real_sample_stages
 
-    from olympiad_data.curriculum.phase_compose import load_retired_stages
+    from mmc.curriculum.phase_compose import load_retired_stages
 
     doc = yaml.safe_load((CONFIGS / IDEAL).read_text())
     retired = load_retired_stages(str(doc["retired_stages"]), CONFIGS) if doc.get("retired_stages") else {}
@@ -1654,7 +1654,7 @@ HOLDOUT = CONFIGS / "runs/smollm2_dsl_holdout.yaml"
 # The regeneration commands a wave runs before it lands (module docstring, "BEFORE A WAVE LANDS"); the staleness
 # test and `check` print them.
 REGEN_LEDGER = "./.venv/bin/python scripts/trace_design/none_ledger.py ledger"
-REGEN_CENSUS = ("flock /tmp/olympiad-phaseB-local-3.lock env OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= "
+REGEN_CENSUS = ("flock /tmp/mmc-phaseB-local-3.lock env OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= "
                 "./.venv/bin/python scripts/trace_design/none_ledger.py census --workers 2 && " + REGEN_LEDGER)
 CONFLICT = "conflict"  # the holdout class: 'conflict with <stages>'
 TSV_COLUMNS = ("stage", "lane", "tool", "class", "breaks", "why", "d_ids", "sec8", "family", "draws", "lane_share",
@@ -1667,7 +1667,7 @@ def _cell(value) -> str:
 
 
 def instance_floor() -> int:
-    from olympiad_data.tool_records.instances import INSTANCE_FLOOR
+    from mmc.tool_records.instances import INSTANCE_FLOOR
 
     return INSTANCE_FLOOR
 
@@ -1745,7 +1745,7 @@ def fired_triggers(stage: str, data: dict) -> list[tuple[str, dict]]:
     if w:
         out.append(("internal_conflict", {"share": w["draws"] / n, "text": f"{w['draws']}/{st['draws']} draws; "
                     f"`{w['example']['question'][:110]}` -> {' / '.join(w['example']['answers'])}"}))
-    from olympiad_data.tool_records.instances import INSTANCE_FLOOR
+    from mmc.tool_records.instances import INSTANCE_FLOOR
 
     if st["dsl_inst"] < INSTANCE_FLOOR or st["const_calc"]:
         calc = f"; computed alike in every draw: {', '.join('`' + c[:70] + '`' for c in st['const_calc'])}" \
@@ -2161,9 +2161,9 @@ def cmd_spotcheck(args) -> None:
     `k` draws of its lane with the lane's answer count over those seeds."""
     import random
 
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.language import create_spinner
-    from olympiad_data.vocab import build_augmented_tokenizer
+    import mmc.generators  # noqa: F401
+    from mmc.language import create_spinner
+    from mmc.vocab import build_augmented_tokenizer
 
     global SEEDS
     _, ledger = outputs(load_census_json(Path(args.census_json)))

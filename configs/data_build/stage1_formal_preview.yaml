@@ -13,7 +13,7 @@ format_mode: structured
 max_seq_len: 512
 workers: 16
 chunk: 32
-certification_policy: olympiad_certified
+certification_policy: curriculum_certified
 wandb_project: MORPH-Math
 wandb_entity: null
 wandb_name: stage1-formal-preview-v1

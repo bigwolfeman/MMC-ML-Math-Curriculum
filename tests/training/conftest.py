@@ -5,7 +5,7 @@ This conftest provides:
 - Custom pytest markers (gpu, slow, pipeline)
 - Auto-skip for GPU tests when CUDA is unavailable
 - Lightweight model/batch fixtures for fast unit tests
-- A real_config fixture loading the actual olympiad_120m.yaml
+- A real_config fixture loading the actual mmc_120m.yaml
 - A tmp_checkpoint_dir fixture for checkpoint-related tests
 """
 
@@ -51,14 +51,14 @@ def pytest_collection_modifyitems(config, items):
 @pytest.fixture(scope="session")
 def real_config():
     """
-    Load the actual configs/olympiad_120m.yaml as a plain dict.
+    Load the actual configs/mmc_120m.yaml as a plain dict.
 
     Scope is session-level because loading YAML is essentially free and the
     dict is immutable — tests should not mutate it.
     """
     import yaml
 
-    config_path = Path(__file__).parent.parent.parent / "configs" / "olympiad_120m.yaml"
+    config_path = Path(__file__).parent.parent.parent / "configs" / "mmc_120m.yaml"
     with config_path.open() as fh:
         return yaml.safe_load(fh)
 
@@ -150,7 +150,7 @@ def training_batch():
     Batch shape: [4, 32] with vocab_size=1024.
     Uses a fixed seed so tests are reproducible.
     """
-    from olympiad_data.training.teacher_forcing import TrainingBatch
+    from mmc.training.teacher_forcing import TrainingBatch
 
     rng = torch.Generator()
     rng.manual_seed(42)
@@ -179,7 +179,7 @@ def training_batch_gpu(training_batch):
     """
     if not torch.cuda.is_available():
         pytest.skip("No CUDA GPU available")
-    from olympiad_data.training.teacher_forcing import TrainingBatch
+    from mmc.training.teacher_forcing import TrainingBatch
 
     return TrainingBatch(
         input_ids=training_batch.input_ids.cuda(),
@@ -210,7 +210,7 @@ def tokenizer():
     the fixture is skipped rather than failing the whole session.
     """
     try:
-        from olympiad_data.core.tokenizer import create_masked_tokenizer
+        from mmc.core.tokenizer import create_masked_tokenizer
 
         tok = create_masked_tokenizer("bigcode/starcoder2-15b")
         return tok

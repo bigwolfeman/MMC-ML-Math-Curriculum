@@ -1,6 +1,6 @@
 # Tool-channel trace designs
 
-Status: [STYLE.md](STYLE.md) v2.2 (2026-09-26) is the contract. v2.2 makes the lane block the whole contract of a record: every record is the fill of its lane block (STYLE.md §8.4.3-§8.4.5, L83), and the record emitter `olympiad_data.tool_records` writes the same fill. The 19 family files are migrated by `migrate_v22.py` and hand fixes (STYLE.md §12.2). Until a file prints `SUMMARY PASS` under the v2.2 lint, its records are drafts.
+Status: [STYLE.md](STYLE.md) v2.2 (2026-09-26) is the contract. v2.2 makes the lane block the whole contract of a record: every record is the fill of its lane block (STYLE.md §8.4.3-§8.4.5, L83), and the record emitter `mmc.tool_records` writes the same fill. The 19 family files are migrated by `migrate_v22.py` and hand fixes (STYLE.md §12.2). Until a file prints `SUMMARY PASS` under the v2.2 lint, its records are drafts.
 
 One file per **trace family**: a set of substages whose tool record has the same
 shape up to parameters. The curriculum has 1,102 leaf substages behind 84
@@ -48,7 +48,7 @@ All with `./.venv/bin/python` and `OMP_NUM_THREADS=1`. Lean runs only on the
   finish (UNRESOLVED) for a hand fix.
 - `scripts/trace_design/lint_records.py [FILE ...]`: the v2.2 linter
   (STYLE.md §10). It imports the lane parser, the fill and the canonical
-  printer from `src/olympiad_data/tool_records/` (`lane_spec.py`,
+  printer from `src/mmc/tool_records/` (`lane_spec.py`,
   `canon_printer.py`); `scripts/trace_design/lanes.py` and `canon_printer.py`
   are the same modules under their old names. `--self-test` runs the fixtures in
   `scripts/trace_design/fixtures/`, including the Lean-host-down case.

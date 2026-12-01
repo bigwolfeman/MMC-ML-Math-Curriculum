@@ -531,7 +531,7 @@ a tool record.
 
 Lint: `./.venv/bin/python scripts/trace_design/lint_records.py --jobs 2 <this file>` → `SUMMARY PASS (v2 rules): admissible records 10 (10 pass, 0 fail; python 0/0, lean 10/10), beside design exemplars (NOT admissible) 0/0, controls 0/0, violations 0`, exit 0, with 32 Lean probes (L86) and no record over 512 tokens. Run together with proof-machinery.md and core-wide-siblings.md (after the 8 parent lanes went to `beside`): admissible records 126/126, beside exemplars 30/30, and the only violations are the two L66 half drops of 25.12 and 25.14, which HD-A owns.
 
-Admission (`olympiad_data.tool_records.admission admit --bands 24-26 --stages 24.22,24.23,24.24,26.19,26.20,24.17,24.18,26.17 --seeds 1-400 --tools lean`): 3,200 draws, 3,200 admitted, 0 rejected (no `template_excluded`, `degenerate_instance`, `lean_rejected` or `uniqueness_failed`), 16/16 exemplars match.
+Admission (`mmc.tool_records.admission admit --bands 24-26 --stages 24.22,24.23,24.24,26.19,26.20,24.17,24.18,26.17 --seeds 1-400 --tools lean`): 3,200 draws, 3,200 admitted, 0 rejected (no `template_excluded`, `degenerate_instance`, `lean_rejected` or `uniqueness_failed`), 16/16 exemplars match.
 
 Gates over seeds 1-400 at difficulty 1.0 (`scripts/audit_sibling_gates.py`, training path: generator, spinner, formatter; tokens with EOS):
 

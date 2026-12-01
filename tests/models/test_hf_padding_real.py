@@ -1,6 +1,6 @@
 """Right padding is inert on the real SmolLM2-135M (the claim behind
 ``HFCausalLMWrapper.right_padding_inert``, which sends the trainer's greedy
-evaluation to the padded canvas, ``train_olympiad._canvas_greedy_generate``).
+evaluation to the padded canvas, ``train_mmc._canvas_greedy_generate``).
 
 The situation the canvas creates: prompts of different lengths share one
 right-padded tensor and the model runs with no attention mask. Each row's
@@ -46,8 +46,8 @@ pytestmark = pytest.mark.skipif(
 @pytest.fixture(scope="module")
 def model_and_prompts():
     from models.hf_causal_lm.wrapper import create_hf_causal_lm
-    from olympiad_data.core.record_format import RecordFormatConfig
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.core.record_format import RecordFormatConfig
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, _ = build_augmented_tokenizer(
         tokenizer_name=MODEL_CONFIG["hf_model_id"], record_format=RecordFormatConfig(mode="think_boxed"),

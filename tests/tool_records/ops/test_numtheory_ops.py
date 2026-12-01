@@ -13,12 +13,12 @@ from __future__ import annotations
 import pytest
 from op_draws import judge_every_variant, op_lane
 
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import (
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import (
     numtheory,  # noqa: F401  (registers the ops until compile.py imports it)
 )
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 SOLVABLE = ("type: label", "read: no integer solutions => 'no solution'")
 CRT_CLASS = ("type: expr", "type: no solution => label", "read: $0 mod $1 => ($0, $1)")
@@ -252,7 +252,7 @@ CASES = [
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

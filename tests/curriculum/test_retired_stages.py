@@ -17,7 +17,7 @@ import pytest
 import yaml
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     band_of,
     compose_phases,
     load_old_schedule,
@@ -25,11 +25,11 @@ from olympiad_data.curriculum.phase_compose import (
     old_schedule_stages,
     production_coverage,
 )
-from olympiad_data.curriculum.schedule_compose import real_sample_stages
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.tool_records.family import load_family
-from olympiad_data.training.hydra_runtime import build_run_config, resolved_container
-from olympiad_data.vocab.runtime_resolver import enumerate_runtime_stage_ids
+from mmc.curriculum.schedule_compose import real_sample_stages
+from mmc.generators.registry import GeneratorRegistry
+from mmc.tool_records.family import load_family
+from mmc.training.hydra_runtime import build_run_config, resolved_container
+from mmc.vocab.runtime_resolver import enumerate_runtime_stage_ids
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
@@ -153,7 +153,7 @@ def test_hydra_passes_retired_stages_to_the_composer(name, band2_pool, tmp_path)
     seeds["2.95"] = list(range(1, 21))
     pool = _write_pool(tmp_path / "pool", seeds)
     overrides = [f"curriculum={name}", f"curriculum.tool_pool.dir={pool}",
-                 "runtime.output_dir=/tmp/olympiad-retired-stages-test"]
+                 "runtime.output_dir=/tmp/mmc-retired-stages-test"]
     with initialize_config_dir(version_base="1.3", config_dir=str(CONFIGS)):
         config = compose(config_name="train/morph_seed_512_math_v2", overrides=overrides)
     with pytest.raises(ValueError, match=r"tool pool holds rows of retired stage\(s\) \['2.95'\]"):
@@ -173,7 +173,7 @@ def test_band_85_is_in_the_old_schedule_but_a_pool_row_of_it_still_refuses(name,
 
 def test_a_retired_stage_in_a_sibling_fragment_cannot_compose(tmp_path, band2_pool):
     doc = _doc("smollm2_staged_practical", band2_pool)
-    from olympiad_data.curriculum.phase_compose import sibling_fragment_members
+    from mmc.curriculum.phase_compose import sibling_fragment_members
 
     sibling = next(s for s, _ in sibling_fragment_members(doc["sibling_fragments"], CONFIGS))
     generator = GeneratorRegistry.for_stage(sibling, instantiate=False)[0]

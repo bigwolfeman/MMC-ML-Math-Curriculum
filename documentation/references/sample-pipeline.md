@@ -39,7 +39,7 @@ Certification is **not** always on the live draw path; see [Certification](certi
 
 ## Type pipeline
 
-Canonical types in `src/olympiad_data/core/types.py`:
+Canonical types in `src/mmc/core/types.py`:
 
 ```
 Problem → SpunProblem → FormattedProblem → TokenizedProblem (or tensor dict)
@@ -75,7 +75,7 @@ ReasoningStep(
 
 ## Spin: questions only
 
-`src/olympiad_data/language/spinner.py` — `WordSpinner.spin_problem(problem)`:
+`src/mmc/language/spinner.py` — `WordSpinner.spin_problem(problem)`:
 
 - Substitutes template slots (`{{COMPUTE_QUERY}}`, names, etc.)
 - Varies surface symbols in the **question** via `spin_*` helpers
@@ -83,7 +83,7 @@ ReasoningStep(
 
 ## Format: envelope DSL
 
-`src/olympiad_data/core/formatter.py` — `ProblemFormatter.format(spun_problem)`:
+`src/mmc/core/formatter.py` — `ProblemFormatter.format(spun_problem)`:
 
 [Question text]  
 `` `<|S|>` ``  
@@ -99,7 +99,7 @@ Step markers wrap modulo 10 (`` `<|0|>` ``…`` `<|9|>` `` then repeat). Max 40 
 
 ## Tokenize and label mask
 
-Shard path: `src/olympiad_data/datasets/shard_manager.py`
+Shard path: `src/mmc/datasets/shard_manager.py`
 
 - Tokenizes formatted text
 - Masks question tokens in `labels` with `-100` (no loss on question)
@@ -108,7 +108,7 @@ Shard path: `src/olympiad_data/datasets/shard_manager.py`
 
 ## Training wiring
 
-`create_curriculum_training_system()` in `src/train_olympiad.py` sets up:
+`create_curriculum_training_system()` in `src/train_mmc.py` sets up:
 
 1. Tokenizer + special tokens from formatter
 2. `WordSpinner`, `ProblemFormatter`

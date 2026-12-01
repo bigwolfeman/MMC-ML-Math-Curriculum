@@ -3,7 +3,7 @@
 Export CERTIFIED typed-IR paired views as MORPH pretokenized shards.
 
 For each certified IRRecord (PLAN.md item 4/5), emits the synchronized view
-documents from ``olympiad_data.ir.views`` and tokenizes them with the
+documents from ``mmc.ir.views`` and tokenizes them with the
 augmented StarCoder2 tokenizer (49,169 ids) into the MORPH ``_Source`` format
 (tokens.u16.bin + doc_offsets.i64.npy + doc_lens.i32.npy + meta.json).
 
@@ -84,7 +84,7 @@ _WK: Dict[str, Any] = {}
 
 def _worker_init(tokenizer_name: str) -> None:
     sys.path.insert(0, str(REPO_ROOT / "src"))
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, _formatter = build_augmented_tokenizer(
         tokenizer_name=tokenizer_name, format_mode="structured", verbose=False
@@ -104,8 +104,8 @@ def _wp_record(seed: int, doc_idx: int):
     """Build + certify one wp IR problem. Returns (record, alt|None, reject_reasons)."""
     import random
 
-    from olympiad_data.generators.word_problems import build_ir_problem
-    from olympiad_data.ir.validators import certify_ir
+    from mmc.generators.word_problems import build_ir_problem
+    from mmc.ir.validators import certify_ir
 
     rng = random.Random(_mix_seed(seed, "wp_ir", doc_idx, 1))
     surf = build_ir_problem(rng, f"wp_ir/{doc_idx}")
@@ -128,7 +128,7 @@ def _wp_record(seed: int, doc_idx: int):
 
 
 def _docs_for(record, alt, answer_only: bool, selected_views: tuple[str, ...]):
-    from olympiad_data.ir.views import render_answer_only_views, render_views
+    from mmc.ir.views import render_answer_only_views, render_views
 
     if answer_only:
         docs = render_answer_only_views(record, alt_record=alt)
@@ -167,8 +167,8 @@ def _gen_chunk(item: Tuple) -> Dict[str, Any]:
             if record is not None:
                 records.append((record, alt))
     else:  # gsm8k jsonl slice
-        from olympiad_data.ir.serialize import record_from_dict
-        from olympiad_data.ir.validators import certify_ir
+        from mmc.ir.serialize import record_from_dict
+        from mmc.ir.validators import certify_ir
 
         with open(jsonl_path) as f:
             lines = f.readlines()[start : start + count]
@@ -396,7 +396,7 @@ def main() -> int:
     # ── Eval holdout (natural view; DISJOINT from the shard) ────────────────
     holdout_path = out_dir.parent / "eval_holdout.jsonl"
     holdout_n = 0
-    from olympiad_data.ir.views import ViewKind, render_view
+    from mmc.ir.views import ViewKind, render_view
 
     with open(holdout_path, "w") as f:
         if args.source == "wp":
@@ -412,8 +412,8 @@ def main() -> int:
                 }) + "\n")
                 holdout_n += 1
         elif args.holdout_jsonl:
-            from olympiad_data.ir.serialize import record_from_dict
-            from olympiad_data.ir.validators import certify_ir
+            from mmc.ir.serialize import record_from_dict
+            from mmc.ir.validators import certify_ir
 
             with open(args.holdout_jsonl) as src:
                 for line in src:

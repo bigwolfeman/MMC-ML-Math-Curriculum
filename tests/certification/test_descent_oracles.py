@@ -7,9 +7,9 @@ wrong case is theater.
 
 from __future__ import annotations
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ReasoningStep
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ReasoningStep
 
 
 def _problem(
@@ -58,7 +58,7 @@ def test_descent_wf_recomputes_mu_on_concrete_states():
         stage="26.9",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "descent_wf")
     assert check.status.value == "verified", check.details
@@ -76,7 +76,7 @@ def test_descent_wf_refutes_self_reported_measure_lie():
         stage="26.9",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "descent_wf")
     assert check.status.value == "refuted"
@@ -94,7 +94,7 @@ def test_descent_wf_refutes_non_decreasing_measure():
         stage="26.9",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "descent_wf")
     assert check.status.value == "refuted"
@@ -118,7 +118,7 @@ def test_descent_wf_symbolic_chain_reports_unknown_not_verified():
         stage="26.9",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "descent_wf")
     assert check.status.value == "unknown"
@@ -155,7 +155,7 @@ def test_descent_wf_leaf_binding_certifies_c2():
         stage="26.14",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     wf_check = _check(report, "descent_wf")
     assert wf_check.status.value == "verified"
@@ -176,7 +176,7 @@ def test_descent_wf_assembly_with_bad_measure_is_rejected():
     )
     problem = _problem(steps=steps, answer="proof leaf assembled", stage="26.14")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "descent_wf").status.value == "refuted"
     assert not report.accepted
@@ -198,7 +198,7 @@ def test_least_element_recomputed_over_explicit_set():
         numeric_answer=7.0,
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "least_element").status.value == "verified"
     assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
@@ -219,7 +219,7 @@ def test_least_element_refutes_wrong_minimum():
         numeric_answer=12.0,
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "least_element")
     assert check.status.value == "refuted"
@@ -252,7 +252,7 @@ def test_invariant_unreachability_recomputed_exactly():
         stage="26.6",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "invariant_preserved")
     assert check.status.value == "verified"
@@ -271,7 +271,7 @@ def test_invariant_refutes_wrong_reachability_claim():
         stage="26.6",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "invariant_preserved")
     assert check.status.value == "refuted"
@@ -288,7 +288,7 @@ def test_invariant_refutes_false_divisibility_unreachability():
         stage="26.6",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "invariant_preserved").status.value == "refuted"
     assert not report.accepted
@@ -333,7 +333,7 @@ def test_induction_skeleton_certifies_general_step_identity():
         stage="26.2",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "verified", check.details
@@ -367,7 +367,7 @@ def test_induction_skeleton_certifies_product_family():
     )
     problem = _problem(steps=steps, answer="induction skeleton certified", stage="26.2")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "formal_induction_skeleton").status.value == "verified"
     assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
@@ -383,7 +383,7 @@ def test_induction_skeleton_refutes_non_identity_step():
         stage="26.2",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "refuted"
@@ -401,7 +401,7 @@ def test_induction_skeleton_refutes_wrong_closed_form_coefficient():
         stage="26.2",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert _check(report, "formal_induction_skeleton").status.value == "refuted"
     assert not report.accepted
@@ -417,7 +417,7 @@ def test_induction_skeleton_refutes_wrong_base_value():
         stage="26.2",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "refuted"
@@ -456,7 +456,7 @@ def test_divisibility_induction_certifies_via_residue_sweep():
         stage="26.3",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "verified", check.details
@@ -476,7 +476,7 @@ def test_divisibility_induction_refutes_non_divisible_step():
         stage="26.3",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "refuted"
@@ -494,7 +494,7 @@ def test_divisibility_induction_refutes_non_divisible_base():
         stage="26.3",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "refuted"
@@ -534,7 +534,7 @@ def test_structural_induction_certifies_full_constructor_coverage():
         stage="26.4",
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "verified", check.details
@@ -550,7 +550,7 @@ def test_structural_induction_refutes_missing_constructor_step():
     )
     problem = _problem(steps=steps, answer="structural coverage certified", stage="26.4")
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     check = _check(report, "formal_induction_skeleton")
     assert check.status.value == "refuted"
@@ -599,7 +599,7 @@ _STRONG = (
 
 
 def _cert(steps, stage, answer):
-    return build_certification_report(_problem(steps=steps, answer=answer, stage=stage), policy="olympiad_certified")
+    return build_certification_report(_problem(steps=steps, answer=answer, stage=stage), policy="curriculum_certified")
 
 
 def _swap(steps, old, new):

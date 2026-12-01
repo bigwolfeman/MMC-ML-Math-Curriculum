@@ -2,7 +2,7 @@
 
     ./.venv/bin/python scripts/trace_design/pool_rule_census.py <pool dir> [--json OUT]
 
-It calls the rule functions of `olympiad_data.tool_records.pool_rules`, so a census and the rule cannot differ.
+It calls the rule functions of `mmc.tool_records.pool_rules`, so a census and the rule cannot differ.
 Tables (Markdown, stdout):
 
 * removal: rows per band, and the rows `over_model_context` and `duplicate_row` take (the always-on rules), the
@@ -24,8 +24,8 @@ import json
 import sys
 from pathlib import Path
 
-from olympiad_data.tool_records import pool_rules as PR
-from olympiad_data.tool_records import trained_form as TF
+from mmc.tool_records import pool_rules as PR
+from mmc.tool_records import trained_form as TF
 
 BUDGETS = (768, 1024, 1536, 2048)
 CAPS = (2, 3, 5)

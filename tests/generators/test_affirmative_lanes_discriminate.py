@@ -65,10 +65,10 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.abstract_algebra import groups as _groups
-from olympiad_data.generators.abstract_algebra import rings as _rings
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.abstract_algebra import groups as _groups
+from mmc.generators.abstract_algebra import rings as _rings
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 600
 

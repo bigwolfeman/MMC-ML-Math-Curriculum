@@ -19,9 +19,9 @@ Post-training of Qwen2.5-Math-1.5B. Reported AIME24 80.3, AIME25 74.4, MATH500 9
 
 Weights, tokenizer, evaluation harness. No training data, no probe sets, no training code, no λ, no teacher name. The training run is not reproducible from the release.
 
-## Relation to Olympiad-AI
+## Relation to MMC
 
-- **Stage.** Their whole loop elicits latent ability from a base that already scores 58.5 on MATH500. Our seed has no latent ability to elicit. Nothing in their SFT applies to the seed curriculum. Their RL mechanisms apply after growth, in `src/olympiad_data/rl/`.
+- **Stage.** Their whole loop elicits latent ability from a base that already scores 58.5 on MATH500. Our seed has no latent ability to elicit. Nothing in their SFT applies to the seed curriculum. Their RL mechanisms apply after growth, in `src/mmc/rl/`.
 - **Diversity is not a contradiction with R01.** Their diversity is multiple solutions per problem, produced by a teacher. R01 forbids exactly that inside supervised training and R04 asks for diversity across setups. Their SFT is our RL. The only door for a per-problem solution spectrum in our corpus is D05, canonicalizing RL-found alternatives, and their result is weak evidence that door is worth building; it is not evidence that a model can bootstrap its own spectrum without a teacher.
 - **Copy into the RL spec (E09).** The MGPO advantage weight, about ten lines on top of the existing clipped policy loss, using per-prompt rollout accuracy the rollout graph already has. Also the 3B pre-filter that drops prompts at accuracy 0 or 1 at the phase's starting checkpoint. Both are curriculum-by-difficulty in RL form, which is the SNR argument applied to policy gradient.
 - **Do not copy.** Any distillation (no teacher, and R13 forbids public datasets as corpus). Regex answer extraction as the verifier; our typed comparator and the Lean kernel check are stronger. Length-shaping rewards before correctness is solid.

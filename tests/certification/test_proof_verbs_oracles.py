@@ -6,7 +6,7 @@ answer string, never from re-deriving the answer out of the rendered trace
 text. This suite proves that two ways:
 
 1. Certification passes across many seeds through the real
-   ``build_certification_report`` pipeline (policy ``olympiad_certified``,
+   ``build_certification_report`` pipeline (policy ``curriculum_certified``,
    required level C2).
 2. A deliberately corrupted answer REFUTES -- proof the oracle is a real
    recomputation and not decorative theater.
@@ -16,9 +16,9 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 STAGES = {
     "34.13": "forall_residue_image_34_13",
@@ -55,7 +55,7 @@ class TestCertifiesAcrossSeeds:
             generator = GeneratorRegistry.get(name)
             for seed in range(80):
                 problem = generator.generate(_rng=random.Random(seed))
-                report = build_certification_report(problem, policy="olympiad_certified")
+                report = build_certification_report(problem, policy="curriculum_certified")
                 assert report.accepted, (stage, seed, problem.answer, report.checks)
                 assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF, (
                     stage, seed, report.achieved_level,
@@ -71,7 +71,7 @@ class TestOracleRefutesCorruption:
             generator = GeneratorRegistry.get(name)
             problem = generator.generate(_rng=random.Random(1))
             corrupted = replace(problem, answer=str(problem.answer) + "_WRONG")
-            report = build_certification_report(corrupted, policy="olympiad_certified")
+            report = build_certification_report(corrupted, policy="curriculum_certified")
             assert not report.accepted, f"{stage}: corrupted answer was NOT refuted"
             assert _FAMILY_CHECK_ID[stage] in [c.id for c in report.checks]
             assert "refuted" in _statuses(report, _FAMILY_CHECK_ID[stage])
@@ -91,7 +91,7 @@ class TestOracleRefutesCorruption:
             json.dumps(raw, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).decode("ascii")
         tampered = replace(problem, cert_payload=payload)
-        report = build_certification_report(tampered, policy="olympiad_certified")
+        report = build_certification_report(tampered, policy="curriculum_certified")
         assert not report.accepted
 
     def test_valuation_parity_refutes_an_even_valuation(self):
@@ -109,7 +109,7 @@ class TestOracleRefutesCorruption:
             json.dumps(raw, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).decode("ascii")
         tampered = replace(problem, cert_payload=payload, answer="4")
-        report = build_certification_report(tampered, policy="olympiad_certified")
+        report = build_certification_report(tampered, policy="curriculum_certified")
         assert not report.accepted
 
     def test_qr_table_refutes_a_genuine_residue_claimed_as_target(self):
@@ -126,7 +126,7 @@ class TestOracleRefutesCorruption:
             json.dumps(raw, sort_keys=True, separators=(",", ":")).encode("utf-8")
         ).decode("ascii")
         tampered = replace(problem, cert_payload=payload)
-        report = build_certification_report(tampered, policy="olympiad_certified")
+        report = build_certification_report(tampered, policy="curriculum_certified")
         assert not report.accepted
 
 
@@ -140,8 +140,8 @@ class TestIndependentRecomputation:
         (j,m), not merely the one instance the trace happened to draw --
         this is the obligation `descent.py`'s own oracle does NOT check
         (doc 03 §2.6)."""
-        from olympiad_data.certification.oracles.proof_verbs import _certify_induction_strong
-        from olympiad_data.generators.base import Problem, Domain
+        from mmc.certification.oracles.proof_verbs import _certify_induction_strong
+        from mmc.generators.base import Problem, Domain
 
         # A forged data dict whose split-recurrence identity does NOT hold
         # for all (j,m) -- only the closed-form answer is "correct" by luck.
@@ -166,8 +166,8 @@ class TestIndependentRecomputation:
         (not the closed form) and cross-checks it against the closed form --
         a forged closed-form-only answer with no matching direct recursion
         must refute."""
-        from olympiad_data.certification.oracles.proof_verbs import _certify_induction_structural
-        from olympiad_data.generators.base import Problem, Domain
+        from mmc.certification.oracles.proof_verbs import _certify_induction_structural
+        from mmc.generators.base import Problem, Domain
 
         tree = ("node", "leaf", ("node", "leaf", "leaf"))  # 3 leaves
         b, c = 2, 3

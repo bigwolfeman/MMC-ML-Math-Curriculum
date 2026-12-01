@@ -5,7 +5,7 @@ This document explains the problem generator system: folder structure, how gener
 ## Folder Structure
 
 ```
-src/olympiad_data/generators/
+src/mmc/generators/
 ├── __init__.py              # Imports all subpackages to trigger registration
 ├── base.py                  # ProblemGenerator ABC, Problem & ReasoningStep dataclasses
 ├── registry.py              # GeneratorRegistry (decorator-based registration)
@@ -124,7 +124,7 @@ class Problem:
 All generators register themselves via decorator at import time:
 
 ```python
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 @GeneratorRegistry.register("my_generator_name")
 class MyGenerator(ProblemGenerator):
@@ -141,8 +141,8 @@ The registry provides lookup by:
 
 When `generators/__init__.py` is imported, it imports each subpackage:
 ```python
-from olympiad_data.generators import arithmetic   # triggers arithmetic/__init__.py
-from olympiad_data.generators import fractions     # triggers fractions/__init__.py
+from mmc.generators import arithmetic   # triggers arithmetic/__init__.py
+from mmc.generators import fractions     # triggers fractions/__init__.py
 # ... etc
 ```
 
@@ -302,10 +302,10 @@ For arithmetic (binary operations), extend `BinaryOpGenerator`:
 ```python
 # arithmetic/my_operation_v2.py
 
-from olympiad_data.generators.arithmetic.binary_op import BinaryOpGenerator
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.config.arithmetic_stages.other import MY_NEW_CONFIG
-from olympiad_data.generators.reasoning.arithmetic import MyStrategy
+from mmc.generators.arithmetic.binary_op import BinaryOpGenerator
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.config.arithmetic_stages.other import MY_NEW_CONFIG
+from mmc.generators.reasoning.arithmetic import MyStrategy
 
 @GeneratorRegistry.register("my_operation_v2")
 class MyOperationGenerator(BinaryOpGenerator):
@@ -335,7 +335,7 @@ For non-binary operations (fractions, algebra, etc.), extend `ProblemGenerator` 
 
 ### Step 4: Register the Substage
 
-Add your substage to `src/olympiad_data/curriculum/stages.py` in `SUBSTAGE_CONFIGS`:
+Add your substage to `src/mmc/curriculum/stages.py` in `SUBSTAGE_CONFIGS`:
 
 ```python
 "2.99": SubStageConfig(
@@ -367,7 +367,7 @@ from . import my_operation_v2  # noqa: F401
 ```python
 import sys
 sys.path.insert(0, 'src')
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 # Verify registration
 gen = GeneratorRegistry.get('my_operation_v2')

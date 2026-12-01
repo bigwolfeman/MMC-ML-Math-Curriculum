@@ -21,7 +21,7 @@ sampling:
   mixture_samples_per_generator: 48   # unforced lane (problem_type=None) per generator
   certify: true
   use_z3: true                        # z3 4.16 is available; disable for a faster shape-only pass
-  certify_policy: olympiad_certified
+  certify_policy: curriculum_certified
   certify_samples_per_surface: 6      # deterministic subsample certified per surface
 
 detectors:

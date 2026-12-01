@@ -19,11 +19,11 @@ run something, I say so.
 
 | Thing | File |
 |---|---|
-| 26.2 `_build_26_2` | `src/olympiad_data/generators/proof_machinery_descent_geo.py:237` |
-| 26.3 `_build_26_3` | `src/olympiad_data/generators/proof_machinery_descent_geo.py:296` |
-| **26.4 `_build_26_4`** | **`src/olympiad_data/generators/proof_machinery_b3a.py:946`** — NOT in the descent_geo file, whose module docstring (line 25) still says *"Skipped by design: 26.4 … its verifier op was never built"*. That comment is stale; 26.4 exists and certifies. |
-| Certifying oracle | `src/olympiad_data/certification/oracles/descent.py:326` `_induction_checks`, dispatching to `_induction_closed_form` (:475), `_induction_divisibility` (:473), `_induction_structural` |
-| Canonical DSL | `src/olympiad_data/generators/trace_dsl.py` |
+| 26.2 `_build_26_2` | `src/mmc/generators/proof_machinery_descent_geo.py:237` |
+| 26.3 `_build_26_3` | `src/mmc/generators/proof_machinery_descent_geo.py:296` |
+| **26.4 `_build_26_4`** | **`src/mmc/generators/proof_machinery_b3a.py:946`** — NOT in the descent_geo file, whose module docstring (line 25) still says *"Skipped by design: 26.4 … its verifier op was never built"*. That comment is stale; 26.4 exists and certifies. |
+| Certifying oracle | `src/mmc/certification/oracles/descent.py:326` `_induction_checks`, dispatching to `_induction_closed_form` (:475), `_induction_divisibility` (:473), `_induction_structural` |
+| Canonical DSL | `src/mmc/generators/trace_dsl.py` |
 
 **Band 26 does not use `trace_dsl.Trace` at all.** Both generator files emit raw
 `_step(content, operation)` strings. `recognize:`, `claim:`, `rewrite:`,
@@ -91,7 +91,7 @@ So `check: induction leaf=L_ind ✓` certifies identically and saves ~45 tokens 
 trace, with mutation sensitivity intact. **Caveat I did not verify:** I grepped
 the 20 `startswith("check:")` sites in `src/`; none outside `descent.py:350`
 reads `check: induction` fields. I did **not** audit `scripts/`, the RL gates in
-`src/olympiad_data/rl/`, or the audit harnesses for consumers that regex the
+`src/mmc/rl/`, or the audit harnesses for consumers that regex the
 check line's payload. That audit is a prerequisite before this saving is banked.
 
 ---
@@ -116,7 +116,7 @@ of `claim:` followed by a guess between `B1`/`IH`/`ST`. This is contract-positiv
 under the pretraining rule "the question fixes the procedure".
 
 It is also an RL requirement. `proof_partial_credit` is a live reward route
-(`src/olympiad_data/rl/reward_routes.py`); partial credit over a proof needs to
+(`src/mmc/rl/reward_routes.py`); partial credit over a proof needs to
 know which step discharged which obligation. `claim: IH` is not a machine-legible
 answer to that question; `ind_hyp:` is.
 
@@ -729,7 +729,7 @@ design doc and the band is frozen.
    The maintainer's go-ahead, and 26.x is behind the 32.5 rollback target.
 2. **The minimal `check:` line is only *partly* cleared.** I verified the
    `descent.py` oracle and grepped `src/`. I did **not** audit `scripts/`, the
-   RL gates under `src/olympiad_data/rl/`, or the audit harnesses for consumers
+   RL gates under `src/mmc/rl/`, or the audit harnesses for consumers
    that parse `check:` payload fields. If any of them do, the 45-token saving
    disappears and 26.3 goes over the ceiling.
 3. **26.3 has 8 tokens of headroom and no spin measurement.** This is the

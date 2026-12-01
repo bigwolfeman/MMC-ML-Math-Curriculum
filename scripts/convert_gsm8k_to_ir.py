@@ -29,10 +29,10 @@ _SRC = os.path.join(os.path.dirname(__file__), "..", "src")
 if _SRC not in sys.path:
     sys.path.insert(0, os.path.abspath(_SRC))
 
-from olympiad_data.ir import certify_ir  # noqa: E402
-from olympiad_data.ir.convert_gsm8k import GSM8KConversionError, gsm8k_to_ir  # noqa: E402
-from olympiad_data.ir.serialize import record_to_dict  # noqa: E402
-from olympiad_data.ir.split import assign_split, base_problem_key, dag_shape_key  # noqa: E402
+from mmc.ir import certify_ir  # noqa: E402
+from mmc.ir.convert_gsm8k import GSM8KConversionError, gsm8k_to_ir  # noqa: E402
+from mmc.ir.serialize import record_to_dict  # noqa: E402
+from mmc.ir.split import assign_split, base_problem_key, dag_shape_key  # noqa: E402
 
 _CACHE = os.path.join(
     os.environ.get("HF_DATASETS_CACHE", os.path.expanduser("~/.cache/huggingface/datasets")),

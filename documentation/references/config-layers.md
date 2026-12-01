@@ -9,7 +9,7 @@ flowchart TB
   Gen[GeneratorV2_StageConfig]
   Model[ModelConfig_YAML]
 
-  Run -->|"which stages, when, completion"| Train[train_olympiad]
+  Run -->|"which stages, when, completion"| Train[train_mmc]
   Curr -->|"domain metadata, mastery"| Mixer[CurriculumSampler]
   Gen -->|"operand shapes, strategies"| Registry[GeneratorRegistry]
   Model -->|"hidden_size, vocab"| Train
@@ -22,7 +22,7 @@ flowchart TB
 | **Run** | `configs/runs/*.yaml` | Stage order, completion criteria, checkpoint timing, batch/LR overrides | `stage2_full.yaml` sequences `"2.1"`, `"2.2"`, … |
 | **Curriculum stage** | `curriculum/stages.py` | Domains, step bounds, mastery thresholds, word-problem ratios, digit limits | `StageConfig` for stage 2 substages |
 | **Generator V2** | `generators/config/types.py`, `generators/config/*_stages/` | `OperandShape`, `ShapeMatrix`, difficulty tiers, `reasoning_strategy`, `problem_type` | `ADDITION_2A_CONFIG` in `arithmetic_stages/addition.py` |
-| **Model** | `configs/olympiad_120m.yaml` | Architecture hyperparameters (black box for this doc set) | Hidden size, layers, attention |
+| **Model** | `configs/mmc_120m.yaml` | Architecture hyperparameters (black box for this doc set) | Hidden size, layers, attention |
 
 Run and curriculum both mention "stage" but at different abstraction levels:
 
@@ -32,7 +32,7 @@ Run and curriculum both mention "stage" but at different abstraction levels:
 
 ## Run config schema
 
-`src/olympiad_data/runs/schema.py`:
+`src/mmc/runs/schema.py`:
 
 ```python
 RunConfig(
@@ -63,11 +63,11 @@ Deep dive: [docs/generator-architecture.md](../../docs/generator-architecture.md
 
 ## Model config
 
-Loaded by `train_olympiad.py` from `--config configs/olympiad_120m.yaml`. Does not affect trace shape or generator selection.
+Loaded by `train_mmc.py` from `--config configs/mmc_120m.yaml`. Does not affect trace shape or generator selection.
 
 ## Hydra bridge
 
-Optional Hydra entry (`--hydra`) flattens run + model via `olympiad_data/training/hydra_runtime.py`. Same underlying `RunConfig` / training dict.
+Optional Hydra entry (`--hydra`) flattens run + model via `mmc/training/hydra_runtime.py`. Same underlying `RunConfig` / training dict.
 
 ## Related
 

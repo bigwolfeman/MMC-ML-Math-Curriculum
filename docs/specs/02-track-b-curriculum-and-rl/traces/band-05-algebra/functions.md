@@ -20,7 +20,7 @@ not what blocks them.
 
 ## 1. Substages covered
 
-The band-5 substages of `src/olympiad_data/generators/algebra/functions.py`.
+The band-5 substages of `src/mmc/generators/algebra/functions.py`.
 The module's band-6 substages (6.14.x) belong to another family file; this file
 declares `stages:` (STYLE.md §8.3, L77).
 

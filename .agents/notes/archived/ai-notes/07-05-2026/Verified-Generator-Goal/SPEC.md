@@ -15,19 +15,19 @@ Solvers are generation/certification tools only. Do not use Z3, Lean, or proof s
 
 The repo already has the correct foundation:
 
-- `src/olympiad_data/traces/tools/obligations.py`
+- `src/mmc/traces/tools/obligations.py`
   - Defines `VerificationObligation`, `VerificationResult`, and `VerificationStatus`.
   - Existing obligation families include CRT compatibility, simple graph degree, modular branch exhaustiveness, and finite function table consistency.
-- `src/olympiad_data/traces/tools/z3_backend.py`
+- `src/mmc/traces/tools/z3_backend.py`
   - Lazily imports Z3 and returns `UNAVAILABLE` if it is absent.
   - Existing backend is appropriate to extend, but `unknown` or unavailable must never be treated as certified.
-- `src/olympiad_data/certification/artifact_builder.py`
+- `src/mmc/certification/artifact_builder.py`
   - Builds and verifies Z3 artifacts and Lean artifacts.
   - Real Lean artifacts execute `lean` or `lake env lean`; nonzero exit is a real failure.
-- `src/olympiad_data/certification/formal_artifacts.py`
+- `src/mmc/certification/formal_artifacts.py`
   - Validates formal artifacts fail-closed.
   - Promotes to `C4_KERNEL_CHECKED` only when artifact hashes, fingerprints, status, and tool metadata match.
-- `src/olympiad_data/generators/formal_bridge.py`
+- `src/mmc/generators/formal_bridge.py`
   - Stage 29 already consumes prechecked formal artifacts and emits compact `formal_artifact:` trace lines.
   - This should be reused as the C4 pattern, not replaced.
 
@@ -211,7 +211,7 @@ Verification:
 
 ## Z3 Work Package
 
-Extend `src/olympiad_data/traces/tools/obligations.py` and `z3_backend.py` with real obligation constructors and tests.
+Extend `src/mmc/traces/tools/obligations.py` and `z3_backend.py` with real obligation constructors and tests.
 
 Required obligation families:
 
@@ -254,14 +254,14 @@ Lean should be used for curated proof leaves and formal bridge artifacts, not fo
 
 Implementation shape:
 
-1. Keep using `src/olympiad_data/certification/artifact_builder.py`.
+1. Keep using `src/mmc/certification/artifact_builder.py`.
 2. Add or extend a checked artifact fixture directory if needed.
 3. Generate Lean source for a small curated theorem/template instance.
 4. Run Lean through the artifact builder with PATH fixed:
 
 ```bash
-PATH="$HOME/.elan/bin:$PATH" .venv/bin/python -m olympiad_data.certification.artifact_builder build-lean ...
-PATH="$HOME/.elan/bin:$PATH" .venv/bin/python -m olympiad_data.certification.artifact_builder verify ...
+PATH="$HOME/.elan/bin:$PATH" .venv/bin/python -m mmc.certification.artifact_builder build-lean ...
+PATH="$HOME/.elan/bin:$PATH" .venv/bin/python -m mmc.certification.artifact_builder verify ...
 ```
 
 5. Bind artifacts to problem fingerprints and proof source hashes.
@@ -345,7 +345,7 @@ Do not call the goal complete until these checks have been run and reported with
 Required static and focused gates:
 
 ```bash
-.venv/bin/python -m compileall -q src/olympiad_data tests
+.venv/bin/python -m compileall -q src/mmc tests
 .venv/bin/python -m pytest -q tests/traces/test_z3_backend.py
 PATH="$HOME/.elan/bin:$PATH" .venv/bin/python -m pytest -q tests/certification/test_formal_artifacts.py tests/generators/test_stage29_formal_bridge.py
 .venv/bin/python -m pytest -q tests/generators/test_new_generators.py

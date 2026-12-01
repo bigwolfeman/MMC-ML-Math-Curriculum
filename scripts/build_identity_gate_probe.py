@@ -43,12 +43,12 @@ def main() -> int:
     parser.add_argument("--n", type=int, default=N_PROMPTS)
     args = parser.parse_args()
 
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.record_format import MODE_THINK_BOXED, RecordFormatConfig
-    from olympiad_data.datasets.sample_draw import draw_sample
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.language import create_spinner
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.record_format import MODE_THINK_BOXED, RecordFormatConfig
+    from mmc.datasets.sample_draw import draw_sample
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.language import create_spinner
 
     stages = sorted(
         (s for s in GeneratorRegistry.list_stages() if isinstance(s, str) and s.replace(".", "").isdigit() and "." in s),

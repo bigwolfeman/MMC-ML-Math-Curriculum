@@ -17,9 +17,9 @@ import pytest
 import torch
 
 import _tool_variant_fixtures as fx
-from olympiad_data.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
-from olympiad_data.datasets.tool_variants import ToolRecordPool, admitted_stage_split, is_heldout_row
-from olympiad_data.runs.schema import StageMix
+from mmc.datasets.curriculum_sampler import CurriculumSampler, SamplerConfig
+from mmc.datasets.tool_variants import ToolRecordPool, admitted_stage_split, is_heldout_row
+from mmc.runs.schema import StageMix
 
 EOS_ID = 0
 MODULUS = 3
@@ -233,8 +233,8 @@ def test_heldout_batch_refuses_a_tool_stage_with_no_heldout_row(pool, tmp_path):
 def test_lookback_reviews_only_stages_the_run_scheduled_earlier():
     """At 10.1 the registry walk offers the band-8/9 siblings; a run that
     never schedules them (or schedules them later) must not review them."""
-    from olympiad_data.datasets.curriculum_sampler import _get_previous_stages
-    from olympiad_data.curriculum.stages import SIBLING_STAGE_IDS
+    from mmc.datasets.curriculum_sampler import _get_previous_stages
+    from mmc.curriculum.stages import SIBLING_STAGE_IDS
 
     registry_prev = [str(s) for s in _get_previous_stages("10.1")]
     siblings = [s for s in registry_prev if s in SIBLING_STAGE_IDS]

@@ -30,13 +30,13 @@ from pathlib import Path
 import pytest
 import yaml
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.curriculum.schedule_compose import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.curriculum.schedule_compose import (
     RestrictionError,
     compose_schedule_fragments,
     real_sample_stages,
 )
-from olympiad_data.training.hydra_runtime import resolve_restrict_to
+from mmc.training.hydra_runtime import resolve_restrict_to
 
 CONFIG_ROOT = Path(__file__).resolve().parents[2] / "configs"
 BASELINE = CONFIG_ROOT / "curriculum/stage1_joint_then_full_warmup_all.yaml"

@@ -148,7 +148,7 @@ atoms:
     covered_by: []
     evidence: >
       No `cauchy` or metric-space `complete` hit anywhere in
-      src/olympiad_data/generators/ (checked; only ODE/series "converges"
+      src/mmc/generators/ (checked; only ODE/series "converges"
       hits, see sm.metric.convergence_sequences).
     notes: >
       Prerequisite for sm.cont.contraction_banach_fixed_point below;
@@ -409,7 +409,7 @@ atoms:
     covered_by: []
     evidence: >
       No "contraction" or "banach" hit anywhere in
-      src/olympiad_data/generators/ (grepped exhaustively). Band 76's
+      src/mmc/generators/ (grepped exhaustively). Band 76's
       "Recurrence Fixed Points" (76.3, `affine_recurrence_solution`,
       verified_goal_breadth_c2.py:766-798) computes the fixed point of an
       AFFINE recurrence x_(n+1)=αx_n+β directly in closed form

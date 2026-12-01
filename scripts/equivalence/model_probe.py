@@ -159,7 +159,7 @@ def _forward_and_record(
 
     logits_bytes = logits.float().cpu().numpy().tobytes()
     record = {
-        "schema": "olympiad-equivalence/probe/1",
+        "schema": "mmc-equivalence/probe/1",
         "label": label,
         "bundle": source,
         "device": device,
@@ -192,7 +192,7 @@ def _forward_and_record(
 def _load_state_dict_via(checkpoint_path: Path, via: str, model_cfg: dict[str, Any], device: str):
     """Return (state_dict, global_step) as the named production loader yields it."""
     if via == "rl_adapter":
-        from olympiad_data.rl.model_adapter import _torch_load_checkpoint, _extract_state_dict
+        from mmc.rl.model_adapter import _torch_load_checkpoint, _extract_state_dict
 
         checkpoint = _torch_load_checkpoint(checkpoint_path)
         state_dict = dict(_extract_state_dict(checkpoint, state_key="generator_state_dict"))
@@ -205,7 +205,7 @@ def _load_state_dict_via(checkpoint_path: Path, via: str, model_cfg: dict[str, A
     # load_checkpoint fill it, and read the weights back out.
     import torch as _torch
     from models import ModelRegistry
-    from olympiad_data.training.teacher_forcing import (
+    from mmc.training.teacher_forcing import (
         TeacherForcingConfig,
         TeacherForcingTrainer,
     )
@@ -240,7 +240,7 @@ def probe_checkpoint(
         reference = torch.load(bundle_path, map_location="cpu", weights_only=True)
         model_cfg: dict[str, Any] = reference["model_cfg"]
     else:
-        from olympiad_data.training.teacher_forcing import TeacherForcingConfig
+        from mmc.training.teacher_forcing import TeacherForcingConfig
 
         torch.serialization.add_safe_globals([TeacherForcingConfig])
         head = torch.load(checkpoint_path, map_location="cpu", weights_only=True)

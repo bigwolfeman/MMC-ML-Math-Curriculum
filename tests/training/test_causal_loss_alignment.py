@@ -2,7 +2,7 @@ import torch
 import torch.nn.functional as F
 from types import SimpleNamespace
 
-from olympiad_data.training.teacher_forcing import (
+from mmc.training.teacher_forcing import (
     TeacherForcingTrainer,
     align_causal_labels,
 )

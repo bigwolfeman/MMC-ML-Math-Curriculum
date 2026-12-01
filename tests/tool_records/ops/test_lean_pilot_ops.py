@@ -16,10 +16,10 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.core.record_format import lean_answer_marks
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
+from mmc.core.record_format import lean_answer_marks
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
 
 INJ = r"""stage: 14.3
 lane: injective_collapse

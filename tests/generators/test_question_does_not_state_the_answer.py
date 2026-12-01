@@ -30,7 +30,7 @@ import re
 
 import pytest
 
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 120
 
@@ -52,7 +52,7 @@ INHERENT = {
 
 
 def _band_stages() -> list[str]:
-    import olympiad_data.generators  # noqa: F401  registers every generator
+    import mmc.generators  # noqa: F401  registers every generator
 
     return sorted(
         (

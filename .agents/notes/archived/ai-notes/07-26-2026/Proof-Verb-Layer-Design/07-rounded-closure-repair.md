@@ -11,7 +11,7 @@ branches inside `rounded_closure.py` itself (e.g. `_build_fe_data`'s
 `stage == "46.1"` etc.) are **dead code** for these 14 — unreachable, since
 `_bandc.build()` always wins when it returns non-`None`. The real
 `q_core/surface/answer/data/steps_fn` for all 14 live in
-`src/olympiad_data/generators/rounded_closure_bandc.py`'s `_b_41_1.._b_56_6`
+`src/mmc/generators/rounded_closure_bandc.py`'s `_b_41_1.._b_56_6`
 functions. Editing only `rounded_closure.py` would have been theater (the
 code there never executes). Logged to vlt (`proof-verb-design/19`) before
 proceeding. Verified no concurrent agent in this dispatch claims
@@ -98,7 +98,7 @@ verbatim copy: `2·2 mod 3 = 1 ≠ 2`). Post-fix: **`P(a or b ∈ {0,1}) =
    = 18%. All under the 50% bar. Script:
    `/tmp/.../scratchpad/shallow_scan.py` (scratchpad, not committed).
 5. **Certification**: `build_certification_report(..., policy=
-   "olympiad_certified", use_z3=False)` over 300 seeds/stage, all 14 →
+   "curriculum_certified", use_z3=False)` over 300 seeds/stage, all 14 →
    `not_accepted=0, below_c2=0`.
 6. **Oracle independence / mutation test**: tampered `answer` (+1 or
    "WRONG") on a real 56.1/56.4 problem → oracle correctly returns

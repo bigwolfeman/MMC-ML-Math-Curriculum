@@ -13,14 +13,14 @@ Import-check method for every row below: `grep -rn <pattern> --include='*.py'
 --exclude-dir=.git --exclude-dir=wandb --exclude-dir=.ruff_cache
 --exclude-dir=.pytest_cache .` run from the repo root, then hand-filtered to
 drop self-matches and comments. `sys.path.insert(0, str(Path(__file__).parent))`
-in `train_olympiad.py` puts `src/` on the path, so imports in this repo are
+in `train_mmc.py` puts `src/` on the path, so imports in this repo are
 written relative to `src/` (e.g. `from titans_core.opt import ...`), not
 `from src.titans_core...`. The two `tests/` files that do use the `src.`
 prefix are noted where they occur.
 
-Core set, as given in the task: `src/olympiad_data/{generators,curriculum,
+Core set, as given in the task: `src/mmc/{generators,curriculum,
 datasets,certification,ir,rl}`, `src/growth`, `src/models/{morph_seed,
-blueberry}`, `src/train_olympiad.py`, `src/train_with_run_config.py`,
+blueberry}`, `src/train_mmc.py`, `src/train_with_run_config.py`,
 `configs/`.
 
 ---
@@ -29,36 +29,36 @@ blueberry}`, `src/train_olympiad.py`, `src/train_with_run_config.py`,
 
 | Path | Exists | Files | LOC | Imported by CORE | Imported by other delete-list | Imported by tests |
 |---|---|---|---|---|---|---|
-| `src/titans_core/opt/lagrangian_optimizer.py` | yes | 1 | 450 | **YES — `train_olympiad.py:3576`** (lazy, inside a function, gated by a CLI flag) | `src/models/titans_core/opt/` duplicate | no |
+| `src/titans_core/opt/lagrangian_optimizer.py` | yes | 1 | 450 | **YES — `train_mmc.py:3576`** (lazy, inside a function, gated by a CLI flag) | `src/models/titans_core/opt/` duplicate | no |
 | `src/models/titans_core/opt/lagrangian_optimizer.py` | yes | 1 | 450 | no direct hit | duplicate of the above, byte-identical size | no |
 | `documentation/lagrangian-optimizer.md` | yes | — | 177 | n/a (doc) | n/a | n/a |
 | `src/titans_core/opt/snell_optimizer.py` | yes | 1 | 812 | no | no | no |
 | `src/titans_core/opt/snell_optimizer_v11.py` | yes | 1 | 742 | no | no | no |
 | `src/titans_core/opt/snell_components/` | yes | 8 | 941 | no | no | no |
-| `src/titans_core/opt/trust_optimizer.py` | yes | 1 | 648 | **YES — `train_olympiad.py:3617`** (lazy, gated) | `src/models/titans_core/opt/` duplicate | no |
+| `src/titans_core/opt/trust_optimizer.py` | yes | 1 | 648 | **YES — `train_mmc.py:3617`** (lazy, gated) | `src/models/titans_core/opt/` duplicate | no |
 | `src/models/titans_core/opt/trust_optimizer.py` | yes | 1 | 648 | no direct hit | duplicate | no |
-| `src/titans_core/opt/deep_nested_optimizer.py` | yes | 1 | 2309 | **YES — `train_olympiad.py:3650,4111`** (lazy, gated) | `src/models/titans_core/opt/deep_nested_optimizer.py`, `src/training/optimizer_factory.py:22` (try/except-guarded) | `tests/standalone/test_spectral_metrics.py` (`from src.titans_core.opt.deep_nested_optimizer import DeepNestedOptimizer`) |
+| `src/titans_core/opt/deep_nested_optimizer.py` | yes | 1 | 2309 | **YES — `train_mmc.py:3650,4111`** (lazy, gated) | `src/models/titans_core/opt/deep_nested_optimizer.py`, `src/training/optimizer_factory.py:22` (try/except-guarded) | `tests/standalone/test_spectral_metrics.py` (`from src.titans_core.opt.deep_nested_optimizer import DeepNestedOptimizer`) |
 | `src/titans_core/opt/nested_controller.py` | yes | 1 | 138 | no | probably imported internally by `deep_nested_optimizer.py` | no |
 | `src/titans_core/opt/dmgd.py` | yes | 1 | 336 | no | `src/models/titans_core/opt/dmgd.py` duplicate | no |
 | `src/models/titans_core/opt/dmgd.py` | yes | 1 | 336 | no | duplicate | no |
 | `src/titans_core/opt/continuum_optimizer.py` | yes | 1 | 490 | no | no | no |
 | `src/titans_core/opt/cms.py` | yes | 1 | 199 | no | no | no |
 | `src/titans_core/opt/meta_trainer.py` | yes | 1 | 352 | no | no | no |
-| `src/titans_core/opt/weight_spectral.py` | yes | 1 | 306 | **YES — `train_olympiad.py:3861`** (lazy, gated); also `src/training/shared/gradient_tools.py` (try/except-guarded, soft) | — | `tests/standalone/test_spectral_metrics.py` (`from src.titans_core.opt.hessian_spectral import ...` — actually imports the sibling `hessian_spectral`, see next row) |
+| `src/titans_core/opt/weight_spectral.py` | yes | 1 | 306 | **YES — `train_mmc.py:3861`** (lazy, gated); also `src/training/shared/gradient_tools.py` (try/except-guarded, soft) | — | `tests/standalone/test_spectral_metrics.py` (`from src.titans_core.opt.hessian_spectral import ...` — actually imports the sibling `hessian_spectral`, see next row) |
 | `src/titans_core/opt/hessian_spectral.py` | yes | 1 | 296 | no direct hit | — | `tests/standalone/test_spectral_metrics.py` |
-| `src/training/optimizer_factory.py` | yes | 1 | 319 | **is itself imported by `train_olympiad.py`** (core); its own titans_core imports (lines 22, 27, 32) are inside `try/except ImportError` — confirmed soft-coupled, matches the audit's "cleanup, don't delete" framing | — | not directly, exercised via training tests |
+| `src/training/optimizer_factory.py` | yes | 1 | 319 | **is itself imported by `train_mmc.py`** (core); its own titans_core imports (lines 22, 27, 32) are inside `try/except ImportError` — confirmed soft-coupled, matches the audit's "cleanup, don't delete" framing | — | not directly, exercised via training tests |
 
 **Verdict on Section 1:** the audit's file inventory is accurate (all 17 named
 files exist, LOC not previously quoted). **The "DELETE" verdict is wrong as
 written** for `lagrangian_optimizer.py`, `trust_optimizer.py`,
-`deep_nested_optimizer.py` and `weight_spectral.py` — `train_olympiad.py`
+`deep_nested_optimizer.py` and `weight_spectral.py` — `train_mmc.py`
 (core, explicitly in the preserve list) imports all four by name, lazily,
 inside CLI-flag-gated code paths (`--lagrangian-optimizer`,
 `--trust-optimizer`, the two `--use-deep-nested-optimizer` sites, and the
 spectral-diagnostics path). The audit's own Section 1.2 already prescribes
-removing these CLI flags from `train_olympiad.py` in the same change — so the
+removing these CLI flags from `train_mmc.py` in the same change — so the
 fix is not wrong, just incompletely stated as "delete the opt/ files" without
-naming that `train_olympiad.py` itself is the first blocking site.
+naming that `train_mmc.py` itself is the first blocking site.
 `snell_*`, `continuum_optimizer.py`, `cms.py`, `meta_trainer.py`, `dmgd.py`
 have no import from anywhere outside `titans_core`/its duplicate — those are
 clean deletes.
@@ -69,9 +69,9 @@ clean deletes.
 
 | Path | Exists | Files | LOC | Imported by CORE | Imported by other delete-list | Imported by tests |
 |---|---|---|---|---|---|---|
-| `src/titans_core/` | yes | 43 | 16,575 | **YES, hard, unconditional** — `train_olympiad.py:139-140` (`from titans_core.config import TitanMACConfig`, `from titans_core.models.titanmac import TitanMAC`, module top level, not lazy); `src/models/blueberry/blueberry_llm.py:22` and `blueberry_layers.py:21` (`from titans_core.blocks.norms import RMSNorm`, unconditional); `src/models/titanmac_wrapper.py:38-39`; `src/olympiad_data/training/model_factory.py:32-33` | `src/models/titans_core/` (full duplicate), `src/titans_jepa/` (blocks/attn), `long-term-memory-experiment/src/titanmac_ltm.py` | `tests/training/test_known_fix_regressions.py` (6 sites, `from titans_core.memory.neural_memory import NeuralMemory`), `tests/standalone/test_spectral_metrics.py` |
+| `src/titans_core/` | yes | 43 | 16,575 | **YES, hard, unconditional** — `train_mmc.py:139-140` (`from titans_core.config import TitanMACConfig`, `from titans_core.models.titanmac import TitanMAC`, module top level, not lazy); `src/models/blueberry/blueberry_llm.py:22` and `blueberry_layers.py:21` (`from titans_core.blocks.norms import RMSNorm`, unconditional); `src/models/titanmac_wrapper.py:38-39`; `src/mmc/training/model_factory.py:32-33` | `src/models/titans_core/` (full duplicate), `src/titans_jepa/` (blocks/attn), `long-term-memory-experiment/src/titanmac_ltm.py` | `tests/training/test_known_fix_regressions.py` (6 sites, `from titans_core.memory.neural_memory import NeuralMemory`), `tests/standalone/test_spectral_metrics.py` |
 | `src/models/titans_core/` | yes | 41 | 14,452 | no direct import found outside itself | duplicate of `src/titans_core/` | no |
-| `src/titans_jepa/` | yes | 21 | 8,002 | `src/models/__init__.py:53-58` — **guarded**, wrapped in `try/except ImportError`; `train_olympiad.py`'s use is also guarded (`load_jepa_components()`, try/except) | no | no |
+| `src/titans_jepa/` | yes | 21 | 8,002 | `src/models/__init__.py:53-58` — **guarded**, wrapped in `try/except ImportError`; `train_mmc.py`'s use is also guarded (`load_jepa_components()`, try/except) | no | no |
 | `long-term-memory-experiment/` | yes | 5 .py (23 tracked files total) | 2,171 | no | no | no |
 | `src/models/titanmac_wrapper.py` | yes | 1 | 323 | **YES, hard, unconditional** — `src/models/__init__.py:46` (`from .titanmac_wrapper import create_titanmac, TitanMACWrapper`, **not** guarded, unlike the titans_jepa and morph_seed imports three lines below it) | — | no |
 | `src/training/ar/memory_health.py` | yes | 1 | 86 | no | self-referential only (`src/training/ar/__init__.py:12`) | no |
@@ -84,11 +84,11 @@ clean deletes.
 | `src/training/curriculum/graduation.py` | yes | 1 (of 6 in dir) | 442 | no | contains the `model.neural_memory.reset_momentum()` call the audit names | no |
 | `src/training/ar/eval_metrics.py` | yes | 1 | 110 | no | — | no |
 | `src/training/ar/generation.py` | yes | 1 | 79 | no | — | no |
-| `configs/olympiad_120m.yaml` | yes | — | 223 | referenced 40x repo-wide — **this file itself is core config, not a delete target**; the audit only asks to remove 4 keys from it | — | — |
+| `configs/mmc_120m.yaml` | yes | — | 223 | referenced 40x repo-wide — **this file itself is core config, not a delete target**; the audit only asks to remove 4 keys from it | — | — |
 
 **Verdict on Section 2:** the directory/file inventory is accurate. **Four
 real BLOCKERS found, not disclosed by the audit as blockers** (see Blockers
-section below): `train_olympiad.py` cannot even be imported after deleting
+section below): `train_mmc.py` cannot even be imported after deleting
 `src/titans_core/`, and `src/models/__init__.py` cannot be imported after
 deleting either `src/titans_core/` (via `titanmac_wrapper.py`) or
 `src/models/mulberry/` — which cascades to breaking `ModelRegistry` for
@@ -102,9 +102,9 @@ its only production call site is already `try/except`-guarded.
 
 | Path | Exists | Files | LOC | Imported by CORE | Imported by other delete-list | Imported by tests |
 |---|---|---|---|---|---|---|
-| `src/olympiad_data/training/professor_forcing.py` | yes | 1 | 1,741 | **YES** — `src/olympiad_data/rl/model_adapter.py:305`, but inside `try/except (TypeError, ImportError)`, used only to register a class for `torch.serialization.safe_globals` on checkpoint load, with a working fallback. Soft coupling, not a hard blocker. | `src/olympiad_data/training/__init__.py:67`, `discriminator.py:41`, `model_factory.py` | 8 test files (`tests/training/conftest.py`, `conftest_pipeline.py`, `test_grading_termination.py`, `test_hydra_stage1_runtime.py`, `test_runtime_vocab_checkpoint_load.py`, `test_causal_loss_alignment.py`, `tests/training/shared/test_batch_types.py`) |
-| `src/olympiad_data/training/discriminator.py` | yes | 1 | 272 | no direct core hit | `professor_forcing.py:41`, `model_factory.py:34` | `tests/training/conftest_pipeline.py` |
-| `src/olympiad_data/training/model_factory.py:202` | yes, confirmed exact — line 202 is `) -> Tuple[TitanMAC, ProfessorForcingDiscriminator]:`, the return-type annotation of `create_olympiad_model()` | — | — | imports `titans_core` (lines 32-33, unconditional, **audit doesn't name these lines**) and `discriminator` (line 34) | — | not directly tested |
+| `src/mmc/training/professor_forcing.py` | yes | 1 | 1,741 | **YES** — `src/mmc/rl/model_adapter.py:305`, but inside `try/except (TypeError, ImportError)`, used only to register a class for `torch.serialization.safe_globals` on checkpoint load, with a working fallback. Soft coupling, not a hard blocker. | `src/mmc/training/__init__.py:67`, `discriminator.py:41`, `model_factory.py` | 8 test files (`tests/training/conftest.py`, `conftest_pipeline.py`, `test_grading_termination.py`, `test_hydra_stage1_runtime.py`, `test_runtime_vocab_checkpoint_load.py`, `test_causal_loss_alignment.py`, `tests/training/shared/test_batch_types.py`) |
+| `src/mmc/training/discriminator.py` | yes | 1 | 272 | no direct core hit | `professor_forcing.py:41`, `model_factory.py:34` | `tests/training/conftest_pipeline.py` |
+| `src/mmc/training/model_factory.py:202` | yes, confirmed exact — line 202 is `) -> Tuple[TitanMAC, ProfessorForcingDiscriminator]:`, the return-type annotation of `create_mmc_model()` | — | — | imports `titans_core` (lines 32-33, unconditional, **audit doesn't name these lines**) and `discriminator` (line 34) | — | not directly tested |
 | `src/training/ar/forcing_modes.py` | yes | 1 | 43 | no | self-referential (`src/training/ar/__init__.py:11`) | no |
 | `src/training/ar/jepa.py` | yes | 1 | 52 | no | no | no |
 | `src/train_diffusion.py` | yes | 1 | 689 | no (zero importers) | imports `training.diffusion` | no |
@@ -113,7 +113,7 @@ its only production call site is already `try/except`-guarded.
 | `configs/mulberry_88m.yaml` | yes | — | 123 | n/a | referenced 3x | — |
 | `src/training/morpheus/` | yes | 24 | 16,064 | no | contains `sequential_train.py` (1,393 LOC), `train.py` (1,727 LOC), `act_loss_integration_example.py` (500 LOC), `gradient_curriculum-fixed.py` (803 LOC) as named, plus 20 more files the audit doesn't name individually (`act_loss.py` 75,144 bytes ≈ largest single file in the repo, `aime_dataset_processor.py`, `dataset_validation.py` + a 207KB `dataset_validation.zip` sitting next to it, `curriculum_plugins/` — 6 files, 3,889 LOC, confirmed **zero importers anywhere** by independent grep, see "audit missed" below) | last commit to `train.py`/`sequential_train.py`: 2026-01-12 | no |
 | `src/training/ar/` | yes | 7 | 481 | no | — | no |
-| `src/training/curriculum/` | yes | 6 | 1,116 | no — **not the same package as `src/olympiad_data/curriculum/`, which IS core; name collision only** | contains `graduation.py` (Section 2) | no |
+| `src/training/curriculum/` | yes | 6 | 1,116 | no — **not the same package as `src/mmc/curriculum/`, which IS core; name collision only** | contains `graduation.py` (Section 2) | no |
 | `src/training/args/` | yes | 5 | 224 | no | — | no |
 
 **Verdict on Section 3:** file inventory accurate. One real blocker
@@ -145,8 +145,8 @@ test suite touched in the same change, not just three source files.
 |---|---|---|---|---|
 | `tests/standalone/test_memory_*.py` | **NO glob match** | 0 | 0 | No file under `tests/standalone/` matches `test_memory_*`. `tests/standalone/` has 9 files, 2,366 LOC total, none named `test_memory_*` — **audit names a file pattern that does not exist in the tree.** Closest real candidates: none found; the memory-related test content lives in `tests/training/test_known_fix_regressions.py` (not under `standalone/`). |
 | `tests/standalone/test_spectral_metrics.py` | yes | 1 | 308 | accurate — imports `src.titans_core.opt.deep_nested_optimizer` and `hessian_spectral` directly |
-| `tests/training/curriculum/` | yes | 3 | 820 | exists — need to distinguish from `tests/training/test_*curriculum*` files testing `olympiad_data.curriculum` (core); did not open individual files to attribute each to legacy-vs-core; flagged for hand review before deletion |
-| `tests/training/shared/` | yes | 4 | 1,010 | exists; one file (`test_batch_types.py`) imports `olympiad_data.training.professor_forcing.TrainingBatch` directly — deleting `professor_forcing.py` breaks this test file too, not just source |
+| `tests/training/curriculum/` | yes | 3 | 820 | exists — need to distinguish from `tests/training/test_*curriculum*` files testing `mmc.curriculum` (core); did not open individual files to attribute each to legacy-vs-core; flagged for hand review before deletion |
+| `tests/training/shared/` | yes | 4 | 1,010 | exists; one file (`test_batch_types.py`) imports `mmc.training.professor_forcing.TrainingBatch` directly — deleting `professor_forcing.py` breaks this test file too, not just source |
 | `tests/generators/`, `tests/rl/`, `tests/vocab/` (core, keep) | all exist | — | — | not separately re-audited; out of scope since audit marks them keep |
 
 ---
@@ -158,13 +158,13 @@ itself says must not be damaged.
 
 | Delete-list path | Core importer | Exact import | Guarded? |
 |---|---|---|---|
-| `src/titans_core/` | `src/train_olympiad.py` | line 139: `from titans_core.config import TitanMACConfig`<br>line 140: `from titans_core.models.titanmac import TitanMAC` | **NO** — module-level, unconditional. Deleting `src/titans_core/` makes `train_olympiad.py` fail at import time, before any code runs. |
+| `src/titans_core/` | `src/train_mmc.py` | line 139: `from titans_core.config import TitanMACConfig`<br>line 140: `from titans_core.models.titanmac import TitanMAC` | **NO** — module-level, unconditional. Deleting `src/titans_core/` makes `train_mmc.py` fail at import time, before any code runs. |
 | `src/titans_core/` (specifically `blocks/norms.py`) | `src/models/blueberry/blueberry_llm.py` | line 22: `from titans_core.blocks.norms import RMSNorm` | **NO** — unconditional. `blueberry` is explicitly named CORE by the audit; it cannot be imported without `titans_core.blocks.norms` today. |
 | `src/titans_core/` (same) | `src/models/blueberry/blueberry_layers.py` | line 21: `from titans_core.blocks.norms import RMSNorm` | **NO** — same. |
 | `src/models/titanmac_wrapper.py` (and transitively `src/titans_core/`) | `src/models/__init__.py` | line 46: `from .titanmac_wrapper import create_titanmac, TitanMACWrapper` | **NO** — unconditional, unlike the `titans_jepa` (line 53) and `morph_seed` (line 63) imports three and seventeen lines below it, which ARE wrapped in `try/except ImportError`. Because Python executes a package's `__init__.py` top to bottom and aborts the whole module on an unhandled exception, an `ImportError` here means line 48 (`from .blueberry import ...`) and line 64 (`from .morph_seed import ...`) never execute — **deleting `titans_core` or `titanmac_wrapper.py` without fixing this line breaks `ModelRegistry` for every model, including the two the audit calls core.** |
 | `src/models/mulberry/` | `src/models/__init__.py` | line 49: `from .mulberry import MulberryWrapper, create_mulberry` | **NO** — same failure mode as the row above, independently. |
-| `src/titans_core/` | `src/olympiad_data/training/model_factory.py` | lines 32-33: `from titans_core.config import TitanMACConfig`, `from titans_core.models.titanmac import TitanMAC` | **NO** — unconditional at module top. `olympiad_data/training/` is not in the task's literal core-set list, but it is imported unconditionally by `train_olympiad.py` (`from olympiad_data.training...` — confirmed elsewhere in the same file) and holds the professor-forcing machinery the RL adapter also touches, so it is core-adjacent in practice even though the task's core-set enumeration omits it. |
-| `src/titans_core/opt/{lagrangian_optimizer,trust_optimizer,deep_nested_optimizer,weight_spectral}.py` | `src/train_olympiad.py` | lines 3576, 3617, 3650, 3861, 4111 | Lazy (inside function bodies, gated by CLI flags like `--lagrangian-optimizer`) — **not** a hard import-time blocker, but a runtime `ModuleNotFoundError` the moment a user passes one of the flags the audit's own Section 1.2 says to delete in the *same* change. Sequencing matters: remove the flags first, or the CLI still advertises them. |
+| `src/titans_core/` | `src/mmc/training/model_factory.py` | lines 32-33: `from titans_core.config import TitanMACConfig`, `from titans_core.models.titanmac import TitanMAC` | **NO** — unconditional at module top. `mmc/training/` is not in the task's literal core-set list, but it is imported unconditionally by `train_mmc.py` (`from mmc.training...` — confirmed elsewhere in the same file) and holds the professor-forcing machinery the RL adapter also touches, so it is core-adjacent in practice even though the task's core-set enumeration omits it. |
+| `src/titans_core/opt/{lagrangian_optimizer,trust_optimizer,deep_nested_optimizer,weight_spectral}.py` | `src/train_mmc.py` | lines 3576, 3617, 3650, 3861, 4111 | Lazy (inside function bodies, gated by CLI flags like `--lagrangian-optimizer`) — **not** a hard import-time blocker, but a runtime `ModuleNotFoundError` the moment a user passes one of the flags the audit's own Section 1.2 says to delete in the *same* change. Sequencing matters: remove the flags first, or the CLI still advertises them. |
 | `src/training/diffusion/` | `src/models/mulberry/mulberry_wrapper.py` | lines 146-147, lazy | Soft — only hit if a mulberry diffusion-sampling code path runs. Not core, since `mulberry` itself isn't core, but shows the delete-list has internal cross-dependencies (`mulberry` → `training/diffusion`) beyond what audit Section 3 draws. |
 
 **Count: 6 hard (unconditional, import-time) blockers, 2 soft/lazy
@@ -231,7 +231,7 @@ couplings that need CLI-flag removal sequencing.**
 | `.playwright-mcp/` | tool-local | MCP tool state |
 | `profile_trace.json` | dead-candidate | 114M single file at repo root, dated 2026-01-12. Gitignored (`.gitignore:240`); disk cleanup only. |
 | `README.md`, `QUICKSTART.md`, `LICENSE` | docs | standard, keep |
-| `RUN.sh`, `RUN-ANSWER-WEIGHTING-TEST.sh` | dead-candidate | both last touched 2026-01-25, 7+ months stale relative to the 2026-08-01 `train_olympiad.py` |
+| `RUN.sh`, `RUN-ANSWER-WEIGHTING-TEST.sh` | dead-candidate | both last touched 2026-01-25, 7+ months stale relative to the 2026-08-01 `train_mmc.py` |
 | `scratchpad/` | dead-candidate, gitignored | see Section 4 |
 | `scripts/` | live tooling, see breakdown below | |
 | `specs/` | dead-candidate (archive) | see Section 4 |
@@ -278,7 +278,7 @@ the audit never named it individually.
 subpackage (`algebra`, `arithmetic`, `geometry`, `number_theory`,
 `combinatorics`, `decimals`, `fractions`, `boolean_logic`, `rounded_closure`,
 `verified_goal*`, `proof_machinery*`, etc. — 23 top-level `from
-olympiad_data.generators import <subpackage>` lines), and each subpackage has
+mmc.generators import <subpackage>` lines), and each subpackage has
 its own `__init__.py` that imports its child modules in turn (spot-checked
 `algebra/__init__.py` 190 lines, `arithmetic/__init__.py` 119 lines,
 `geometry/__init__.py` 237 lines — all present and non-trivial). Registration
@@ -288,7 +288,7 @@ is wired correctly; no evidence of an orphaned generator file from this pass.
 
 | Entrypoint | LOC | Last commit | Status |
 |---|---|---|---|
-| `src/train_olympiad.py` | 6,156 | **2026-08-01** | live, the actual entrypoint |
+| `src/train_mmc.py` | 6,156 | **2026-08-01** | live, the actual entrypoint |
 | `src/train_curriculum.py` | 420 | 2026-06-30 | **zero importers anywhere in the repo** except the audit document itself; not wired to any script, test, or config |
 | `src/train_diffusion.py` | 689 | 2026-03-22 | zero importers; diffusion path is dead per audit, confirmed |
 | `src/training/morpheus/train.py` | 1,727 | 2026-01-12 | zero importers (see above) |
@@ -296,7 +296,7 @@ is wired correctly; no evidence of an orphaned generator file from this pass.
 | `src/train_with_run_config.py` | — | **deleted 2026-02-02** | does not exist; see staleness #2 |
 
 **Five training entrypoints exist in some form (one deleted), one is live.**
-The audit's "consolidate into `train_with_run_config.py` / `train_olympiad.py`"
+The audit's "consolidate into `train_with_run_config.py` / `train_mmc.py`"
 plan is half moot — one of its two consolidation targets has been gone for
 seven months.
 
@@ -388,13 +388,13 @@ finding about the codebase.
 
 | Bucket | Files | LOC |
 |---|---|---|
-| Core set (generators, curriculum, datasets, certification, ir, rl, growth, models/morph_seed, models/blueberry, train_olympiad.py) | 326 | 210,437 |
-| Delete-list (titans_core ×2, titans_jepa, titanmac_wrapper.py, training/{ar,curriculum,args,morpheus,diffusion}, benchmark_triton_attention.py, profile_backward.py, olympiad_data/training/{professor_forcing,discriminator}.py, train_diffusion.py, models/mulberry) | 164 | 62,543 |
-| Unclassified (olympiad_data/{audit,core,language,mathlib,math_tools,runs,symbolic,traces,utils,vocab,training-minus-2-files}, models/{hrm,base.py,registry.py,__init__.py}, training/{shared,optimizer_factory.py,__init__.py}, grow_seed_nlp.py, train_curriculum.py, profile_dataloader.py) | 107 | 33,189 |
+| Core set (generators, curriculum, datasets, certification, ir, rl, growth, models/morph_seed, models/blueberry, train_mmc.py) | 326 | 210,437 |
+| Delete-list (titans_core ×2, titans_jepa, titanmac_wrapper.py, training/{ar,curriculum,args,morpheus,diffusion}, benchmark_triton_attention.py, profile_backward.py, mmc/training/{professor_forcing,discriminator}.py, train_diffusion.py, models/mulberry) | 164 | 62,543 |
+| Unclassified (mmc/{audit,core,language,mathlib,math_tools,runs,symbolic,traces,utils,vocab,training-minus-2-files}, models/{hrm,base.py,registry.py,__init__.py}, training/{shared,optimizer_factory.py,__init__.py}, grow_seed_nlp.py, train_curriculum.py, profile_dataloader.py) | 107 | 33,189 |
 | **Total tracked `.py` under `src/`** | **597** | **306,169** |
 
-`src/olympiad_data/runs/` (7 files, 3,732 LOC) falls in "unclassified" by the
+`src/mmc/runs/` (7 files, 3,732 LOC) falls in "unclassified" by the
 task's literal core-set list, despite CLAUDE.md documenting it as part of the
-run-configuration architecture and `train_olympiad.py` importing it directly
-(`from olympiad_data.runs import load_run_config, ...`). Worth reconciling:
+run-configuration architecture and `train_mmc.py` importing it directly
+(`from mmc.runs import load_run_config, ...`). Worth reconciling:
 either the task's core-set definition or CLAUDE.md's is incomplete.

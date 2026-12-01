@@ -1,12 +1,12 @@
 """
-Blueberry LLM module for Olympiad-AI.
+Blueberry LLM module for MMC.
 
 This module provides the Blueberry minimal dense LLM architecture
 with Squared ReLU feedforward and GQA (Grouped Query Attention).
 
 Components:
     - MinimalLLM: Core Blueberry model
-    - BlueberryWrapper: OlympiadModel-compliant wrapper
+    - BlueberryWrapper: MMCModel-compliant wrapper
 
 Source: 5-dollar-llm project
 """

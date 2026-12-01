@@ -12,7 +12,7 @@ import sys
 import textwrap
 from pathlib import Path
 
-from olympiad_data.symbolic import (
+from mmc.symbolic import (
     E, TWO, ZERO,
     add, antiderivative_ledger, derivative_ledger, exp, fun, mul, num, pow_,
     taylor_ledger, var,

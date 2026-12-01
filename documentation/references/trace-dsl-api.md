@@ -4,7 +4,7 @@ API and catalog reference for scratchpad content. Architecture overview: [Trace 
 
 ## Structure tokens (envelope)
 
-From `src/olympiad_data/core/tokens.py`:
+From `src/mmc/core/tokens.py`:
 
 | Token | Name | Role |
 |-------|------|------|
@@ -24,7 +24,7 @@ Constants:
 
 ## ReasoningStep
 
-`src/olympiad_data/core/types.py`:
+`src/mmc/core/types.py`:
 
 ```python
 @dataclass(frozen=True)
@@ -38,7 +38,7 @@ Teens builder emits `content=f"{op}: {payload}"` and `operation=op`.
 
 ## Teens Trace builder (stages 12+)
 
-Module: `src/olympiad_data/generators/trace_dsl.py`
+Module: `src/mmc/generators/trace_dsl.py`
 
 ### Constructor
 
@@ -112,7 +112,7 @@ Ops with `_needs_relation` validator require a relational/verification symbol in
 
 ## Stage 5 TraceOp
 
-Module: `src/olympiad_data/traces/dsl.py` — used with `TraceStep` and `traces/stage5.py`.
+Module: `src/mmc/traces/dsl.py` — used with `TraceStep` and `traces/stage5.py`.
 
 | Op | Typical use |
 |----|-------------|
@@ -139,7 +139,7 @@ Module: `src/olympiad_data/traces/dsl.py` — used with `TraceStep` and `traces/
 
 ## Strategy DSL prefixes
 
-Accept-list for `verify_strategy_trace` — `src/olympiad_data/traces/strategy.py` `STRATEGY_DSL_PREFIXES`.
+Accept-list for `verify_strategy_trace` — `src/mmc/traces/strategy.py` `STRATEGY_DSL_PREFIXES`.
 
 Includes legacy tactic prefixes **plus** Teens core ops (additive merge 2026-07-19) and proof verbs (2026-07-26):
 
@@ -149,7 +149,7 @@ Lines must use `prefix: payload` form (trailing colon on prefix when parsing).
 
 ## Geometry DSL prefixes
 
-`src/olympiad_data/traces/geometry.py` `GEOMETRY_DSL_PREFIXES`:
+`src/mmc/traces/geometry.py` `GEOMETRY_DSL_PREFIXES`:
 
 `given`, `goal`, `use`, `fact`, `equation`, `substitute`, `solve`, `check`
 
@@ -157,7 +157,7 @@ Required proof-state core: `given:`, `goal:`, `use:`.
 
 ## IR render surface
 
-`src/olympiad_data/ir/render.py` — arithmetic IR lines:
+`src/mmc/ir/render.py` — arithmetic IR lines:
 
 | Line | Meaning |
 |------|---------|
@@ -203,7 +203,7 @@ From `generators/CLAUDE.md`:
 ## Example (Teens)
 
 ```python
-from olympiad_data.generators.trace_dsl import Trace
+from mmc.generators.trace_dsl import Trace
 
 question = "Find the value of $3x + 7$ when $x = 5$."
 steps = (

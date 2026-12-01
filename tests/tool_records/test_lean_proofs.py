@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records import lean_proofs as P
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records import lean_proofs as P
 
 from lane_fixtures import CRT_LANE
 

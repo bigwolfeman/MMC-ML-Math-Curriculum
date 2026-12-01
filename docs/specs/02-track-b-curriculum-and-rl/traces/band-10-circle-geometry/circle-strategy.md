@@ -100,7 +100,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1` (working tree on `a5a25a8`).
 
 ```text
-stage 10.1  generator 0 inscribed_angle_10_1  class olympiad_data.generators.geometry.circle_strategy.InscribedAngleGenerator
+stage 10.1  generator 0 inscribed_angle_10_1  class mmc.generators.geometry.circle_strategy.InscribedAngleGenerator
 
 ===== seed 1  generator 0 inscribed_angle_10_1  lane diameter_right_angle  tokens 126  answer '90°'
 Chord $AC$ is a diameter and $B$ lies on the circle. What is inscribed $∠ABC$.
@@ -119,7 +119,7 @@ Chord $AC$ is a diameter and $B$ lies on the circle. What is inscribed $∠ABC$.
 ```
 
 ```text
-stage 10.5  generator 0 secant_tangent_power_10_5  class olympiad_data.generators.geometry.circle_strategy.SecantTangentPowerGenerator
+stage 10.5  generator 0 secant_tangent_power_10_5  class mmc.generators.geometry.circle_strategy.SecantTangentPowerGenerator
 
 ===== seed 1  generator 0 secant_tangent_power_10_5  lane recover_near_segment  tokens 151  answer '100'
 From $P$, tangent $PT=100$ and whole secant $PB=100$. Solve for near segment $PA$.

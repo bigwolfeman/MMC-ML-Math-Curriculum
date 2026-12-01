@@ -46,9 +46,9 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
-from olympiad_data.training.teacher_forcing import TeacherForcingConfig  # noqa: E402
+from mmc.training.teacher_forcing import TeacherForcingConfig  # noqa: E402
 
-OLD_MODULE = "olympiad_data.training.professor_forcing"
+OLD_MODULE = "mmc.training.professor_forcing"
 OLD_CLASS = "ProfessorForcingConfig"
 
 # Keys written by the old trainer for the second network. Dropped wholesale.

@@ -2,7 +2,7 @@
 
 ## Family map
 
-- File: `src/olympiad_data/generators/number_theory/theorem_families.py` (:183–:1157 for 16.x;
+- File: `src/mmc/generators/number_theory/theorem_families.py` (:183–:1157 for 16.x;
   the 23.x classes below :1160 are band B).
 - 16.9 non-coprime CRT (4 lanes), 16.10 inverse/gcd (3), 16.11 Euler/Fermat/Wilson audit (4),
   16.12 multiplicative functions (4), 16.13 quadratic residues (4), 16.14 Pell (4),

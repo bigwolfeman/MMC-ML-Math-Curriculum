@@ -10,13 +10,13 @@ tampered one). These tests pin that contract.
 import dataclasses
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.cert_payload import decode_cert_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.strategy_routes import LANE_ROUTES, recompute
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.cert_payload import decode_cert_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.strategy_routes import LANE_ROUTES, recompute
+from mmc.traces.strategy import verify_strategy_trace
 
 
 STAGE17_GENERATORS = {
@@ -133,13 +133,13 @@ def test_stage17_lanes_are_not_constant_answer():
             assert len(answers) >= 2, (name, pt)
 
 
-def test_stage17_samples_are_olympiad_certified_c2():
+def test_stage17_samples_are_curriculum_certified_c2():
     for _stage_id, (name, _domain) in STAGE17_GENERATORS.items():
         gen = GeneratorRegistry.get(name)
         for pt in gen.problem_types:
             for seed in range(24):
                 problem = gen.generate(problem_type=pt, _rng=random.Random(seed))
-                report = build_certification_report(problem, policy="olympiad_certified")
+                report = build_certification_report(problem, policy="curriculum_certified")
                 assert report.accepted, (name, pt, seed, report.checks)
                 assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
                 assert any(c.id == "stage17_route_execution" for c in report.checks)
@@ -153,7 +153,7 @@ def test_stage17_tampered_answer_is_refuted():
             for seed in range(24):
                 problem = gen.generate(problem_type=pt, _rng=random.Random(seed))
                 tampered = dataclasses.replace(problem, answer=problem.answer + "0")
-                report = build_certification_report(tampered, policy="olympiad_certified")
+                report = build_certification_report(tampered, policy="curriculum_certified")
                 assert not (
                     report.accepted and report.achieved_level is CertificationLevel.C2_PROOF_LEAF
                 ), (name, pt, seed)

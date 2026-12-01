@@ -44,9 +44,9 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 400
 
@@ -193,7 +193,7 @@ def test_oracle_recomputes_the_witness_independently(stage):
     for seed in range(200):
         problem = gen.generate(_rng=random.Random(seed))
         report = build_certification_report(
-            problem, policy="olympiad_certified", use_z3=False
+            problem, policy="curriculum_certified", use_z3=False
         )
         assert report.accepted, (stage, seed, problem.answer, report.achieved_level)
 
@@ -306,7 +306,7 @@ def test_other_verdict_oracles_recompute_the_witness(stage):
     for seed in range(150):
         problem = gen.generate(_rng=random.Random(seed))
         report = build_certification_report(
-            problem, policy="olympiad_certified", use_z3=False
+            problem, policy="curriculum_certified", use_z3=False
         )
         assert report.accepted, (stage, seed, problem.answer, report.achieved_level)
 

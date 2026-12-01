@@ -12,10 +12,10 @@ from dataclasses import dataclass
 
 import pytest
 
-from olympiad_data.tool_records import binding as B
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import binding as B
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.pyexec import PyExecutor
 
 from lane_fixtures import CRT_LANE, Q
 

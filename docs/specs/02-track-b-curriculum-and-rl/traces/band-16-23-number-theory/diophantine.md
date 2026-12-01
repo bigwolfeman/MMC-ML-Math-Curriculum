@@ -107,7 +107,7 @@ Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --se
 16.14:
 
 ```text
-stage 16.14  generator pell_type_16_14  class olympiad_data.generators.number_theory.theorem_families.PellTypeGenerator
+stage 16.14  generator pell_type_16_14  class mmc.generators.number_theory.theorem_families.PellTypeGenerator
 ===== seed 1  tokens 177  answer '(7, 4)'
 From the minimal Pell solution (2, 1) for D=3, construct the next positive solution of x^2-3y^2=1.
 <|S|>
@@ -162,7 +162,7 @@ From the minimal Pell solution (9, 4) for D=5, construct the next positive solut
 16.15:
 
 ```text
-stage 16.15  generator sum_two_squares_16_15  class olympiad_data.generators.number_theory.theorem_families.SumTwoSquaresGenerator
+stage 16.15  generator sum_two_squares_16_15  class mmc.generators.number_theory.theorem_families.SumTwoSquaresGenerator
 ===== seed 1  tokens 130  answer '(2, 3)'
 Construct x,y with x^2+y^2=13.
 <|S|>
@@ -219,7 +219,7 @@ Find an integer square-sum witness for 101.
 16.16:
 
 ```text
-stage 16.16  generator exponential_diophantine_16_16  class olympiad_data.generators.number_theory.theorem_families.ExponentialDiophantineGenerator
+stage 16.16  generator exponential_diophantine_16_16  class mmc.generators.number_theory.theorem_families.ExponentialDiophantineGenerator
 ===== seed 1  tokens 149  answer '(2, 1)'
 Resolve 2^x+3^y=7 with x,y>=0 by the first legal finite obstruction.
 <|S|>
@@ -274,7 +274,7 @@ Determine the integer solutions, or reject them, after auditing 2^x+3^y=67 with 
 23.8:
 
 ```text
-stage 23.8  generator vieta_jumping_ii_23_8  class olympiad_data.generators.number_theory.theorem_families.VietaJumpingIiGenerator
+stage 23.8  generator vieta_jumping_ii_23_8  class mmc.generators.number_theory.theorem_families.VietaJumpingIiGenerator
 ===== seed 1  tokens 126  answer '10'
 Use Vieta relations (sum=21, product=110, root=11) to certify the positive gate descent leaf.
 <|S|>
@@ -327,7 +327,7 @@ Find the descent root paired with 109 given root sum 119 in the monic quadratic.
 23.10:
 
 ```text
-stage 23.10  generator sum_two_squares_obstructions_23_10  class olympiad_data.generators.number_theory.theorem_families.SumTwoSquaresObstructionsGenerator
+stage 23.10  generator sum_two_squares_obstructions_23_10  class mmc.generators.number_theory.theorem_families.SumTwoSquaresObstructionsGenerator
 ===== seed 1  tokens 147  answer '43'
 Report the blocking 3-mod-4 prime factor that obstructs the two-square representation (prime p=43).
 <|S|>

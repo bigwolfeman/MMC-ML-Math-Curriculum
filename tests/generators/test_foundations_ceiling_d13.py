@@ -29,8 +29,8 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 400
 CEILING = 512
@@ -241,7 +241,7 @@ def test_3_13_carries_the_trace_length_budget_its_substages_have():
     trains on it -- but `for_stage("3.13")` still resolves it and every audit
     harness samples it.
     """
-    from olympiad_data.generators.config.fraction_stages.advanced import (
+    from mmc.generators.config.fraction_stages.advanced import (
         FRACTION_MULTISTEP_CONFIG,
     )
 
@@ -292,7 +292,7 @@ def test_the_addend_pool_is_never_empty_for_any_reachable_product():
     zero normalisation, so it is checked rather than asserted. An empty pool
     would be an IndexError inside shard generation.
     """
-    from olympiad_data.generators.decimals.pemdas_and_negative import (
+    from mmc.generators.decimals.pemdas_and_negative import (
         _ADDEND_CANDIDATES,
         _small_exact_divisors,
     )

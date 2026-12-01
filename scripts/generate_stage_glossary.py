@@ -32,18 +32,18 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DOCS_ROOT = PROJECT_ROOT / "documentation" / "references" / "stages"
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.curriculum.stages import (
+import mmc.generators  # noqa: F401
+from mmc.core.formatter import ProblemFormatter
+from mmc.curriculum.stages import (
     STAGE_CONFIGS,
     SUBSTAGE_CONFIGS,
     _get_deprecated_stages,
     _stage_sort_key,
     get_substages,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 
 @dataclass(frozen=True, slots=True)
@@ -400,8 +400,8 @@ def write_manifest_md(records: list[StageRecord], sample_count: int) -> None:
         f"- **Generated:** {generated}",
         f"- **Samples per stage:** {sample_count}",
         "- **Layout:** `{order:02d}-{category}/stage-{parent}/{stage_id}.md`",
-        "- **Sources:** `src/olympiad_data/curriculum/stages.py`, "
-        "`olympiad_data.generators`, "
+        "- **Sources:** `src/mmc/curriculum/stages.py`, "
+        "`mmc.generators`, "
         "`configs/curriculum/stage1_joint_then_full_warmup_all.yaml`",
         "",
         "[← Stage glossary index](README.md)",

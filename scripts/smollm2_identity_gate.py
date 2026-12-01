@@ -65,8 +65,8 @@ def main() -> int:
         tokenizer_source_manifest,
     )
     from models.hf_causal_lm.wrapper import create_hf_causal_lm, load_pretrained_causal_lm
-    from olympiad_data.core.record_format import MODE_THINK_BOXED, RecordFormatConfig, record_token_manifest
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.core.record_format import MODE_THINK_BOXED, RecordFormatConfig, record_token_manifest
+    from mmc.vocab import build_augmented_tokenizer
 
     started = time.time()
     record_format = RecordFormatConfig(mode=MODE_THINK_BOXED)

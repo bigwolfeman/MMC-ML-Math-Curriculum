@@ -136,7 +136,7 @@ Teens grammar proposal (canonical op vocabulary and groundedness rules):
 
 `.agents/notes/archived/ai-notes/07-19-2026/Teens-Trace-Grammar/trace-grammar-proposal.md`
 
-Package README at `src/olympiad_data/traces/README.md` covers **Stage‑5 only** — do not treat it as the full DSL story.
+Package README at `src/mmc/traces/README.md` covers **Stage‑5 only** — do not treat it as the full DSL story.
 
 ## Related
 

@@ -52,7 +52,7 @@ logarithm-blind).
 
 This is the finding that mattered most and it was not in any note.
 
-`train_olympiad.py:4099` restores `curriculum_state` from the checkpoint. The
+`train_mmc.py:4099` restores `curriculum_state` from the checkpoint. The
 redirect at `:4116` fires ONLY when the checkpoint's stage is absent from the
 schedule. 37.5 is present, so `--start-stage 32.8` was **silently discarded** —
 the run would have resumed at 37.5 and said nothing.
@@ -100,7 +100,7 @@ against a 5.26M-step run. The rollback script takes `--to-stage 32.5` as is.
 
 ## NOT VERIFIED
 
-- **The rolled-back checkpoint has never been loaded by `train_olympiad.py`.**
+- **The rolled-back checkpoint has never been loaded by `train_mmc.py`.**
   Structure verified field by field; the actual resume was not run (GPU in use).
   This is the one thing to watch on relaunch.
 - 33.11 positive-definite ends at `qed:` with no check at all. 0% strict, both

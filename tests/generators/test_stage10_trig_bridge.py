@@ -3,11 +3,11 @@ import random
 import re
 from collections import Counter
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.registry import GeneratorRegistry
 
 
-trig_bridge = importlib.import_module("olympiad_data.generators.geometry.trig_bridge")
+trig_bridge = importlib.import_module("mmc.generators.geometry.trig_bridge")
 
 GENERATORS = {
     "trig_function_density_10_12": ("10.12", 5, 8),

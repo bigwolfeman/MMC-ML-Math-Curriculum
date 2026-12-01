@@ -1,6 +1,6 @@
 # tools/wizard/ — Training Wizard
 
-Interactive CLI for building Olympiad-AI training commands.
+Interactive CLI for building MMC training commands.
 
 ## Architecture
 
@@ -38,4 +38,4 @@ Only `rich` (already in project requirements.txt). No additional packages needed
 
 ## Source of Truth
 
-The parameter list in `knowledge.py` must mirror `add_argument()` calls in `src/train_olympiad.py`. When `train_olympiad.py` gets new arguments, update `knowledge.py`.
+The parameter list in `knowledge.py` must mirror `add_argument()` calls in `src/train_mmc.py`. When `train_mmc.py` gets new arguments, update `knowledge.py`.

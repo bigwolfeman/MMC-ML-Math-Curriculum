@@ -182,7 +182,7 @@ of the same small benchmark-derived corpus are not an evidence-producing next st
 
 ### Certified stages 11-13 production inventory
 
-The next formal band was exported through the fail-closed `olympiad_certified`
+The next formal band was exported through the fail-closed `curriculum_certified`
 path after repairing the stage-11 geometry certification route. Export W&B run
 `ps54kwi3` produced 2,040,000 accepted documents and 366,605,629 tokens across
 51/51 substages, plus 510 disjoint holdout records. There were zero certification

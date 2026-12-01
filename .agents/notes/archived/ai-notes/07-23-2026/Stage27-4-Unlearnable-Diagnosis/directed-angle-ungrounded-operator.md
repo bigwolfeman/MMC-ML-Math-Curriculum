@@ -70,7 +70,7 @@ The running job imported the OLD generator at launch; **the fix only takes effec
 restart**. No on-disk shard cache exists (RAM shards, generated fresh per run), so a
 resume from the latest checkpoint regenerates 27.4 correctly:
 ```
-./.venv/bin/python src/train_olympiad.py --hydra trainer.eval_every=400 \
+./.venv/bin/python src/train_mmc.py --hydra trainer.eval_every=400 \
   trainer.sample_every=800 trainer.batch_size=48 trainer.max_steps=9000000 \
   +trainer.resume=checkpoints/morph_seed_d512_warmup_all_v2_newgrammar/step_4670000.pt \
   curriculum=stage1_joint_then_full_warmup_all \

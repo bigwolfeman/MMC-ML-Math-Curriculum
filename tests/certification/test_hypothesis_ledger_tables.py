@@ -31,14 +31,14 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.oracles._answer_bind_c81_84 import _LEDGER_NAMES
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_breadth_c4 import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.oracles._answer_bind_c81_84 import _LEDGER_NAMES
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_breadth_c4 import (
     _LEDGER_EVIDENCE,
     _LEDGERS,
 )
-from olympiad_data.generators.verified_goal_steps_c4 import (
+from mmc.generators.verified_goal_steps_c4 import (
     _CONCLUSION,
     _EVIDENCE,
     _HYPOTHESIS,

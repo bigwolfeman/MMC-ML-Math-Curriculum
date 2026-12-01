@@ -2,10 +2,10 @@ import random
 import re
 from collections import Counter
 
-from olympiad_data.core.types import Domain
-from olympiad_data.curriculum.stages import get_stage_config
-from olympiad_data.generators.geometry import projective_affine_bridge  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.curriculum.stages import get_stage_config
+from mmc.generators.geometry import projective_affine_bridge  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 # Step budgets are NOT restated here. They used to be, and they drifted from

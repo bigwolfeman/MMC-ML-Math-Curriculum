@@ -17,14 +17,14 @@ from omegaconf import DictConfig, OmegaConf
 REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
-from olympiad_data.ir import certify_ir, dag_shape_key  # noqa: E402
-from olympiad_data.ir.eval_ladder import (  # noqa: E402
+from mmc.ir import certify_ir, dag_shape_key  # noqa: E402
+from mmc.ir.eval_ladder import (  # noqa: E402
     LADDER_LANES,
     LadderItem,
     build_ladder_item,
     score_ladder_outputs,
 )
-from olympiad_data.ir.serialize import record_from_dict  # noqa: E402
+from mmc.ir.serialize import record_from_dict  # noqa: E402
 
 
 def _sha256(path: str | Path) -> str:
@@ -185,7 +185,7 @@ def main(cfg: DictConfig) -> None:
     sys.path.insert(0, str(Path(cfg.morph_root).resolve()))
     from eval_math_checkpoint import load_checkpoint, load_config_module
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     config_module = load_config_module(str(cfg.model_config))
     model_config = config_module.target_config()

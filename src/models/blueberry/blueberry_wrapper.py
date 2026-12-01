@@ -1,12 +1,12 @@
 """
-Blueberry wrapper and factory for Olympiad-AI model registry.
+Blueberry wrapper and factory for MMC model registry.
 
 This module provides:
-    1. BlueberryWrapper class that adds OlympiadModel-compliant interface
+    1. BlueberryWrapper class that adds MMCModel-compliant interface
     2. Factory function registered with ModelRegistry
 
 The wrapper adapts Blueberry's minimal LLM for curriculum training,
-adding the required OlympiadModel protocol methods.
+adding the required MMCModel protocol methods.
 
 Example:
     >>> from models import ModelRegistry
@@ -43,7 +43,7 @@ from ..registry import ModelRegistry
 
 class BlueberryWrapper(nn.Module):
     """
-    Wrapper around Blueberry MinimalLLM that ensures OlympiadModel protocol compliance.
+    Wrapper around Blueberry MinimalLLM that ensures MMCModel protocol compliance.
 
     This wrapper:
         1. Adds `hidden_size` property (returns config.d_model)
@@ -249,7 +249,7 @@ def create_blueberry(
     Factory function for Blueberry.
 
     Creates a Blueberry model wrapped in BlueberryWrapper to ensure
-    OlympiadModel protocol compliance.
+    MMCModel protocol compliance.
 
     Args:
         vocab_size: Vocabulary size for embeddings

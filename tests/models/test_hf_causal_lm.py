@@ -362,7 +362,7 @@ def test_manifest_rejects_token_ids_that_are_not_the_grown_rows(model_dir, token
 def test_trainer_forwards_the_model_block_and_rejects_scratch_fields():
     import yaml
 
-    from train_olympiad import _hf_causal_lm_kwargs, _model_family_kwargs
+    from train_mmc import _hf_causal_lm_kwargs, _model_family_kwargs
 
     block = yaml.safe_load((Path(__file__).resolve().parents[2] / "configs/model/smollm2_135m.yaml").read_text())
     flat = {**block, "model": block["name"], "_declared_model_fields": sorted(block)}

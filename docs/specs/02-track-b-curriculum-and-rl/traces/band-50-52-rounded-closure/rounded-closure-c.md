@@ -41,7 +41,7 @@ the generator fix made its question name the least positive solution (§8 B-5).
 
 ## 1. Substages covered
 
-Every stage is one builder of `src/olympiad_data/generators/rounded_closure_bandc.py`,
+Every stage is one builder of `src/mmc/generators/rounded_closure_bandc.py`,
 one generator `rounded_closure_<band>_<k>` with one lane, and every lane is its
 own template group. The spin frames (`rounded_closure_bandc.spin`) all state
 the question core, so no lane has an `exclude:` line.

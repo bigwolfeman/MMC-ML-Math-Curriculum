@@ -10,8 +10,8 @@ from __future__ import annotations
 import pytest
 from test_parity import N_INPUTS, diversity_bar, parity_failures, parity_run
 
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 CURVED = sorted(op.name for op in R.all_ops() if op.module == "curved")
 
@@ -40,7 +40,7 @@ def test_every_curved_emitter_prints_the_same_and_the_reference(ex, name):
 
 from op_draws import op_lane
 
-from olympiad_data.tool_records.ops import compile as OC
+from mmc.tool_records.ops import compile as OC
 
 
 def _refused(question: str, op_line: str, *lines: str) -> str:
@@ -123,7 +123,7 @@ def test_the_references_do_not_call_an_emitter():
 def test_parity_catches_a_wrong_curved_emitter(ex):
     """Falsification: a Poincaré distance with the log's argument inverted, log((1 − r)/(1 + r)) = −d, prints the
     negative of the reference on every input and must fail parity."""
-    from olympiad_data.tool_records.ops import curved as C
+    from mmc.tool_records.ops import curved as C
 
     good = R.lookup("poincare_center_distance")
 
@@ -149,7 +149,7 @@ def test_parity_catches_a_wrong_curved_emitter(ex):
 def test_parity_catches_a_wrong_cross_ratio(ex):
     """Falsification: the cross ratio with c and d swapped, ((a − d)(b − c))/((a − c)(b − d)), is the reciprocal of
     the reference on every input whose value is not ±1 and must fail parity."""
-    from olympiad_data.tool_records.ops import curved as C
+    from mmc.tool_records.ops import curved as C
 
     good = R.lookup("cross_ratio")
 

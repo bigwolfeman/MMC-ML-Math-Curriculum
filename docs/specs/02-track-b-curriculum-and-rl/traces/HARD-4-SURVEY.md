@@ -18,7 +18,7 @@ local; the orchestrator assigns D-39+ (D-38 is the form-reject id).
 ## 14.3 injective / surjective / bijective (functional equations)
 
 - Generator: 1, `injective_surjective_14_3` (`InjectiveSurjectiveGenerator`),
-  `src/olympiad_data/generators/algebra/functional_equation_strategy.py`
+  `src/mmc/generators/algebra/functional_equation_strategy.py`
   lines 357-438. 80 templates over 400 draws.
 
 | lane | draws | answers | distinct | modal | templates / surfaces |
@@ -49,7 +49,7 @@ Filed:
 ## 34.3 implication variants (propositional logic)
 
 - Generator: 1, `boolean_logic_34_3` (`ImplicationVariantsGenerator`),
-  `src/olympiad_data/generators/boolean_logic.py` (`_b_equiv_implication`,
+  `src/mmc/generators/boolean_logic.py` (`_b_equiv_implication`,
   lines 158-229). One lane, `implication_variants`, 400 draws. 398 templates
   (the formulas vary), 39 frames with the formulas masked.
 - Question: "Is ψ the V of φ, and is it equivalent (φ≡ψ)? … φ=…, ψ=… (V)."
@@ -76,7 +76,7 @@ Known, not new: 34.2, 34.4, 34.5 and 34.10 draw one shared
 ## 38.3 group axiom audit
 
 - Generator: 1, `abstract_group_38_3`,
-  `src/olympiad_data/generators/abstract_algebra/groups.py`
+  `src/mmc/generators/abstract_algebra/groups.py`
   (`_b_axiom_audit` lines 204-298, `_audit` line 105). Two lanes:
   `abstract_group_38_3` 325, `abstract_group_38_3_edge` 75. 28 templates;
   24 per lane, 20 shared, so the lanes form one template group.
@@ -99,7 +99,7 @@ Filed:
 ## 74.5 minimum spanning tree weight
 
 - Generator: 1, `verified_goal_74_5` (`VerifiedGoal7405Generator`),
-  `src/olympiad_data/generators/verified_goal_breadth.py` (74.5 builder at
+  `src/mmc/generators/verified_goal_breadth.py` (74.5 builder at
   lines 339-360). One lane, 400 draws, 367 templates, 320 frames.
 - Question: a topic label and a glued edge list, e.g. "Resolve the gate mst
   cut/cycle lite object for edges=2-3:9;3-4:17;0-1:19;1-2:3;0-3:20."

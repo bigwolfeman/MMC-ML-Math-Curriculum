@@ -96,7 +96,7 @@ answer_type: expr (6.7.x), int (6.8.x)
 
 Comparator types `expr` and `int`. 6.7.2-6.7.4 answers are LaTeX `\frac{…}{…}`; a `read:` line turns them into a quotient. The generators hold the factors (`a`, `b`, `c`, `x`) at algebra_advanced.py:242-330, 448-500, 684-730, 790-820.
 
-**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 10 lane blocks over 21 record lanes, 7184 draws, 78 dropped by a predicate, 7106 filled, emitted, run and compared, 0 mismatches, 0 fill errors. 6 beside blocks were each checked the same way on its one corrected question.
+**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 10 lane blocks over 21 record lanes, 7184 draws, 78 dropped by a predicate, 7106 filled, emitted, run and compared, 0 mismatches, 0 fill errors. 6 beside blocks were each checked the same way on its one corrected question.
 
 ## 5. Tool records
 

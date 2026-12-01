@@ -7,8 +7,8 @@ spaces, then refused the read. Both now use `comparator.read_pattern_regex`.
 """
 import re
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.tool_records import comparator as C
+from mmc.tool_records import lane_spec as LS
 
 LANE = """stage: 9.9
 lane: demo

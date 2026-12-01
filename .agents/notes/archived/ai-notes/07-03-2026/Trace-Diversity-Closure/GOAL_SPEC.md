@@ -172,10 +172,10 @@ Use subagents, but keep merge/audit ownership in the main agent.
 
 Scope:
 
-- `src/olympiad_data/generators/geometry/foundations_strategy.py`
-- `src/olympiad_data/generators/geometry/circle_strategy.py`
-- `src/olympiad_data/generators/geometry/synthesis_strategy.py`
-- `src/olympiad_data/generators/geometry/missing_topics.py`
+- `src/mmc/generators/geometry/foundations_strategy.py`
+- `src/mmc/generators/geometry/circle_strategy.py`
+- `src/mmc/generators/geometry/synthesis_strategy.py`
+- `src/mmc/generators/geometry/missing_topics.py`
 - tests under `tests/generators/` and `tests/certification/` relevant to
   stages 9-11.
 
@@ -206,9 +206,9 @@ Do not:
 
 Scope:
 
-- `src/olympiad_data/generators/formalization_bridge.py`
-- `src/olympiad_data/generators/mixed_assembly.py`
-- `src/olympiad_data/generators/combinatorics/deep_strategy.py`
+- `src/mmc/generators/formalization_bridge.py`
+- `src/mmc/generators/mixed_assembly.py`
+- `src/mmc/generators/combinatorics/deep_strategy.py`
 - any Stage 18-20 oracle tests.
 
 Required repairs:

@@ -101,7 +101,7 @@ Implemented detailed distributive property decomposition showing:
 
 ## Files Modified
 
-- `<repo>/src/olympiad_data/generators/arithmetic/substage_basic.py`
+- `<repo>/src/mmc/generators/arithmetic/substage_basic.py`
   - `Multiplication4Digit2l.generate_reasoning()` - Completely rewritten
   - `Multiplication3Digit2j.generate_reasoning()` - Updated for consistency
 

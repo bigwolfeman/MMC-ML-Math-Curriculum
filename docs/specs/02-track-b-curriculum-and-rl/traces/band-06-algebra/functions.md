@@ -18,7 +18,7 @@ linear or a Möbius function (6.14.2, 6.14.3). The module's band-5 substages
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/functions.py`.
+The band-6 substages of `src/mmc/generators/algebra/functions.py`.
 
 | id | name | generator |
 |---|---|---|

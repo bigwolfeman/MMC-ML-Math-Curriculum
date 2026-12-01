@@ -5,7 +5,7 @@ from dataclasses import FrozenInstanceError
 import pytest
 import yaml
 
-from olympiad_data.rl.run_config import (
+from mmc.rl.run_config import (
     RLRunBundle,
     build_run_output_dir,
     load_rl_run_config,

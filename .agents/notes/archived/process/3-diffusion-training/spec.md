@@ -9,7 +9,7 @@
 
 ## Overview
 
-Build the infrastructure to train a discrete flow matching (DFM) diffusion language model on the existing Olympiad-AI curriculum. This involves two major workstreams: (1) extracting shared training infrastructure from the 4413-line `train_olympiad.py` monolith into a reusable library, and (2) building the diffusion model ("mulberry") and its training script on top of that shared library.
+Build the infrastructure to train a discrete flow matching (DFM) diffusion language model on the existing MMC curriculum. This involves two major workstreams: (1) extracting shared training infrastructure from the 4413-line `train_mmc.py` monolith into a reusable library, and (2) building the diffusion model ("mulberry") and its training script on top of that shared library.
 
 The end state is a working `train_diffusion.py` that trains a copy of blueberry (88M param transformer) modified for discrete flow matching, using the same curriculum stages and data pipeline as the existing AR training.
 
@@ -39,7 +39,7 @@ The end state is a working `train_diffusion.py` that trains a copy of blueberry 
 - Evaluation does not corrupt model state (same guarantee as AR eval)
 
 ### Scenario 3: Researcher continues using AR training unchanged
-**Given** the existing `train_olympiad.py` and all its configurations
+**Given** the existing `train_mmc.py` and all its configurations
 **When** the researcher runs any existing training command
 **Then** behavior is identical to before the refactor — no regressions in training, eval, graduation, checkpointing, or metrics.
 
@@ -64,13 +64,13 @@ The end state is a working `train_diffusion.py` that trains a copy of blueberry 
 ## Functional Requirements
 
 ### FR1: Shared Training Library Extraction
-Extract model-agnostic infrastructure from `train_olympiad.py` into `src/training/shared/` so both AR and diffusion training can import it.
+Extract model-agnostic infrastructure from `train_mmc.py` into `src/training/shared/` so both AR and diffusion training can import it.
 
 **FR1.1:** Progress bar, device setup, config loading, LR scheduler, gradient tools, graceful shutdown, and dummy data utilities are extracted and importable.
-**FR1.2:** `train_olympiad.py` imports from `training.shared` instead of defining these inline. Behavior is identical.
+**FR1.2:** `train_mmc.py` imports from `training.shared` instead of defining these inline. Behavior is identical.
 **FR1.3:** Checkpoint save/load uses an adapter pattern supporting both AR (ProfessorForcingTrainer format) and diffusion checkpoint formats. Existing checkpoints remain loadable.
 **FR1.4:** Shared `TrainingBatch` and `DiffusionBatch` types defined in `training.shared.batch_types`.
-**FR1.5:** WandB logging re-exports existing `olympiad_data.training.wandb_logger.init_wandb` (no duplication) and adds metric group helpers.
+**FR1.5:** WandB logging re-exports existing `mmc.training.wandb_logger.init_wandb` (no duplication) and adds metric group helpers.
 
 ### FR2: Curriculum System Extraction
 Extract curriculum management into `src/training/curriculum/` as a model-agnostic system.
@@ -122,13 +122,13 @@ The diffusion model must train within 32GB VRAM on a single RTX 5090 at batch_si
 Diffusion training steps may be slower than AR (bidirectional attention is ~2x compute of causal for same seq_len). This is acceptable. Target: at least 5 steps/sec at batch_size=32.
 
 ### NFR4: Code Organization
-Each extracted module has a single responsibility. No module exceeds 500 lines. The training scripts (`train_olympiad.py`, `train_diffusion.py`) are orchestrators importing from the library, not monoliths.
+Each extracted module has a single responsibility. No module exceeds 500 lines. The training scripts (`train_mmc.py`, `train_diffusion.py`) are orchestrators importing from the library, not monoliths.
 
 ## Scope
 
 ### In Scope
-- Extracting `training/shared/` and `training/curriculum/` from `train_olympiad.py`
-- Rewiring `train_olympiad.py` to import from extracted modules
+- Extracting `training/shared/` and `training/curriculum/` from `train_mmc.py`
+- Rewiring `train_mmc.py` to import from extracted modules
 - Building mulberry model (blueberry + DFM modifications)
 - Building `train_diffusion.py` with full curriculum support
 - Building `training/diffusion/` (corruption, sampling, eval, debug)
@@ -136,7 +136,7 @@ Each extracted module has a single responsibility. No module exceeds 500 lines. 
 - Smoke test demonstrating end-to-end diffusion training
 
 ### Out of Scope
-- Extracting `training/ar/` from `train_olympiad.py` (Phase 4 of refactor plan — deferred)
+- Extracting `training/ar/` from `train_mmc.py` (Phase 4 of refactor plan — deferred)
 - AR-to-diffusion weight conversion (attention mask annealing)
 - Few-step distillation (FS-DFM)
 - Comparative benchmarking AR vs diffusion
@@ -145,7 +145,7 @@ Each extracted module has a single responsibility. No module exceeds 500 lines. 
 
 ## Dependencies
 
-- Existing curriculum system (`src/olympiad_data/`) must remain stable
+- Existing curriculum system (`src/mmc/`) must remain stable
 - Existing `ModelRegistry` pattern for model registration
 - Existing tokenizer (StarCoder2-15b + 27 special math tokens)
 - Meta's `facebookresearch/flow_matching` library as reference (not a dependency — we implement our own)
@@ -164,7 +164,7 @@ Each extracted module has a single responsibility. No module exceeds 500 lines. 
 
 1. `train_diffusion.py` trains mulberry through at least stage 2.1 (basic addition) with decreasing loss
 2. Diffusion-sampled answers achieve >0% exact match accuracy on stage 2.1 within 10k steps (proving the pipeline works end-to-end, not that it matches AR performance)
-3. `train_olympiad.py` passes a regression test: identical metrics for 200 steps on stage 2.1 before and after refactor
+3. `train_mmc.py` passes a regression test: identical metrics for 200 steps on stage 2.1 before and after refactor
 4. The combined `training/` library is <3000 lines total (excluding diffusion-specific code)
 5. `train_diffusion.py` is <500 lines (proving the shared library carries its weight)
 

@@ -5,7 +5,7 @@ Implemented the orchestration layer for executing training runs across multiple 
 
 ## Files Created
 
-### 1. src/olympiad_data/runs/executor.py
+### 1. src/mmc/runs/executor.py
 Main implementation with three key classes:
 
 **ExecutionState:**
@@ -128,7 +128,7 @@ The executor integrates cleanly with the previously implemented phases:
 ## Usage Example
 
 ```python
-from olympiad_data.runs import RunConfig, RunExecutor
+from mmc.runs import RunConfig, RunExecutor
 
 # Load configuration
 config = RunConfig.from_yaml("arithmetic_v1.yaml")

@@ -83,7 +83,7 @@ Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --se
 `sample_stage.py 9.10 --seeds 1 3`:
 
 ```text
-stage 9.10  generator altitude_claim_9_10  class olympiad_data.generators.beside_siblings.geometry_09.AltitudeClaimGenerator
+stage 9.10  generator altitude_claim_9_10  class mmc.generators.beside_siblings.geometry_09.AltitudeClaimGenerator
 
 ===== seed 1  tokens 188  answer 'valid altitude'
 The altitude from the right angle $C$ of triangle $ABC$ meets $AB$ at $D$. Given $AD=40$ and $DB=250$, decide whether $CD=100$ is possible.
@@ -119,7 +119,7 @@ reject altitude claim
 `sample_stage.py 9.11 --seeds 1 2`:
 
 ```text
-stage 9.11  generator common_height_claim_9_11  class olympiad_data.generators.beside_siblings.geometry_09.CommonHeightClaimGenerator
+stage 9.11  generator common_height_claim_9_11  class mmc.generators.beside_siblings.geometry_09.CommonHeightClaimGenerator
 
 ===== seed 1  tokens 190  answer 'reject common-height claim'
 $B$ divides segment $AC$ so that $AB:BC=5:2$. For a point $D$, is it possible that $[ABD]=161$ and $[CBD]=64$?
@@ -155,7 +155,7 @@ consistent equal heights
 `sample_stage.py 9.12 --seeds 1 3`:
 
 ```text
-stage 9.12  generator correspondence_claim_9_12  class olympiad_data.generators.beside_siblings.geometry_09.CorrespondenceClaimGenerator
+stage 9.12  generator correspondence_claim_9_12  class mmc.generators.beside_siblings.geometry_09.CorrespondenceClaimGenerator
 
 ===== seed 1  tokens 181  answer 'valid correspondence'
 Triangle $ABC$ is claimed similar to triangle $DEF$ with $A$, $B$, $C$ matched to $D$, $E$, $F$. Given $AB:DE=2:5$, $BC=74$ and $EF=185$, decide whether the correspondence is valid.
@@ -191,7 +191,7 @@ reject correspondence
 `sample_stage.py 9.13 --seeds 1 2 5`:
 
 ```text
-stage 9.13  generator special_right_claim_9_13  class olympiad_data.generators.beside_siblings.geometry_09.SpecialRightClaimGenerator
+stage 9.13  generator special_right_claim_9_13  class mmc.generators.beside_siblings.geometry_09.SpecialRightClaimGenerator
 
 ===== seed 1  tokens 191  answer 'reject hypotenuse claim'
 Triangle $ABC$ has angles $\angle A=30°$, $\angle B=60°$, $\angle C=90°$ and short leg $BC=583$. Decide whether $AB=1,163$ is a valid hypotenuse.
@@ -240,7 +240,7 @@ Triangle $ABC$ has $\angle A=30°$, $\angle B=60°$, $\angle C=90°$ and $BC=760
 `sample_stage.py 9.14 --seeds 1 2`:
 
 ```text
-stage 9.14  generator isosceles_claim_9_14  class olympiad_data.generators.beside_siblings.geometry_09.IsoscelesClaimGenerator
+stage 9.14  generator isosceles_claim_9_14  class mmc.generators.beside_siblings.geometry_09.IsoscelesClaimGenerator
 
 ===== seed 1  tokens 230  answer 'reject isosceles claim'
 In triangle $ABC$, $AB=AC$. Decide whether $\angle A=34°$, $\angle B=74°$, $\angle C=72°$ is possible.
@@ -276,7 +276,7 @@ consistent isosceles angles
 `sample_stage.py 9.15 --seeds 1 4`:
 
 ```text
-stage 9.15  generator triangle_claim_9_15  class olympiad_data.generators.beside_siblings.geometry_09.TriangleClaimGenerator
+stage 9.15  generator triangle_claim_9_15  class mmc.generators.beside_siblings.geometry_09.TriangleClaimGenerator
 
 ===== seed 1  tokens 169  answer 'valid triangle angles'
 Decide whether a triangle $ABC$ can have $\angle A=146°$, $\angle B=5°$ and $\angle C=29°$.
@@ -310,7 +310,7 @@ reject triangle claim
 `sample_stage.py 9.16 --seeds 1 2`:
 
 ```text
-stage 9.16  generator parallel_claim_9_16  class olympiad_data.generators.beside_siblings.geometry_09.ParallelClaimGenerator
+stage 9.16  generator parallel_claim_9_16  class mmc.generators.beside_siblings.geometry_09.ParallelClaimGenerator
 
 ===== seed 1  tokens 228  answer 'not parallel'
 Line $BC$ crosses line $l$ at $B$ and line $m$ at $C$; $F$ is on ray $BC$ beyond $C$. With $A$ on $l$ and $D$ on $m$ on one side of $BC$, $\angle ABC=146°$ and $\angle DCF=143°$. Decide whether $l∥m$.

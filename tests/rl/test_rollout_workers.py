@@ -6,7 +6,7 @@ import time
 
 import pytest
 
-from olympiad_data.rl.workers import (
+from mmc.rl.workers import (
     CrashSafeJsonlWriter,
     RolloutWorkerPool,
     WorkerJob,

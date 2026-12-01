@@ -22,13 +22,13 @@ from pathlib import Path
 import pytest
 import sympy
 
-from olympiad_data.core.record_format import lean_answer_marks
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_meta as M
-from olympiad_data.tool_records.ops import lean_proof as P
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.core.record_format import lean_answer_marks
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_meta as M
+from mmc.tool_records.ops import lean_proof as P
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_meta_pins.json").read_text())
 META_OPS = sorted(n for n, o in LL.LEAN_OPS.items() if o.build.__module__ == M.__name__)

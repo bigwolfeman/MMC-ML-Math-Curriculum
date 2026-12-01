@@ -36,7 +36,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py 9.17 --seeds 1 2` (working tree on `37151f2`).
 
 ```text
-stage 9.17  generator law_of_cosines_sixty_9_17  class olympiad_data.generators.geometry.euclidea_triangles.LawOfCosinesSixtyGenerator
+stage 9.17  generator law_of_cosines_sixty_9_17  class mmc.generators.geometry.euclidea_triangles.LawOfCosinesSixtyGenerator
 
 ===== seed 1  tokens 222  answer '67'
 The sides $AB=32$ and $AC=77$ of $△ABC$ enclose the angle $∠BAC=60°$. How long is $BC$?

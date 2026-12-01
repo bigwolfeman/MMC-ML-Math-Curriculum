@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from olympiad_data.vocab.compact_extend import append_texts_to_vocab_map
-from olympiad_data.vocab.runtime_resolver import (
+from mmc.vocab.compact_extend import append_texts_to_vocab_map
+from mmc.vocab.runtime_resolver import (
     audit_stage_tokens,
     check_append_only_prefix,
     require_append_only_prefix,
@@ -35,8 +35,8 @@ def _write_map(path: Path, compact_to_full: list[int], full_size: int = 8) -> Pa
 
 
 def _stage64_generator_names() -> list[str]:
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401
+    from mmc.generators.registry import GeneratorRegistry
 
     names = []
     for stage in [f"64.{i}" for i in range(1, 14)]:
@@ -134,7 +134,7 @@ def test_stage64_audit_against_v3_reports_only_genuinely_missing_tokens(base_tok
     map cannot represent. Both directions are asserted below.
     """
     _require_stage64()
-    from olympiad_data.vocab import load_vocab_map
+    from mmc.vocab import load_vocab_map
 
     report = _stage64_audit(base_tokenizer, "data/vocab_map/v3")
     vocab_map = load_vocab_map("data/vocab_map/v3")
@@ -254,8 +254,8 @@ def test_resolve_runtime_vocab_map_fails_closed_when_auto_upgrade_disabled(base_
 
 
 def test_resolve_runtime_vocab_map_covers_optimization_stages(base_tokenizer, tmp_path):
-    import olympiad_data.generators  # noqa: F401
-    from olympiad_data.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401
+    from mmc.generators.registry import GeneratorRegistry
 
     source_map = Path("data/vocab_map/v3")
     if not source_map.exists():

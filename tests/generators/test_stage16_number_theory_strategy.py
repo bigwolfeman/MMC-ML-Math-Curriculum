@@ -11,18 +11,18 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.number_theory.advanced_strategy import (
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators.number_theory.advanced_strategy import (
     _euler_phi,
     _legendre_symbol,
     _multiplicative_order,
     _sum_two_squares,
     _valuation,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 STAGE16 = {
     "16.1": "modular_obstruction_16_1",

@@ -27,13 +27,13 @@ git status --short --branch
 Pre-diversity comparison worktree:
 
 ```text
-git worktree add --detach /tmp/Olympiad-AI-pre-92b79fc HEAD~1
+git worktree add --detach /tmp/MMC-pre-92b79fc HEAD~1
 ```
 
 Baseline probe on previous commit:
 
 ```text
-PYTHONPATH=/tmp/Olympiad-AI-pre-92b79fc/src \
+PYTHONPATH=/tmp/MMC-pre-92b79fc/src \
   <repo>/.venv/bin/python <inline probe>
 ```
 
@@ -135,7 +135,7 @@ Problem:
 Likely file:
 
 ```text
-src/olympiad_data/generators/strategy_recognition.py
+src/mmc/generators/strategy_recognition.py
 ```
 
 ## Moderate Trace-Branch Risk
@@ -368,11 +368,11 @@ Severity from corrected artifact:
 
 Responsible surfaces:
 
-- `src/olympiad_data/generators/strategy_recognition.py`
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
-- `src/olympiad_data/generators/algebra/inequality_strategy.py`
-- `src/olympiad_data/generators/algebra/functional_equation_strategy.py`
-- `src/olympiad_data/generators/combinatorics/strategy.py`
+- `src/mmc/generators/strategy_recognition.py`
+- `src/mmc/generators/algebra/olympiad_expansion.py`
+- `src/mmc/generators/algebra/inequality_strategy.py`
+- `src/mmc/generators/algebra/functional_equation_strategy.py`
+- `src/mmc/generators/combinatorics/strategy.py`
 
 ### Stage 18-24 and 29-40 Subagent Result
 

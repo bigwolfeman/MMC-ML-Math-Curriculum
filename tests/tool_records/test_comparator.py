@@ -15,8 +15,8 @@ import sys
 import pytest
 import sympy as sp
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records.comparator import ValueError_, read_captures_unused, read_guess, read_stdout, same
+from mmc.tool_records import comparator as C
+from mmc.tool_records.comparator import ValueError_, read_captures_unused, read_guess, read_stdout, same
 
 
 def _same_guess(a: str, b: str, typ: str, read: str | None = None) -> bool:
@@ -128,7 +128,7 @@ def _refused_in_child(call: str) -> str:
     failure instead of a stuck run. The 30 s limit guards the test only; the
     comparator's bound is a size, never a time."""
     code = (
-        "from olympiad_data.tool_records import comparator as C\n"
+        "from mmc.tool_records import comparator as C\n"
         "try:\n"
         f"    {call}\n"
         "    print('READ')\n"

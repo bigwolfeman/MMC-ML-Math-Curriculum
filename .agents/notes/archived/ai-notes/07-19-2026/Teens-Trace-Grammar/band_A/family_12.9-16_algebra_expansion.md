@@ -2,7 +2,7 @@
 
 ## Family map
 
-- Builder: `src/olympiad_data/generators/algebra/olympiad_expansion.py:213` (`_algebra_builder`)
+- Builder: `src/mmc/generators/algebra/olympiad_expansion.py:213` (`_algebra_builder`)
 - Registered via `_register` at olympiad_expansion.py:1098; specs at :1050–1057.
 - Lanes (`problem_types`): `core / edge / precondition / alternate` (`_STAGE12_EXPANSION_TYPES`, :130).
   Lanes only change SAMPLING (edge pools, a=0 for 12.11 precondition, sign flip for 12.13/12.15
@@ -334,7 +334,7 @@ F1´: rs·(r+s) also chains two lemmas; keep |r|,|s| ≤ 9 so r⁴+s⁴ ≤ 4 di
 
 ## Cert-oracle notes
 
-Oracle: `_check_stage12_expansion`, `src/olympiad_data/certification/oracles/algebra.py:288-358`.
+Oracle: `_check_stage12_expansion`, `src/mmc/certification/oracles/algebra.py:288-358`.
 It re-derives the expected answer from the **`given:` line only**, per stage regexes:
 
 - 12.9 `\(x\+1\)\((a)x\+(b)\)\+(c)=` — new given `(x+1)(5x+10)−7` uses a true minus sign and

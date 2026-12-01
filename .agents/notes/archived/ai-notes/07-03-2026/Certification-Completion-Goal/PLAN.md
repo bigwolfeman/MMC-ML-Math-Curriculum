@@ -74,7 +74,7 @@ Problem:
 
 Files:
 
-- `src/olympiad_data/certification/oracles/proof_graph.py`
+- `src/mmc/certification/oracles/proof_graph.py`
 - Domain oracles that return external checks:
   - `algebra.py`
   - `functional_equations.py`
@@ -123,9 +123,9 @@ Reason:
 
 Files:
 
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
-- `src/olympiad_data/generators/algebra/functional_equation_strategy.py`
-- `src/olympiad_data/certification/oracles/functional_equations.py`
+- `src/mmc/generators/algebra/olympiad_expansion.py`
+- `src/mmc/generators/algebra/functional_equation_strategy.py`
+- `src/mmc/certification/oracles/functional_equations.py`
 - `tests/certification/test_functional_equation_oracles.py`
 - `tests/generators/test_stage14_functional_equation_strategy.py`
 - `tests/generators/test_stage12_14_olympiad_expansion.py`
@@ -186,9 +186,9 @@ Reason:
 
 Files:
 
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
-- `src/olympiad_data/generators/algebra/inequality_strategy.py`
-- `src/olympiad_data/certification/oracles/algebra.py`
+- `src/mmc/generators/algebra/olympiad_expansion.py`
+- `src/mmc/generators/algebra/inequality_strategy.py`
+- `src/mmc/certification/oracles/algebra.py`
 - `tests/certification/test_algebra_oracles.py`
 - `tests/generators/test_stage13_inequality_strategy.py`
 - `tests/generators/test_stage12_14_olympiad_expansion.py`
@@ -227,9 +227,9 @@ Target substages:
 
 Files:
 
-- `src/olympiad_data/generators/algebra/algebraic_strategy.py` if present.
-- `src/olympiad_data/generators/algebra/olympiad_expansion.py`
-- `src/olympiad_data/certification/oracles/algebra.py`
+- `src/mmc/generators/algebra/algebraic_strategy.py` if present.
+- `src/mmc/generators/algebra/olympiad_expansion.py`
+- `src/mmc/certification/oracles/algebra.py`
 - `tests/certification/test_algebra_oracles.py`
 - `tests/generators/test_stage12_algebraic_strategy.py`
 
@@ -259,9 +259,9 @@ Reason:
 
 Files:
 
-- `src/olympiad_data/generators/combinatorics/strategy.py`
-- `src/olympiad_data/generators/combinatorics/deep_strategy.py`
-- `src/olympiad_data/certification/oracles/combinatorics.py`
+- `src/mmc/generators/combinatorics/strategy.py`
+- `src/mmc/generators/combinatorics/deep_strategy.py`
+- `src/mmc/certification/oracles/combinatorics.py`
 - `tests/certification/test_combinatorics_oracles.py`
 - `tests/generators/test_stage15_combinatorics_strategy.py`
 - `tests/generators/test_stage15_20_combinatorics_expansion.py`
@@ -340,9 +340,9 @@ Reason:
 
 Files:
 
-- `src/olympiad_data/generators/number_theory/advanced_strategy.py`
-- `src/olympiad_data/generators/number_theory/theorem_families.py`
-- `src/olympiad_data/certification/oracles/number_theory.py`
+- `src/mmc/generators/number_theory/advanced_strategy.py`
+- `src/mmc/generators/number_theory/theorem_families.py`
+- `src/mmc/certification/oracles/number_theory.py`
 - `tests/certification/test_number_theory_oracles.py`
 - `tests/generators/test_stage16_number_theory_strategy.py`
 - `tests/generators/test_stage16_23_number_theory_expansion.py`
@@ -394,9 +394,9 @@ Reason:
 
 Files:
 
-- `src/olympiad_data/certification/formal_artifacts.py`
-- New `src/olympiad_data/certification/artifact_schema.py`
-- New `src/olympiad_data/certification/artifact_builder.py`
+- `src/mmc/certification/formal_artifacts.py`
+- New `src/mmc/certification/artifact_schema.py`
+- New `src/mmc/certification/artifact_builder.py`
 - New `scripts/build_formal_artifact.py`
 - `tests/certification/test_formal_artifacts.py`
 - `tests/traces/test_z3_backend.py`
@@ -458,9 +458,9 @@ Substages:
 
 Files:
 
-- `src/olympiad_data/curriculum/stages.py`
-- New `src/olympiad_data/generators/formal_bridge.py`
-- `src/olympiad_data/certification/policy.py`
+- `src/mmc/curriculum/stages.py`
+- New `src/mmc/generators/formal_bridge.py`
+- `src/mmc/certification/policy.py`
 - Formal artifact modules/tests.
 
 Acceptance:
@@ -510,9 +510,9 @@ git status --short --branch
 PYTHONPATH=src .venv/bin/python - <<'PY'
 from collections import Counter
 import random
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 ranges = [(12,1,16),(13,1,16),(14,1,16),(15,1,18),(16,1,18),(20,1,15),(29,1,10),(30,1,12)]
 for st,a,b in ranges:
@@ -524,7 +524,7 @@ for st,a,b in ranges:
         gen=GeneratorRegistry.get(names[0])
         sub_acc=0
         for seed in range(3):
-            r=build_certification_report(gen.generate(_rng=random.Random(seed)), policy='olympiad_certified')
+            r=build_certification_report(gen.generate(_rng=random.Random(seed)), policy='curriculum_certified')
             total += 1
             accepted += int(r.accepted)
             sub_acc += int(r.accepted)

@@ -1,12 +1,12 @@
-"""Tests for olympiad_data.runs.checkpointing module."""
+"""Tests for mmc.runs.checkpointing module."""
 
 import pytest
 import math
 import tempfile
 from pathlib import Path
 
-from olympiad_data.runs.schema import CheckpointStrategy
-from olympiad_data.runs.checkpointing import (
+from mmc.runs.schema import CheckpointStrategy
+from mmc.runs.checkpointing import (
     CheckpointManager,
     DifficultyScheduler,
     get_difficulty_at_progress,

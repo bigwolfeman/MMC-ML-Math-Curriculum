@@ -9,20 +9,20 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.certification.artifact_builder import (
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.certification.artifact_builder import (
     build_lean_artifact,
     build_lean_reference_artifact,
     build_z3_artifact,
     main as artifact_builder_main,
     verify_artifact_file,
 )
-from olympiad_data.certification.formal_artifacts import (
+from mmc.certification.formal_artifacts import (
     lean_tool_status,
     problem_fingerprint,
 )
-from olympiad_data.generators import GeneratorRegistry
-from olympiad_data.generators.base import Domain, Problem, ReasoningStep
+from mmc.generators import GeneratorRegistry
+from mmc.generators.base import Domain, Problem, ReasoningStep
 
 
 def _problem(*, steps: tuple[str, ...], answer: str = "proved") -> Problem:
@@ -56,7 +56,7 @@ def _generated_artifact_path(problem) -> Path:
     Since 2026-09-04 the path and sha256 ride on ``cert_payload["formal_artifacts"]``
     rather than the trace line (which now carries only backend and status).
     """
-    from olympiad_data.generators.cert_payload import decode_cert_payload
+    from mmc.generators.cert_payload import decode_cert_payload
 
     data = decode_cert_payload(problem.cert_payload)
     assert data and data.get("formal_artifacts"), problem.cert_payload
@@ -506,7 +506,7 @@ def test_stage24_generated_formal_artifacts_grant_no_c4():
         # this test asserts the self-attested *verified* artifact -> unknown -> C1.
         problem = GeneratorRegistry.get(name).generate(problem_type="core", seed=0)
 
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
 
         assert report.accepted, (stage, report.checks)
         assert report.achieved_level is CertificationLevel.C1_ANSWER_ORACLE
@@ -522,7 +522,7 @@ def test_stage24_14_generated_formal_artifact_bad_hash_is_refuted():
     the trace line carries only backend and status, so the tamper target is
     the payload, not the steps.
     """
-    from olympiad_data.generators.cert_payload import decode_cert_payload, encode_cert_payload
+    from mmc.generators.cert_payload import decode_cert_payload, encode_cert_payload
 
     name = GeneratorRegistry.for_stage("28.14", instantiate=False)[0]
     problem = GeneratorRegistry.get(name).generate(problem_type="core", seed=0)
@@ -655,7 +655,7 @@ def test_stage29_generated_artifacts_grant_no_c4_without_live_z3(monkeypatch):
         assert names, stage
         problem = GeneratorRegistry.get(names[0]).generate()
 
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
         assert report.accepted, (stage, report.checks)
         assert report.achieved_level is CertificationLevel.C1_ANSWER_ORACLE
@@ -674,7 +674,7 @@ def test_stage29_generated_artifacts_grant_no_c4_without_live_z3(monkeypatch):
 
 
 def test_stage29_manifest_has_no_verified_lean_fixture_artifacts():
-    manifest = Path("src/olympiad_data/certification/fixtures/formal_bridge/manifest.json")
+    manifest = Path("src/mmc/certification/fixtures/formal_bridge/manifest.json")
     data = json.loads(manifest.read_text(encoding="utf-8"))
 
     for entry in data["artifacts"]:

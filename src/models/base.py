@@ -1,8 +1,8 @@
 """
-Base Protocol for Olympiad-AI trainable models.
+Base Protocol for MMC trainable models.
 
-This module defines the OlympiadModel Protocol that any model architecture
-must implement to be trainable with the Olympiad curriculum system.
+This module defines the MMCModel Protocol that any model architecture
+must implement to be trainable with the MMC curriculum system.
 
 The protocol ensures:
     1. Standard forward pass with optional labels for loss computation
@@ -10,9 +10,9 @@ The protocol ensures:
     3. Property access for model introspection (hidden_size, vocab_size)
 
 Example:
-    >>> from models import OlympiadModel, ModelRegistry
+    >>> from models import MMCModel, ModelRegistry
     >>> model = ModelRegistry.create("morph_seed", vocab_size=50000, d_model=512)
-    >>> # Model conforms to OlympiadModel protocol
+    >>> # Model conforms to MMCModel protocol
     >>> output = model.forward(input_ids, labels=labels)
     >>> logits = output["logits"]
 """
@@ -22,9 +22,9 @@ import torch
 
 
 @runtime_checkable
-class OlympiadModel(Protocol):
+class MMCModel(Protocol):
     """
-    Interface for models trainable on Olympiad curriculum.
+    Interface for models trainable on MMC curriculum.
 
     Any model implementing this protocol can be used with:
         - TeacherForcingTrainer for the weighted-NLL training step

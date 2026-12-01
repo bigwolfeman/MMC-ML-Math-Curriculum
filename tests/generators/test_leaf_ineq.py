@@ -18,11 +18,11 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import verified_goal as vg
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_notation import MINUS
-from olympiad_data.generators.verified_goal_leaf_steps_ineq import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import verified_goal as vg
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_notation import MINUS
+from mmc.generators.verified_goal_leaf_steps_ineq import (
     _amgm_gap,
     _bounded_min,
     _cauchy_gap,

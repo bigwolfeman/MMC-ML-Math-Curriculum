@@ -12,7 +12,7 @@ schedule's stages plus the sibling fragments. That is every stage whose DSL rows
 Phase B sibling bundles and the Phase C recovery mix draw (Phase B tool stages draw tool rows
 only). It is read from the YAML, so the test needs no tool pool.
 
-Size: ``OLYMPIAD_CERTIFIED_SAMPLES_PER_STAGE`` samples per stage (default 1: 1,257 tests in about 15 s;
+Size: ``CURRICULUM_CERTIFIED_SAMPLES_PER_STAGE`` samples per stage (default 1: 1,257 tests in about 15 s;
 30 per stage, the 2026-11-06 audit draw, takes about 32 s; measured 2026-11-07 on the workstation).
 """
 from __future__ import annotations
@@ -24,17 +24,17 @@ from pathlib import Path
 import pytest
 import yaml
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     load_old_schedule,
     old_schedule_stages,
     sibling_fragment_members,
 )
-from olympiad_data.curriculum.schedule_compose import real_sample_stages
+from mmc.curriculum.schedule_compose import real_sample_stages
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
 SCHEDULES = ("smollm2_staged_ideal", "smollm2_staged_practical")
-SAMPLES = int(os.environ.get("OLYMPIAD_CERTIFIED_SAMPLES_PER_STAGE", "1"))
+SAMPLES = int(os.environ.get("CURRICULUM_CERTIFIED_SAMPLES_PER_STAGE", "1"))
 SEED = 20260930  # run.seed of the SmolLM2 pilot config
 
 
@@ -58,10 +58,10 @@ def scheduled_dsl_stages() -> list[str]:
 
 @functools.lru_cache(maxsize=None)
 def _manager():
-    from olympiad_data.datasets.shard_manager import ShardConfig, ShardManager
-    from olympiad_data.language import create_spinner
-    from olympiad_data.tool_records.trained_form import THINK_BOXED, model_tokenizer_name
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.datasets.shard_manager import ShardConfig, ShardManager
+    from mmc.language import create_spinner
+    from mmc.tool_records.trained_form import THINK_BOXED, model_tokenizer_name
+    from mmc.vocab import build_augmented_tokenizer
 
     try:
         tokenizer, formatter = build_augmented_tokenizer(

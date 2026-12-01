@@ -26,13 +26,13 @@ from fractions import Fraction
 from functools import lru_cache
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.base import ReasoningStep
-from olympiad_data.generators.geometry.euclidea_common import fmt_point, fmt_radical
-from olympiad_data.generators.geometry.strategy_common import fmt_frac
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import create_spinner
-from olympiad_data.traces.geometry import verify_geometry_trace
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.base import ReasoningStep
+from mmc.generators.geometry.euclidea_common import fmt_point, fmt_radical
+from mmc.generators.geometry.strategy_common import fmt_frac
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import create_spinner
+from mmc.traces.geometry import verify_geometry_trace
 
 SEEDS = range(1, 401)
 NUM = re.compile(r"−?\d[\d,]*(?:/\d[\d,]*)?")
@@ -338,7 +338,7 @@ def test_instance_space_and_answer_spread(stage):
 
 @lru_cache(maxsize=1)
 def _formatter_and_tokenizer():
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer(tokenizer_name="HuggingFaceTB/SmolLM2-135M", verbose=False)
     return formatter, tokenizer
@@ -358,14 +358,14 @@ def test_dsl_record_fits_the_512_token_ceiling(stage):
 
 
 def test_incircle_pool_drops_every_answer_that_equals_a_side():
-    from olympiad_data.generators.geometry.euclidea_circles import incircle_instances
+    from mmc.generators.geometry.euclidea_circles import incircle_instances
 
     pool = incircle_instances()
     assert all((bc + ca + ab) // 2 - bc not in (bc, ca, ab) for bc, ca, ab in pool)
     from itertools import permutations
 
-    from olympiad_data.generators.geometry.euclidea_circles import HERONIAN_MAX_SIDE
-    from olympiad_data.generators.geometry.euclidea_common import heronian_triangles
+    from mmc.generators.geometry.euclidea_circles import HERONIAN_MAX_SIDE
+    from mmc.generators.geometry.euclidea_common import heronian_triangles
 
     every = {p for t in heronian_triangles(HERONIAN_MAX_SIDE) for p in permutations(t)}
     dropped = every - set(pool)

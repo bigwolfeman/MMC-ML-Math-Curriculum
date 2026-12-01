@@ -13,10 +13,10 @@ import base64
 import json
 from dataclasses import replace
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.certification.oracles._answer_bind import expected_answer
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ReasoningStep
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.certification.oracles._answer_bind import expected_answer
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ReasoningStep
 
 _SURFACE = "A=(0,0), B=(4,0), C=(4,4), D=(0,4)"
 _ANSWER = "predicate certified"
@@ -72,7 +72,7 @@ def _check(report, check_id: str):
 
 
 def _assert_certifies(checks: list[dict]):
-    report = build_certification_report(_problem(checks), policy="olympiad_certified")
+    report = build_certification_report(_problem(checks), policy="curriculum_certified")
     payload_check = _check(report, "verified_geometry_predicates")
     assert payload_check.status.value == "verified", payload_check.details
     assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
@@ -80,7 +80,7 @@ def _assert_certifies(checks: list[dict]):
 
 
 def _assert_refutes(checks: list[dict]):
-    report = build_certification_report(_problem(checks), policy="olympiad_certified")
+    report = build_certification_report(_problem(checks), policy="curriculum_certified")
     payload_check = _check(report, "verified_geometry_predicates")
     assert payload_check.status.value == "refuted", payload_check.details
     assert not report.accepted
@@ -243,7 +243,7 @@ def test_stage_27_payload_binds_answer_and_stage():
             [{"op": "concyclic_det", "a": [0, 0], "b": [4, 0], "c": [4, 4], "d": [0, 4], "expected": True}],
             stage="27.5",
         ),
-        policy="olympiad_certified",
+        policy="curriculum_certified",
     )
     assert _check(report, "verified_geometry_predicates").status.value == "verified"
 
@@ -254,7 +254,7 @@ def test_stage_27_payload_binds_answer_and_stage():
         ),
         stage="27.6",
     )
-    report = build_certification_report(mismatched, policy="olympiad_certified")
+    report = build_certification_report(mismatched, policy="curriculum_certified")
     check = _check(report, "verified_geometry_predicates")
     assert check.status.value == "refuted"
     assert any("stage binding" in detail for detail in check.details)

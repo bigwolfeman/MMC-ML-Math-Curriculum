@@ -7,16 +7,16 @@ import pytest
 import torch
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.training.hydra_runtime import (
+from mmc.training.hydra_runtime import (
     build_run_config,
     flatten_training_config,
     resolved_container,
     validate_resolved_training_config,
     validate_stage1_data,
 )
-from train_olympiad import create_generator_optimizer
-from olympiad_data.curriculum.stages import MAX_STAGE, SIBLING_STAGE_IDS
-from olympiad_data.vocab.runtime_resolver import enumerate_runtime_stage_ids
+from train_mmc import create_generator_optimizer
+from mmc.curriculum.stages import MAX_STAGE, SIBLING_STAGE_IDS
+from mmc.vocab.runtime_resolver import enumerate_runtime_stage_ids
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,7 +26,7 @@ def _resolved():
     with initialize_config_dir(version_base="1.3", config_dir=str(ROOT / "configs")):
         config = compose(
             config_name="train/morph_seed_512_math_v2",
-            overrides=["runtime.output_dir=/tmp/olympiad-stage1-test"],
+            overrides=["runtime.output_dir=/tmp/mmc-stage1-test"],
         )
     return resolved_container(config)
 
@@ -212,19 +212,19 @@ def test_hydra_launch_selects_morph_kernels_before_model_import():
     code = """
 from hydra import compose, initialize_config_dir
 from pathlib import Path
-from olympiad_data.training.hydra_runtime import resolved_container, flatten_training_config
-import train_olympiad
+from mmc.training.hydra_runtime import resolved_container, flatten_training_config
+import train_mmc
 
 root = Path.cwd()
 with initialize_config_dir(version_base='1.3', config_dir=str(root / 'configs')):
     config = compose(
         config_name='train/morph_seed_512_math_v2',
-        overrides=['runtime.output_dir=/tmp/olympiad-stage1-kernel-test'],
+        overrides=['runtime.output_dir=/tmp/mmc-stage1-kernel-test'],
     )
 flat = flatten_training_config(resolved_container(config))
-train_olympiad.configure_model_runtime_environment(flat)
-registry = train_olympiad.get_model_registry()
-kwargs = train_olympiad._morph_seed_struct_kwargs('morph_seed', flat)
+train_mmc.configure_model_runtime_environment(flat)
+registry = train_mmc.get_model_registry()
+kwargs = train_mmc._morph_seed_struct_kwargs('morph_seed', flat)
 assert 'morph_seed' in registry.list_models()
 assert kwargs['retention_gate_init'] == -6.0
 assert kwargs['retention_gate_bias'] == 2.0
@@ -233,7 +233,7 @@ assert kwargs['hc_init_gain'] == 0.1
 assert __import__('os').environ['DISABLE_FUSED_KERNELS'] == '0'
 flat['_declared_model_fields'].append('ignored_fake_field')
 try:
-    train_olympiad._morph_seed_struct_kwargs('morph_seed', flat)
+    train_mmc._morph_seed_struct_kwargs('morph_seed', flat)
 except ValueError as exc:
     assert 'ignored_fake_field' in str(exc)
 else:
@@ -253,7 +253,7 @@ else:
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_train_olympiad_is_the_only_stage1_training_executable():
+def test_train_mmc_is_the_only_stage1_training_executable():
     assert not (ROOT / "src" / "train_stage1_curriculum.py").exists()
-    source = (ROOT / "src" / "train_olympiad.py").read_text(encoding="utf-8")
+    source = (ROOT / "src" / "train_mmc.py").read_text(encoding="utf-8")
     assert 'if "--hydra" in sys.argv' in source

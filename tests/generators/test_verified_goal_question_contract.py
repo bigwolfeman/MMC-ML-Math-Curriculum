@@ -24,9 +24,9 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.oracles import verified_goal as oracle
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.oracles import verified_goal as oracle
+from mmc.generators.registry import GeneratorRegistry
 
 SEEDS = range(1, 401)
 NUMBER = re.compile(r"-?\d+")

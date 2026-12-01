@@ -4,28 +4,28 @@ import json
 
 import pytest
 
-import olympiad_data.rl  # noqa: F401 - imports standard rollout registrations
-from olympiad_data.certification import CertificationLevel, CertificationReport
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ProblemGenerator, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.rl.dsl import build_rollout_graph
-from olympiad_data.rl.dsl.registry import telemetry_profile_registry
-from olympiad_data.rl.rollout import (
+import mmc.rl  # noqa: F401 - imports standard rollout registrations
+from mmc.certification import CertificationLevel, CertificationReport
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ProblemGenerator, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.rl.dsl import build_rollout_graph
+from mmc.rl.dsl.registry import telemetry_profile_registry
+from mmc.rl.rollout import (
     RolloutExecutor,
     RolloutTask,
     ScriptedPolicyRuntime,
     default_gates,
     default_parsers,
 )
-from olympiad_data.rl.reports import summarize_branch_metrics
-from olympiad_data.rl.selection import (
+from mmc.rl.reports import summarize_branch_metrics
+from mmc.rl.selection import (
     FixedRolloutTaskSelection,
     SourceSelection,
     load_rl_selection,
 )
-from olympiad_data.rl.source import compile_source_tasks
-from olympiad_data.rl.telemetry import extract_events
+from mmc.rl.source import compile_source_tasks
+from mmc.rl.telemetry import extract_events
 
 
 @GeneratorRegistry.register("rl_example_addition", override=True)
@@ -209,7 +209,7 @@ def test_prompt_adapter_wraps_public_question_without_answer_leak(monkeypatch):
         accepted=True,
         checks=(),
     )
-    monkeypatch.setattr("olympiad_data.rl.source.build_certification_report", lambda *args, **kwargs: accepted)
+    monkeypatch.setattr("mmc.rl.source.build_certification_report", lambda *args, **kwargs: accepted)
     source = SourceSelection(
         kind="stage_bundle",
         sample_stages=("5.98.1",),
@@ -218,7 +218,7 @@ def test_prompt_adapter_wraps_public_question_without_answer_leak(monkeypatch):
         difficulty=1.0,
         seed=9801,
         require_certification=True,
-        certification_policy="olympiad_certified",
+        certification_policy="curriculum_certified",
         use_z3=False,
         prompt_adapter="stage5_example_v1",
         distractor_policy="benign_context_v1",

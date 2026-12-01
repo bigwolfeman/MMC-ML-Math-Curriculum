@@ -127,7 +127,7 @@ def main():
     args = ap.parse_args()
 
     from morph.model.transformer import MORPHTransformer
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
     from datasets import load_dataset
 
     device = torch.device(args.device)

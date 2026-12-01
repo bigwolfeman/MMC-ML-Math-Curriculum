@@ -21,7 +21,7 @@ The band-34 stages 34.1-34.12 (boolean logic) are in
 
 ## 1. Substages covered
 
-Every stage is one generator of `src/olympiad_data/generators/proof_verbs.py`
+Every stage is one generator of `src/mmc/generators/proof_verbs.py`
 with one lane, and every lane is its own template group.
 
 | id | name | generator | question | answer (seed 1) |

@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from olympiad_data.curriculum.phase_compose import (
+from mmc.curriculum.phase_compose import (
     _check_holdout,
     compose_phases,
     held_as_duplicate,
@@ -28,7 +28,7 @@ from olympiad_data.curriculum.phase_compose import (
     old_schedule_stages,
     sibling_fragment_members,
 )
-from olympiad_data.curriculum.schedule_compose import real_sample_stages
+from mmc.curriculum.schedule_compose import real_sample_stages
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIGS = ROOT / "configs"
@@ -41,7 +41,7 @@ SCHEDULES = ("smollm2_staged_ideal", "smollm2_staged_practical")
 def _old_members() -> list[str]:
     """The old-schedule stages the SmolLM2 schedules train: the old schedule minus the retired stages (band 85,
     configs/runs/smollm2_retired_stages.yaml)."""
-    from olympiad_data.curriculum.phase_compose import load_retired_stages
+    from mmc.curriculum.phase_compose import load_retired_stages
 
     retired = load_retired_stages("runs/smollm2_retired_stages.yaml", CONFIGS)
     return [m for m in real_sample_stages(old_schedule_stages(load_old_schedule(CONFIGS, OLD), CONFIGS))

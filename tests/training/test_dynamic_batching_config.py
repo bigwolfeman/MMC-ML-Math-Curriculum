@@ -5,8 +5,8 @@ from pathlib import Path
 
 from hydra import compose, initialize_config_dir
 
-from olympiad_data.datasets.batching import DynamicBatchingConfig
-from olympiad_data.training.hydra_runtime import flatten_training_config, resolved_container
+from mmc.datasets.batching import DynamicBatchingConfig
+from mmc.training.hydra_runtime import flatten_training_config, resolved_container
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -15,7 +15,7 @@ def _flat(overrides):
     with initialize_config_dir(version_base="1.3", config_dir=str(ROOT / "configs")):
         config = compose(
             config_name="train/morph_seed_512_math_v2",
-            overrides=["runtime.output_dir=/tmp/olympiad-stage1-test", *overrides],
+            overrides=["runtime.output_dir=/tmp/mmc-stage1-test", *overrides],
         )
     return flatten_training_config(resolved_container(config))
 

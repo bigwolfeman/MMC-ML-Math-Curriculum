@@ -4,7 +4,7 @@ Status: specified, implementation not started
 
 ## T01: initialization decision
 
-The main V2 run initializes from the existing learned Olympiad-AI checkpoint.
+The main V2 run initializes from the existing learned MMC checkpoint.
 It does not start from random weights. Preserve architecture, learned parameters,
 persistent model buffers, quantization state and tokenizer identity. The source
 checkpoint is immutable. All new checkpoints use a distinct directory and W&B

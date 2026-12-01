@@ -294,7 +294,7 @@ def check_steps(steps: Sequence[str]) -> Tuple[List[FalseEquality], int]:
 
 def scheduled_stages(config_root: Path = ROOT / "configs") -> List[str]:
     """Every stage a production curriculum samples (old schedule + sibling fragments)."""
-    from olympiad_data.curriculum.phase_compose import production_coverage
+    from mmc.curriculum.phase_compose import production_coverage
 
     coverage = production_coverage(config_root)  # owners: stage id -> the configs that schedule it
     return sorted(coverage.owners, key=stage_key)
@@ -320,10 +320,10 @@ def draw_stage(stage: str, seeds: Iterable[int], *, certify: bool = True) -> Ite
     generates it (difficulty 1.0 under the stage digit limits) and certified
     under the training policy. A draw that fails certification is reported as
     an error: the shard would resample it, so its lines never train."""
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.datasets.sample_draw import generate_sample, stage_generator_names
-    from olympiad_data.datasets.shard_manager import _certify_problem_for_training, _unwrap_certified_problem
-    from olympiad_data.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.datasets.sample_draw import generate_sample, stage_generator_names
+    from mmc.datasets.shard_manager import _certify_problem_for_training, _unwrap_certified_problem
+    from mmc.generators.registry import GeneratorRegistry
 
     names = stage_generator_names(stage)
     generators = [(name, GeneratorRegistry.get(name)) for name in names]
@@ -333,7 +333,7 @@ def draw_stage(stage: str, seeds: Iterable[int], *, certify: bool = True) -> Ite
                 problem = generate_sample(generator, stage=stage, difficulty=1.0, rng=random.Random(seed))
                 if certify:
                     problem = _unwrap_certified_problem(
-                        _certify_problem_for_training(problem, required_level=None, policy="olympiad_certified"))
+                        _certify_problem_for_training(problem, required_level=None, policy="curriculum_certified"))
             except Exception as exc:  # noqa: BLE001 - reported, not hidden
                 yield Draw(stage, name, seed, error=f"{type(exc).__name__}: {exc}"[:300])
                 continue

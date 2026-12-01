@@ -2,7 +2,7 @@
 
 ## Family map
 
-- Builder: `src/olympiad_data/generators/combinatorics/deep_strategy.py:182`
+- Builder: `src/mmc/generators/combinatorics/deep_strategy.py:182`
   (`_stage15_builder`); specs `_STAGE15` :555-565; registered :585-586 with lanes
   `formula/edge/small_oracle/witness`. (Same file's `_stage20_builder` is band B.)
 - 15.10 restricted permutations, 15.11 derangements, 15.12 stars-and-bars, 15.13 Catalan,

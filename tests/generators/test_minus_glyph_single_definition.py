@@ -12,7 +12,7 @@ grader that folded U+2212 to ASCII on only one side (see
 of bug comes back.
 
 The fix consolidates to one literal definition, at
-``olympiad_data.core.text_norm.RENDER_MINUS``, with every other module
+``mmc.core.text_norm.RENDER_MINUS``, with every other module
 re-exporting or importing that name unchanged. This test is the gate that
 keeps it that way: it scans every module-level assignment in ``src/`` with
 ``ast`` (not a regex over source text, which a reformatted string could
@@ -31,7 +31,7 @@ from pathlib import Path
 import pytest
 
 # The one place the glyph itself is allowed to appear as a literal.
-_CANONICAL_MODULE = "src/olympiad_data/core/text_norm.py"
+_CANONICAL_MODULE = "src/mmc/core/text_norm.py"
 _CANONICAL_NAME = "RENDER_MINUS"
 
 # U+2212 MINUS SIGN -- the exact glyph this repeatedly drifted on. Written as
@@ -102,7 +102,7 @@ def test_exactly_one_minus_glyph_definition() -> None:
         f"{_CANONICAL_MODULE}::{_CANONICAL_NAME} may assign the literal "
         "glyph directly. Every other module must import it (or re-export it "
         "under a compatibility name, e.g. "
-        "`from olympiad_data.core.text_norm import RENDER_MINUS as MINUS`) "
+        "`from mmc.core.text_norm import RENDER_MINUS as MINUS`) "
         "rather than writing a second copy of the character."
     )
 

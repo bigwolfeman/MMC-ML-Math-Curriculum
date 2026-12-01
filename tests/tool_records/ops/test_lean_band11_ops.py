@@ -23,11 +23,11 @@ from pathlib import Path
 
 import pytest
 
-from olympiad_data.tool_records import admission as AD
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
+from mmc.tool_records import admission as AD
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_band11_pins.json").read_text())
 FILES = ("band-11-geometry-bridges/synthesis-ratios.md", "band-11-geometry-bridges/synthesis-transforms.md",

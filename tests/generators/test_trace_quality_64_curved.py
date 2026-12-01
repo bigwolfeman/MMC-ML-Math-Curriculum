@@ -22,10 +22,10 @@ from fractions import Fraction
 
 import pytest
 
-from olympiad_data.core.text_norm import fold_dashes
-from olympiad_data.generators.geometry import curved_geometry_bridge  # noqa: F401
-from olympiad_data.generators.geometry import transform_selection_bridge  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.text_norm import fold_dashes
+from mmc.generators.geometry import curved_geometry_bridge  # noqa: F401
+from mmc.generators.geometry import transform_selection_bridge  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 STAGES = {
     "64.7": "spherical_radian_geometry_64_7",

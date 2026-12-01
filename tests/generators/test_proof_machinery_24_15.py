@@ -15,10 +15,10 @@ from __future__ import annotations
 import random
 import pytest
 
-import olympiad_data.generators as _gens  # noqa: F401
-from olympiad_data.certification.certifier import certify_problem
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators as _gens  # noqa: F401
+from mmc.certification.certifier import certify_problem
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 STAGE = "24.15"
 DRAWS = 200

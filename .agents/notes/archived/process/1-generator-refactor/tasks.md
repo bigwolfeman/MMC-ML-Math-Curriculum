@@ -72,27 +72,27 @@
 
 ### Config Types Module
 
-- [X] T014 [P] [US2] Create src/olympiad_data/generators/config/ directory structure
-- [X] T015 [P] [US2] Implement OperandShape dataclass with validation in src/olympiad_data/generators/config/types.py
-- [X] T016 [US2] Implement DifficultyTier dataclass with validation in src/olympiad_data/generators/config/types.py
-- [X] T017 [US2] Implement StageConfig dataclass with sample_shape() and get_params_for_difficulty() in src/olympiad_data/generators/config/types.py
-- [X] T018 [US2] Create __init__.py exporting all types in src/olympiad_data/generators/config/__init__.py
+- [X] T014 [P] [US2] Create src/mmc/generators/config/ directory structure
+- [X] T015 [P] [US2] Implement OperandShape dataclass with validation in src/mmc/generators/config/types.py
+- [X] T016 [US2] Implement DifficultyTier dataclass with validation in src/mmc/generators/config/types.py
+- [X] T017 [US2] Implement StageConfig dataclass with sample_shape() and get_params_for_difficulty() in src/mmc/generators/config/types.py
+- [X] T018 [US2] Create __init__.py exporting all types in src/mmc/generators/config/__init__.py
 - [X] T019 [US2] Create unit tests for config types in tests/generators/test_config_types.py
 
 ### Reasoning Strategy Module
 
-- [X] T020 [P] [US2] Create src/olympiad_data/generators/reasoning/ directory structure
-- [X] T021 [US2] Implement ReasoningStrategy Protocol in src/olympiad_data/generators/reasoning/__init__.py
-- [X] T022 [US2] Extract _compute_carry_pattern() and CarryPatternStrategy in src/olympiad_data/generators/reasoning/arithmetic.py
-- [X] T023 [P] [US2] Extract _compute_borrow_pattern() and BorrowPatternStrategy in src/olympiad_data/generators/reasoning/arithmetic.py
-- [X] T024 [P] [US2] Extract DistributiveStrategy for multiplication in src/olympiad_data/generators/reasoning/arithmetic.py
-- [X] T025 [US2] Extract VerifyFactorizationStrategy for division in src/olympiad_data/generators/reasoning/arithmetic.py
+- [X] T020 [P] [US2] Create src/mmc/generators/reasoning/ directory structure
+- [X] T021 [US2] Implement ReasoningStrategy Protocol in src/mmc/generators/reasoning/__init__.py
+- [X] T022 [US2] Extract _compute_carry_pattern() and CarryPatternStrategy in src/mmc/generators/reasoning/arithmetic.py
+- [X] T023 [P] [US2] Extract _compute_borrow_pattern() and BorrowPatternStrategy in src/mmc/generators/reasoning/arithmetic.py
+- [X] T024 [P] [US2] Extract DistributiveStrategy for multiplication in src/mmc/generators/reasoning/arithmetic.py
+- [X] T025 [US2] Extract VerifyFactorizationStrategy for division in src/mmc/generators/reasoning/arithmetic.py
 
 ### Base Class Modifications
 
-- [X] T026 [US2] Add _rng parameter to ProblemGenerator.generate() signature in src/olympiad_data/generators/base.py
-- [X] T027 [US2] Add operand_shape and commute parameters to generate() in src/olympiad_data/generators/base.py
-- [X] T028 [US2] Create BinaryOpGenerator base class in src/olympiad_data/generators/arithmetic/binary_op.py
+- [X] T026 [US2] Add _rng parameter to ProblemGenerator.generate() signature in src/mmc/generators/base.py
+- [X] T027 [US2] Add operand_shape and commute parameters to generate() in src/mmc/generators/base.py
+- [X] T028 [US2] Create BinaryOpGenerator base class in src/mmc/generators/arithmetic/binary_op.py
 - [X] T029 [US2] Create unit tests for BinaryOpGenerator in tests/generators/test_binary_op.py
 
 ---
@@ -108,20 +108,20 @@
 
 ### Addition Stage Configs
 
-- [X] T030 [US3] Define ADDITION_2A_CONFIG with shapes and tiers in src/olympiad_data/generators/config/arithmetic_stages.py
-- [X] T031 [P] [US3] Define ADDITION_2F_CONFIG (3-digit) in src/olympiad_data/generators/config/arithmetic_stages.py
-- [X] T032 [P] [US3] Define ADDITION_2H_CONFIG (4-digit) in src/olympiad_data/generators/config/arithmetic_stages.py
+- [X] T030 [US3] Define ADDITION_2A_CONFIG with shapes and tiers in src/mmc/generators/config/arithmetic_stages.py
+- [X] T031 [P] [US3] Define ADDITION_2F_CONFIG (3-digit) in src/mmc/generators/config/arithmetic_stages.py
+- [X] T032 [P] [US3] Define ADDITION_2H_CONFIG (4-digit) in src/mmc/generators/config/arithmetic_stages.py
 
 ### Addition Generator V2
 
-- [X] T033 [US3] Implement AdditionGenerator(BinaryOpGenerator) in src/olympiad_data/generators/arithmetic/addition_v2.py
-- [X] T034 [US3] Create factory function create_addition_generator(stage_id) in src/olympiad_data/generators/arithmetic/addition_v2.py
-- [X] T035 [US3] Register v2 generators under temporary names (addition_2a_v2, etc.) in src/olympiad_data/generators/arithmetic/addition_v2.py
+- [X] T033 [US3] Implement AdditionGenerator(BinaryOpGenerator) in src/mmc/generators/arithmetic/addition_v2.py
+- [X] T034 [US3] Create factory function create_addition_generator(stage_id) in src/mmc/generators/arithmetic/addition_v2.py
+- [X] T035 [US3] Register v2 generators under temporary names (addition_2a_v2, etc.) in src/mmc/generators/arithmetic/addition_v2.py
 
 ### Cross-Validation
 
 - [X] T036 [US3] Create cross-validation test comparing v1 and v2 (1000 problems each) in tests/test_addition_migration.py
-- [X] T037 [US3] Swap registrations: addition_substage_2a → AdditionGenerator in src/olympiad_data/generators/arithmetic/addition_v2.py
+- [X] T037 [US3] Swap registrations: addition_substage_2a → AdditionGenerator in src/mmc/generators/arithmetic/addition_v2.py
 - [X] T038 [US3] Verify golden contracts still pass after swap
 
 ---
@@ -137,20 +137,20 @@
 
 ### Subtraction Family (2b, 2g, 2i)
 
-- [X] T039 [P] [US4] Define subtraction stage configs in src/olympiad_data/generators/config/arithmetic_stages.py
-- [X] T040 [P] [US4] Implement SubtractionGenerator and register in src/olympiad_data/generators/arithmetic/subtraction_v2.py
+- [X] T039 [P] [US4] Define subtraction stage configs in src/mmc/generators/config/arithmetic_stages.py
+- [X] T040 [P] [US4] Implement SubtractionGenerator and register in src/mmc/generators/arithmetic/subtraction_v2.py
 - [X] T041 [US4] Cross-validate and swap subtraction registrations
 
 ### Multiplication Family (2c, 2c2, 2c3, 2c4, 2j, 2l)
 
-- [X] T042 [P] [US4] Define 6 multiplication stage configs in src/olympiad_data/generators/config/arithmetic_stages.py
-- [X] T043 [P] [US4] Implement MultiplicationGenerator with distributive strategy in src/olympiad_data/generators/arithmetic/multiplication_v2.py
+- [X] T042 [P] [US4] Define 6 multiplication stage configs in src/mmc/generators/config/arithmetic_stages.py
+- [X] T043 [P] [US4] Implement MultiplicationGenerator with distributive strategy in src/mmc/generators/arithmetic/multiplication_v2.py
 - [X] T044 [US4] Cross-validate and swap multiplication registrations
 
 ### Division Family (2d, 2k, 2m)
 
-- [X] T045 [P] [US4] Define division stage configs in src/olympiad_data/generators/config/arithmetic_stages.py
-- [X] T046 [P] [US4] Implement DivisionGenerator with verify factorization in src/olympiad_data/generators/arithmetic/division_v2.py
+- [X] T045 [P] [US4] Define division stage configs in src/mmc/generators/config/arithmetic_stages.py
+- [X] T046 [P] [US4] Implement DivisionGenerator with verify factorization in src/mmc/generators/arithmetic/division_v2.py
 - [X] T047 [US4] Cross-validate and swap division registrations
   - NOTE: Golden tests fail - v2 uses different RNG sequences
   - V2 registrations swapped to original names with override=True
@@ -158,10 +158,10 @@
 
 ### Other Operations (2e, 2n-2p, 2u-2x, 2y-2ac)
 
-- [X] T048 [P] [US4] Implement ModulusGenerator and register in src/olympiad_data/generators/arithmetic/modulus_v2.py
-- [X] T049 [P] [US4] Implement MixedOpsGenerator for 2n, 2o, 2p in src/olympiad_data/generators/arithmetic/mixed_v2.py
-- [X] T050 [P] [US4] Implement ComparisonGenerator for 2u-2x in src/olympiad_data/generators/arithmetic/comparison_v2.py
-- [X] T051 [P] [US4] Implement NegativeOpsGenerator for 2y-2ac in src/olympiad_data/generators/arithmetic/negative_v2.py
+- [X] T048 [P] [US4] Implement ModulusGenerator and register in src/mmc/generators/arithmetic/modulus_v2.py
+- [X] T049 [P] [US4] Implement MixedOpsGenerator for 2n, 2o, 2p in src/mmc/generators/arithmetic/mixed_v2.py
+- [X] T050 [P] [US4] Implement ComparisonGenerator for 2u-2x in src/mmc/generators/arithmetic/comparison_v2.py
+- [X] T051 [P] [US4] Implement NegativeOpsGenerator for 2y-2ac in src/mmc/generators/arithmetic/negative_v2.py
 - [X] T052 [US4] Cross-validate and swap all remaining registrations
   - COMPLETED: Swapped registrations for modulus (2e), mixed (2n/2o/2p), comparison (2u-2x), negative (2y/2z/2za)
   - V2 registrations use override=True to replace original registry entries
@@ -202,9 +202,9 @@
 
 ### Deprecation and Cleanup
 
-- [X] T059 Add deprecation warnings to old classes in src/olympiad_data/generators/arithmetic/substage_basic.py
-- [X] T060 Create import bridge for backward compatibility in src/olympiad_data/generators/arithmetic/substage_basic.py
-- [X] T061 Update module docstrings in src/olympiad_data/generators/__init__.py
+- [X] T059 Add deprecation warnings to old classes in src/mmc/generators/arithmetic/substage_basic.py
+- [X] T060 Create import bridge for backward compatibility in src/mmc/generators/arithmetic/substage_basic.py
+- [X] T061 Update module docstrings in src/mmc/generators/__init__.py
 
 ### Documentation
 

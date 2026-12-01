@@ -84,7 +84,7 @@ canonical printer drops them (`147 + -592`). 2.25 has two programs, selected by 
 product, and `Fraction(a, b)` for a quotient (STYLE.md §4.3). 2.26 is the comparison lane of comparison.md
 §5 with signed operands; its bind lines are the same.
 
-**Sweep, seeds 1-400.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l2/harness.py`,
+**Sweep, seeds 1-400.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l2/harness.py`,
 not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its
 `exclude:`/`degenerate:` predicates to every draw of seeds 1-400, emitted every kept draw with
 `tool_records.emit.emit` (the admission emitter), ran the body, and compared the printed value with the

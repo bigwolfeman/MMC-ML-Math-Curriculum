@@ -44,7 +44,7 @@ import pytest
 import torch
 import yaml
 
-from olympiad_data.runs.completion import CompletionTracker
+from mmc.runs.completion import CompletionTracker
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = PROJECT_ROOT / "scripts" / "rollback_curriculum_stage.py"
@@ -62,7 +62,7 @@ STEPS_LATER = 140_733
 
 def _schedule() -> list[str]:
     sys.path.insert(0, str(PROJECT_ROOT / "src"))
-    from olympiad_data.curriculum.schedule_compose import compose_schedule_fragments
+    from mmc.curriculum.schedule_compose import compose_schedule_fragments
 
     curriculum = yaml.safe_load(CURRICULUM.read_text())
     schedule = compose_schedule_fragments(

@@ -7,7 +7,7 @@
 # capacity and quant stress are confounded; scaling resolves both.
 #
 # Usage:
-#   python src/train_olympiad.py --config configs/morph_seed_512.yaml --model morph_seed --start-stage 0
+#   python src/train_mmc.py --config configs/morph_seed_512.yaml --model morph_seed --start-stage 0
 #
 # IMPORTANT — key flow is identical to morph_seed_20m.yaml: the harness passes
 # only d_model/n_heads/n_layers/d_ff/max_seq_len/window_size/dropout to the
@@ -118,7 +118,7 @@ logging:
 # WandB
 # =============================================================================
 wandb:
-  project: "olympiad-ai"
+  project: "mmc"
   tags:
     - "morph-seed"
     - "curriculum"

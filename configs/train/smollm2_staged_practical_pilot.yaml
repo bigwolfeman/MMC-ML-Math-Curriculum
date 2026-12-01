@@ -4,7 +4,7 @@
 # pilot of the tool channel end to end (Spec 03 T-213): the base model, the
 # Spec 03 §3.1 pool of bands 2-6, held-out tool eval at every eval window.
 #
-#   CUDA_VISIBLE_DEVICES=0 WANDB_MODE=offline ./.venv/bin/python src/train_olympiad.py --hydra \
+#   CUDA_VISIBLE_DEVICES=0 WANDB_MODE=offline ./.venv/bin/python src/train_mmc.py --hydra \
 #       --config-name train/smollm2_staged_practical_pilot
 #
 # Differences from a production SmolLM2 run, each a pilot choice:
@@ -69,7 +69,7 @@ run:
 
 wandb:
   enabled: true
-  project: olympiad-smollm2-pilot
+  project: mmc-smollm2-pilot
   entity: null
   tags: [smollm2-135m, phased-practical, tool-channel, spec03-t213, bands-2-6]
   log_full_resolved_config: true

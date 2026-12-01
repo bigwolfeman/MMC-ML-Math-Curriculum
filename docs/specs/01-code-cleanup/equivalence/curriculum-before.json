@@ -5,7 +5,7 @@
   "seed": 777
  },
  "rollup": "da6a22706fc4f1aeb656dfabb8996b0480a12a5412afc9aebb46f3e6f0a8f788",
- "schema": "olympiad-equivalence/data/1",
+ "schema": "mmc-equivalence/data/1",
  "stages": {
   "0": {
    "config": {

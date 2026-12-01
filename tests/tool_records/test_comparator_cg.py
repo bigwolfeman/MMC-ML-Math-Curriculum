@@ -11,7 +11,7 @@ from __future__ import annotations
 import pytest
 import sympy
 
-from olympiad_data.tool_records import comparator as C
+from mmc.tool_records import comparator as C
 
 
 def _judged(guess: str, printed: str, typ: str, read: str | None = None) -> tuple:

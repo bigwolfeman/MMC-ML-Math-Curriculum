@@ -33,9 +33,9 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.oracles._exact_expr import ExactExprError, polynomial
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.oracles._exact_expr import ExactExprError, polynomial
+from mmc.generators.registry import GeneratorRegistry
 
 STAGE = "24.4"
 DRAWS = 4_000
@@ -147,7 +147,7 @@ def test_certification_still_reaches_c2_proof_leaf():
     and the `rewrite:` edges. Those are untouched by the repair -- `given:` is
     not part of its certifying surface -- and this pins that fact.
     """
-    from olympiad_data.certification.certifier import build_certification_report
+    from mmc.certification.certifier import build_certification_report
 
     generator = _generator()
     for seed in range(200):

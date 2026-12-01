@@ -1,6 +1,6 @@
 """Greedy generation of an HF causal LM goes through the padded canvas (Spec 03 T-212).
 
-``train_olympiad._greedy_generate_prompts`` sends a model whose
+``train_mmc._greedy_generate_prompts`` sends a model whose
 ``right_padding_inert`` is True to ``_canvas_greedy_generate`` (one
 right-padded tensor, no mask, the whole prefix recomputed each step) and any
 other model to ``_per_length_greedy_generate`` (equal-length groups through
@@ -18,9 +18,9 @@ import pytest
 import torch
 import yaml
 
-import train_olympiad
+import train_mmc
 from models.hf_causal_lm.wrapper import HFCausalLMWrapper, create_hf_causal_lm
-from train_olympiad import _canvas_greedy_generate, _greedy_generate_prompts, _per_length_greedy_generate
+from train_mmc import _canvas_greedy_generate, _greedy_generate_prompts, _per_length_greedy_generate
 
 ROOT = Path(__file__).resolve().parents[2]
 POOL = Path(__file__).resolve().parent / "fixtures" / "tool_pool_2a"
@@ -77,7 +77,7 @@ def test_an_unproven_architecture_keeps_the_per_length_path(tiny, monkeypatch):
     def no_canvas(*args, **kwargs):
         raise AssertionError("the canvas ran for a model without right_padding_inert")
 
-    monkeypatch.setattr(train_olympiad, "_canvas_greedy_generate", no_canvas)
+    monkeypatch.setattr(train_mmc, "_canvas_greedy_generate", no_canvas)
     with torch.no_grad():
         tokens, limits = _greedy_generate_prompts(tiny, _prompts(), 6, None, EOS)
     assert len(tokens) == 5 and len(limits) == 5
@@ -120,10 +120,10 @@ def _real_weights_present() -> bool:
 @pytest.mark.skipif(not _real_weights_present(),
                     reason="the SmolLM2-135M base weights are not in the local HF cache")
 def test_real_model_canvas_equals_the_kv_path_in_fp32_on_real_tool_prompts():
-    from olympiad_data.core.record_format import RecordFormatConfig
-    from olympiad_data.datasets.tool_variants import ToolRecordPool
-    from olympiad_data.training.tool_eval import heldout_tool_eval_set
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.core.record_format import RecordFormatConfig
+    from mmc.datasets.tool_variants import ToolRecordPool
+    from mmc.training.tool_eval import heldout_tool_eval_set
+    from mmc.vocab import build_augmented_tokenizer
 
     tokenizer, formatter = build_augmented_tokenizer(
         tokenizer_name=MODEL_CONFIG["hf_model_id"], record_format=RecordFormatConfig(mode="think_boxed"),

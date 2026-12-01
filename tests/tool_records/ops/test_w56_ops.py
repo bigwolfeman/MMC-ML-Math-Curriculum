@@ -15,7 +15,7 @@ import io
 
 import pytest
 
-from olympiad_data.tool_records.ops import compile as OC
+from mmc.tool_records.ops import compile as OC
 
 from op_draws import op_lane
 
@@ -24,7 +24,7 @@ SOLVE = op_lane("6.10.6", "exp_eq_natural", "op: solve_for(m1, v1)")
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

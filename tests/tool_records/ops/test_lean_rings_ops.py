@@ -24,11 +24,11 @@ import pytest
 import sympy
 from sympy.ntheory.modular import crt as sympy_crt
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_rings_pins.json").read_text())
 FILES = ["band-39-rings/rings.md", "band-40-algebra-assembly/algebra-assembly.md"]
@@ -42,7 +42,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -249,7 +249,7 @@ ORACLE = sorted({(p["stage"], p["lane"]) for p in PINS if p["kind"] != "verdict"
 def test_each_op_accepts_the_value_the_other_route_computes(drawer, fam, stage, lane):
     """On the first 40 admitted draws of seeds 1-400, the op builds its statement for the other route's value (it
     would raise `value_disagrees` otherwise), and that statement is the record of the DSL guess."""
-    from olympiad_data.tool_records import admission as A
+    from mmc.tool_records import admission as A
 
     block = _lane(fam, stage, lane)
     checked = 0

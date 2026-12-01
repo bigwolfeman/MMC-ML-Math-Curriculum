@@ -14,7 +14,7 @@ import random
 from types import SimpleNamespace
 from typing import Any, Callable, Iterable, List, Tuple
 
-from olympiad_data.core.types import Domain, Problem, ReasoningStep, SpunProblem
+from mmc.core.types import Domain, Problem, ReasoningStep, SpunProblem
 
 CORPUS_SEED = 20260927
 CORPUS_SIZE = 600

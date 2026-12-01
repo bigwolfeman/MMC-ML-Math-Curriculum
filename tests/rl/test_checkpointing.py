@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 import torch
 
-from olympiad_data.rl.checkpointing import (
+from mmc.rl.checkpointing import (
     RLCheckpointConfigMismatchError,
     RLCheckpointManifest,
     load_rl_checkpoint,

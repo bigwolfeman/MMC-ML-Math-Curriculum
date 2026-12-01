@@ -250,7 +250,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep isomorphism src/olympiad_data/generators/abstract_algebra/*.py`
+      `grep isomorphism src/mmc/generators/abstract_algebra/*.py`
       returns zero hits outside comments/citations (`use("first_iso", ...)`
       inside kernel_image). No builder ever asks "is this map an
       isomorphism" and checks bijectivity + the homomorphism law together.
@@ -321,7 +321,7 @@ atoms:
     prereqs: [da.grp.group_axioms]
     status: gap
     covered_by: []
-    evidence: "`grep -rl dihedral src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+    evidence: "`grep -rl dihedral src/mmc/generators/` returns no files. Not present anywhere in the tree."
 
   - id: da.grp.group_action
     name: Group action on a set
@@ -368,7 +368,7 @@ atoms:
     prereqs: [da.grp.order_of_element, da.grp.lagrange_theorem]
     status: gap
     covered_by: []
-    evidence: "`grep -rl cauchy src/olympiad_data/generators/` hits only Cauchy-Schwarz inequality files (algebra/inequality_strategy.py etc.), not the group-theory theorem. No builder constructs or cites an order-p element from p∣|G|."
+    evidence: "`grep -rl cauchy src/mmc/generators/` hits only Cauchy-Schwarz inequality files (algebra/inequality_strategy.py etc.), not the group-theory theorem. No builder constructs or cites an order-p element from p∣|G|."
 
   - id: da.grp.sylow_lite
     name: Sylow's theorem (lite — admissible n_p count)
@@ -405,7 +405,7 @@ atoms:
     prereqs: [da.grp.group_axioms]
     status: gap
     covered_by: []
-    evidence: "`grep -rl centralizer src/olympiad_data/generators/` returns no files. The class-equation builder (assembly.py:74) states class sizes as facts (\"class(transpositions)=3\") without computing them from a centralizer."
+    evidence: "`grep -rl centralizer src/mmc/generators/` returns no files. The class-equation builder (assembly.py:74) states class sizes as facts (\"class(transpositions)=3\") without computing them from a centralizer."
 
   - id: da.grp.conjugacy_classes
     name: Conjugacy classes
@@ -430,7 +430,7 @@ atoms:
     prereqs: [da.grp.normal_subgroup]
     status: gap
     covered_by: []
-    evidence: "`grep -rl commutator src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+    evidence: "`grep -rl commutator src/mmc/generators/` returns no files. Not present anywhere in the tree."
 
   - id: da.grp.class_equation
     name: Class equation
@@ -636,7 +636,7 @@ atoms:
     prereqs: [da.ring.irreducibility_root_test]
     status: gap
     covered_by: []
-    evidence: "`grep -rl -i eisenstein src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+    evidence: "`grep -rl -i eisenstein src/mmc/generators/` returns no files. Not present anywhere in the tree."
 
   - id: da.ring.rational_root_theorem
     name: Rational root theorem (as an irreducibility/factoring test)
@@ -698,7 +698,7 @@ atoms:
     prereqs: [da.ring.field_extension_lite, da.ring.irreducibility_root_test]
     status: gap
     covered_by: []
-    evidence: "`grep -rl 'minimal_poly\\|minimal polynomial' src/olympiad_data/generators/` returns no files."
+    evidence: "`grep -rl 'minimal_poly\\|minimal polynomial' src/mmc/generators/` returns no files."
 
   # ==========================================================================
   # MODULAR ALGEBRA / NUMBER-THEORETIC STRUCTURE (da.mod.*)
@@ -795,7 +795,7 @@ atoms:
     prereqs: [da.mod.primitive_root_mod_n]
     status: gap
     covered_by: []
-    evidence: "`grep -rl discrete_log src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+    evidence: "`grep -rl discrete_log src/mmc/generators/` returns no files. Not present anywhere in the tree."
 
   - id: da.mod.quadratic_residue_legendre
     name: Quadratic residues and the Legendre symbol
@@ -986,7 +986,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rl lattice src/olympiad_data/generators/` hits only
+      `grep -rl lattice src/mmc/generators/` hits only
       lattice-POINT generators (integer-grid combinatorics/geometry —
       `rounded_closure.py:204` `lattice_reflection`, geometry bridges) — none
       of them are the order-theoretic meet/join structure. 35.8-35.10 cover
@@ -1001,7 +1001,7 @@ atoms:
     prereqs: [da.bool.truth_table_evaluation, da.ring.ring_axioms]
     status: gap
     covered_by: []
-    evidence: "`grep -rl boolean_ring src/olympiad_data/generators/` returns no files. Not present anywhere in the tree."
+    evidence: "`grep -rl boolean_ring src/mmc/generators/` returns no files. Not present anywhere in the tree."
 
   - id: da.bool.karnaugh_minimization
     name: Karnaugh map minimization (lite)
@@ -1011,7 +1011,7 @@ atoms:
     prereqs: [da.bool.dnf_conversion]
     status: gap
     covered_by: []
-    evidence: "`grep -rli karnaugh src/olympiad_data/generators/` returns no files."
+    evidence: "`grep -rli karnaugh src/mmc/generators/` returns no files."
 
   # ==========================================================================
   # PROOF-VERB LAYER (da.proof.*) — universal generalization / induction / contradiction
@@ -1212,7 +1212,7 @@ atoms:
     prereqs: [da.set.graph_basics, da.grp.isomorphism_test]
     status: gap
     covered_by: []
-    evidence: "`grep -rl automorphism src/olympiad_data/generators/` returns no files. Graph basics (35.11) never composes with permutation/group-action machinery."
+    evidence: "`grep -rl automorphism src/mmc/generators/` returns no files. Graph basics (35.11) never composes with permutation/group-action machinery."
 
   # ==========================================================================
   # AUTOMATA AND FORMAL LANGUAGES (da.auto.*)

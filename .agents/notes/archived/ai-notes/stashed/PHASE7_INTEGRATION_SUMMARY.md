@@ -231,7 +231,7 @@ tests/runs/test_integration.py::test_execution_state_save_load ✓
 $ python src/train_with_run_config.py --run stage2_debug --verbose
 
 ======================================================================
-Olympiad-AI Training - Run Config Mode
+MMC Training - Run Config Mode
 ======================================================================
 Run Name: stage2_debug
 Description: Quick debug configuration for testing run system
@@ -282,11 +282,11 @@ python src/train_with_run_config.py \
 ### Migration
 ```bash
 # Migrate legacy checkpoints
-python -m olympiad_data.runs.migration \
+python -m mmc.runs.migration \
     --input checkpoints/curriculum_state.json \
     --dry-run
 
-python -m olympiad_data.runs.migration \
+python -m mmc.runs.migration \
     --input checkpoints/curriculum_state.json \
     --in-place
 ```
@@ -295,7 +295,7 @@ python -m olympiad_data.runs.migration \
 
 ### Design Decisions
 
-1. **Separate Entry Point**: Created `train_with_run_config.py` instead of modifying existing `train_olympiad.py` (which is 4065 lines). This keeps the new system clean and doesn't risk breaking existing workflows.
+1. **Separate Entry Point**: Created `train_with_run_config.py` instead of modifying existing `train_mmc.py` (which is 4065 lines). This keeps the new system clean and doesn't risk breaking existing workflows.
 
 2. **Placeholder Training**: The `train_stage()` function is a placeholder that shows the expected structure but doesn't implement actual training. This allows the system to be tested and validated without coupling to specific model/training code.
 
@@ -307,7 +307,7 @@ python -m olympiad_data.runs.migration \
 
 1. **No Actual Training**: The system is complete but doesn't yet integrate with model training. This is intentional - the training logic should be plugged in separately based on the actual model architecture being used.
 
-2. **Legacy Compatibility**: Kept existing `train_olympiad.py` and `train_curriculum.py` unchanged for backward compatibility. Users can migrate at their own pace.
+2. **Legacy Compatibility**: Kept existing `train_mmc.py` and `train_curriculum.py` unchanged for backward compatibility. Users can migrate at their own pace.
 
 3. **YAML vs Code**: Chose YAML for configs (human-readable, version-controllable) over programmatic config (more flexible but harder to review/share).
 

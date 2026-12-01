@@ -378,7 +378,7 @@ atoms:
     covered_by: []
     evidence: >
       Grepped "fundamental theorem of algebra" / "FTA" (case-insensitive)
-      across all of src/olympiad_data/generators/ -- zero hits. No
+      across all of src/mmc/generators/ -- zero hits. No
       generator states the existence-of-a-root guarantee or a
       degree-equals-root-count fact for a general polynomial over C.
 
@@ -432,7 +432,7 @@ atoms:
     covered_by: []
     evidence: >
       Grepped "cauchy.riemann"/"holomorphic" (case-insensitive) across
-      src/olympiad_data/ -- zero hits in any generator (one unrelated hit
+      src/mmc/ -- zero hits in any generator (one unrelated hit
       in certification/oracles/number_theory.py, a generic string
       "residue theorem-choice leaf failed recomputation" that is not
       about complex residues at all -- a keyword-collision false
@@ -452,7 +452,7 @@ atoms:
     covered_by: []
     evidence: >
       Grepped "contour integral"/"residue theorem" across
-      src/olympiad_data/ -- zero genuine hits (same false-positive string
+      src/mmc/ -- zero genuine hits (same false-positive string
       noted above). No integral-calculus band exists at all in this
       curriculum (band 36 is derivatives only, per trigonometry.yaml's
       independent finding), so there is no destination for this atom to
@@ -945,7 +945,7 @@ atoms:
     covered_by: []
     evidence: >
       Grepped "fermi" / "order.of.magnitude" / "order-of-magnitude" across
-      all of src/olympiad_data/generators/ -- zero hits.
+      all of src/mmc/generators/ -- zero hits.
 
   - id: model.setup.translate_described_situation_to_equations
     name: Translate a natural-language-described situation into equations

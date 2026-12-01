@@ -4,7 +4,7 @@
 # maintainer ruling 2026-11-06 (the none plan): a stage whose none reason breaks the pretraining contract,
 # every duplicate stage but one, and the odd stage of a cross-stage conflict are held out of every phase
 # that samples DSL rows (Phase A, the Phase B replay and sibling stages, Phase C).
-# Census inputs: cbbb81a73efe1d0e8415d390f08346ee491510bc482fb8b1508b543552449680
+# Census inputs: a17e5e4133cd7aa167ded8a06d503a8acf1e9a7f1350c915c1e0d0a93318238c
 # Ledger: docs/specs/03-tool-program-compiler/none-ledger.md; rows: none-ledger.tsv.
 stages:
   "2.6":

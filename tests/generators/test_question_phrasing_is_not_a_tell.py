@@ -38,8 +38,8 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 # The exact word lists `_question` draws from. Duplicated deliberately: if
 # someone edits the banks, this gate should keep testing the words that are

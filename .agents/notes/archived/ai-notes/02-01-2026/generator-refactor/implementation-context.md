@@ -5,9 +5,9 @@ Refactoring 32 arithmetic generators from a monolithic 5500+ line file (`substag
 
 ## Key Directories
 - **Spec**: `specs/1-generator-refactor/` - Contains spec.md, plan.md, tasks.md, data-model.md
-- **Config Types**: `src/olympiad_data/generators/config/` - OperandShape, ShapeMatrix, StageConfig, DifficultyTier
-- **Reasoning Strategies**: `src/olympiad_data/generators/reasoning/` - CarryPattern, BorrowPattern, Distributive, etc.
-- **V2 Generators**: `src/olympiad_data/generators/arithmetic/*_v2.py` - New config-driven generators
+- **Config Types**: `src/mmc/generators/config/` - OperandShape, ShapeMatrix, StageConfig, DifficultyTier
+- **Reasoning Strategies**: `src/mmc/generators/reasoning/` - CarryPattern, BorrowPattern, Distributive, etc.
+- **V2 Generators**: `src/mmc/generators/arithmetic/*_v2.py` - New config-driven generators
 - **Tests**: `tests/generators/`, `tests/golden/`, `tests/test_*.py`
 - **Golden Refs**: `tests/golden/*.json` - 32 JSON files, 100 problems each
 
@@ -95,5 +95,5 @@ All 32 generator names like `addition_substage_2a`, `multiplication_3digit_2j`, 
 - `scripts/generate_golden_refs.py` - Golden reference generator
 - `tests/test_golden_contracts.py` - Golden verification tests
 - `tests/test_shape_coverage.py` - Shape coverage tests
-- `src/olympiad_data/generators/registry.py` - Generator registry
-- `src/olympiad_data/generators/base.py` - ProblemGenerator base class
+- `src/mmc/generators/registry.py` - Generator registry
+- `src/mmc/generators/base.py` - ProblemGenerator base class

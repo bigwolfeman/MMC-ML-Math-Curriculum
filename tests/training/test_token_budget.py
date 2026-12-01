@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from olympiad_data.training.token_budget import (
+from mmc.training.token_budget import (
     TokenBudgetState,
     crossed_token_milestones,
 )

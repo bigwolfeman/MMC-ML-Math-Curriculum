@@ -14,8 +14,8 @@ import os
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import lean_batch as LB
+from mmc.tool_records import admission as A
+from mmc.tool_records import lean_batch as LB
 
 BIJ = ("import Mathlib\n"
        "theorem t (f : ℕ → ℕ) (h1 : Set.BijOn f {0, 1, 2} {0, 1, 2}) (h2 : f 0 = 0) (h3 : f 1 = 1) (h4 : f 2 = 2) : "
@@ -32,7 +32,7 @@ U = "theorem u (z : ℕ) (h9 : z = z) : True := by\n  trivial"
 def _batch(items, messages):
     """Canned batch output: `(item, body line, col, head, text)` per message, at batch lines."""
     _, ranges = LB.build_file(items)
-    out = [f"/tmp/olympiad-lean-check/adm-1.lean:{ranges[i][0] + line - 1}:{col}: {head}: {text}"
+    out = [f"/tmp/mmc-lean-check/adm-1.lean:{ranges[i][0] + line - 1}:{col}: {head}: {text}"
            for i, line, col, head, text in messages]
     out += [f"'R{i}.{n}' depends on axioms: [propext]" for i, it in enumerate(items) for n in it.names]
     return LB._verdicts(items, ranges, {"rc": 0, "out": "\n".join(out)})

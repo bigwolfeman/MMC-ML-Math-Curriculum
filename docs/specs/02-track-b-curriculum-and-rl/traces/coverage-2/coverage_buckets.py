@@ -10,10 +10,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[5]
 sys.path.insert(0, str(ROOT / "src"))
-import olympiad_data.generators  # noqa: F401,E402
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS, SIBLING_STAGE_IDS  # noqa: E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
-from olympiad_data.curriculum.breadth_siblings import HELD_SIBLINGS  # noqa: E402
+import mmc.generators  # noqa: F401,E402
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS, SIBLING_STAGE_IDS  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
+from mmc.curriculum.breadth_siblings import HELD_SIBLINGS  # noqa: E402
 
 POOL = ROOT / "data/tool_pool/smollm2_v2_2"
 OUT = Path(sys.argv[1])

@@ -21,11 +21,11 @@ import signal
 import sys
 from pathlib import Path
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import comparator as C
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import transcribe as T
 
 
 def wrong(text: str) -> str:

@@ -362,13 +362,13 @@ are the wave-1 agents' own uncommitted changes, for the orchestrator's wave-1 co
  M docs/specs/02-track-b-curriculum-and-rl/traces/band-16-23-number-theory/theorem-families.md
  M docs/specs/02-track-b-curriculum-and-rl/traces/band-35-discrete/discrete-structures.md
  M scripts/trace_design/lint_records.py
- M src/olympiad_data/core/CLAUDE.md
- M src/olympiad_data/core/record_format.py
- M src/olympiad_data/datasets/CLAUDE.md
- M src/olympiad_data/datasets/tool_variants.py
- M src/olympiad_data/tool_records/admission.py
- M src/olympiad_data/tool_records/emit.py
- M src/olympiad_data/tool_records/pyexec.py
+ M src/mmc/core/CLAUDE.md
+ M src/mmc/core/record_format.py
+ M src/mmc/datasets/CLAUDE.md
+ M src/mmc/datasets/tool_variants.py
+ M src/mmc/tool_records/admission.py
+ M src/mmc/tool_records/emit.py
+ M src/mmc/tool_records/pyexec.py
  M tests/datasets/_tool_variant_fixtures.py
  M tests/datasets/fixtures/tool_pool_real/admitted/2.3.jsonl
  M tests/datasets/test_record_format_think.py
@@ -380,8 +380,8 @@ are the wave-1 agents' own uncommitted changes, for the orchestrator's wave-1 co
 ?? docs/specs/03-tool-program-compiler/transcriber-residue.md
 ?? scripts/trace_design/check_programs.py
 ?? scripts/trace_design/hash_scan.py
-?? src/olympiad_data/tool_records/ops/
-?? src/olympiad_data/training/tool_eval.py
+?? src/mmc/tool_records/ops/
+?? src/mmc/training/tool_eval.py
 ?? tests/core/
 ?? tests/datasets/test_tool_pool_e2e.py
 ?? tests/tool_records/ops/

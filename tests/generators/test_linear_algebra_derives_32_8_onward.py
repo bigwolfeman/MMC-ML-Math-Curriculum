@@ -30,9 +30,9 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 DRAWS = 400
 
@@ -113,7 +113,7 @@ def test_still_certifies(stage):
     for seed in range(150):
         problem = gen.generate(_rng=random.Random(seed))
         report = build_certification_report(
-            problem, policy="olympiad_certified", use_z3=False
+            problem, policy="curriculum_certified", use_z3=False
         )
         assert report.accepted, (stage, seed, report.achieved_level)
 

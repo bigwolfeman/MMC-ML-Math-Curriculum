@@ -1,8 +1,8 @@
 # Adversary LoRA with textbook chunks as source material
 
 **Status:** idea, not built. maintainer 2026-07-26.
-**Related:** `src/olympiad_data/rl/` (rollout DSL, 7 reward routes),
-`src/olympiad_data/certification/` (oracles), the audit harnesses in `scripts/`.
+**Related:** `src/mmc/rl/` (rollout DSL, 7 reward routes),
+`src/mmc/certification/` (oracles), the audit harnesses in `scripts/`.
 
 ## The idea
 
@@ -110,6 +110,6 @@ A textbook chapter on invariants is exactly the raw material for turning
 - Does the adversary train against the *current* base checkpoint (moving
   target, risk of oscillation) or a frozen one?
 - Tier 2 requires the adversary to write code. What is the sandbox story?
-  See `src/olympiad_data/rl/security.py` — there is already a security
+  See `src/mmc/rl/security.py` — there is already a security
   module in the RL stack that should be read before designing this.
 - Contamination: textbook problems may appear in evaluation benchmarks.

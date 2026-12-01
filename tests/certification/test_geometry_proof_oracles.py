@@ -2,14 +2,14 @@ import pytest
 from dataclasses import replace
 import random
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators import formalization_bridge  # noqa: F401
-from olympiad_data.generators import mixed_assembly  # noqa: F401
-from olympiad_data.generators import olympiad_capstone  # noqa: F401
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.geometry import synthesis_deep  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators import formalization_bridge  # noqa: F401
+from mmc.generators import mixed_assembly  # noqa: F401
+from mmc.generators import olympiad_capstone  # noqa: F401
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.geometry import synthesis_deep  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _problem(*, steps: tuple[str, ...], answer: str = "assembled") -> Problem:
@@ -274,7 +274,7 @@ def test_generated_stage19_9_cyclic_reaches_c2_with_honest_angle_leaf():
     # policy — a documented C3->C2 reclassification.)
     problem = GeneratorRegistry.get("proof_olympiad_geometry_19_9").generate(_rng=random.Random(19))
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF
@@ -301,7 +301,7 @@ def _given_angle_a(problem) -> str:
 def test_geometry_multi_lemma_assemblies_reach_c3_after_family_rewrite():
     for name in ("geometry_short_proof_assembly_19_13", "geometry_multi_lemma_assembly_21_15"):
         problem = GeneratorRegistry.get(name).generate(_rng=random.Random(19))
-        report = build_certification_report(problem, policy="olympiad_certified")
+        report = build_certification_report(problem, policy="curriculum_certified")
         assert report.accepted, (name, report.checks)
         assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY
         assert _check(report, "geometry_cyclic_angle_relation").status.value == "verified"
@@ -318,7 +318,7 @@ def test_stage21_geometry_multi_lemma_assembly_refutes_wrong_angle_sum():
     )
     bad = _replace_step(original, derive, derive.rsplit("=", 1)[0] + "=179")
 
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
 
     assert not report.accepted
     angle_check = _check(report, "geometry_cyclic_angle_relation")
@@ -337,7 +337,7 @@ def test_stage19_geometry_assembly_refutes_wrong_cyclic_angle_sum():
     )
     bad = _replace_step(original, derive, derive.rsplit("=", 1)[0] + "=179")
 
-    report = build_certification_report(bad, policy="olympiad_certified")
+    report = build_certification_report(bad, policy="curriculum_certified")
 
     assert not report.accepted
     angle_check = _check(report, "geometry_cyclic_angle_relation")

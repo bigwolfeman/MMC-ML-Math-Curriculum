@@ -1,5 +1,5 @@
 """
-Model Registry for Olympiad-AI.
+Model Registry for MMC.
 
 Provides a centralized registration and instantiation system for model
 architectures. New architectures can be added by decorating a factory
@@ -46,7 +46,7 @@ class ModelRegistry:
         Decorator to register a model factory.
 
         The factory function should accept keyword arguments and return
-        a model instance conforming to the OlympiadModel protocol.
+        a model instance conforming to the MMCModel protocol.
 
         Args:
             name: Unique identifier for the model architecture

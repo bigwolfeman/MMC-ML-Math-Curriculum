@@ -3,10 +3,10 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
-import olympiad_data.generators  # noqa: F401 - register generators
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.rl import compile_experiment_tasks, load_rl_selection
+import mmc.generators  # noqa: F401 - register generators
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
+from mmc.rl import compile_experiment_tasks, load_rl_selection
 
 
 def _sample_problem(stage: str, seed: int = 123):
@@ -14,13 +14,13 @@ def _sample_problem(stage: str, seed: int = 123):
     return GeneratorRegistry.get(name).generate(difficulty=1.0, _rng=random.Random(seed))
 
 
-def test_stage5_symbolic_scratchpad_accepts_olympiad_policy_without_proof_language():
+def test_stage5_symbolic_scratchpad_accepts_curriculum_policy_without_proof_language():
     problem = _sample_problem("5.1.1")
 
-    report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
     assert report.accepted, report.checks
-    assert report.policy_name == "olympiad_certified"
+    assert report.policy_name == "curriculum_certified"
     assert report.required_level is CertificationLevel.C0_SHAPE_VALID
     assert report.achieved_level is CertificationLevel.C1_ANSWER_ORACLE
     assert any(check.backend == "elementary" and check.status.value == "verified" for check in report.checks)
@@ -50,7 +50,7 @@ def test_stage5_equation_trace_without_check_rejects_shape():
     problem = _sample_problem("5.2.1")
     broken = replace(problem, steps=problem.steps[:-1])
 
-    report = build_certification_report(broken, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(broken, policy="curriculum_certified", use_z3=False)
 
     assert not report.accepted
     assert any("must include a check step" in check.message for check in report.checks)

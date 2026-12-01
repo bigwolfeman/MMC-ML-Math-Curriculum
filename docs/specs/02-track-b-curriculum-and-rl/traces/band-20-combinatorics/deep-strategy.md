@@ -19,7 +19,7 @@ Spec: [Spec 02](../../../02-track-b-curriculum-and-rl.md). Author: W2-B4
 A **trace family** is a set of substages whose tool record has the same shape
 up to parameters. One family, one file.
 
-`src/olympiad_data/generators/combinatorics/deep_strategy.py` is ONE module
+`src/mmc/generators/combinatorics/deep_strategy.py` is ONE module
 that registers two disjoint units (STYLE.md L77): its band-15 substages
 (15.10-15.18, `_stage15_builder`, covered in
 `../band-15-combinatorics/deep-strategy.md`) and its band-20 substages
@@ -73,7 +73,7 @@ to re-litigate them fourteen times over.
 
 ## 1. Substages covered
 
-Generator module: `src/olympiad_data/generators/combinatorics/deep_strategy.py`.
+Generator module: `src/mmc/generators/combinatorics/deep_strategy.py`.
 Every substage in this file shares the same six `problem_type` labels and the
 same builder function, `_stage20_builder`; the builder branches on
 `problem_type` only for a `branch_step` prose line the DSL trace needs and the

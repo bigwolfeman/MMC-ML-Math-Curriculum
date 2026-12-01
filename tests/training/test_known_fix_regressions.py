@@ -1,5 +1,5 @@
 """
-Regression tests for every documented bug fix in Olympiad-AI.
+Regression tests for every documented bug fix in MMC.
 
 These tests exist to catch regressions during the monolith-refactor. Each
 test is tied to a specific production failure described in MEMORY.md. If any
@@ -35,18 +35,18 @@ _SRC = Path(__file__).parent.parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-_TRAIN_SCRIPT = Path(__file__).parent.parent.parent / "src" / "train_olympiad.py"
+_TRAIN_SCRIPT = Path(__file__).parent.parent.parent / "src" / "train_mmc.py"
 _TEACHER_FORCING = (
     Path(__file__).parent.parent.parent
     / "src"
-    / "olympiad_data"
+    / "mmc"
     / "training"
     / "teacher_forcing.py"
 )
 _ANSWER_WEIGHTER = (
     Path(__file__).parent.parent.parent
     / "src"
-    / "olympiad_data"
+    / "mmc"
     / "training"
     / "answer_weighter.py"
 )
@@ -93,7 +93,7 @@ class TestBf16NoGradScaler:
         """
         src = _read_source(_TRAIN_SCRIPT)
         assert "grad_scaler = None" in src, (
-            "train_olympiad.py must set grad_scaler = None. "
+            "train_mmc.py must set grad_scaler = None. "
             "GradScaler + bf16 causes unbounded scale growth and weight collapse."
         )
 
@@ -123,7 +123,7 @@ class TestBf16NoGradScaler:
 
     def test_autocast_uses_bfloat16_not_float16_in_train_script(self):
         """
-        Every autocast call in train_olympiad.py must use dtype=torch.bfloat16.
+        Every autocast call in train_mmc.py must use dtype=torch.bfloat16.
         fp16 overflows at 65504; bf16 has the same range as float32 (~3.4e38).
         An fp16 autocast on the memory MLP path was the root cause of early NaN storms.
         """
@@ -131,7 +131,7 @@ class TestBf16NoGradScaler:
         # Simple source-level check: float16 must not appear as a dtype keyword
         # in an autocast call.  bfloat16 is allowed (it's the fix).
         assert "float16" not in src or "dtype=torch.float16" not in src, (
-            "train_olympiad.py contains 'dtype=torch.float16' in autocast. "
+            "train_mmc.py contains 'dtype=torch.float16' in autocast. "
             "All autocast calls must use dtype=torch.bfloat16."
         )
 
@@ -206,7 +206,7 @@ class TestLRSchedulerResumeAtCorrectStep:
 
     def _make_scheduler(self, warmup_steps: int, total_steps: int, last_epoch: int = -1):  # noqa: E501
         """
-        Mirror create_lr_scheduler() from train_olympiad.py.
+        Mirror create_lr_scheduler() from train_mmc.py.
         Returns (optimizer, scheduler) with the given warmup_steps / total_steps.
         """
         min_lr_ratio = 0.1
@@ -288,7 +288,7 @@ class TestLRSchedulerResumeAtCorrectStep:
         """
         src = _read_source(_TRAIN_SCRIPT)
         assert "gen_scheduler.last_epoch = start_step - 1" in src, (
-            "train_olympiad.py is missing 'gen_scheduler.last_epoch = start_step - 1'. "
+            "train_mmc.py is missing 'gen_scheduler.last_epoch = start_step - 1'. "
             "LR scheduler resume fix has been removed."
         )
 
@@ -391,7 +391,7 @@ class TestAnswerTokenWeighterVectorized:
         A single sequence with one answer region: tokens inside <|A|>...<|/A|>
         get answer_weight; all others get default_weight.
         """
-        from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+        from mmc.training.answer_weighter import AnswerTokenWeighter
 
         A_START = mock_tokenizer._ANSWER_START_ID
         A_END = mock_tokenizer._ANSWER_END_ID
@@ -418,7 +418,7 @@ class TestAnswerTokenWeighterVectorized:
         Batch of 3 sequences: one with an answer region, one without, one with
         ignore tokens (-100). Verifies vectorized path handles all cases.
         """
-        from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+        from mmc.training.answer_weighter import AnswerTokenWeighter
 
         A_START = mock_tokenizer._ANSWER_START_ID
         A_END = mock_tokenizer._ANSWER_END_ID
@@ -454,7 +454,7 @@ class TestAnswerTokenWeighterVectorized:
         Positions with label == ignore_index (-100) must get weight 0.0.
         These are masked out before loss computation.
         """
-        from olympiad_data.training.answer_weighter import AnswerTokenWeighter
+        from mmc.training.answer_weighter import AnswerTokenWeighter
 
         weighter = AnswerTokenWeighter(mock_tokenizer, answer_weight=5.0)
         labels = torch.tensor([[-100, -100, 5, 6, -100]], dtype=torch.long)

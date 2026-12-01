@@ -14,11 +14,11 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import verified_goal as vg
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_leaf_steps import _LEAF_RENDERERS
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import verified_goal as vg
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_leaf_steps import _LEAF_RENDERERS
+from mmc.traces.strategy import verify_strategy_trace
 
 _FE_STAGES = (
     "60.1",

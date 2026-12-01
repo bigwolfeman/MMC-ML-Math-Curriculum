@@ -9,7 +9,7 @@ Spec: [Spec 02](../../../02-track-b-curriculum-and-rl.md). Pilot author: Design-
 A **trace family** is a set of substages whose tool record has the same shape up
 to parameters (digit counts, value ranges). One family, one file.
 
-The module `src/olympiad_data/generators/number_theory/theorem_families.py`
+The module `src/mmc/generators/number_theory/theorem_families.py`
 serves 22 substages (bands 16 and 23) and has four Lean shapes, so it is split
 over four files. This file owns the congruence and residue family and the
 module's substage map. Its §9 is the convention hub the other three files link
@@ -181,7 +181,7 @@ pilot's capture. For 23.1 and 23.5 the sampler output equals 16.11 and 16.13
 `./.venv/bin/python scripts/trace_design/sample_stage.py 16.9 --seeds 1 2 3 --payload`
 
 ```text
-stage 16.9  generator non_coprime_crt_16_9  class olympiad_data.generators.number_theory.theorem_families.NonCoprimeCrtGenerator
+stage 16.9  generator non_coprime_crt_16_9  class mmc.generators.number_theory.theorem_families.NonCoprimeCrtGenerator
 ===== seed 1  tokens 201  answer '2 mod 24'
 Use the shared-gcd CRT gate to merge $x\equiv 2$ mod 6 and $x\equiv 2$ mod 8.
 <|S|>
@@ -239,7 +239,7 @@ Merge the congruence pair (4 mod 27, 49 mod 99).
 `./.venv/bin/python scripts/trace_design/sample_stage.py 16.10 --seeds 1 2 3 --payload`
 
 ```text
-stage 16.10  generator modular_inverse_gcd_16_10  class olympiad_data.generators.number_theory.theorem_families.ModularInverseGcdGenerator
+stage 16.10  generator modular_inverse_gcd_16_10  class mmc.generators.number_theory.theorem_families.ModularInverseGcdGenerator
 ===== seed 1  tokens 144  answer '24'
 Solve or reject the modular equation $99x=1$ mod 25.
 <|S|>
@@ -296,7 +296,7 @@ Use the coefficient-modulus gcd to resolve $11x\equiv 1$ modulo 25.
 `./.venv/bin/python scripts/trace_design/sample_stage.py 16.11 --seeds 1 2 3 --payload`
 
 ```text
-stage 16.11  generator euler_fermat_wilson_16_11  class olympiad_data.generators.number_theory.theorem_families.EulerFermatWilsonGenerator
+stage 16.11  generator euler_fermat_wilson_16_11  class mmc.generators.number_theory.theorem_families.EulerFermatWilsonGenerator
 ===== seed 1  tokens 125  answer 'Euler invalid'
 Select the legal Euler/Fermat/Wilson move for base=2, exponent=99, modulus=24 and compute or reject it.
 <|S|>
@@ -351,7 +351,7 @@ Euler invalid
 `./.venv/bin/python scripts/trace_design/sample_stage.py 16.13 --seeds 1 2 3 --payload`
 
 ```text
-stage 16.13  generator quadratic_residues_16_13  class olympiad_data.generators.number_theory.theorem_families.QuadraticResiduesGenerator
+stage 16.13  generator quadratic_residues_16_13  class mmc.generators.number_theory.theorem_families.QuadraticResiduesGenerator
 ===== seed 1  tokens 113  answer 'no solution'
 Decide whether x^2 can hit 3 modulo 7.
 <|S|>
@@ -406,7 +406,7 @@ no solution
 `./.venv/bin/python scripts/trace_design/sample_stage.py 23.2 --seeds 1 2 3 --payload`
 
 ```text
-stage 23.2  generator non_coprime_linear_congruences_23_2  class olympiad_data.generators.number_theory.theorem_families.NonCoprimeLinearCongruencesGenerator
+stage 23.2  generator non_coprime_linear_congruences_23_2  class mmc.generators.number_theory.theorem_families.NonCoprimeLinearCongruencesGenerator
 ===== seed 1  tokens 214  answer '{0, 25, 50, 75}'
 Check whether $24x\equiv 0$ has zero, one, or many classes modulo 100.
 <|S|>
@@ -463,7 +463,7 @@ Find the solution set for $4x=8$ after the gcd divisibility check mod 24.
 `./.venv/bin/python scripts/trace_design/sample_stage.py 23.3 --seeds 1 2 3 --payload`
 
 ```text
-stage 23.3  generator crt_compatibility_graph_23_3  class olympiad_data.generators.number_theory.theorem_families.CrtCompatibilityGraphGenerator
+stage 23.3  generator crt_compatibility_graph_23_3  class mmc.generators.number_theory.theorem_families.CrtCompatibilityGraphGenerator
 ===== seed 1  tokens 181  answer 'no solution'
 Check pairwise shared-gcd compatibility for the CRT system congruences=((2, 6), (8, 9), (5, 12)); case:incompatible_graph.
 <|S|>

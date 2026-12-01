@@ -70,7 +70,7 @@ concrete reasons inside UNGROUNDED/LEAK/LEAN-HARD; any stage you are unsure of.
 Read-only on the repo: do not edit any file in the repo. Do not spawn subagents
 (the maintainer caps the fleet at 3) and never SendMessage other agents. If you run
 Python, use `./.venv/bin/python`, `OMP_NUM_THREADS=1`, under
-`flock /tmp/olympiad-phaseB-local.lock`, never CUDA. vlt thread `trace-design`,
+`flock /tmp/mmc-phaseB-local.lock`, never CUDA. vlt thread `trace-design`,
 `--author <YOUR-ID>`: start and finish (with the bucket counts).
 
 Final report: ASD-STE100 simplified English, no em dashes: the CSV path, the row

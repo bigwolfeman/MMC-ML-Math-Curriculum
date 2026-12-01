@@ -71,8 +71,8 @@ class DiffusionBatch(TrainingBatch):
     corruption_mask: Tensor
     clean_ids: Tensor
 
-# logging.py  (re-exports from olympiad_data.training.wandb_logger)
-from olympiad_data.training.wandb_logger import init_wandb, finish_wandb
+# logging.py  (re-exports from mmc.training.wandb_logger)
+from mmc.training.wandb_logger import init_wandb, finish_wandb
 def log_base_metrics(metrics: dict, step: int) -> None: ...
 def log_curriculum_metrics(curriculum_state, metrics: dict, step: int) -> None: ...
 def log_optimizer_metrics(optimizer, metrics: dict, step: int) -> None: ...

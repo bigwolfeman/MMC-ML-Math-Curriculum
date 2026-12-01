@@ -42,7 +42,7 @@ def _stage_sort_key(stage: str) -> tuple:
 
 
 def stages_for_module(substr: str) -> list[str]:
-    from olympiad_data.generators.registry import GeneratorRegistry
+    from mmc.generators.registry import GeneratorRegistry
 
     found = []
     for stage in GeneratorRegistry.list_stages():
@@ -65,7 +65,7 @@ def split_record(text: str) -> tuple[str, str]:
 
 
 def dump(stages: list[str], n_seeds: int, keep: int, difficulty: float) -> dict:
-    from olympiad_data.generators.registry import GeneratorRegistry
+    from mmc.generators.registry import GeneratorRegistry
 
     tokenizer, formatter = build_tokenizer()
     out: dict = {}
@@ -95,7 +95,7 @@ def _dump_generator(stage, index, name, generator, n_seeds, keep, difficulty, fo
     holds the (lane, seed) of every draw of the stage so far: a second
     generator drawing one lane at one seed would make (stage, lane, seed)
     name two instances, and raises (sample_draw.DrawKeyCollision)."""
-    from olympiad_data.datasets.sample_draw import DrawKeyCollision
+    from mmc.datasets.sample_draw import DrawKeyCollision
     from sample_stage import training_draw
 
     for seed in range(1, n_seeds + 1):
@@ -148,7 +148,7 @@ def main() -> None:
     parser.add_argument("--out", help="write JSON here (default stdout)")
     args = parser.parse_args()
 
-    import olympiad_data.generators  # noqa: F401  registers every generator
+    import mmc.generators  # noqa: F401  registers every generator
 
     if args.list_module:
         print(" ".join(stages_for_module(args.list_module)))

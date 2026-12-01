@@ -16,14 +16,14 @@ from __future__ import annotations
 
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.certification.oracles.proof_graph import (
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.certification.oracles.proof_graph import (
     _Graph,
     _LeafCertificate,
     _genuine_leaf_ids,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _graph(*, leaves: dict[str, _LeafCertificate], edges: dict[str, set[str]]):
@@ -82,7 +82,7 @@ def test_generated_19_1_affine_value_is_c2_not_gamed_c3():
     # to C3. Under the honest rule it is a single-leaf computation -> C2.
     name = GeneratorRegistry.for_stage("19.1", instantiate=False)[0]
     problem = GeneratorRegistry.get(name).generate(_rng=random.Random(19))
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
     assert report.achieved_level is not CertificationLevel.C3_PROOF_ASSEMBLY
 
 
@@ -91,6 +91,6 @@ def test_generated_19_7_residue_contradiction_is_genuine_c3():
     # refutation leaf) + the quadratic-residue refutation leaf -> earns C3.
     name = GeneratorRegistry.for_stage("19.7", instantiate=False)[0]
     problem = GeneratorRegistry.get(name).generate(_rng=random.Random(19))
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
     assert report.accepted
     assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY

@@ -49,7 +49,7 @@ Packing removes the rest, but the remainder is small.
   one of its measured lengths uniformly. Tail: with probability p in
   {0, 0.02, 0.05}, the length is replaced by a uniform integer in [512, 900].
 - Policies: fixed B=64 padded to batch max; token-budget batcher from
-  `olympiad_data.datasets.batching` with budget 64 x 512 = 32,768 padded
+  `mmc.datasets.batching` with budget 64 x 512 = 32,768 padded
   tokens, windows {512, 1,024, 4,096} records, length quantum {1, 64, 256};
   packing by first-fit decreasing into rows of 1,024 inside the same windows.
 - Metrics per policy over 200k records: padding fraction, real tokens per step,

@@ -1,9 +1,9 @@
 import random
 import re
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.geometry.vector_matrix_bridge import VectorMatrixGeometryBridgeGenerator
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.geometry.vector_matrix_bridge import VectorMatrixGeometryBridgeGenerator
+from mmc.generators.registry import GeneratorRegistry
 
 
 FORBIDDEN_TRACE_TOKENS = (

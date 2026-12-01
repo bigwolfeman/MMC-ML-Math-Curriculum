@@ -13,9 +13,9 @@ is checked before every deletion.
 
 RELATIONSHIP TO ``prune_periodic_checkpoints``
 -----------------------------------------------
-``src/olympiad_data/training/checkpoint_io.py::prune_periodic_checkpoints`` is
+``src/mmc/training/checkpoint_io.py::prune_periodic_checkpoints`` is
 the existing, tested (``tests/training/test_checkpoint_io.py``), already-wired
-policy (called live from ``train_olympiad.py`` on every checkpoint save,
+policy (called live from ``train_mmc.py`` on every checkpoint save,
 default ``keep_last=5 keep_every_steps=100000`` from
 ``configs/trainer/seed_bf16.yaml``). This script does not invent a second
 policy. It:
@@ -77,7 +77,7 @@ from pathlib import Path
 # Reuse the compiled pattern so the dry-run mirror and the production
 # function can never disagree on what counts as a "periodic" checkpoint name.
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-from olympiad_data.training.checkpoint_io import (  # noqa: E402
+from mmc.training.checkpoint_io import (  # noqa: E402
     _PERIODIC_CHECKPOINT_RE,
     prune_periodic_checkpoints,
 )

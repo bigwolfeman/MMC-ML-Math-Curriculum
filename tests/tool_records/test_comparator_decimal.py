@@ -13,7 +13,7 @@ from decimal import Decimal
 
 import pytest
 
-from olympiad_data.tool_records import comparator as C
+from mmc.tool_records import comparator as C
 
 
 def _judged(guess: str, printed: str) -> tuple:

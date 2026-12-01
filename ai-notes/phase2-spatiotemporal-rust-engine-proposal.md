@@ -1,6 +1,6 @@
 # Architectural Proposal: Phase 2 Spatiotemporal Plugin Engine via Rust FFI
 **Date:** August 28, 2026  
-**Topic:** Reusable Spatiotemporal Composability Engine (Cordis / Paper paradigm) implemented in Rust for Olympiad-AI.  
+**Topic:** Reusable Spatiotemporal Composability Engine (Cordis / Paper paradigm) implemented in Rust for MMC.  
 **Reference Papers/Projects:**
 - *A Programming Paradigm for Spatiotemporal Composability* ([cordiverse/paper](https://github.com/cordiverse/paper))
 - Meta-Framework of Spatiotemporal Composability ([cordiverse/cordis](https://github.com/cordiverse/cordis))
@@ -9,12 +9,12 @@
 
 ## 1. Executive Summary & Problem Context
 
-During early development, Olympiad-AI accumulated substantial technical debt from experimental features:
+During early development, MMC accumulated substantial technical debt from experimental features:
 - **Neural Long-Term Memory (Titans / TitanMAC)**
 - **Physics-Inspired / Meta-Learned Optimizers (Snell, Lagrangian, DMGD, Deep Nested)**
 - **Adversarial Trajectory Generators (Professor Forcing, Student Forcing)**
 
-These features were directly hardcoded into `train_olympiad.py`, `optimizer_factory.py`, and `graduation.py` using dozens of boolean flags, mutable global state, and custom eval save/restore hooks. This created an entangled codebase where disabling or removing a feature risked breaking baseline training.
+These features were directly hardcoded into `train_mmc.py`, `optimizer_factory.py`, and `graduation.py` using dozens of boolean flags, mutable global state, and custom eval save/restore hooks. This created an entangled codebase where disabling or removing a feature risked breaking baseline training.
 
 ### The Solution for Phase 2:
 Adopt the formal calculus of **Spatiotemporal Composability** (revertible effects + reactive coeffects + mediated context) powered by a high-performance **Rust engine** via PyO3 FFI. This enables experimental features to be mounted as isolated plugins while guaranteeing that baseline teacher-forced pretraining runs on a zero-overhead, unpolluted fast path.
@@ -123,11 +123,11 @@ Because PyO3 direct in-process calls execute in tens of nanoseconds within the s
    - Purge `scratchpad/`, `diagnostics/`, `long-term-memory-experiment/`, `src/titans_jepa/`.
    - Remove `src/titans_core/` and duplicate `src/models/titans_core/`.
    - Strip legacy training framework `src/training/` (`morpheus/`, `ar/`, etc.).
-   - Clean `train_olympiad.py` down to pure teacher-forced pretraining.
+   - Clean `train_mmc.py` down to pure teacher-forced pretraining.
 3. Verify test suite on core generators, tokenizers, and datasets.
 
 ### Phase 2: Spatiotemporal Rust Plugin Engine Integration
 1. **Engine Setup:** Package the Rust spatiotemporal implementation into a crate (e.g. `crates/olympiad_engine`) compiled with `maturin`.
-2. **Lifecycle Hooks:** Instrument the clean `train_olympiad.py` loop with lightweight Rust context calls (`ctx.step()`, `ctx.forward()`, `ctx.loss()`).
+2. **Lifecycle Hooks:** Instrument the clean `train_mmc.py` loop with lightweight Rust context calls (`ctx.step()`, `ctx.forward()`, `ctx.loss()`).
 3. **Plugin Porting:** Wrap any future experimental optimizers, auxiliary loss terms, or diagnostic analyzers as decoupled plugins satisfying the Rust engine's plugin trait.
 4. **Verification:** Benchmark baseline training throughput to confirm 0.0% regression versus un-instrumented PyTorch.

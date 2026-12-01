@@ -3,10 +3,10 @@ from __future__ import annotations
 import random
 from dataclasses import replace
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.algebra import olympiad_expansion  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.algebra import olympiad_expansion  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _oracle_verified(report, prefix: str) -> bool:

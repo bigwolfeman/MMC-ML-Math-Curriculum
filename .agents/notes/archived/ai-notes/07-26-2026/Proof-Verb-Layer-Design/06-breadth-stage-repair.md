@@ -10,10 +10,10 @@ Nothing at or below 32.5 was touched.
 
 ## Files changed
 
-- `src/olympiad_data/generators/verified_goal_breadth_c3.py` (78.2, 78.7)
-- `src/olympiad_data/generators/verified_goal_breadth_c4.py` (81.6, 82.2, 82.5,
+- `src/mmc/generators/verified_goal_breadth_c3.py` (78.2, 78.7)
+- `src/mmc/generators/verified_goal_breadth_c4.py` (81.6, 82.2, 82.5,
   82.6, 84.10)
-- `src/olympiad_data/certification/oracles/_answer_bind_c81_84.py` (82.6, 84.10
+- `src/mmc/certification/oracles/_answer_bind_c81_84.py` (82.6, 84.10
   answer-binder rename, to match the new answer strings)
 - `tests/generators/test_steps_c4.py` (84.10's independent-recompute test,
   updated for the new `layers=` answer)
@@ -259,8 +259,8 @@ reconstructing them from the recipe above (verbatim substring + label-strip
 `PYTHONPATH=src ./.venv/bin/python -m pytest tests/ -q` does **not** give a
 stable number right now, and it isn't my changes: this repo has other
 background agents actively writing files into it *while I worked*
-(`src/olympiad_data/generators/proof_verbs.py`,
-`src/olympiad_data/generators/discrete_structures.py`, and others — confirmed
+(`src/mmc/generators/proof_verbs.py`,
+`src/mmc/generators/discrete_structures.py`, and others — confirmed
 by `ls -la --time-style=full-iso`, timestamps within seconds of my own test
 runs). Three consecutive full-suite runs gave three different failure sets
 and three different total test counts (3475, 3564, 3571), which is only

@@ -19,16 +19,16 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.generators.beside_siblings.halfdrop_hd_a import (
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification.certifier import build_certification_report
+from mmc.generators.beside_siblings.halfdrop_hd_a import (
     EUCLID_PRIMES,
     REGULAR_PAIRS,
     VIETA_PAIRS,
 )
-from olympiad_data.generators.cert_payload import decode_cert_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.generators.cert_payload import decode_cert_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 SEEDS = range(1, 401)
 STAGES = {
@@ -81,7 +81,7 @@ def test_every_draw_certifies_and_trace_validates(stage, draws):
     for problem in draws[stage][:200]:
         report = verify_strategy_trace(tuple(s.content for s in problem.steps))
         assert report.valid, report.errors
-        cert = build_certification_report(problem, policy="olympiad_certified")
+        cert = build_certification_report(problem, policy="curriculum_certified")
         assert cert.accepted, (problem.question_template, [(c.id, c.status.name, c.message) for c in cert.checks])
         assert any(c.id.startswith("beside_") and c.status.name == "VERIFIED" for c in cert.checks)
 
@@ -93,7 +93,7 @@ def test_oracle_refutes_a_wrong_answer(stage, draws):
         if wrong is None:
             wrong = f"{_int(problem.answer) + 1:,}" if problem.answer[:1].isdigit() else "singular"
         bad = dataclasses.replace(problem, answer=wrong, symbolic_answer=wrong)
-        report = build_certification_report(bad, policy="olympiad_certified")
+        report = build_certification_report(bad, policy="curriculum_certified")
         assert not report.accepted
         assert any(c.id.startswith("beside_") and c.status.name == "REFUTED" for c in report.checks)
 
@@ -128,8 +128,8 @@ def test_instance_space(stage, minimum, draws):
 
 
 def _formatted(problem, seed):
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.language import create_spinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.language import create_spinner
 
     return ProblemFormatter().format(create_spinner(seed=seed).spin_problem(problem)).text
 
@@ -137,7 +137,7 @@ def _formatted(problem, seed):
 @pytest.mark.parametrize("stage", list(STAGES))
 def test_dsl_record_fits_512_under_both_tokenizers(stage, draws):
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
+    from mmc.core.tokenizer import create_special_tokens_dict
 
     counters = []
     try:

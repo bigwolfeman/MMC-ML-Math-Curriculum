@@ -11,8 +11,8 @@ Spec: [Spec 02](../../../02-track-b-curriculum-and-rl.md). Contract: [STYLE.md](
 This file covers the three corrected sibling stages that SIB-BESIDE-N23 built
 beside band-23 lanes that the old family files mark `beside` (maintainer ruling R1:
 the old stages are never edited). The generators are in
-`src/olympiad_data/generators/beside_siblings/number_theory_23.py`; the oracle
-recomputes are in `src/olympiad_data/certification/oracles/beside_families_n23.py`.
+`src/mmc/generators/beside_siblings/number_theory_23.py`; the oracle
+recomputes are in `src/mmc/certification/oracles/beside_families_n23.py`.
 Every record in §5 is a `source: sampler` record of a real draw of the new
 stage, rendered by `make_record.py`.
 

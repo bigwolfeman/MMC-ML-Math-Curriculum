@@ -15,7 +15,7 @@ import collections
 import re
 from fractions import Fraction
 
-from olympiad_data.generators.verified_goal_steps_c4 import _normal_equations_2x2
+from mmc.generators.verified_goal_steps_c4 import _normal_equations_2x2
 
 from .trace_links import MINUS, draw as _draw, line as _line, links as _links, one_op_per_link, rat, value
 

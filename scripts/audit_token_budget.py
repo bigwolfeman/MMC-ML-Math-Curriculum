@@ -29,13 +29,13 @@ import random
 import sys
 from collections import defaultdict
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.core.tokenizer import create_special_tokens_dict
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.core.formatter import ProblemFormatter
+from mmc.core.tokenizer import create_special_tokens_dict
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 CEILING = 512
 ANSWER_OPEN = "<|A|>"

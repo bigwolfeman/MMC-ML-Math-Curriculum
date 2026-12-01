@@ -37,7 +37,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 # Add src to path
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.registry import GeneratorRegistry
 
 
 # List of 21 generators that exist (11 deprecated generators removed)

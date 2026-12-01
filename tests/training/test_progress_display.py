@@ -1,7 +1,7 @@
 import logging
 
-import train_olympiad
-from train_olympiad import (
+import train_mmc
+from train_mmc import (
     TrainingProgressBar,
     configure_training_console_logging,
     format_curriculum_route,
@@ -20,8 +20,8 @@ STAGES = [
 
 
 def test_training_console_suppresses_dataset_info_but_keeps_warnings():
-    parent = logging.getLogger("olympiad_data.datasets")
-    child = logging.getLogger("olympiad_data.datasets.shard_manager")
+    parent = logging.getLogger("mmc.datasets")
+    child = logging.getLogger("mmc.datasets.shard_manager")
     old_parent_level = parent.level
     old_child_level = child.level
     try:
@@ -94,8 +94,8 @@ def test_progress_display_places_route_above_unchanged_training_bar(monkeypatch)
         def write(self, message):
             return None
 
-    monkeypatch.setattr(train_olympiad, "tqdm", FakeTqdm)
-    monkeypatch.setattr(train_olympiad.sys.stdout, "isatty", lambda: True)
+    monkeypatch.setattr(train_mmc, "tqdm", FakeTqdm)
+    monkeypatch.setattr(train_mmc.sys.stdout, "isatty", lambda: True)
     progress = TrainingProgressBar(
         total_steps=1000,
         stage_sequence=STAGES,

@@ -3,7 +3,7 @@ tests/training/shared/test_config.py
 ======================================
 
 Behavioral baseline tests for the ``load_config`` function in
-train_olympiad.py.
+train_mmc.py.
 
 These tests lock in the EXISTING behavior of config loading so refactoring
 does not accidentally change how the training script reads its YAML files.
@@ -16,7 +16,7 @@ Key behaviors this tests verifies:
    ``tokenizer_*`` which receive a prefix).
 3. A path to a non-existent file returns an empty dict (NOT a raised
    exception) — this matches the current implementation.
-4. The loaded config for the real ``olympiad_120m.yaml`` has expected keys
+4. The loaded config for the real ``mmc_120m.yaml`` has expected keys
    and sane values.
 """
 
@@ -34,10 +34,10 @@ _SRC = Path(__file__).parent.parent.parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from train_olympiad import load_config  # noqa: E402
+from train_mmc import load_config  # noqa: E402
 
 # Absolute path to the real config so tests are location-independent
-_REAL_CONFIG = Path(__file__).parent.parent.parent.parent / "configs" / "olympiad_120m.yaml"
+_REAL_CONFIG = Path(__file__).parent.parent.parent.parent / "configs" / "mmc_120m.yaml"
 
 
 # ===========================================================================
@@ -47,7 +47,7 @@ _REAL_CONFIG = Path(__file__).parent.parent.parent.parent / "configs" / "olympia
 
 @pytest.fixture(scope="session")
 def real_flat_config() -> dict:
-    """Load the actual configs/olympiad_120m.yaml once for the whole session."""
+    """Load the actual configs/mmc_120m.yaml once for the whole session."""
     return load_config(str(_REAL_CONFIG))
 
 
@@ -222,7 +222,7 @@ class TestNestedFlattening:
 
 
 class TestConfigHasExpectedValues:
-    """Verify the real olympiad_120m.yaml contains sane, expected values."""
+    """Verify the real mmc_120m.yaml contains sane, expected values."""
 
     def test_d_model_positive(self, real_flat_config: dict):
         """d_model must be a positive integer."""

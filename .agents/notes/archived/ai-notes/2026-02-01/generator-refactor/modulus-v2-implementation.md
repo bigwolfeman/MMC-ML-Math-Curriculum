@@ -11,14 +11,14 @@ Successfully implemented ModulusGenerator v2 following the refactored architectu
 ## Files Created/Modified
 
 ### Created
-1. **`src/olympiad_data/generators/arithmetic/modulus_v2.py`** (NEW)
+1. **`src/mmc/generators/arithmetic/modulus_v2.py`** (NEW)
    - `ModulusGenerator` - Base generator class extending BinaryOpGenerator
    - `ModulusGenerator2e` - Concrete implementation for Stage 2e
    - `create_modulus_2e_generator()` - Factory function
    - Registered as `"modulus_2e_v2"` in GeneratorRegistry
 
 ### Modified
-2. **`src/olympiad_data/generators/config/arithmetic_stages.py`** (UPDATED)
+2. **`src/mmc/generators/config/arithmetic_stages.py`** (UPDATED)
    - Added `MODULUS_2E_CONFIG` configuration
    - Added to `__all__` exports
 
@@ -102,14 +102,14 @@ This pattern is necessary because `GeneratorRegistry.register()` expects a class
 
 ### Import Test
 ```bash
-python -c "import sys; sys.path.insert(0, 'src'); from olympiad_data.generators.arithmetic.modulus_v2 import *; print('OK')"
+python -c "import sys; sys.path.insert(0, 'src'); from mmc.generators.arithmetic.modulus_v2 import *; print('OK')"
 # Output: OK
 ```
 
 ### Functionality Test
 ```python
-from olympiad_data.generators.arithmetic import modulus_v2
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.arithmetic import modulus_v2
+from mmc.generators.registry import GeneratorRegistry
 import random
 
 gen = GeneratorRegistry.get('modulus_2e_v2')
@@ -163,10 +163,10 @@ Our generator provides both the strategy-specific keys (dividend, divisor, quoti
 
 ## Related Files
 
-- Original implementation: `src/olympiad_data/generators/arithmetic/substage_basic.py` (line 1224-1345)
-- Reasoning strategy: `src/olympiad_data/generators/reasoning/arithmetic.py` (ModulusDecomposeStrategy)
-- Base class: `src/olympiad_data/generators/arithmetic/binary_op.py`
-- Config types: `src/olympiad_data/generators/config/types.py`
+- Original implementation: `src/mmc/generators/arithmetic/substage_basic.py` (line 1224-1345)
+- Reasoning strategy: `src/mmc/generators/reasoning/arithmetic.py` (ModulusDecomposeStrategy)
+- Base class: `src/mmc/generators/arithmetic/binary_op.py`
+- Config types: `src/mmc/generators/config/types.py`
 
 ## Lessons Learned
 

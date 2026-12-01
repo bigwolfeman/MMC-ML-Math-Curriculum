@@ -23,11 +23,11 @@ from math import gcd
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import proof_verbs
-from olympiad_data.generators import trace_dsl
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_dsl import Trace, TraceError
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import proof_verbs
+from mmc.generators import trace_dsl
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_dsl import Trace, TraceError
 
 STAGES = {
     "34.13": "forall_residue_image_34_13",
@@ -357,10 +357,10 @@ class TestTokenCeiling:
     @pytest.mark.parametrize("stage,name", list(STAGES.items()))
     def test_under_ceiling(self, stage, name):
         transformers = pytest.importorskip("transformers")
-        from olympiad_data.core.formatter import ProblemFormatter
-        from olympiad_data.core.tokenizer import create_special_tokens_dict
-        from olympiad_data.language import PHRASE_BANKS
-        from olympiad_data.language.spinner import WordSpinner
+        from mmc.core.formatter import ProblemFormatter
+        from mmc.core.tokenizer import create_special_tokens_dict
+        from mmc.language import PHRASE_BANKS
+        from mmc.language.spinner import WordSpinner
 
         try:
             tok = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

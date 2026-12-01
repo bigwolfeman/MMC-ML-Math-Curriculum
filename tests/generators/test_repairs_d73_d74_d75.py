@@ -25,12 +25,12 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.combinatorics import deep_strategy as DS
-from olympiad_data.generators.combinatorics import strategy as CS
-from olympiad_data.generators.number_theory.strategy import PrimeValuationGenerator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.certification import build_certification_report
+from mmc.generators.combinatorics import deep_strategy as DS
+from mmc.generators.combinatorics import strategy as CS
+from mmc.generators.number_theory.strategy import PrimeValuationGenerator
+from mmc.generators.registry import GeneratorRegistry
 
 SEEDS = range(1, 401)
 
@@ -261,10 +261,10 @@ def dsl_tokens():
     """Tokens of a draw through the training path (spin + format, StarCoder2, +1 EOS), as
     tests/generators/test_token_budget_repair.py measures them."""
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     try:
         tok = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-This document chronicles the evolution of the Olympiad-AI data pipeline through two major refactors. Both changes addressed "footguns" - architectural problems that weren't visible at the surface level but emerged during scaling. The original architecture *appeared* modular (class inheritance, separation of files) but had hidden coupling that made it slow and brittle.
+This document chronicles the evolution of the MMC data pipeline through two major refactors. Both changes addressed "footguns" - architectural problems that weren't visible at the surface level but emerged during scaling. The original architecture *appeared* modular (class inheritance, separation of files) but had hidden coupling that made it slow and brittle.
 
 **Key Insight:** Modularity of *code structure* is not the same as modularity of *concerns*. You can have clean class hierarchies that still create implicit dependencies and performance bottlenecks.
 
@@ -273,13 +273,13 @@ If your GPU is expensive and your CPU is cheap, never let the GPU wait for the C
 
 | Component | Location |
 |-----------|----------|
-| V2 Config Types | `src/olympiad_data/generators/config/types.py` |
-| V2 Stage Configs | `src/olympiad_data/generators/config/arithmetic_stages.py` |
-| V2 Generator Base | `src/olympiad_data/generators/arithmetic/binary_op.py` |
-| Reasoning Strategies | `src/olympiad_data/generators/reasoning/arithmetic.py` |
-| Async Loader | `src/olympiad_data/datasets/async_loader.py` |
-| Shard Manager | `src/olympiad_data/datasets/shard_manager.py` |
-| Curriculum Sampler | `src/olympiad_data/datasets/curriculum_sampler.py` |
+| V2 Config Types | `src/mmc/generators/config/types.py` |
+| V2 Stage Configs | `src/mmc/generators/config/arithmetic_stages.py` |
+| V2 Generator Base | `src/mmc/generators/arithmetic/binary_op.py` |
+| Reasoning Strategies | `src/mmc/generators/reasoning/arithmetic.py` |
+| Async Loader | `src/mmc/datasets/async_loader.py` |
+| Shard Manager | `src/mmc/datasets/shard_manager.py` |
+| Curriculum Sampler | `src/mmc/datasets/curriculum_sampler.py` |
 
 ---
 

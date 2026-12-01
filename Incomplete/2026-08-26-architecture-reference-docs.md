@@ -10,7 +10,7 @@ Created `documentation/references/` with eight pages: README, system-overview, s
 
 These still mention removed or absorbed paths; left for a separate doc cleanup pass:
 
-- Root `CLAUDE.md` — references `train_with_run_config.py` (absorbed into `train_olympiad.py --run`)
+- Root `CLAUDE.md` — references `train_with_run_config.py` (absorbed into `train_mmc.py --run`)
 - `docs/ONBOARDING.md` — may reference same
 - `documentation/cli-reference.md` — verify run-config CLI wording on next edit
 
@@ -22,4 +22,4 @@ These still mention removed or absorbed paths; left for a separate doc cleanup p
 
 ## Sanity check
 
-Key paths verified present: `train_olympiad.py::create_curriculum_training_system`, `certifier.py::build_certification_report`, `generators/trace_dsl.py::Trace`, `datasets/curriculum_sampler.py`, `datasets/shard_manager.py`.
+Key paths verified present: `train_mmc.py::create_curriculum_training_system`, `certifier.py::build_certification_report`, `generators/trace_dsl.py::Trace`, `datasets/curriculum_sampler.py`, `datasets/shard_manager.py`.

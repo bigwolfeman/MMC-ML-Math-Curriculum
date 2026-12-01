@@ -1,9 +1,9 @@
 import random
 import re
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _surface(problem) -> str:
@@ -25,7 +25,7 @@ def test_stage20_burnside_and_polya_orbits_certify_c2():
         generator = GeneratorRegistry.get(name)
         for seed in range(20):
             problem = generator.generate(_rng=random.Random(seed))
-            report = build_certification_report(problem, policy="olympiad_certified")
+            report = build_certification_report(problem, policy="curriculum_certified")
 
             assert report.accepted, (stage, seed, report.checks)
             assert report.achieved_level is CertificationLevel.C2_PROOF_LEAF

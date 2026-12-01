@@ -18,7 +18,7 @@ completing the square. The program states the equation and prints
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/completing_square.py`.
+The band-6 substages of `src/mmc/generators/algebra/completing_square.py`.
 
 | id | name | generator |
 |---|---|---|

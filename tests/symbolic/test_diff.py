@@ -6,7 +6,7 @@ import random
 
 import sympy as sp
 
-from olympiad_data.symbolic import (
+from mmc.symbolic import (
     E, NEG_ONE, ONE, PI, TWO, ZERO,
     add, derivative, derivative_ledger, div, exp, fun,
     implicit_diff_ledger, inverse_derivative_ledger, log_diff_ledger, mul,

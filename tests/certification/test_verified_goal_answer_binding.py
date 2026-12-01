@@ -22,10 +22,10 @@ from dataclasses import replace
 
 import pytest
 
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.base import ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-import olympiad_data.generators  # noqa: F401  (populate the registry)
+from mmc.certification import build_certification_report
+from mmc.generators.base import ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  (populate the registry)
 
 
 def _generator_for(stage: str):

@@ -2,7 +2,7 @@
 
 ## Family map
 
-- Builder: `src/olympiad_data/generators/algebra/olympiad_expansion.py:366` (`_ineq_builder`);
+- Builder: `src/mmc/generators/algebra/olympiad_expansion.py:366` (`_ineq_builder`);
   registered :1101 with lanes `core/edge/denominator/equality/boundary/zero_scale/distractor`.
 - One FIXED 11-line skeleton serves all eight stages; the stage only swaps a `legal:` sentence
   and the answer constant. This is the family the trace-grammar proposal (trace-grammar-proposal.md,

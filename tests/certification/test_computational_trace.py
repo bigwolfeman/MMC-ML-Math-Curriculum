@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import random
 
-from olympiad_data.certification.certifier import build_certification_report
-from olympiad_data.curriculum.stages import SIBLING_STAGE_IDS, SUBSTAGE_CONFIGS
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.computational import verify_computational_trace
+from mmc.certification.certifier import build_certification_report
+from mmc.curriculum.stages import SIBLING_STAGE_IDS, SUBSTAGE_CONFIGS
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.computational import verify_computational_trace
 
 
 def test_computational_stage_problem_types_meet_their_declared_policy():
@@ -21,7 +21,7 @@ def test_computational_stage_problem_types_meet_their_declared_policy():
             generator = GeneratorRegistry.get(name)
             for seed, problem_type in enumerate(generator.problem_types):
                 problem = generator.generate(problem_type=problem_type, _rng=random.Random(seed))
-                report = build_certification_report(problem, policy="olympiad_certified")
+                report = build_certification_report(problem, policy="curriculum_certified")
                 assert report.accepted, (stage, name, problem_type, report.checks)
                 if parent in {str(value) for value in range(63, 71)}:
                     assert report.achieved_level.value == "C1_answer_oracle"
@@ -75,7 +75,7 @@ def test_computational_stage_problem_types_meet_their_declared_policy():
     # >= 99 up to 998,001, against one hardcoded \sqrt{1000} before.
     #
     # Checked for downstream breakage before accepting the rename: none of the
-    # 27 removed problem_type names appears anywhere in src/olympiad_data/rl/
+    # 27 removed problem_type names appears anywhere in src/mmc/rl/
     # or configs/atoms/, so no reward route or atom manifest enumerates them.
     #
     # 2026-09-27: the old lanes and the sibling lanes are pinned apart. Commit

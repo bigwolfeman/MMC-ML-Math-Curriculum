@@ -16,3 +16,21 @@ if str(SRC) not in sys.path:
 # failing one file.
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+
+
+import pytest  # noqa: E402
+
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    """A test that needs locally built data (band 85 IR pool, ReAct sources) is skipped, not failed, on a
+    clone without that data. The reason names the file and how to build it (mmc.core.local_data)."""
+    outcome = yield
+    report = outcome.get_result()
+    if call.excinfo is None or report.skipped:
+        return
+    from mmc.core.local_data import LocalDataMissing
+
+    if call.excinfo.errisinstance(LocalDataMissing):
+        report.outcome = "skipped"
+        report.longrepr = (str(item.path), item.location[1] or 0, f"Skipped: {call.excinfo.value}")

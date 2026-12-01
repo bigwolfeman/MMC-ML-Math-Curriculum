@@ -25,10 +25,10 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-import olympiad_data.generators  # noqa: F401 - populate registry
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.runs.schema import CheckpointStrategy, CompletionCriteria, RunConfig, StageSpec
+import mmc.generators  # noqa: F401 - populate registry
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS
+from mmc.generators.registry import GeneratorRegistry
+from mmc.runs.schema import CheckpointStrategy, CompletionCriteria, RunConfig, StageSpec
 
 
 NUMBER_RE = re.compile(r"(?<![A-Za-z])[-+]?\d[\d,]*(?:\.\d+)?(?:/\d[\d,]*)?")

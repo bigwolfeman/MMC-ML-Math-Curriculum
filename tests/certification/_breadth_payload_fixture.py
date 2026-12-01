@@ -12,10 +12,10 @@ from __future__ import annotations
 import base64
 import json
 
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.certification.oracles._answer_bind import expected_answer
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.base import Problem, ReasoningStep
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.certification.oracles._answer_bind import expected_answer
+from mmc.core.types import Domain
+from mmc.generators.base import Problem, ReasoningStep
 
 _ANSWER = "certified"
 

@@ -4,7 +4,7 @@
 # the stage-2 carry vector cleanly where the morph seed goes confident-wrong?
 # Uses the SAME v2 compact vocab so it's apples-to-apples. LR comes from the --run
 # config (morph_math = 3.0e-4 now). Run with:
-#   ./.venv/bin/python src/train_olympiad.py --run morph_math \
+#   ./.venv/bin/python src/train_mmc.py --run morph_math \
 #     --config configs/blueberry_d512_match.yaml --model blueberry
 #
 # NOTE: param count won't match exactly (~23M vs morph's ~42.7M) — morph's HC /

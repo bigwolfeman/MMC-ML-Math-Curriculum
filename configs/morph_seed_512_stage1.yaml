@@ -1,4 +1,4 @@
-# Fresh growth-compatible MORPH d512 seed for the joint NLP/Olympiad curriculum.
+# Fresh growth-compatible MORPH d512 seed for the joint NLP/MMC curriculum.
 # Exact nested family: d512 -> d1024 base -> d2048 cloud.
 # Stage order and Stage 1 mixture are supplied by the Hydra/run curriculum config.
 
@@ -97,7 +97,7 @@ data:
   num_workers: 4
   prefetch_factor: 2
   require_certification: true
-  certification_policy: olympiad_certified
+  certification_policy: curriculum_certified
   certification_manifest: true
   certification_manifest_dir: data/certification_manifests/stage1_joint
   quarantine_dir: data/certification_quarantine/stage1_joint

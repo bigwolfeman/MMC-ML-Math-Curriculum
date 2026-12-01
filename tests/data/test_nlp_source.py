@@ -15,7 +15,7 @@ import torch
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "src"))
 
-from olympiad_data.datasets.nlp_source import (  # noqa: E402
+from mmc.datasets.nlp_source import (  # noqa: E402
     NLPCorpusSource,
     DEFAULT_OWT_DIR,
     NLP_STAGE,

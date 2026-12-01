@@ -2,9 +2,9 @@ import random
 import re
 from collections import Counter
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.geometry.transform_selection_bridge import TransformSelectionBridgeGenerator
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.geometry.transform_selection_bridge import TransformSelectionBridgeGenerator
+from mmc.generators.registry import GeneratorRegistry
 
 
 FORBIDDEN_TRACE_TOKENS = (

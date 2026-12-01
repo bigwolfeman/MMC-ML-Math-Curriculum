@@ -15,9 +15,9 @@ outside its frozen delete list and one was a claim in the spec itself that the
 measurement contradicted.
 
 1. **A second dead trainer, inside the package Step 2 cleaned.** Step 2 deleted
-   `src/training/`. Its sibling island inside `src/olympiad_data/training/`
+   `src/training/`. Its sibling island inside `src/mmc/training/`
    survived: `trainer.py` (`CurriculumTrainer`, 520 lines), `logging.py` (434)
-   and `config.py` (`TrainingConfig`, 298). `train_olympiad.py` imports from
+   and `config.py` (`TrainingConfig`, 298). `train_mmc.py` imports from
    that package and never touches any of them.
 2. **The project's own required reading did not ship.** `CLAUDE.md` told agents
    to read five `Ai-notes/...` paths before touching certain areas.
@@ -47,7 +47,7 @@ conflicts, then one merge pass, one gate, one commit.
 **The dead trainer island is deleted**, 1,252 lines. The test that kept
 `config.py` alive, `tests/standalone/test_curriculum_training.py`, is split
 rather than deleted: seven of its eight classes exercise
-`olympiad_data/curriculum/` and `grading.py`, both live, and are kept verbatim.
+`mmc/curriculum/` and `grading.py`, both live, and are kept verbatim.
 Only `TestTrainingConfig` and its three tests go.
 
 **The Ai-notes prose is migrated, the artifacts are not.** All 255 markdown
@@ -129,7 +129,7 @@ today's migration produced, and the newest checkpoint in every directory.
 | Minus-glyph definitions | 17 | 1, plus 5 aliases that chain to it |
 | Tracked files under `.agents/notes/archived/ai-notes/` | 0 | 257 (4.9 MB) |
 | `Ai-notes/` references that resolve from a clone | 0 of 82 | 73 of 73 |
-| Dead modules in `olympiad_data/training/` | 3 | 0 |
+| Dead modules in `mmc/training/` | 3 | 0 |
 
 The curriculum output did not move. The equivalence harness's rollup digest is
 byte-identical across the minus-glyph consolidation, which is the change that
@@ -143,7 +143,7 @@ Three things a reader should know:
 **`forward_with_hidden_states` stays, and Spec 01's amendment A8 was right.**
 Mid-merge it looked dead, because the call in `train_step` is gated on a
 `hasattr` that is always false. It is not dead: `_inner_step`, the
-`OLYMPIAD_TORCH_PROF=1` profiler path, calls it unconditionally, and
+`MMC_TORCH_PROF=1` profiler path, calls it unconditionally, and
 `tests/models/test_morph_seed.py` tests it. Only the gated call in `train_step`
 was removed. A8 said the call was unconditional and A8 was describing
 `_inner_step`; a loose reading of it nearly cost a live protocol method.

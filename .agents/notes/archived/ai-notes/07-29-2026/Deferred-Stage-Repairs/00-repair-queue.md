@@ -285,9 +285,9 @@ groundedness half asserting every numeral in the trace's `given:` line is still
 readable off the composed question (de-duplication must not delete
 *information*). Mutation-verified failing on all four pre-repair builders.
 
-**NOT done — `\bmod` notation.** `src/olympiad_data/generators/CLAUDE.md`
+**NOT done — `\bmod` notation.** `src/mmc/generators/CLAUDE.md`
 mandates `\bmod`; bands 38/39/40 emit bare `mod` on **31 of 46 stages**. No
-certification oracle parses it (`grep -rn bmod src/olympiad_data/certification/`
+certification oracle parses it (`grep -rn bmod src/mmc/certification/`
 → zero hits; `oracles/abstract_algebra.py` recomputes from `cert_payload`), so
 the oracle constraint is satisfied — but fixing `assembly.py` **alone** is worse
 than leaving it: 40.1/40.2/40.3/40.4/40.8 take their builders from
@@ -1936,7 +1936,7 @@ cannot hide under the threshold. Mutation-verified: restoring 80.8's and 72.6's
 old surfaces produces 4 intended failures.
 
 **Verified:** `pytest tests/ -q` 4000 passed / 0 failed (3832 before, +168 new gate); 4840/4840 samples
-certify under `olympiad_certified` with 0 gen/cert errors; 0/121 over the 512
+certify under `curriculum_certified` with 0 gen/cert errors; 0/121 over the 512
 token ceiling at 3000 draws each; 0/121 stages where one question carries two
 answers at 3000 draws each (the D-11 gate — several repairs removed information
 from surfaces, and that is what would have caught an over-removal).

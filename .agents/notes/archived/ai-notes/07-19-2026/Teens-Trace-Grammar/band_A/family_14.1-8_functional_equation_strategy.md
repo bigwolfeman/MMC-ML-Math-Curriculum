@@ -2,7 +2,7 @@
 
 ## Family map
 
-- File: `src/olympiad_data/generators/algebra/functional_equation_strategy.py` (one class per
+- File: `src/mmc/generators/algebra/functional_equation_strategy.py` (one class per
   stage; registrations :161, :268, :412, :552, :680, :780, :935, :1050).
 - 14.1 plug identity values (`zero_reveals_constant`, `integer_codomain_check`, `positive_domain_legality`)
 - 14.2 compare substitutions (`shift_difference_telescopes`, `two_anchor_linear_value`, `backward_shift_legality`)

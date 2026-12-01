@@ -23,7 +23,7 @@ independent letter (§8 B-7).
 
 ## 1. Substages covered
 
-All four substages of `src/olympiad_data/generators/algebra/slope_linear.py`.
+All four substages of `src/mmc/generators/algebra/slope_linear.py`.
 
 | id | name | generator | how it differs from the others |
 |---|---|---|---|

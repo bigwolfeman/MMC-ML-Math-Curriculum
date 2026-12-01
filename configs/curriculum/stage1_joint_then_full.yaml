@@ -14,7 +14,7 @@ post_stage1:
   review_pct: 0.30
   preview_pct: 0.0
   persistent_auxiliary_weight: 0.0
-  # Spec 02 §7.1.3 tool variants (src/olympiad_data/datasets/tool_variants.py).
+  # Spec 02 §7.1.3 tool variants (src/mmc/datasets/tool_variants.py).
   # fraction f > 0: floor(f*n) of each stage's first n current-slice draws are
   # rows of <tool_pool_dir>/admitted/<stage>.jsonl, tokenized as-is, answer
   # weight 1.0. Needs <|tool|>/<|/tool|> in the trainer tokenizer (P-01), so it
@@ -24,7 +24,7 @@ post_stage1:
   tool_variant_missing_stage: error
 certification:
   required: true
-  policy: olympiad_certified
+  policy: curriculum_certified
   manifest: true
   manifest_dir: data/certification_manifests/stage1_joint
   quarantine_dir: data/certification_quarantine/stage1_joint

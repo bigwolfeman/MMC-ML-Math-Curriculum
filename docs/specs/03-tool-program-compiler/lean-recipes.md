@@ -1,7 +1,7 @@
 # Lean statement builders and proof recipes (Spec 03 §3.6, T-401, T-402, T-404)
 
 Status: MEASURED 2026-09-30 at HEAD `708a06f` plus the working tree. Owner: S3-4L.
-Code: `src/olympiad_data/tool_records/ops/lean.py`. Tests: `tests/tool_records/ops/test_lean_builders.py`,
+Code: `src/mmc/tool_records/ops/lean.py`. Tests: `tests/tool_records/ops/test_lean_builders.py`,
 `tests/tool_records/ops/test_lean_recipes.py`. Evidence: `ignored/spec03/lean/` (logs named below).
 T-403 (the pilot Lean ops) is not built: it waits on ruling R-1.
 
@@ -56,7 +56,7 @@ the Mathlib form), `Binders` (`.data`, `.hyp` numbers `h1`, `h2`, … in order, 
   run). The op half in the tests is a sketch of the op table, not the op table.
 - Falsification: `ignored/spec03/lean/mutate_lean.py` breaks one construct at a time (38 mutations: 11
   builders and statement checks, 12 printer, 1 uniqueness, 12 recipes, 2 exclusivity) in a copy of
-  `src/olympiad_data` and runs both test files; each mutation must make a test fail:
+  `src/mmc` and runs both test files; each mutation must make a test fail:
   `ignored/spec03/lean/mutations.log`.
 
 ## 2. Recipes (T-402)
@@ -237,7 +237,7 @@ The lane-quality findings for other owners are in §6.
   `wanted = {qn.text for qn in LN.question_numbers(guess)} - stated - {"0", "1"}` to
   `wanted = {qn.text.replace(",", "") for qn in LN.question_numbers(guess)} - stated - {"0", "1"}`.
   Add a self-test case with a comma guess.
-- **L-2** `src/olympiad_data/tool_records/lane_spec.py:2487`, `negation_pair`: accept the Mathlib
+- **L-2** `src/mmc/tool_records/lane_spec.py:2487`, `negation_pair`: accept the Mathlib
   spellings, so a verdict pair may be written `a = b` / `a ≠ b` and `a ∈ s` / `a ∉ s` without refute
   lines: also return True when one statement is the other with its top-level `=` replaced by `≠`
   (or `∈` by `∉`), same binders, no other change.

@@ -9,7 +9,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from olympiad_data.certification.artifact_builder import main
+from mmc.certification.artifact_builder import main
 
 
 if __name__ == "__main__":

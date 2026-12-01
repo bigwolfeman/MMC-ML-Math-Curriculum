@@ -4,19 +4,19 @@ import re
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.number_theory.advanced_strategy import _valuation
-from olympiad_data.generators.number_theory.theorem_families import (
+import mmc.generators  # noqa: F401
+from mmc.core.types import Domain
+from mmc.generators.number_theory.advanced_strategy import _valuation
+from mmc.generators.number_theory.theorem_families import (
     _crt_system,
     _linear_congruence_solutions,
     _lte_power_difference,
     _residue_table,
     _sigma,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.trace_dsl import _OPS
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.trace_dsl import _OPS
+from mmc.traces.strategy import verify_strategy_trace
 
 
 STAGE16_23_GENERATORS = {

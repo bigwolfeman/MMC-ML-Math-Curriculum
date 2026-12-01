@@ -23,9 +23,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.tool_records import admission as A
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/trace_design"))

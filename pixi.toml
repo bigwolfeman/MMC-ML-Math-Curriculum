@@ -1,7 +1,7 @@
 [workspace]
 authors = ["User <user@example.com>"]
 channels = ["https://conda.modular.com/max-nightly", "conda-forge"]
-name = "Olympiad-AI"
+name = "MMC"
 platforms = ["linux-64"]
 version = "0.1.0"
 

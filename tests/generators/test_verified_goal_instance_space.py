@@ -39,9 +39,9 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators import verified_goal
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators import verified_goal
+from mmc.generators.registry import GeneratorRegistry
 
 # Matches `scripts/audit_canned_instances.py`'s small checkpoint, so a number
 # measured here is directly comparable to one the audit prints.
@@ -357,10 +357,10 @@ def test_the_repaired_stage_beats_its_own_pre_repair_pool(stage):
 def measure():
     """Tokenize through the same spin+format path training uses."""
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     try:
         tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")

@@ -25,13 +25,13 @@ from pathlib import Path
 import networkx as nx
 import pytest
 
-from olympiad_data.core.record_format import lean_answer_marks
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_counting as C
-from olympiad_data.tool_records.ops import lean_proof as P
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.core.record_format import lean_answer_marks
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_counting as C
+from mmc.tool_records.ops import lean_proof as P
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_counting_pins.json").read_text())
 VERDICT_OPS = ("parity_reachability", "checker_color", "regular_graph_or_infeasible", "domino_region_tiling")
@@ -317,8 +317,8 @@ def test_lattice_paths_between_counts_the_steps_between_the_corners():
 # ---------------------------------------------------------------- W-15: 15.9 counts the placements, 15.19 fits 512
 
 def _generator_draws(stage, seeds=range(1, 401)):
-    import olympiad_data.generators  # noqa: F401  registers every generator
-    from olympiad_data.generators.registry import GeneratorRegistry
+    import mmc.generators  # noqa: F401  registers every generator
+    from mmc.generators.registry import GeneratorRegistry
 
     out = []
     for name in GeneratorRegistry.for_stage(stage, instantiate=False):
@@ -353,7 +353,7 @@ def test_the_rook_op_refuses_a_board_past_its_measured_kernel_budget():
 
 
 def test_the_witness_scan_is_the_generators_scan():
-    from olympiad_data.generators.beside_siblings.combinatorics_15 import canonical_tiling
+    from mmc.generators.beside_siblings.combinatorics_15 import canonical_tiling
 
     rng = random.Random(1519)
     for _ in range(500):
@@ -395,7 +395,7 @@ def test_every_possible_witness_is_a_disjoint_cover_of_its_region():
 def test_every_domino_record_fits_the_512_token_budget():
     """Both outcomes' records of seeds 1-400, in the trained form with the SmolLM2 tokenizer, are at most 512 tokens
     (before W-15: 531-534 and 1,022-1,027 at every board size)."""
-    from olympiad_data.tool_records import trained_form as TF
+    from mmc.tool_records import trained_form as TF
 
     tok, fmt = TF.trained_tokenizer()
     longest = {}

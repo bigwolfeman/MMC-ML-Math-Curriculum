@@ -30,10 +30,10 @@ Copy the printed counts into spec §9.3 "Before Step 0". The pytest line is the 
    ```
    (The construction call depends on the config the checkpoint carries; read `ck.keys()` and `ck['config']` first.)
 3. `src/models/__init__.py`: §3.2.
-4. `src/olympiad_data/training/model_factory.py` and `training/__init__.py`: §3.3 plus R3 (`create_small_model` and `--test-mode` go together).
-5. `src/train_olympiad.py`: Appendix A, with flags located by name:
+4. `src/mmc/training/model_factory.py` and `training/__init__.py`: §3.3 plus R3 (`create_small_model` and `--test-mode` go together).
+5. `src/train_mmc.py`: Appendix A, with flags located by name:
    ```bash
-   grep -n -- '--use-neural-memory\|--titans-variant\|--fast-mode\|--test-mode' src/train_olympiad.py
+   grep -n -- '--use-neural-memory\|--titans-variant\|--fast-mode\|--test-mode' src/train_mmc.py
    ```
    Keep the `ProfessorForcingTrainer(...)` calls at 3924 and 4130 (R13).
 6. `hydra_runtime.py`: delete the derivation at `:174`; add the `forcing` validation before `:189` (R12).

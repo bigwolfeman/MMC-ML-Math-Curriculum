@@ -15,7 +15,7 @@
 # clone factors (channel_dims/d_ff/n_heads ×4) are preserved for later reuse.
 #
 # Usage:
-#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/train_olympiad.py \
+#   DISABLE_FUSED_KERNELS=1 ./.venv/bin/python src/train_mmc.py \
 #       --config configs/morph_seed_512_prelude.yaml --model morph_seed \
 #       --start-stage 2 --end-stage 3 --max-steps 20000
 #
@@ -128,7 +128,7 @@ logging:
 # WandB
 # =============================================================================
 wandb:
-  project: "olympiad-ai"
+  project: "mmc"
   tags:
     - "morph-seed"
     - "curriculum"

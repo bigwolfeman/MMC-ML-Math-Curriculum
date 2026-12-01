@@ -15,10 +15,10 @@ import random
 from collections import Counter
 from dataclasses import replace
 
-import olympiad_data.generators.abstract_algebra  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators.abstract_algebra  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 from ._line_budgets import line_budget
 
@@ -99,7 +99,7 @@ def test_every_abstract_algebra_substage_certifies_at_the_right_level():
         generator = _gen(stage)
         for seed in range(6):
             problem = generator.generate(_rng=random.Random(4100 + index * 13 + seed))
-            report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+            report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
             expected = CertificationLevel.C3_PROOF_ASSEMBLY if stage in C3_STAGES else CertificationLevel.C2_PROOF_LEAF
             assert report.accepted, (stage, report.required_level, report.achieved_level, report.checks)
             assert report.required_level is expected, (stage, report.required_level)
@@ -110,7 +110,7 @@ def test_c3_assemblies_are_genuine_two_leaf():
     for stage in sorted(C3_STAGES):
         generator = _gen(stage)
         problem = generator.generate(_rng=random.Random(999))
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
         leaf_check = next(c for c in report.checks if c.id == "proof_leaf_certificates")
         assert leaf_check.status.value == "verified", (stage, leaf_check.message)
         assert report.achieved_level is CertificationLevel.C3_PROOF_ASSEMBLY
@@ -162,7 +162,7 @@ def test_abstract_algebra_tamper_refutes_wrong_answers():
             problem = generator.generate(_rng=random.Random(7000 + index * 11 + seed))
             wrong = problem.answer + "X" if not problem.answer.lstrip("-").isdigit() else str(int(problem.answer) + 1)
             tampered = replace(problem, answer=wrong, symbolic_answer=wrong)
-            report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+            report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
             assert not report.accepted, (stage, problem.answer, "->", wrong)
             assert any(c.status.value == "refuted" for c in report.checks), (stage, report.checks)
 

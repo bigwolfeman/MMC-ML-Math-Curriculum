@@ -3,9 +3,9 @@ from __future__ import annotations
 import random
 import re
 
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.optimization import numerical_sequential  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.core.types import Domain
+from mmc.generators.optimization import numerical_sequential  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 EXPECTED = {

@@ -4,7 +4,7 @@ Tests for curriculum graduation behavior.
 
 These tests exercise the EXISTING graduation logic before any refactoring.
 They focus on the CurriculumState (aliased as TrainingCurriculumState in
-train_olympiad.py) and its supporting StageMetrics.
+train_mmc.py) and its supporting StageMetrics.
 
 Key behaviors verified:
 - Loss and eval recording reach the correct internal windows.
@@ -12,7 +12,7 @@ Key behaviors verified:
 - graduate() advances current_stage to the correct next stage.
 - Stages advance in the correct order (e.g. "2.1" -> "2.2").
 
-NOTE: The inline graduation paths in train_olympiad.py (~3352–3513 and
+NOTE: The inline graduation paths in train_mmc.py (~3352–3513 and
 ~4246–4349) depend on this state object. Tests here validate the state
 object's contract, not the orchestration code around it.
 """
@@ -31,11 +31,11 @@ _SRC = Path(__file__).parent.parent.parent.parent / "src"
 if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
-from olympiad_data.curriculum.state import (
+from mmc.curriculum.state import (
     CurriculumState,
     get_next_stage,
 )
-from olympiad_data.curriculum.metrics import (
+from mmc.curriculum.metrics import (
     StageMetrics,
     GROK_LOSS_THRESHOLD,
     GROK_WINDOW_SIZE,
@@ -44,7 +44,7 @@ from olympiad_data.curriculum.metrics import (
     EVAL_LOSS_THRESHOLD,
 )
 
-# train_olympiad.py aliases CurriculumState as TrainingCurriculumState; keep
+# train_mmc.py aliases CurriculumState as TrainingCurriculumState; keep
 # both names available so tests read naturally.
 TrainingCurriculumState = CurriculumState
 
@@ -310,7 +310,7 @@ class TestCanGraduate:
 
     def test_cannot_graduate_at_max_stage(self):
         """At max stage, can_graduate must always return False."""
-        from olympiad_data.curriculum.stages import MAX_STAGE
+        from mmc.curriculum.stages import MAX_STAGE
 
         state = _make_state(start_stage=MAX_STAGE)
         _fill_perfect_evals(state, stage=MAX_STAGE, eval_loss=0.01)
@@ -438,7 +438,7 @@ class TestStageOrderingInGraduation:
         increasing sequence of numeric values.
         """
         from .test_stages import _stage_to_numeric
-        from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS
+        from mmc.curriculum.stages import SUBSTAGE_CONFIGS
 
         stage = "2.1"
         visited = [stage]
@@ -459,7 +459,7 @@ class TestStageOrderingInGraduation:
         The final substage of a parent must advance to the next integer stage.
         We verify this by checking that the next stage of the last '2.x' is an int.
         """
-        from olympiad_data.curriculum.stages import get_substages
+        from mmc.curriculum.stages import get_substages
 
         substages_2 = [s for s in get_substages(2) if not s.startswith("overfit-")]
         assert substages_2, "Stage 2 has no substages — check get_substages()"

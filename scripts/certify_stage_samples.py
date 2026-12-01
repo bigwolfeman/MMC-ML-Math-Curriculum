@@ -31,9 +31,9 @@ import traceback
 
 sys.path.insert(0, "src")
 
-import olympiad_data.generators  # noqa: F401  (fires @register decorators)
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  (fires @register decorators)
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 
 # Derive the ladder straight from the enum's definition order (C0<C1<C2<C3<C4…),
 # so a higher level like C4_KERNEL_CHECKED always out-ranks the requested minimum

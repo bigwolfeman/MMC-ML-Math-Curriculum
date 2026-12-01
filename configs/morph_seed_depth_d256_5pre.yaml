@@ -17,7 +17,7 @@
 # batch 128 (2× baseline) also folded in — the 2.3 grazing on the width run was
 # partly gradient-noise-limited, and there is ample VRAM headroom at seq 256.
 #
-# DEPTH IS NOW YAML-CONTROLLABLE: train_olympiad.py forwards morph_seed
+# DEPTH IS NOW YAML-CONTROLLABLE: train_mmc.py forwards morph_seed
 # structural keys (n_prelude/n_coda/n_core/...) to the factory when
 # model_type=="morph_seed" (2026-07-02 harness change). channel_dims/d_ff/
 # retention_heads below are the real values used (d=256 → factory keeps them).
@@ -107,7 +107,7 @@ logging:
   eval_every: 100
 
 wandb:
-  project: "olympiad-ai"
+  project: "mmc"
   tags:
     - "morph-seed"
     - "curriculum"

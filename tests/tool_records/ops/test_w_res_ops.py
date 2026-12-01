@@ -14,12 +14,12 @@ from fractions import Fraction
 import pytest
 import sympy
 
-from olympiad_data.tool_records.canon_printer import canonical_python
-from olympiad_data.tool_records.draw import Drawer
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops.printer import fold_literal_signs
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records.canon_printer import canonical_python
+from mmc.tool_records.draw import Drawer
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops.printer import fold_literal_signs
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import judge_every_variant, op_lane
 
@@ -147,7 +147,7 @@ def test_to_fraction_steps_aside_on_a_span_that_is_not_one_decimal():
 
 def test_to_fraction_reference_reduces_by_the_digits():
     lane_q = "Find $0.250 →$ fraction?"
-    from olympiad_data.tool_records.ops import transcribe as TR
+    from mmc.tool_records.ops import transcribe as TR
     a = TR.transcribe(lane_q).ref("m1")
     assert R.lookup("to_fraction").reference(R.Arg(OC.atom_type(a), None, a)) == "1/4"
 

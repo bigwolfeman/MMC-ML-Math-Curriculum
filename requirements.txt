@@ -1,4 +1,4 @@
-# Olympiad-AI Requirements
+# MMC Requirements
 # Python 3.10+ recommended
 
 # =============================================================================

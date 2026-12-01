@@ -96,7 +96,7 @@ Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <stage> -
 trace branch that the §5 records do not already show in full.
 
 ```text
-stage 16.19  generator padic_valuation_siblings_16_19  class olympiad_data.generators.beside_siblings.number_theory_16.PadicValuationSiblingGenerator
+stage 16.19  generator padic_valuation_siblings_16_19  class mmc.generators.beside_siblings.number_theory_16.PadicValuationSiblingGenerator
 
 ===== seed 1  tokens 189  answer '1'
 Find the 2-adic valuation v_2(75^9-1) for base 75 and exponent 9.
@@ -144,7 +144,7 @@ What is the largest k with 3^k dividing 0? Answer undefined if every power of 3 
 <|A|>
 undefined
 <|/A|>
-stage 16.20  generator square_target_16_20  class olympiad_data.generators.beside_siblings.number_theory_16.SquareTargetGenerator
+stage 16.20  generator square_target_16_20  class mmc.generators.beside_siblings.number_theory_16.SquareTargetGenerator
 
 ===== seed 2  tokens 159  answer 'solution exists'
 Is there an integer x with x^2 ≡ 0 (mod 7)? Answer solution exists or no solution.
@@ -161,7 +161,7 @@ Is there an integer x with x^2 ≡ 0 (mod 7)? Answer solution exists or no solut
 <|A|>
 solution exists
 <|/A|>
-stage 16.21  generator pell_first_solution_16_21  class olympiad_data.generators.beside_siblings.number_theory_16.PellFirstSolutionGenerator
+stage 16.21  generator pell_first_solution_16_21  class mmc.generators.beside_siblings.number_theory_16.PellFirstSolutionGenerator
 
 ===== seed 1  tokens 273  answer '(385, 16)'
 Find the fundamental (smallest positive) solution of x^2-579y^2=1, or answer no solution.
@@ -194,7 +194,7 @@ Find the fundamental (smallest positive) solution of x^2-144y^2=1, or answer no 
 <|A|>
 no solution
 <|/A|>
-stage 16.22  generator factorial_mod_n_16_22  class olympiad_data.generators.beside_siblings.number_theory_16.FactorialModNGenerator
+stage 16.22  generator factorial_mod_n_16_22  class mmc.generators.beside_siblings.number_theory_16.FactorialModNGenerator
 
 ===== seed 2  tokens 225  answer '100'
 Compute (n-1)! modulo n for n=101.
@@ -212,7 +212,7 @@ Compute (n-1)! modulo n for n=101.
 <|A|>
 100
 <|/A|>
-stage 16.23  generator congruence_pair_16_23  class olympiad_data.generators.beside_siblings.number_theory_16.CongruencePairGenerator
+stage 16.23  generator congruence_pair_16_23  class mmc.generators.beside_siblings.number_theory_16.CongruencePairGenerator
 
 ===== seed 1  tokens 294  answer '440 mod 480'
 Solve the system x ≡ 20 (mod 30), x ≡ 24 (mod 32): give x mod lcm, or answer no solution.
@@ -248,7 +248,7 @@ Solve the system x ≡ 2 (mod 13), x ≡ 24 (mod 26): give x mod lcm, or answer 
 <|A|>
 no solution
 <|/A|>
-stage 16.24  generator two_square_pairs_16_24  class olympiad_data.generators.beside_siblings.number_theory_16.TwoSquarePairsGenerator
+stage 16.24  generator two_square_pairs_16_24  class mmc.generators.beside_siblings.number_theory_16.TwoSquarePairsGenerator
 
 ===== seed 121  tokens 269  answer '{(1, 13), (7, 11)}'
 List every pair (x, y) of integers with 0 <= x <= y and x^2+y^2=170; answer no solution if there is none.
@@ -285,7 +285,7 @@ code that does not import the generator: repeated division for valuations, a
 full residue scan, a direct `y` search for Pell, `math.factorial`, a scan of
 one period for the congruence pair, and a scan of all pairs for two squares.
 Its marks tie the recomputed fact to the trace's `check:` line, so each draw
-certifies at C2 under `policy="olympiad_certified"`.
+certifies at C2 under `policy="curriculum_certified"`.
 
 ## 5. Tool records
 
@@ -1240,7 +1240,7 @@ the DSL trace fits 512 tokens: the worst of 990 question/`D` pairs measured
 497 tokens.
 
 Certification: every stage, seeds 1-200, `build_certification_report(p,
-policy="olympiad_certified")`: 200/200 accepted at `C2_PROOF_LEAF`. 16.21 has
+policy="curriculum_certified")`: 200/200 accepted at `C2_PROOF_LEAF`. 16.21 has
 one extra `UNKNOWN` check on every draw, `nt_pell_first_solution` of
 `certification/oracles/number_theory.py`, whose parser expects the old 16.14
 trace; it refutes nothing.

@@ -31,9 +31,9 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from audit_cheap_solver import STRATEGIES, _numbers  # noqa: E402
 
-from olympiad_data.core.text_norm import fold_dashes  # noqa: E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
-import olympiad_data.generators  # noqa: E402,F401
+from mmc.core.text_norm import fold_dashes  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: E402,F401
 
 
 SAMPLES = 1500
@@ -218,13 +218,13 @@ def test_70_3_and_70_5_argmax_are_correct():
 
 
 def test_62_7_still_certifies_and_stays_widened():
-    from olympiad_data.certification import build_certification_report
+    from mmc.certification import build_certification_report
 
     gen = GeneratorRegistry.get("verified_goal_62_7")
     bad = 0
     for seed in range(200):
         p = gen.generate(_rng=random.Random(seed))
-        report = build_certification_report(p, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(p, policy="curriculum_certified", use_z3=False)
         if not report.accepted:
             bad += 1
     assert bad == 0

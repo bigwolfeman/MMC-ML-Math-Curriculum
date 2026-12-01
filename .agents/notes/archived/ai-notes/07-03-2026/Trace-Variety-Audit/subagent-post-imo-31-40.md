@@ -27,15 +27,15 @@ pattern is fixed proof/checker DSL with different payload values.
 ## Repairs Present In Worktree
 
 Files changed in this band:
-- `src/olympiad_data/generators/linear_algebra.py`
-- `src/olympiad_data/generators/calculus_foundations.py`
-- `src/olympiad_data/generators/ml_math_bridge.py`
-- `src/olympiad_data/generators/probability_stats.py`
-- `src/olympiad_data/generators/boolean_logic.py`
-- `src/olympiad_data/generators/discrete_structures.py`
-- `src/olympiad_data/generators/abstract_algebra/groups.py`
-- `src/olympiad_data/generators/abstract_algebra/rings.py`
-- `src/olympiad_data/generators/abstract_algebra/assembly.py`
+- `src/mmc/generators/linear_algebra.py`
+- `src/mmc/generators/calculus_foundations.py`
+- `src/mmc/generators/ml_math_bridge.py`
+- `src/mmc/generators/probability_stats.py`
+- `src/mmc/generators/boolean_logic.py`
+- `src/mmc/generators/discrete_structures.py`
+- `src/mmc/generators/abstract_algebra/groups.py`
+- `src/mmc/generators/abstract_algebra/rings.py`
+- `src/mmc/generators/abstract_algebra/assembly.py`
 
 Repair type:
 - Expanded compact question-frame banks.

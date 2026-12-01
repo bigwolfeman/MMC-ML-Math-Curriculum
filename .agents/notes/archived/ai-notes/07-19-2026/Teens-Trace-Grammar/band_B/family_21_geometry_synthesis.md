@@ -3,7 +3,7 @@
 ## 1. Family map
 
 One builder file, one class per substage:
-`src/olympiad_data/generators/geometry/synthesis_deep.py` — 21.2 :170, 21.3 :227,
+`src/mmc/generators/geometry/synthesis_deep.py` — 21.2 :170, 21.3 :227,
 21.4 :287, 21.5 :344, 21.7 :466, 21.8 :551, 21.9 :619, 21.14/21.13 tail, 21.15
 :~1090. Shared question helper `_geo_question` :84, shared `_req` liturgy
 skeleton :56.

@@ -19,7 +19,7 @@ uv pip install zarr numcodecs safetensors
 1. **LoggingConfig** - CLI parsing first (everything depends on this)
 2. **TensorStore** - Storage backend
 3. **Reproducibility** - Git/RNG capture
-4. **CLI Integration** - Add flags to train_olympiad.py
+4. **CLI Integration** - Add flags to train_mmc.py
 5. **Training Loop** - Wire it all together
 
 ---
@@ -115,7 +115,7 @@ def get_git_info():
 ## File Structure
 
 ```
-src/olympiad_data/training/
+src/mmc/training/
 ├── logging_config.py      # LoggingConfig dataclass + parsing
 ├── tensor_store.py        # Zarr-based storage
 ├── embedding_extractor.py # Forward hook extraction
@@ -132,8 +132,8 @@ src/olympiad_data/training/
 pytest tests/training/test_logging_config.py -v
 
 # Integration test
-python src/train_olympiad.py \
-    --config configs/olympiad_120m.yaml \
+python src/train_mmc.py \
+    --config configs/mmc_120m.yaml \
     --rich-logging 100 \
     --expensive-logging 500 \
     --max-steps 1000 \

@@ -197,7 +197,7 @@ class WizardEngine:
         if not configs:
             self.cli.show_warning("No run configs found in configs/runs/")
             self.cli.console.print("  Falling back to direct CLI mode.")
-            self.state["entry_point"] = "train_olympiad"
+            self.state["entry_point"] = "train_mmc"
             self._ask_model()
             self._ask_curriculum()
             return
@@ -214,7 +214,7 @@ class WizardEngine:
     def _ask_resume(self):
         """Resume from checkpoint."""
         self.cli.section("Resume Training")
-        self.state["entry_point"] = "train_olympiad"
+        self.state["entry_point"] = "train_mmc"
 
         checkpoints = list_checkpoints()
         if checkpoints:
@@ -233,7 +233,7 @@ class WizardEngine:
         """Setup ablation experiment."""
         self.cli.section("Ablation Experiment")
         self.state["is_ablation"] = True
-        self.state["entry_point"] = "train_olympiad"
+        self.state["entry_point"] = "train_mmc"
 
         self.cli.show_info(
             "Memory Ablation",
@@ -286,7 +286,7 @@ class WizardEngine:
             if not use_wandb:
                 self._set("no_wandb", True)
             else:
-                project = self.cli.ask_string("WandB project name?", default="olympiad-ai")
+                project = self.cli.ask_string("WandB project name?", default="mmc")
                 self._set("wandb_project", project)
 
     def _offer_advanced(self):

@@ -30,8 +30,8 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every generator
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401  registers every generator
+from mmc.generators.registry import GeneratorRegistry
 
 CEILING = 512
 # Raised 60 -> 400 on 2026-07-30. An overflow that affects a rare instance is
@@ -192,10 +192,10 @@ FROZEN_OVER_BUDGET: dict[str, int] = {}
 def measure():
     """Tokenize through the same spin+format path training uses."""
     transformers = pytest.importorskip("transformers")
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.core.tokenizer import create_special_tokens_dict
-    from olympiad_data.language import PHRASE_BANKS
-    from olympiad_data.language.spinner import WordSpinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.core.tokenizer import create_special_tokens_dict
+    from mmc.language import PHRASE_BANKS
+    from mmc.language.spinner import WordSpinner
 
     try:
         tokenizer = transformers.AutoTokenizer.from_pretrained("bigcode/starcoder2-15b")
@@ -298,7 +298,7 @@ def test_the_ladder_bound_is_the_one_this_gate_asserts():
     letting the ladder grow. Making that edit fail here forces it to be a
     deliberate two-file change with this test's reasoning in front of them.
     """
-    from olympiad_data.generators.number_theory.advanced_strategy import (
+    from mmc.generators.number_theory.advanced_strategy import (
         MAX_LADDER_RUNGS,
     )
 

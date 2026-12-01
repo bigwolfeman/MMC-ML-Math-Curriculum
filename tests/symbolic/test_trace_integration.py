@@ -4,8 +4,8 @@ These are the three worked examples the engine ships with — chain-rule
 derivative, by-parts integral, Taylor expansion with remainder — each built
 into a REAL validated Trace exactly as a stage builder would do it."""
 
-from olympiad_data.generators.trace_dsl import Trace
-from olympiad_data.symbolic import (
+from mmc.generators.trace_dsl import Trace
+from mmc.symbolic import (
     E, ONE, TWO, ZERO,
     add, antiderivative_ledger, derivative, derivative_ledger, eval_at, exp,
     fun, mul, num, pow_, render, taylor_ledger, var,
@@ -80,7 +80,7 @@ class TestTraceRejectsBrokenLedgers:
         """The Trace layer's own gates still apply on top of the engine —
         a given: literal absent from the question fails the build."""
         import pytest
-        from olympiad_data.generators.trace_dsl import TraceError
+        from mmc.generators.trace_dsl import TraceError
         t = Trace("Differentiate. Data: f(x)=x^2.")
         t.given("f(x)=x^2, hidden=777").goal("f′")
         t.eval("d/dx x^2=2x").check("f′(1)=2 ✓")

@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.core.types import Domain
-from olympiad_data.generators import olympiad_capstone  # noqa: F401
-from olympiad_data.generators.base import Problem, ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.core.types import Domain
+from mmc.generators import olympiad_capstone  # noqa: F401
+from mmc.generators.base import Problem, ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
 
 
 def _problem(steps: tuple[str, ...]) -> Problem:
@@ -70,7 +70,7 @@ def test_generated_stage19_repair_trace_is_policy_certified_c2():
         _rng=random.Random(19)
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.required_level is CertificationLevel.C2_PROOF_LEAF
@@ -84,7 +84,7 @@ def test_generated_stage24_theorem_distractor_check_binds_semantic_leaf():
         _rng=random.Random(24)
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     check = _check(report, "theorem_distractor_rejection")
@@ -102,7 +102,7 @@ def test_generated_stage24_theorem_repair_assembly_is_policy_certified_c2():
         _rng=random.Random(24)
     )
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.required_level is CertificationLevel.C2_PROOF_LEAF

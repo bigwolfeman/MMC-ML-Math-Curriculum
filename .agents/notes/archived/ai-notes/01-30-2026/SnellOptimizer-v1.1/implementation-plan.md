@@ -916,7 +916,7 @@ class SnellOptimizerV11(DeepNestedOptimizer):
 
 ## Phase 7: CLI Arguments & Ablation Support
 
-### 7.1 New Arguments for train_olympiad.py
+### 7.1 New Arguments for train_mmc.py
 
 ```python
 # Snell v1.1 arguments

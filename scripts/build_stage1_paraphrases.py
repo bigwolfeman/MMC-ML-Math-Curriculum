@@ -13,9 +13,9 @@ import torch
 from omegaconf import DictConfig, OmegaConf
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from olympiad_data.ir.counterfactuals import with_natural_question
-from olympiad_data.ir.serialize import record_from_dict, record_to_dict
-from olympiad_data.ir.validators import certify_ir
+from mmc.ir.counterfactuals import with_natural_question
+from mmc.ir.serialize import record_from_dict, record_to_dict
+from mmc.ir.validators import certify_ir
 
 
 ROOT = Path(__file__).resolve().parents[1]

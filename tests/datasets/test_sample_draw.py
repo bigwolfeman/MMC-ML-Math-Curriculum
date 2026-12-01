@@ -10,15 +10,15 @@ import random
 
 import pytest
 
-from olympiad_data.datasets import sample_draw as SD
-from olympiad_data.datasets import shard_manager as SM
+from mmc.datasets import sample_draw as SD
+from mmc.datasets import shard_manager as SM
 
 STAGES = ["2.3", "3.3", "8.3", "16.9"]
 
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -28,9 +28,9 @@ def _shard_questions(stage: str, n: int, monkeypatch, index: int = 0) -> tuple:
     a formatter that records the spun question instead of tokenizing. The
     registry is narrowed to generator `index` of the stage, so every sample
     of the shard is that generator's."""
-    from olympiad_data.core.formatter import ProblemFormatter
-    from olympiad_data.generators.registry import GeneratorRegistry
-    from olympiad_data.language import create_spinner
+    from mmc.core.formatter import ProblemFormatter
+    from mmc.generators.registry import GeneratorRegistry
+    from mmc.language import create_spinner
 
     name = GeneratorRegistry.for_stage(stage, instantiate=False)[index]
     gen = GeneratorRegistry.get(name)

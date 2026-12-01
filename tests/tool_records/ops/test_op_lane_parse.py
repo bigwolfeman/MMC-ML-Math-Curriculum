@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import lane_spec as LS
+from mmc.tool_records import lane_spec as LS
 
 
 def lane(*lines: str, body: str = "") -> LS.Lane:

@@ -1,10 +1,10 @@
-"""A pretrained HF causal LM behind the OlympiadModel protocol (Spec 02 §7.1).
+"""A pretrained HF causal LM behind the MMCModel protocol (Spec 02 §7.1).
 
 ``hf_causal_lm`` loads a pretrained ``transformers.AutoModelForCausalLM`` from
 the local HF cache (``local_files_only=True``; nothing is downloaded), grows
 its vocabulary rows for the record tokens the tokenizer added (Spec 02 C-14,
 new rows = ``new_row_scale`` x the mean of the existing rows, see
-``olympiad_data.vocab.embedding_resize``), and trains every parameter: no
+``mmc.vocab.embedding_resize``), and trains every parameter: no
 frozen layer, no adapter.
 
 Precision: the published SmolLM2 weights are bf16. They are loaded as fp32
@@ -40,7 +40,7 @@ __all__ = [
 # Factory kwargs the trainer passes to every family. They describe a model
 # built from scratch; a pretrained model takes its shape from config.json, so
 # they are not used. A Hydra model block may not DECLARE them (see
-# train_olympiad._hf_causal_lm_kwargs), so an ignored value is never a
+# train_mmc._hf_causal_lm_kwargs), so an ignored value is never a
 # configured one.
 GENERIC_TRAINER_KWARGS = frozenset({
     "d_model", "n_heads", "n_layers", "d_ff", "max_seq_len", "window_size", "n_persistent",
@@ -95,7 +95,7 @@ def load_pretrained_causal_lm(
 
 
 class HFCausalLMWrapper(nn.Module):
-    """OlympiadModel protocol over a (resized) HF causal LM.
+    """MMCModel protocol over a (resized) HF causal LM.
 
     ``forward`` returns ``{"logits": [B, T, V]}`` plus ``"loss"`` (plain
     shifted cross-entropy, ignore_index -100) when labels are given, the
@@ -140,7 +140,7 @@ class HFCausalLMWrapper(nn.Module):
         """True when trailing pad tokens cannot change the logits at the real
         positions, so a batch of prompts of different lengths can share one
         right-padded tensor with no attention mask (the trainer's greedy
-        canvas, ``train_olympiad._canvas_greedy_generate``).
+        canvas, ``train_mmc._canvas_greedy_generate``).
 
         It holds for the architectures in ``PADDING_INERT_MODEL_TYPES``:
         position t attends to positions <= t only, the norms are per token and
@@ -272,7 +272,7 @@ def create_hf_causal_lm(
             f"vocab_size {vocab_size} is below {hf_model_id}'s {base_vocab} rows; "
             "the tokenizer must be the model's own tokenizer plus added tokens"
         )
-    from olympiad_data.vocab.embedding_resize import resize_token_embeddings_mean
+    from mmc.vocab.embedding_resize import resize_token_embeddings_mean
 
     resize = resize_token_embeddings_mean(model, int(vocab_size), scale=float(new_row_scale))
     frozen = [name for name, p in model.named_parameters() if not p.requires_grad]

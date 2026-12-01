@@ -24,7 +24,7 @@ are admitted since the `lexpr` reader reads `π` and `∛` (§8 B-5).
 
 ## 1. Substages covered
 
-The band-6 substages of `src/olympiad_data/generators/algebra/literal_equations_advanced.py`.
+The band-6 substages of `src/mmc/generators/algebra/literal_equations_advanced.py`.
 
 | id | name | generator |
 |---|---|---|

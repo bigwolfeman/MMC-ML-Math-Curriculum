@@ -43,7 +43,7 @@ maintainer_notes: >
   for any live stage id. This matters for the inventory because
   `divisibility.py` is the ONLY place in the entire generator tree that
   implements digit-sum-based divisibility rules (2/3/4/5/6/8/9/10/11) —
-  `grep -rl digit_sum src/olympiad_data/generators` returns nothing outside
+  `grep -rl digit_sum src/mmc/generators` returns nothing outside
   this dead file. Those atoms are therefore real GAPS in the trained
   curriculum despite the code existing, and are marked `gap` below with the
   dead file cited as "implemented but unreachable," not as coverage.
@@ -108,7 +108,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rl digit_sum src/olympiad_data/generators` finds only
+      `grep -rl digit_sum src/mmc/generators` finds only
       `number_theory/divisibility.py:22` (`digit_sum`) and
       `:165-185` (the divisor==2 branch), `:232-252` (divisor==5),
       `:318-329` (divisor==10). That whole class carries
@@ -514,7 +514,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rli reciprocity src/olympiad_data/generators` returns nothing.
+      `grep -rli reciprocity src/mmc/generators` returns nothing.
       Not present anywhere in the tree; every QR stage (16.1, 16.13, 50.4,
       50.5, 23.5) uses brute enumeration or Euler's criterion, never the
       reciprocity law.
@@ -530,7 +530,7 @@ atoms:
     prereqs: [da.mod.quadratic_residue_legendre, nt.mod.quadratic_reciprocity_law]
     status: gap
     covered_by: []
-    evidence: "`grep -rli jacobi src/olympiad_data/generators` returns nothing."
+    evidence: "`grep -rli jacobi src/mmc/generators` returns nothing."
 
   # ---------------------------------------------------------------------
   # p-adic valuation / lifting-the-exponent
@@ -917,7 +917,7 @@ atoms:
     covered_by: []
     evidence: >
       No generator constructs or bounds y²=x³+k anywhere; `grep -rli
-      mordell src/olympiad_data/generators` returns nothing.
+      mordell src/mmc/generators` returns nothing.
 
   - id: nt.dioph.gaussian_integers
     name: "Arithmetic in the Gaussian integers Z[i] (norm, factorization, sum-of-two-squares via N(a+bi))"
@@ -932,7 +932,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rli "gaussian" src/olympiad_data/generators` returns nothing.
+      `grep -rli "gaussian" src/mmc/generators` returns nothing.
       Sum-of-two-squares (16.1/16.15/23.10) is entirely brute-force search
       plus mod-4 obstruction; no complex-integer ring, norm, or
       factorization is ever constructed.
@@ -950,7 +950,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rli "frobenius\|mcnugget" src/olympiad_data/generators` returns
+      `grep -rli "frobenius\|mcnugget" src/mmc/generators` returns
       nothing. 8.6/16.6 solve ax+by=c over ALL integers, never restrict to
       non-negative x,y or ask for the largest non-representable target.
 
@@ -1185,7 +1185,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rli "perfect_number\|amicable" src/olympiad_data/generators`
+      `grep -rli "perfect_number\|amicable" src/mmc/generators`
       returns nothing. 50.6 computes σ(n) as a bare value but never checks
       σ(n)=2n or pairs two numbers via their proper-divisor sums.
 
@@ -1199,7 +1199,7 @@ atoms:
     prereqs: []
     status: gap
     covered_by: []
-    evidence: "`grep -rli mersenne src/olympiad_data/generators` returns nothing; no generator constructs 2^p-1 or 2^(2^n)+1 as a distinguished form."
+    evidence: "`grep -rli mersenne src/mmc/generators` returns nothing; no generator constructs 2^p-1 or 2^(2^n)+1 as a distinguished form."
 
   - id: nt.count.prime_counting_and_bertrand
     name: "Prime-counting π(x) and Bertrand's postulate (lite)"
@@ -1211,7 +1211,7 @@ atoms:
     prereqs: []
     status: gap
     covered_by: []
-    evidence: "`grep -rli bertrand src/olympiad_data/generators` returns nothing; no prime-counting function π(x) is computed anywhere."
+    evidence: "`grep -rli bertrand src/mmc/generators` returns nothing; no prime-counting function π(x) is computed anywhere."
 
   # ---------------------------------------------------------------------
   # Representation: base-b, floor/ceiling, continued fractions
@@ -1228,7 +1228,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rli "base.b\|radix" src/olympiad_data/generators` returns
+      `grep -rli "base.b\|radix" src/mmc/generators` returns
       nothing in the active tree (the deprecated `divisibility.py` only
       ever operates in base 10). No stage in 8/16/23/50/51, nor elsewhere,
       converts a number to/from an arbitrary base.
@@ -1263,7 +1263,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      `grep -rli continued_fraction src/olympiad_data/generators` returns
+      `grep -rli continued_fraction src/mmc/generators` returns
       nothing. Pell's equation (16.8, 16.14, 51.5.x) is solved purely by
       bounded search over y, never via a continued-fraction expansion of
       √D.
@@ -1279,4 +1279,4 @@ atoms:
     prereqs: [nt.rep.continued_fractions]
     status: gap
     covered_by: []
-    evidence: "`grep -rli 'farey\\|stern.?brocot\\|mediant' src/olympiad_data/generators` returns nothing."
+    evidence: "`grep -rli 'farey\\|stern.?brocot\\|mediant' src/mmc/generators` returns nothing."

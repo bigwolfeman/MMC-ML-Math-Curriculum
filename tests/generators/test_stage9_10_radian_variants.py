@@ -2,8 +2,8 @@ import math
 import random
 import re
 
-from olympiad_data.generators.geometry import circle_strategy, foundations_strategy  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+from mmc.generators.geometry import circle_strategy, foundations_strategy  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 DECIMAL_NUMBER_RE = re.compile(r"\d+\.\d+")

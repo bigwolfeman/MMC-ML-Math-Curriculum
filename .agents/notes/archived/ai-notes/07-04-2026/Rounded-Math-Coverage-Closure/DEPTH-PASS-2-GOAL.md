@@ -44,7 +44,7 @@ Each variant must either reuse an existing oracle op or justify one new op. Avoi
 
 Minimum gates for the `/goal` loop:
 
-- `PYTHONPATH=src .venv/bin/python -m compileall -q src/olympiad_data/generators/rounded_closure.py src/olympiad_data/certification/oracles/rounded_closure.py`
+- `PYTHONPATH=src .venv/bin/python -m compileall -q src/mmc/generators/rounded_closure.py src/mmc/certification/oracles/rounded_closure.py`
 - targeted rounded closure tests;
 - certification sweep over all advertised problem types for `41-57`;
 - `audit_trace_diversity.py --stages 41-57 --samples-per-substage 80`;
@@ -532,7 +532,7 @@ Add second-pass tests that decode payloads and sample many seeds per stage:
 - assert each substage emits at least 2 expected `kind`/`model` variants over 64 seeds, except where a substage intentionally has one canonical mathematical family;
 - assert trace operation sequence remains unchanged;
 - assert forbidden trace metadata remains absent;
-- assert every generated variant certifies under `olympiad_certified`;
+- assert every generated variant certifies under `curriculum_certified`;
 - add semantic tamper tests for new oracle ops, not just corrupt-base64 tests.
 
 Do not use trace text entropy as the goal. A low trace signature count is acceptable when payload object coverage is high.

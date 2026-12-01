@@ -1734,10 +1734,10 @@ change them:
 
 **Signed entries (v2.2, REVIEW-2 M-11).** Every entry is `{"value", "mac"}`,
 the MAC an HMAC-SHA256 over (salt, kind, body, value) under a 32-byte key in
-`$TRACE_LINT_CACHE_KEY` (default `~/.config/olympiad-trace-lint/cache.key`,
+`$TRACE_LINT_CACHE_KEY` (default `~/.config/mmc-trace-lint/cache.key`,
 mode 0600, made on first use). An entry whose MAC does not verify counts as a
 miss and is re-run; the run log counts them. The cache directory is
-`$TRACE_LINT_CACHE`, default `~/.cache/olympiad-trace-lint`; the linter
+`$TRACE_LINT_CACHE`, default `~/.cache/mmc-trace-lint`; the linter
 creates it with mode 0700 and refuses a directory another user owns or group
 and other can reach. v2.1 used the shared `/tmp/claude-1000/trace-lint-cache`
 with plain JSON: REVIEW-2 rewrote two cached failures to `rc: 0` and the next
@@ -2073,7 +2073,7 @@ SmolLM2 (`HuggingFaceTB/SmolLM2-135M`, `add_special_tokens=False`).
 | P-C | `type:`/`read:` are lane keys; holes are derived from the guess by `hole-type:` | header keys per record; holes written by hand | 32 type/read conflicts between records of one block; the derivation reproduced 584 of 587 written holes (the others are 9.7, written `1 * √2` where the rule writes `√2`, and 24.4, written `4 * 11` where it writes `44`) | §7, §8.1, §8.4.5, L01, L54, L67 |
 | P-D | the `open` line is derived from the §5.1 notation table | an `open:` lane key | L48 already required one `open` line per lane; the table is closed, so the line is a function of the body | §5.1, §8.4.5 |
 | hints | `hints:`, `$k` and `±` retired; hint lists are proof-line text | keep `hints:` beside `proof:` (it checks one list's shape while `proof:` fixes every line) | L59 retired | §5.5, §8.4.2, L59 |
-| one source | `scripts/trace_design/lanes.py` and `canon_printer.py` are the modules `olympiad_data.tool_records.lane_spec` and `.canon_printer` under their old names (`sys.modules` alias); the linter imports the comparator from `tool_records.comparator`; the Lean theorems checked beside a record (`u`, `ht`, `r…`, `rv…`, `htrv…`, `w`) come from one builder, `lane_spec.check_theorems`, which the linter and admission both call | vendored copies with a parity test, which can pass while a copy drifts between runs | `tests/tool_records/test_shared_parity.py` asserts module identity (`lanes is lane_spec`) and that the linter's functions are the package's | README, §8.4.5 |
+| one source | `scripts/trace_design/lanes.py` and `canon_printer.py` are the modules `mmc.tool_records.lane_spec` and `.canon_printer` under their old names (`sys.modules` alias); the linter imports the comparator from `tool_records.comparator`; the Lean theorems checked beside a record (`u`, `ht`, `r…`, `rv…`, `htrv…`, `w`) come from one builder, `lane_spec.check_theorems`, which the linter and admission both call | vendored copies with a parity test, which can pass while a copy drifts between runs | `tests/tool_records/test_shared_parity.py` asserts module identity (`lanes is lane_spec`) and that the linter's functions are the package's | README, §8.4.5 |
 | W2F | argmin and solution sets over a domain use the separation form `{x ∈ D \| f x = v}` | the set-builder `{x : ℝ \| x ∈ D ∧ f x = v}` | 12 against 19 tokens; 16 against 23 with `\ {0}`; 20 against 27 with `∩ Set.Ici 0` | §5.6 |
 | sup | a supremum that is not attained: `IsLUB (f '' D) s ∧ s ∉ f '' D` | v2's `∀ x ∈ D, f x < s` | 5 tokens shorter (65.5) | §5.6 |
 | W2E | matrix inverse: value `A * v = 1`, label `¬ IsUnit A`, never `A⁻¹ = v` in a block with a singular outcome; the §5.4 example `A⁻¹ = !![...]` replaced | `A⁻¹ = v` (true at singular `A` for the junk `v = 0`, so exclusivity cannot be proved); label `¬ ∃ B, A * B = 1` | 18 = 18 tokens for the value; 72 against 105 for the label (32.8 seed 28) | §5.4, §5.6 |

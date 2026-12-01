@@ -2,7 +2,7 @@
 tests.generators.test_config_types
 ==================================
 
-Unit tests for olympiad_data.generators.config.types module.
+Unit tests for mmc.generators.config.types module.
 
 Tests cover:
 - OperandShape: validation, key property, commuted() method, value_range()
@@ -22,26 +22,26 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 # Import core types first (clean import, no generator conflicts)
-from olympiad_data.core.types import Domain
+from mmc.core.types import Domain
 
 # Create namespace modules to prevent generators __init__.py from running
 # This allows us to import config.types directly without triggering all
 # generator registrations which have conflicts in the current codebase
-GENERATORS_PATH = str(PROJECT_ROOT / "src" / "olympiad_data" / "generators")
-CONFIG_PATH = str(PROJECT_ROOT / "src" / "olympiad_data" / "generators" / "config")
+GENERATORS_PATH = str(PROJECT_ROOT / "src" / "mmc" / "generators")
+CONFIG_PATH = str(PROJECT_ROOT / "src" / "mmc" / "generators" / "config")
 
-if "olympiad_data.generators" not in sys.modules:
-    generators_module = types.ModuleType("olympiad_data.generators")
+if "mmc.generators" not in sys.modules:
+    generators_module = types.ModuleType("mmc.generators")
     generators_module.__path__ = [GENERATORS_PATH]  # type: ignore
-    sys.modules["olympiad_data.generators"] = generators_module
+    sys.modules["mmc.generators"] = generators_module
 
-if "olympiad_data.generators.config" not in sys.modules:
-    config_module = types.ModuleType("olympiad_data.generators.config")
+if "mmc.generators.config" not in sys.modules:
+    config_module = types.ModuleType("mmc.generators.config")
     config_module.__path__ = [CONFIG_PATH]  # type: ignore
-    sys.modules["olympiad_data.generators.config"] = config_module
+    sys.modules["mmc.generators.config"] = config_module
 
 # Now we can safely import types.py
-from olympiad_data.generators.config.types import (
+from mmc.generators.config.types import (
     OperandShape,
     ShapeMatrix,
     DifficultyTier,

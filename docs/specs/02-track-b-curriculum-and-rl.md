@@ -142,7 +142,7 @@ Measured against StarCoder2, the current tokenizer: both have 49,152 entries and
 2. Token counts for non-digit text will differ slightly. The 512-token gate must be re-run under the new tokenizer before any stage is trusted (§7.3).
 3. The MORPH compact vocabulary map (`vocab/`) belongs to the MORPH seed. SmolLM2 uses its full vocabulary. The map is not rebuilt.
 
-Code that names the tokenizer: `train_olympiad.py:1104` takes it as a CLI argument with StarCoder2 as the default. Other defaults that name `bigcode/starcoder2-15b` are listed in §B.2. Each becomes a config value. None stays a literal.
+Code that names the tokenizer: `train_mmc.py:1104` takes it as a CLI argument with StarCoder2 as the default. Other defaults that name `bigcode/starcoder2-15b` are listed in §B.2. Each becomes a config value. None stays a literal.
 
 ### 2.3 Special tokens
 
@@ -390,13 +390,13 @@ In RL, `rejected` is a rejected action and never a positive signal.
 
 ### 6.2 The typed IR today, and the gap
 
-Measured 2026-09-05 (Spec 02 first version, §6.2.1) and not re-measured here: `src/olympiad_data/ir/` holds `IRRecord(problem_id, natural_question, facts, relations, query, proof_steps, answer)`. Values are `Fraction`. Relations are expressions over `+ − × ÷ % ^` and `gcd`, `lcm`, `min`, `max`, `abs`, `floor`, `ceil`. `execute_record` runs them fail-closed. Eight validators gate a record. **Only the nine word-problem families in `generators/word_problems.py` emit IR.** The ~600 stage generators emit `ReasoningStep` tuples. Only 19 of 129 generator files set a `cert_payload`.
+Measured 2026-09-05 (Spec 02 first version, §6.2.1) and not re-measured here: `src/mmc/ir/` holds `IRRecord(problem_id, natural_question, facts, relations, query, proof_steps, answer)`. Values are `Fraction`. Relations are expressions over `+ − × ÷ % ^` and `gcd`, `lcm`, `min`, `max`, `abs`, `floor`, `ceil`. `execute_record` runs them fail-closed. Eight validators gate a record. **Only the nine word-problem families in `generators/word_problems.py` emit IR.** The ~600 stage generators emit `ReasoningStep` tuples. Only 19 of 129 generator files set a `cert_payload`.
 
 So a tool variant exists today for 9 families. **The generator migration to IR is the dominant cost of this spec**, and it is counted in the work packages (§10, P-05), not hidden.
 
 ### 6.3 IR extension and the compiler
 
-> **Replaced by [Spec 03](03-tool-program-compiler.md) (this note 2026-10-06, T-701).** Spec 03 §6 rejected finishing this section (its alternative A): only 9 families emit IR, and every other generator would need an IR emitter, an edit of old generators (R1). The compiler is now the op compiler over a question transcriber (Spec 03 §3.2-§3.7; `src/olympiad_data/tool_records/ops/`): a lane names an op over the question's own spans and numbers, and the op table writes the program (Python) or the statement and proof (Lean). The lane contract is traces/STYLE.md §8.5. The parity test of each table entry survives as the op's `parity` and `reference` (`tests/tool_records/ops/test_parity.py`). The text below is the 2026-09-25 design, kept as history.
+> **Replaced by [Spec 03](03-tool-program-compiler.md) (this note 2026-10-06, T-701).** Spec 03 §6 rejected finishing this section (its alternative A): only 9 families emit IR, and every other generator would need an IR emitter, an edit of old generators (R1). The compiler is now the op compiler over a question transcriber (Spec 03 §3.2-§3.7; `src/mmc/tool_records/ops/`): a lane names an op over the question's own spans and numbers, and the op table writes the program (Python) or the statement and proof (Lean). The lane contract is traces/STYLE.md §8.5. The parity test of each table entry survives as the op's `parity` and `reference` (`tests/tool_records/ops/test_parity.py`). The text below is the 2026-09-25 design, kept as history.
 
 IR version `olympiad.ir.2`, additive, carried over from the first version of this spec:
 
@@ -474,11 +474,11 @@ Tool records carry the same provenance as DSL records, plus: `channel`, `tool`, 
 
 ### 7.1 Integration with the existing curriculum
 
-The curriculum machinery stays: stage configs, `ShardManager`, the curriculum sampler, the 70/20/10 mixer, graduation. The trainer stays: `train_olympiad.py` over `olympiad_data/training/teacher_forcing.py`.
+The curriculum machinery stays: stage configs, `ShardManager`, the curriculum sampler, the 70/20/10 mixer, graduation. The trainer stays: `train_mmc.py` over `mmc/training/teacher_forcing.py`.
 
 Changes:
 
-1. **Model.** `ModelRegistry` gains `hf_causal_lm`. It is a thin constructor over `AutoModelForCausalLM.from_pretrained(revision=<manifest>, torch_dtype=bfloat16, attn_implementation="sdpa")`, and it exposes the `OlympiadModel` protocol (`hidden_size`, `vocab_size`, `forward`, `forward_with_hidden_states`). It holds no training logic. It exists because the trainer and the RL adapter build models by registry name.
+1. **Model.** `ModelRegistry` gains `hf_causal_lm`. It is a thin constructor over `AutoModelForCausalLM.from_pretrained(revision=<manifest>, torch_dtype=bfloat16, attn_implementation="sdpa")`, and it exposes the `MMCModel` protocol (`hidden_size`, `vocab_size`, `forward`, `forward_with_hidden_states`). It holds no training logic. It exists because the trainer and the RL adapter build models by registry name.
 2. **Tokenizer.** Chosen by config and recorded in the manifest (§2.2).
 3. **Variant mixing.** Inside each stage's current-focus slice, `tool_variant_fraction` (config, pilot default 0.2) of the records are tool variants of the stage's generators, drawn from admitted shards. The DSL share of every stage never falls below 1 − `tool_variant_fraction`.
 4. **Record kinds in shards.** A shard row carries `channel`. The weighter reads it.
@@ -563,7 +563,7 @@ A second profile adds tool output to the context: stop on `<|/tool|>`, run the b
 | Package | Deliverables | Exit evidence |
 |---|---|---|
 | P-01 base and tokens | SmolLM2-135M manifest, token addition and resize, identity gate, step-zero artifact | G-01 (§2.4) |
-| P-02 DSL on SmolLM2 | `hf_causal_lm` registry entry, tokenizer as config everywhere (§B.2), token-budget gate under the new tokenizer, stages 0-2 trained on SmolLM2 through `train_olympiad.py` | `test_token_budget_repair.py` green under SmolLM2; a real run graduates stage 0 under the unchanged gate, logged to W&B |
+| P-02 DSL on SmolLM2 | `hf_causal_lm` registry entry, tokenizer as config everywhere (§B.2), token-budget gate under the new tokenizer, stages 0-2 trained on SmolLM2 through `train_mmc.py` | `test_token_budget_repair.py` green under SmolLM2; a real run graduates stage 0 under the unchanged gate, logged to W&B |
 | P-03 environments | Python interpreter pool with limits and network namespace; Lean Lake project, worker pool, verdict records, verifier policy | G-05: each §5.5 rule has a positive and a negative case; network denial shown; Lean throughput ≥ 3 uncached verifies/s on 8 workers, measured |
 | P-04 compiler and variants (**replaced by [Spec 03](03-tool-program-compiler.md)**, note 2026-10-06: the op compiler, admission with `response`, the §3.1 render and the pool; tasks Phases 2-6) | `olympiad.ir.2`, the two-backend compiler, the phrase bank, admission (§6.5), shard rows with `channel`, channel-aware weighter | G-02 determinism: 128 instances per generator, 8 nuisance seeds, 2 fresh processes, zero byte differences. G-03 admission: injected wrong-value and wrong-name programs rejected. G-04 masks. All on the 9 IR families. |
 | P-05 generator migration (**replaced by [Spec 03](03-tool-program-compiler.md)**, note 2026-10-06: no generator emits IR; every band moved to op lanes under Spec 03 §3.8, tasks T-501 to T-609) | IR emission for bands 0-8 first, then 9-30 with Lean templates, then 31-84; the probe report (§4.3) | Coverage report: generators with IR, with a passing Lean probe, and without either, per band. Every migrated generator passes the IR/DSL answer cross-check (§6.5 step 3) on 1,000 draws. |
@@ -683,7 +683,7 @@ Scored `wrong_tool`. The answer is right, but the question selected Lean.
 
 ### B.2 Tokenizer literals to turn into config
 
-`train_olympiad.py:1104` (CLI default), `generators/ir_bridge.py:91`, `grow_seed_nlp.py:81`, `rl/model_adapter.py:267`, `datasets/shard_manager.py:783`, `datasets/synthetic.py:554`, `core/tokenizer.py:692`, `vocab/map_builder.py:163`. Docstring examples in `training/token_weights.py`, `training/answer_weighter.py`, `datasets/tokenizer.py` and `vocab/compact_tokenizer.py` name it too. Those can stay as examples. `grow_seed_nlp.py` and `vocab/` serve the MORPH seed and keep StarCoder2.
+`train_mmc.py:1104` (CLI default), `generators/ir_bridge.py:91`, `grow_seed_nlp.py:81`, `rl/model_adapter.py:267`, `datasets/shard_manager.py:783`, `datasets/synthetic.py:554`, `core/tokenizer.py:692`, `vocab/map_builder.py:163`. Docstring examples in `training/token_weights.py`, `training/answer_weighter.py`, `datasets/tokenizer.py` and `vocab/compact_tokenizer.py` name it too. Those can stay as examples. `grow_seed_nlp.py` and `vocab/` serve the MORPH seed and keep StarCoder2.
 
 ### B.3 Carried from the first version (2026-09-05, commit `5576411`, not re-measured)
 

@@ -29,11 +29,11 @@ PROJECT_ROOT = Path(__file__).parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT / "src"))
 
 # Import core types first (these have no circular deps)
-from olympiad_data.core.types import Domain, ReasoningStep
-from olympiad_data.core.digit_format import format_answer
+from mmc.core.types import Domain, ReasoningStep
+from mmc.core.digit_format import format_answer
 
 # Import config types directly from their module (bypasses generators/__init__.py)
-from olympiad_data.generators.config.types import (
+from mmc.generators.config.types import (
     DifficultyTier,
     OperandShape,
     ShapeMatrix,
@@ -41,10 +41,10 @@ from olympiad_data.generators.config.types import (
 )
 
 # Import base class directly from its module
-from olympiad_data.generators.base import ProblemGenerator, Problem
+from mmc.generators.base import ProblemGenerator, Problem
 
 # Import reasoning directly from its module
-from olympiad_data.generators.reasoning.arithmetic import CarryPatternStrategy
+from mmc.generators.reasoning.arithmetic import CarryPatternStrategy
 
 
 # =============================================================================

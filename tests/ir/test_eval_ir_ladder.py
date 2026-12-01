@@ -1,7 +1,7 @@
 from dataclasses import replace
 
-from olympiad_data.core.tokens import TokenConfig
-from olympiad_data.ir import (
+from mmc.core.tokens import TokenConfig
+from mmc.ir import (
     Fact,
     IRRecord,
     Provenance,
@@ -11,7 +11,7 @@ from olympiad_data.ir import (
     derive_proof_steps,
     render_trace,
 )
-from olympiad_data.ir.eval_ladder import (
+from mmc.ir.eval_ladder import (
     LADDER_LANES,
     build_ladder_item,
     score_ladder_outputs,

@@ -17,14 +17,14 @@ The table distinguishes existing code from proposed additions.
 | `language/spinner.py`, `core/formatter.py`, tokenizers | Enforce final-input target consistency and faithful question semantics. Preserve token identity. |
 | `certification/certifier.py`, `certification/oracles/` | Bind rendered actions and conclusions to checker evidence; replace template-only proof acceptance per migrated family. |
 | `datasets/shard_manager.py`, pretokenized sealing utilities | Add content/version identities, immutable manifests, correct masks and pre-admission length rejection. |
-| `training/professor_forcing.py`, `training/hydra_runtime.py`, `train_olympiad.py` | Implement distinct initialization/resume paths, strict compatibility and task-aware token loss. |
+| `training/professor_forcing.py`, `training/hydra_runtime.py`, `train_mmc.py` | Implement distinct initialization/resume paths, strict compatibility and task-aware token loss. |
 | `runs/completion.py`, curriculum/sampler modules | Reset V2 trackers, count target exposure, support proof and canonical-completion graduation and all-domain replay. |
 | `rl/schema.py`, `compiler.py`, `rollout.py`, policy runtime | Implement the typed environment phase, actual state/action execution and certificate reward. |
 | `training/checkpoint_io.py`, W&B/runtime configuration | Preserve atomic writes and extend full provenance and exact-resume validation. |
 
-Paths above are relative to `src/olympiad_data/` unless already rooted or named
+Paths above are relative to `src/mmc/` unless already rooted or named
 as top-level files. The implementation should use a small proposed
-`src/olympiad_data/actions/` package for shared state/action contracts and backend
+`src/mmc/actions/` package for shared state/action contracts and backend
 adapters, and `configs/v2/` groups for the new release. These paths do not exist
 as completed V2 implementations. Each addition must justify its ownership;
 a passthrough class with no contract is not a work package deliverable.

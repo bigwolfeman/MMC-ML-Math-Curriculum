@@ -2,7 +2,7 @@
 
 ## 1. Family map
 
-`src/olympiad_data/generators/imo_lite_stage30.py` — three builders
+`src/mmc/generators/imo_lite_stage30.py` — three builders
 (`_single_domain_builder` 30.1–30.6, `_mixed_builder` 30.7/30.8,
 `_special_builder` 30.9–30.12), lane table :38–49, spec table :744–755.
 

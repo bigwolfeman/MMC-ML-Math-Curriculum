@@ -91,7 +91,7 @@ one tool (L53).
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py 64.5 --seeds 1` (working tree on `d8278a3`).
 
 ```text
-stage 64.5  generator 0 inversive_geometry_system_64_5  class olympiad_data.generators.geometry.projective_affine_bridge.InversiveGeometrySystemGenerator
+stage 64.5  generator 0 inversive_geometry_system_64_5  class mmc.generators.geometry.projective_affine_bridge.InversiveGeometrySystemGenerator
 
 ===== seed 1  generator 0 inversive_geometry_system_64_5  lane point_inversion  tokens 147  answer '45'
 $R=15$, $OP=5$. Find $OP'$ under inversion.

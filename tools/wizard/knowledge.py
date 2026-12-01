@@ -67,7 +67,7 @@ PARAMS: list[ParamInfo] = [
         name="--config",
         attr="config",
         type="str",
-        default="configs/olympiad_120m.yaml",
+        default="configs/mmc_120m.yaml",
         explanation=(
             "Path to the YAML config file that sets model architecture defaults "
             "(d_model, n_layers, n_heads, etc.). CLI arguments override YAML values."
@@ -479,7 +479,7 @@ PARAMS: list[ParamInfo] = [
         name="--wandb-project",
         attr="wandb_project",
         type="str",
-        default="olympiad-ai",
+        default="mmc",
         explanation="WandB project name for experiment tracking.",
         short_help="WandB project name",
         group="eval",

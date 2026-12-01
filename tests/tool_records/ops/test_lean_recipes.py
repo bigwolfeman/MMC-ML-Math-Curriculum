@@ -19,10 +19,10 @@ from dataclasses import dataclass
 import pytest
 import sympy as sp
 
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as L
-from olympiad_data.tool_records.ops.transcribe import transcribe
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as L
+from mmc.tool_records.ops.transcribe import transcribe
 
 X = sp.Symbol("x")
 
@@ -321,7 +321,7 @@ def family():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

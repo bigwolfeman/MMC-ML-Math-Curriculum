@@ -4,8 +4,8 @@
 
 | Stages | Builder |
 |---|---|
-| 18.1–18.8 | `src/olympiad_data/generators/formalization_bridge.py` (one class per substage, :96–494) |
-| 18.9–18.16 | `src/olympiad_data/generators/olympiad_capstone.py` (ledger branches :383–571; canonical line table :529–536) |
+| 18.1–18.8 | `src/mmc/generators/formalization_bridge.py` (one class per substage, :96–494) |
+| 18.9–18.16 | `src/mmc/generators/olympiad_capstone.py` (ledger branches :383–571; canonical line table :529–536) |
 
 Answer collapse: 14/16 substages emit ONE answer across all seeds (triage). Only
 18.5 (squared distance, 15 answers) and 18.13/18.14 (distance², CRT residue) vary.

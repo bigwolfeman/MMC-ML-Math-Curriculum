@@ -13,9 +13,9 @@ Sources read and reconciled:
 - `Ai-notes/07-07-2026/Post-IMO-Fighter-Build/IMMENSE-BREADTH-STAGE-SPEC.md` (spec, L235-521 for 71-84)
 - `Ai-notes/07-07-2026/Post-IMO-Fighter-Build/TRACE-EXAMPLES.md` (audited math; 71-84 = L2840-6499 — now a **translation source**, not a surface standard)
 - `Ai-notes/07-07-2026/Post-IMO-Fighter-Build/AUDIT-REPORT.md` (§9b/9c applied fixes; §10 dialect ground truth)
-- `src/olympiad_data/certification/certifier.py`, `levels.py`, `policy.py`, `oracles/{__init__,verified_goal,proof_graph}.py`, `formal_artifacts.py`
-- `src/olympiad_data/traces/{strategy,computational}.py`
-- `src/olympiad_data/generators/verified_goal.py` (58-62 — the direct implementation template)
+- `src/mmc/certification/certifier.py`, `levels.py`, `policy.py`, `oracles/{__init__,verified_goal,proof_graph}.py`, `formal_artifacts.py`
+- `src/mmc/traces/{strategy,computational}.py`
+- `src/mmc/generators/verified_goal.py` (58-62 — the direct implementation template)
 - live 63-70 generators (all 7 modules, §5) and `curriculum/stages.py` (MAX_STAGE=70, tuples L7117-7199)
 
 ---
@@ -899,7 +899,7 @@ problem_type marker (62 pattern) and carry the lemma/depends_on/assemble structu
   80 PROBABILITY; 83/84 COMPETITION. (Verify enum members at build time; live 63-70 use only
   ALGEBRA/COMBINATORICS, 58-62 use COMPETITION.)
 
-### 4.6 Generators — `src/olympiad_data/generators/breadth_tail/`
+### 4.6 Generators — `src/mmc/generators/breadth_tail/`
 Live-63-70 architecture (`_Spec` + case tables + `GeneratorRegistry.register`) × 58-62 payload
 plumbing:
 - One module per stage: `analysis_sequences.py` (71) … `broad_proof_capstone.py` (84).

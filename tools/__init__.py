@@ -1,1 +1,1 @@
-# Olympiad-AI developer tools
+# MMC developer tools

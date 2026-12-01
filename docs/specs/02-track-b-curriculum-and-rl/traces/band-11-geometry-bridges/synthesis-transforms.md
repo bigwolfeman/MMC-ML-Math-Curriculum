@@ -95,7 +95,7 @@ stage | lane | tool | status | note
 Verbatim from `./.venv/bin/python scripts/trace_design/sample_stage.py <id> --seeds 1` (working tree on `94d1225`).
 
 ```text
-stage 11.6  generator 0 reflection_rotation_11_6  class olympiad_data.generators.geometry.synthesis_strategy.ReflectionRotationGenerator
+stage 11.6  generator 0 reflection_rotation_11_6  class mmc.generators.geometry.synthesis_strategy.ReflectionRotationGenerator
 
 ===== seed 1  generator 0 reflection_rotation_11_6  lane reflect_y_eq_x  tokens 93  answer '(−1, −99)'
 What is the reflection of $P=(−99, −1)$ across $y=x$.

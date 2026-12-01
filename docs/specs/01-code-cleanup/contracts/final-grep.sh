@@ -11,11 +11,11 @@ PATTERN='titans_core\|titanmac\|titans_jepa\|mulberry\|morpheus\|professor_forci
 
 # Files allowed to name a retired thing, each for a stated reason (A16):
 #   migrate_checkpoint_trainer_config.py - the one place the old class path lives
-#   train_olympiad.py                    - load_config rejects a `professor_forcing:` block by name
+#   train_mmc.py                    - load_config rejects a `professor_forcing:` block by name
 #   test_config.py                       - asserts that rejection fires
 #   test_hydra_stage1_runtime.py         - asserts `no_professor_forcing` is gone
 #   test_morph_seed.py                   - asserts titanmac attrs and kwargs are gone
-ALLOW='^scripts/migrate_checkpoint_trainer_config\.py:\|^src/train_olympiad\.py:\|^tests/training/shared/test_config\.py:\|^tests/training/test_hydra_stage1_runtime\.py:\|^tests/models/test_morph_seed\.py:'
+ALLOW='^scripts/migrate_checkpoint_trainer_config\.py:\|^src/train_mmc\.py:\|^tests/training/shared/test_config\.py:\|^tests/training/test_hydra_stage1_runtime\.py:\|^tests/models/test_morph_seed\.py:'
 
 set -u
 cd "$(git rev-parse --show-toplevel)"

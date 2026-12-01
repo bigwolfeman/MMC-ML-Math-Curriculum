@@ -10,7 +10,7 @@ from types import SimpleNamespace
 
 import torch
 
-from olympiad_data.datasets.shard_manager import ShardConfig, ShardManager
+from mmc.datasets.shard_manager import ShardConfig, ShardManager
 
 
 class BatchCapableTokenizer:

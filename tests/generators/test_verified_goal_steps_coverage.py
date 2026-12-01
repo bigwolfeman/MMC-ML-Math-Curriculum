@@ -14,15 +14,15 @@ import random
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every cluster
-import olympiad_data.generators.verified_goal_breadth as breadth
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_steps import (
+import mmc.generators  # noqa: F401  registers every cluster
+import mmc.generators.verified_goal_breadth as breadth
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_steps import (
     _RENDERERS,
     coverage_report,
     render_checks,
 )
-from olympiad_data.traces.strategy import verify_strategy_trace
+from mmc.traces.strategy import verify_strategy_trace
 
 _CASES = ("standard", "edge", "proof_assembly")
 _SEEDS = range(8)

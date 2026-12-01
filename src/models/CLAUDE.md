@@ -2,7 +2,7 @@
 
 Registry families (`ModelRegistry.create(name, ...)`): `blueberry`, `morph_seed`, `hf_causal_lm`. The trainer
 passes every family the same generic kwargs (d_model, n_heads, ...) plus the family's own fields
-(`train_olympiad._model_family_kwargs`).
+(`train_mmc._model_family_kwargs`).
 
 ## hf_causal_lm (`hf_causal_lm/`, Spec 02 §7.1)
 
@@ -27,7 +27,7 @@ passes every family the same generic kwargs (d_model, n_heads, ...) plus the fam
 - `right_padding_inert` (property): True when the loaded `model_type` is in `PADDING_INERT_MODEL_TYPES`
   (`llama`), each type proven by a padding-causality test (tiny model with a bidirectional-mask control in
   `test_hf_causal_lm.py`; the real SmolLM2-135M in `test_hf_padding_real.py`, fp32). It sends the trainer's
-  greedy eval to the padded canvas (`train_olympiad._greedy_generate_prompts`). The MORPH wrapper has the same
+  greedy eval to the padded canvas (`train_mmc._greedy_generate_prompts`). The MORPH wrapper has the same
   property (True, `test_morph_seed.py::TestPadding`). A model without it generates on the per-length KV path.
 - Config: `configs/model/smollm2_135m.yaml` (data block: `configs/data/smollm2_think_boxed.yaml`). Needs
   `data.record_format.mode: think_boxed`.

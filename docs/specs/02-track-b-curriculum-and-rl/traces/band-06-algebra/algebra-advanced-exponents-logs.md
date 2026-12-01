@@ -144,7 +144,7 @@ answer_type: expr (6.9.1-6.9.3), int (6.9.4, 6.10.x)
 
 Comparator types `expr` and `int`. Answers use `x^{4}` braces and `\frac{3}{x^2}`; `read:` lines map them. Values live at algebra_advanced.py:951-1480 (`base`, `exp`, `val`, `v1`, `v2`).
 
-**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 7 lane blocks over 7 record lanes, 8400 draws, 520 dropped by a predicate, 7880 filled, emitted, run and compared, 0 mismatches, 0 fill errors. No beside lanes.
+**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 7 lane blocks over 7 record lanes, 8400 draws, 520 dropped by a predicate, 7880 filled, emitted, run and compared, 0 mismatches, 0 fill errors. No beside lanes.
 
 ## 5. Tool records
 
@@ -2743,7 +2743,7 @@ None.
 
 ## 11. Not verified
 
-- W2A (2026-09-28) checked every diversity lane block with a scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/w2a/verify.py`, not committed): every draw of seeds 1-1200 through the block's predicates, `emit.emit` (the admission fill and static checks), the body run in-process, and the typed comparator. Result: 46 record lane blocks of 6.9.1-6.10.3, 12,791 draws, 206 dropped by a predicate, 12,585 filled, emitted, run and compared, 0 mismatches, 0 fill errors. Each beside block was checked the same way on its corrected question(s). The W2A admission runs are in `/tmp/claude-1000/b26/gates/W2A.md`.
+- W2A (2026-09-28) checked every diversity lane block with a scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/w2a/verify.py`, not committed): every draw of seeds 1-1200 through the block's predicates, `emit.emit` (the admission fill and static checks), the body run in-process, and the typed comparator. Result: 46 record lane blocks of 6.9.1-6.10.3, 12,791 draws, 206 dropped by a predicate, 12,585 filled, emitted, run and compared, 0 mismatches, 0 fill errors. Each beside block was checked the same way on its corrected question(s). The W2A admission runs are in `/tmp/claude-1000/b26/gates/W2A.md`.
 - W2A judged the diversity lanes from their draws and the generator source; the `none` and `beside` calls are the maintainer-audit items in the same classes as L6A's (constant answers, copies, DUPLICATE stages).
 - Beside records are design exemplars. No sibling generator exists, so no generator emits their bytes.
 - The review-only rules of STYLE.md §10 (shortest faithful form, §9) were read by hand, not checked by a tool.

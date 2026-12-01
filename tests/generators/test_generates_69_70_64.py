@@ -1,6 +1,6 @@
 """Regression tests for the lookup-table widening fix on 69.7, 70.1, 70.4,
-70.6 (src/olympiad_data/generators/optimization/numerical_sequential.py) and
-64.13 (src/olympiad_data/generators/geometry/curved_geometry_bridge.py).
+70.6 (src/mmc/generators/optimization/numerical_sequential.py) and
+64.13 (src/mmc/generators/geometry/curved_geometry_bridge.py).
 
 Before this fix each stage's default (problem_type=None) draw round-robined
 4 hardcoded canned instances, so distinct questions/answers never grew with
@@ -37,10 +37,10 @@ sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from audit_cheap_solver import STRATEGIES, _numbers  # noqa: E402
 
-from olympiad_data.certification.certifier import build_certification_report  # noqa: E402
-from olympiad_data.core.text_norm import fold_dashes  # noqa: E402
-from olympiad_data.generators.registry import GeneratorRegistry  # noqa: E402
-import olympiad_data.generators  # noqa: E402,F401
+from mmc.certification.certifier import build_certification_report  # noqa: E402
+from mmc.core.text_norm import fold_dashes  # noqa: E402
+from mmc.generators.registry import GeneratorRegistry  # noqa: E402
+import mmc.generators  # noqa: E402,F401
 
 
 STAGES = {

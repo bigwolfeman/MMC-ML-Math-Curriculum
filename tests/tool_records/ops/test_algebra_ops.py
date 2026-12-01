@@ -11,11 +11,11 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import comparator as C
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.ops import transcribe as TR
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import comparator as C
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.ops import transcribe as TR
+from mmc.tool_records.pyexec import PyExecutor
 
 from op_draws import first_program, judge_every_variant, most_variants, op_lane
 
@@ -122,7 +122,7 @@ CASES = [
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -257,7 +257,7 @@ def test_program_problems_finds_args_and_double_signs(body, found):
 
 def test_the_printer_refuses_an_args_print():
     """N-27: a result that prints a sympy object's constructor tuple is refused, whatever its type."""
-    from olympiad_data.tool_records.ops import printer as PR
+    from mmc.tool_records.ops import printer as PR
 
     with pytest.raises(PR.PrinterError):
         PR.print_statement(R.T("RealSet"), "sympy.solveset(x > 1, x, sympy.S.Reals).args")
@@ -266,7 +266,7 @@ def test_the_printer_refuses_an_args_print():
 
 
 def test_a_compound_param_takes_a_chain_or_a_disjunction():
-    from olympiad_data.tool_records.ops import printer as PR
+    from mmc.tool_records.ops import printer as PR
 
     assert PR.accepts(R.T("Compound"), R.T("Chain")) and PR.accepts(R.T("Compound"), R.T("Logic"))
     assert not PR.accepts(R.T("Compound"), R.T("Rel"))

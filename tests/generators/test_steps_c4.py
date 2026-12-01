@@ -25,11 +25,11 @@ from fractions import Fraction
 
 import pytest
 
-import olympiad_data.generators  # noqa: F401  registers every cluster
-import olympiad_data.generators.verified_goal_breadth as breadth
-from olympiad_data.certification.oracles.verified_goal import _decode_payload
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_steps import MINUS
+import mmc.generators  # noqa: F401  registers every cluster
+import mmc.generators.verified_goal_breadth as breadth
+from mmc.certification.oracles.verified_goal import _decode_payload
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_steps import MINUS
 
 DRAWS = 220
 # Largest colouring space `test_burnside_answer_and_derivation` will enumerate.

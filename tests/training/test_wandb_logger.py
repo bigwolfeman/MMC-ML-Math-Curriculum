@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from types import SimpleNamespace
 
-from olympiad_data.training import wandb_logger
+from mmc.training import wandb_logger
 
 
 class FakeWandb:
@@ -31,7 +31,7 @@ def test_wandb_logger_offline_mode_creates_real_offline_run(monkeypatch):
     monkeypatch.delenv("WANDB_MODE", raising=False)
 
     logger = wandb_logger.WandBLogger(
-        project="olympiad-ai-rl",
+        project="mmc-rl",
         run_name="offline-test",
         config={"lr": 1.0e-6},
         tags=["rl"],
@@ -44,7 +44,7 @@ def test_wandb_logger_offline_mode_creates_real_offline_run(monkeypatch):
     assert logger.offline is True
     assert fake.init_calls == [
         {
-            "project": "olympiad-ai-rl",
+            "project": "mmc-rl",
             "name": "offline-test",
             "config": {"lr": 1.0e-6},
             "tags": ["rl"],

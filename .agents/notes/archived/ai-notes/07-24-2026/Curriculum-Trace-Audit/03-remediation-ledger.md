@@ -126,7 +126,7 @@ plus a stated sample.
 
 Discovered 2026-07-25 while verifying the P1 renderer work.
 
-Training uses `seq_len: 512` (`configs/olympiad_120m.yaml:102`) and the
+Training uses `seq_len: 512` (`configs/mmc_120m.yaml:102`) and the
 tokenizer **right-truncates** (`datasets/synthetic.py:235`,
 `token_ids[:max_seq_len]`). A trace that overruns 512 therefore loses its
 `<|A|>` answer region — the model never sees the answer. **This is exactly how

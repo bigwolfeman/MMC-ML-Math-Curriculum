@@ -1,17 +1,17 @@
 import random
 import re
 
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.core.types import Domain
-from olympiad_data.generators.geometry import (  # noqa: F401
+from mmc.core.formatter import ProblemFormatter
+from mmc.core.types import Domain
+from mmc.generators.geometry import (  # noqa: F401
     circle_strategy,
     foundations_strategy,
     missing_topics,
     question_variants,
     synthesis_strategy,
 )
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.language import PHRASE_BANKS, WordSpinner
+from mmc.generators.registry import GeneratorRegistry
+from mmc.language import PHRASE_BANKS, WordSpinner
 
 
 GENERATOR_BOUNDS = {

@@ -2,12 +2,12 @@
 
 Each mutation breaks one construct of `ops/transcribe.py` (or of the module
 a 4th field names, for a rule the transcriber reads from `lane_spec`) in an
-isolated copy of `src/olympiad_data` (a temporary directory, never the
+isolated copy of `src/mmc` (a temporary directory, never the
 working tree) and runs `tests/tool_records/ops/test_transcribe.py` against
 the copy. A mutation is killed when that run fails. Every mutation must be
 killed.
 
-    OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/olympiad-phaseB-local.lock \\
+    OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= flock /tmp/mmc-phaseB-local.lock \\
         ./.venv/bin/python tests/tool_records/ops/mutate_transcribe.py --out ignored/spec03/transcribe_mutations.md
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-MODULE = Path("src/olympiad_data/tool_records/ops/transcribe.py")
+MODULE = Path("src/mmc/tool_records/ops/transcribe.py")
 TESTS = Path("tests/tool_records/ops/test_transcribe.py")
 # W-READ: the prose-expression tests run beside them (mutations M83 onward)
 TEST_FILES = (TESTS, Path("tests/tool_records/ops/test_transcribe_prose.py"),
@@ -155,13 +155,13 @@ MUTATIONS = [
      [("    if not _vn_reads_keywords_as_words():  # a keyword", "    if True:  # a keyword")]),
     ("M53", "lane_spec: a prose hyphen read as a minus sign (sN)",
      [("    if _is_prose_hyphen(text, i):\n        return False\n    j = i - 1", "    j = i - 1")],
-     "src/olympiad_data/tool_records/lane_spec.py"),
+     "src/mmc/tool_records/lane_spec.py"),
     ("M54", "lane_spec: a prose hyphen read as a coefficient minus (cN)",
      [("q[j] in _MINUS_GLYPHS and not _is_prose_hyphen(q, j))", "q[j] in _MINUS_GLYPHS)")],
-     "src/olympiad_data/tool_records/lane_spec.py"),
+     "src/mmc/tool_records/lane_spec.py"),
     ("M55", "lane_spec: U+2212 after a word read as a hyphen",
      [('    if text[i] != "-" or not text[i + 1: i + 2].isdigit()', "    if not text[i + 1: i + 2].isdigit()")],
-     "src/olympiad_data/tool_records/lane_spec.py"),
+     "src/mmc/tool_records/lane_spec.py"),
     # W-56 (T-602): 6.11.1 symbolic constants
     ("M56", "φ read as the golden ratio without the declaration",
      [('        if t.val == "φ" and self.golden:', '        if t.val == "φ":')]),
@@ -312,7 +312,7 @@ MUTATIONS = [
        "            domain = tuple(Term(b.node) for b in ends)")]),
     ("M122", "declare: `prose=` accepts a head the reader does not have",
      [("all(h in PROSE_HEADS for h in heads):", "all(isinstance(h, str) for h in heads):")],
-     "src/olympiad_data/tool_records/lane_spec.py"),
+     "src/mmc/tool_records/lane_spec.py"),
 ]
 
 
@@ -334,7 +334,7 @@ def main() -> int:
     rows = []
     with tempfile.TemporaryDirectory(prefix="transcribe-mut-") as tmp:
         tmp = Path(tmp)
-        shutil.copytree(ROOT / "src" / "olympiad_data", tmp / "src" / "olympiad_data",
+        shutil.copytree(ROOT / "src" / "mmc", tmp / "src" / "mmc",
                         ignore=shutil.ignore_patterns("__pycache__"))
         (tmp / "tests" / "tool_records" / "ops").mkdir(parents=True)
         shutil.copy(ROOT / "tests" / "conftest.py", tmp / "tests" / "conftest.py")
@@ -364,7 +364,7 @@ def main() -> int:
     killed = sum(r[2] == "killed" for r in rows)
     lines = ["# Transcriber mutation log (T-224)", "",
              f"Module: `{MODULE}` (and `lane_spec.py` where named); tests: {', '.join(f'`{t}`' for t in TEST_FILES)}; each mutation in an isolated "
-             "copy of `src/olympiad_data`.",
+             "copy of `src/mmc`.",
              f"Unmutated copy: {base_line}", "",
              f"**{killed} of {len(rows)} killed.**", "",
              "| id | construct broken | result | first failing test | s |", "|---|---|---|---|---|"]

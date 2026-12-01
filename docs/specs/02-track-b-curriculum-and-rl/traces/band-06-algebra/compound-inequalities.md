@@ -66,7 +66,7 @@ answer_type: interval (6.12.4), union (6.12.5)
 
 Comparator types `tuple` and `list` with the interval convention of §9. Values at compound_inequalities.py:63-300.
 
-**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-Olympiad-AI/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 2 lane blocks over 2 record lanes, 2400 draws, 8 dropped by a predicate, 2392 filled, emitted, run and compared, 0 mismatches, 0 fill errors. No beside lanes.
+**Sweep.** A scratch harness (`/tmp/claude-1000/-mnt-sda1-Projects-00NN-MMC/7fe67a2a-6ddd-4ca6-ae5d-5b1f701ca499/scratchpad/l6a/gen.py`, not committed) parsed every lane block below with `lane_spec.parse_lane`, applied its predicates to every draw of seeds 1-1200, filled every kept draw with `lane_spec.fill_python`, emitted it with `tool_records.emit.emit`, ran the body, and compared the output with the guess through `tool_records.comparator`. Result: 2 lane blocks over 2 record lanes, 2400 draws, 8 dropped by a predicate, 2392 filled, emitted, run and compared, 0 mismatches, 0 fill errors. No beside lanes.
 
 ## 5. Tool records
 

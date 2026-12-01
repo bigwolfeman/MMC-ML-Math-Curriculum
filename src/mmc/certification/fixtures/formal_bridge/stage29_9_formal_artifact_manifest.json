@@ -1,0 +1,124 @@
+{
+  "artifact_id": "stage29_9_formal_artifact_manifest",
+  "backend": "z3",
+  "backend_result": {
+    "details": [],
+    "message": "finite function table is single-valued",
+    "obligation": {
+      "kind": "finite_function_table_consistency",
+      "payload": {
+        "entries": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      }
+    },
+    "status": "verified"
+  },
+  "checker": {
+    "command": [
+      "python",
+      "-m",
+      "mmc.certification.artifact_builder",
+      "build-z3",
+      "--source",
+      "src/mmc/certification/fixtures/formal_bridge/z3_table_consistency.json",
+      "--output",
+      "src/mmc/certification/fixtures/formal_bridge/stage29_9_formal_artifact_manifest.json",
+      "--artifact-id",
+      "stage29_9_formal_artifact_manifest",
+      "--stage",
+      "29",
+      "--substage",
+      "29.9",
+      "--problem-type",
+      "formal_artifact_manifest",
+      "--generator-id",
+      "formal_artifact_manifest_29_9",
+      "--problem-fingerprint",
+      "b235ed88ba57fb2d35f4a9541b3c1b86f5dd3f132c0b3bf6fe9f93207154a5e3",
+      "--statement",
+      "artifact manifest records path hash backend status and provenance",
+      "--theorem-name",
+      "formal_artifact_manifest",
+      "--timeout-ms",
+      "1000"
+    ],
+    "cwd": ".",
+    "env": {
+      "PATH_sha256": "da93ec085ae317c19d1d1920288d6e4ebf9364e8013f49a4f4481faef85cc8e8",
+      "PYTHONPATH": "",
+      "platform": "Linux-7.1.3-2-cachyos-x86_64-with-glibc2.43"
+    },
+    "exit_code": 0,
+    "output": {
+      "log_sha256": "b2801bfa767dc974857408f784a96646e8273f8e548e76673c851b8b3a1fb259",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "portable_command": [
+      "python",
+      "-m",
+      "mmc.certification.artifact_builder",
+      "build-z3",
+      "--source",
+      "z3_table_consistency.json",
+      "--output",
+      "stage29_9_formal_artifact_manifest.json"
+    ],
+    "tool": "z3"
+  },
+  "dependencies": [],
+  "problem": {
+    "generator_id": "formal_artifact_manifest_29_9",
+    "problem_type": "formal_artifact_manifest",
+    "stage": "29",
+    "substage": "29.9"
+  },
+  "problem_fingerprint": "b235ed88ba57fb2d35f4a9541b3c1b86f5dd3f132c0b3bf6fe9f93207154a5e3",
+  "proof_source": {
+    "path": "z3_table_consistency.json",
+    "sha256": "0339843c97a6643113a28ccd88fc89a757901cc06a66960ffbbf09ddad863cae"
+  },
+  "provenance": {
+    "backend": "z3",
+    "checked": true,
+    "checked_at": "2026-12-01T02:15:42Z",
+    "checker_tool": "z3",
+    "dependency_sha256": [],
+    "exit_code": 0,
+    "expected_status": "verified",
+    "problem_fingerprint": "b235ed88ba57fb2d35f4a9541b3c1b86f5dd3f132c0b3bf6fe9f93207154a5e3",
+    "proof_source_sha256": "0339843c97a6643113a28ccd88fc89a757901cc06a66960ffbbf09ddad863cae",
+    "raw_result_status": "verified",
+    "toolchain_version": "4.16.0"
+  },
+  "schema_version": 2,
+  "statement": {
+    "normalized": "artifact manifest records path hash backend status and provenance",
+    "normalized_sha256": "b5c99ced42edba6135d51bffa86420ef0d5b44ae74be6219d59ad45a1ae79fa3"
+  },
+  "status": "verified",
+  "theorem": {
+    "imports": [
+      "z3"
+    ],
+    "module": "z3",
+    "name": "formal_artifact_manifest"
+  },
+  "toolchain": {
+    "python": "3.11.14",
+    "tool": "z3",
+    "version": "4.16.0"
+  }
+}

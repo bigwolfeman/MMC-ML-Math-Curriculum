@@ -3,7 +3,7 @@
 ## 1. Family map
 
 ONE builder emits all twelve substages:
-`src/olympiad_data/generators/algebra/olympiad_expansion.py::_stage22_builder`
+`src/mmc/generators/algebra/olympiad_expansion.py::_stage22_builder`
 (:963–1031), leaf table `_stage22_leaf_lines` (:775–960), spec table :1083–1094.
 (File is working-tree-modified; the routing of prose lanes through certified
 core atoms and the assembled-ids fix at :988–995 are the current baseline.)

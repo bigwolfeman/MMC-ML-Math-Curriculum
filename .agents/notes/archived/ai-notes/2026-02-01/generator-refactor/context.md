@@ -26,18 +26,18 @@ Refactoring 32 arithmetic generators from monolithic `substage_basic.py` (~3800 
 - Format: `{generator_name}.json` with 100 problems each, seeds 0-99
 
 ### Phase 4: Infrastructure
-- `src/olympiad_data/generators/config/types.py` - OperandShape, ShapeMatrix, DifficultyTier, StageConfig dataclasses
-- `src/olympiad_data/generators/config/__init__.py` - Exports all config types
-- `src/olympiad_data/generators/reasoning/arithmetic.py` - CarryPatternStrategy, BorrowPatternStrategy, DistributiveStrategy, VerifyFactorizationStrategy
-- `src/olympiad_data/generators/reasoning/__init__.py` - ReasoningStrategy protocol
-- `src/olympiad_data/generators/arithmetic/binary_op.py` - BinaryOpGenerator base class
+- `src/mmc/generators/config/types.py` - OperandShape, ShapeMatrix, DifficultyTier, StageConfig dataclasses
+- `src/mmc/generators/config/__init__.py` - Exports all config types
+- `src/mmc/generators/reasoning/arithmetic.py` - CarryPatternStrategy, BorrowPatternStrategy, DistributiveStrategy, VerifyFactorizationStrategy
+- `src/mmc/generators/reasoning/__init__.py` - ReasoningStrategy protocol
+- `src/mmc/generators/arithmetic/binary_op.py` - BinaryOpGenerator base class
 
 ### Partial Phase 5: Addition Configs
-- `src/olympiad_data/generators/config/arithmetic_stages.py` - ADDITION_2A_CONFIG, ADDITION_2F_CONFIG, ADDITION_2H_CONFIG defined
+- `src/mmc/generators/config/arithmetic_stages.py` - ADDITION_2A_CONFIG, ADDITION_2F_CONFIG, ADDITION_2H_CONFIG defined
 
 ### Phase 6 Partial: Modulus Implementation (COMPLETED)
-- `src/olympiad_data/generators/config/arithmetic_stages.py` - MODULUS_2E_CONFIG added
-- `src/olympiad_data/generators/arithmetic/modulus_v2.py` - ModulusGenerator implementation
+- `src/mmc/generators/config/arithmetic_stages.py` - MODULUS_2E_CONFIG added
+- `src/mmc/generators/arithmetic/modulus_v2.py` - ModulusGenerator implementation
   - Extends BinaryOpGenerator with modulus-specific constraints
   - Ensures divisor >= 2 and dividend > divisor
   - Uses ModulusDecomposeStrategy for reasoning
@@ -46,11 +46,11 @@ Refactoring 32 arithmetic generators from monolithic `substage_basic.py` (~3800 
 - See: `Ai-notes/2026-02-01/generator-refactor/modulus-v2-implementation.md` for details
 
 ### Phase 6 Partial: Negative Operations Implementation (PARTIALLY COMPLETED)
-- `src/olympiad_data/generators/config/arithmetic_stages.py` - Added configs:
+- `src/mmc/generators/config/arithmetic_stages.py` - Added configs:
   - NEGATIVE_ADD_SUB_2Y_CONFIG (stage 2y)
   - NEGATIVE_MUL_DIV_2Z_CONFIG (stage 2z)
   - NEGATIVE_COMPARISON_2ZA_CONFIG (stage 2za)
-- `src/olympiad_data/generators/arithmetic/negative_v2.py` - Created with 3 generators:
+- `src/mmc/generators/arithmetic/negative_v2.py` - Created with 3 generators:
   - **NegativeAddSubGenerator**: Addition/subtraction with negative numbers (2y)
     - Pattern-based generation (6 patterns: a+(−b), (−a)+b, etc.)
     - 3-step reasoning with sign simplification
@@ -73,7 +73,7 @@ Refactoring 32 arithmetic generators from monolithic `substage_basic.py` (~3800 
 ## Remaining Work
 
 ### Phase 5: Complete Addition Migration
-1. Create `src/olympiad_data/generators/arithmetic/addition_v2.py`:
+1. Create `src/mmc/generators/arithmetic/addition_v2.py`:
    - AdditionGenerator(BinaryOpGenerator) implementation
    - Factory function `create_addition_generator(stage_id)`
    - Register under v2 names first, then swap
@@ -111,7 +111,7 @@ Families:
 1. **Spec**: `specs/1-generator-refactor/spec.md` - FR-2, FR-3 are critical (deterministic shape coverage, commutation)
 2. **Data Model**: `specs/1-generator-refactor/data-model.md` - ShapeMatrix, is_commutative flag
 3. **Contracts**: `specs/1-generator-refactor/contracts/generator-interface.md` - Golden reference format
-4. **Existing Code**: `src/olympiad_data/generators/arithmetic/substage_basic.py` - Original 32 generators to match
+4. **Existing Code**: `src/mmc/generators/arithmetic/substage_basic.py` - Original 32 generators to match
 
 ## Architecture Summary
 

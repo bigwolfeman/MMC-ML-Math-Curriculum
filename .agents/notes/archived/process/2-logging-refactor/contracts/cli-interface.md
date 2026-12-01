@@ -142,25 +142,25 @@ def resolve_frequency(metric: str, config: LoggingConfig) -> Optional[int]:
 
 ```bash
 # Minimal training (current behavior)
-python src/train_olympiad.py --config configs/olympiad_120m.yaml
+python src/train_mmc.py --config configs/mmc_120m.yaml
 
 # Rich logging at eval frequency
-python src/train_olympiad.py --eval-every 400 --rich-logging
+python src/train_mmc.py --eval-every 400 --rich-logging
 
 # Rich + expensive logging
-python src/train_olympiad.py --rich-logging 400 --expensive-logging 2000
+python src/train_mmc.py --rich-logging 400 --expensive-logging 2000
 
 # Rich logging, skip embeddings (too expensive)
-python src/train_olympiad.py --rich-logging --expensive-logging --no-expensive-embeddings
+python src/train_mmc.py --rich-logging --expensive-logging --no-expensive-embeddings
 
 # Override spectral analysis frequency
-python src/train_olympiad.py --expensive-logging 1000 --spectral-analysis-freq 5000
+python src/train_mmc.py --expensive-logging 1000 --spectral-analysis-freq 5000
 
 # Configure weight watcher layers
-python src/train_olympiad.py --expensive-logging --weight-watcher-layers 6
+python src/train_mmc.py --expensive-logging --weight-watcher-layers 6
 
 # Custom tensor storage location
-python src/train_olympiad.py --rich-logging --tensor-store-dir /data/experiments/run1
+python src/train_mmc.py --rich-logging --tensor-store-dir /data/experiments/run1
 ```
 
 ---

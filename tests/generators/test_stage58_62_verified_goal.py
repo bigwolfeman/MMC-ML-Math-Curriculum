@@ -6,12 +6,12 @@ from dataclasses import replace
 import json
 import random
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import CertificationLevel, build_certification_report
-from olympiad_data.curriculum.stages import SUBSTAGE_CONFIGS, get_stage_config, get_substages
-from olympiad_data.generators.base import ReasoningStep
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators  # noqa: F401
+from mmc.certification import CertificationLevel, build_certification_report
+from mmc.curriculum.stages import SUBSTAGE_CONFIGS, get_stage_config, get_substages
+from mmc.generators.base import ReasoningStep
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 
 ALL_STAGES_58_62 = tuple(
@@ -116,11 +116,11 @@ def test_stage58_62_generators_emit_policy_clean_valid_traces():
             assert marker not in trace, (stage, marker, trace)
 
 
-def test_stage58_62_generators_certify_under_olympiad_policy():
+def test_stage58_62_generators_certify_under_curriculum_policy():
     for index, stage in enumerate(ALL_STAGES_58_62, start=1):
         name = GeneratorRegistry.for_stage(stage, instantiate=False)[0]
         problem = GeneratorRegistry.get(name).generate(_rng=random.Random(59000 + index))
-        report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
 
         assert report.accepted, (stage, report.required_level, report.achieved_level, report.checks)
         if _is_assembly(problem):
@@ -248,7 +248,7 @@ def test_stage58_62_payloads_are_domain_specific_and_bound_to_visible_surface():
 def test_verified_goal_oracle_refutes_tampered_answer_binding():
     problem = GeneratorRegistry.get("verified_goal_58_1").generate(_rng=random.Random(58))
     tampered = replace(problem, answer="tampered")
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
 
     assert not report.accepted
     assert any(
@@ -288,7 +288,7 @@ def test_verified_goal_oracle_refutes_tampered_payload_check():
         payload = _payload(problem)
         _bump_leaf(payload, leaf_index)
         tampered = _replace_payload(problem, payload)
-        report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+        report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
 
         assert not report.accepted, (generator_name, leaf_index, payload, report.checks)
         assert any(check.status.value == "refuted" for check in report.checks)
@@ -299,7 +299,7 @@ def test_verified_goal_oracle_refutes_payload_surface_not_bound_to_visible_probl
     payload = _payload(problem)
     payload["surface"] = "leaf_output=999, downstream_input=999"
     tampered = _replace_payload(problem, payload)
-    report = build_certification_report(tampered, policy="olympiad_certified", use_z3=False)
+    report = build_certification_report(tampered, policy="curriculum_certified", use_z3=False)
 
     assert not report.accepted
     assert any(

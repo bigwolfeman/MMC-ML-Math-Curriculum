@@ -63,7 +63,7 @@ Severity: BLOCKER = a wrong, non-unique or unverified training target can pass, 
 | M-21 | MAJOR | 16.16/23.11 `parity_reject`, `mod3_reject` | The wording names the verdict, which STYLE §6.2 forbids, and the lanes are `record`. | Docs reviewer R2-D-5; reader B (D6: one question group, two statement shapes). | Make them `none` or reword the siblings. |
 | m-1 | MINOR | L52; lean budget | The slowest body is 9912 ms against a 10 s budget (15.1 `named_people_not_adjacent`, seed 142, `strategy.md:715`). One `t + u` job took 10235 ms. `u` jobs have no budget. | Full no-cache run timings: median 504 ms, p99 4.2 s. | Budget `u` jobs too; shrink the 15.1 instance or proof. |
 | m-2 | MINOR | L30/L31 | 542 (record, question number) pairs are grounded only because a lane constant has the same value (mostly exponents 2, 0, 1). | `scratch/constground.py`. | Ground a number only by a slot, never by a constant. |
-| m-3 | MINOR | STYLE §6.4 | Still says the admission code "is not written yet". It is (`src/olympiad_data/tool_records/`). | Text read. | Update. |
+| m-3 | MINOR | STYLE §6.4 | Still says the admission code "is not written yet". It is (`src/mmc/tool_records/`). | Text read. | Update. |
 | m-4 | MINOR | STYLE §8.4.2 | Says `@k` is "an operator the question writes". The linter does not check that. | Code read (`lanes.py`). | Check it, or drop the sentence. |
 | m-5 | MINOR | STYLE §5.3; `test_lean_batch.py:62-66` | "This is what makes a Lean pass imply a right guess" is repeated in the test docstring. The test passes with `u` replaced by `theorem u : True := trivial`, so `t` alone rejects its wrong guesses. | Test mutation `no_u_real`: only a static string test fails; the 3070 test passes. | Add a 3070 test whose wrong guess satisfies `t` and fails only `u`. |
 | m-6 | MINOR | L53 | Reads only DSL answers. §8.4.1 table labels that no record uses are never proved. | Code read. | Prove every label once per lane. |
@@ -115,7 +115,7 @@ The 18 MINOR doc findings (count mismatches, stale cross-references, one uncheck
 | 11 | ML7 | coverage row cites `§8 B-99` | caught: L78 |
 | 12 | wrong phrase position | 8.1 phrase forced to the suffix on a prefix seed | caught: L12 |
 | 13 | predicate rejects nearly everything | 90/97 rejected, no count in the note | caught: L66 |
-| 14 | host down | `OLYMPIAD_LEAN_HOST=nobody@host.invalid`, fresh cache | caught: L51 on all 7 bodies, 0 cache files written |
+| 14 | host down | `MMC_LEAN_HOST=nobody@host.invalid`, fresh cache | caught: L51 on all 7 bodies, 0 cache files written |
 | 15 | forbidden import | `import os; os.system('touch …')` | caught: L22, L29, L30, L32, **but the body ran** (M-5) |
 | 16 | answer literal | the same record: answer 994 as a literal | caught: L29 |
 | 17 | wrong-position slot, yes/no lane | 8.1 `converse_residue` seed 5, target and modulus swapped | **missed** (M-9) |
@@ -197,5 +197,5 @@ Not rerun: REVIEW-1 MP5 (a beside record with a changed question). Beside record
 - Every leak-scan flag by hand. CLAUDE.md shows flags that are deliberate or false positives; M-16 needs that pass.
 - The wrong-label proofs in B-3 (a) and (b) as separate kernel runs. I inferred them from the proof shape.
 - Bands 71-84 siblings and the band-09-11 geometry siblings, which are not in `d231276`.
-- The RL reward routes in `src/olympiad_data/rl/`. M-7 says what breaks if the comparator is reused there; I did not check whether it is.
+- The RL reward routes in `src/mmc/rl/`. M-7 says what breaks if the comparator is reused there; I did not check whether it is.
 - Load and throughput of admission beyond the one held-out run (1373 draws).

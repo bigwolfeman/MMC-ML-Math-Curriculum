@@ -51,9 +51,9 @@ from __future__ import annotations
 import random
 from math import gcd
 
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification import build_certification_report
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators  # noqa: F401
+from mmc.certification import build_certification_report
+from mmc.generators.registry import GeneratorRegistry
 from scripts.audit_cheap_solver import STRATEGIES, _numbers
 
 # (stage, samples) -- samples large enough to separate signal from binomial
@@ -280,7 +280,7 @@ def test_certification_accepts_all_owned_stages():
         failures = []
         for seed in range(200):
             problem = gen.generate(_rng=random.Random(seed))
-            report = build_certification_report(problem, policy="olympiad_certified", use_z3=False)
+            report = build_certification_report(problem, policy="curriculum_certified", use_z3=False)
             if not report.accepted:
                 failures.append((seed, problem.answer, report.checks))
         assert not failures, (stage, failures[:3])

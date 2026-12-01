@@ -31,7 +31,7 @@ recurrence.
 | 7.6 | Parameter cases | `parameter_cases_7_6` | 4 | the solution of an equation for every value of a parameter |
 | 7.7 | Functional equation | `functional_equation_7_7` | 5 | a value of a recurrence or an additive functional equation on ℤ≥0 |
 
-The module is `src/olympiad_data/generators/algebra/strategy_bridge.py`. Each
+The module is `src/mmc/generators/algebra/strategy_bridge.py`. Each
 substage registers one generator (`GeneratorRegistry.for_stage`, checked
 2026-10-08), so the rows below are every lane the tool path draws (STYLE §6.5).
 
@@ -109,7 +109,7 @@ difference).
 ## 5. Tool records
 
 Every lane block is an op lane (STYLE §8.5). The ops are in
-`src/olympiad_data/tool_records/ops/algebra.py` (band 7 section) and
+`src/mmc/tool_records/ops/algebra.py` (band 7 section) and
 `ops/equations.py` (recurrences section). Each op has two emitters with
 different honest shapes, picked per draw by the draw key, a parity generator in
 the lanes' ranges and a reference oracle by another route

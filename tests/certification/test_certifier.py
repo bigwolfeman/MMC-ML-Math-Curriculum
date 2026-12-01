@@ -2,13 +2,13 @@ import importlib
 import random
 from dataclasses import replace
 
-from olympiad_data.certification import (
+from mmc.certification import (
     CertificationLevel,
     build_certification_report,
     certify_problem,
 )
-from olympiad_data.generators import GeneratorRegistry
-from olympiad_data.generators.base import Domain, Problem, ReasoningStep
+from mmc.generators import GeneratorRegistry
+from mmc.generators.base import Domain, Problem, ReasoningStep
 
 
 def _problem(
@@ -59,7 +59,7 @@ def test_stage11_routes_through_geometry_trace_contract():
             difficulty=1.0, _rng=random.Random(11001)
         )
         report = build_certification_report(
-            problem, policy="olympiad_certified"
+            problem, policy="curriculum_certified"
         )
         assert report.accepted, (stage, report.checks)
         trace_check = next(check for check in report.checks if check.id == "trace_shape")
@@ -76,7 +76,7 @@ def test_stage11_geometry_contract_rejects_missing_use_step():
             step for step in problem.steps if not step.content.startswith("use:")
         ),
     )
-    report = build_certification_report(broken, policy="olympiad_certified")
+    report = build_certification_report(broken, policy="curriculum_certified")
     assert not report.accepted
     assert any(check.id == "trace_shape" and check.status.value == "refuted"
                for check in report.checks)
@@ -154,7 +154,7 @@ def test_required_z3_unavailable_rejects_c2(monkeypatch):
     # worker would import the real z3 in its own interpreter. Disable isolation
     # so this test exercises the require_z3 + unavailable rejection path.
     # (test_z3_isolation.py covers the isolated worker's own UNAVAILABLE path.)
-    monkeypatch.setenv("OLYMPIAD_Z3_ISOLATION", "0")
+    monkeypatch.setenv("MMC_Z3_ISOLATION", "0")
     real_import_module = importlib.import_module
 
     def import_without_z3(name, package=None):
@@ -215,7 +215,7 @@ def test_stage28_15_policy_accepts_at_honest_c1_after_c4_retired():
     name = GeneratorRegistry.for_stage("28.15", instantiate=False)[0]
     problem = GeneratorRegistry.get(name).generate(seed=0)
 
-    report = build_certification_report(problem, policy="olympiad_certified")
+    report = build_certification_report(problem, policy="curriculum_certified")
 
     assert report.accepted, report.checks
     assert report.required_level is CertificationLevel.C1_ANSWER_ORACLE
@@ -232,7 +232,7 @@ def test_explicit_minimum_cannot_weaken_selected_policy():
     report = build_certification_report(
         problem,
         required_level="C0",
-        policy="olympiad_certified",
+        policy="curriculum_certified",
     )
 
     assert report.accepted, report.checks
@@ -245,7 +245,7 @@ def test_certify_problem_accepts_stage28_15_at_honest_tier():
     name = GeneratorRegistry.for_stage("28.15", instantiate=False)[0]
     problem = GeneratorRegistry.get(name).generate(seed=0)
 
-    certified = certify_problem(problem, policy="olympiad_certified")
+    certified = certify_problem(problem, policy="curriculum_certified")
 
     assert certified.report.accepted
     assert certified.report.achieved_level is CertificationLevel.C1_ANSWER_ORACLE

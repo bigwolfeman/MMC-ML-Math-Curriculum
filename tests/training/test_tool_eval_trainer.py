@@ -1,6 +1,6 @@
 """The trainer logs the tool channel at its evaluation window (Spec 03 T-211).
 
-``train_olympiad.py`` runs on CPU with a tiny pretrained model through the
+``train_mmc.py`` runs on CPU with a tiny pretrained model through the
 ``hf_causal_lm`` path in think_boxed mode, on a bundle stage whose members are
 the two stages of the real fixture pool (``fixtures/tool_pool_2a``: 6.12.2 and
 8.1, holdout modulus 10). A driver records every ``wandb.log`` call and every
@@ -27,7 +27,7 @@ _DRIVER = """
 import json, sys
 sys.path.insert(0, {src!r})
 import wandb
-from olympiad_data.training import wandb_logger
+from mmc.training import wandb_logger
 
 LOG = open({log!r}, "w")
 
@@ -50,9 +50,9 @@ def init(*args, **kwargs):
 wandb.init = init
 wandb.log = log
 wandb_logger.WandBLogger.log_config = log_config
-import train_olympiad
-sys.argv = ["train_olympiad.py", *{args!r}]
-train_olympiad.main()
+import train_mmc
+sys.argv = ["train_mmc.py", *{args!r}]
+train_mmc.main()
 """
 
 

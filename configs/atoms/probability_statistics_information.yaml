@@ -494,7 +494,7 @@ atoms:
     status: gap
     covered_by: []
     evidence: >
-      No hits for `bernoulli` anywhere under `src/olympiad_data/generators/`.
+      No hits for `bernoulli` anywhere under `src/mmc/generators/`.
       31.8's binomial pmf (`_s8`) draws n∈[3,8], never n=1, so the Bernoulli
       case is never even incidentally exercised.
 
@@ -691,7 +691,7 @@ atoms:
     covered_by: []
     evidence: >
       No hits for a genuine union-bound/Boole's-inequality computation
-      anywhere under `src/olympiad_data/generators/` (a keyword scan for
+      anywhere under `src/mmc/generators/` (a keyword scan for
       "union_bound"/"boole" only matched unrelated substrings — `union` and
       `bound` as separate words — in boolean_logic.py/react_bridge.py/etc.,
       confirmed by inspection, not a real hit).

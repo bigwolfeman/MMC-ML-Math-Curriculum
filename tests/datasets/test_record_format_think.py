@@ -15,8 +15,8 @@ import torch
 
 import _record_format_fixtures as fx
 import _tool_variant_fixtures as tvfx
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.core.record_format import (
+from mmc.core.formatter import ProblemFormatter
+from mmc.core.record_format import (
     RecordFormatConfig,
     find_boxed_spans,
     last_response_span,
@@ -24,18 +24,18 @@ from olympiad_data.core.record_format import (
     record_token_manifest,
     token_answer_mask,
 )
-from olympiad_data.core.types import ReasoningStep, SpunProblem
-from olympiad_data.datasets.batching import collate_records
-from olympiad_data.datasets.shard_manager import ShardManager
-from olympiad_data.datasets.tool_variants import ToolRecordPool
-from olympiad_data.training.answer_weighter import AnswerTokenWeighter
-from olympiad_data.training.grading import (
+from mmc.core.types import ReasoningStep, SpunProblem
+from mmc.datasets.batching import collate_records
+from mmc.datasets.shard_manager import ShardManager
+from mmc.datasets.tool_variants import ToolRecordPool
+from mmc.training.answer_weighter import AnswerTokenWeighter
+from mmc.training.grading import (
     compute_aime_accuracy,
     extract_answer_from_boxed,
     extract_boxed,
     normalize_answer,
 )
-from olympiad_data.training.teacher_forcing import align_causal_answer_mask, align_causal_labels
+from mmc.training.teacher_forcing import align_causal_answer_mask, align_causal_labels
 
 THINK = RecordFormatConfig(mode="think_boxed")
 EOS = "<|endoftext|>"
@@ -83,7 +83,7 @@ def _spun(question: str, steps, answer: str) -> SpunProblem:
 
 @functools.lru_cache(maxsize=None)
 def _think(config: RecordFormatConfig = THINK):
-    from olympiad_data.vocab import build_augmented_tokenizer
+    from mmc.vocab import build_augmented_tokenizer
 
     return build_augmented_tokenizer(tokenizer_name=fx.SMOLLM2, record_format=config, local_files_only=True)
 
@@ -494,7 +494,7 @@ def test_normalize_answer_reads_nested_boxed_content():
 def test_resize_keeps_old_rows_and_starts_new_rows_at_the_mean(tied):
     from transformers import LlamaConfig, LlamaForCausalLM
 
-    from olympiad_data.vocab.embedding_resize import resize_token_embeddings_mean
+    from mmc.vocab.embedding_resize import resize_token_embeddings_mean
 
     torch.manual_seed(0)
     config = LlamaConfig(vocab_size=64, hidden_size=16, intermediate_size=32, num_hidden_layers=1,

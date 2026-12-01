@@ -11,14 +11,14 @@ Actual band-D generators are exactly TWO files:
 
 | Stages | File | Builder functions | Registry names |
 |---|---|---|---|
-| 50.x–51.x | `src/olympiad_data/generators/rounded_closure.py:1195` | `_build_nt_closure_data` | `rounded_closure_50_*`, `rounded_closure_51_*` |
+| 50.x–51.x | `src/mmc/generators/rounded_closure.py:1195` | `_build_nt_closure_data` | `rounded_closure_50_*`, `rounded_closure_51_*` |
 | 52.x | same file `:1565` | `_build_analysis_data` | `rounded_closure_52_*` |
 | 53.x | same file `:1691` | `_build_probability_stats_data` | `rounded_closure_53_*` |
 | 54.x | same file `:1765` | `_build_linear_algebra_data` | `rounded_closure_54_*` |
 | 55.x | same file `:1897` | `_build_algorithms_data` | `rounded_closure_55_*` |
 | 56.x | same file `:2043` | `_build_abstract_algebra_data` | `rounded_closure_56_*` |
 | 57.x | same file `:2123` | `_build_formal_atom_data` | `rounded_closure_57_*` |
-| 58.x | `src/olympiad_data/generators/verified_goal.py:187` | `_geometry_data` | `verified_goal_58_*` |
+| 58.x | `src/mmc/generators/verified_goal.py:187` | `_geometry_data` | `verified_goal_58_*` |
 | 59.x | same file `:257` | `_inequality_data` | `verified_goal_59_*` |
 | 60.x | same file `:312` | `_fe_data` | `verified_goal_60_*` |
 | 61.x | same file `:363` | `_combinatorics_data` | `verified_goal_61_*` |
@@ -30,7 +30,7 @@ Non-band-D files from the briefing: `formalization_bridge.py` = 18.x,
 
 Both files register spec-driven classes from `SUBSTAGE_CONFIGS`
 (rounded_closure.py:2350, verified_goal.py:576) — merging/folding substages
-requires co-changes in `src/olympiad_data/curriculum/stages.py`.
+requires co-changes in `src/mmc/curriculum/stages.py`.
 
 ## Shared diagnosis (applies to ALL 137 substages)
 

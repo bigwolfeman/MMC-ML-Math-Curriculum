@@ -24,9 +24,9 @@ import json
 import random
 import re
 
-import olympiad_data.generators.abstract_algebra  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.mathlib import polynomials_mod as poly
+import mmc.generators.abstract_algebra  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.mathlib import polynomials_mod as poly
 
 STAGE = "39.11"
 _TUPLE = re.compile(r"\((-?\d+(?:,-?\d+)*)\)")

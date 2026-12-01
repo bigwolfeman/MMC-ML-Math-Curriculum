@@ -5,9 +5,9 @@
 # Do NOT change model dims here without re-deriving the clone factors.
 #
 # Usage:
-#   python src/train_olympiad.py --config configs/morph_seed_20m.yaml --model morph_seed --start-stage 0
+#   python src/train_mmc.py --config configs/morph_seed_20m.yaml --model morph_seed --start-stage 0
 #
-# IMPORTANT — how these keys reach the model (verified train_olympiad.py:2404-2428):
+# IMPORTANT — how these keys reach the model (verified train_mmc.py:2404-2428):
 #   The harness passes ONLY d_model, n_heads, n_layers, d_ff, max_seq_len,
 #   window_size, dropout (plus TitanMAC-specific kwargs the morph_seed factory
 #   ignores) to ModelRegistry.create. All other model keys below are the
@@ -136,7 +136,7 @@ logging:
 # WandB
 # =============================================================================
 wandb:
-  project: "olympiad-ai"
+  project: "mmc"
   tags:
     - "morph-seed"
     - "curriculum"

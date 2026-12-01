@@ -19,15 +19,15 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-ORACLES = "olympiad_data.certification.oracles"
+ORACLES = "mmc.certification.oracles"
 
 _PROBE = """
 import base64, importlib, json, random, sys
 importlib.import_module(sys.argv[1])
-import olympiad_data.generators  # noqa: F401
-from olympiad_data.certification.oracles._answer_bind import expected_answer
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.generators.verified_goal_siblings import SIBLINGS
+import mmc.generators  # noqa: F401
+from mmc.certification.oracles._answer_bind import expected_answer
+from mmc.generators.registry import GeneratorRegistry
+from mmc.generators.verified_goal_siblings import SIBLINGS
 out = {}
 for stage in sorted(SIBLINGS):
     name = GeneratorRegistry.for_stage(stage, instantiate=False)[0]

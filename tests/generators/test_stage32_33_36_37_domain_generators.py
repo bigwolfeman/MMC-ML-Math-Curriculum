@@ -3,11 +3,11 @@ from __future__ import annotations
 from collections import Counter
 import random
 
-import olympiad_data.generators.calculus_foundations  # noqa: F401
-import olympiad_data.generators.linear_algebra  # noqa: F401
-import olympiad_data.generators.ml_math_bridge  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.traces.strategy import verify_strategy_trace
+import mmc.generators.calculus_foundations  # noqa: F401
+import mmc.generators.linear_algebra  # noqa: F401
+import mmc.generators.ml_math_bridge  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
+from mmc.traces.strategy import verify_strategy_trace
 
 from ._line_budgets import line_budget
 

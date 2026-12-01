@@ -3,7 +3,7 @@
 Before ``training/vram_probe.py`` both blocks called ``torch.cuda`` memory
 functions unconditionally and crashed on CPU (the eval crash was caught and
 printed as "AIME accuracy computation failed", so a CPU run silently had no
-gen_em). The end-to-end test drives ``train_olympiad.py`` itself, on CPU, with
+gen_em). The end-to-end test drives ``train_mmc.py`` itself, on CPU, with
 a tiny pretrained model through the ``hf_causal_lm`` path in think_boxed
 mode: gate report, model manifest, two steps, the certified holdout eval and
 debug generation. A second run injects an eval error and checks that it
@@ -20,7 +20,7 @@ from pathlib import Path
 import pytest
 import torch
 
-from olympiad_data.training.vram_probe import VramProbe
+from mmc.training.vram_probe import VramProbe
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -119,7 +119,7 @@ def test_trainer_eval_and_debug_generation_run_on_cpu(cpu_run):
     root, config = cpu_run
     ckpt = root / "ckpt_ok"
     run = subprocess.run(
-        [sys.executable, "src/train_olympiad.py", *_trainer_args(config, ckpt)],
+        [sys.executable, "src/train_mmc.py", *_trainer_args(config, ckpt)],
         cwd=ROOT, env=_env(), capture_output=True, text=True, timeout=900, stdin=subprocess.DEVNULL,
     )
     out = run.stdout + run.stderr
@@ -139,14 +139,14 @@ def test_trainer_eval_and_debug_generation_run_on_cpu(cpu_run):
 _FAILING_EVAL_DRIVER = """
 import sys
 sys.path.insert(0, {src!r})
-import train_olympiad
+import train_mmc
 
 def broken_eval(**kwargs):
     raise RuntimeError("injected eval failure")
 
-train_olympiad.compute_aime_accuracy_batch = broken_eval
-sys.argv = ["train_olympiad.py", *{args!r}]
-train_olympiad.main()
+train_mmc.compute_aime_accuracy_batch = broken_eval
+sys.argv = ["train_mmc.py", *{args!r}]
+train_mmc.main()
 """
 
 

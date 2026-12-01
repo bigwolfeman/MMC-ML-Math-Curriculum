@@ -129,7 +129,7 @@ inline comments to match.
 
 ## Files changed (not committed, per instructions)
 
-- `src/olympiad_data/generators/abstract_algebra/groups.py`
-- `src/olympiad_data/generators/abstract_algebra/rings.py`
-- `src/olympiad_data/certification/oracles/abstract_algebra.py`
+- `src/mmc/generators/abstract_algebra/groups.py`
+- `src/mmc/generators/abstract_algebra/rings.py`
+- `src/mmc/certification/oracles/abstract_algebra.py`
 - `tests/generators/test_shortcut_38_47.py`

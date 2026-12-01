@@ -11,13 +11,13 @@ from __future__ import annotations
 
 import pytest
 
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.admission import judge_python, judge_response
-from olympiad_data.core.record_format import response_of_stdout
-from olympiad_data.tool_records.ops import compile as OC
-from olympiad_data.tool_records.ops import registry as R
-from olympiad_data.tool_records.pyexec import PyExecutor
+from mmc.tool_records import emit as E
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.admission import judge_python, judge_response
+from mmc.core.record_format import response_of_stdout
+from mmc.tool_records.ops import compile as OC
+from mmc.tool_records.ops import registry as R
+from mmc.tool_records.pyexec import PyExecutor
 
 
 def op_lane(stage: str, lane: str, *lines: str) -> LS.Lane:
@@ -34,7 +34,7 @@ SETS = ("35.1", "set_operations", ("type: record", "read: union=[$0];intersectio
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 
@@ -226,7 +226,7 @@ def test_emitter_statements_are_straight_line_and_read_twice(lines, result, why)
 def test_every_transcriber_span_kind_is_a_type():
     """A span of any kind the transcriber reads has a registry type, so a
     type mismatch is `op_arg_type`, never a crash in `Type()`."""
-    from olympiad_data.tool_records.ops import transcribe as TR
+    from mmc.tool_records.ops import transcribe as TR
 
     kinds = set(TR._KIND.values()) | {"Eq", "Expr"}
     assert kinds <= set(OC._SPAN_TYPES)

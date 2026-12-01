@@ -246,8 +246,8 @@ uv pip install zarr numcodecs safetensors
 
 ## Files to Create
 
-1. `src/olympiad_data/training/tensor_store.py` - Zarr-based tensor logging
-2. `src/olympiad_data/training/logging_config.py` - CLI flag parsing and frequency resolution
-3. `src/olympiad_data/training/embedding_extractor.py` - Forward hook based extraction
-4. `src/olympiad_data/training/reproducibility.py` - Git and RNG state capture
-5. Update `src/train_olympiad.py` - Integrate new CLI flags
+1. `src/mmc/training/tensor_store.py` - Zarr-based tensor logging
+2. `src/mmc/training/logging_config.py` - CLI flag parsing and frequency resolution
+3. `src/mmc/training/embedding_extractor.py` - Forward hook based extraction
+4. `src/mmc/training/reproducibility.py` - Git and RNG state capture
+5. Update `src/train_mmc.py` - Integrate new CLI flags

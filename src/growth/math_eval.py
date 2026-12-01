@@ -31,7 +31,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import torch
 import torch.nn.functional as F
 
-from olympiad_data.core.record_format import RecordFormat, last_boxed_span, token_answer_mask
+from mmc.core.record_format import RecordFormat, last_boxed_span, token_answer_mask
 
 ANSWER_OPEN = "<|A|>"
 ANSWER_CLOSE = "<|/A|>"
@@ -335,7 +335,7 @@ def score_gen_em(
     pass the record's text from ``think_open`` on plus the generation, so the
     generation closes the span the prompt opened.
     """
-    from olympiad_data.training.grading import extract_answer_from_boxed, extract_answer_from_tags
+    from mmc.training.grading import extract_answer_from_boxed, extract_answer_from_tags
 
     n = len(pred_texts)
     correct = 0

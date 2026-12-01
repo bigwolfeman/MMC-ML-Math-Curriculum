@@ -5,7 +5,7 @@ same string and a wrong list answer scored as correct in gen_em.
 """
 import pytest
 
-from olympiad_data.training.grading import normalize_answer
+from mmc.training.grading import normalize_answer
 
 
 @pytest.mark.parametrize(

@@ -28,13 +28,13 @@ import sympy
 from sympy.calculus.util import minimum
 from sympy.solvers.simplex import lpmax
 
-from olympiad_data.tool_records import admission as A
-from olympiad_data.tool_records import emit as E
-from olympiad_data.tool_records import family as F
-from olympiad_data.tool_records import lane_spec as LS
-from olympiad_data.tool_records.ops import lean as LL
-from olympiad_data.tool_records.ops import lean_optimization_b  # noqa: F401  (the module under test)
-from olympiad_data.tool_records.ops import transcribe as T
+from mmc.tool_records import admission as A
+from mmc.tool_records import emit as E
+from mmc.tool_records import family as F
+from mmc.tool_records import lane_spec as LS
+from mmc.tool_records.ops import lean as LL
+from mmc.tool_records.ops import lean_optimization_b  # noqa: F401  (the module under test)
+from mmc.tool_records.ops import transcribe as T
 
 PINS = json.loads((Path(__file__).parent / "fixtures" / "lean_optimization_b_pins.json").read_text())
 FILES = ["band-67-70-optimization/constrained-discrete.md", "band-67-70-optimization/numerical-sequential.md"]
@@ -49,7 +49,7 @@ def fam():
 
 @pytest.fixture(scope="module")
 def drawer():
-    from olympiad_data.tool_records.draw import Drawer
+    from mmc.tool_records.draw import Drawer
 
     return Drawer(1.0)
 

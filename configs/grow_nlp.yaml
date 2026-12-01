@@ -61,7 +61,7 @@ prune:
   compact_step: 100000          # > max_steps ⇒ prune-only (carve deferred to cloud scale)
 
 wandb:
-  project: olympiad-ai
+  project: mmc
   entity: null
   mode: online                  # online|offline|disabled
   tags: [morph-seed, grow, nlp-forgetting, replay-sweep, d512]

@@ -1,7 +1,7 @@
 import random
 
-import olympiad_data.generators.algebra.function_behavior  # noqa: F401
-from olympiad_data.generators.registry import GeneratorRegistry
+import mmc.generators.algebra.function_behavior  # noqa: F401
+from mmc.generators.registry import GeneratorRegistry
 
 
 def test_function_behavior_generators_register_and_generate():

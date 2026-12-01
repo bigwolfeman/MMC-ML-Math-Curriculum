@@ -4,12 +4,12 @@ import random
 from pathlib import Path
 import hydra
 from omegaconf import DictConfig
-import olympiad_data.generators
-from olympiad_data.generators.registry import GeneratorRegistry
-from olympiad_data.curriculum.stages import get_stage_config
-from olympiad_data.core.formatter import ProblemFormatter
-from olympiad_data.language import PHRASE_BANKS
-from olympiad_data.language.spinner import WordSpinner
+import mmc.generators
+from mmc.generators.registry import GeneratorRegistry
+from mmc.curriculum.stages import get_stage_config
+from mmc.core.formatter import ProblemFormatter
+from mmc.language import PHRASE_BANKS
+from mmc.language.spinner import WordSpinner
 
 @hydra.main(version_base=None, config_path='.', config_name='config')
 def main(cfg: DictConfig):

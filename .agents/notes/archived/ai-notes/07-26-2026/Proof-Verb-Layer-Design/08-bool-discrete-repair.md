@@ -1,7 +1,7 @@
 # Bool/Discrete answer-leak + answer-collapse repair (stages 34.x, 35.x)
 
-Scope: `src/olympiad_data/generators/boolean_logic.py` (34.2, 34.3, 34.4, 34.5,
-34.6, 34.10, 34.11) and `src/olympiad_data/generators/discrete_structures.py`
+Scope: `src/mmc/generators/boolean_logic.py` (34.2, 34.3, 34.4, 34.5,
+34.6, 34.10, 34.11) and `src/mmc/generators/discrete_structures.py`
 (35.3, 35.4, 35.6, 35.7, 35.8, 35.12, 35.13). Working tree only, not committed.
 
 ## Method
